@@ -6,7 +6,7 @@
   "description": "使用 Valkyrien Skies 和 Eureka，把玩家建造的结构装配成船。",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.mispla.mobilebase.MobileBase"],
+    "main": ["dev.mispla.mobilebase.MobileBase", "dev.mispla.mobilebase.VehicleTemplates"],
     "client": ["dev.mispla.mobilebase.MarkerClient"]
   },
   "mixins": ["mobilebase.mixins.json"],

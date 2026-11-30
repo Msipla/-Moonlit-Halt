@@ -92,5 +92,10 @@
   "mobilebase.error.create_glue_boundary": "已有粘接超出了车厢范围。请先用强力胶移除该区域。",
   "mobilebase.error.create_glue": "未能放置 Create 强力胶。",
   "mobilebase.error.create_capture": "Create 识别的车体与预览不同。请检查车体间隙和附着方块。",
-  "mobilebase.error.create_native": "Create 拒绝装配。%s"
+  "mobilebase.error.create_native": "Create 拒绝装配。%s",
+  "mobilebase.template.placed": "已放置朝北的载具模板。可以先改造，再使用装配核心。",
+  "mobilebase.template.missing": "找不到载具结构模板。",
+  "mobilebase.template.boundary": "模板必须位于已加载的世界边界内，并避开物理载具存储区。",
+  "mobilebase.template.occupied": "模板未放置。请先移走模板范围内的所有方块和实体。",
+  "mobilebase.template.failed": "原版结构放置失败。"
 }

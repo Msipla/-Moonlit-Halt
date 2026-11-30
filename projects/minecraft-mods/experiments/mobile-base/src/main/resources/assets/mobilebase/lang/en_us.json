@@ -92,5 +92,10 @@
   "mobilebase.error.create_glue_boundary": "Existing glue extends outside the cabin. Remove it with the Super Glue tool before continuing.",
   "mobilebase.error.create_glue": "Could not place Create Super Glue.",
   "mobilebase.error.create_capture": "The blocks captured by Create did not match the preview. Check gaps and attached blocks.",
-  "mobilebase.error.create_native": "Create refused assembly. %s"
+  "mobilebase.error.create_native": "Create refused assembly. %s",
+  "mobilebase.template.placed": "Vehicle template placed facing north. Customize it before activating the core.",
+  "mobilebase.template.missing": "The vehicle structure template is missing.",
+  "mobilebase.template.boundary": "The template must fit inside loaded world bounds and outside the shipyard.",
+  "mobilebase.template.occupied": "Template not placed. Clear all blocks and entities from the template volume first.",
+  "mobilebase.template.failed": "Minecraft could not place the vehicle template."
 }
