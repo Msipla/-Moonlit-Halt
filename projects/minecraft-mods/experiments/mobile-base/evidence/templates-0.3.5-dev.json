@@ -1,0 +1,1578 @@
+{
+  "date": "2026-11-30",
+  "minecraft": "1.20.1",
+  "environment": "Separate Java 21 Minecraft client and Fabric dedicated server in isolated flat and generated deep-ocean worlds. Candidate is Java 17 bytecode.",
+  "deps": {
+    "fabricLoader": "0.17.2",
+    "fabricApi": "0.92.6+1.20.1",
+    "valkyrienSkies": "2.4.11",
+    "eureka": "1.6.4",
+    "createFabric": "6.0.8.1+build.1744",
+    "trackworkRefabricated": "1.2.2"
+  },
+  "jarSha256": "706f61664684e3efc297f6f41817bd78d03cf8a6cbdf495699df860993ce6dd4",
+  "structureFilesSha256": {
+    "rv": "ca1a411cb805f0502db2d3b52cd5080ac7a479139252e9dd37d17e3173fa9f4e",
+    "boat": "12c592f1841b5780bf306f36ce92e7117391f49e56e5b3f7e525ddad499dc182",
+    "aircraft": "09b408737c8ec61f9c7b7a518d88058df7eedf86f24b21319fc6aca4c21dfa8b",
+    "submarine": "a90355a54b9d11ab5fcb0151779b94ab69fcecb1b9945e6408684b91428db95d"
+  },
+  "method": [
+    "Commands staged terrain, model-independent exterior and interior edits, test gold, engine fuel and test stand positions. Where needed pose commands aimed the client camera. All core confirmations, steering, cruise, leaving the seat, walking, storage UI, returning to the helm, aligning and parking were actual Minecraft input.",
+    "Native VS disk snapshots provided ship positions, velocities and yaw. RCON was used to independently read inventories and refit blocks.",
+    "Initial RV and aircraft driving tests preceded moving access outside the cabin. A lower front panel was removed before docking, matching the revised structure; all mechanics classes are byte-identical to 0.3.4-dev."
+  ],
+  "protection": {
+    "occupiedUnfilledInteriorCell": "A barrel with seven gold ingots prevented the whole placement; no core was written and all inventory remained.",
+    "creativeOperatorRequired": "Survival operator and creative non-operator both rejected through typed client commands.",
+    "worldBorderAndBuildHeight": "Footprint crossing a 20-block custom world border and footprint exceeding y=319 rejected.",
+    "nonstandardExpandedRV": "Connected fixture expanded to 551 blocks was rejected through the real core; the core and expansion both remained.",
+    "oldFreeBuildEntry": "Hand-built 47-block RV with no template assembled with ten parts.",
+    "flightFixture": "Assembly denied while connected to the launch pad. Refits require an air gap below the landing area."
+  },
+  "rv": {
+    "templateBlocks": 165,
+    "drivingFixtureBlocks": 168,
+    "initialParts": 10,
+    "driving": {
+      "mounted": {
+        "position": {
+          "x": 106.52632455605678,
+          "y": 73.19854543695266,
+          "z": 5.338196423871869
+        },
+        "velocity": {
+          "x": -0.0012136137002016767,
+          "y": 0.037552421076725295,
+          "z": -0.0014898145010988628
+        },
+        "yaw": -8.782317497170211e-05,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          105.49939324706793,
+          72.29952223897271,
+          2.5000530425459146
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "forward": {
+        "position": {
+          "x": 106.53529847543277,
+          "y": 73.20369649845256,
+          "z": -1.0199951490789483
+        },
+        "velocity": {
+          "x": 0.009661143053563137,
+          "y": -0.005040705218561925,
+          "z": -4.694613975803108
+        },
+        "yaw": -0.0715256048227475,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          105.51318192481995,
+          72.3070657790231,
+          -4.1742679718881845
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "turn": {
+        "position": {
+          "x": 106.52729294562442,
+          "y": 73.19920222518897,
+          "z": -4.707749789837825
+        },
+        "velocity": {
+          "x": -0.074934022677553,
+          "y": -0.007025450599940087,
+          "z": -3.7992265845780087
+        },
+        "yaw": 2.588149301195752,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          105.34224298968911,
+          72.28705950692529,
+          -7.797519508749247
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "cruise": {
+        "position": {
+          "x": 106.30670353101061,
+          "y": 73.2048246042053,
+          "z": -8.572663626157375
+        },
+        "velocity": {
+          "x": -0.35457739750199835,
+          "y": 0.005705044713977259,
+          "z": -4.541899038395769
+        },
+        "yaw": 4.845613536514099,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          105.0244065001607,
+          72.31378968989884,
+          -11.544103832915425
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "offSeat": {
+        "position": {
+          "x": 106.04751820793575,
+          "y": 73.20296512419952,
+          "z": -11.765322176064519
+        },
+        "velocity": {
+          "x": -0.36980250456508656,
+          "y": -0.0024919569341363967,
+          "z": -4.46379454353476
+        },
+        "yaw": 4.8404442177738725,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          104.78537577390671,
+          72.33413073512202,
+          -14.51260600052774
+        ],
+        "mounted": false,
+        "flying": false,
+        "air": 300
+      },
+      "walkedInside": {
+        "position": {
+          "x": 105.4842601481864,
+          "y": 73.20459521931505,
+          "z": -18.515492110595023
+        },
+        "velocity": {
+          "x": -0.3666737078447113,
+          "y": 0.0001155042355094338,
+          "z": -4.386836167707031
+        },
+        "yaw": 4.83186439340145,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          104.66600535810012,
+          72.33414436007519,
+          -16.02580521379858
+        ],
+        "mounted": false,
+        "flying": false,
+        "air": 300
+      },
+      "returnToHelm": {
+        "position": {
+          "x": 104.23901797846221,
+          "y": 73.20426821018609,
+          "z": -33.43661816990661
+        },
+        "velocity": {
+          "x": -0.3860403161297654,
+          "y": -0.002526041498640552,
+          "z": -4.634860997288115
+        },
+        "yaw": 4.81205094832363,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          102.97793518006802,
+          72.30905829044787,
+          -36.180648950859904
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "stopped": {
+        "position": {
+          "x": 103.99483150665924,
+          "y": 73.20330878911457,
+          "z": -36.3574047015387
+        },
+        "velocity": {
+          "x": 6.256686901906505e-05,
+          "y": -0.0007258947789523518,
+          "z": -0.006353119562163556
+        },
+        "yaw": 4.8847231697870175,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          102.73077377676964,
+          72.29640551995544,
+          -39.096221977844834
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      }
+    },
+    "afterLeavingHelmToReturnDistance": 21.747,
+    "barrelMenu": true,
+    "storedCargo": "-28649473, 128, 12290050 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+    "dock": {
+      "yBefore": 78.2,
+      "yawBefore": 0.0,
+      "coreShipyard": [
+        -28649472,
+        128,
+        12290043
+      ],
+      "anchor": 1,
+      "yawAnchored": 0.0,
+      "physBodyRemoved": true,
+      "dockCore": [
+        129,
+        77,
+        -14
+      ],
+      "dockBarrel": [
+        128,
+        77,
+        -7
+      ],
+      "storedAfterDock": "128, 77, -7 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+      "refit": "Changed the block at 129, 77, -7\nChanged the block at 129, 77, -8"
+    },
+    "dockLog": [
+      "[13:05:24] [Server thread/INFO]: Docked boat 14 and verified 177 relocated blocks"
+    ],
+    "refitLog": [
+      "[13:14:01] [Server thread/INFO]: Launched land vehicle 23 with 179 hull blocks and 0 parts at up to 45 RPM"
+    ],
+    "finalNativeAssetsLog": [
+      "[13:13:28] [Server thread/INFO]: Launched land vehicle 21 with 167 hull blocks and 10 parts at up to 45 RPM",
+      "[13:13:31] [Server thread/INFO]: Launched boat 22 with 188 hull blocks and 7 added parts (450315 kg, adapted true)"
+    ],
+    "dockProcedure": "First attempted dock rejected an occupied landing cell. The staged empty berth used the VS test command before native preview and confirmation.",
+    "rv-final-refit": {
+      "phase": "rv-final-refit",
+      "shipId": 23,
+      "gold": "-28624897, 128, 12290050 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+      "skin": "Test passed",
+      "furnishing": "Test passed",
+      "furnishingStairs": "Test passed",
+      "newGlass": "Test passed",
+      "newPartition": "Test passed"
+    },
+    "rv-final-asset": {
+      "phase": "rv-final-asset",
+      "shipId": 21,
+      "gold": "-28633089, 128, 12290050 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+      "skin": "Test passed",
+      "furnishing": "Test passed"
+    }
+  },
+  "aircraft": {
+    "templateBlocks": 186,
+    "drivingFixtureBlocks": 189,
+    "initialParts": 7,
+    "driving": {
+      "mounted": {
+        "position": {
+          "x": -37.47677345573902,
+          "y": 71.86248431611028,
+          "z": 5.476563593372703
+        },
+        "velocity": {
+          "x": 0.0,
+          "y": -5.115907697472721e-09,
+          "z": 0.0
+        },
+        "yaw": 2.2780660732813023e-15,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          -38.50000001117587,
+          70.80558233916449,
+          2.5000000093132257
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "forward": {
+        "position": {
+          "x": -37.47677840297176,
+          "y": 76.7756501273079,
+          "z": 5.112182487884837
+        },
+        "velocity": {
+          "x": -1.0591634236334357e-06,
+          "y": 0.0491354646783293,
+          "z": -0.5365241094068551
+        },
+        "yaw": 5.8535189490855986e-06,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          -38.50000266358256,
+          75.7218132163693,
+          2.0988333262503147
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "turn": {
+        "position": {
+          "x": -37.48816365642068,
+          "y": 76.79571554128324,
+          "z": 4.444472115195712
+        },
+        "velocity": {
+          "x": -0.06285214908530179,
+          "y": 0.006886042797304982,
+          "z": -0.944483494166093
+        },
+        "yaw": 12.320576351940876,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          -39.09528161585331,
+          75.7114810863277,
+          1.7489994913339615
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "cruise": {
+        "position": {
+          "x": -37.67711229737881,
+          "y": 76.79800708238767,
+          "z": 3.4381066327545735
+        },
+        "velocity": {
+          "x": -0.3833242408290971,
+          "y": 0.0008841400358505781,
+          "z": -1.2725908775323092
+        },
+        "yaw": 26.820496640706548,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          -39.93787145987153,
+          75.74724171333946,
+          1.2452032305300236
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "offSeat": {
+        "position": {
+          "x": -37.988376560942896,
+          "y": 76.79859925894101,
+          "z": 2.610614069878687
+        },
+        "velocity": {
+          "x": -0.5238044533371067,
+          "y": 0.0009114040722124629,
+          "z": -1.1761312864230433
+        },
+        "yaw": 29.33406899232984,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          -40.346225667744875,
+          75.78196609846782,
+          0.5265919603407383
+        ],
+        "mounted": false,
+        "flying": false,
+        "air": 300
+      },
+      "walkedInside": {
+        "position": {
+          "x": -38.89402520448503,
+          "y": 76.79953714846172,
+          "z": 0.8689412365801104
+        },
+        "velocity": {
+          "x": -0.6502386948454841,
+          "y": 0.000377901869796915,
+          "z": -1.173429683217897
+        },
+        "yaw": 29.334427022241904,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          -38.75864040106535,
+          75.780356077943,
+          3.2190967574715614
+        ],
+        "mounted": false,
+        "flying": false,
+        "air": 300
+      },
+      "returnToHelm": {
+        "position": {
+          "x": -41.66055818593226,
+          "y": 76.80051801806977,
+          "z": -4.063850618123613
+        },
+        "velocity": {
+          "x": -1.135430976034968,
+          "y": 0.00024101791495922956,
+          "z": -2.02055828067067
+        },
+        "yaw": 29.334516741985848,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          -44.0199059844017,
+          75.75502755783964,
+          -6.152963548898697
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "stopped": {
+        "position": {
+          "x": -45.68827345908888,
+          "y": 72.0327468422068,
+          "z": -10.923691643377426
+        },
+        "velocity": {
+          "x": -0.1412544156266904,
+          "y": 3.820046572400315e-05,
+          "z": -0.24835348386460512
+        },
+        "yaw": 29.656931354051984,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          -48.0962545722723,
+          70.97586007548966,
+          -13.084780357778072
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      }
+    },
+    "takeoff": {
+      "position": {
+        "x": -37.47677449109919,
+        "y": 75.56730998649209,
+        "z": 5.476564638556145
+      },
+      "velocity": {
+        "x": -2.0564243641274516e-06,
+        "y": 2.4270095374276934,
+        "z": 2.076077976198576e-06
+      },
+      "yaw": 1.164627275258943e-10,
+      "cruise": false,
+      "anchor": 0,
+      "playerPos": [
+        -38.49999891221523,
+        74.51041200245322,
+        2.499998902902007
+      ],
+      "mounted": true,
+      "flying": false,
+      "air": 300
+    },
+    "landed": {
+      "position": {
+        "x": -45.47737890481857,
+        "y": 72.03192775703407,
+        "z": -10.551805536441789
+      },
+      "velocity": {
+        "x": -0.003298566599596598,
+        "y": 0.001707772850068068,
+        "z": -0.007559936715040295
+      },
+      "yaw": 29.654654341622,
+      "cruise": false,
+      "anchor": 0,
+      "playerPos": [
+        -47.83930692449212,
+        70.97502420276737,
+        -12.632242038846016
+      ],
+      "mounted": true,
+      "flying": false,
+      "air": 300
+    },
+    "barrelMenu": true,
+    "storedCargo": "-28657665, 126, 12290050 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+    "dock": {
+      "yBefore": 72.03273599274603,
+      "yawBefore": -0.20286191803794734,
+      "coreShipyard": [
+        -28657664,
+        126,
+        12290043
+      ],
+      "anchor": 1,
+      "yawAnchored": -0.20292855825348022,
+      "physBodyRemoved": true,
+      "dockCore": [
+        -47,
+        71,
+        -16
+      ],
+      "dockBarrel": [
+        -48,
+        71,
+        -9
+      ],
+      "storedAfterDock": "-48, 71, -9 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+      "refit": "Changed the block at -47, 71, -9\nChanged the block at -47, 71, -10"
+    },
+    "refitLog": [
+      "[13:03:27] [Server thread/INFO]: Docked boat 9 and verified 195 relocated blocks",
+      "[13:04:06] [Server thread/INFO]: Launched boat 17 with 197 hull blocks and 0 added parts (454315 kg, adapted true)"
+    ],
+    "finalNativeAssetLog": [
+      "[13:13:31] [Server thread/INFO]: Launched boat 22 with 188 hull blocks and 7 added parts (450315 kg, adapted true)"
+    ],
+    "refitProcedure": "The aircraft was aligned and anchored with original controls. Removed only the pad below the restored hull to reopen assembly clearance.",
+    "air-refit-audit": {
+      "phase": "air-refit-audit",
+      "shipId": 17,
+      "gold": "-28637185, 126, 12290050 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+      "skin": "Test passed",
+      "furnishing": "Test passed",
+      "furnishingStairs": "Test passed",
+      "newGlass": "Test passed",
+      "newPartition": "Test passed"
+    },
+    "air-final-asset": {
+      "phase": "air-final-asset",
+      "shipId": 22,
+      "gold": "-28628993, 126, 12290050 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+      "skin": "Test passed",
+      "furnishing": "Test passed"
+    }
+  },
+  "boat": {
+    "templateBlocks": 176,
+    "drivingFixtureBlocks": 178,
+    "initialParts": 9,
+    "driving": {
+      "mounted": {
+        "position": {
+          "x": -14.48467140108587,
+          "y": 71.2792454344963,
+          "z": 5.961497275577257
+        },
+        "velocity": {
+          "x": 0.00038300036848681884,
+          "y": -0.556519039662362,
+          "z": 4.9599616147588677e-05
+        },
+        "yaw": -0.0008582375674283868,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          -14.502853587269783,
+          70.69136204698589,
+          3.4971303828060627
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "forward": {
+        "position": {
+          "x": -14.484753352871357,
+          "y": 71.0933045491983,
+          "z": 4.594017907909472
+        },
+        "velocity": {
+          "x": -0.0002162804698002674,
+          "y": 0.023273432231007973,
+          "z": -0.9762872105913091
+        },
+        "yaw": -0.0015292759562214884,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          -14.505339335650206,
+          70.50227085675579,
+          2.1304235737770796
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "turn": {
+        "position": {
+          "x": -14.484971350676014,
+          "y": 71.12656527772342,
+          "z": 4.195757537005026
+        },
+        "velocity": {
+          "x": -0.003193757115838025,
+          "y": 0.10152362035000806,
+          "z": -1.099875223614788
+        },
+        "yaw": 1.65278042486818,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          -14.565137356519699,
+          70.53424772428116,
+          1.7336903233081102
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "cruise": {
+        "position": {
+          "x": -14.55941973443244,
+          "y": 71.10905176447453,
+          "z": 3.0263381691927336
+        },
+        "velocity": {
+          "x": -0.19557357616690751,
+          "y": -0.015398894311147162,
+          "z": -1.344705277997349
+        },
+        "yaw": 16.153504345915906,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          -15.260872725397348,
+          70.51735521034425,
+          0.6647919528186321
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "offSeat": {
+        "position": {
+          "x": -14.726132397760292,
+          "y": 71.13023616995262,
+          "z": 2.1906048575793564
+        },
+        "velocity": {
+          "x": -0.2994190106711869,
+          "y": 0.02634710593270029,
+          "z": -1.2016762243618473
+        },
+        "yaw": 17.952371541097875,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          -15.514112200587988,
+          70.56680735578993,
+          -0.18259676918387413
+        ],
+        "mounted": false,
+        "flying": false,
+        "air": 300
+      },
+      "walkedInside": {
+        "position": {
+          "x": -15.420666376406844,
+          "y": 71.12175265079267,
+          "z": -0.08816744693141013
+        },
+        "velocity": {
+          "x": -0.381427974427595,
+          "y": -0.013253683351877045,
+          "z": -1.1790312318231078
+        },
+        "yaw": 17.95260885840466,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          -13.969181157648563,
+          70.53341498685768,
+          4.455167822539806
+        ],
+        "mounted": false,
+        "flying": false,
+        "air": 300
+      },
+      "returnToHelm": {
+        "position": {
+          "x": -17.140184588667296,
+          "y": 71.12295519703437,
+          "z": -5.344383040420273
+        },
+        "velocity": {
+          "x": -0.6337814157902244,
+          "y": 0.0011006096258370235,
+          "z": -1.91639955103895
+        },
+        "yaw": 17.952856885705447,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          -17.919136598706245,
+          70.53169585522846,
+          -7.68162240087986
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "stopped": {
+        "position": {
+          "x": -18.332395842444395,
+          "y": 71.12240886139934,
+          "z": -8.897408609913336
+        },
+        "velocity": {
+          "x": -0.4231409130028397,
+          "y": -0.0007013137633293809,
+          "z": -1.2577331825220028
+        },
+        "yaw": 17.953013154825364,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          -19.111388571560383,
+          70.53119919623714,
+          -11.23464696481824
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      }
+    },
+    "barrelMenu": true,
+    "storedCargo": "-28661762, 128, 12290051 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+    "afterLeavingHelmToReturnDistance": 7.912,
+    "dock": {
+      "yBefore": 71.12293860805866,
+      "yawBefore": -0.05817115039352924,
+      "coreShipyard": [
+        -28661760,
+        128,
+        12290042
+      ],
+      "anchor": 1,
+      "yawAnchored": -0.05861028220082001,
+      "physBodyRemoved": true,
+      "dockCore": [
+        -20,
+        71,
+        -16
+      ],
+      "dockBarrel": [
+        -22,
+        71,
+        -7
+      ],
+      "storedAfterDock": "-22, 71, -7 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+      "refit": "Changed the block at -21, 71, -7\nChanged the block at -21, 71, -8",
+      "refitShipId": 6,
+      "storedAfterRefit": "-28657666, 128, 12290051 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+      "refitGlass": "Test passed",
+      "refitTerracotta": "Test passed"
+    },
+    "refitLog": [
+      "[13:08:42] [Server thread/INFO]: Docked boat 5 and verified 187 relocated blocks",
+      "[13:08:44] [Server thread/INFO]: Launched boat 6 with 188 hull blocks and 0 added parts (182315 kg, adapted true)"
+    ]
+  },
+  "submarine": {
+    "templateBlocks": 165,
+    "drivingFixtureBlocks": 169,
+    "initialParts": 9,
+    "driving": {
+      "mounted": {
+        "position": {
+          "x": 27.47,
+          "y": 71.94930689181874,
+          "z": 17.330000000239025
+        },
+        "velocity": {
+          "x": 0.0,
+          "y": -0.03215461954937382,
+          "z": 6.821210263296962e-10
+        },
+        "yaw": -1.430260951102665e-14,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          26.500407457351685,
+          70.97932126725217,
+          15.4960579816252
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      },
+      "forward": {
+        "position": {
+          "x": 27.470002136030704,
+          "y": 68.45802893306929,
+          "z": 16.918824160279126
+        },
+        "velocity": {
+          "x": 1.0453504728502594e-08,
+          "y": -0.0007139951605950046,
+          "z": -0.5656215172223256
+        },
+        "yaw": 7.217950432190868e-06,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          26.500411096960306,
+          67.48802335614408,
+          15.084891898557544
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 232
+      },
+      "turn": {
+        "position": {
+          "x": 27.45871988449075,
+          "y": 68.45765730983666,
+          "z": 16.313086800597713
+        },
+        "velocity": {
+          "x": -0.06479619778332335,
+          "y": -0.0011444957749517926,
+          "z": -0.8722068436540554
+        },
+        "yaw": 11.965130665010772,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          26.18258687853813,
+          67.43542698095553,
+          14.709698248654604
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 214
+      },
+      "cruise": {
+        "position": {
+          "x": 27.2580455450595,
+          "y": 68.45543717004227,
+          "z": 15.390307458877338
+        },
+        "velocity": {
+          "x": -0.37778654427711444,
+          "y": -0.0020677782003986067,
+          "z": -1.0922157785387299
+        },
+        "yaw": 25.600321900889625,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          25.607310637831688,
+          67.46789592708228,
+          14.147664435207844
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 196
+      },
+      "offSeat": {
+        "position": {
+          "x": 26.9630818707275,
+          "y": 68.4545559761557,
+          "z": 14.66108273748744
+        },
+        "velocity": {
+          "x": -0.43432125559803586,
+          "y": -0.0006563555587035808,
+          "z": -0.9633479016699199
+        },
+        "yaw": 26.296943466230488,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          25.265133131295443,
+          67.50428737152833,
+          13.400992579758167
+        ],
+        "mounted": false,
+        "flying": false,
+        "air": 182
+      },
+      "walkedInside": {
+        "position": {
+          "x": 26.2729686941948,
+          "y": 68.45425291203482,
+          "z": 13.229682401002046
+        },
+        "velocity": {
+          "x": -0.48397243421618447,
+          "y": -2.5290523808507714e-05,
+          "z": -0.9819492899673322
+        },
+        "yaw": 26.297010925391216,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          25.535278666764498,
+          67.50392090337118,
+          13.914859816432
+        ],
+        "mounted": false,
+        "flying": false,
+        "air": 151
+      },
+      "returnToHelm": {
+        "position": {
+          "x": 24.309678040527977,
+          "y": 68.45426106604573,
+          "z": 9.274840255382808
+        },
+        "velocity": {
+          "x": -0.7907110731167677,
+          "y": 2.5665724479040364e-05,
+          "z": -1.5740994860486524
+        },
+        "yaw": 26.297094848717308,
+        "cruise": true,
+        "anchor": 0,
+        "playerPos": [
+          22.636179145425558,
+          67.47517639875878,
+          8.056185342371464
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 83
+      },
+      "stopped": {
+        "position": {
+          "x": 21.458388121568365,
+          "y": 71.45183299872241,
+          "z": 3.670196832642501
+        },
+        "velocity": {
+          "x": -0.1712331027476921,
+          "y": 0.020027170177172593,
+          "z": -0.34199296820816016
+        },
+        "yaw": 26.296874161433788,
+        "cruise": false,
+        "anchor": 0,
+        "playerPos": [
+          19.784962318837643,
+          70.4724629332195,
+          2.4516708813607693
+        ],
+        "mounted": true,
+        "flying": false,
+        "air": 300
+      }
+    },
+    "dive": {
+      "position": {
+        "x": 27.470000606357676,
+        "y": 69.14404861881304,
+        "z": 17.33000334052517
+      },
+      "velocity": {
+        "x": 1.0709428011068667e-06,
+        "y": -1.6921650674987634,
+        "z": 5.887207521482196e-06
+      },
+      "yaw": -3.6983009732672383e-10,
+      "cruise": false,
+      "anchor": 0,
+      "playerPos": [
+        26.500409547239542,
+        68.17404613123229,
+        15.496069455519319
+      ],
+      "mounted": true,
+      "flying": false,
+      "air": 295
+    },
+    "depthHold": {
+      "position": {
+        "x": 27.470001744030554,
+        "y": 68.49376247369212,
+        "z": 17.33000960866987
+      },
+      "velocity": {
+        "x": 5.644935185955546e-07,
+        "y": -0.09024082200426164,
+        "z": 3.1239906661539862e-06
+      },
+      "yaw": -5.089182668599996e-10,
+      "cruise": false,
+      "anchor": 0,
+      "playerPos": [
+        26.500410955399275,
+        67.52375697412447,
+        15.496077176183462
+      ],
+      "mounted": true,
+      "flying": false,
+      "air": 272
+    },
+    "surfaced": {
+      "position": {
+        "x": 21.899201957238283,
+        "y": 71.02360017552196,
+        "z": 4.542741011310851
+      },
+      "velocity": {
+        "x": -0.3350901006484719,
+        "y": 0.8897612929274602,
+        "z": -0.6603566598393229
+      },
+      "yaw": 26.296849739435455,
+      "cruise": false,
+      "anchor": 0,
+      "playerPos": [
+        20.225771628320217,
+        70.04425138438819,
+        3.3242041803896427
+      ],
+      "mounted": true,
+      "flying": false,
+      "air": 215
+    },
+    "barrelMenu": true,
+    "storedCargo": "-28669953, 128, 12290050 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+    "dock": {
+      "yBefore": 71.46115106410028,
+      "yawBefore": -0.09749479820617037,
+      "coreShipyard": [
+        -28669954,
+        128,
+        12290043
+      ],
+      "anchor": 1,
+      "yawAnchored": -0.09750372001256742,
+      "physBodyRemoved": true,
+      "dockCore": [
+        19,
+        71,
+        -1
+      ],
+      "dockBarrel": [
+        20,
+        71,
+        6
+      ],
+      "storedAfterDock": "20, 71, 6 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+      "refit": "Changed the block at 21, 71, 6\nChanged the block at 21, 71, 5",
+      "refitShipId": 4,
+      "storedAfterRefit": "-28665857, 128, 12290050 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+      "refitGlass": "Test passed",
+      "refitTerracotta": "Test passed"
+    },
+    "refitLog": [
+      "[13:07:42] [Server thread/INFO]: Docked boat 3 and verified 178 relocated blocks",
+      "[13:07:44] [Server thread/INFO]: Launched boat 4 with 180 hull blocks and 0 added parts (361315 kg, adapted true)"
+    ],
+    "standardOxygen": "Survival player inside closed hull, no water breathing. Air fell to 83 ticks on return to the helm; returned to 300 ticks on surfacing.",
+    "experimentalConnectivity": {
+      "server": "enableConnectivity=true, enableWorldConnectivity=false, enablePocketBuoyancy=false",
+      "client": "enableClientConnectivity=true",
+      "dismountFixture": {
+        "shipyard": {
+          "ship_helm": [
+            -28665857,
+            128,
+            12290044
+          ],
+          "barrel": [
+            -28665857,
+            128,
+            12290050
+          ],
+          "engine": [
+            -28665856,
+            128,
+            12290043
+          ]
+        },
+        "sealedStart": {
+          "air": 300,
+          "health": "20.0f",
+          "player": [
+            20.500077456235886,
+            65.45936930204738,
+            1.4995734170079231
+          ],
+          "ship": {
+            "x": 21.470003510959124,
+            "y": 66.55930292539205,
+            "z": 3.3630160506522415
+          },
+          "aabb": {
+            "minX": 19.00006813928485,
+            "minY": 63.619163860888705,
+            "minZ": -2.0004689265042543,
+            "maxX": 24.00008301436901,
+            "maxY": 68.61932740356704,
+            "maxZ": 8.99959865026176
+          },
+          "flying": false
+        },
+        "afterLeavingHelm": {
+          "air": 300,
+          "health": "20.0f",
+          "player": [
+            20.500070735812187,
+            68.51632014242145,
+            1.2195548247545958
+          ],
+          "ship": {
+            "x": 21.470005932010565,
+            "y": 65.97887742411622,
+            "z": 2.765759114273802
+          },
+          "aabb": {
+            "minX": 19.000069245696068,
+            "minY": 63.03873995933773,
+            "minZ": -2.5977255646139383,
+            "maxX": 24.000086937099695,
+            "maxY": 68.03890021076697,
+            "maxZ": 8.402341080829501
+          },
+          "flying": false
+        },
+        "afterWalking": {
+          "air": 276,
+          "health": "20.0f",
+          "player": [
+            20.500070180743933,
+            68.03258854776612,
+            1.7238377891480923
+          ],
+          "ship": {
+            "x": 21.470005750485733,
+            "y": 65.97267250549137,
+            "z": 1.56262344223679
+          },
+          "aabb": {
+            "minX": 19.000067602843046,
+            "minY": 63.03253164061175,
+            "minZ": -3.8008633125573397,
+            "maxX": 24.00008826330304,
+            "maxY": 68.03269886803713,
+            "maxZ": 7.199208039790392
+          },
+          "flying": false
+        },
+        "barrelMenu": false,
+        "sealed10Seconds": {
+          "air": 133,
+          "health": "20.0f",
+          "player": [
+            20.50003707036376,
+            68.0322736296705,
+            -10.574010293930769
+          ],
+          "ship": {
+            "x": 21.469970137263974,
+            "y": 65.97231648413202,
+            "z": -10.942805422292194
+          },
+          "aabb": {
+            "minX": 19.00000312179327,
+            "minY": 63.0320856226333,
+            "minZ": -16.306341921910644,
+            "maxX": 24.000082347542048,
+            "maxY": 68.03243747949716,
+            "maxZ": -5.306156324222684
+          },
+          "flying": false
+        },
+        "sealed20Seconds": {
+          "air": -7,
+          "health": "16.333334f",
+          "player": [
+            20.49980914592743,
+            68.03189922019317,
+            -30.960204815492034
+          ],
+          "ship": {
+            "x": 21.469735824291604,
+            "y": 65.9719250543643,
+            "z": -31.393497095392718
+          },
+          "aabb": {
+            "minX": 18.999714121222496,
+            "minY": 63.03152346735112,
+            "minZ": -36.757127936929464,
+            "maxX": 23.999904308468103,
+            "maxY": 68.03222557138133,
+            "maxZ": -25.756725657731295
+          },
+          "flying": false
+        },
+        "earlyEnd": "Oxygen dropped under the sealed condition",
+        "outsideWaterControl": {
+          "air": -14,
+          "health": "9.333335f",
+          "player": [
+            26.9999,
+            63.52498417763244,
+            -31.89957069467727
+          ],
+          "ship": {
+            "x": 21.469554758165874,
+            "y": 65.97166101187537,
+            "z": -40.548739469979466
+          },
+          "aabb": {
+            "minX": 18.999507930129766,
+            "minY": 63.031180965232124,
+            "minZ": -45.912413662299514,
+            "maxX": 23.999749090522528,
+            "maxY": 68.0320440312887,
+            "maxZ": -34.91191181540489
+          },
+          "flying": false
+        }
+      },
+      "sealedOxygenAndBreach": {
+        "shipyard": {
+          "ship_helm": [
+            -28665857,
+            128,
+            12290044
+          ],
+          "barrel": [
+            -28665857,
+            128,
+            12290050
+          ],
+          "engine": [
+            -28665856,
+            128,
+            12290043
+          ]
+        },
+        "sealedStart": {
+          "air": 300,
+          "health": "19.333336f",
+          "player": [
+            20.4969261623919,
+            65.48962161908457,
+            -113.60889630950987
+          ],
+          "ship": {
+            "x": 21.46692378371257,
+            "y": 66.5947860292552,
+            "z": -111.67885358134353
+          },
+          "aabb": {
+            "minX": 18.996804278343916,
+            "minY": 63.65317923815019,
+            "minZ": -117.04318988509476,
+            "maxX": 23.99718776717782,
+            "maxY": 68.65619982045791,
+            "maxZ": -106.04167255945504
+          },
+          "flying": false
+        },
+        "afterLeavingHelm": {
+          "air": 300,
+          "health": "19.333336f",
+          "player": [
+            20.49706083908677,
+            68.23089675437541,
+            -106.77851330116391
+          ],
+          "ship": {
+            "x": 21.466875079712857,
+            "y": 65.98621225642836,
+            "z": -113.04984262832883
+          },
+          "aabb": {
+            "minX": 18.996748559176922,
+            "minY": 63.04456603711196,
+            "minZ": -118.41420223936439,
+            "maxX": 23.99714622274041,
+            "maxY": 68.04766357994231,
+            "maxZ": -107.41264445148408
+          },
+          "flying": false
+        },
+        "testStaging": "Dismount moved the Pilot onto the roof. Re-entered at a measured internal standing position for the oxygen test.",
+        "insideAfterStaging": {
+          "air": 300,
+          "health": "19.333336f",
+          "player": [
+            20.496879693120718,
+            65.04141205426868,
+            -114.44862144254148
+          ],
+          "ship": {
+            "x": 21.46685310507359,
+            "y": 65.98149460900905,
+            "z": -113.70777964168138
+          },
+          "aabb": {
+            "minX": 18.99672558158636,
+            "minY": 63.039850084748196,
+            "minZ": -119.07213877514005,
+            "maxX": 23.997125275433064,
+            "maxY": 68.04294432108873,
+            "maxZ": -108.07058168016374
+          },
+          "flying": false
+        },
+        "afterWalking": {
+          "air": 300,
+          "health": "19.333336f",
+          "player": [
+            20.496824383735657,
+            65.04040618757563,
+            -114.49324185587466
+          ],
+          "ship": {
+            "x": 21.46679678966296,
+            "y": 65.98063867401187,
+            "z": -115.37997874524014
+          },
+          "aabb": {
+            "minX": 18.996666084975004,
+            "minY": 63.039002980357964,
+            "minZ": -120.744334558025,
+            "maxX": 23.997072208672762,
+            "maxY": 68.0420799878384,
+            "maxZ": -109.74278272129595
+          },
+          "flying": false
+        },
+        "barrelMenu": true,
+        "sealed10Seconds": {
+          "air": 300,
+          "health": "19.333336f",
+          "player": [
+            20.496384035795927,
+            65.04176415596066,
+            -126.20188040472567
+          ],
+          "ship": {
+            "x": 21.466353879297614,
+            "y": 65.98202085377363,
+            "z": -127.2416310878129
+          },
+          "aabb": {
+            "minX": 18.996190778911114,
+            "minY": 63.04047795378801,
+            "minZ": -132.60595162399113,
+            "maxX": 23.99666252732277,
+            "maxY": 68.04337391650779,
+            "maxZ": -121.60445586591959
+          },
+          "flying": false
+        },
+        "sealed20Seconds": {
+          "air": 300,
+          "health": "19.333336f",
+          "player": [
+            20.49544246122241,
+            65.04389999106161,
+            -146.7060708720237
+          ],
+          "ship": {
+            "x": 21.46540398565525,
+            "y": 65.984119960368,
+            "z": -147.75562042142786
+          },
+          "aabb": {
+            "minX": 18.995178155601025,
+            "minY": 63.042756782786,
+            "minZ": -153.11987261474133,
+            "maxX": 23.99577695131302,
+            "maxY": 68.04530209960876,
+            "maxZ": -142.1184855159372
+          },
+          "flying": false
+        },
+        "sealed30Seconds": {
+          "air": 300,
+          "health": "19.333336f",
+          "player": [
+            20.494223300367594,
+            65.04578650921508,
+            -167.81925201043487
+          ],
+          "ship": {
+            "x": 21.464175294534897,
+            "y": 65.98596755798887,
+            "z": -168.885770742385
+          },
+          "aabb": {
+            "minX": 18.993882901966572,
+            "minY": 63.04479516010633,
+            "minZ": -174.24995036795735,
+            "maxX": 23.994616508483887,
+            "maxY": 68.04696825860151,
+            "maxZ": -163.24867864698172
+          },
+          "flying": false
+        },
+        "sealed45Seconds": {
+          "air": 300,
+          "health": "19.333336f",
+          "player": [
+            20.492031689733267,
+            60.73172612383905,
+            -197.95129904523492
+          ],
+          "ship": {
+            "x": 21.461959133777935,
+            "y": 62.19173992340633,
+            "z": -199.12272736639838
+          },
+          "aabb": {
+            "minX": 18.9915815256536,
+            "minY": 59.25082945745794,
+            "minZ": -204.48681345582008,
+            "maxX": 23.992490991950035,
+            "maxY": 64.25249131051692,
+            "maxZ": -193.48568930849433
+          },
+          "flying": false
+        },
+        "sealed60Seconds": {
+          "air": 300,
+          "health": "19.333336f",
+          "player": [
+            20.49604832008481,
+            51.55442641489208,
+            -197.78736953437328
+          ],
+          "ship": {
+            "x": 21.463311125934304,
+            "y": 52.59507653864836,
+            "z": -198.8380539807363
+          },
+          "aabb": {
+            "minX": 18.976763613522053,
+            "minY": 48.97858311329037,
+            "minZ": -204.53204889968038,
+            "maxX": 24.010429929941893,
+            "maxY": 55.30437625525519,
+            "maxZ": -192.98240509070456
+          },
+          "flying": false
+        },
+        "breach": "Changed the block at -28665857, 130, 12290049\nChanged the block at -28665857, 130, 12290048\nTest passed\nTest passed",
+        "breach5Seconds": {
+          "air": 300,
+          "health": "19.333336f",
+          "player": [
+            20.496049147099257,
+            51.55442912550643,
+            -197.78736987896264
+          ],
+          "ship": {
+            "x": 21.475477789530764,
+            "y": 52.57820174099903,
+            "z": -198.86170598522187
+          },
+          "aabb": {
+            "minX": 18.97676406800747,
+            "minY": 48.97858307301067,
+            "minZ": -204.53204906918108,
+            "maxX": 24.010435711592436,
+            "maxY": 55.30437775235623,
+            "maxZ": -192.98240734636784
+          },
+          "flying": false
+        },
+        "breach10Seconds": {
+          "air": 300,
+          "health": "19.333336f",
+          "player": [
+            20.496047649532557,
+            51.554429050767794,
+            -197.78736923262477
+          ],
+          "ship": {
+            "x": 21.475477790642763,
+            "y": 52.57820174099903,
+            "z": -198.8617059918049
+          },
+          "aabb": {
+            "minX": 18.97676407173276,
+            "minY": 48.97858307301067,
+            "minZ": -204.53204907476902,
+            "maxX": 24.010435715317726,
+            "maxY": 55.3043777521234,
+            "maxZ": -192.98240735381842
+          },
+          "flying": false
+        },
+        "breach20Seconds": {
+          "air": 300,
+          "health": "19.333336f",
+          "player": [
+            20.496044166386127,
+            51.55442889966071,
+            -197.78736796230078
+          ],
+          "ship": {
+            "x": 21.47547779281347,
+            "y": 52.57820174099903,
+            "z": -198.8617060046555
+          },
+          "aabb": {
+            "minX": 18.97676407173276,
+            "minY": 48.97858307301067,
+            "minZ": -204.53204908780754,
+            "maxX": 24.010435719043016,
+            "maxY": 55.30437775235623,
+            "maxZ": -192.9824073649943
+          },
+          "flying": false
+        },
+        "outsideWaterControl": {
+          "air": 239,
+          "health": "19.333336f",
+          "player": [
+            27.0104,
+            50.0,
+            -197.7874
+          ],
+          "ship": {
+            "x": 21.47547779374073,
+            "y": 52.57820174099903,
+            "z": -198.86170601014487
+          },
+          "aabb": {
+            "minX": 18.97676407173276,
+            "minY": 48.97858307301067,
+            "minZ": -204.53204909525812,
+            "maxX": 24.010435719043016,
+            "maxY": 55.30437775235623,
+            "maxZ": -192.98240737244487
+          },
+          "flying": false
+        }
+      }
+    }
+  },
+  "liquidFixture": {
+    "generatedDepth": "20 blocks of source water in a vanilla flat world using deep_ocean biome, blocks y=50 to y=69.",
+    "failedCommandBuiltPool": "With earlier hulls in a command-built 11-deep pool, real Eureka input and engine output coincided with negligible ahead speed. The submarine settled on the bottom and did not surface in that run. Native-world tests of both types succeeded with the same dependency/config versions."
+  },
+  "numen": "Current branch task and existing blueprint/construction interface checked. Template origin and protected space documented. No Numen model relay credential was configured in this session. Fixture customization is script-driven.",
+  "build": "Standard Gradle dependency resolution failed at Fabric Loom 1.10.5 in this environment. Compiled the new command against remapped official 1.20.1/Fabric/VS APIs, remapped it to intermediary and packaged with built-in NBT and language files; confirmed old classes unchanged. The resulting candidate was loaded and tested in actual Fabric client and dedicated server."
+}
