@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-30",
+  "templateCommit": "2ac63fbe22ab0c47de688a8d069b6cb37837b7a3",
+  "numenReferenceCommit": "1e69a4bb61e6c412bdf374d0640aa3ebbb7b513f",
+  "assemblerSha256": "706f61664684e3efc297f6f41817bd78d03cf8a6cbdf495699df860993ce6dd4",
+  "engineeringSha256": "6a18ff7547eb44886b687df21692218f8a2acf692e05e0d5f6ef9572100a09a2",
+  "trials": [
+    {
+      "vehicle": "rv",
+      "model": "deepseek-flash",
+      "input": "Native template, ground and permitted region, required functions, template scan, existing Numen skills and mechanical clearances",
+      "modelAndConstructionSeconds": 240.1,
+      "requests": 25,
+      "usage": {
+        "total": 671153,
+        "cached": 607872,
+        "output": 11099
+      },
+      "modelEdits": 0,
+      "manualDesignInterventions": 0,
+      "firstSubmittedBlueprintCells": 210,
+      "outcome": "Model generated a 210-cell draft. The first construction check rejected unsupported material minecraft:polished_blackstone. No edits survived to the saved deadline. No model-decorated assembly or screenshot in this attempt."
+    }
+  ]
+}
