@@ -187,6 +187,251 @@
         "returned": true,
         "cruiseDisabled": true
       }
+    },
+    {
+      "vehicle": "aircraft",
+      "model": "deepseek-flash",
+      "mode": "Initial slot-compiled transfer",
+      "requests": 5,
+      "modelSeconds": 32.839,
+      "usage": {
+        "total": 14308,
+        "cached": 8960,
+        "output": 2205
+      },
+      "modelEdits": 0,
+      "manualDesignInterventions": 0,
+      "manualPromptInterventions": 0,
+      "outcome": "No exterior slots were generated because the template height was taken from the tail fin. Five drafts rejected without live writes. The corrected fixture projected the supported outer roof columns and reserved the central balloon strip."
+    },
+    {
+      "vehicle": "boat",
+      "mode": "Model-authored Lua and existing Numen construction",
+      "model": "deepseek-flash",
+      "modelEdits": 50,
+      "modelAndConstructionSeconds": 14.8,
+      "requests": 2,
+      "modelSeconds": 13.653,
+      "usage": {
+        "total": 7640,
+        "cached": 3200,
+        "output": 1925
+      },
+      "manualDesignInterventions": 0,
+      "manualPromptInterventions": 0,
+      "rejectedDrafts": 1,
+      "batches": 1,
+      "blueprintSha256": "01543fb86d7abce21015a8baabfde2fefba59e9f8fac5fcc26fa76b486e4976e",
+      "materials": {
+        "minecraft:barrel": 4,
+        "minecraft:spruce_stairs": 2,
+        "minecraft:stripped_spruce_log": 2,
+        "minecraft:spruce_planks": 25,
+        "minecraft:oak_stairs": 4,
+        "minecraft:glass": 8,
+        "minecraft:stone_bricks": 3,
+        "minecraft:oak_planks": 2
+      },
+      "outcome": "All 50 edits applied. The first client click missed the core due to initial standing position. A retry from above reached core preview and native launch. On naturally generated water, real input drove, steered, left a cruising helm, walked the cabin, opened a barrel, withdrew gold into the player inventory and returned to the helm. The initial target block readback did not identify the same container as the menu. The cruise toggle was turned off, and the vessel still coasted at the last sample.",
+      "client": {
+        "storageUi": true,
+        "barrelDuringCruise": "-28669955, 127, 12290050 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "withdrawnOnClient": "Pilot has the following entity data: [{Slot: 8b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "barrelAfterWithdraw": "-28669955, 127, 12290050 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "barrelAfterDeposit": "-28669955, 127, 12290050 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "finalCargo": "-28669955, 127, 12290050 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "cruiseOnAfterDismount": true,
+        "dismountPlayerHeight": 70.59092968719779,
+        "dismountVehicleCenterHeight": 71.25005340117411,
+        "steeredDegrees": 2.223,
+        "walkingPosition": [
+          0.2848176045015253,
+          70.51259504155867,
+          -6.897096314881453
+        ],
+        "returned": true,
+        "cruiseDisabled": true
+      },
+      "horizontalForwardSpeed": 2.236,
+      "cruiseOffSeatThroughReturnDistance": 17.894,
+      "postStopHorizontalSpeed": 2.394,
+      "vehicleName": "浪居号",
+      "autoAssembly": {
+        "hull": 226,
+        "parts": 9
+      },
+      "clientRetest": {
+        "storageUi": true,
+        "barrelDuringCruise": "-28669954, 127, 12290051 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "withdrawnOnClient": "Pilot has the following entity data: [{Slot: 8b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "barrelAfterWithdraw": "-28669954, 127, 12290051 has the following block data: []",
+        "barrelAfterDeposit": "-28669954, 127, 12290051 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "finalCargo": "-28669954, 127, 12290051 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "openedBarrel": [
+          -28669954,
+          127,
+          12290051
+        ],
+        "cruiseOnAfterDismount": true,
+        "dismountPlayerHeight": 70.57117789730546,
+        "dismountVehicleCenterHeight": 71.2285740558234,
+        "steeredDegrees": 2.828,
+        "walkingPosition": [
+          1.4195433883794444,
+          70.51145655098006,
+          18.511527013497634
+        ],
+        "returned": true,
+        "cruiseDisabled": true,
+        "transferredGold": true,
+        "depositedSevenGold": true,
+        "openedBarrelTemplatePosition": "-2,71,4",
+        "openedModelAddedBarrel": false
+      }
+    },
+    {
+      "vehicle": "aircraft",
+      "mode": "Model-authored Lua and existing Numen construction",
+      "model": "deepseek-flash",
+      "modelEdits": 37,
+      "modelAndConstructionSeconds": 7.7,
+      "requests": 1,
+      "modelSeconds": 6.86,
+      "usage": {
+        "total": 2783,
+        "cached": 640,
+        "output": 672
+      },
+      "manualDesignInterventions": 0,
+      "manualPromptInterventions": 1,
+      "rejectedDrafts": 0,
+      "batches": 1,
+      "blueprintSha256": "7f6d89251c0d7f5603b41ca6ff6bfb00b06705d4738e532ce102cecff8c90704",
+      "materials": {
+        "minecraft:oak_stairs": 3,
+        "minecraft:spruce_planks": 12,
+        "minecraft:spruce_stairs": 10,
+        "minecraft:barrel": 5,
+        "minecraft:stripped_spruce_log": 2,
+        "minecraft:glass": 4,
+        "minecraft:stone_bricks": 1
+      },
+      "outcome": "All 37 edits applied. Native launch, takeoff, airborne steering, cruise, dismount, cabin walking, return and landing verified. The first reported storage interface displayed the engine inventory, so the initial storage attempt is excluded.",
+      "client": {
+        "storageUi": false,
+        "cruiseOnAfterDismount": true,
+        "dismountPlayerHeight": -51.95764593529748,
+        "dismountVehicleCenterHeight": -50.858228631614764,
+        "steeredDegrees": 8.466,
+        "takeoffHeightChange": 4.039,
+        "cruiseHeightChange": 5.033,
+        "walkingPosition": [
+          -3.2567925229668617,
+          -51.956583648803644,
+          -9.100052680820227
+        ],
+        "returned": true,
+        "landedCenterY": -57.890483465770394,
+        "landingVerticalSpeed": 0.04582596121451843,
+        "cruiseDisabled": true,
+        "initialStorageHitEngine": true
+      },
+      "horizontalForwardSpeed": 1.278,
+      "cruiseOffSeatThroughReturnDistance": 20.669,
+      "postStopHorizontalSpeed": 0.392,
+      "vehicleName": "云鲸号",
+      "autoAssembly": {
+        "hull": 223,
+        "parts": 7
+      },
+      "clientRetest": {
+        "storageUi": true,
+        "barrelDuringCruise": "-28669951, 126, 12290047 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "withdrawnOnClient": "Pilot has the following entity data: [{Slot: 8b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "barrelAfterWithdraw": "-28669951, 126, 12290047 has the following block data: []",
+        "barrelAfterDeposit": "-28669951, 126, 12290047 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "finalCargo": "-28669951, 126, 12290047 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "openedBarrel": [
+          -28669951,
+          126,
+          12290047
+        ],
+        "cruiseOnAfterDismount": true,
+        "dismountPlayerHeight": -53.768695210514124,
+        "dismountVehicleCenterHeight": -52.66975030824614,
+        "steeredDegrees": 8.435,
+        "takeoffHeightChange": 4.015,
+        "cruiseHeightChange": 5.198,
+        "walkingPosition": [
+          -0.6791772552411398,
+          -53.77406618121191,
+          17.06132179688233
+        ],
+        "returned": true,
+        "landedCenterY": -57.891953470345605,
+        "landingVerticalSpeed": 0.0008733331071653084,
+        "cruiseDisabled": true,
+        "transferredGold": true,
+        "depositedSevenGold": true,
+        "openedBarrelTemplatePosition": "1,-57,0",
+        "openedModelAddedBarrel": true
+      }
+    },
+    {
+      "vehicle": "submarine",
+      "mode": "Model-authored Lua and existing Numen construction",
+      "model": "deepseek-flash",
+      "modelEdits": 49,
+      "modelAndConstructionSeconds": 15,
+      "requests": 2,
+      "modelSeconds": 13.822,
+      "usage": {
+        "total": 7543,
+        "cached": 3072,
+        "output": 2120
+      },
+      "manualDesignInterventions": 0,
+      "manualPromptInterventions": 0,
+      "rejectedDrafts": 1,
+      "batches": 1,
+      "blueprintSha256": "e2ca6be9fc403e22d277f5619140153e5a266a4708e4e3b378ab9c21adfe4174",
+      "materials": {
+        "minecraft:stripped_spruce_log": 22,
+        "minecraft:oak_stairs": 24,
+        "minecraft:barrel": 1,
+        "minecraft:spruce_planks": 2
+      },
+      "outcome": "All 49 edits applied. Native launch, dive, forward input, turning, and dive cruise worked in naturally generated deep water. Dismount snapped the player onto the roof. Underwater cabin walking, player inventory transfer, reboarding and resurfacing were not verified in this model-decorated run. The later surface retry also failed to mount.",
+      "client": {
+        "storageUi": false,
+        "returnFailed": true,
+        "cruiseOnAfterDismount": true,
+        "dismountPlayerHeight": 71.19972860557027,
+        "dismountVehicleCenterHeight": 68.32879823961214,
+        "steeredDegrees": 9.961,
+        "diveHeightChange": -2.995,
+        "walkingPosition": [
+          1.4558993190716278,
+          70.74669497355227,
+          -0.4137519479704311
+        ]
+      },
+      "horizontalForwardSpeed": 1.172,
+      "vehicleName": "苔原信使号",
+      "autoAssembly": {
+        "hull": 214,
+        "parts": 9
+      },
+      "clientRetest": {
+        "mountFailed": true
+      }
     }
-  ]
+  ],
+  "crossVehicleMedia": "https://chatgpt.com/library?file_id=libfile_57781695513081918c9c2f9079dfbd87&account_id=personal",
+  "knownUsage": {
+    "total": 741713,
+    "output": 27885,
+    "cached": 635008,
+    "excludesNativeProRequestsWithoutSavedUsage": 9
+  }
 }
