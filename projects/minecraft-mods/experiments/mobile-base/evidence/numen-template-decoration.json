@@ -20,6 +20,48 @@
       "manualDesignInterventions": 0,
       "firstSubmittedBlueprintCells": 210,
       "outcome": "Model generated a 210-cell draft. The first construction check rejected unsupported material minecraft:polished_blackstone. No edits survived to the saved deadline. No model-decorated assembly or screenshot in this attempt."
+    },
+    {
+      "vehicle": "rv",
+      "model": "deepseek-v4-pro",
+      "mode": "Numen native online companion",
+      "requests": 9,
+      "deadlineSeconds": 180,
+      "usage": null,
+      "modelEdits": 0,
+      "manualDesignInterventions": 0,
+      "outcome": "Real model returned planning and repeated scans. No construction began. Detailed token breakdown was unavailable after the prior workspace was reset."
+    },
+    {
+      "vehicle": "rv",
+      "model": "deepseek-v4-pro",
+      "mode": "Model-authored Lua via existing Numen blueprint runner",
+      "requests": 1,
+      "modelSeconds": 19.259,
+      "usage": {
+        "total": 2376,
+        "cached": 0,
+        "output": 904
+      },
+      "modelEdits": 0,
+      "manualDesignInterventions": 0,
+      "outcome": "Lua compiler rejected duplicate position -2,-55,-6 before writing."
+    },
+    {
+      "vehicle": "rv",
+      "model": "deepseek-v4-pro",
+      "mode": "Model-authored Lua with compile and occupied-cell feedback",
+      "requests": 4,
+      "modelSeconds": 52.751,
+      "usage": {
+        "total": 13455,
+        "cached": 3200,
+        "output": 3460
+      },
+      "modelEdits": 0,
+      "manualDesignInterventions": 0,
+      "manualPromptInterventions": 1,
+      "outcome": "All four drafts failed preflight. First two had duplicate positions; subsequent drafts attempted to overwrite existing trim and roof. No live construction."
     }
   ]
 }
