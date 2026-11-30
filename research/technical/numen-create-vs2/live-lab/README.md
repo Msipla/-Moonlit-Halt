@@ -4,6 +4,12 @@
 
 [阶段任务书](../TASK.md) · [上一阶段的复现与前置依赖](../REPRODUCE.md) · [固定提交源码索引](../SOURCE-MAP.md) · [依赖与 SHA-256](../dependencies.tsv)
 
+## 0.2.8-dev 游戏内蓝图候选
+
+用原有 `/numen chat` 入口向同伴描述施工意图和边界。工程启用后，Numen 自动加载蓝图 Skill 和 Lua 模块，支持读场、施工、独立读回，以及用已保存蓝图 ID 续建。安装包内的 `INSTALL.md` 列出固定依赖、工区和可选机械净空参数、房车模板及聊天示例。[候选安装包、截图、录像及模型回执](https://chatgpt.com/library?file_id=libfile_f73e0cc40af4819194f2519644af5faa&account_id=personal)
+
+Linux 真实客户端与专用服已完成房车、陌生候车亭和飞行器验收。两辆载具沿用 0.3.5-dev 装配器，通过巡航离席和模型新增木桶交互。Windows 和单人模式仍待实测。[本次任务及实测明细](../../TASK-NUMEN-CREATE-GENERAL-ENGINEERING.md#2026-11-30-交付与验收状态)
+
 ## 0.2.7-dev 基础候选体验
 
 在 Minecraft 1.20.1 Fabric 使用[晚间无损拆架候选包](https://chatgpt.com/library?file_id=libfile_8eed9be5f7b881918e5bc3adf7478f7d&account_id=personal)。需要回退时使用[原安装包](https://chatgpt.com/library?file_id=libfile_3d55b1b626188191b32535153026e56a&account_id=personal)，按包内 `INSTALL.md` 配置独立测试实例。另将 [create-survey.lua](create-survey.lua) 保存为 `config/numen/players/<房主UUID>/modules/my/create_survey.lua`，与 `create_kinetics` 参考一同使用。房车和潜艇另装 DSH Mobile Base 0.3.4-dev 与 Trackwork 1.2.2，沿用 VS2 2.4.11 和 Eureka 1.6.4。原生 DSH 核心由创造模式空手点击，两次间隔须在 200 游戏刻内，临时踏台应与待装配结构分离。
