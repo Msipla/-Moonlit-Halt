@@ -62,6 +62,131 @@
       "manualDesignInterventions": 0,
       "manualPromptInterventions": 1,
       "outcome": "All four drafts failed preflight. First two had duplicate positions; subsequent drafts attempted to overwrite existing trim and roof. No live construction."
+    },
+    {
+      "vehicle": "rv",
+      "mode": "Model-authored Lua, dry template slot compilation",
+      "model": "deepseek-flash",
+      "modelEdits": 76,
+      "modelAndConstructionSeconds": 10.3,
+      "requests": 1,
+      "modelSeconds": 9.194,
+      "usage": {
+        "total": 3341,
+        "cached": 0,
+        "output": 1289
+      },
+      "manualDesignInterventions": 0,
+      "manualPromptInterventions": 1,
+      "rejectedDrafts": 0,
+      "batches": 2,
+      "blueprintSha256": "efe1dd430e9b9dc8d4c37a8cfbd659902d3590f527d5b8b3d69d468e8ae09b7a",
+      "materials": {
+        "minecraft:stone_bricks": 2,
+        "minecraft:spruce_planks": 25,
+        "minecraft:spruce_fence": 25,
+        "minecraft:oak_planks": 3,
+        "minecraft:spruce_stairs": 3,
+        "minecraft:oak_stairs": 2,
+        "minecraft:barrel": 4,
+        "minecraft:stripped_spruce_log": 1,
+        "minecraft:glass": 11
+      },
+      "outcome": "All 76 counted edits were applied by Numen. Core preview offered 10 parts; confirming with the construction bounding mixin still installed blocked a wheel at -2,-59,-5. Assembly rolled back.",
+      "client": {
+        "assemblyFailed": true
+      }
+    },
+    {
+      "vehicle": "rv",
+      "mode": "Model-authored Lua, protected center aisle",
+      "model": "deepseek-flash",
+      "modelEdits": 62,
+      "modelAndConstructionSeconds": 32.3,
+      "requests": 3,
+      "modelSeconds": 31.183,
+      "usage": {
+        "total": 10119,
+        "cached": 5248,
+        "output": 2172
+      },
+      "manualDesignInterventions": 0,
+      "manualPromptInterventions": 1,
+      "rejectedDrafts": 2,
+      "batches": 1,
+      "blueprintSha256": "5939cc17f218942058ea3d21f3c3bfb8945893fd539d6ca3475120ea6d3c3317",
+      "materials": {
+        "minecraft:barrel": 2,
+        "minecraft:spruce_planks": 7,
+        "minecraft:spruce_fence": 41,
+        "minecraft:stripped_spruce_log": 4,
+        "minecraft:spruce_stairs": 4,
+        "minecraft:stone_bricks": 3,
+        "minecraft:glass": 1
+      },
+      "outcome": "All 62 edits applied. After restarting the same save without the construction mixin, assembly rolled back because adjacent fence connection properties changed during the VS move.",
+      "client": {
+        "assemblyFailed": true
+      }
+    },
+    {
+      "vehicle": "rv",
+      "mode": "Model-authored Lua, compatible states and protected aisle",
+      "model": "deepseek-flash",
+      "modelEdits": 40,
+      "modelAndConstructionSeconds": 16,
+      "requests": 2,
+      "modelSeconds": 15.157,
+      "usage": {
+        "total": 8995,
+        "cached": 2816,
+        "output": 2039
+      },
+      "manualDesignInterventions": 0,
+      "manualPromptInterventions": 1,
+      "rejectedDrafts": 1,
+      "batches": 1,
+      "blueprintSha256": "ee1bd15935a30ba29cbbd2e4d322e1d913f8d2d623041c23168bf32230fdc61d",
+      "materials": {
+        "minecraft:barrel": 2,
+        "minecraft:spruce_planks": 7,
+        "minecraft:stripped_spruce_log": 23,
+        "minecraft:spruce_stairs": 4,
+        "minecraft:stone_bricks": 3,
+        "minecraft:glass": 1
+      },
+      "outcome": "Polar Albatross. Flash authored all furnishings. The scope mod was unloaded for driving. 205 hull blocks and 10 automatic components at up to 47 RPM. The first drive in creative mode discarded passenger position on dismount; the same unchanged vehicle passed a survival-mode retest. Harness teleported the already-assembled vehicle to start the repeat and used RCON to stock seven gold ingots. Actual right click, steering, cruise, dismount, walking, shift-click withdrawal and returning used the game client.",
+      "horizontalForwardSpeed": 4.912,
+      "cruiseOffSeatThroughReturnDistance": 21.688,
+      "postStopHorizontalSpeed": 0.074,
+      "firstClientAttempt": {
+        "creativeFlightOnBoard": true,
+        "offSeatAtSurface": -60.0,
+        "storageUi": false
+      },
+      "autoAssembly": {
+        "hull": 205,
+        "parts": 10,
+        "rpm": 47
+      },
+      "evidencePackage": "https://chatgpt.com/library?file_id=libfile_9855e7b6b5f88191955f4b5de24e0a28&account_id=personal",
+      "fixtureReplayNoModelRequests": {
+        "verifiedEdits": 40,
+        "timeSeconds": 0.7,
+        "verticalTranslation": 129,
+        "usedForDriving": false
+      },
+      "client": {
+        "storageUi": true,
+        "barrelDuringCruise": "-28669953, 127, 12290046 has the following block data: [{Slot: 0b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "withdrawnOnClient": "Pilot has the following entity data: [{Slot: 8b, id: \"minecraft:gold_ingot\", Count: 7b}]",
+        "barrelAfterWithdraw": "-28669953, 127, 12290046 has the following block data: []",
+        "steered": true,
+        "cruisePersistsAfterDismount": true,
+        "offSeatWalkedInSurvival": true,
+        "returned": true,
+        "cruiseDisabled": true
+      }
     }
   ]
 }
