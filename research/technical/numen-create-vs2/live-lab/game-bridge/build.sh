@@ -18,8 +18,12 @@ fi
 "$java/bin/javac" --release 17 -proc:none -cp "$classpath" -d "$scratch" "${sources[@]}"
 mkdir -p "$scratch/engineering/ponder"
 cp blueprint-geometry.lua "$scratch/engineering/"
+mkdir -p "$scratch/numen/modules/engineering" "$scratch/numen/skills/engineering/lua_blueprint"
+cp ../create-survey.lua "$scratch/numen/modules/engineering/construction.lua"
+cp blueprint-run.lua "$scratch/numen/modules/engineering/blueprint.lua"
+cp blueprint-skill.md "$scratch/numen/skills/engineering/lua_blueprint/SKILL.md"
 cp ../../ponder/knowledge/scenes.jsonl ../../ponder/THIRD-PARTY.md "$scratch/engineering/ponder/"
-"$java/bin/jar" --create --file game-bridge.jar -C "$scratch" lab -C "$scratch" engineering fabric.mod.json
+"$java/bin/jar" --create --file game-bridge.jar -C "$scratch" lab -C "$scratch" engineering -C "$scratch" numen fabric.mod.json
 if [[ ${LAB_BUILD_MOBILE_POSE:-0} == 1 ]]; then
     : "${LAB_VS_MODS:?Set LAB_VS_MODS to build the isolated pose recorder}"
     mkdir -p "$scratch/pose"

@@ -18,6 +18,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
@@ -37,6 +38,7 @@ public final class Blueprint {
     private static final int MAX_CELLS = 4096;
     private static final int SAVE_LIMIT = 32;
     private static final Gson JSON = new Gson();
+    private static List<Frame> clearZones = List.of();
     private static final String KEYS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/";
     private static final Set<String> MATERIALS = Set.of("minecraft:oak_planks", "minecraft:spruce_planks",
         "minecraft:stone_bricks", "minecraft:glass", "minecraft:barrel", "minecraft:stripped_spruce_log",
@@ -63,6 +65,9 @@ public final class Blueprint {
     }
     private record Plan(String source, List<Integer> region, List<Cell> cells) {}
     private record Frame(int x, int y, int z, int width, int height, int depth) {
+        boolean contains(int px, int py, int pz) {
+            return px>=x && px-x<width && py>=y && py-y<height && pz>=z && pz-z<depth;
+        }
         int slot(int px, int py, int pz) {
             return 1+(px-x)+width*((pz-z)+depth*(py-y));
         }
@@ -73,6 +78,28 @@ public final class Blueprint {
             return List.of(x+n%width, y+n/width/depth, z+n/width%depth);
         }
         List<Integer> bounds() { return List.of(x, y, z, x+width-1, y+height-1, z+depth-1); }
+    }
+
+    static void configureClearZones() {
+        var value = System.getProperty("engineering.blueprint.keep_clear", "");
+        if (value.isBlank()) return;
+        var zones = new ArrayList<Frame>();
+        int[] site = EngineeringSite.blueprintBounds();
+        for (String part : value.split(":", -1)) {
+            var c = Arrays.stream(part.split(",", -1)).map(String::trim).mapToInt(Integer::parseInt).toArray();
+            if (c.length!=6 || zones.size()>=16)
+                throw new IllegalArgumentException("engineering.blueprint.keep_clear needs up to 16 six-coordinate boxes");
+            for (int i=0; i<3; i++) {
+                if (c[i]<site[i] || c[i+3]>site[i+3] || c[i]>c[i+3])
+                    throw new IllegalArgumentException("blueprint keep-clear box must be inside engineering.site");
+            }
+            zones.add(new Frame(c[0], c[1], c[2], c[3]-c[0]+1, c[4]-c[1]+1, c[5]-c[2]+1));
+        }
+        clearZones = List.copyOf(zones);
+    }
+
+    private static boolean reserved(int x, int y, int z) {
+        return clearZones.stream().anyMatch(zone -> zone.contains(x,y,z));
     }
 
     private static Frame frame(class_3218 level, Region region) {
@@ -110,9 +137,9 @@ public final class Blueprint {
                     var pos = new class_2338(x, y, z);
                     Site.check(level, pos);
                     var state = level.method_8320(pos);
-                    var id = Site.id(state);
+                    var id = vacant(state) && reserved(x,y,z) ? "[keep clear]" : Site.id(state);
                     var below = pos.method_10074();
-                    if (vacant(state) && !level.method_8320(below).method_26218(level, below).method_1110()) {
+                    if (vacant(state) && !reserved(x,y,z) && !level.method_8320(below).method_26218(level, below).method_1110()) {
                         slots.computeIfAbsent("Y="+y+" X="+x, k->new StringBuilder(k+":"))
                             .append(' ').append(frame.slot(x,y,z)).append('@').append(z);
                     }
@@ -226,6 +253,7 @@ public final class Blueprint {
 
     private static class_2680 state(class_3218 level, Cell cell) {
         Site.check(level, cell.position());
+        Site.require(!reserved(cell.x(),cell.y(),cell.z()), "blueprint would occupy a keep-clear cell "+cell.position());
         return level.method_8320(cell.position());
     }
 
@@ -261,6 +289,8 @@ public final class Blueprint {
                 throw new LuaSandbox.ScriptError("blueprint cell outside the site or not an integer coordinate");
             p[i] = (int)n;
         }
+        if (reserved(p[0],p[1],p[2]))
+            throw new LuaSandbox.ScriptError("keep-clear coordinate "+p[0]+","+p[1]+","+p[2]);
         return new Cell(p[0], p[1], p[2], state);
     }
 

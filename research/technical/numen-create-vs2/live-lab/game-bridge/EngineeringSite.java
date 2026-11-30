@@ -93,6 +93,7 @@ public final class EngineeringSite implements ModInitializer {
                 throw new IllegalStateException("engineering.ships requires a VS-enabled engineering JAR",error);
             }
         }
+        Blueprint.configureClearZones();
         CreateReadings.installSettling();
         NumenPlugins.register("engineering", api -> {
             api.api("site",
@@ -102,7 +103,10 @@ public final class EngineeringSite implements ModInitializer {
             "Keep one transfer cell below each output barrel or millstone, use flow for gravity links and connect for power. " +
             "Keep powered sections and change only the first failed direction, filter or transfer. For washing use water(source, tail) in a dry bounded lane, then air(fan,depot). " +
             "Verify actual stock or product separately from placement and RPM. Use building_design and shape for the layout and enclosure.",Site.class);
-            api.api("blueprint", "Survey, save and verify a player-requested Lua construction design. Use my.create_survey.build_blueprint to run existing authorized batches.", Blueprint.class);
+            api.api("blueprint", "For an explicit Lua construction request use the lua_blueprint skill: engine scan once, then engineering.blueprint.build(source,{from=...,to=...}); resume(id) for a saved plan. Ordinary chat does not use this API.", Blueprint.class);
+            var content = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("engineering_site_lab")
+                .flatMap(mod -> mod.findPath("numen")).orElseThrow();
+            api.bundleContent(content);
         });
     }
 
