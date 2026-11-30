@@ -94,14 +94,19 @@ public final class EngineeringSite implements ModInitializer {
             }
         }
         CreateReadings.installSettling();
-        NumenPlugins.register("engineering", api -> api.api("site",
+        NumenPlugins.register("engineering", api -> {
+            api.api("site",
             "Create power, logistics and authorized edits. Lua namespace engineering.site (no numen prefix); print or return results to receive a Lua receipt. " +
             "Site operations work with the companion standing by; use apply, water and feed directly. Movement and hand interaction are not prerequisites. " +
             "Use info or overview once, choose your layout, then apply a small functional batch of up to 64 cells. check and plan are read-only. " +
             "Keep one transfer cell below each output barrel or millstone, use flow for gravity links and connect for power. " +
             "Keep powered sections and change only the first failed direction, filter or transfer. For washing use water(source, tail) in a dry bounded lane, then air(fan,depot). " +
-            "Verify actual stock or product separately from placement and RPM. Use building_design and shape for the layout and enclosure.",Site.class));
+            "Verify actual stock or product separately from placement and RPM. Use building_design and shape for the layout and enclosure.",Site.class);
+            api.api("blueprint", "Survey, save and verify a player-requested Lua construction design. Use my.create_survey.build_blueprint to run existing authorized batches.", Blueprint.class);
+        });
     }
+
+    static int[] blueprintBounds() { return bounds.clone(); }
 
     public static final class Site {
         public record Cell(@Doc("Exact loaded block position within the configured creative site.") class_2338 pos,
@@ -1061,7 +1066,7 @@ public final class EngineeringSite implements ModInitializer {
             return parseState(spec).comp_622();
         }
 
-        private static class_2259.class_7211 parseState(String spec) {
+        static class_2259.class_7211 parseState(String spec) {
             require(spec!=null && spec.length()<220 && !spec.contains("{"),"expected a block state without NBT");
             try {
                 var parsed=class_2259.method_41957(class_7923.field_41175.method_46771(),spec,false);

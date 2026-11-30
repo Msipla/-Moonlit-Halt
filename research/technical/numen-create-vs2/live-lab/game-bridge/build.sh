@@ -7,7 +7,7 @@ classpath="${LAB_MC20}/mods/create.jar"
 while IFS= read -r -d '' file; do classpath="$classpath:$file"; done   < <(find "$LAB_MC20/libraries" "$LAB_MC20/.fabric/remappedJars" "$LAB_MC20/.fabric/processedMods" -name '*.jar' -print0)
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
-sources=(EngineeringSite.java CreateReadings.java CreateSettings.java PonderGuide.java Logistics.java)
+sources=(EngineeringSite.java Blueprint.java CreateReadings.java CreateSettings.java PonderGuide.java Logistics.java)
 if [[ -n ${LAB_VS_MODS:-} ]]; then
     classpath="$classpath:$LAB_VS_MODS/vs.jar:$LAB_VS_MODS/eureka.jar"
     unzip -p "$LAB_VS_MODS/vs.jar" 'META-INF/jars/fabric-language-kotlin-*.jar' > "$scratch/kotlin.jar"
@@ -17,6 +17,7 @@ if [[ -n ${LAB_VS_MODS:-} ]]; then
 fi
 "$java/bin/javac" --release 17 -proc:none -cp "$classpath" -d "$scratch" "${sources[@]}"
 mkdir -p "$scratch/engineering/ponder"
+cp blueprint-geometry.lua "$scratch/engineering/"
 cp ../../ponder/knowledge/scenes.jsonl ../../ponder/THIRD-PARTY.md "$scratch/engineering/ponder/"
 "$java/bin/jar" --create --file game-bridge.jar -C "$scratch" lab -C "$scratch" engineering fabric.mod.json
 if [[ ${LAB_BUILD_MOBILE_POSE:-0} == 1 ]]; then
