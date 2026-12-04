@@ -745,5 +745,1946 @@
         ]
       }
     ]
+  },
+  "outside_biome_audit": {
+    "surface_biome_cells": 38720,
+    "surface_biome_changes": 0,
+    "surface_sections": [
+      1,
+      2,
+      4,
+      6,
+      9
+    ],
+    "same_world_preset_excluding_overworld_biome_source": true,
+    "matched_biomes": {
+      "minecraft:forest": 6540,
+      "minecraft:jungle": 31016,
+      "minecraft:river": 1140,
+      "minecraft:lush_caves": 24
+    }
+  },
+  "dedicated_benchmark": [
+    {
+      "ready": "[02:11:49] [Server thread/INFO]: Done (22.638s)! For help, type \"help\"",
+      "startup_seconds": 35.17,
+      "kind": "shelf_abyss_natural",
+      "force_save_seconds": 10.63,
+      "rss": "VmRSS:\t 1831144 kB",
+      "range_xz": [
+        1504,
+        1232,
+        1615,
+        1407
+      ]
+    },
+    {
+      "ready": "[02:12:38] [Server thread/INFO]: Done (22.371s)! For help, type \"help\"",
+      "startup_seconds": 35.13,
+      "kind": "shelf_abyss",
+      "force_save_seconds": 11.83,
+      "rss": "VmRSS:\t 1917684 kB",
+      "range_xz": [
+        1504,
+        1232,
+        1615,
+        1407
+      ]
+    }
+  ],
+  "generation_reproduction": {
+    "seed": 74102002,
+    "anchor": [
+      98,
+      84
+    ],
+    "same_load_extent_runs": 2,
+    "same_template_origins_and_rotations": true,
+    "all_template_ids_match_after_restart": true,
+    "different_load_extent_house_count": 2
+  },
+  "play_and_render_runs": [
+    {
+      "run": "proof-74102002",
+      "status": "PASS",
+      "error": null,
+      "action_count": 43,
+      "walking_rows": 11,
+      "walked_nodes": 117,
+      "visited_blocks": [
+        [
+          1587.4955795175676,
+          -49.74779665974627,
+          1409.334967585132
+        ],
+        [
+          1587.4993649995504,
+          -50.0,
+          1412.3403315681187
+        ],
+        [
+          1583.4615770772562,
+          -50.0,
+          1418.4812148888545
+        ],
+        [
+          1588.3682981880438,
+          -50.0,
+          1418.4995230318364
+        ],
+        [
+          1587.500123445535,
+          -50.0,
+          1412.5251606774425
+        ],
+        [
+          1587.4999994231778,
+          -50.0,
+          1409.6434754479299
+        ],
+        [
+          1589.5347661994444,
+          -49.0,
+          1393.5592517859936
+        ],
+        [
+          1589.5035271795587,
+          -49.0,
+          1396.3587552267318
+        ],
+        [
+          1589.5002650230663,
+          -49.0,
+          1393.565135742335
+        ],
+        [
+          1587.4599266080959,
+          -50.0,
+          1409.4992671994528
+        ],
+        [
+          1581.6788680138604,
+          -51.0,
+          1406.4986870544494
+        ]
+      ],
+      "uses": [
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1587.5,
+              -49.24,
+              1411.5
+            ],
+            "verify": "click"
+          },
+          "sleeping": false,
+          "screen": null
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1583.5,
+              -49.38,
+              1419.5
+            ],
+            "verify": "container"
+          },
+          "sleeping": false,
+          "screen": "net.minecraft.class_476"
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1589.5,
+              -49.64,
+              1418.5
+            ],
+            "verify": "bed"
+          },
+          "sleeping": true,
+          "screen": "net.minecraft.class_423"
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1589.5,
+              -48.24,
+              1395.5
+            ],
+            "verify": "click"
+          },
+          "sleeping": false,
+          "screen": null
+        }
+      ],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "east_residence-interior.png"
+          },
+          "position": "(1587.4993649995504, -50.0, 1412.4742580393095)",
+          "fps": 19,
+          "chunks": "C: 195/5400 (s) D: 7, pC: 048, pU: 10, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 675,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "8e830c05620d2821425fc0883c34ecd23867034e3ab9a9c0545de9e34dd9e07c"
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "storage-open.png"
+          },
+          "position": "(1583.465052615487, -50.0, 1418.6432143502427)",
+          "fps": 15,
+          "chunks": "C: 44/5400 (s) D: 7, pC: 159, pU: 08, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 876,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "8320d7e07c08995ac74c22d7078a8026de9ab4974fae3b160326262df2443704"
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "sleeping.png"
+          },
+          "position": "(1590.5, -49.4375, 1418.5)",
+          "fps": 16,
+          "chunks": "C: 199/5400 (s) D: 7, pC: 278, pU: 06, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 1056,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "336e1f4f6dd0c00bc06004310cabbfc84526855da348a266ad3ae458faabc8ff"
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "garden_residence-interior.png"
+          },
+          "position": "(1589.5035271795587, -49.0, 1396.492713091064)",
+          "fps": 15,
+          "chunks": "C: 339/5400 (s) D: 7, pC: 312, pU: 09, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 2184,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "60c6800ffd3311d316d4665845184f0dbb997741700ddb767d11147ae6c1e9fe"
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "returned-to-shelf.png"
+          },
+          "position": "(1581.5448986464573, -51.0, 1406.4986870544494)",
+          "fps": 14,
+          "chunks": "C: 219/5400 (s) D: 7, pC: 913, pU: 07, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 2796,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "7a93452d86d698dae507344ae53663a02010d5d13cf874246ba60d277de1699a"
+        }
+      ],
+      "daytime": "[02:08:44] [Server thread/INFO]: The time is 622",
+      "end": {
+        "position": "[02:08:44] [Server thread/INFO]: ShelfTester has the following entity data: [1581.5448986464573d, -51.0d, 1406.4986870544494d]",
+        "health": "[02:08:44] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[02:08:44] [Server thread/INFO]: ShelfTester has the following entity data: 0b"
+      }
+    },
+    {
+      "run": "proof--92345",
+      "status": "PASS",
+      "error": null,
+      "action_count": 24,
+      "walking_rows": 6,
+      "walked_nodes": 49,
+      "visited_blocks": [
+        [
+          567.5304634554205,
+          -50.82324072493576,
+          -0.5828078910792227
+        ],
+        [
+          567.5038213712891,
+          -51.0,
+          2.3602678122974243
+        ],
+        [
+          563.4615834818543,
+          -51.0,
+          8.481513968186496
+        ],
+        [
+          567.4998086426294,
+          -51.0,
+          2.5116809569239695
+        ],
+        [
+          567.5000078300473,
+          -51.0,
+          -0.3700041988894816
+        ],
+        [
+          560.605623215791,
+          -52.0,
+          -2.500217659698486
+        ]
+      ],
+      "uses": [
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              567.5,
+              -50.24,
+              1.5
+            ],
+            "verify": "click"
+          },
+          "sleeping": false,
+          "screen": null
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              563.5,
+              -50.38,
+              9.5
+            ],
+            "verify": "container"
+          },
+          "sleeping": false,
+          "screen": "net.minecraft.class_476"
+        }
+      ],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "east_residence-interior.png"
+          },
+          "position": "(567.5038213712891, -51.0, 2.4941873205189427)",
+          "fps": 18,
+          "chunks": "C: 299/5400 (s) D: 7, pC: 101, pU: 08, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 654,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "291df80d31b21d5e26bceafbe812d4e61e8e66ba3003425703b227142c63fb82"
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "storage-open.png"
+          },
+          "position": "(563.4650507281926, -51.0, 8.643509252800456)",
+          "fps": 32,
+          "chunks": "C: 67/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 894,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "4473e5a0b543858120fef10a27b88a1161328c69bdd46ff6a26c4dd9d0be5f84"
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "returned-to-shelf.png"
+          },
+          "position": "(560.4716531807882, -52.0, -2.500217659698486)",
+          "fps": 16,
+          "chunks": "C: 247/5400 (s) D: 7, pC: 101, pU: 08, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 1440,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "a10b1e325dc3ed8207137a3b0f496c83603d2ea9a28e6d98042eac23f3cfaeb7"
+        }
+      ],
+      "daytime": null,
+      "end": {
+        "position": "[02:09:51] [Server thread/INFO]: ShelfTester has the following entity data: [560.4716531807882d, -52.0d, -2.500217659698486d]",
+        "health": "[02:09:51] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[02:09:52] [Server thread/INFO]: ShelfTester has the following entity data: 0b"
+      }
+    },
+    {
+      "run": "trio-final-74102002",
+      "status": "PASS",
+      "error": null,
+      "action_count": 56,
+      "walking_rows": 15,
+      "walked_nodes": 162,
+      "visited_blocks": [
+        [
+          1589.5347885212366,
+          -50.0,
+          1349.4408360532957
+        ],
+        [
+          1589.502266025825,
+          -50.0,
+          1346.5179134145453
+        ],
+        [
+          1586.5820333042589,
+          -50.0,
+          1346.5013392813248
+        ],
+        [
+          1587.502543183812,
+          -50.0,
+          1341.5848417381349
+        ],
+        [
+          1589.5024721492066,
+          -50.0,
+          1346.4152488049722
+        ],
+        [
+          1589.5002810895435,
+          -50.0,
+          1349.5109024325307
+        ],
+        [
+          1573.5702585229233,
+          -50.0,
+          1357.707883150088
+        ],
+        [
+          1573.5021461376314,
+          -50.0,
+          1360.3724842060171
+        ],
+        [
+          1573.5001655397778,
+          -50.0,
+          1357.578842828247
+        ],
+        [
+          1589.4599283165862,
+          -50.0,
+          1349.5000305103767
+        ],
+        [
+          1597.559497437649,
+          -49.0,
+          1364.7024157491935
+        ],
+        [
+          1594.642740966944,
+          -49.0,
+          1364.4981257299107
+        ],
+        [
+          1597.436383975778,
+          -49.0,
+          1364.499823519717
+        ],
+        [
+          1589.4841917200586,
+          -50.0,
+          1349.4997595881746
+        ],
+        [
+          1581.4755251808824,
+          -51.0,
+          1348.4999392408536
+        ]
+      ],
+      "uses": [
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1589.5,
+              -49.24,
+              1347.5
+            ],
+            "verify": "click"
+          },
+          "sleeping": false,
+          "screen": null
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1585.5,
+              -49.38,
+              1346.5
+            ],
+            "verify": "container"
+          },
+          "sleeping": false,
+          "screen": "net.minecraft.class_476"
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1587.5,
+              -49.64,
+              1340.5
+            ],
+            "verify": "bed"
+          },
+          "sleeping": true,
+          "screen": "net.minecraft.class_423"
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1573.5,
+              -49.24,
+              1359.5
+            ],
+            "verify": "click"
+          },
+          "sleeping": false,
+          "screen": null
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1595.5,
+              -48.24,
+              1364.5
+            ],
+            "verify": "click"
+          },
+          "sleeping": false,
+          "screen": null
+        }
+      ],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "east_residence-interior.png"
+          },
+          "position": "(1589.502266025825, -50.0, 1346.382647639715)",
+          "fps": 21,
+          "chunks": "C: 237/5400 (s) D: 7, pC: 018, pU: 07, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 681,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "da90b3f306064240135e4063aa28c90a15969f995d3b474feb99743d0a0b3405"
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "storage-open.png"
+          },
+          "position": "(1586.4480727955552, -50.0, 1346.5013392813248)",
+          "fps": 26,
+          "chunks": "C: 38/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 813,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "d675f09926582d78362e3e26946d501b0804b2491680b0211cd4d6e9adb32944"
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "sleeping.png"
+          },
+          "position": "(1586.5, -49.4375, 1340.5)",
+          "fps": 19,
+          "chunks": "C: 246/5400 (s) D: 7, pC: 198, pU: 06, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 1026,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "b93e7b54ce8eb990ab6592a646e943fec09f6dbec807a9f80669596cb6e1c7bc"
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "garden_residence-interior.png"
+          },
+          "position": "(1573.5021461376314, -50.0, 1360.5064277400625)",
+          "fps": 13,
+          "chunks": "C: 254/5400 (s) D: 7, pC: 196, pU: 09, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 2001,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "445c1e85a0dc040d585bd9bae998c83e016be9948d48280bb60241915faff52e"
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "weaving_workshop-interior.png"
+          },
+          "position": "(1594.508798382999, -49.0, 1364.4981257299107)",
+          "fps": 17,
+          "chunks": "C: 268/5400 (s) D: 7, pC: 166, pU: 08, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 2967,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "7521bd3c5a2924ca0b77961b999cd69b8d9b3015ea992194f31eb73025502a6c"
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "returned-to-shelf.png"
+          },
+          "position": "(1581.305583517282, -51.0, 1348.4999392408536)",
+          "fps": 15,
+          "chunks": "C: 233/5400 (s) D: 7, pC: 240, pU: 08, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 3507,
+            "config_status": "loaded"
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "0de9d28fa0f5c9609a9a327599db4144bf8db5c1a2d6e3422751782b8b1d1ddc"
+        }
+      ],
+      "daytime": "[02:17:03] [Server thread/INFO]: The time is 964",
+      "end": {
+        "position": "[02:17:02] [Server thread/INFO]: ShelfTester has the following entity data: [1581.305583517282d, -51.0d, 1348.4999392408536d]",
+        "health": "[02:17:03] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[02:17:03] [Server thread/INFO]: ShelfTester has the following entity data: 0b"
+      }
+    },
+    {
+      "run": "trio-wide-74102002",
+      "status": "PASS",
+      "error": null,
+      "action_count": 7,
+      "walking_rows": 0,
+      "walked_nodes": 0,
+      "visited_blocks": [],
+      "uses": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue.png",
+            "steady": true
+          },
+          "position": "(1554.5, -38.12, 1339.5)",
+          "fps": 18,
+          "chunks": "C: 282/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 510,
+            "config_status": "loaded",
+            "parameters": {
+              "name": "blue",
+              "color": [
+                0.24,
+                0.63,
+                0.95
+              ],
+              "base": 0.34,
+              "anchor": [
+                -20.0,
+                52.0,
+                -80.0
+              ],
+              "radius": 105.0,
+              "radiance": 1.65,
+              "direction": [
+                -0.25,
+                0.6,
+                -0.75
+              ],
+              "airColor": [
+                0.07,
+                0.34,
+                0.57
+              ],
+              "airStart": 30.0,
+              "airEnd": 235.0,
+              "airMax": 0.26
+            },
+            "depth_parameters": [
+              12.0,
+              -58.0,
+              0.0,
+              28.0
+            ]
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "5d22eb131203095c782f870db5004fcc2ebcae1dce24d42cdb4cb0feac82a933"
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue-lift.png",
+            "steady": true
+          },
+          "position": "(1554.5, -38.12, 1339.5)",
+          "fps": 16,
+          "chunks": "C: 282/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": true,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 642,
+            "config_status": "loaded",
+            "parameters": {
+              "name": "blue",
+              "color": [
+                0.24,
+                0.63,
+                0.95
+              ],
+              "base": 0.34,
+              "anchor": [
+                -20.0,
+                52.0,
+                -80.0
+              ],
+              "radius": 105.0,
+              "radiance": 1.65,
+              "direction": [
+                -0.25,
+                0.6,
+                -0.75
+              ],
+              "airColor": [
+                0.07,
+                0.34,
+                0.57
+              ],
+              "airStart": 30.0,
+              "airEnd": 235.0,
+              "airMax": 0.26
+            },
+            "depth_parameters": [
+              12.0,
+              -58.0,
+              0.0,
+              28.0
+            ]
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "0f15ec3ae3bf1410fb569ec438e5f7ccd362c6a5192dd1d87fcbd91ce5c8e868"
+        }
+      ],
+      "daytime": null,
+      "end": {
+        "position": "[02:07:15] [Server thread/INFO]: ShelfTester has the following entity data: [1554.5d, -38.12d, 1339.5d]",
+        "health": "[02:07:15] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[02:07:15] [Server thread/INFO]: ShelfTester has the following entity data: 1b"
+      }
+    },
+    {
+      "run": "old-cave",
+      "status": "PASS",
+      "error": null,
+      "action_count": 4,
+      "walking_rows": 0,
+      "walked_nodes": 0,
+      "visited_blocks": [],
+      "uses": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue.png",
+            "steady": true
+          },
+          "position": "(1484.5, -7.0, 1396.5)",
+          "fps": 13,
+          "chunks": "C: 316/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 447,
+            "config_status": "loaded",
+            "parameters": {
+              "name": "blue",
+              "color": [
+                0.24,
+                0.63,
+                0.95
+              ],
+              "base": 0.34,
+              "anchor": [
+                -20.0,
+                52.0,
+                -80.0
+              ],
+              "radius": 105.0,
+              "radiance": 1.65,
+              "direction": [
+                -0.25,
+                0.6,
+                -0.75
+              ],
+              "airColor": [
+                0.07,
+                0.34,
+                0.57
+              ],
+              "airStart": 30.0,
+              "airEnd": 235.0,
+              "airMax": 0.26
+            },
+            "depth_parameters": [
+              12.0,
+              -58.0,
+              0.0,
+              28.0
+            ]
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "b8a11243347848df08ce450045aec04553a8e8201ad6ee789ec8dd08ff7c3d55"
+        }
+      ],
+      "daytime": null,
+      "end": {
+        "position": "[02:13:35] [Server thread/INFO]: ShelfTester has the following entity data: [1484.5d, -7.0d, 1396.5d]",
+        "health": "[02:13:35] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[02:13:36] [Server thread/INFO]: ShelfTester has the following entity data: 1b"
+      }
+    },
+    {
+      "run": "refined-cave",
+      "status": "PASS",
+      "error": null,
+      "action_count": 7,
+      "walking_rows": 0,
+      "walked_nodes": 0,
+      "visited_blocks": [],
+      "uses": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue.png",
+            "steady": true
+          },
+          "position": "(1484.5, -7.0, 1396.5)",
+          "fps": 14,
+          "chunks": "C: 306/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 396,
+            "config_status": "loaded",
+            "parameters": {
+              "name": "blue",
+              "color": [
+                0.24,
+                0.63,
+                0.95
+              ],
+              "base": 0.34,
+              "anchor": [
+                -20.0,
+                52.0,
+                -80.0
+              ],
+              "radius": 105.0,
+              "radiance": 1.65,
+              "direction": [
+                -0.25,
+                0.6,
+                -0.75
+              ],
+              "airColor": [
+                0.07,
+                0.34,
+                0.57
+              ],
+              "airStart": 30.0,
+              "airEnd": 235.0,
+              "airMax": 0.26
+            },
+            "depth_parameters": [
+              12.0,
+              -58.0,
+              0.0,
+              28.0
+            ]
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "27761f8efdd7e45a769f70123f66ff6c9bb306ca97b39f08b6fc2111f9051bba"
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue-lift.png",
+            "steady": true
+          },
+          "position": "(1484.5, -7.0, 1396.5)",
+          "fps": 15,
+          "chunks": "C: 306/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": true,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 516,
+            "config_status": "loaded",
+            "parameters": {
+              "name": "blue",
+              "color": [
+                0.24,
+                0.63,
+                0.95
+              ],
+              "base": 0.34,
+              "anchor": [
+                -20.0,
+                52.0,
+                -80.0
+              ],
+              "radius": 105.0,
+              "radiance": 1.65,
+              "direction": [
+                -0.25,
+                0.6,
+                -0.75
+              ],
+              "airColor": [
+                0.07,
+                0.34,
+                0.57
+              ],
+              "airStart": 30.0,
+              "airEnd": 235.0,
+              "airMax": 0.26
+            },
+            "depth_parameters": [
+              12.0,
+              -58.0,
+              0.0,
+              28.0
+            ]
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "386c4d0150fec5de83b409f15f6befbfe32cc0f9047ae58650b533f6c20dda02"
+        }
+      ],
+      "daytime": null,
+      "end": {
+        "position": "[02:14:27] [Server thread/INFO]: ShelfTester has the following entity data: [1484.5d, -7.0d, 1396.5d]",
+        "health": "[02:14:27] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[02:14:27] [Server thread/INFO]: ShelfTester has the following entity data: 1b"
+      }
+    },
+    {
+      "run": "surface-scope",
+      "status": "PASS",
+      "error": null,
+      "action_count": 4,
+      "walking_rows": 0,
+      "walked_nodes": 0,
+      "visited_blocks": [],
+      "uses": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue-lift.png",
+            "steady": true
+          },
+          "position": "(1484.5, 114.0, 1396.5)",
+          "fps": 8,
+          "chunks": "C: 249/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": false,
+            "natural_biome_blend": 0.0,
+            "natural_lift": true,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 0,
+            "config_status": "loaded",
+            "parameters": {
+              "name": "blue",
+              "color": [
+                0.24,
+                0.63,
+                0.95
+              ],
+              "base": 0.34,
+              "anchor": [
+                -20.0,
+                52.0,
+                -80.0
+              ],
+              "radius": 105.0,
+              "radiance": 1.65,
+              "direction": [
+                -0.25,
+                0.6,
+                -0.75
+              ],
+              "airColor": [
+                0.07,
+                0.34,
+                0.57
+              ],
+              "airStart": 30.0,
+              "airEnd": 235.0,
+              "airMax": 0.26
+            },
+            "depth_parameters": [
+              12.0,
+              -58.0,
+              0.0,
+              28.0
+            ]
+          },
+          "image_size": [
+            1280,
+            720
+          ],
+          "sha256": "76e553db66669b7d1e6edad62be1c9b621968b2f400b0b39d6dc5d431c40ccec"
+        }
+      ],
+      "daytime": null,
+      "end": {
+        "position": "[02:15:13] [Server thread/INFO]: ShelfTester has the following entity data: [1484.5d, 114.0d, 1396.5d]",
+        "health": "[02:15:13] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[02:15:14] [Server thread/INFO]: ShelfTester has the following entity data: 1b"
+      }
+    }
+  ],
+  "trio_site_after_survival_save": {
+    "site": {
+      "anchor": [
+        98,
+        84
+      ],
+      "count": 3,
+      "houses": [
+        {
+          "kind": "east_residence",
+          "origin": [
+            1582,
+            -51,
+            1348
+          ],
+          "door": [
+            1589,
+            -50,
+            1347
+          ],
+          "front": "south",
+          "approach": [
+            1589,
+            -51,
+            1349
+          ],
+          "route": [
+            [
+              1589,
+              -51,
+              1349
+            ]
+          ],
+          "footings": 7
+        },
+        {
+          "kind": "garden_residence",
+          "origin": [
+            1566,
+            -51,
+            1358
+          ],
+          "door": [
+            1573,
+            -50,
+            1359
+          ],
+          "front": "north",
+          "approach": [
+            1573,
+            -51,
+            1357
+          ],
+          "route": [
+            [
+              1589,
+              -51,
+              1349
+            ],
+            [
+              1589,
+              -50,
+              1350
+            ],
+            [
+              1589,
+              -50,
+              1351
+            ],
+            [
+              1589,
+              -50,
+              1352
+            ],
+            [
+              1589,
+              -50,
+              1353
+            ],
+            [
+              1589,
+              -50,
+              1354
+            ],
+            [
+              1589,
+              -50,
+              1355
+            ],
+            [
+              1588,
+              -50,
+              1355
+            ],
+            [
+              1587,
+              -50,
+              1355
+            ],
+            [
+              1586,
+              -50,
+              1355
+            ],
+            [
+              1585,
+              -50,
+              1355
+            ],
+            [
+              1584,
+              -50,
+              1355
+            ],
+            [
+              1583,
+              -51,
+              1355
+            ],
+            [
+              1582,
+              -51,
+              1355
+            ],
+            [
+              1581,
+              -51,
+              1355
+            ],
+            [
+              1581,
+              -51,
+              1356
+            ],
+            [
+              1581,
+              -51,
+              1357
+            ],
+            [
+              1580,
+              -51,
+              1357
+            ],
+            [
+              1579,
+              -51,
+              1357
+            ],
+            [
+              1578,
+              -51,
+              1357
+            ],
+            [
+              1577,
+              -51,
+              1357
+            ],
+            [
+              1576,
+              -51,
+              1357
+            ],
+            [
+              1575,
+              -51,
+              1357
+            ],
+            [
+              1574,
+              -51,
+              1357
+            ],
+            [
+              1573,
+              -51,
+              1357
+            ]
+          ],
+          "footings": 0
+        },
+        {
+          "kind": "weaving_workshop",
+          "origin": [
+            1596,
+            -50,
+            1356
+          ],
+          "door": [
+            1595,
+            -49,
+            1364
+          ],
+          "front": "east",
+          "approach": [
+            1597,
+            -50,
+            1364
+          ],
+          "route": [
+            [
+              1589,
+              -51,
+              1349
+            ],
+            [
+              1589,
+              -50,
+              1350
+            ],
+            [
+              1589,
+              -50,
+              1351
+            ],
+            [
+              1589,
+              -50,
+              1352
+            ],
+            [
+              1589,
+              -50,
+              1353
+            ],
+            [
+              1589,
+              -50,
+              1354
+            ],
+            [
+              1589,
+              -50,
+              1355
+            ],
+            [
+              1590,
+              -50,
+              1355
+            ],
+            [
+              1591,
+              -50,
+              1355
+            ],
+            [
+              1592,
+              -50,
+              1355
+            ],
+            [
+              1593,
+              -50,
+              1355
+            ],
+            [
+              1594,
+              -50,
+              1355
+            ],
+            [
+              1595,
+              -50,
+              1355
+            ],
+            [
+              1596,
+              -50,
+              1355
+            ],
+            [
+              1597,
+              -50,
+              1355
+            ],
+            [
+              1597,
+              -50,
+              1356
+            ],
+            [
+              1597,
+              -50,
+              1357
+            ],
+            [
+              1597,
+              -50,
+              1358
+            ],
+            [
+              1597,
+              -50,
+              1359
+            ],
+            [
+              1597,
+              -50,
+              1360
+            ],
+            [
+              1597,
+              -50,
+              1361
+            ],
+            [
+              1597,
+              -50,
+              1362
+            ],
+            [
+              1597,
+              -50,
+              1363
+            ],
+            [
+              1597,
+              -50,
+              1364
+            ]
+          ],
+          "footings": 0
+        }
+      ],
+      "entry": [
+        [
+          1589,
+          -51,
+          1349
+        ],
+        [
+          1588,
+          -51,
+          1349
+        ],
+        [
+          1587,
+          -51,
+          1349
+        ],
+        [
+          1586,
+          -51,
+          1349
+        ],
+        [
+          1585,
+          -51,
+          1349
+        ],
+        [
+          1584,
+          -51,
+          1349
+        ],
+        [
+          1583,
+          -51,
+          1349
+        ],
+        [
+          1582,
+          -51,
+          1349
+        ],
+        [
+          1581,
+          -51,
+          1349
+        ],
+        [
+          1581,
+          -51,
+          1348
+        ],
+        [
+          1581,
+          -51,
+          1347
+        ],
+        [
+          1581,
+          -51,
+          1346
+        ],
+        [
+          1581,
+          -51,
+          1345
+        ],
+        [
+          1581,
+          -51,
+          1344
+        ],
+        [
+          1581,
+          -51,
+          1343
+        ],
+        [
+          1581,
+          -52,
+          1342
+        ],
+        [
+          1581,
+          -52,
+          1341
+        ],
+        [
+          1581,
+          -52,
+          1340
+        ],
+        [
+          1581,
+          -52,
+          1339
+        ],
+        [
+          1581,
+          -52,
+          1338
+        ],
+        [
+          1581,
+          -52,
+          1337
+        ],
+        [
+          1581,
+          -52,
+          1336
+        ],
+        [
+          1581,
+          -52,
+          1335
+        ],
+        [
+          1581,
+          -52,
+          1334
+        ],
+        [
+          1581,
+          -52,
+          1333
+        ],
+        [
+          1581,
+          -52,
+          1332
+        ],
+        [
+          1581,
+          -52,
+          1331
+        ],
+        [
+          1580,
+          -52,
+          1331
+        ],
+        [
+          1579,
+          -52,
+          1331
+        ],
+        [
+          1578,
+          -52,
+          1331
+        ],
+        [
+          1577,
+          -52,
+          1331
+        ],
+        [
+          1576,
+          -53,
+          1331
+        ],
+        [
+          1575,
+          -53,
+          1331
+        ],
+        [
+          1574,
+          -53,
+          1331
+        ],
+        [
+          1573,
+          -53,
+          1331
+        ],
+        [
+          1572,
+          -53,
+          1331
+        ],
+        [
+          1571,
+          -53,
+          1331
+        ],
+        [
+          1570,
+          -53,
+          1331
+        ],
+        [
+          1569,
+          -53,
+          1331
+        ],
+        [
+          1568,
+          -53,
+          1331
+        ],
+        [
+          1568,
+          -53,
+          1330
+        ],
+        [
+          1567,
+          -53,
+          1330
+        ],
+        [
+          1566,
+          -53,
+          1330
+        ],
+        [
+          1565,
+          -53,
+          1330
+        ],
+        [
+          1564,
+          -53,
+          1330
+        ],
+        [
+          1563,
+          -53,
+          1330
+        ],
+        [
+          1562,
+          -53,
+          1330
+        ],
+        [
+          1561,
+          -53,
+          1330
+        ],
+        [
+          1560,
+          -53,
+          1330
+        ],
+        [
+          1560,
+          -53,
+          1329
+        ],
+        [
+          1560,
+          -54,
+          1328
+        ],
+        [
+          1559,
+          -54,
+          1328
+        ],
+        [
+          1558,
+          -54,
+          1328
+        ],
+        [
+          1557,
+          -54,
+          1328
+        ],
+        [
+          1556,
+          -54,
+          1328
+        ],
+        [
+          1555,
+          -54,
+          1328
+        ],
+        [
+          1554,
+          -54,
+          1328
+        ],
+        [
+          1553,
+          -54,
+          1328
+        ],
+        [
+          1552,
+          -54,
+          1328
+        ]
+      ]
+    },
+    "audit": [
+      {
+        "kind": "east_residence",
+        "origin": [
+          1582,
+          -51,
+          1348
+        ],
+        "full_chunks": true,
+        "blocks": 851,
+        "mismatches": 0,
+        "unsupported": 0,
+        "base_columns": 144,
+        "footings": 7,
+        "warm_windows": 14
+      },
+      {
+        "kind": "garden_residence",
+        "origin": [
+          1566,
+          -51,
+          1358
+        ],
+        "full_chunks": true,
+        "blocks": 853,
+        "mismatches": 0,
+        "unsupported": 0,
+        "base_columns": 144,
+        "footings": 0,
+        "warm_windows": 14
+      },
+      {
+        "kind": "weaving_workshop",
+        "origin": [
+          1596,
+          -50,
+          1356
+        ],
+        "full_chunks": true,
+        "blocks": 1075,
+        "mismatches": 0,
+        "unsupported": 0,
+        "base_columns": 196,
+        "footings": 0,
+        "warm_windows": 14
+      }
+    ]
+  },
+  "trio_anchor_replaced_on_save_restart": false,
+  "videos": {
+    "pair": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "49.187500",
+        "size": "15768811"
+      },
+      "sha256": "7c13e42d71edf1cb946e94e85488027902ad2fe8f3e27ebaa9fbfc17bcd537d4"
+    },
+    "trio": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "65.187500",
+        "size": "23171293"
+      },
+      "sha256": "85bf357e3da3e0b2ec7fc2b5d5313d5a9e5207abc456607595165fbcd4adc2d9"
+    }
+  },
+  "delivery": {
+    "filename": "Glimmering-Abyss-Shelf-Study.zip",
+    "sha256": "87dd7145d6d258c26106c16de2a8b0442ce4c20abdeba39f8c3945da7abdfcb6",
+    "size_bytes": 57062806
   }
 }
