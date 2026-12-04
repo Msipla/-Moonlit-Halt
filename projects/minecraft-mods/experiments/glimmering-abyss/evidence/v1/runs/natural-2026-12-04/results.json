@@ -1,0 +1,1196 @@
+{
+  "source": "ca45c6fede29d0e38ef4f6f35f25e3e0dd14018c",
+  "preserved_task_branch": "761f8039ea989abdb102c95f45a24894bb377354",
+  "candidate": {
+    "filename": "glimmering-abyss-1.0.0-preview.4+natural-study.jar",
+    "sha256": "16bb3a7034c07a25b8c648f7bb5d706c88c6edaca406877803e98190f130488d",
+    "size_bytes": 5063429
+  },
+  "preview_4_sha256": "4894fc6e504d74c831d2ae85c9ad7dfcc7e1435b5682d7024fffc09612f51b1f",
+  "mc": "1.20.1",
+  "java": "17.0.15",
+  "candidate_loader": "0.14.25",
+  "candidate_api": "0.85.0+1.20.1",
+  "reference_loader_yungs": "0.17.2",
+  "reference_yungs": "1.20.1-Fabric-2.0.7",
+  "reference_yungs_api": "1.20-Fabric-4.0.6",
+  "reference_cloth_config": "11.1.136",
+  "coords_are_camera_feet_yaw_pitch": true,
+  "seeds": [
+    {
+      "seed": 74102002,
+      "center_xz": [
+        1500,
+        1400
+      ],
+      "f3_night_vision_fps": 15,
+      "variants": {
+        "natural": {
+          "region_scan": {
+            "origin_xz": [
+              1408,
+              1312
+            ],
+            "loaded_full_chunks": 121,
+            "sample_y": [
+              -56,
+              15
+            ],
+            "air_fraction": 0.4679,
+            "water_fraction": 0.0006,
+            "lava_fraction": 0.0009,
+            "largest_connected_dry_volume_sample": 1027678,
+            "largest_dry_component_bounds": [
+              [
+                -54,
+                15
+              ],
+              [
+                1312,
+                1487
+              ],
+              [
+                1425,
+                1583
+              ]
+            ],
+            "abyss_column_fraction": 0.7448,
+            "abyss_y_bounds": [
+              -56,
+              15
+            ],
+            "project_blocks": [],
+            "geometry_sha256": "26539be77b0c44c5678883b25f158b64bc5e8e8f5fa432e0115e6952bd347e38",
+            "compare_surface_y48_plus": [
+              0,
+              121
+            ],
+            "compare_bottom_bedrock_mask": [
+              121,
+              121
+            ],
+            "compare_underground_same_chunks": [
+              21,
+              121
+            ],
+            "additional_dry_air_in_abyss_biome": 945988,
+            "candidate_views": [
+              [
+                211.42,
+                [
+                  1484.5,
+                  -7,
+                  1396.5,
+                  -60,
+                  9
+                ]
+              ],
+              [
+                202.03,
+                [
+                  1516.5,
+                  -29,
+                  1364.5,
+                  0,
+                  9
+                ]
+              ],
+              [
+                199.95,
+                [
+                  1508.5,
+                  -23,
+                  1340.5,
+                  -40,
+                  9
+                ]
+              ],
+              [
+                193.23,
+                [
+                  1472.5,
+                  -35,
+                  1396.5,
+                  -60,
+                  9
+                ]
+              ],
+              [
+                162.91,
+                [
+                  1456.5,
+                  -17,
+                  1392.5,
+                  -20,
+                  9
+                ]
+              ],
+              [
+                148.89,
+                [
+                  1504.5,
+                  -45,
+                  1396.5,
+                  -60,
+                  9
+                ]
+              ]
+            ]
+          },
+          "generation": {
+            "server_ready_seconds": 34.77,
+            "server_game_ready_log": "[19:26:18] [Server thread/INFO]: Done (20.821s)! For help, type \"help\"",
+            "load_and_save_seconds": 7.77,
+            "requested_areas": [
+              [
+                1500,
+                1400
+              ]
+            ],
+            "force_load_replies": [
+              "[19:26:22] [Server thread/INFO]: Marked [90, 84] chunks in minecraft:overworld from [90, 84] to [97, 90] to be force loaded"
+            ],
+            "save_reply": "[19:26:26] [Server thread/INFO]: Saved the game",
+            "rss_kib": "VmRSS:\t 1795932 kB"
+          },
+          "capture": {
+            "kind": "natural",
+            "seed": 74102002,
+            "camera_views": [
+              [
+                1484.5,
+                -7,
+                1396.5,
+                -60,
+                9
+              ],
+              [
+                1516.5,
+                -29,
+                1364.5,
+                0,
+                9
+              ]
+            ],
+            "client": {
+              "resolution": [
+                1280,
+                720
+              ],
+              "fov": 75,
+              "gamma": 0.5,
+              "view_distance_requested": 10,
+              "server_view_distance": 7
+            },
+            "server_ready_seconds": 14.45,
+            "server_game_ready_log": "[19:31:36] [Server thread/INFO]: Done (4.987s)! For help, type \"help\"",
+            "natural-74102002-1-blue-status": "[19:31:58] [Render thread/INFO]: [System] [CHAT] {\"profile\":\"blue\",\"active\":true,\"natural_biome_blend\":1.0,\"overworld_local_scope\":false,\"shader_ready\":true,\"terrain_shader_selections\":249,\"config_status\":\"loaded\",\"parameters\":{\"name\":\"blue\",\"color\":[0.24,0.63,0.95],\"base\":0.34,\"anchor\":[-20.0,52.0,-80.0],\"radius\":105.0,\"radiance\":1.65,\"direction\":[-0.25,0.6,-0.75],\"airColor\":[0.07,0.34,0.57],\"airStart\":30.0,\"airEnd\":235.0,\"airMax\":0.26},\"depth_parameters\":[12.0,-58.0,0.0,28.0]}",
+            "natural-74102002-2-blue-status": "[19:32:12] [Render thread/INFO]: [System] [CHAT] {\"profile\":\"blue\",\"active\":true,\"natural_biome_blend\":1.0,\"overworld_local_scope\":false,\"shader_ready\":true,\"terrain_shader_selections\":399,\"config_status\":\"loaded\",\"parameters\":{\"name\":\"blue\",\"color\":[0.24,0.63,0.95],\"base\":0.34,\"anchor\":[-20.0,52.0,-80.0],\"radius\":105.0,\"radiance\":1.65,\"direction\":[-0.25,0.6,-0.75],\"airColor\":[0.07,0.34,0.57],\"airStart\":30.0,\"airEnd\":235.0,\"airMax\":0.26},\"depth_parameters\":[12.0,-58.0,0.0,28.0]}",
+            "surface_position": "[19:32:21] [Server thread/INFO]: AbyssTester has the following entity data: [1484.5d, 74.0d, 1396.5d]",
+            "surface_status": "[19:32:24] [Render thread/INFO]: [System] [CHAT] {\"profile\":\"blue\",\"active\":false,\"natural_biome_blend\":0.0,\"overworld_local_scope\":false,\"shader_ready\":true,\"terrain_shader_selections\":501,\"config_status\":\"loaded\",\"parameters\":{\"name\":\"blue\",\"color\":[0.24,0.63,0.95],\"base\":0.34,\"anchor\":[-20.0,52.0,-80.0],\"radius\":105.0,\"radiance\":1.65,\"direction\":[-0.25,0.6,-0.75],\"airColor\":[0.07,0.34,0.57],\"airStart\":30.0,\"airEnd\":235.0,\"airMax\":0.26},\"depth_parameters\":[12.0,-58.0,0.0,28.0]}",
+            "start-pos": "[19:32:30] [Server thread/INFO]: AbyssTester has the following entity data: [1503.5d, -51.0d, 1431.5d]",
+            "start-health": "[19:32:30] [Server thread/INFO]: AbyssTester has the following entity data: 20.0f",
+            "start-flying": "[19:32:30] [Server thread/INFO]: AbyssTester has the following entity data: 0b",
+            "end-pos": "[19:32:35] [Server thread/INFO]: AbyssTester has the following entity data: [1512.5623254744442d, -51.0d, 1431.5d]",
+            "end-health": "[19:32:35] [Server thread/INFO]: AbyssTester has the following entity data: 20.0f",
+            "end-flying": "[19:32:35] [Server thread/INFO]: AbyssTester has the following entity data: 0b",
+            "client_rss_kib": "VmRSS:\t 1784276 kB",
+            "client_gl_lines": [
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:31:48] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain"
+            ]
+          }
+        },
+        "vanilla": {
+          "region_scan": {
+            "origin_xz": [
+              1408,
+              1312
+            ],
+            "loaded_full_chunks": 121,
+            "sample_y": [
+              -56,
+              15
+            ],
+            "air_fraction": 0.0459,
+            "water_fraction": 0.0001,
+            "lava_fraction": 0.0005,
+            "largest_connected_dry_volume_sample": 30969,
+            "largest_dry_component_bounds": [
+              [
+                -28,
+                15
+              ],
+              [
+                1312,
+                1379
+              ],
+              [
+                1442,
+                1583
+              ]
+            ],
+            "abyss_column_fraction": 0.0,
+            "abyss_y_bounds": [],
+            "project_blocks": [],
+            "geometry_sha256": "f8f5e6096a416796a4a71a983d354ac01235f480cb1f8eebc383553aead0e0f6",
+            "candidate_views": [
+              [
+                96.77,
+                [
+                  1524.5,
+                  -11,
+                  1348.5,
+                  120,
+                  9
+                ]
+              ],
+              [
+                80.11,
+                [
+                  1560.5,
+                  -3,
+                  1356.5,
+                  100,
+                  9
+                ]
+              ]
+            ]
+          },
+          "generation": {
+            "server_ready_seconds": 12.47,
+            "server_game_ready_log": "[19:26:26] [Server thread/INFO]: Done (6.157s)! For help, type \"help\"",
+            "load_and_save_seconds": 9.05,
+            "requested_areas": [
+              [
+                1500,
+                1400
+              ]
+            ],
+            "force_load_replies": [
+              "[19:26:33] [Server thread/INFO]: Marked [90, 84] chunks in minecraft:overworld from [90, 84] to [97, 90] to be force loaded"
+            ],
+            "save_reply": "[19:26:35] [Server thread/INFO]: Saved the game"
+          },
+          "capture": {
+            "kind": "vanilla",
+            "seed": 74102002,
+            "camera_views": [
+              [
+                1524.5,
+                -11,
+                1348.5,
+                120,
+                9
+              ],
+              [
+                1560.5,
+                -3,
+                1356.5,
+                100,
+                9
+              ]
+            ],
+            "client": {
+              "resolution": [
+                1280,
+                720
+              ],
+              "fov": 75,
+              "gamma": 0.5,
+              "view_distance_requested": 10,
+              "server_view_distance": 7
+            },
+            "server_ready_seconds": 13.43,
+            "server_game_ready_log": "[19:34:13] [Server thread/INFO]: Done (6.141s)! For help, type \"help\"",
+            "client_rss_kib": "VmRSS:\t 1501840 kB",
+            "client_gl_lines": []
+          }
+        },
+        "yungs": {
+          "region_scan": {
+            "origin_xz": [
+              1408,
+              1312
+            ],
+            "loaded_full_chunks": 121,
+            "sample_y": [
+              -56,
+              15
+            ],
+            "air_fraction": 0.1526,
+            "water_fraction": 0.0004,
+            "lava_fraction": 0.0037,
+            "largest_connected_dry_volume_sample": 328361,
+            "largest_dry_component_bounds": [
+              [
+                -54,
+                15
+              ],
+              [
+                1312,
+                1487
+              ],
+              [
+                1408,
+                1583
+              ]
+            ],
+            "abyss_column_fraction": 0.0,
+            "abyss_y_bounds": [],
+            "project_blocks": [],
+            "geometry_sha256": "06914d7cbbfca374a1e55e041e6b0ea39f8de6955990d6e5071d8b2fd9496710",
+            "candidate_views": [
+              [
+                96.77,
+                [
+                  1524.5,
+                  -11,
+                  1348.5,
+                  120,
+                  9
+                ]
+              ],
+              [
+                94.39,
+                [
+                  1520.5,
+                  -45,
+                  1468.5,
+                  -120,
+                  9
+                ]
+              ],
+              [
+                86.12,
+                [
+                  1540.5,
+                  -29,
+                  1452.5,
+                  -60,
+                  9
+                ]
+              ],
+              [
+                84.56,
+                [
+                  1448.5,
+                  11,
+                  1408.5,
+                  -60,
+                  9
+                ]
+              ],
+              [
+                80.55,
+                [
+                  1560.5,
+                  -3,
+                  1356.5,
+                  100,
+                  9
+                ]
+              ],
+              [
+                75.62,
+                [
+                  1520.5,
+                  -47,
+                  1444.5,
+                  -60,
+                  9
+                ]
+              ]
+            ]
+          },
+          "generation": {
+            "server_ready_seconds": 15.75,
+            "server_game_ready_log": "[19:27:22] [Server thread/INFO]: Done (6.514s)! For help, type \"help\"",
+            "load_and_save_seconds": 11.57,
+            "requested_areas": [
+              [
+                1500,
+                1400
+              ]
+            ],
+            "force_load_replies": [
+              "[19:27:31] [Server thread/INFO]: Marked [90, 84] chunks in minecraft:overworld from [90, 84] to [97, 90] to be force loaded"
+            ],
+            "save_reply": "[19:27:34] [Server thread/INFO]: Saved the game"
+          },
+          "capture": {
+            "kind": "yungs",
+            "seed": 74102002,
+            "camera_views": [
+              [
+                1524.5,
+                -11,
+                1348.5,
+                120,
+                9
+              ],
+              [
+                1520.5,
+                -45,
+                1468.5,
+                -120,
+                9
+              ]
+            ],
+            "client": {
+              "resolution": [
+                1280,
+                720
+              ],
+              "fov": 75,
+              "gamma": 0.5,
+              "view_distance_requested": 10,
+              "server_view_distance": 7
+            },
+            "server_ready_seconds": 17.76,
+            "server_game_ready_log": "[19:35:32] [Server thread/INFO]: Done (6.559s)! For help, type \"help\"",
+            "client_rss_kib": "VmRSS:\t 1832284 kB",
+            "client_gl_lines": []
+          }
+        }
+      },
+      "controlled_restart": {
+        "chunk_count": 121,
+        "coordinate_bounds_unchanged": true,
+        "exact_group_geometry_match": true,
+        "biome_mask_match": true,
+        "comparison_band_y": [
+          -56,
+          15
+        ],
+        "occupied_rock_cells_changed": 0,
+        "block_class_cells_changed": 0
+      },
+      "snapshot_after_client": {
+        "after_restart": {
+          "origin_xz": [
+            1408,
+            1312
+          ],
+          "loaded_full_chunks": 121,
+          "sample_y": [
+            -56,
+            15
+          ],
+          "air_fraction": 0.4678,
+          "water_fraction": 0.0007,
+          "lava_fraction": 0.0009,
+          "largest_connected_dry_volume_sample": 1027580,
+          "largest_dry_component_bounds": [
+            [
+              -54,
+              15
+            ],
+            [
+              1312,
+              1487
+            ],
+            [
+              1425,
+              1583
+            ]
+          ],
+          "abyss_column_fraction": 0.7448,
+          "abyss_y_bounds": [
+            -56,
+            15
+          ],
+          "project_blocks": [],
+          "geometry_sha256": "a09b983814db0602de82940e5869eab9a9905a5f3c2a01cce122a528c881c16c",
+          "compare_surface_y48_plus": [
+            0,
+            121
+          ],
+          "compare_bottom_bedrock_mask": [
+            121,
+            121
+          ],
+          "compare_underground_same_chunks": [
+            21,
+            121
+          ],
+          "additional_dry_air_in_abyss_biome": 946087
+        },
+        "first_before_restart_sha256": "26539be77b0c44c5678883b25f158b64bc5e8e8f5fa432e0115e6952bd347e38",
+        "after_restart_sha256": "a09b983814db0602de82940e5869eab9a9905a5f3c2a01cce122a528c881c16c",
+        "biomes_y16_plus": {
+          "y_min": 16,
+          "chunks": 121,
+          "same": 121,
+          "natural_biome_cells_above_16": 0
+        }
+      }
+    },
+    {
+      "seed": -92345,
+      "center_xz": [
+        650,
+        80
+      ],
+      "f3_night_vision_fps": 14,
+      "variants": {
+        "natural": {
+          "region_scan": {
+            "origin_xz": [
+              560,
+              0
+            ],
+            "loaded_full_chunks": 121,
+            "sample_y": [
+              -56,
+              15
+            ],
+            "air_fraction": 0.3852,
+            "water_fraction": 0.0083,
+            "lava_fraction": 0.0001,
+            "largest_connected_dry_volume_sample": 851235,
+            "largest_dry_component_bounds": [
+              [
+                -54,
+                15
+              ],
+              [
+                0,
+                175
+              ],
+              [
+                560,
+                735
+              ]
+            ],
+            "abyss_column_fraction": 1.0,
+            "abyss_y_bounds": [
+              -56,
+              15
+            ],
+            "project_blocks": [],
+            "geometry_sha256": "407b1ee557313ce45ea25ca0c929c031cefb0b908f282dd1c7e1866be2dae689",
+            "compare_surface_y48_plus": [
+              4,
+              121
+            ],
+            "compare_bottom_bedrock_mask": [
+              121,
+              121
+            ],
+            "compare_underground_same_chunks": [
+              1,
+              121
+            ],
+            "additional_dry_air_in_abyss_biome": 721419,
+            "candidate_views": [
+              [
+                196.42,
+                [
+                  664.5,
+                  -27,
+                  36.5,
+                  40,
+                  9
+                ]
+              ],
+              [
+                170.58,
+                [
+                  584.5,
+                  -5,
+                  24.5,
+                  -20,
+                  9
+                ]
+              ],
+              [
+                162.08,
+                [
+                  616.5,
+                  -31,
+                  76.5,
+                  -140,
+                  9
+                ]
+              ],
+              [
+                160.0,
+                [
+                  636.5,
+                  -37,
+                  36.5,
+                  20,
+                  9
+                ]
+              ],
+              [
+                151.89,
+                [
+                  592.5,
+                  -41,
+                  96.5,
+                  -180,
+                  9
+                ]
+              ],
+              [
+                143.98,
+                [
+                  648.5,
+                  -33,
+                  72.5,
+                  -120,
+                  9
+                ]
+              ]
+            ]
+          },
+          "generation": {
+            "server_ready_seconds": 37.91,
+            "server_game_ready_log": "[19:27:10] [Server thread/INFO]: Done (24.196s)! For help, type \"help\"",
+            "load_and_save_seconds": 7.68,
+            "requested_areas": [
+              [
+                650,
+                80
+              ]
+            ],
+            "force_load_replies": [
+              "[19:27:15] [Server thread/INFO]: Marked [37, 1] chunks in minecraft:overworld from [37, 1] to [44, 8] to be force loaded"
+            ],
+            "save_reply": "[19:27:17] [Server thread/INFO]: Saved the game",
+            "rss_kib": "VmRSS:\t 1729968 kB"
+          },
+          "capture": {
+            "kind": "natural",
+            "seed": -92345,
+            "camera_views": [
+              [
+                664.5,
+                -27,
+                36.5,
+                40,
+                9
+              ],
+              [
+                584.5,
+                -5,
+                24.5,
+                -20,
+                9
+              ]
+            ],
+            "client": {
+              "resolution": [
+                1280,
+                720
+              ],
+              "fov": 75,
+              "gamma": 0.5,
+              "view_distance_requested": 10,
+              "server_view_distance": 7
+            },
+            "server_ready_seconds": 14.52,
+            "server_game_ready_log": "[19:32:52] [Server thread/INFO]: Done (5.020s)! For help, type \"help\"",
+            "natural--92345-1-blue-status": "[19:33:20] [Render thread/INFO]: [System] [CHAT] {\"profile\":\"blue\",\"active\":true,\"natural_biome_blend\":1.0,\"overworld_local_scope\":false,\"shader_ready\":true,\"terrain_shader_selections\":234,\"config_status\":\"loaded\",\"parameters\":{\"name\":\"blue\",\"color\":[0.24,0.63,0.95],\"base\":0.34,\"anchor\":[-20.0,52.0,-80.0],\"radius\":105.0,\"radiance\":1.65,\"direction\":[-0.25,0.6,-0.75],\"airColor\":[0.07,0.34,0.57],\"airStart\":30.0,\"airEnd\":235.0,\"airMax\":0.26},\"depth_parameters\":[12.0,-58.0,0.0,28.0]}",
+            "natural--92345-2-blue-status": "[19:33:34] [Render thread/INFO]: [System] [CHAT] {\"profile\":\"blue\",\"active\":true,\"natural_biome_blend\":1.0,\"overworld_local_scope\":false,\"shader_ready\":true,\"terrain_shader_selections\":363,\"config_status\":\"loaded\",\"parameters\":{\"name\":\"blue\",\"color\":[0.24,0.63,0.95],\"base\":0.34,\"anchor\":[-20.0,52.0,-80.0],\"radius\":105.0,\"radiance\":1.65,\"direction\":[-0.25,0.6,-0.75],\"airColor\":[0.07,0.34,0.57],\"airStart\":30.0,\"airEnd\":235.0,\"airMax\":0.26},\"depth_parameters\":[12.0,-58.0,0.0,28.0]}",
+            "surface_position": "[19:33:43] [Server thread/INFO]: AbyssTester has the following entity data: [664.5d, 59.68873098502217d, 36.5d]",
+            "surface_status": "[19:33:46] [Render thread/INFO]: [System] [CHAT] {\"profile\":\"blue\",\"active\":false,\"natural_biome_blend\":0.0,\"overworld_local_scope\":false,\"shader_ready\":true,\"terrain_shader_selections\":450,\"config_status\":\"loaded\",\"parameters\":{\"name\":\"blue\",\"color\":[0.24,0.63,0.95],\"base\":0.34,\"anchor\":[-20.0,52.0,-80.0],\"radius\":105.0,\"radiance\":1.65,\"direction\":[-0.25,0.6,-0.75],\"airColor\":[0.07,0.34,0.57],\"airStart\":30.0,\"airEnd\":235.0,\"airMax\":0.26},\"depth_parameters\":[12.0,-58.0,0.0,28.0]}",
+            "start-pos": "[19:33:52] [Server thread/INFO]: AbyssTester has the following entity data: [608.5d, -9.0d, 121.5d]",
+            "start-health": "[19:33:52] [Server thread/INFO]: AbyssTester has the following entity data: 20.0f",
+            "start-flying": "[19:33:52] [Server thread/INFO]: AbyssTester has the following entity data: 0b",
+            "end-pos": "[19:33:55] [Server thread/INFO]: AbyssTester has the following entity data: [599.575661562926d, -9.0d, 121.5d]",
+            "end-health": "[19:33:55] [Server thread/INFO]: AbyssTester has the following entity data: 20.0f",
+            "end-flying": "[19:33:55] [Server thread/INFO]: AbyssTester has the following entity data: 0b",
+            "client_rss_kib": "VmRSS:\t 1681500 kB",
+            "client_gl_lines": [
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain",
+              "[19:33:10] [Render thread/INFO]: [STDOUT]: ABYSS_SPACE_SHADER_READY glimmeringabyss:space_terrain"
+            ]
+          }
+        },
+        "vanilla": {
+          "region_scan": {
+            "origin_xz": [
+              560,
+              0
+            ],
+            "loaded_full_chunks": 121,
+            "sample_y": [
+              -56,
+              15
+            ],
+            "air_fraction": 0.0682,
+            "water_fraction": 0.008,
+            "lava_fraction": 0.0001,
+            "largest_connected_dry_volume_sample": 127118,
+            "largest_dry_component_bounds": [
+              [
+                -54,
+                15
+              ],
+              [
+                0,
+                175
+              ],
+              [
+                570,
+                735
+              ]
+            ],
+            "abyss_column_fraction": 0.0,
+            "abyss_y_bounds": [],
+            "project_blocks": [],
+            "geometry_sha256": "fdc20f1ebfbf8f62364c43459cdd28ca4a045d56a4252cd4b926137540ed52b5",
+            "candidate_views": [
+              [
+                94.57,
+                [
+                  672.5,
+                  -37,
+                  24.5,
+                  -60,
+                  9
+                ]
+              ],
+              [
+                84.88,
+                [
+                  712.5,
+                  -41,
+                  28.5,
+                  100,
+                  9
+                ]
+              ],
+              [
+                68.9,
+                [
+                  604.5,
+                  -21,
+                  76.5,
+                  -100,
+                  9
+                ]
+              ],
+              [
+                63.39,
+                [
+                  636.5,
+                  -27,
+                  68.5,
+                  -80,
+                  9
+                ]
+              ],
+              [
+                62.02,
+                [
+                  580.5,
+                  -5,
+                  116.5,
+                  -140,
+                  9
+                ]
+              ],
+              [
+                60.66,
+                [
+                  584.5,
+                  -7,
+                  92.5,
+                  -40,
+                  9
+                ]
+              ]
+            ]
+          },
+          "generation": {
+            "server_ready_seconds": 12.84,
+            "server_game_ready_log": "[19:26:52] [Server thread/INFO]: Done (6.517s)! For help, type \"help\"",
+            "load_and_save_seconds": 10.13,
+            "requested_areas": [
+              [
+                650,
+                80
+              ]
+            ],
+            "force_load_replies": [
+              "[19:27:00] [Server thread/INFO]: Marked [37, 1] chunks in minecraft:overworld from [37, 1] to [44, 8] to be force loaded"
+            ],
+            "save_reply": "[19:27:02] [Server thread/INFO]: Saved the game"
+          },
+          "capture": {
+            "kind": "vanilla",
+            "seed": -92345,
+            "camera_views": [
+              [
+                672.5,
+                -37,
+                24.5,
+                -60,
+                9
+              ]
+            ],
+            "client": {
+              "resolution": [
+                1280,
+                720
+              ],
+              "fov": 75,
+              "gamma": 0.5,
+              "view_distance_requested": 10,
+              "server_view_distance": 7
+            },
+            "server_ready_seconds": 11.84,
+            "server_game_ready_log": "[19:34:53] [Server thread/INFO]: Done (5.048s)! For help, type \"help\"",
+            "client_rss_kib": "VmRSS:\t 1672424 kB",
+            "client_gl_lines": []
+          }
+        },
+        "yungs": {
+          "region_scan": {
+            "origin_xz": [
+              560,
+              0
+            ],
+            "loaded_full_chunks": 121,
+            "sample_y": [
+              -56,
+              15
+            ],
+            "air_fraction": 0.1847,
+            "water_fraction": 0.0193,
+            "lava_fraction": 0.0,
+            "largest_connected_dry_volume_sample": 405542,
+            "largest_dry_component_bounds": [
+              [
+                -54,
+                15
+              ],
+              [
+                0,
+                175
+              ],
+              [
+                560,
+                735
+              ]
+            ],
+            "abyss_column_fraction": 0.0,
+            "abyss_y_bounds": [],
+            "project_blocks": [],
+            "geometry_sha256": "75e950d1eb7172c591d5edaab2c7b5560e46d4754be05e4f28e21f55aa4af8fa",
+            "candidate_views": [
+              [
+                109.28,
+                [
+                  712.5,
+                  -31,
+                  48.5,
+                  140,
+                  9
+                ]
+              ],
+              [
+                99.66,
+                [
+                  616.5,
+                  -27,
+                  76.5,
+                  -100,
+                  9
+                ]
+              ],
+              [
+                98.56,
+                [
+                  676.5,
+                  -33,
+                  44.5,
+                  -160,
+                  9
+                ]
+              ],
+              [
+                79.52,
+                [
+                  604.5,
+                  -29,
+                  40.5,
+                  -40,
+                  9
+                ]
+              ],
+              [
+                76.2,
+                [
+                  584.5,
+                  -11,
+                  100.5,
+                  -80,
+                  9
+                ]
+              ],
+              [
+                75.35,
+                [
+                  624.5,
+                  11,
+                  136.5,
+                  140,
+                  9
+                ]
+              ]
+            ]
+          },
+          "generation": {
+            "server_ready_seconds": 14.67,
+            "server_game_ready_log": "[19:27:52] [Server thread/INFO]: Done (6.283s)! For help, type \"help\"",
+            "load_and_save_seconds": 15.96,
+            "requested_areas": [
+              [
+                650,
+                80
+              ]
+            ],
+            "force_load_replies": [
+              "[19:28:05] [Server thread/INFO]: Marked [37, 1] chunks in minecraft:overworld from [37, 1] to [44, 8] to be force loaded"
+            ],
+            "save_reply": "[19:28:08] [Server thread/INFO]: Saved the game"
+          },
+          "capture": {
+            "kind": "yungs",
+            "seed": -92345,
+            "camera_views": [
+              [
+                712.5,
+                -31,
+                48.5,
+                140,
+                9
+              ]
+            ],
+            "client": {
+              "resolution": [
+                1280,
+                720
+              ],
+              "fov": 75,
+              "gamma": 0.5,
+              "view_distance_requested": 10,
+              "server_view_distance": 7
+            },
+            "server_ready_seconds": 17.3,
+            "server_game_ready_log": "[19:36:22] [Server thread/INFO]: Done (7.291s)! For help, type \"help\"",
+            "client_rss_kib": "VmRSS:\t 1306704 kB",
+            "client_gl_lines": []
+          }
+        }
+      },
+      "controlled_restart": {
+        "chunk_count": 121,
+        "coordinate_bounds_unchanged": true,
+        "exact_group_geometry_match": true,
+        "biome_mask_match": true,
+        "comparison_band_y": [
+          -56,
+          15
+        ],
+        "occupied_rock_cells_changed": 0,
+        "block_class_cells_changed": 0
+      },
+      "snapshot_after_client": {
+        "after_restart": {
+          "origin_xz": [
+            560,
+            0
+          ],
+          "loaded_full_chunks": 121,
+          "sample_y": [
+            -56,
+            15
+          ],
+          "air_fraction": 0.3846,
+          "water_fraction": 0.0087,
+          "lava_fraction": 0.0002,
+          "largest_connected_dry_volume_sample": 850018,
+          "largest_dry_component_bounds": [
+            [
+              -54,
+              15
+            ],
+            [
+              0,
+              175
+            ],
+            [
+              560,
+              735
+            ]
+          ],
+          "abyss_column_fraction": 1.0,
+          "abyss_y_bounds": [
+            -56,
+            15
+          ],
+          "project_blocks": [],
+          "geometry_sha256": "43daae23bc223a63eb3bfdf6e38d8dde51c220056feb9071049e49305a91d0be",
+          "compare_surface_y48_plus": [
+            4,
+            121
+          ],
+          "compare_bottom_bedrock_mask": [
+            121,
+            121
+          ],
+          "compare_underground_same_chunks": [
+            1,
+            121
+          ],
+          "additional_dry_air_in_abyss_biome": 721032
+        },
+        "first_before_restart_sha256": "407b1ee557313ce45ea25ca0c929c031cefb0b908f282dd1c7e1866be2dae689",
+        "after_restart_sha256": "43daae23bc223a63eb3bfdf6e38d8dde51c220056feb9071049e49305a91d0be",
+        "biomes_y16_plus": {
+          "y_min": 16,
+          "chunks": 121,
+          "same": 121,
+          "natural_biome_cells_above_16": 0
+        }
+      }
+    }
+  ],
+  "note": "The two underground windows were selected after surveying. Timing is wall clock, some processes overlapped. FPS values are F3 readings with vanilla night vision, no blue, not a benchmark.",
+  "old_save_upgrade": {
+    "identical_audit_sha256": "2dc82ebe8441001918c5a04d27dc19e1d1af3dba87bf9d7924e7f45ed8d57448",
+    "seed": 74102002,
+    "layout": 103,
+    "pass": true,
+    "geometry_sample_count": 34288,
+    "geometry_sha256": "d2f1a25f41939572f44c6933899c142ab7b093f7298e31119a7fe1058f78c8d3",
+    "player_witness_gold": true
+  },
+  "known_limitations": [
+    "Surface decoration snapshots differ from bare vanilla, including in the separate Fabric-only control.",
+    "Underwater shader compatibility and Android/Windows GPU were not verified.",
+    "The cave windows are not long-distance survival routes or representative coverage.",
+    "YUNG’s initial concurrent-host run timed out. Both later isolated client comparisons succeeded.",
+    "Very short capture start reported an X11 frame read error. The final video has valid gameplay frames and no audio."
+  ]
+}
