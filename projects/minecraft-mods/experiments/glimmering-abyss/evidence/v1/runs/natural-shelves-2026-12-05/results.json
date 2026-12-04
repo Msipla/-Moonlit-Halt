@@ -1,0 +1,749 @@
+{
+  "source": "3b2cfe210cd3d86288ce0f4d9384efda00397f2a",
+  "source_task": "1f6892ff4cac8defbb3060351592288a0cf3a0e7",
+  "candidate": {
+    "filename": "glimmering-abyss-1.0.0-preview.4+shelf-study.jar",
+    "sha256": "cc491233dbc55caf413ac34b7bfb6a1fa2aac3e888ffefeb62d375d3c88d1356",
+    "size_bytes": 5090070
+  },
+  "unit_tests": {
+    "passed": 20,
+    "failed": 0
+  },
+  "natural_comparison": {
+    "seed": 74102002,
+    "center_xz": [
+      1500,
+      1400
+    ],
+    "chunk_count": 121,
+    "old": {
+      "pointed_dripstone": 15255,
+      "dripstone_block": 75271,
+      "warm_windows": 0
+    },
+    "refined": {
+      "pointed_dripstone": 3607,
+      "dripstone_block": 42409,
+      "warm_windows": 0
+    }
+  },
+  "sample_outside_lower_strata": {
+    "count": 3528,
+    "changes": 152,
+    "bedrock_plane_changes": 0
+  },
+  "preview4_reopen": {
+    "layout": 103,
+    "sample_count": 34288,
+    "before_after": "f0092d27248969b74915d78b52ff346ae56816159095681fa9376011c1a45da3",
+    "player_gold": true
+  },
+  "generation": {
+    "trio-validation-74102002": [
+      {
+        "anchor": [
+          94,
+          76
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              1530,
+              -22,
+              1230
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 0,
+            "warm_windows": 14,
+            "door": [
+              1523,
+              -21,
+              1231
+            ],
+            "approach": [
+              1523,
+              -22,
+              1229
+            ],
+            "front": "north"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          94,
+          88
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              1494,
+              -51,
+              1414
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 0,
+            "warm_windows": 14,
+            "door": [
+              1495,
+              -50,
+              1421
+            ],
+            "approach": [
+              1493,
+              -51,
+              1421
+            ],
+            "front": "west"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          98,
+          76
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              1596,
+              -50,
+              1232
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 0,
+            "warm_windows": 14,
+            "door": [
+              1589,
+              -49,
+              1233
+            ],
+            "approach": [
+              1589,
+              -50,
+              1231
+            ],
+            "front": "north"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          98,
+          80
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              1588,
+              -52,
+              1302
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 0,
+            "warm_windows": 14,
+            "door": [
+              1587,
+              -51,
+              1295
+            ],
+            "approach": [
+              1589,
+              -51,
+              1295
+            ],
+            "front": "east"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          98,
+          84
+        ],
+        "house_count": 3,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              1582,
+              -51,
+              1348
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 7,
+            "warm_windows": 14,
+            "door": [
+              1589,
+              -50,
+              1347
+            ],
+            "approach": [
+              1589,
+              -51,
+              1349
+            ],
+            "front": "south"
+          },
+          {
+            "kind": "garden_residence",
+            "origin": [
+              1566,
+              -51,
+              1358
+            ],
+            "full_chunks": true,
+            "blocks": 853,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 0,
+            "warm_windows": 14,
+            "door": [
+              1573,
+              -50,
+              1359
+            ],
+            "approach": [
+              1573,
+              -51,
+              1357
+            ],
+            "front": "north"
+          },
+          {
+            "kind": "weaving_workshop",
+            "origin": [
+              1596,
+              -50,
+              1356
+            ],
+            "full_chunks": true,
+            "blocks": 1075,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 196,
+            "footings": 0,
+            "warm_windows": 14,
+            "door": [
+              1595,
+              -49,
+              1364
+            ],
+            "approach": [
+              1597,
+              -50,
+              1364
+            ],
+            "front": "east"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          98,
+          88
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              1584,
+              -50,
+              1394
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 24,
+            "warm_windows": 14,
+            "door": [
+              1585,
+              -49,
+              1401
+            ],
+            "approach": [
+              1583,
+              -50,
+              1401
+            ],
+            "front": "west"
+          }
+        ]
+      }
+    ],
+    "shelf_abyss-74102002": [
+      {
+        "anchor": [
+          94,
+          92
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              1532,
+              -50,
+              1472
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 0,
+            "warm_windows": 14,
+            "door": [
+              1525,
+              -49,
+              1473
+            ],
+            "approach": [
+              1525,
+              -50,
+              1471
+            ],
+            "front": "north"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          98,
+          88
+        ],
+        "house_count": 2,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              1594,
+              -51,
+              1410
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 20,
+            "warm_windows": 14,
+            "door": [
+              1587,
+              -50,
+              1411
+            ],
+            "approach": [
+              1587,
+              -51,
+              1409
+            ],
+            "front": "north"
+          },
+          {
+            "kind": "garden_residence",
+            "origin": [
+              1582,
+              -50,
+              1394
+            ],
+            "full_chunks": true,
+            "blocks": 853,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 18,
+            "warm_windows": 14,
+            "door": [
+              1589,
+              -49,
+              1395
+            ],
+            "approach": [
+              1589,
+              -50,
+              1393
+            ],
+            "front": "north"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          98,
+          84
+        ],
+        "house_count": 2,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              1584,
+              -50,
+              1352
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 0,
+            "warm_windows": 14,
+            "door": [
+              1585,
+              -49,
+              1359
+            ],
+            "approach": [
+              1583,
+              -50,
+              1359
+            ],
+            "front": "west"
+          },
+          {
+            "kind": "garden_residence",
+            "origin": [
+              1596,
+              -51,
+              1348
+            ],
+            "full_chunks": true,
+            "blocks": 853,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 7,
+            "warm_windows": 14,
+            "door": [
+              1589,
+              -50,
+              1347
+            ],
+            "approach": [
+              1589,
+              -51,
+              1349
+            ],
+            "front": "south"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          98,
+          80
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              1588,
+              -52,
+              1294
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 2,
+            "warm_windows": 14,
+            "door": [
+              1587,
+              -51,
+              1287
+            ],
+            "approach": [
+              1589,
+              -51,
+              1287
+            ],
+            "front": "east"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          98,
+          92
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              1580,
+              -51,
+              1470
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 16,
+            "warm_windows": 14,
+            "door": [
+              1587,
+              -50,
+              1469
+            ],
+            "approach": [
+              1587,
+              -50,
+              1471
+            ],
+            "front": "south"
+          }
+        ]
+      }
+    ],
+    "shelf_abyss--92345": [
+      {
+        "anchor": [
+          35,
+          -1
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              574,
+              -52,
+              0
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 0,
+            "warm_windows": 14,
+            "door": [
+              567,
+              -51,
+              1
+            ],
+            "approach": [
+              567,
+              -52,
+              -1
+            ],
+            "front": "north"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          35,
+          3
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              574,
+              -52,
+              34
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 0,
+            "warm_windows": 14,
+            "door": [
+              575,
+              -51,
+              41
+            ],
+            "approach": [
+              573,
+              -52,
+              41
+            ],
+            "front": "west"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          31,
+          3
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              500,
+              -48,
+              76
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 23,
+            "warm_windows": 14,
+            "door": [
+              507,
+              -47,
+              75
+            ],
+            "approach": [
+              507,
+              -48,
+              77
+            ],
+            "front": "south"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          39,
+          3
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              638,
+              -52,
+              50
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 0,
+            "warm_windows": 14,
+            "door": [
+              639,
+              -51,
+              57
+            ],
+            "approach": [
+              637,
+              -52,
+              57
+            ],
+            "front": "west"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          39,
+          7
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              652,
+              -52,
+              100
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 0,
+            "warm_windows": 14,
+            "door": [
+              645,
+              -51,
+              101
+            ],
+            "approach": [
+              645,
+              -52,
+              99
+            ],
+            "front": "north"
+          }
+        ]
+      },
+      {
+        "anchor": [
+          43,
+          3
+        ],
+        "house_count": 1,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              704,
+              -49,
+              48
+            ],
+            "full_chunks": true,
+            "blocks": 851,
+            "mismatches": 0,
+            "unsupported": 0,
+            "base_columns": 144,
+            "footings": 6,
+            "warm_windows": 14,
+            "door": [
+              705,
+              -48,
+              55
+            ],
+            "approach": [
+              703,
+              -49,
+              55
+            ],
+            "front": "west"
+          }
+        ]
+      }
+    ]
+  }
+}
