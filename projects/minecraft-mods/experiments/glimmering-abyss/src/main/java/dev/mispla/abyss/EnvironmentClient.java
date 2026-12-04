@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.Text;
@@ -20,14 +21,23 @@ public final class EnvironmentClient implements ClientModInitializer {
         SpaceLighting.initialize();
         ClientCommandRegistrationCallback.EVENT.register((dispatcher,access)->{
             var root=literal("abyssrender").executes(c->{c.getSource().sendFeedback(Text.literal("A vanilla | B natural | C silhouette; current="+selectedName()));return 1;});
-            for(String name:new String[]{"a","b","c","veil","blue","copper","blue-clear","blue-no-field","blue95","blue95-fog"})root.then(literal(name).executes(c->{select(name);c.getSource().sendFeedback(Text.literal("[Abyss render] "+name+" / study only / world light unchanged"));return 1;}));
+            for(String name:new String[]{"a","b","c","veil","blue","copper","blue-clear","blue-no-field","blue95","blue95-fog"})root.then(literal(name).executes(c->{select(name);c.getSource().sendFeedback(Text.literal("[Abyss render] "+name+" / world light unchanged"));return 1;}));
+            root.then(literal("natural-status").executes(c -> {
+                c.getSource().sendFeedback(Text.literal(SpaceLighting.measurements().toString()));
+                return 1;
+            }));
             root.then(literal("reload").executes(c->{SpaceLighting.reload();c.getSource().sendFeedback(Text.literal("[Abyss visuals] reload requested; check config status/log"));return 1;}));
             dispatcher.register(root);
         });
-        WorldRenderEvents.START.register(c->update());
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> SpaceLighting.resetNaturalScope());
+        WorldRenderEvents.START.register(c -> {
+            update();
+            SpaceLighting.updateNaturalScope();
+        });
         WorldRenderEvents.AFTER_ENTITIES.register(GlowMarkers::render);
     }
     public static void select(String name) {
+        if (name.equals("a") || name.equals("blue")) SpaceLighting.setNaturalEnabled(name.equals("blue"));
         if(SpaceLighting.select(name)){selected=RenderProfile.A;current=selected;System.out.println("ABYSS_SPACE_PROFILE "+name);return;}
         var next=RenderProfile.named(name);if(next==null)throw new IllegalArgumentException(name);SpaceLighting.disable();
         update();from=current;selected=next;changed=System.nanoTime();if(next==RenderProfile.A)current=next;

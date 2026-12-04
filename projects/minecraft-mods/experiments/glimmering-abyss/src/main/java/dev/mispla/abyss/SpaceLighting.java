@@ -7,11 +7,15 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.ShaderProgram;
 import net.minecraft.client.render.CameraSubmersionType;
 import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.world.ClientWorld;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.World;
 import net.minecraft.util.Identifier;
 import java.nio.file.*;
 import java.util.*;
 
-/** Opt-in, study-dimension solid/cutout shader. No vanilla resource is replaced. */
+/** Solid/cutout shader for the historical scenes and the opt-in natural biome. */
 public final class SpaceLighting {
     private static final Map<String,SpaceProfile> profiles=new LinkedHashMap<>();
     private static final Map<String,float[]> depthProfiles=new LinkedHashMap<>();
@@ -19,6 +23,10 @@ public final class SpaceLighting {
     private static ShaderProgram shader;
     private static long draws;
     private static String configStatus="not loaded";
+    private static boolean naturalEnabled = true;
+    private static float naturalWeight;
+    private static long lastFrame;
+    private static ClientWorld lastWorld;
     public static void initialize() {
         reload();
         CoreShaderRegistrationCallback.EVENT.register(context->context.register(
@@ -79,9 +87,48 @@ public final class SpaceLighting {
     public static boolean select(String name){SpaceProfile p=profiles.get(name);if(p==null)return false;selected=p;return true;}
     public static void disable(){selected=null;}
     public static String selectedName(){return selected==null?null:selected.name();}
-    private static SpaceProfile effective(){return JourneyClient.origin()!=null?profiles.get("blue"):selected;}
+    public static void setNaturalEnabled(boolean enabled) {
+        naturalEnabled = enabled;
+        if (!enabled) naturalWeight = 0;
+    }
+
+    public static void resetNaturalScope() {
+        lastWorld = null;
+        naturalWeight = 0;
+    }
+
+    public static void updateNaturalScope() {
+        var client = MinecraftClient.getInstance();
+        var world = client.world;
+        long now = System.nanoTime();
+        if (world != lastWorld) {
+            lastWorld = world;
+            naturalWeight = 0;
+            lastFrame = now;
+        }
+        float step = Math.min(1, (now - lastFrame) / 420_000_000f);
+        lastFrame = now;
+        if (!naturalEnabled || world == null || !world.getRegistryKey().equals(World.OVERWORLD)) {
+            naturalWeight = 0;
+            return;
+        }
+        var camera = client.gameRenderer.getCamera();
+        var pos = BlockPos.ofFloored(camera.getPos());
+        float target = pos.getY() >= -60 && pos.getY() < 16
+                && world.getBiome(pos).matchesKey(NaturalAbyssBiomeSource.BIOME)
+                ? MathHelper.clamp((16 - (float) camera.getPos().y) / 10, 0, 1) : 0;
+        naturalWeight += MathHelper.clamp(target - naturalWeight, -step, step);
+    }
+
+    private static boolean naturalActive() {
+        return naturalWeight > 0 && JourneyClient.origin() == null && !EnvironmentClient.studyActive();
+    }
+
+    private static SpaceProfile effective() {
+        return JourneyClient.origin() != null || naturalActive() ? profiles.get("blue") : selected;
+    }
     public static boolean active(){
-        MinecraftClient c=MinecraftClient.getInstance();return effective()!=null&&shader!=null&&(EnvironmentClient.studyActive()||JourneyClient.origin()!=null)
+        MinecraftClient c=MinecraftClient.getInstance();return effective()!=null&&shader!=null&&(EnvironmentClient.studyActive() || JourneyClient.origin()!=null || naturalActive())
                 &&c.gameRenderer.getCamera().getSubmersionType()==CameraSubmersionType.NONE;
     }
     public static ShaderProgram terrain(float cutoff) {
@@ -89,12 +136,16 @@ public final class SpaceLighting {
         SpaceProfile p=effective();var camera=MinecraftClient.getInstance().gameRenderer.getCamera().getPos();
         var origin=JourneyClient.origin();
         shader.getUniformOrDefault("EnvCamera").set((float)(camera.x-(origin==null?0:origin.getX())),(float)(camera.y-(origin==null?0:origin.getY())),(float)(camera.z-(origin==null?0:origin.getZ())));
-        shader.getUniformOrDefault("EnvScoped").set(origin==null?0f:1f);
+        boolean natural = naturalActive();
+        shader.getUniformOrDefault("EnvScoped").set(natural ? 2f : origin == null ? 0f : 1f);
+        shader.getUniformOrDefault("EnvNaturalWeight").set(naturalWeight);
         shader.getUniformOrDefault("EnvBounds").set(JourneyClient.layout>=100?-208f:-112f,JourneyClient.layout>=100?128f:112f,JourneyClient.layout>=100?-320f:-176f,JourneyClient.layout>=100?128f:112f);
         vecUniform("EnvColor",p.color());vecUniform("EnvDirection",p.direction());vecUniform("EnvAirColor",p.airColor());
-        shader.getUniformOrDefault("EnvBase").set(p.base());shader.getUniformOrDefault("EnvRadiance").set(p.radiance());
+        shader.getUniformOrDefault("EnvBase").set(natural ? p.base() * 1.75f : p.base());
+        shader.getUniformOrDefault("EnvRadiance").set(natural ? 0 : p.radiance());
         float[] a=p.anchor();shader.getUniformOrDefault("EnvAnchor").set(a[0],a[1],a[2],p.radius());
-        shader.getUniformOrDefault("EnvAirRange").set(p.airStart(),p.airEnd());shader.getUniformOrDefault("EnvAirMax").set(p.airMax());
+        shader.getUniformOrDefault("EnvAirRange").set(p.airStart(), p.airEnd());
+        shader.getUniformOrDefault("EnvAirMax").set(natural ? p.airMax() * 0.65f : p.airMax());
         float[] depth=depthProfiles.getOrDefault(p.name(),new float[]{12,-58,0,28});
         shader.getUniformOrDefault("EnvDepth").set(depth[0],depth[1],depth[2],depth[3]);
         shader.getUniformOrDefault("AlphaCutoff").set(cutoff);draws++;return shader;
@@ -102,6 +153,7 @@ public final class SpaceLighting {
     private static void vecUniform(String name,float[] v){shader.getUniformOrDefault(name).set(v[0],v[1],v[2]);}
     public static JsonObject measurements() {
         var o=new JsonObject();o.addProperty("profile",effective()==null?null:effective().name());o.addProperty("active",active());
+        o.addProperty("natural_biome_blend", naturalWeight);
         var origin=JourneyClient.origin();o.addProperty("overworld_local_scope",origin!=null);if(origin!=null)o.addProperty("scene_origin",origin.toShortString());
         o.addProperty("shader_ready",shader!=null);o.addProperty("terrain_shader_selections",draws);o.addProperty("config_status",configStatus);
         if(selected!=null){o.add("parameters",new Gson().toJsonTree(selected));o.add("depth_parameters",new Gson().toJsonTree(depthProfiles.getOrDefault(selected.name(),new float[]{12,-58,0,28})));}return o;

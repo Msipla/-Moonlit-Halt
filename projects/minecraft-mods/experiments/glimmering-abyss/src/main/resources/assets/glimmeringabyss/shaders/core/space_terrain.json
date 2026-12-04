@@ -231,6 +231,12 @@
       ]
     },
     {
+      "name": "EnvNaturalWeight",
+      "type": "float",
+      "count": 1,
+      "values": [0]
+    },
+    {
       "name": "EnvBounds",
       "type": "float",
       "count": 4,

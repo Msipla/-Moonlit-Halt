@@ -1,0 +1,81 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import java.util.zip.ZipFile
+
+// Derive this preset from the pinned 1.20.1 data in Loom's official server jar.
+def vanillaServer = providers.provider { loom.minecraftProvider.minecraftExtractedServerJar }
+def naturalWorldResources = layout.buildDirectory.dir('generated/natural-world')
+def naturalWorldData = tasks.register('generateNaturalWorldData') {
+    inputs.file(vanillaServer)
+    outputs.dir(naturalWorldResources)
+    doLast {
+        def binary = { type, first, second ->
+            [type: "minecraft:${type}", argument1: first, argument2: second]
+        }
+        def noise = { name, xz, y ->
+            [type: 'minecraft:noise', noise: "minecraft:${name}", xz_scale: xz, y_scale: y]
+        }
+        def gradient = { y0, y1, a, b ->
+            [type: 'minecraft:y_clamped_gradient', from_y: y0, to_y: y1, from_value: a, to_value: b]
+        }
+        def range = { input, lower, upper, inside, outside ->
+            [type: 'minecraft:range_choice', input: input, min_inclusive: lower,
+             max_exclusive: upper, when_in_range: inside, when_out_of_range: outside]
+        }
+        def write = { path, data ->
+            def file = naturalWorldResources.get().file("data/glimmeringabyss/worldgen/${path}.json").asFile
+            file.parentFile.mkdirs()
+            file.text = JsonOutput.prettyPrint(JsonOutput.toJson(data)) + '\n'
+        }
+        new ZipFile(vanillaServer.get()).withCloseable { zip ->
+            def read = { path ->
+                zip.getInputStream(zip.getEntry("data/minecraft/worldgen/${path}.json"))
+                    .withCloseable { new JsonSlurper().parse(it) }
+            }
+            def settings = read('noise_settings/overworld')
+            def terrain = settings.noise_router.final_density.argument1.argument.argument2.argument
+            def vanilla = terrain.argument
+            // A larger anisotropic sample of vanilla cheese and layer noise,
+            // with the native pillar field. Vanilla caves remain connected to it.
+            def cheese = binary('add', 0.12, noise('cave_cheese', 0.46, 0.56))
+            def layers = binary('mul', 1.65, [type: 'minecraft:square', argument: noise('cave_layer', 0.67, 2.8)])
+            def pillars = 'minecraft:overworld/caves/pillars'
+            def cave = binary('max', binary('add', cheese, layers), range(pillars, -1000000, 0.028, -1, pillars))
+            // A positive guard fades out additional openings at the bottom,
+            // under the surface, and on either side of the inland climate band.
+            def inland = 'minecraft:overworld/continents'
+            def coast = binary('mul', 2.5, binary('add', 0.11, binary('mul', -1, inland)))
+            def farInland = binary('mul', 2.5, binary('add', -0.74, inland))
+            def height = binary('max', gradient(-56, -43, 0.6, -1), gradient(-9, 16, -1, 0.6))
+            def allowance = binary('max', height, binary('max', coast, farInland))
+            def openings = binary('max', cave, allowance)
+            // Add only within the existing blend/interpolation path. Preserve
+            // the exact original density outside this height interval.
+            terrain.argument = range('minecraft:y', -56, 16,
+                binary('min', vanilla, openings), vanilla)
+            write('noise_settings/natural_abyss', settings)
+
+            def biome = read('biome/dripstone_caves')
+            biome.spawners = [:]
+            biome.spawn_costs = [:]
+            biome.effects.remove('mood_sound')
+            biome.effects.remove('music')
+            biome.features[1] = ['minecraft:lake_lava_underground']
+            biome.features[3] = []
+            biome.features[9] = ['minecraft:glow_lichen']
+            write('biome/natural_abyss', biome)
+
+            def preset = read('world_preset/normal')
+            def generator = preset.dimensions['minecraft:overworld'].generator
+            generator.settings = 'glimmeringabyss:natural_abyss'
+            generator.biome_source = [type: 'glimmeringabyss:natural_abyss',
+                overworld: generator.biome_source, abyss: 'glimmeringabyss:natural_abyss']
+            write('world_preset/natural_abyss', preset)
+        }
+    }
+}
+
+tasks.named('processResources') {
+    from(naturalWorldResources)
+    dependsOn(naturalWorldData)
+}

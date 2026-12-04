@@ -64,6 +64,7 @@ public final class GlimmeringAbyss implements ModInitializer {
         SceneSafety.initialize();
         Journey.initialize();
         CreativeDebug.initialize();
+        Registry.register(Registries.BIOME_SOURCE, id("natural_abyss"), NaturalAbyssBiomeSource.CODEC);
         OverworldLandscape.initialize();
         Phase7Audit.initialize();
         Registry.register(Registries.BLOCK, id("warm_window"), WARM_WINDOW);

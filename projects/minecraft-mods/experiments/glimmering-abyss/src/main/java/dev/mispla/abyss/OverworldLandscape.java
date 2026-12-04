@@ -36,7 +36,9 @@ public final class OverworldLandscape {
     private OverworldLandscape(){}
     public static void initialize(){ServerTickEvents.END_SERVER_TICK.register(server->{
         if(!Boolean.parseBoolean(System.getProperty("abyss.worldgen.enabled","true")))return;
-        var w=server.getOverworld();if(w.getTime()%2==0)tick(w);
+        var w=server.getOverworld();
+        if (w.getChunkManager().getChunkGenerator().getBiomeSource() instanceof NaturalAbyssBiomeSource) return;
+        if(w.getTime()%2==0)tick(w);
     });}
     private static int height(ServerWorld w,int x,int z){return w.getChunkManager().getChunkGenerator().getHeight(x,z,Heightmap.Type.OCEAN_FLOOR_WG,w,w.getChunkManager().getNoiseConfig());}
     /** World.getTopY returns bottom Y for an unloaded remote chunk. Load explicitly. */
