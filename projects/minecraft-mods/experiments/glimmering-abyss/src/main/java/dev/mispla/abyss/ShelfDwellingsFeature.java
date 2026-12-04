@@ -9,6 +9,7 @@ import java.util.Map;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.FallingBlock;
+import net.minecraft.block.StairsBlock;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.structure.StructurePlacementData;
@@ -220,6 +221,8 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                             // The template has a one-block covered doorstep outside its door.
                             if (!walkable(approach)) approach = approach.down();
                             if (!walkable(approach)) continue;
+                            if (approach.getY() < door.getY() && !emptyChunks(approach.getX(), approach.getZ(),
+                                    approach.getX(), approach.getZ())) continue;
                             BlockBox box = new BlockBox(x, y, z, endX, y + height - 1, endZ);
                             if (!withinBiome(box, door)) continue;
                             int score = 6 * (y - LOW) - 3 * footings
@@ -339,6 +342,11 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                         world.setBlockState(new BlockPos(x, y, z), Blocks.COBBLED_DEEPSLATE.getDefaultState(), WRITE_FLAGS);
                     }
                 }
+            if (house.approach.getY() < house.door.getY()) {
+                // The single stair occupies already-checked air at the threshold.
+                world.setBlockState(house.approach, Blocks.COBBLED_DEEPSLATE_STAIRS.getDefaultState()
+                        .with(StairsBlock.FACING, house.front.getOpposite()), WRITE_FLAGS);
+            }
             if (!house.template.place(world, house.origin, house.origin, house.data, context.getRandom(), WRITE_FLAGS)) {
                 throw new IllegalStateException("Cannot place shelf template " + house.asset.name);
             }
