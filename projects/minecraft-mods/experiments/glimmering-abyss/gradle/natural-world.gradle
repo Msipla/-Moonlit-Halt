@@ -51,8 +51,8 @@ def naturalWorldData = tasks.register('generateNaturalWorldData') {
             def openings = binary('max', cave, allowance)
             // Add only within the existing blend/interpolation path. Preserve
             // the exact original density outside this height interval.
-            terrain.argument = range('minecraft:y', -56, 16,
-                binary('min', vanilla, openings), vanilla)
+            def interior = range(inland, 0.11, 0.74, binary('min', vanilla, openings), vanilla)
+            terrain.argument = range('minecraft:y', -56, 16, interior, vanilla)
             write('noise_settings/natural_abyss', settings)
 
             def biome = read('biome/dripstone_caves')
@@ -60,9 +60,8 @@ def naturalWorldData = tasks.register('generateNaturalWorldData') {
             biome.spawn_costs = [:]
             biome.effects.remove('mood_sound')
             biome.effects.remove('music')
-            biome.features[1] = ['minecraft:lake_lava_underground']
-            biome.features[3] = []
-            biome.features[9] = ['minecraft:glow_lichen']
+            // Duplicate the vanilla feature order so its decoration indices
+            // (used to seed trees, snow, ores, etc.) stay stable across biomes.
             write('biome/natural_abyss', biome)
 
             def preset = read('world_preset/normal')

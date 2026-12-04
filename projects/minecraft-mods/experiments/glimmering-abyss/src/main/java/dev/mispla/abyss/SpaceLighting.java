@@ -5,11 +5,13 @@ import net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallbac
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.ShaderProgram;
+import net.minecraft.client.render.Camera;
 import net.minecraft.client.render.CameraSubmersionType;
 import net.minecraft.client.render.VertexFormats;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.LightType;
 import net.minecraft.world.World;
 import net.minecraft.util.Identifier;
 import java.nio.file.*;
@@ -122,6 +124,14 @@ public final class SpaceLighting {
 
     private static boolean naturalActive() {
         return naturalWeight > 0 && JourneyClient.origin() == null && !EnvironmentClient.studyActive();
+    }
+
+    public static float naturalBackdropWeight(Camera camera) {
+        if (!naturalActive() || lastWorld == null || camera.getSubmersionType() != CameraSubmersionType.NONE) {
+            return 0;
+        }
+        return lastWorld.getLightLevel(LightType.SKY, BlockPos.ofFloored(camera.getPos())) == 0
+                ? naturalWeight : 0;
     }
 
     private static SpaceProfile effective() {

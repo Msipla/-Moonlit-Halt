@@ -1,6 +1,7 @@
 package dev.mispla.abyss.mixin;
 
 import dev.mispla.abyss.JourneyClient;
+import dev.mispla.abyss.SpaceLighting;
 import net.minecraft.client.render.Camera;
 import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.client.util.math.MatrixStack;
@@ -16,7 +17,7 @@ public abstract class CavernSkyMixin {
     @Inject(method="renderSky(Lnet/minecraft/client/util/math/MatrixStack;Lorg/joml/Matrix4f;FLnet/minecraft/client/render/Camera;ZLjava/lang/Runnable;)V", at=@At("HEAD"), cancellable=true)
     private void abyss$sky(MatrixStack matrices, Matrix4f projection, float delta,
                            Camera camera, boolean thickFog, Runnable fogCallback, CallbackInfo ci) {
-        if (JourneyClient.cavernBackdropActive(camera)) {
+        if (JourneyClient.cavernBackdropActive(camera) || SpaceLighting.naturalBackdropWeight(camera) > .05f) {
             fogCallback.run();
             ci.cancel();
         }
