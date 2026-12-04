@@ -70,6 +70,28 @@ def naturalWorldData = tasks.register('generateNaturalWorldData') {
             generator.biome_source = [type: 'glimmeringabyss:natural_abyss',
                 overworld: generator.biome_source, abyss: 'glimmeringabyss:natural_abyss']
             write('world_preset/natural_abyss', preset)
+
+            // Keep large native formations and reduce the frequency of small spikes.
+            // Only the two new world presets use these placed features.
+            [
+                dripstone_cluster: [12, 28],
+                pointed_dripstone: [28, 64]
+            ].each { name, bounds ->
+                def feature = read("placed_feature/${name}")
+                feature.placement[0].count.value.min_inclusive = bounds[0]
+                feature.placement[0].count.value.max_inclusive = bounds[1]
+                write("placed_feature/shelf_${name}", feature)
+            }
+            biome.features[7] = biome.features[7].collect { entry ->
+                def name = entry.substring('minecraft:'.length())
+                name in ['dripstone_cluster', 'pointed_dripstone'] ? "glimmeringabyss:shelf_${name}" : entry
+            }
+            biome.features[10] = biome.features[10] + 'glimmeringabyss:shelf_dwellings'
+            write('biome/shelf_abyss', biome)
+            generator.biome_source.abyss = 'glimmeringabyss:shelf_abyss'
+            write('world_preset/shelf_abyss_natural', preset)
+            generator.biome_source.build_shelves = true
+            write('world_preset/shelf_abyss', preset)
         }
     }
 }

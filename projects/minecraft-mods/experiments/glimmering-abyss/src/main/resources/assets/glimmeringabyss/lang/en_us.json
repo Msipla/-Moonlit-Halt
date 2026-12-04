@@ -3,5 +3,8 @@
   "block.glimmeringabyss.station_bell": "Echo Bell",
   "entity.glimmeringabyss.cable_car": "Scenic Phantom Cable Car",
   "generator.glimmeringabyss.natural_abyss": "Glimmering Abyss (Natural Study)",
-  "biome.glimmeringabyss.natural_abyss": "Glimmering Abyss"
+  "biome.glimmeringabyss.natural_abyss": "Glimmering Abyss",
+  "generator.glimmeringabyss.shelf_abyss_natural": "Glimmering Abyss (Natural Shelves)",
+  "generator.glimmeringabyss.shelf_abyss": "Glimmering Abyss (Shelf Settlement Study)",
+  "biome.glimmeringabyss.shelf_abyss": "Glimmering Abyss Shelves"
 }

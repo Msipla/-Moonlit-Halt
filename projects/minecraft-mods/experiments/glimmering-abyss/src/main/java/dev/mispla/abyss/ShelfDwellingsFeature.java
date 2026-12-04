@@ -1,0 +1,347 @@
+package dev.mispla.abyss;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.FallingBlock;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
+import net.minecraft.structure.StructurePlacementData;
+import net.minecraft.structure.StructureTemplate;
+import net.minecraft.util.BlockRotation;
+import net.minecraft.util.math.BlockBox;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.world.StructureWorldAccess;
+import net.minecraft.world.chunk.ChunkStatus;
+import net.minecraft.world.gen.feature.DefaultFeatureConfig;
+import net.minecraft.world.gen.feature.Feature;
+import net.minecraft.world.gen.feature.util.FeatureContext;
+
+/** The final vanilla decoration step supplies carved terrain and a bounded write region. */
+public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
+    private static final int WIDTH = 48;
+    private static final int LOW = -56;
+    private static final int HIGH = LOW + Long.SIZE - 1;
+    private static final int MAX_FOOTINGS = 24;
+    private static final int OPTIONS = 32;
+    private static final boolean AUDIT = Boolean.getBoolean("abyss.shelf.audit");
+    private static final Direction[] SIDES = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
+    private static final int WRITE_FLAGS = Block.NOTIFY_LISTENERS | Block.FORCE_STATE;
+
+    private record Asset(String name, int doorX, int doorZ, Direction front) { }
+
+    private static final Asset RESIDENCE = new Asset("east_residence", 1, 7, Direction.WEST);
+    private static final Asset GARDEN = new Asset("garden_residence", 7, 1, Direction.NORTH);
+    private static final Asset WORKSHOP = new Asset("weaving_workshop", 8, 1, Direction.NORTH);
+
+    private record House(Asset asset, StructureTemplate template, StructurePlacementData data,
+                         BlockBox box, BlockPos origin, BlockPos door, Direction front,
+                         BlockPos approach, long[] footprint, int footings, int score) { }
+
+    public ShelfDwellingsFeature() {
+        super(DefaultFeatureConfig.CODEC);
+    }
+
+    @Override
+    public boolean generate(FeatureContext<DefaultFeatureConfig> context) {
+        var source = context.getGenerator().getBiomeSource();
+        if (!(source instanceof NaturalAbyssBiomeSource abyss) || !abyss.buildsShelves()) return false;
+
+        StructureWorldAccess world = context.getWorld();
+        int x = context.getOrigin().getX() & -16;
+        int z = context.getOrigin().getZ() & -16;
+        long seed = world.getSeed();
+        // Every anchor gets its own 3x3 block-write window with a chunk between windows.
+        if (Math.floorMod(x >> 4, 4) != (seed & 3) ||
+                Math.floorMod(z >> 4, 4) != ((seed >>> 8) & 3)) return false;
+        if (!NaturalAbyssBiomeSource.isShelfBiome(world.getBiome(new BlockPos(x + 8, -28, z + 8)))) {
+            return false;
+        }
+
+        var shelf = new Shelf(world, x - 16, z - 16);
+        if (shelf.hasDwelling) return false;
+        List<House> homes = shelf.find(RESIDENCE);
+        List<House> garden = null;
+        List<House> workshop = null;
+        List<House> chosen = List.of();
+        Map<BlockPos, BlockPos> access = Map.of();
+        for (House home : homes) {
+            List<House> plan = List.of(home);
+            var routes = shelf.routes(home.approach, plan);
+            if (routes.size() < 16 || furthest(routes, home.approach).getManhattanDistance(home.approach) < 5) {
+                continue;
+            }
+            if (chosen.isEmpty()) {
+                chosen = plan;
+                access = routes;
+            }
+            if (garden == null) {
+                garden = shelf.find(GARDEN);
+                workshop = shelf.find(WORKSHOP);
+            }
+            var expanded = new ArrayList<>(plan);
+            shelf.addConnected(garden, expanded);
+            if (expanded.size() == 2) shelf.addConnected(workshop, expanded);
+            if (expanded.size() > chosen.size()) {
+                chosen = List.copyOf(expanded);
+                access = shelf.routes(home.approach, chosen);
+            }
+            if (chosen.size() == 3) break;
+        }
+
+        if (chosen.isEmpty()) {
+            if (AUDIT) {
+                System.out.printf("ABYSS_SHELF_SKIP seed=%d chunk=%d,%d candidates=%d%n", seed, x >> 4, z >> 4, homes.size());
+            }
+            return false;
+        }
+
+        BlockPos approach = chosen.get(0).approach;
+        BlockPos start = furthest(access, approach);
+        if (AUDIT) System.out.printf("ABYSS_SHELF_SITE seed=%d chunk=%d,%d houses=%d start=%s%n",
+                seed, x >> 4, z >> 4, chosen.size(), position(start));
+        for (House house : chosen) {
+            shelf.place(house, context);
+            if (AUDIT) System.out.printf("ABYSS_SHELF_HOUSE kind=%s origin=%s from=%s door=%s front=%s footings=%d route=%s%n",
+                    house.asset.name, position(house.origin), position(house.approach), position(house.door),
+                    house.front.getName(), house.footings, path(access, house.approach));
+        }
+        if (AUDIT) System.out.printf("ABYSS_SHELF_ENTRY route=%s%n", path(access, start));
+        return true;
+    }
+
+    private static String position(BlockPos pos) {
+        return pos.getX() + "," + pos.getY() + "," + pos.getZ();
+    }
+
+    private static BlockPos furthest(Map<BlockPos, BlockPos> routes, BlockPos start) {
+        return routes.keySet().stream().max(Comparator.<BlockPos>comparingInt(start::getManhattanDistance)
+                .thenComparingInt(BlockPos::getX).thenComparingInt(BlockPos::getY)
+                .thenComparingInt(BlockPos::getZ)).orElse(start);
+    }
+
+    private static String path(Map<BlockPos, BlockPos> parents, BlockPos end) {
+        var nodes = new ArrayDeque<String>();
+        for (BlockPos pos = end; pos != null; pos = parents.get(pos)) nodes.addFirst(position(pos));
+        return String.join(";", nodes);
+    }
+
+    private static final class Shelf {
+        private final StructureWorldAccess world;
+        private final int minX;
+        private final int minZ;
+        private final long[] air = new long[WIDTH * WIDTH];
+        private final long[] solid = new long[WIDTH * WIDTH];
+        private final boolean[] writable = new boolean[9];
+        private boolean hasDwelling;
+
+        Shelf(StructureWorldAccess world, int minX, int minZ) {
+            this.world = world;
+            this.minX = minX;
+            this.minZ = minZ;
+            for (int dx = 0; dx < 3; dx++) for (int dz = 0; dz < 3; dz++) {
+                var chunk = world.getChunk((minX >> 4) + dx, (minZ >> 4) + dz, ChunkStatus.EMPTY, false);
+                // A fully promoted neighboring chunk can contain player work.
+                writable[dx * 3 + dz] = chunk != null && !chunk.getStatus().isAtLeast(ChunkStatus.FULL);
+            }
+            var pos = new BlockPos.Mutable();
+            for (int dx = 0; dx < WIDTH; dx++) for (int dz = 0; dz < WIDTH; dz++) {
+                int column = dx * WIDTH + dz;
+                for (int y = LOW; y <= HIGH; y++) {
+                    pos.set(minX + dx, y, minZ + dz);
+                    var state = world.getBlockState(pos);
+                    hasDwelling |= state.isOf(GlimmeringAbyss.WARM_WINDOW);
+                    long bit = 1L << (y - LOW);
+                    if (state.isAir()) {
+                        air[column] |= bit;
+                    } else if (state.getFluidState().isEmpty() && !state.hasBlockEntity()
+                            && !(state.getBlock() instanceof FallingBlock)
+                            && state.isSideSolidFullSquare(world, pos, Direction.UP)) {
+                        solid[column] |= bit;
+                    }
+                }
+            }
+        }
+
+        private int column(int x, int z) {
+            return (x - minX) * WIDTH + (z - minZ);
+        }
+
+        private boolean inside(int x, int z) {
+            return x >= minX && x < minX + WIDTH && z >= minZ && z < minZ + WIDTH;
+        }
+
+        private boolean skyFree(int x, int y, int z, int height) {
+            long mask = ((1L << height) - 1) << (y - LOW);
+            return (air[column(x, z)] & mask) == mask;
+        }
+
+        private boolean support(int x, int y, int z) {
+            return (solid[column(x, z)] & (1L << (y - LOW))) != 0;
+        }
+
+        private boolean walkable(BlockPos p) {
+            return inside(p.getX(), p.getZ()) && p.getY() > LOW && p.getY() < HIGH
+                    && skyFree(p.getX(), p.getY(), p.getZ(), 2) && support(p.getX(), p.getY() - 1, p.getZ());
+        }
+
+        List<House> find(Asset asset) {
+            var template = world.toServerWorld().getStructureTemplateManager()
+                    .getTemplate(GlimmeringAbyss.id("shelf_" + asset.name)).orElseThrow();
+            var candidates = new ArrayList<House>();
+            int height = template.getSize().getY();
+            for (BlockRotation rotation : BlockRotation.values()) {
+                var data = new StructurePlacementData().setRotation(rotation).setIgnoreEntities(true).setUpdateNeighbors(true);
+                var local = template.calculateBoundingBox(data, BlockPos.ORIGIN);
+                Direction front = rotation.rotate(asset.front);
+                BlockPos localDoor = StructureTemplate.transformAround(new BlockPos(asset.doorX, 1, asset.doorZ),
+                        data.getMirror(), rotation, data.getPosition());
+                int width = local.getBlockCountX();
+                int depth = local.getBlockCountZ();
+                long[] footprint = clearance(template, data, local, depth);
+                for (int x = minX + 2; x + width < minX + WIDTH - 1; x += 2) {
+                    for (int z = minZ + 2; z + depth < minZ + WIDTH - 1; z += 2) {
+                        int endX = x + width - 1;
+                        int endZ = z + depth - 1;
+                        if (!emptyChunks(x, z, endX, endZ)) continue;
+                        for (int y = HIGH - height + 1; y >= LOW + 4; y--) {
+                            if (!support(x + width / 2, y - 1, z + depth / 2)) continue;
+                            int footings = foundation(x, y, z, endX, endZ, footprint);
+                            if (footings < 0) continue;
+                            BlockPos origin = new BlockPos(x - local.getMinX(), y, z - local.getMinZ());
+                            BlockPos door = origin.add(localDoor);
+                            BlockPos approach = door.offset(front, 2);
+                            // The template has a one-block covered doorstep outside its door.
+                            if (!walkable(approach)) approach = approach.down();
+                            if (!walkable(approach)) continue;
+                            BlockBox box = new BlockBox(x, y, z, endX, y + height - 1, endZ);
+                            if (!withinBiome(box, door)) continue;
+                            int score = 6 * (y - LOW) - 3 * footings
+                                    - Math.abs(x + width / 2 - minX - WIDTH / 2)
+                                    - Math.abs(z + depth / 2 - minZ - WIDTH / 2);
+                            candidates.add(new House(asset, template, data, box, origin, door, front, approach, footprint, footings, score));
+                        }
+                    }
+                }
+            }
+            candidates.sort(Comparator.comparingInt(House::score).reversed());
+            var spread = new ArrayList<House>();
+            for (House candidate : candidates) {
+                if (spread.stream().anyMatch(p -> p.door.getManhattanDistance(candidate.door) < 6)) continue;
+                spread.add(candidate);
+                if (spread.size() == OPTIONS) break;
+            }
+            return spread;
+        }
+
+        private boolean emptyChunks(int x, int z, int endX, int endZ) {
+            for (int dx = (x - minX) >> 4; dx <= (endX - minX) >> 4; dx++)
+                for (int dz = (z - minZ) >> 4; dz <= (endZ - minZ) >> 4; dz++)
+                    if (!writable[dx * 3 + dz]) return false;
+            return true;
+        }
+
+        private boolean withinBiome(BlockBox box, BlockPos door) {
+            if (!NaturalAbyssBiomeSource.isShelfBiome(world.getBiome(door))) return false;
+            for (int x : new int[]{box.getMinX(), box.getMaxX()})
+                for (int z : new int[]{box.getMinZ(), box.getMaxZ()}) {
+                    if (!NaturalAbyssBiomeSource.isShelfBiome(world.getBiome(new BlockPos(x, box.getMinY(), z)))
+                            || !NaturalAbyssBiomeSource.isShelfBiome(world.getBiome(new BlockPos(x, box.getMaxY(), z)))) return false;
+                }
+            return true;
+        }
+
+        /** Floor columns keep their interior clear. Projecting eaves only need their actual space. */
+        private long[] clearance(StructureTemplate template, StructurePlacementData data, BlockBox box, int depth) {
+            long[] footprint = new long[box.getBlockCountX() * depth];
+            for (var raw : template.writeNbt(new NbtCompound()).getList("blocks", NbtElement.COMPOUND_TYPE)) {
+                var xyz = ((NbtCompound) raw).getList("pos", NbtElement.INT_TYPE);
+                var pos = StructureTemplate.transformAround(new BlockPos(xyz.getInt(0), xyz.getInt(1), xyz.getInt(2)),
+                        data.getMirror(), data.getRotation(), data.getPosition());
+                int index = (pos.getX() - box.getMinX()) * depth + pos.getZ() - box.getMinZ();
+                footprint[index] |= 1L << pos.getY();
+            }
+            for (int i = 0; i < footprint.length; i++) {
+                long mask = footprint[i];
+                if ((mask & 1L) != 0) {
+                    footprint[i] = (Long.highestOneBit(mask) << 1) - 1;
+                }
+            }
+            return footprint;
+        }
+
+        private int foundation(int x, int y, int z, int endX, int endZ, long[] footprint) {
+            int footings = 0;
+            for (int xx = x; xx <= endX; xx++) for (int zz = z; zz <= endZ; zz++) {
+                long mask = footprint[(xx - x) * (endZ - z + 1) + zz - z];
+                long space = mask << (y - LOW);
+                if ((air[column(xx, zz)] & space) != space) return -1;
+                if ((mask & 1L) == 0) continue;
+                if (support(xx, y - 1, zz) && support(xx, y - 2, zz)) continue;
+                if (!skyFree(xx, y - 1, zz, 1) || !support(xx, y - 2, zz)
+                        || !support(xx, y - 3, zz) || ++footings > MAX_FOOTINGS) return -1;
+            }
+            return footings;
+        }
+
+        void addConnected(List<House> options, List<House> plan) {
+            for (House house : options) {
+                if (plan.stream().anyMatch(other -> house.box.intersects(other.box)
+                        || house.door.getManhattanDistance(other.door) < 15)) continue;
+                plan.add(house);
+                var network = routes(plan.get(0).approach, plan);
+                if (plan.stream().allMatch(p -> network.containsKey(p.approach))) return;
+                plan.remove(plan.size() - 1);
+            }
+        }
+
+        Map<BlockPos, BlockPos> routes(BlockPos from, List<House> plan) {
+            var visited = new HashMap<BlockPos, BlockPos>();
+            var queue = new ArrayDeque<BlockPos>();
+            if (obstructed(from, plan)) return visited;
+            visited.put(from, null);
+            queue.add(from);
+            while (!queue.isEmpty()) {
+                BlockPos current = queue.remove();
+                for (Direction side : SIDES) {
+                    BlockPos adjacent = current.offset(side);
+                    for (int rise = -1; rise <= 1; rise++) {
+                        BlockPos next = adjacent.up(rise);
+                        if (visited.containsKey(next) || !walkable(next) || obstructed(next, plan)) continue;
+                        if (rise > 0 && (current.getY() + 2 > HIGH
+                                || !skyFree(current.getX(), current.getY() + 2, current.getZ(), 1))) continue;
+                        if (rise < 0 && !skyFree(next.getX(), next.getY() + 2, next.getZ(), 1)) continue;
+                        visited.put(next, current);
+                        queue.add(next);
+                    }
+                }
+            }
+            return visited;
+        }
+
+        private boolean obstructed(BlockPos pos, List<House> plan) {
+            return plan.stream().anyMatch(p -> p.box.contains(pos) || p.box.contains(pos.up()));
+        }
+
+        void place(House house, FeatureContext<DefaultFeatureConfig> context) {
+            var box = house.box;
+            int y = box.getMinY() - 1;
+            for (int x = box.getMinX(); x <= box.getMaxX(); x++)
+                for (int z = box.getMinZ(); z <= box.getMaxZ(); z++) {
+                    long mask = house.footprint[(x - box.getMinX()) * box.getBlockCountZ() + z - box.getMinZ()];
+                    if ((mask & 1L) != 0 && skyFree(x, y, z, 1)) {
+                        world.setBlockState(new BlockPos(x, y, z), Blocks.COBBLED_DEEPSLATE.getDefaultState(), WRITE_FLAGS);
+                    }
+                }
+            if (!house.template.place(world, house.origin, house.origin, house.data, context.getRandom(), WRITE_FLAGS)) {
+                throw new IllegalStateException("Cannot place shelf template " + house.asset.name);
+            }
+        }
+    }
+}

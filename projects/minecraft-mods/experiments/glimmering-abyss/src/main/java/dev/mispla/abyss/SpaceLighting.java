@@ -26,6 +26,7 @@ public final class SpaceLighting {
     private static long draws;
     private static String configStatus="not loaded";
     private static boolean naturalEnabled = true;
+    private static boolean naturalLift;
     private static float naturalWeight;
     private static long lastFrame;
     private static ClientWorld lastWorld;
@@ -89,8 +90,9 @@ public final class SpaceLighting {
     public static boolean select(String name){SpaceProfile p=profiles.get(name);if(p==null)return false;selected=p;return true;}
     public static void disable(){selected=null;}
     public static String selectedName(){return selected==null?null:selected.name();}
-    public static void setNaturalEnabled(boolean enabled) {
+    public static void setNaturalEnabled(boolean enabled, boolean lift) {
         naturalEnabled = enabled;
+        naturalLift = lift;
         if (!enabled) naturalWeight = 0;
     }
 
@@ -117,7 +119,7 @@ public final class SpaceLighting {
         var camera = client.gameRenderer.getCamera();
         var pos = BlockPos.ofFloored(camera.getPos());
         float target = pos.getY() >= -60 && pos.getY() < 16
-                && world.getBiome(pos).matchesKey(NaturalAbyssBiomeSource.BIOME)
+                && NaturalAbyssBiomeSource.isAbyssBiome(world.getBiome(pos))
                 ? MathHelper.clamp((16 - (float) camera.getPos().y) / 10, 0, 1) : 0;
         naturalWeight += MathHelper.clamp(target - naturalWeight, -step, step);
     }
@@ -151,7 +153,7 @@ public final class SpaceLighting {
         shader.getUniformOrDefault("EnvNaturalWeight").set(naturalWeight);
         shader.getUniformOrDefault("EnvBounds").set(JourneyClient.layout>=100?-208f:-112f,JourneyClient.layout>=100?128f:112f,JourneyClient.layout>=100?-320f:-176f,JourneyClient.layout>=100?128f:112f);
         vecUniform("EnvColor",p.color());vecUniform("EnvDirection",p.direction());vecUniform("EnvAirColor",p.airColor());
-        shader.getUniformOrDefault("EnvBase").set(natural ? p.base() * 1.75f : p.base());
+        shader.getUniformOrDefault("EnvBase").set(natural ? p.base() * (naturalLift ? 2.0f : 1.75f) : p.base());
         shader.getUniformOrDefault("EnvRadiance").set(natural ? 0 : p.radiance());
         float[] a=p.anchor();shader.getUniformOrDefault("EnvAnchor").set(a[0],a[1],a[2],p.radius());
         shader.getUniformOrDefault("EnvAirRange").set(p.airStart(), p.airEnd());
@@ -164,6 +166,7 @@ public final class SpaceLighting {
     public static JsonObject measurements() {
         var o=new JsonObject();o.addProperty("profile",effective()==null?null:effective().name());o.addProperty("active",active());
         o.addProperty("natural_biome_blend", naturalWeight);
+        o.addProperty("natural_lift", naturalLift);
         var origin=JourneyClient.origin();o.addProperty("overworld_local_scope",origin!=null);if(origin!=null)o.addProperty("scene_origin",origin.toShortString());
         o.addProperty("shader_ready",shader!=null);o.addProperty("terrain_shader_selections",draws);o.addProperty("config_status",configStatus);
         if(selected!=null){o.add("parameters",new Gson().toJsonTree(selected));o.add("depth_parameters",new Gson().toJsonTree(depthProfiles.getOrDefault(selected.name(),new float[]{12,-58,0,28})));}return o;

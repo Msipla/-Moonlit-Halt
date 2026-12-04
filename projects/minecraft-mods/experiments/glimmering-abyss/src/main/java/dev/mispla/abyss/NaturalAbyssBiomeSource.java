@@ -20,18 +20,36 @@ public final class NaturalAbyssBiomeSource extends BiomeSource {
     public static final RegistryKey<Biome> BIOME =
             RegistryKey.of(RegistryKeys.BIOME, GlimmeringAbyss.id("natural_abyss"));
 
+    private static final RegistryKey<Biome> SHELF_BIOME =
+            RegistryKey.of(RegistryKeys.BIOME, GlimmeringAbyss.id("shelf_abyss"));
+
+    public static boolean isAbyssBiome(RegistryEntry<Biome> biome) {
+        return biome.matchesKey(BIOME) || biome.matchesKey(SHELF_BIOME);
+    }
+
     public static final Codec<NaturalAbyssBiomeSource> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     MultiNoiseBiomeSource.CODEC.fieldOf("overworld").forGetter(source -> source.overworld),
-                    Biome.REGISTRY_CODEC.fieldOf("abyss").forGetter(source -> source.abyss)
+                    Biome.REGISTRY_CODEC.fieldOf("abyss").forGetter(source -> source.abyss),
+                    Codec.BOOL.optionalFieldOf("build_shelves", false).forGetter(source -> source.buildShelves)
             ).apply(instance, NaturalAbyssBiomeSource::new));
 
     private final MultiNoiseBiomeSource overworld;
     private final RegistryEntry<Biome> abyss;
+    private final boolean buildShelves;
 
-    private NaturalAbyssBiomeSource(MultiNoiseBiomeSource overworld, RegistryEntry<Biome> abyss) {
+    boolean buildsShelves() {
+        return buildShelves && abyss.matchesKey(SHELF_BIOME);
+    }
+
+    static boolean isShelfBiome(RegistryEntry<Biome> biome) {
+        return biome.matchesKey(SHELF_BIOME);
+    }
+
+    private NaturalAbyssBiomeSource(MultiNoiseBiomeSource overworld, RegistryEntry<Biome> abyss, boolean buildShelves) {
         this.overworld = overworld;
         this.abyss = abyss;
+        this.buildShelves = buildShelves;
     }
 
     @Override
