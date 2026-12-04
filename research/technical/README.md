@@ -21,3 +21,8 @@
 
 - [完整公开词库整理与独立集成结果](prompt-dictionary-report.md)：343,777 条标签；离线词库、独立测试 HTML、来源许可、中文质量与浏览器性能证据。Work 执行完成，真实 Android 与用户验收待完成。
 - [现有稳定版](prompt-generator.html) 保持不变；[任务书与执行边界](TASK-PROMPT-DICTIONARY.md) 已标记执行结果。
+
+## 角色模型（PMX）管线
+
+- [AI 3D 模型管线](ai-3d-modeling/README.md)：PyPMXVMD 在安卓 aarch64 的编译方法、结构体检脚本、小幅改衣装工具与手机端 three.js 预览。
+- [实测报告](ai-3d-modeling/REPORT.md)：四个官方模型的换装可行性数据、写入闭环与已验证/未验证边界。

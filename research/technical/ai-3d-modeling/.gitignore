@@ -1,0 +1,17 @@
+# 模型、贴图、改后模型一律不入库
+models/
+work/
+*.pmx
+*.pmd
+*.vmd
+*.vpd
+*.png
+*.tga
+*.bmp
+*.zip
+# 预览依赖与运行产物
+node_modules/
+web/v/
+__pycache__/
+compare.json
+report/
