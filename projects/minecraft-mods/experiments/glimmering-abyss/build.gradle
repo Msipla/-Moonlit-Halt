@@ -51,6 +51,10 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+tasks.named('jar') {
+    from('Shelf-Architecture.md')
+}
+
 java { withSourcesJar() }
 test { useJUnitPlatform() }
 tasks.register('stageTestMods', Copy) {

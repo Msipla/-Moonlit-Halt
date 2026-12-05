@@ -2,6 +2,7 @@ package dev.mispla.abyss;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -11,6 +12,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.FallingBlock;
 import net.minecraft.block.StairsBlock;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.structure.StructurePlacementData;
 import net.minecraft.structure.StructureTemplate;
@@ -40,6 +42,8 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
     private static final Asset RESIDENCE = new Asset("east_residence", 1, 7, Direction.WEST);
     private static final Asset GARDEN = new Asset("garden_residence", 7, 1, Direction.NORTH);
     private static final Asset WORKSHOP = new Asset("weaving_workshop", 8, 1, Direction.NORTH);
+    private static final Asset GOTHIC_RESIDENCE = new Asset("gothic_residence", 1, 7, Direction.WEST);
+    private static final Asset LANTERN_WORKSHOP = new Asset("lantern_workshop", 3, 9, Direction.SOUTH);
 
     private record House(Asset asset, StructureTemplate template, StructurePlacementData data,
                          BlockBox box, BlockPos origin, BlockPos door, Direction front,
@@ -65,10 +69,15 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
             return false;
         }
 
-        var shelf = new Shelf(world, x - 16, z - 16);
+        boolean styled = abyss.styledShelves();
+        var shelf = new Shelf(world, x - 16, z - 16, styled);
+        if (AUDIT) {
+            System.out.printf("ABYSS_SHELF_WINDOW seed=%d chunk=%d,%d writable=%s%n",
+                    seed, x >> 4, z >> 4, Arrays.toString(shelf.writable));
+        }
         if (shelf.hasDwelling) return false;
-        List<House> homes = shelf.find(RESIDENCE);
-        List<House> garden = null;
+        List<House> homes = shelf.find(styled ? GOTHIC_RESIDENCE : RESIDENCE);
+        List<House> neighbors = null;
         List<House> workshop = null;
         List<House> chosen = List.of();
         Map<BlockPos, BlockPos> access = Map.of();
@@ -82,18 +91,18 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                 chosen = plan;
                 access = routes;
             }
-            if (garden == null) {
-                garden = shelf.find(GARDEN);
-                workshop = shelf.find(WORKSHOP);
+            if (neighbors == null) {
+                neighbors = shelf.find(styled ? LANTERN_WORKSHOP : GARDEN);
+                if (!styled) workshop = shelf.find(WORKSHOP);
             }
             var expanded = new ArrayList<>(plan);
-            shelf.addConnected(garden, expanded);
-            if (expanded.size() == 2) shelf.addConnected(workshop, expanded);
+            shelf.addConnected(neighbors, expanded);
+            if (!styled && expanded.size() == 2) shelf.addConnected(workshop, expanded);
             if (expanded.size() > chosen.size()) {
                 chosen = List.copyOf(expanded);
                 access = shelf.routes(home.approach, chosen);
             }
-            if (chosen.size() == 3) break;
+            if (chosen.size() == (styled ? 2 : 3)) break;
         }
 
         if (chosen.isEmpty()) {
@@ -140,12 +149,14 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
         private final long[] air = new long[WIDTH * WIDTH];
         private final long[] solid = new long[WIDTH * WIDTH];
         private final boolean[] writable = new boolean[9];
+        private final long[] lava;
         private boolean hasDwelling;
 
-        Shelf(StructureWorldAccess world, int minX, int minZ) {
+        Shelf(StructureWorldAccess world, int minX, int minZ, boolean styled) {
             this.world = world;
             this.minX = minX;
             this.minZ = minZ;
+            lava = styled ? new long[WIDTH * WIDTH] : null;
             for (int dx = 0; dx < 3; dx++) for (int dz = 0; dz < 3; dz++) {
                 var chunk = world.getChunk((minX >> 4) + dx, (minZ >> 4) + dz, ChunkStatus.EMPTY, false);
                 // A fully promoted neighboring chunk can contain player work.
@@ -159,6 +170,7 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                     var state = world.getBlockState(pos);
                     hasDwelling |= state.isOf(GlimmeringAbyss.WARM_WINDOW);
                     long bit = 1L << (y - LOW);
+                    if (styled && state.getFluidState().isIn(FluidTags.LAVA)) lava[column] |= bit;
                     if (state.isAir()) {
                         air[column] |= bit;
                     } else if (state.getFluidState().isEmpty() && !state.hasBlockEntity()
@@ -228,6 +240,7 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                             int score = 6 * (y - LOW) - 3 * footings
                                     - Math.abs(x + width / 2 - minX - WIDTH / 2)
                                     - Math.abs(z + depth / 2 - minZ - WIDTH / 2);
+                            if (lava != null) score -= nearbyLava(approach) * 5;
                             candidates.add(new House(asset, template, data, box, origin, door, front, approach, footprint, footings, score));
                         }
                     }
@@ -241,6 +254,15 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                 if (spread.size() == OPTIONS) break;
             }
             return spread;
+        }
+
+        private int nearbyLava(BlockPos approach) {
+            int columns = 0;
+            long height = 15L << (approach.getY() - LOW - 2);
+            for (int x = approach.getX() - 4; x <= approach.getX() + 4; x++)
+                for (int z = approach.getZ() - 4; z <= approach.getZ() + 4; z++)
+                    if (inside(x, z) && (lava[column(x, z)] & height) != 0) columns++;
+            return columns;
         }
 
         private boolean emptyChunks(int x, int z, int endX, int endZ) {
@@ -294,6 +316,13 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
         }
 
         void addConnected(List<House> options, List<House> plan) {
+            if (lava != null) {
+                int entryHeight = plan.get(0).approach.getY();
+                options = options.stream().sorted(Comparator.comparingInt(house -> {
+                    int rise = Math.abs(house.approach.getY() - entryHeight);
+                    return rise >= 1 && rise <= 5 ? 0 : 1;
+                })).toList();
+            }
             for (House house : options) {
                 if (plan.stream().anyMatch(other -> house.box.intersects(other.box)
                         || house.door.getManhattanDistance(other.door) < 15)) continue;

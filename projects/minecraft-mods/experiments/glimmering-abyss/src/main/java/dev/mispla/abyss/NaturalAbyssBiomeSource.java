@@ -31,12 +31,18 @@ public final class NaturalAbyssBiomeSource extends BiomeSource {
             instance.group(
                     MultiNoiseBiomeSource.CODEC.fieldOf("overworld").forGetter(source -> source.overworld),
                     Biome.REGISTRY_CODEC.fieldOf("abyss").forGetter(source -> source.abyss),
-                    Codec.BOOL.optionalFieldOf("build_shelves", false).forGetter(source -> source.buildShelves)
+                    Codec.BOOL.optionalFieldOf("build_shelves", false).forGetter(source -> source.buildShelves),
+                    Codec.BOOL.optionalFieldOf("styled_shelves", false).forGetter(NaturalAbyssBiomeSource::styledShelves)
             ).apply(instance, NaturalAbyssBiomeSource::new));
 
     private final MultiNoiseBiomeSource overworld;
     private final RegistryEntry<Biome> abyss;
     private final boolean buildShelves;
+    private final boolean styledShelves;
+
+    boolean styledShelves() {
+        return styledShelves;
+    }
 
     boolean buildsShelves() {
         return buildShelves && abyss.matchesKey(SHELF_BIOME);
@@ -46,10 +52,12 @@ public final class NaturalAbyssBiomeSource extends BiomeSource {
         return biome.matchesKey(SHELF_BIOME);
     }
 
-    private NaturalAbyssBiomeSource(MultiNoiseBiomeSource overworld, RegistryEntry<Biome> abyss, boolean buildShelves) {
+    private NaturalAbyssBiomeSource(MultiNoiseBiomeSource overworld, RegistryEntry<Biome> abyss,
+                                   boolean buildShelves, boolean styledShelves) {
         this.overworld = overworld;
         this.abyss = abyss;
         this.buildShelves = buildShelves;
+        this.styledShelves = styledShelves;
     }
 
     @Override

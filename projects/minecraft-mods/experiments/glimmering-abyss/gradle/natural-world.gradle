@@ -92,6 +92,8 @@ def naturalWorldData = tasks.register('generateNaturalWorldData') {
             write('world_preset/shelf_abyss_natural', preset)
             generator.biome_source.build_shelves = true
             write('world_preset/shelf_abyss', preset)
+            generator.biome_source.styled_shelves = true
+            write('world_preset/shelf_abyss_architecture', preset)
         }
     }
 }
