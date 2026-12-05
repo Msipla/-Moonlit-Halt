@@ -1,0 +1,2944 @@
+{
+  "candidate": {
+    "name": "glimmering-abyss-1.0.0-preview.4+shelf-architecture.jar",
+    "sha256": "5d15e01827cd6c0a76fc9ee53479b33fac3b5be43afa5ad1ff3df599db7e0730",
+    "size": 5098304
+  },
+  "based_on": {
+    "sha256": "cc491233dbc55caf413ac34b7bfb6a1fa2aac3e888ffefeb62d375d3c88d1356"
+  },
+  "resources_checked": 19,
+  "mismatches": [],
+  "paths": [
+    "data/glimmeringabyss/worldgen/configured_feature/shelf_dwellings.json",
+    "data/glimmeringabyss/worldgen/placed_feature/shelf_dwellings.json",
+    "data/glimmeringabyss/worldgen/placed_feature/shelf_pointed_dripstone.json",
+    "data/glimmeringabyss/worldgen/placed_feature/shelf_dripstone_cluster.json",
+    "data/glimmeringabyss/worldgen/world_preset/shelf_abyss_natural.json",
+    "data/glimmeringabyss/worldgen/world_preset/shelf_abyss.json",
+    "data/glimmeringabyss/worldgen/world_preset/natural_abyss.json",
+    "data/glimmeringabyss/worldgen/noise_settings/natural_abyss.json",
+    "data/glimmeringabyss/worldgen/biome/quiet_depths.json",
+    "data/glimmeringabyss/worldgen/biome/shelf_abyss.json",
+    "data/glimmeringabyss/worldgen/biome/natural_abyss.json",
+    "data/glimmeringabyss/structures/shelf_garden_residence.nbt",
+    "data/glimmeringabyss/structures/shelf_east_residence.nbt",
+    "data/glimmeringabyss/structures/shelf_weaving_workshop.nbt",
+    "assets/glimmeringabyss/shaders/core/space_terrain.vsh",
+    "assets/glimmeringabyss/shaders/core/space_terrain.fsh",
+    "assets/glimmeringabyss/shaders/core/space_terrain.json",
+    "dev/mispla/abyss/SpaceLighting.class",
+    "dev/mispla/abyss/EnvironmentClient.class"
+  ],
+  "source": "cd6cea1487b24b779b5f50c92bddb02655584911",
+  "unit_tests": {
+    "passed": 20,
+    "failed": 0
+  },
+  "platform": {
+    "minecraft": "1.20.1",
+    "loader": "0.14.25",
+    "api": "0.85.0+1.20.1",
+    "java": "17",
+    "renderer": "Linux llvmpipe",
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "order": {
+    "seed": 74102002,
+    "anchor": [
+      98,
+      84
+    ],
+    "samples_outside_structure_and_foundations": 54786,
+    "different_block_ids": 1593,
+    "top_changes": [
+      [
+        [
+          "minecraft:deepslate",
+          "minecraft:dripstone_block"
+        ],
+        527
+      ],
+      [
+        [
+          "minecraft:air",
+          "minecraft:dripstone_block"
+        ],
+        374
+      ],
+      [
+        [
+          "minecraft:dripstone_block",
+          "minecraft:deepslate"
+        ],
+        320
+      ],
+      [
+        [
+          "minecraft:air",
+          "minecraft:pointed_dripstone"
+        ],
+        212
+      ],
+      [
+        [
+          "minecraft:tuff",
+          "minecraft:dripstone_block"
+        ],
+        62
+      ],
+      [
+        [
+          "minecraft:pointed_dripstone",
+          "minecraft:air"
+        ],
+        56
+      ],
+      [
+        [
+          "minecraft:deepslate",
+          "minecraft:water"
+        ],
+        17
+      ],
+      [
+        [
+          "minecraft:deepslate_gold_ore",
+          "minecraft:deepslate"
+        ],
+        5
+      ],
+      [
+        [
+          "minecraft:water",
+          "minecraft:deepslate"
+        ],
+        3
+      ],
+      [
+        [
+          "minecraft:dripstone_block",
+          "minecraft:water"
+        ],
+        3
+      ],
+      [
+        [
+          "minecraft:deepslate_redstone_ore",
+          "minecraft:dripstone_block"
+        ],
+        3
+      ],
+      [
+        [
+          "minecraft:tuff",
+          "minecraft:water"
+        ],
+        2
+      ]
+    ],
+    "runs": [
+      {
+        "count": 3,
+        "writable": 9,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              1582,
+              -51,
+              1348
+            ],
+            "door": [
+              1589,
+              -50,
+              1347
+            ],
+            "front": "south",
+            "approach": [
+              1589,
+              -51,
+              1349
+            ],
+            "route": [
+              [
+                1589,
+                -51,
+                1349
+              ]
+            ],
+            "footings": 7
+          },
+          {
+            "kind": "garden_residence",
+            "origin": [
+              1566,
+              -51,
+              1358
+            ],
+            "door": [
+              1573,
+              -50,
+              1359
+            ],
+            "front": "north",
+            "approach": [
+              1573,
+              -51,
+              1357
+            ],
+            "route": [
+              [
+                1589,
+                -51,
+                1349
+              ],
+              [
+                1589,
+                -50,
+                1350
+              ],
+              [
+                1589,
+                -50,
+                1351
+              ],
+              [
+                1589,
+                -50,
+                1352
+              ],
+              [
+                1589,
+                -50,
+                1353
+              ],
+              [
+                1589,
+                -50,
+                1354
+              ],
+              [
+                1589,
+                -50,
+                1355
+              ],
+              [
+                1588,
+                -50,
+                1355
+              ],
+              [
+                1587,
+                -50,
+                1355
+              ],
+              [
+                1586,
+                -50,
+                1355
+              ],
+              [
+                1585,
+                -50,
+                1355
+              ],
+              [
+                1584,
+                -50,
+                1355
+              ],
+              [
+                1583,
+                -51,
+                1355
+              ],
+              [
+                1582,
+                -51,
+                1355
+              ],
+              [
+                1581,
+                -51,
+                1355
+              ],
+              [
+                1581,
+                -51,
+                1356
+              ],
+              [
+                1581,
+                -51,
+                1357
+              ],
+              [
+                1580,
+                -51,
+                1357
+              ],
+              [
+                1579,
+                -51,
+                1357
+              ],
+              [
+                1578,
+                -51,
+                1357
+              ],
+              [
+                1577,
+                -51,
+                1357
+              ],
+              [
+                1576,
+                -51,
+                1357
+              ],
+              [
+                1575,
+                -51,
+                1357
+              ],
+              [
+                1574,
+                -51,
+                1357
+              ],
+              [
+                1573,
+                -51,
+                1357
+              ]
+            ],
+            "footings": 0
+          },
+          {
+            "kind": "weaving_workshop",
+            "origin": [
+              1596,
+              -50,
+              1356
+            ],
+            "door": [
+              1595,
+              -49,
+              1364
+            ],
+            "front": "east",
+            "approach": [
+              1597,
+              -50,
+              1364
+            ],
+            "route": [
+              [
+                1589,
+                -51,
+                1349
+              ],
+              [
+                1589,
+                -50,
+                1350
+              ],
+              [
+                1589,
+                -50,
+                1351
+              ],
+              [
+                1589,
+                -50,
+                1352
+              ],
+              [
+                1589,
+                -50,
+                1353
+              ],
+              [
+                1589,
+                -50,
+                1354
+              ],
+              [
+                1589,
+                -50,
+                1355
+              ],
+              [
+                1590,
+                -50,
+                1355
+              ],
+              [
+                1591,
+                -50,
+                1355
+              ],
+              [
+                1592,
+                -50,
+                1355
+              ],
+              [
+                1593,
+                -50,
+                1355
+              ],
+              [
+                1594,
+                -50,
+                1355
+              ],
+              [
+                1595,
+                -50,
+                1355
+              ],
+              [
+                1596,
+                -50,
+                1355
+              ],
+              [
+                1597,
+                -50,
+                1355
+              ],
+              [
+                1597,
+                -50,
+                1356
+              ],
+              [
+                1597,
+                -50,
+                1357
+              ],
+              [
+                1597,
+                -50,
+                1358
+              ],
+              [
+                1597,
+                -50,
+                1359
+              ],
+              [
+                1597,
+                -50,
+                1360
+              ],
+              [
+                1597,
+                -50,
+                1361
+              ],
+              [
+                1597,
+                -50,
+                1362
+              ],
+              [
+                1597,
+                -50,
+                1363
+              ],
+              [
+                1597,
+                -50,
+                1364
+              ]
+            ],
+            "footings": 0
+          }
+        ]
+      },
+      {
+        "count": 2,
+        "writable": 9,
+        "houses": [
+          {
+            "kind": "east_residence",
+            "origin": [
+              1584,
+              -50,
+              1352
+            ],
+            "door": [
+              1585,
+              -49,
+              1359
+            ],
+            "front": "west",
+            "approach": [
+              1583,
+              -50,
+              1359
+            ],
+            "route": [
+              [
+                1583,
+                -50,
+                1359
+              ]
+            ],
+            "footings": 0
+          },
+          {
+            "kind": "garden_residence",
+            "origin": [
+              1596,
+              -51,
+              1346
+            ],
+            "door": [
+              1589,
+              -50,
+              1345
+            ],
+            "front": "south",
+            "approach": [
+              1589,
+              -51,
+              1347
+            ],
+            "route": [
+              [
+                1583,
+                -50,
+                1359
+              ],
+              [
+                1583,
+                -50,
+                1358
+              ],
+              [
+                1583,
+                -50,
+                1357
+              ],
+              [
+                1583,
+                -50,
+                1356
+              ],
+              [
+                1583,
+                -51,
+                1355
+              ],
+              [
+                1583,
+                -51,
+                1354
+              ],
+              [
+                1583,
+                -51,
+                1353
+              ],
+              [
+                1583,
+                -51,
+                1352
+              ],
+              [
+                1583,
+                -51,
+                1351
+              ],
+              [
+                1583,
+                -51,
+                1350
+              ],
+              [
+                1583,
+                -51,
+                1349
+              ],
+              [
+                1583,
+                -51,
+                1348
+              ],
+              [
+                1584,
+                -51,
+                1348
+              ],
+              [
+                1585,
+                -51,
+                1348
+              ],
+              [
+                1586,
+                -51,
+                1348
+              ],
+              [
+                1586,
+                -51,
+                1347
+              ],
+              [
+                1587,
+                -51,
+                1347
+              ],
+              [
+                1588,
+                -51,
+                1347
+              ],
+              [
+                1589,
+                -51,
+                1347
+              ]
+            ],
+            "footings": 21
+          }
+        ]
+      }
+    ],
+    "workshop_cells_non_air_in_alternate_outside_alternate_templates": {
+      "minecraft:cobbled_deepslate_stairs": 1,
+      "minecraft:dripstone_block": 38
+    }
+  },
+  "old_save_upgrade": {
+    "baseline_sha256": "cc491233dbc55caf413ac34b7bfb6a1fa2aac3e888ffefeb62d375d3c88d1356",
+    "before": {
+      "ready": "[12:01:00] [Server thread/INFO]: Done (10.017s)! For help, type \"help\"",
+      "startup_seconds": 18.33,
+      "rss": "VmRSS:\t 1655516 kB",
+      "sample": [
+        17920,
+        "d3e0eddf29ebc59d8147e935828d59453401447d9dc3ab535bc6efd213ec145c"
+      ],
+      "marker": "minecraft:gold_block",
+      "site": [
+        {
+          "kind": "east_residence",
+          "origin": [
+            1584,
+            -50,
+            1352
+          ],
+          "full_chunks": true,
+          "blocks": 851,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 144,
+          "footings": 0,
+          "warm_windows": 14
+        },
+        {
+          "kind": "garden_residence",
+          "origin": [
+            1596,
+            -51,
+            1346
+          ],
+          "full_chunks": true,
+          "blocks": 853,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 144,
+          "footings": 21,
+          "warm_windows": 14
+        }
+      ]
+    },
+    "after": {
+      "ready": "[12:01:20] [Server thread/INFO]: Done (5.377s)! For help, type \"help\"",
+      "startup_seconds": 15.05,
+      "marker_server": "[12:01:23] [Server thread/INFO]: Test passed",
+      "sample": [
+        17920,
+        "d3e0eddf29ebc59d8147e935828d59453401447d9dc3ab535bc6efd213ec145c"
+      ],
+      "site": [
+        {
+          "kind": "east_residence",
+          "origin": [
+            1584,
+            -50,
+            1352
+          ],
+          "full_chunks": true,
+          "blocks": 851,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 144,
+          "footings": 0,
+          "warm_windows": 14
+        },
+        {
+          "kind": "garden_residence",
+          "origin": [
+            1596,
+            -51,
+            1346
+          ],
+          "full_chunks": true,
+          "blocks": 853,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 144,
+          "footings": 21,
+          "warm_windows": 14
+        }
+      ],
+      "marker": "minecraft:gold_block",
+      "repeated_anchors": 0
+    },
+    "pass": true
+  },
+  "generation": {
+    "style-74102002": {
+      "stats": {
+        "ready": "[11:50:26] [Server thread/INFO]: Done (19.150s)! For help, type \"help\"",
+        "startup_seconds": 32.1,
+        "areas": [
+          {
+            "area": [
+              1504,
+              1232,
+              1615,
+              1407
+            ],
+            "force_and_save_seconds": 9.77,
+            "request": "[11:50:31] [Server thread/INFO]: Marked [94, 77] chunks in minecraft:overworld from [94, 77] to [100, 87] to be force loaded"
+          }
+        ],
+        "rss": "VmRSS:\t 1964052 kB"
+      },
+      "sites": [
+        {
+          "anchor": [
+            94,
+            88
+          ],
+          "count": 1,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                1490,
+                -51,
+                1412
+              ],
+              "door": [
+                1491,
+                -50,
+                1419
+              ],
+              "front": "west",
+              "approach": [
+                1489,
+                -51,
+                1419
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            98,
+            80
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                1588,
+                -52,
+                1292
+              ],
+              "door": [
+                1587,
+                -51,
+                1285
+              ],
+              "front": "east",
+              "approach": [
+                1589,
+                -51,
+                1285
+              ],
+              "footings": 2,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "lantern_workshop",
+              "origin": [
+                1582,
+                -52,
+                1266
+              ],
+              "door": [
+                1573,
+                -51,
+                1269
+              ],
+              "front": "west",
+              "approach": [
+                1571,
+                -52,
+                1269
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 451,
+              "unsupported": 0,
+              "base_columns": 86,
+              "warm_windows": 11,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            98,
+            84
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                1584,
+                -50,
+                1352
+              ],
+              "door": [
+                1585,
+                -49,
+                1359
+              ],
+              "front": "west",
+              "approach": [
+                1583,
+                -50,
+                1359
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "lantern_workshop",
+              "origin": [
+                1570,
+                -51,
+                1362
+              ],
+              "door": [
+                1573,
+                -50,
+                1371
+              ],
+              "front": "south",
+              "approach": [
+                1573,
+                -51,
+                1373
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 451,
+              "unsupported": 0,
+              "base_columns": 86,
+              "warm_windows": 11,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            98,
+            88
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                1592,
+                -51,
+                1420
+              ],
+              "door": [
+                1591,
+                -50,
+                1413
+              ],
+              "front": "east",
+              "approach": [
+                1593,
+                -51,
+                1413
+              ],
+              "footings": 6,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "lantern_workshop",
+              "origin": [
+                1596,
+                -50,
+                1394
+              ],
+              "door": [
+                1587,
+                -49,
+                1397
+              ],
+              "front": "west",
+              "approach": [
+                1585,
+                -50,
+                1397
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 451,
+              "unsupported": 0,
+              "base_columns": 86,
+              "warm_windows": 11,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            102,
+            76
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                1618,
+                -51,
+                1216
+              ],
+              "door": [
+                1625,
+                -50,
+                1215
+              ],
+              "front": "south",
+              "approach": [
+                1625,
+                -51,
+                1217
+              ],
+              "footings": 4,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "lantern_workshop",
+              "origin": [
+                1644,
+                -50,
+                1218
+              ],
+              "door": [
+                1647,
+                -49,
+                1227
+              ],
+              "front": "south",
+              "approach": [
+                1647,
+                -50,
+                1229
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 451,
+              "unsupported": 0,
+              "base_columns": 86,
+              "warm_windows": 11,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        }
+      ],
+      "post_restart_sample": {
+        "sample": {
+          "anchor": [
+            98,
+            84
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                1584,
+                -50,
+                1352
+              ],
+              "door": [
+                1585,
+                -49,
+                1359
+              ],
+              "front": "west",
+              "approach": [
+                1583,
+                -50,
+                1359
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "lantern_workshop",
+              "origin": [
+                1570,
+                -51,
+                1362
+              ],
+              "door": [
+                1573,
+                -50,
+                1371
+              ],
+              "front": "south",
+              "approach": [
+                1573,
+                -51,
+                1373
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 451,
+              "unsupported": 0,
+              "base_columns": 86,
+              "warm_windows": 11,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        "anchor_repetitions": 0
+      }
+    },
+    "second--92345": {
+      "stats": {
+        "ready": "[11:53:35] [Server thread/INFO]: Done (22.787s)! For help, type \"help\"",
+        "startup_seconds": 36.65,
+        "areas": [
+          {
+            "area": [
+              464,
+              -80,
+              687,
+              143
+            ],
+            "force_and_save_seconds": 17.07,
+            "request": "[11:53:45] [Server thread/INFO]: Marked [29, -5] chunks in minecraft:overworld from [29, -5] to [42, 8] to be force loaded"
+          }
+        ],
+        "rss": "VmRSS:\t 2058900 kB"
+      },
+      "sites": [
+        {
+          "anchor": [
+            31,
+            3
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                500,
+                -48,
+                76
+              ],
+              "door": [
+                507,
+                -47,
+                75
+              ],
+              "front": "south",
+              "approach": [
+                507,
+                -48,
+                77
+              ],
+              "footings": 23,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "lantern_workshop",
+              "origin": [
+                482,
+                -49,
+                46
+              ],
+              "door": [
+                485,
+                -48,
+                55
+              ],
+              "front": "south",
+              "approach": [
+                485,
+                -49,
+                57
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 451,
+              "unsupported": 0,
+              "base_columns": 86,
+              "warm_windows": 11,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            35,
+            3
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                574,
+                -52,
+                34
+              ],
+              "door": [
+                575,
+                -51,
+                41
+              ],
+              "front": "west",
+              "approach": [
+                573,
+                -52,
+                41
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "lantern_workshop",
+              "origin": [
+                570,
+                -51,
+                66
+              ],
+              "door": [
+                573,
+                -50,
+                75
+              ],
+              "front": "south",
+              "approach": [
+                573,
+                -50,
+                77
+              ],
+              "footings": 11,
+              "full_chunks": true,
+              "blocks": 451,
+              "unsupported": 0,
+              "base_columns": 86,
+              "warm_windows": 11,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            35,
+            7
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                574,
+                -48,
+                106
+              ],
+              "door": [
+                575,
+                -47,
+                113
+              ],
+              "front": "west",
+              "approach": [
+                573,
+                -48,
+                113
+              ],
+              "footings": 24,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "lantern_workshop",
+              "origin": [
+                550,
+                -48,
+                108
+              ],
+              "door": [
+                553,
+                -47,
+                117
+              ],
+              "front": "south",
+              "approach": [
+                553,
+                -48,
+                119
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 451,
+              "unsupported": 0,
+              "base_columns": 86,
+              "warm_windows": 11,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            39,
+            3
+          ],
+          "count": 1,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                638,
+                -52,
+                50
+              ],
+              "door": [
+                639,
+                -51,
+                57
+              ],
+              "front": "west",
+              "approach": [
+                637,
+                -52,
+                57
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            39,
+            -1
+          ],
+          "count": 1,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                644,
+                -52,
+                4
+              ],
+              "door": [
+                643,
+                -51,
+                -3
+              ],
+              "front": "east",
+              "approach": [
+                645,
+                -52,
+                -3
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            39,
+            7
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                640,
+                -52,
+                98
+              ],
+              "door": [
+                641,
+                -51,
+                105
+              ],
+              "front": "west",
+              "approach": [
+                639,
+                -52,
+                105
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "lantern_workshop",
+              "origin": [
+                634,
+                -51,
+                120
+              ],
+              "door": [
+                637,
+                -50,
+                129
+              ],
+              "front": "south",
+              "approach": [
+                637,
+                -51,
+                131
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 451,
+              "unsupported": 0,
+              "base_columns": 86,
+              "warm_windows": 11,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            43,
+            -1
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                704,
+                -51,
+                -14
+              ],
+              "door": [
+                705,
+                -50,
+                -7
+              ],
+              "front": "west",
+              "approach": [
+                703,
+                -51,
+                -7
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "lantern_workshop",
+              "origin": [
+                706,
+                -50,
+                2
+              ],
+              "door": [
+                709,
+                -49,
+                11
+              ],
+              "front": "south",
+              "approach": [
+                709,
+                -50,
+                13
+              ],
+              "footings": 14,
+              "full_chunks": true,
+              "blocks": 451,
+              "unsupported": 0,
+              "base_columns": 86,
+              "warm_windows": 11,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            43,
+            3
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                716,
+                -49,
+                62
+              ],
+              "door": [
+                715,
+                -48,
+                55
+              ],
+              "front": "east",
+              "approach": [
+                717,
+                -49,
+                55
+              ],
+              "footings": 6,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "lantern_workshop",
+              "origin": [
+                702,
+                -50,
+                34
+              ],
+              "door": [
+                705,
+                -49,
+                43
+              ],
+              "front": "south",
+              "approach": [
+                705,
+                -50,
+                45
+              ],
+              "footings": 1,
+              "full_chunks": true,
+              "blocks": 451,
+              "unsupported": 0,
+              "base_columns": 86,
+              "warm_windows": 11,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        }
+      ],
+      "post_restart_sample": {
+        "sample": {
+          "anchor": [
+            31,
+            3
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "gothic_residence",
+              "origin": [
+                500,
+                -48,
+                76
+              ],
+              "door": [
+                507,
+                -47,
+                75
+              ],
+              "front": "south",
+              "approach": [
+                507,
+                -48,
+                77
+              ],
+              "footings": 23,
+              "full_chunks": true,
+              "blocks": 970,
+              "unsupported": 0,
+              "base_columns": 152,
+              "warm_windows": 27,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "lantern_workshop",
+              "origin": [
+                482,
+                -49,
+                46
+              ],
+              "door": [
+                485,
+                -48,
+                55
+              ],
+              "front": "south",
+              "approach": [
+                485,
+                -49,
+                57
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 451,
+              "unsupported": 0,
+              "base_columns": 86,
+              "warm_windows": 11,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        "anchor_repetitions": 0
+      }
+    },
+    "plain-74102002": {
+      "stats": {
+        "ready": "[11:54:33] [Server thread/INFO]: Done (23.586s)! For help, type \"help\"",
+        "startup_seconds": 37.18,
+        "areas": [
+          {
+            "area": [
+              1504,
+              1232,
+              1615,
+              1407
+            ],
+            "force_and_save_seconds": 11.79,
+            "request": "[11:54:39] [Server thread/INFO]: Marked [94, 77] chunks in minecraft:overworld from [94, 77] to [100, 87] to be force loaded"
+          }
+        ],
+        "rss": "VmRSS:\t 2321360 kB"
+      },
+      "sites": [
+        {
+          "anchor": [
+            98,
+            76
+          ],
+          "count": 1,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "east_residence",
+              "origin": [
+                1596,
+                -50,
+                1232
+              ],
+              "door": [
+                1589,
+                -49,
+                1233
+              ],
+              "front": "north",
+              "approach": [
+                1589,
+                -50,
+                1231
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 851,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            98,
+            80
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "east_residence",
+              "origin": [
+                1588,
+                -52,
+                1294
+              ],
+              "door": [
+                1587,
+                -51,
+                1287
+              ],
+              "front": "east",
+              "approach": [
+                1589,
+                -51,
+                1287
+              ],
+              "footings": 2,
+              "full_chunks": true,
+              "blocks": 851,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "garden_residence",
+              "origin": [
+                1570,
+                -52,
+                1266
+              ],
+              "door": [
+                1577,
+                -51,
+                1267
+              ],
+              "front": "north",
+              "approach": [
+                1577,
+                -52,
+                1265
+              ],
+              "footings": 8,
+              "full_chunks": true,
+              "blocks": 853,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            98,
+            84
+          ],
+          "count": 3,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "east_residence",
+              "origin": [
+                1582,
+                -51,
+                1348
+              ],
+              "door": [
+                1589,
+                -50,
+                1347
+              ],
+              "front": "south",
+              "approach": [
+                1589,
+                -51,
+                1349
+              ],
+              "footings": 7,
+              "full_chunks": true,
+              "blocks": 851,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "garden_residence",
+              "origin": [
+                1566,
+                -51,
+                1358
+              ],
+              "door": [
+                1573,
+                -50,
+                1359
+              ],
+              "front": "north",
+              "approach": [
+                1573,
+                -51,
+                1357
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 853,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "weaving_workshop",
+              "origin": [
+                1596,
+                -50,
+                1356
+              ],
+              "door": [
+                1595,
+                -49,
+                1364
+              ],
+              "front": "east",
+              "approach": [
+                1597,
+                -50,
+                1364
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 1075,
+              "unsupported": 0,
+              "base_columns": 196,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            98,
+            88
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "east_residence",
+              "origin": [
+                1594,
+                -51,
+                1410
+              ],
+              "door": [
+                1587,
+                -50,
+                1411
+              ],
+              "front": "north",
+              "approach": [
+                1587,
+                -51,
+                1409
+              ],
+              "footings": 20,
+              "full_chunks": true,
+              "blocks": 851,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "garden_residence",
+              "origin": [
+                1582,
+                -50,
+                1394
+              ],
+              "door": [
+                1589,
+                -49,
+                1395
+              ],
+              "front": "north",
+              "approach": [
+                1589,
+                -50,
+                1393
+              ],
+              "footings": 18,
+              "full_chunks": true,
+              "blocks": 853,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        }
+      ]
+    },
+    "plain-alt-74102002": {
+      "stats": {
+        "ready": "[11:55:23] [Server thread/INFO]: Done (21.471s)! For help, type \"help\"",
+        "startup_seconds": 34.93,
+        "areas": [
+          {
+            "area": [
+              1396,
+              1296,
+              1603,
+              1503
+            ],
+            "force_and_save_seconds": 14.79,
+            "request": "[11:55:32] [Server thread/INFO]: Marked [87, 81] chunks in minecraft:overworld from [87, 81] to [100, 93] to be force loaded"
+          },
+          {
+            "area": [
+              1504,
+              1232,
+              1615,
+              1407
+            ],
+            "force_and_save_seconds": 4.76,
+            "request": "[11:55:40] [Server thread/INFO]: Marked [94, 77] chunks in minecraft:overworld from [94, 77] to [100, 87] to be force loaded"
+          }
+        ],
+        "rss": "VmRSS:\t 1852448 kB"
+      },
+      "sites": [
+        {
+          "anchor": [
+            94,
+            92
+          ],
+          "count": 1,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "east_residence",
+              "origin": [
+                1518,
+                -50,
+                1480
+              ],
+              "door": [
+                1525,
+                -49,
+                1479
+              ],
+              "front": "south",
+              "approach": [
+                1525,
+                -50,
+                1481
+              ],
+              "footings": 23,
+              "full_chunks": true,
+              "blocks": 851,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            98,
+            88
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "east_residence",
+              "origin": [
+                1594,
+                -51,
+                1410
+              ],
+              "door": [
+                1587,
+                -50,
+                1411
+              ],
+              "front": "north",
+              "approach": [
+                1587,
+                -51,
+                1409
+              ],
+              "footings": 20,
+              "full_chunks": true,
+              "blocks": 851,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "garden_residence",
+              "origin": [
+                1582,
+                -50,
+                1394
+              ],
+              "door": [
+                1589,
+                -49,
+                1395
+              ],
+              "front": "north",
+              "approach": [
+                1589,
+                -50,
+                1393
+              ],
+              "footings": 18,
+              "full_chunks": true,
+              "blocks": 853,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            98,
+            84
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "east_residence",
+              "origin": [
+                1584,
+                -50,
+                1352
+              ],
+              "door": [
+                1585,
+                -49,
+                1359
+              ],
+              "front": "west",
+              "approach": [
+                1583,
+                -50,
+                1359
+              ],
+              "footings": 0,
+              "full_chunks": true,
+              "blocks": 851,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "garden_residence",
+              "origin": [
+                1596,
+                -51,
+                1346
+              ],
+              "door": [
+                1589,
+                -50,
+                1345
+              ],
+              "front": "south",
+              "approach": [
+                1589,
+                -51,
+                1347
+              ],
+              "footings": 21,
+              "full_chunks": true,
+              "blocks": 853,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            98,
+            80
+          ],
+          "count": 2,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "east_residence",
+              "origin": [
+                1588,
+                -52,
+                1294
+              ],
+              "door": [
+                1587,
+                -51,
+                1287
+              ],
+              "front": "east",
+              "approach": [
+                1589,
+                -51,
+                1287
+              ],
+              "footings": 2,
+              "full_chunks": true,
+              "blocks": 851,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            },
+            {
+              "kind": "garden_residence",
+              "origin": [
+                1570,
+                -52,
+                1266
+              ],
+              "door": [
+                1577,
+                -51,
+                1267
+              ],
+              "front": "north",
+              "approach": [
+                1577,
+                -52,
+                1265
+              ],
+              "footings": 8,
+              "full_chunks": true,
+              "blocks": 853,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            98,
+            92
+          ],
+          "count": 1,
+          "writable": 9,
+          "houses": [
+            {
+              "kind": "east_residence",
+              "origin": [
+                1580,
+                -51,
+                1470
+              ],
+              "door": [
+                1587,
+                -50,
+                1469
+              ],
+              "front": "south",
+              "approach": [
+                1587,
+                -50,
+                1471
+              ],
+              "footings": 16,
+              "full_chunks": true,
+              "blocks": 851,
+              "unsupported": 0,
+              "base_columns": 144,
+              "warm_windows": 14,
+              "mismatch_count": 0
+            }
+          ],
+          "nonfull_houses": 0
+        },
+        {
+          "anchor": [
+            102,
+            76
+          ],
+          "count": 1,
+          "writable": 9,
+          "houses": [],
+          "nonfull_houses": 1
+        }
+      ]
+    }
+  },
+  "client_runs": {
+    "new-wide": {
+      "session": {
+        "ready": "[11:54:11] [Server thread/INFO]: Done (5.790s)! For help, type \"help\"",
+        "startup_seconds": 15.58,
+        "scenario_start": [
+          1545.5,
+          -46.12,
+          1353.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 1945292 kB",
+        "position": "[11:54:34] [Server thread/INFO]: ShelfTester has the following entity data: [1545.5d, -46.12d, 1353.5d]",
+        "health": "[11:54:35] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[11:54:35] [Server thread/INFO]: ShelfTester has the following entity data: 1b",
+        "daytime": "[11:54:35] [Server thread/INFO]: The time is 13000"
+      },
+      "files": {
+        "blue.png": "d6b4df5d0e68717b466296cad97b380aee6e310741f1678eca687174d427a13b"
+      },
+      "rows": 3,
+      "moves": 0,
+      "points": 0,
+      "chunks": [],
+      "interactions": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue.png",
+            "steady": true
+          },
+          "position": "(1545.5, -46.12, 1353.5)",
+          "health": 20.0,
+          "flying": true,
+          "creative": false,
+          "sleeping": false,
+          "fps": 14,
+          "chunks": "C: 297/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 387,
+            "config_status": "loaded"
+          }
+        }
+      ]
+    },
+    "old-wide": {
+      "session": {
+        "ready": "[12:01:40] [Server thread/INFO]: Done (4.530s)! For help, type \"help\"",
+        "startup_seconds": 13.05,
+        "scenario_start": [
+          1545.5,
+          -46.12,
+          1353.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 1834720 kB",
+        "position": "[12:02:13] [Server thread/INFO]: ShelfTester has the following entity data: [1545.5d, -46.12d, 1353.5d]",
+        "health": "[12:02:13] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[12:02:13] [Server thread/INFO]: ShelfTester has the following entity data: 1b",
+        "daytime": "[12:02:13] [Server thread/INFO]: The time is 13000"
+      },
+      "files": {
+        "blue.png": "4717e229ef5095ba286a3d3e4fb0604a17e573bdf5bf60b9a07329af1e6886e2"
+      },
+      "rows": 3,
+      "moves": 0,
+      "points": 0,
+      "chunks": [],
+      "interactions": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue.png",
+            "steady": true
+          },
+          "position": "(1545.5, -46.12, 1353.5)",
+          "health": 20.0,
+          "flying": true,
+          "creative": false,
+          "sleeping": false,
+          "fps": 19,
+          "chunks": "C: 299/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 1179,
+            "config_status": "loaded"
+          }
+        }
+      ]
+    },
+    "new-porch": {
+      "session": {
+        "ready": "[11:51:25] [Server thread/INFO]: Done (4.663s)! For help, type \"help\"",
+        "startup_seconds": 12.78,
+        "scenario_start": [
+          1570.5,
+          -44.12,
+          1364.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 2003712 kB",
+        "position": "[11:51:58] [Server thread/INFO]: ShelfTester has the following entity data: [1570.5d, -44.12d, 1364.5d]",
+        "health": "[11:51:58] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[11:51:58] [Server thread/INFO]: ShelfTester has the following entity data: 1b",
+        "daytime": "[11:51:58] [Server thread/INFO]: The time is 13000"
+      },
+      "files": {
+        "blue.png": "a865235ae0038e892e3207cd86589b1bc5c29a737a981bff5af95be2e6a03512"
+      },
+      "rows": 3,
+      "moves": 0,
+      "points": 0,
+      "chunks": [],
+      "interactions": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue.png",
+            "steady": true
+          },
+          "position": "(1570.5, -44.12, 1364.5)",
+          "health": 20.0,
+          "flying": true,
+          "creative": false,
+          "sleeping": false,
+          "fps": 17,
+          "chunks": "C: 317/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 726,
+            "config_status": "loaded"
+          }
+        }
+      ]
+    },
+    "old-building": {
+      "session": {
+        "ready": "[12:00:17] [Server thread/INFO]: Done (5.632s)! For help, type \"help\"",
+        "startup_seconds": 13.8,
+        "scenario_start": [
+          1594.5,
+          -27.12,
+          1353.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 1710416 kB",
+        "position": "[12:00:38] [Server thread/INFO]: ShelfTester has the following entity data: [1594.5d, -27.12d, 1353.5d]",
+        "health": "[12:00:38] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[12:00:38] [Server thread/INFO]: ShelfTester has the following entity data: 1b",
+        "daytime": "[12:00:38] [Server thread/INFO]: The time is 13000"
+      },
+      "files": {
+        "blue.png": "a9cde20a64ce67c800fadb480da1b26cea79fa81c95c5972ac4543c9dcbf63f6"
+      },
+      "rows": 3,
+      "moves": 0,
+      "points": 0,
+      "chunks": [],
+      "interactions": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue.png",
+            "steady": true
+          },
+          "position": "(1594.5, -27.12, 1353.5)",
+          "health": 20.0,
+          "flying": true,
+          "creative": false,
+          "sleeping": false,
+          "fps": 21,
+          "chunks": "C: 197/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 342,
+            "config_status": "loaded"
+          }
+        }
+      ]
+    },
+    "second-porch": {
+      "session": {
+        "ready": "[11:58:47] [Server thread/INFO]: Done (4.579s)! For help, type \"help\"",
+        "startup_seconds": 13.82,
+        "scenario_start": [
+          506.5,
+          -42.12,
+          94.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 1868000 kB",
+        "position": "[11:59:10] [Server thread/INFO]: ShelfTester has the following entity data: [506.5d, -42.12d, 94.5d]",
+        "health": "[11:59:11] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[11:59:11] [Server thread/INFO]: ShelfTester has the following entity data: 1b",
+        "daytime": "[11:59:11] [Server thread/INFO]: The time is 13000"
+      },
+      "files": {
+        "blue.png": "712bc29b5afb48532be884b97eab977bf82aaa8912534cd1898f2680edecae20"
+      },
+      "rows": 3,
+      "moves": 0,
+      "points": 0,
+      "chunks": [],
+      "interactions": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue.png",
+            "steady": true
+          },
+          "position": "(506.5, -42.12, 94.5)",
+          "health": 20.0,
+          "flying": true,
+          "creative": false,
+          "sleeping": false,
+          "fps": 15,
+          "chunks": "C: 442/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 438,
+            "config_status": "loaded"
+          }
+        }
+      ]
+    },
+    "new-survival": {
+      "session": {
+        "ready": "[11:52:16] [Server thread/INFO]: Done (4.624s)! For help, type \"help\"",
+        "startup_seconds": 13.03,
+        "scenario_start": [
+          1552.5,
+          -54,
+          1328.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 1947852 kB",
+        "position": "[11:53:50] [Server thread/INFO]: ShelfTester has the following entity data: [1552.4765855880607d, -54.0d, 1328.4643089846434d]",
+        "health": "[11:53:50] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[11:53:50] [Server thread/INFO]: ShelfTester has the following entity data: 0b",
+        "daytime": "[11:53:50] [Server thread/INFO]: The time is 919"
+      },
+      "files": {
+        "returned.png": "5422d79d748af5e80f2ce4c295c70ba9711734b0990c2f935bf01dddd85956aa",
+        "lantern_workshop-interior.png": "719f3a42ce95ced365125edad26466d8e28e6a16fc305a748470caa6e7b510c3",
+        "storage.png": "369372a3670ab50f4b9dbf6f342700144595705b00cde0772f96d108263356c6",
+        "gothic_residence-interior.png": "296c3748812f057e182a2be75d3f868281b8b2769a801ea32948d434c3486492",
+        "sleeping.png": "db764d0ad60f84f9ded03916d1ad051ad085725f3e223a731347ef224419de80",
+        "walk.mp4": {
+          "sha256": "e3a37de4c08cbaab01e8f2207a4375e4f334a1368785aeb9d154e9fc8a41df26",
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "width": 1280,
+              "height": 720
+            }
+          ],
+          "format": {
+            "duration": "78.187500",
+            "size": "29875437"
+          }
+        }
+      },
+      "rows": 43,
+      "moves": 11,
+      "points": 209,
+      "chunks": [
+        [
+          97,
+          83
+        ],
+        [
+          98,
+          83
+        ],
+        [
+          98,
+          84
+        ],
+        [
+          98,
+          85
+        ],
+        [
+          99,
+          84
+        ]
+      ],
+      "interactions": [
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1585.5,
+              -48.24,
+              1359.5
+            ],
+            "verify": "door"
+          },
+          "position": "(1583.5000257218767, -49.0, 1359.8282954752606)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 19
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1586.5,
+              -48.45,
+              1355.5
+            ],
+            "verify": "container"
+          },
+          "position": "(1586.4961314076309, -49.0, 1356.4662353731817)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 15,
+          "screen": "net.minecraft.class_476"
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1592.5,
+              -48.64,
+              1357.5
+            ],
+            "verify": "bed"
+          },
+          "position": "(1592.5, -48.3125, 1356.5)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": true,
+          "fps": 16,
+          "screen": "net.minecraft.class_423"
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1573.5,
+              -49.24,
+              1371.5
+            ],
+            "verify": "door"
+          },
+          "position": "(1573.419185259152, -50.0, 1373.5068008253684)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 17
+        }
+      ],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "gothic_residence-interior.png"
+          },
+          "position": "(1586.7447554158034, -49.0, 1359.4964231472256)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 15,
+          "chunks": "C: 267/5400 (s) D: 7, pC: 088, pU: 09, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 1479,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "storage.png"
+          },
+          "position": "(1586.4961314076309, -49.0, 1356.4662353731817)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 26,
+          "screen": "net.minecraft.class_476",
+          "chunks": "C: 49/5400 (s) D: 7, pC: 061, pU: 09, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 1605,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "sleeping.png"
+          },
+          "position": "(1592.5, -48.4375, 1356.5)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": true,
+          "fps": 10,
+          "screen": "net.minecraft.class_423",
+          "chunks": "C: 294/5400 (s) D: 7, pC: 125, pU: 05, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 1779,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "lantern_workshop-interior.png"
+          },
+          "position": "(1573.500886828008, -50.0, 1370.448726963318)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 14,
+          "chunks": "C: 290/5400 (s) D: 7, pC: 273, pU: 10, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 2715,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "returned.png"
+          },
+          "position": "(1552.4765855880607, -54.0, 1328.4643089846434)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 16,
+          "chunks": "C: 289/5400 (s) D: 7, pC: 657, pU: 04, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 3975,
+            "config_status": "loaded"
+          }
+        }
+      ]
+    },
+    "second-survival": {
+      "session": {
+        "ready": "[11:56:38] [Server thread/INFO]: Done (4.627s)! For help, type \"help\"",
+        "startup_seconds": 13.29,
+        "scenario_start": [
+          480.5,
+          -45,
+          32.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 1679476 kB",
+        "position": "[11:58:29] [Server thread/INFO]: ShelfTester has the following entity data: [480.31274700957357d, -45.0d, 32.50156400882795d]",
+        "health": "[11:58:29] [Server thread/INFO]: ShelfTester has the following entity data: 20.0f",
+        "flying": "[11:58:29] [Server thread/INFO]: ShelfTester has the following entity data: 0b",
+        "daytime": "[11:58:30] [Server thread/INFO]: The time is 13000"
+      },
+      "files": {
+        "returned.png": "bf2c4bbdd97b1bbf2f82737f3956360acdd366d1802a2b49365cd6da35fbc456",
+        "lantern_workshop-interior.png": "b91700437d26e2e4f77d83fa8926d4eaf806d2d6dfb0c7d8e15401c1cbbef189",
+        "storage.png": "abb3b03df11a5425ee576fc2789cd3451e09b325c9385bae26183b8aa5ed9f3d",
+        "gothic_residence-interior.png": "8f494ce8fbd95f315d20340546c59fd594a9716fc7eef9cca9da04ce77e25459"
+      },
+      "rows": 37,
+      "moves": 10,
+      "points": 266,
+      "chunks": [
+        [
+          30,
+          2
+        ],
+        [
+          30,
+          3
+        ],
+        [
+          30,
+          4
+        ],
+        [
+          31,
+          4
+        ]
+      ],
+      "interactions": [
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              507.5,
+              -46.24,
+              75.5
+            ],
+            "verify": "door"
+          },
+          "position": "(507.53505667630765, -47.0, 77.42166223504266)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 19
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              503.5,
+              -46.45,
+              74.5
+            ],
+            "verify": "container"
+          },
+          "position": "(504.45092770437776, -47.0, 74.50152292046941)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 18,
+          "screen": "net.minecraft.class_476"
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              485.5,
+              -47.24,
+              55.5
+            ],
+            "verify": "door"
+          },
+          "position": "(485.46464702329087, -48.0, 57.28638775687354)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 19
+        }
+      ],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "gothic_residence-interior.png"
+          },
+          "position": "(507.50221309366157, -47.0, 74.36108917296183)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 16,
+          "chunks": "C: 387/5400 (s) D: 7, pC: 554, pU: 06, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 1839,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "storage.png"
+          },
+          "position": "(504.45092770437776, -47.0, 74.50152292046941)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 18,
+          "screen": "net.minecraft.class_476",
+          "chunks": "C: 68/5400 (s) D: 7, pC: 239, pU: 07, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 1977,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "lantern_workshop-interior.png"
+          },
+          "position": "(485.4975120051928, -48.0, 54.441936884240725)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 18,
+          "chunks": "C: 321/5400 (s) D: 7, pC: 156, pU: 08, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 3045,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "returned.png"
+          },
+          "position": "(480.31274700957357, -45.0, 32.50156400882795)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 19,
+          "chunks": "C: 248/5400 (s) D: 7, pC: 606, pU: 08, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 5088,
+            "config_status": "loaded"
+          }
+        }
+      ]
+    }
+  },
+  "delivery": {
+    "filename": "Glimmering-Abyss-Shelf-Architecture.zip",
+    "size_bytes": 46277188,
+    "sha256": "a740e49abdb09d03dde006b153ab5fc5859024777b86e2d55a33dc151f4fa4f3"
+  }
+}

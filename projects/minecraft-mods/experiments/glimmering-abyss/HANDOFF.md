@@ -1,3 +1,13 @@
+# 2026-12-05 · 岩台灯火实验交接
+
+`codex/v1-abyss-natural-research` 任务书第十一节工程候选，源码 `cd6cea1`。权威入口为[安装与实测](evidence/v1/runs/shelf-architecture-2026-12-05/README.md)、[机器结果](evidence/v1/runs/shelf-architecture-2026-12-05/results.json)和[建筑资产说明](Shelf-Architecture.md)。
+
+新建世界选 **微光深渊（岩台灯火实验）**。新增尖顶住宅和 Building Guide 蓝图改编的织造工坊。首个实测岩台高差一格，零垫脚。两种子均从天然岩台实际进入两栋建筑并返回，门与储物通过，首种子实际睡到天亮。第十节旧候选、两个纯自然预设和原冷蓝环境光保留。
+
+同种子锚点 98,84 在九个区块均可写时仍复现三栋与两栋，原工坊候选体积在另一加载顺序中出现 38 格滴水石，继续保留真实净空和旧区块保护。交付包内含 JAR、SHA-256、两版同机位原图及 78 秒连续生存录像。最终美学及实体 Android / Windows 待用户确认。
+
+---
+
 # 2026-12-05 · 天然岩台与小聚落实验交接
 
 **状态**　`codex/v1-abyss-natural-research` 的第十节已完成工程候选及隔离游戏验收。源码 `3b2cfe2`。按 [任务书第十节](TASK-V1.0.md#十2026-12-04-自然地貌收尾与天然岩台文明结构原型当前执行入口)、[安装与实测](evidence/v1/runs/natural-shelves-2026-12-05/README.md) 和 [机器记录](evidence/v1/runs/natural-shelves-2026-12-05/results.json) 恢复。原 PR #6 与 preview.4 继续走既有交付路径。
