@@ -32,16 +32,22 @@ public final class NaturalAbyssBiomeSource extends BiomeSource {
                     MultiNoiseBiomeSource.CODEC.fieldOf("overworld").forGetter(source -> source.overworld),
                     Biome.REGISTRY_CODEC.fieldOf("abyss").forGetter(source -> source.abyss),
                     Codec.BOOL.optionalFieldOf("build_shelves", false).forGetter(source -> source.buildShelves),
-                    Codec.BOOL.optionalFieldOf("styled_shelves", false).forGetter(NaturalAbyssBiomeSource::styledShelves)
+                    Codec.BOOL.optionalFieldOf("styled_shelves", false).forGetter(NaturalAbyssBiomeSource::styledShelves),
+                    Codec.BOOL.optionalFieldOf("terraced_links", false).forGetter(NaturalAbyssBiomeSource::terracedLinks)
             ).apply(instance, NaturalAbyssBiomeSource::new));
 
     private final MultiNoiseBiomeSource overworld;
     private final RegistryEntry<Biome> abyss;
     private final boolean buildShelves;
     private final boolean styledShelves;
+    private final boolean terracedLinks;
 
     boolean styledShelves() {
         return styledShelves;
+    }
+
+    boolean terracedLinks() {
+        return terracedLinks;
     }
 
     boolean buildsShelves() {
@@ -53,11 +59,12 @@ public final class NaturalAbyssBiomeSource extends BiomeSource {
     }
 
     private NaturalAbyssBiomeSource(MultiNoiseBiomeSource overworld, RegistryEntry<Biome> abyss,
-                                   boolean buildShelves, boolean styledShelves) {
+                                   boolean buildShelves, boolean styledShelves, boolean terracedLinks) {
         this.overworld = overworld;
         this.abyss = abyss;
         this.buildShelves = buildShelves;
         this.styledShelves = styledShelves;
+        this.terracedLinks = terracedLinks;
     }
 
     @Override

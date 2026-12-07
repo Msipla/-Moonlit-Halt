@@ -3,12 +3,17 @@ package dev.mispla.abyss;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.PaneBlock;
 import net.minecraft.block.FallingBlock;
 import net.minecraft.block.StairsBlock;
 import net.minecraft.nbt.NbtCompound;
@@ -49,6 +54,8 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                          BlockBox box, BlockPos origin, BlockPos door, Direction front,
                          BlockPos approach, long[] footprint, int footings, int score) { }
 
+    private record Link(List<BlockPos> path, Map<BlockPos, BlockState> blocks, int stairs, int span) { }
+
     public ShelfDwellingsFeature() {
         super(DefaultFeatureConfig.CODEC);
     }
@@ -70,7 +77,8 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
         }
 
         boolean styled = abyss.styledShelves();
-        var shelf = new Shelf(world, x - 16, z - 16, styled);
+        boolean terraces = styled && abyss.terracedLinks();
+        var shelf = new Shelf(world, x - 16, z - 16, styled, terraces);
         if (AUDIT) {
             System.out.printf("ABYSS_SHELF_WINDOW seed=%d chunk=%d,%d writable=%s%n",
                     seed, x >> 4, z >> 4, Arrays.toString(shelf.writable));
@@ -81,6 +89,9 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
         List<House> workshop = null;
         List<House> chosen = List.of();
         Map<BlockPos, BlockPos> access = Map.of();
+        Link link = null;
+        Link fallback = null;
+        List<House> fallbackPair = List.of();
         for (House home : homes) {
             List<House> plan = List.of(home);
             var routes = shelf.routes(home.approach, plan);
@@ -95,6 +106,29 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                 neighbors = shelf.find(styled ? LANTERN_WORKSHOP : GARDEN);
                 if (!styled) workshop = shelf.find(WORKSHOP);
             }
+            if (terraces) {
+                for (House neighbor : neighbors) {
+                    int rise = Math.abs(neighbor.origin.getY() - home.origin.getY());
+                    boolean preferredRise = rise >= 5 && rise <= 20;
+                    if (rise < 3 || !preferredRise && fallback != null || neighbor.box.intersects(home.box)
+                            || home.door.getManhattanDistance(neighbor.door) < 15) continue;
+                    var pair = List.of(home, neighbor);
+                    var candidate = shelf.connect(pair);
+                    if (candidate == null || candidate.blocks.keySet().stream()
+                            .anyMatch(pos -> !world.getBlockState(pos).isAir())) continue;
+                    if (!preferredRise) {
+                        fallback = candidate;
+                        fallbackPair = pair;
+                        continue;
+                    }
+                    link = candidate;
+                    chosen = pair;
+                    access = shelf.routes(home.approach, pair);
+                    break;
+                }
+                if (link != null) break;
+                continue;
+            }
             var expanded = new ArrayList<>(plan);
             shelf.addConnected(neighbors, expanded);
             if (!styled && expanded.size() == 2) shelf.addConnected(workshop, expanded);
@@ -105,6 +139,11 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
             if (chosen.size() == (styled ? 2 : 3)) break;
         }
 
+        if (link == null && fallback != null) {
+            link = fallback;
+            chosen = fallbackPair;
+            access = shelf.routes(chosen.get(0).approach, chosen);
+        }
         if (chosen.isEmpty()) {
             if (AUDIT) {
                 System.out.printf("ABYSS_SHELF_SKIP seed=%d chunk=%d,%d candidates=%d%n", seed, x >> 4, z >> 4, homes.size());
@@ -112,6 +151,10 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
             return false;
         }
 
+        if (AUDIT && terraces && link == null) {
+            System.out.printf("ABYSS_TERRACE_SINGLE seed=%d chunk=%d,%d homeY=%s workshopY=%s reason=no-safe-height-link%n",
+                    seed, x >> 4, z >> 4, heights(homes), heights(neighbors));
+        }
         BlockPos approach = chosen.get(0).approach;
         BlockPos start = furthest(access, approach);
         if (AUDIT) System.out.printf("ABYSS_SHELF_SITE seed=%d chunk=%d,%d houses=%d start=%s%n",
@@ -122,8 +165,20 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                     house.asset.name, position(house.origin), position(house.approach), position(house.door),
                     house.front.getName(), house.footings, path(access, house.approach));
         }
+        if (link != null) {
+            link.blocks.forEach((pos, state) -> world.setBlockState(pos, state, WRITE_FLAGS));
+            if (AUDIT) System.out.printf("ABYSS_TERRACE_LINK rise=%d steps=%d placed=%d stairs=%d span=%d nodes=%s blocks=%s%n",
+                    chosen.get(1).origin.getY() - chosen.get(0).origin.getY(), link.path.size() - 1,
+                    link.blocks.size(), link.stairs, link.span,
+                    String.join(";", link.path.stream().map(ShelfDwellingsFeature::position).toList()),
+                    String.join(";", link.blocks.keySet().stream().map(ShelfDwellingsFeature::position).toList()));
+        }
         if (AUDIT) System.out.printf("ABYSS_SHELF_ENTRY route=%s%n", path(access, start));
         return true;
+    }
+
+    private static List<Integer> heights(List<House> houses) {
+        return houses == null ? List.of() : houses.stream().map(house -> house.origin.getY()).distinct().sorted().toList();
     }
 
     private static String position(BlockPos pos) {
@@ -142,6 +197,12 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
         return String.join(";", nodes);
     }
 
+    private static List<BlockPos> points(Map<BlockPos, BlockPos> parents, BlockPos end) {
+        var nodes = new ArrayDeque<BlockPos>();
+        for (BlockPos p = end; p != null; p = parents.get(p)) nodes.addFirst(p);
+        return new ArrayList<>(nodes);
+    }
+
     private static final class Shelf {
         private final StructureWorldAccess world;
         private final int minX;
@@ -150,12 +211,14 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
         private final long[] solid = new long[WIDTH * WIDTH];
         private final boolean[] writable = new boolean[9];
         private final long[] lava;
+        private final boolean terraces;
         private boolean hasDwelling;
 
-        Shelf(StructureWorldAccess world, int minX, int minZ, boolean styled) {
+        Shelf(StructureWorldAccess world, int minX, int minZ, boolean styled, boolean terraces) {
             this.world = world;
             this.minX = minX;
             this.minZ = minZ;
+            this.terraces = terraces;
             lava = styled ? new long[WIDTH * WIDTH] : null;
             for (int dx = 0; dx < 3; dx++) for (int dz = 0; dz < 3; dz++) {
                 var chunk = world.getChunk((minX >> 4) + dx, (minZ >> 4) + dz, ChunkStatus.EMPTY, false);
@@ -346,6 +409,7 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                     for (int rise = -1; rise <= 1; rise++) {
                         BlockPos next = adjacent.up(rise);
                         if (visited.containsKey(next) || !walkable(next) || obstructed(next, plan)) continue;
+                        if (terraces && besideLava(next)) continue;
                         if (rise > 0 && (current.getY() + 2 > HIGH
                                 || !skyFree(current.getX(), current.getY() + 2, current.getZ(), 1))) continue;
                         if (rise < 0 && !skyFree(next.getX(), next.getY() + 2, next.getZ(), 1)) continue;
@@ -355,6 +419,115 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                 }
             }
             return visited;
+        }
+
+        // Only the opt-in exercise uses this connector. The existing surface walk supplies
+        // both ends; a new span can join them across at most four intervening columns.
+        Link connect(List<House> pair) {
+            BlockPos home = pair.get(0).approach;
+            BlockPos workshop = pair.get(1).approach;
+            var from = routes(home, pair);
+            var to = routes(workshop, pair);
+            if (from.size() < 16 || to.size() < 8) return null;
+            List<BlockPos> direct = from.containsKey(workshop) ? points(from, workshop) : List.of();
+            Link best = null;
+            for (BlockPos bank : from.keySet()) {
+                if (bank.getManhattanDistance(home) < 3 || bank.getManhattanDistance(workshop) < 3) continue;
+                for (Direction direction : SIDES) for (int length = 2; length <= 5; length++) {
+                    BlockPos other = bank.offset(direction, length);
+                    if (!to.containsKey(other) || other.getManhattanDistance(workshop) < 3
+                            || other.getManhattanDistance(home) < 3) continue;
+                    if (!inside(bank.getX(), bank.getZ()) || !inside(other.getX(), other.getZ())) continue;
+                    var blocks = bridge(pair, bank, direction, length);
+                    if (blocks.isEmpty()) continue;
+                    var path = points(from, bank);
+                    for (int i = 1; i < length; i++) path.add(bank.offset(direction, i));
+                    var exit = points(to, other);
+                    Collections.reverse(exit);
+                    path.addAll(exit);
+                    if (path.size() > 100 || !direct.isEmpty() && path.size() > direct.size() + 8
+                            || new HashSet<>(path).size() != path.size()
+                            || path.stream().anyMatch(p -> blocks.containsKey(p) || blocks.containsKey(p.up()))) continue;
+                    if (best == null || path.size() < best.path.size()) {
+                        best = new Link(path, blocks, 0, length - 1);
+                    }
+                }
+            }
+            if (best == null) {
+                if (direct.isEmpty() || direct.size() > 100) return null;
+                best = new Link(direct, new LinkedHashMap<>(), 0, 0);
+            }
+            return fitStairs(pair, best);
+        }
+
+        private Map<BlockPos, BlockState> bridge(List<House> pair, BlockPos bank, Direction direction, int length) {
+            var blocks = new LinkedHashMap<BlockPos, BlockState>();
+            Direction side = direction.rotateYClockwise();
+            // Both abutments must bear on natural rock across the whole width.
+            for (int end : new int[]{0, length}) for (int width = -1; width <= 1; width++) {
+                BlockPos p = bank.offset(direction, end).offset(side, width).down();
+                if (!inside(p.getX(), p.getZ()) || !support(p.getX(), p.getY(), p.getZ())) return Map.of();
+            }
+            boolean gap = false;
+            boolean eastWest = direction.getAxis() == Direction.Axis.X;
+            var rail = Blocks.IRON_BARS.getDefaultState().with(PaneBlock.EAST, eastWest)
+                    .with(PaneBlock.WEST, eastWest).with(PaneBlock.NORTH, !eastWest).with(PaneBlock.SOUTH, !eastWest);
+            for (int i = 1; i < length; i++) {
+                BlockPos tread = bank.offset(direction, i);
+                if (besideLava(tread) || !vacant(tread, 2, pair)) return Map.of();
+                for (int width = -1; width <= 1; width++) {
+                    BlockPos lane = tread.offset(side, width);
+                    if (!vacant(lane, 2, pair)) return Map.of();
+                    BlockPos deck = lane.down();
+                    if (!support(deck.getX(), deck.getY(), deck.getZ())) {
+                        if (!vacant(deck, 1, pair)) return Map.of();
+                        blocks.put(deck, Blocks.DEEPSLATE_TILES.getDefaultState());
+                        if (width == 0) gap = true;
+                    }
+                    if (width != 0) blocks.put(lane, rail);
+                }
+            }
+            return gap ? blocks : Map.of();
+        }
+
+        private Link fitStairs(List<House> pair, Link link) {
+            List<BlockPos> path = link.path;
+            var blocks = new LinkedHashMap<>(link.blocks);
+            var steps = new HashSet<BlockPos>();
+            for (int direction : new int[]{1, -1}) {
+                for (int i = direction > 0 ? 1 : path.size() - 2; i > 0 && i < path.size() - 1; i += direction) {
+                    BlockPos lower = path.get(i);
+                    BlockPos higher = path.get(i + direction);
+                    BlockPos previous = path.get(i - direction);
+                    if (higher.getY() != lower.getY() + 1 || previous.getY() > lower.getY()
+                            || previous.getY() < lower.getY() && !steps.contains(previous)) continue;
+                    if (pair.stream().anyMatch(house -> house.approach.getManhattanDistance(lower) < 3)
+                            || !walkable(lower) || besideLava(lower) || !vacant(lower, 3, pair)) continue;
+                    Direction facing = Direction.fromVector(higher.getX() - lower.getX(), 0, higher.getZ() - lower.getZ());
+                    if (facing == null || blocks.containsKey(lower)) continue;
+                    // The threshold stair uses the same native tread and directly supported base.
+                    blocks.put(lower, Blocks.COBBLED_DEEPSLATE_STAIRS.getDefaultState().with(StairsBlock.FACING, facing));
+                    steps.add(lower);
+                }
+            }
+            if (steps.isEmpty() || blocks.size() > 40) return null;
+            return new Link(path, blocks, steps.size(), link.span);
+        }
+
+        private boolean vacant(BlockPos p, int height, List<House> pair) {
+            int x = p.getX(), y = p.getY(), z = p.getZ();
+            return inside(x, z) && y >= LOW && y + height - 1 <= HIGH && emptyChunks(x, z, x, z)
+                    && skyFree(x, y, z, height) && !obstructed(p, pair)
+                    && NaturalAbyssBiomeSource.isShelfBiome(world.getBiome(p));
+        }
+
+        private boolean besideLava(BlockPos pos) {
+            long levels = 15L << Math.max(0, pos.getY() - LOW - 2);
+            for (Direction side : SIDES) {
+                BlockPos p = pos.offset(side);
+                if (inside(p.getX(), p.getZ()) && (lava[column(p.getX(), p.getZ())] & levels) != 0) return true;
+            }
+            return false;
         }
 
         private boolean obstructed(BlockPos pos, List<House> plan) {
