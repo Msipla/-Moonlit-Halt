@@ -1,0 +1,3933 @@
+{
+  "source_commit": "8ef9623181d332b9f99e8a07f355b84000d68742",
+  "runtime": {
+    "game": "1.20.1",
+    "java": 17,
+    "fabric_loader": "0.14.25",
+    "fabric_api": "0.85.0+1.20.1",
+    "difficulty": "hard",
+    "world_preset": "glimmeringabyss:shelf_abyss_terraces",
+    "java_tests": {
+      "total": 20,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "frozen_jar_comparison": {
+    "candidate": {
+      "name": "glimmering-abyss-1.0.0-preview.4+terrace-walks.jar",
+      "sha256": "de6e45cc006cbcab2c8982ab4540c9ddaacdecf925aadd9a758b1c68dfc80827",
+      "size": 5108666
+    },
+    "based_on": {
+      "sha256": "5d15e01827cd6c0a76fc9ee53479b33fac3b5be43afa5ad1ff3df599db7e0730"
+    },
+    "resources_checked": 33,
+    "mismatches": [],
+    "paths": [
+      "assets/glimmeringabyss/shaders/core/space_terrain.fsh",
+      "assets/glimmeringabyss/shaders/core/space_terrain.json",
+      "assets/glimmeringabyss/shaders/core/space_terrain.vsh",
+      "data/glimmeringabyss/structures/abyss_town.nbt",
+      "data/glimmeringabyss/structures/exploration.nbt",
+      "data/glimmeringabyss/structures/natural_town.nbt",
+      "data/glimmeringabyss/structures/settlement_acceptance.nbt",
+      "data/glimmeringabyss/structures/settlement_finish.nbt",
+      "data/glimmeringabyss/structures/settlement_town.nbt",
+      "data/glimmeringabyss/structures/shelf_east_residence.nbt",
+      "data/glimmeringabyss/structures/shelf_garden_residence.nbt",
+      "data/glimmeringabyss/structures/shelf_gothic_residence.nbt",
+      "data/glimmeringabyss/structures/shelf_lantern_workshop.nbt",
+      "data/glimmeringabyss/structures/shelf_weaving_workshop.nbt",
+      "data/glimmeringabyss/structures/town.nbt",
+      "data/glimmeringabyss/structures/workshop.nbt",
+      "data/glimmeringabyss/worldgen/biome/natural_abyss.json",
+      "data/glimmeringabyss/worldgen/biome/quiet_depths.json",
+      "data/glimmeringabyss/worldgen/biome/shelf_abyss.json",
+      "data/glimmeringabyss/worldgen/configured_feature/shelf_dwellings.json",
+      "data/glimmeringabyss/worldgen/noise_settings/natural_abyss.json",
+      "data/glimmeringabyss/worldgen/placed_feature/shelf_dripstone_cluster.json",
+      "data/glimmeringabyss/worldgen/placed_feature/shelf_dwellings.json",
+      "data/glimmeringabyss/worldgen/placed_feature/shelf_pointed_dripstone.json",
+      "data/glimmeringabyss/worldgen/world_preset/natural_abyss.json",
+      "data/glimmeringabyss/worldgen/world_preset/shelf_abyss.json",
+      "data/glimmeringabyss/worldgen/world_preset/shelf_abyss_architecture.json",
+      "data/glimmeringabyss/worldgen/world_preset/shelf_abyss_natural.json",
+      "dev/mispla/abyss/CableCarEntity.class",
+      "dev/mispla/abyss/CableRoute.class",
+      "dev/mispla/abyss/EnvironmentClient.class",
+      "dev/mispla/abyss/Journey.class",
+      "dev/mispla/abyss/SpaceLighting.class"
+    ]
+  },
+  "seed_74102002": "final-north",
+  "seed_minus_92345": "final-b",
+  "worlds": {
+    "final-north": {
+      "counters": {
+        "ABYSS_SHELF_WINDOW": 39,
+        "ABYSS_SHELF_SKIP": 29,
+        "ABYSS_TERRACE_LINK": 1,
+        "ABYSS_TERRACE_SINGLE": 9
+      },
+      "generation": {
+        "ready": "[10:23:20] [Server thread/INFO]: Done (20.025s)! For help, type \"help\"",
+        "startup_seconds": 34.63,
+        "areas": [
+          {
+            "area": [
+              1456,
+              976,
+              1695,
+              1215
+            ],
+            "force_and_save_seconds": 20.58,
+            "request": "[10:23:32] [Server thread/INFO]: Marked [91, 61] chunks in minecraft:overworld from [91, 61] to [105, 75] to be force loaded"
+          },
+          {
+            "area": [
+              1456,
+              1216,
+              1695,
+              1455
+            ],
+            "force_and_save_seconds": 15.82,
+            "request": "[10:23:51] [Server thread/INFO]: Marked [91, 76] chunks in minecraft:overworld from [91, 76] to [105, 90] to be force loaded"
+          }
+        ],
+        "rss": "VmRSS:\t 2226892 kB"
+      },
+      "houses": {
+        "2": 1,
+        "1": 9
+      },
+      "site": {
+        "anchor": [
+          94,
+          76
+        ],
+        "count": 2,
+        "houses": [
+          {
+            "kind": "gothic_residence",
+            "origin": [
+              1533,
+              -22,
+              1229
+            ],
+            "door": [
+              1526,
+              -21,
+              1230
+            ],
+            "front": "north",
+            "approach": [
+              1526,
+              -21,
+              1228
+            ],
+            "route": [
+              [
+                1526,
+                -21,
+                1228
+              ]
+            ],
+            "footings": 0
+          },
+          {
+            "kind": "lantern_workshop",
+            "origin": [
+              1533,
+              -16,
+              1203
+            ],
+            "door": [
+              1524,
+              -15,
+              1206
+            ],
+            "front": "west",
+            "approach": [
+              1522,
+              -16,
+              1206
+            ],
+            "route": [
+              [
+                1526,
+                -21,
+                1228
+              ],
+              [
+                1525,
+                -21,
+                1228
+              ],
+              [
+                1524,
+                -21,
+                1228
+              ],
+              [
+                1523,
+                -21,
+                1228
+              ],
+              [
+                1522,
+                -22,
+                1228
+              ],
+              [
+                1522,
+                -22,
+                1227
+              ],
+              [
+                1522,
+                -21,
+                1226
+              ],
+              [
+                1522,
+                -21,
+                1225
+              ],
+              [
+                1522,
+                -21,
+                1224
+              ],
+              [
+                1522,
+                -21,
+                1223
+              ],
+              [
+                1522,
+                -21,
+                1222
+              ],
+              [
+                1522,
+                -21,
+                1221
+              ],
+              [
+                1522,
+                -21,
+                1220
+              ],
+              [
+                1522,
+                -20,
+                1219
+              ],
+              [
+                1522,
+                -20,
+                1218
+              ],
+              [
+                1522,
+                -20,
+                1217
+              ],
+              [
+                1522,
+                -19,
+                1216
+              ],
+              [
+                1522,
+                -19,
+                1215
+              ],
+              [
+                1522,
+                -18,
+                1214
+              ],
+              [
+                1522,
+                -18,
+                1213
+              ],
+              [
+                1522,
+                -17,
+                1212
+              ],
+              [
+                1522,
+                -17,
+                1211
+              ],
+              [
+                1522,
+                -17,
+                1210
+              ],
+              [
+                1522,
+                -16,
+                1209
+              ],
+              [
+                1522,
+                -16,
+                1208
+              ],
+              [
+                1522,
+                -16,
+                1207
+              ],
+              [
+                1522,
+                -16,
+                1206
+              ]
+            ],
+            "footings": 19
+          }
+        ],
+        "link": {
+          "rise": 6,
+          "steps": 26,
+          "placed": 11,
+          "stairs": 7,
+          "span": 0,
+          "nodes": [
+            [
+              1526,
+              -21,
+              1228
+            ],
+            [
+              1525,
+              -21,
+              1228
+            ],
+            [
+              1524,
+              -21,
+              1228
+            ],
+            [
+              1523,
+              -21,
+              1228
+            ],
+            [
+              1522,
+              -22,
+              1228
+            ],
+            [
+              1522,
+              -22,
+              1227
+            ],
+            [
+              1522,
+              -21,
+              1226
+            ],
+            [
+              1522,
+              -21,
+              1225
+            ],
+            [
+              1522,
+              -21,
+              1224
+            ],
+            [
+              1522,
+              -21,
+              1223
+            ],
+            [
+              1522,
+              -21,
+              1222
+            ],
+            [
+              1522,
+              -21,
+              1221
+            ],
+            [
+              1522,
+              -21,
+              1220
+            ],
+            [
+              1522,
+              -20,
+              1219
+            ],
+            [
+              1522,
+              -20,
+              1218
+            ],
+            [
+              1522,
+              -20,
+              1217
+            ],
+            [
+              1522,
+              -19,
+              1216
+            ],
+            [
+              1522,
+              -19,
+              1215
+            ],
+            [
+              1522,
+              -18,
+              1214
+            ],
+            [
+              1522,
+              -18,
+              1213
+            ],
+            [
+              1522,
+              -17,
+              1212
+            ],
+            [
+              1522,
+              -17,
+              1211
+            ],
+            [
+              1522,
+              -17,
+              1210
+            ],
+            [
+              1522,
+              -16,
+              1209
+            ],
+            [
+              1522,
+              -16,
+              1208
+            ],
+            [
+              1522,
+              -16,
+              1207
+            ],
+            [
+              1522,
+              -16,
+              1206
+            ]
+          ],
+          "blocks": [
+            [
+              1522,
+              -22,
+              1227
+            ],
+            [
+              1522,
+              -21,
+              1220
+            ],
+            [
+              1522,
+              -20,
+              1217
+            ],
+            [
+              1522,
+              -19,
+              1215
+            ],
+            [
+              1522,
+              -18,
+              1213
+            ],
+            [
+              1522,
+              -17,
+              1210
+            ],
+            [
+              1522,
+              -22,
+              1228
+            ],
+            [
+              1521,
+              -21,
+              1217
+            ],
+            [
+              1521,
+              -20,
+              1217
+            ],
+            [
+              1521,
+              -20,
+              1216
+            ],
+            [
+              1521,
+              -19,
+              1216
+            ]
+          ]
+        },
+        "entry": [
+          [
+            1526,
+            -21,
+            1228
+          ],
+          [
+            1525,
+            -21,
+            1228
+          ],
+          [
+            1524,
+            -21,
+            1228
+          ],
+          [
+            1523,
+            -21,
+            1228
+          ],
+          [
+            1522,
+            -22,
+            1228
+          ],
+          [
+            1522,
+            -22,
+            1227
+          ],
+          [
+            1522,
+            -21,
+            1226
+          ],
+          [
+            1522,
+            -21,
+            1225
+          ],
+          [
+            1522,
+            -21,
+            1224
+          ],
+          [
+            1522,
+            -21,
+            1223
+          ],
+          [
+            1522,
+            -21,
+            1222
+          ],
+          [
+            1522,
+            -21,
+            1221
+          ],
+          [
+            1522,
+            -21,
+            1220
+          ],
+          [
+            1522,
+            -20,
+            1219
+          ],
+          [
+            1522,
+            -20,
+            1218
+          ],
+          [
+            1522,
+            -20,
+            1217
+          ],
+          [
+            1522,
+            -19,
+            1216
+          ],
+          [
+            1522,
+            -19,
+            1215
+          ],
+          [
+            1521,
+            -20,
+            1215
+          ],
+          [
+            1520,
+            -21,
+            1215
+          ],
+          [
+            1519,
+            -20,
+            1215
+          ],
+          [
+            1519,
+            -19,
+            1214
+          ],
+          [
+            1519,
+            -18,
+            1213
+          ],
+          [
+            1519,
+            -18,
+            1212
+          ],
+          [
+            1519,
+            -17,
+            1211
+          ],
+          [
+            1519,
+            -16,
+            1210
+          ],
+          [
+            1519,
+            -16,
+            1209
+          ],
+          [
+            1519,
+            -15,
+            1208
+          ],
+          [
+            1519,
+            -14,
+            1207
+          ],
+          [
+            1519,
+            -13,
+            1206
+          ],
+          [
+            1519,
+            -12,
+            1205
+          ],
+          [
+            1519,
+            -11,
+            1204
+          ],
+          [
+            1519,
+            -10,
+            1203
+          ],
+          [
+            1519,
+            -10,
+            1202
+          ],
+          [
+            1519,
+            -10,
+            1201
+          ],
+          [
+            1519,
+            -9,
+            1200
+          ]
+        ],
+        "route_recheck": {
+          "blocked": [
+            [
+              1522,
+              -20,
+              1218
+            ],
+            [
+              1522,
+              -18,
+              1214
+            ],
+            [
+              1522,
+              -17,
+              1212
+            ],
+            [
+              1522,
+              -17,
+              1211
+            ],
+            [
+              1522,
+              -16,
+              1208
+            ]
+          ],
+          "steep": [],
+          "alternate": [
+            [
+              1526,
+              -21,
+              1228
+            ],
+            [
+              1525,
+              -21,
+              1228
+            ],
+            [
+              1525,
+              -21,
+              1227
+            ],
+            [
+              1525,
+              -21,
+              1226
+            ],
+            [
+              1525,
+              -21,
+              1225
+            ],
+            [
+              1525,
+              -21,
+              1224
+            ],
+            [
+              1525,
+              -21,
+              1223
+            ],
+            [
+              1525,
+              -20,
+              1222
+            ],
+            [
+              1525,
+              -20,
+              1221
+            ],
+            [
+              1525,
+              -20,
+              1220
+            ],
+            [
+              1525,
+              -19,
+              1219
+            ],
+            [
+              1524,
+              -20,
+              1219
+            ],
+            [
+              1524,
+              -19,
+              1218
+            ],
+            [
+              1524,
+              -19,
+              1217
+            ],
+            [
+              1524,
+              -19,
+              1216
+            ],
+            [
+              1523,
+              -19,
+              1216
+            ],
+            [
+              1522,
+              -19,
+              1216
+            ],
+            [
+              1522,
+              -20,
+              1217
+            ],
+            [
+              1522,
+              -19,
+              1216
+            ],
+            [
+              1523,
+              -19,
+              1216
+            ],
+            [
+              1524,
+              -19,
+              1216
+            ],
+            [
+              1525,
+              -18,
+              1216
+            ],
+            [
+              1526,
+              -18,
+              1216
+            ],
+            [
+              1527,
+              -18,
+              1216
+            ],
+            [
+              1528,
+              -18,
+              1216
+            ],
+            [
+              1529,
+              -18,
+              1216
+            ],
+            [
+              1530,
+              -18,
+              1216
+            ],
+            [
+              1531,
+              -18,
+              1216
+            ],
+            [
+              1532,
+              -18,
+              1216
+            ],
+            [
+              1533,
+              -17,
+              1216
+            ],
+            [
+              1533,
+              -17,
+              1215
+            ],
+            [
+              1533,
+              -17,
+              1214
+            ],
+            [
+              1533,
+              -17,
+              1213
+            ],
+            [
+              1533,
+              -16,
+              1212
+            ],
+            [
+              1533,
+              -16,
+              1211
+            ],
+            [
+              1533,
+              -16,
+              1210
+            ],
+            [
+              1533,
+              -16,
+              1209
+            ],
+            [
+              1533,
+              -16,
+              1208
+            ],
+            [
+              1533,
+              -16,
+              1207
+            ],
+            [
+              1533,
+              -16,
+              1206
+            ],
+            [
+              1533,
+              -16,
+              1205
+            ],
+            [
+              1533,
+              -16,
+              1204
+            ],
+            [
+              1533,
+              -16,
+              1203
+            ],
+            [
+              1532,
+              -16,
+              1203
+            ],
+            [
+              1531,
+              -16,
+              1203
+            ],
+            [
+              1530,
+              -16,
+              1203
+            ],
+            [
+              1529,
+              -16,
+              1203
+            ],
+            [
+              1528,
+              -15,
+              1203
+            ],
+            [
+              1527,
+              -15,
+              1203
+            ],
+            [
+              1526,
+              -16,
+              1203
+            ],
+            [
+              1525,
+              -16,
+              1203
+            ],
+            [
+              1524,
+              -16,
+              1203
+            ],
+            [
+              1523,
+              -15,
+              1203
+            ],
+            [
+              1522,
+              -14,
+              1203
+            ],
+            [
+              1522,
+              -14,
+              1204
+            ],
+            [
+              1522,
+              -15,
+              1205
+            ],
+            [
+              1522,
+              -16,
+              1206
+            ]
+          ]
+        }
+      },
+      "start": [
+        1522.5,
+        -20,
+        1219.5
+      ],
+      "audit": [
+        {
+          "kind": "gothic_residence",
+          "origin": [
+            1533,
+            -22,
+            1229
+          ],
+          "full_chunks": true,
+          "blocks": 970,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 152,
+          "footings": 0
+        },
+        {
+          "kind": "lantern_workshop",
+          "origin": [
+            1533,
+            -16,
+            1203
+          ],
+          "full_chunks": true,
+          "blocks": 451,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 86,
+          "footings": 19
+        }
+      ],
+      "wide": [
+        [
+          1545.5,
+          -14.120000000000001,
+          1185.5
+        ],
+        27.445952331067577,
+        2.6191344730703023
+      ],
+      "near": [
+        [
+          1549.5,
+          -10.120000000000001,
+          1244.5
+        ],
+        134.75203778682743,
+        12.77276476433659
+      ],
+      "after_client_readback": [
+        {
+          "kind": "gothic_residence",
+          "origin": [
+            1533,
+            -22,
+            1229
+          ],
+          "full_chunks": true,
+          "blocks": 970,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 152,
+          "footings": 0
+        },
+        {
+          "kind": "lantern_workshop",
+          "origin": [
+            1533,
+            -16,
+            1203
+          ],
+          "full_chunks": true,
+          "blocks": 451,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 86,
+          "footings": 19
+        }
+      ],
+      "anchor_repeated_on_restart": 0,
+      "route_materials": {
+        "minecraft:cobbled_deepslate_stairs": 7,
+        "minecraft:deepslate_tiles": 2,
+        "minecraft:iron_bars": 2
+      }
+    },
+    "final-b": {
+      "counters": {
+        "ABYSS_SHELF_WINDOW": 42,
+        "ABYSS_SHELF_SKIP": 35,
+        "ABYSS_TERRACE_SINGLE": 7
+      },
+      "generation": {
+        "ready": "[10:23:59] [Server thread/INFO]: Done (24.753s)! For help, type \"help\"",
+        "startup_seconds": 38.66,
+        "areas": [
+          {
+            "area": [
+              464,
+              -80,
+              687,
+              143
+            ],
+            "force_and_save_seconds": 21.14,
+            "request": "[10:24:13] [Server thread/INFO]: Marked [29, -5] chunks in minecraft:overworld from [29, -5] to [42, 8] to be force loaded"
+          },
+          {
+            "area": [
+              464,
+              144,
+              703,
+              383
+            ],
+            "force_and_save_seconds": 18.33,
+            "request": "[10:24:30] [Server thread/INFO]: Marked [29, 9] chunks in minecraft:overworld from [29, 9] to [43, 23] to be force loaded"
+          }
+        ],
+        "rss": "VmRSS:\t 1788268 kB"
+      },
+      "houses": {
+        "1": 7
+      },
+      "site": {
+        "anchor": [
+          35,
+          7
+        ],
+        "count": 1,
+        "houses": [
+          {
+            "kind": "gothic_residence",
+            "origin": [
+              574,
+              -48,
+              106
+            ],
+            "door": [
+              575,
+              -47,
+              113
+            ],
+            "front": "west",
+            "approach": [
+              573,
+              -48,
+              113
+            ],
+            "route": [
+              [
+                573,
+                -48,
+                113
+              ]
+            ],
+            "footings": 24
+          }
+        ],
+        "entry": [
+          [
+            573,
+            -48,
+            113
+          ],
+          [
+            572,
+            -47,
+            113
+          ],
+          [
+            571,
+            -48,
+            113
+          ],
+          [
+            570,
+            -48,
+            113
+          ],
+          [
+            569,
+            -48,
+            113
+          ],
+          [
+            568,
+            -48,
+            113
+          ],
+          [
+            567,
+            -48,
+            113
+          ],
+          [
+            566,
+            -48,
+            113
+          ],
+          [
+            565,
+            -48,
+            113
+          ],
+          [
+            564,
+            -48,
+            113
+          ],
+          [
+            563,
+            -48,
+            113
+          ],
+          [
+            562,
+            -48,
+            113
+          ],
+          [
+            561,
+            -48,
+            113
+          ],
+          [
+            560,
+            -48,
+            113
+          ],
+          [
+            559,
+            -48,
+            113
+          ],
+          [
+            558,
+            -48,
+            113
+          ],
+          [
+            557,
+            -48,
+            113
+          ],
+          [
+            556,
+            -48,
+            113
+          ],
+          [
+            555,
+            -48,
+            113
+          ],
+          [
+            554,
+            -48,
+            113
+          ],
+          [
+            553,
+            -48,
+            113
+          ],
+          [
+            552,
+            -48,
+            113
+          ],
+          [
+            551,
+            -48,
+            113
+          ],
+          [
+            550,
+            -48,
+            113
+          ],
+          [
+            549,
+            -48,
+            113
+          ],
+          [
+            548,
+            -48,
+            113
+          ],
+          [
+            548,
+            -48,
+            114
+          ],
+          [
+            548,
+            -48,
+            115
+          ],
+          [
+            547,
+            -48,
+            115
+          ],
+          [
+            546,
+            -48,
+            115
+          ],
+          [
+            545,
+            -48,
+            115
+          ],
+          [
+            544,
+            -49,
+            115
+          ],
+          [
+            544,
+            -49,
+            116
+          ],
+          [
+            544,
+            -49,
+            117
+          ],
+          [
+            544,
+            -48,
+            118
+          ],
+          [
+            544,
+            -48,
+            119
+          ],
+          [
+            544,
+            -48,
+            120
+          ],
+          [
+            544,
+            -48,
+            121
+          ],
+          [
+            544,
+            -48,
+            122
+          ],
+          [
+            544,
+            -49,
+            123
+          ],
+          [
+            544,
+            -49,
+            124
+          ],
+          [
+            544,
+            -49,
+            125
+          ],
+          [
+            544,
+            -49,
+            126
+          ],
+          [
+            544,
+            -49,
+            127
+          ],
+          [
+            544,
+            -49,
+            128
+          ],
+          [
+            544,
+            -49,
+            129
+          ],
+          [
+            544,
+            -49,
+            130
+          ],
+          [
+            544,
+            -49,
+            131
+          ],
+          [
+            544,
+            -49,
+            132
+          ],
+          [
+            544,
+            -49,
+            133
+          ],
+          [
+            544,
+            -49,
+            134
+          ],
+          [
+            544,
+            -49,
+            135
+          ],
+          [
+            544,
+            -49,
+            136
+          ],
+          [
+            544,
+            -49,
+            137
+          ],
+          [
+            544,
+            -49,
+            138
+          ],
+          [
+            544,
+            -49,
+            139
+          ],
+          [
+            544,
+            -49,
+            140
+          ],
+          [
+            544,
+            -49,
+            141
+          ],
+          [
+            544,
+            -49,
+            142
+          ],
+          [
+            544,
+            -49,
+            143
+          ]
+        ]
+      },
+      "start": [
+        561.5,
+        -48,
+        113.5
+      ],
+      "audit": [
+        {
+          "kind": "gothic_residence",
+          "origin": [
+            574,
+            -48,
+            106
+          ],
+          "full_chunks": true,
+          "blocks": 970,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 152,
+          "footings": 24
+        }
+      ],
+      "wide": [
+        [
+          546.5,
+          -42.12,
+          101.5
+        ],
+        -70.61888198793461,
+        2.9385952841961656
+      ],
+      "near": [
+        [
+          546.5,
+          -42.12,
+          101.5
+        ],
+        -70.61888198793461,
+        2.9385952841961656
+      ],
+      "after_client_readback": [
+        {
+          "kind": "gothic_residence",
+          "origin": [
+            574,
+            -48,
+            106
+          ],
+          "full_chunks": true,
+          "blocks": 970,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 152,
+          "footings": 24
+        }
+      ],
+      "anchor_repeated_on_restart": 0
+    },
+    "order-north": {
+      "counters": {
+        "ABYSS_SHELF_WINDOW": 39,
+        "ABYSS_SHELF_SKIP": 29,
+        "ABYSS_TERRACE_LINK": 1,
+        "ABYSS_TERRACE_SINGLE": 9
+      },
+      "generation": {
+        "ready": "[10:19:55] [Server thread/INFO]: Done (21.840s)! For help, type \"help\"",
+        "startup_seconds": 36.18,
+        "areas": [
+          {
+            "area": [
+              1456,
+              976,
+              1695,
+              1215
+            ],
+            "force_and_save_seconds": 22.6,
+            "request": "[10:20:09] [Server thread/INFO]: Marked [91, 61] chunks in minecraft:overworld from [91, 61] to [105, 75] to be force loaded"
+          },
+          {
+            "area": [
+              1456,
+              1216,
+              1695,
+              1455
+            ],
+            "force_and_save_seconds": 18.63,
+            "request": "[10:20:29] [Server thread/INFO]: Marked [91, 76] chunks in minecraft:overworld from [91, 76] to [105, 90] to be force loaded"
+          }
+        ],
+        "rss": "VmRSS:\t 1849320 kB"
+      },
+      "houses": {
+        "2": 1,
+        "1": 9
+      },
+      "site": {
+        "anchor": [
+          94,
+          76
+        ],
+        "count": 2,
+        "houses": [
+          {
+            "kind": "gothic_residence",
+            "origin": [
+              1533,
+              -22,
+              1229
+            ],
+            "door": [
+              1526,
+              -21,
+              1230
+            ],
+            "front": "north",
+            "approach": [
+              1526,
+              -21,
+              1228
+            ],
+            "route": [
+              [
+                1526,
+                -21,
+                1228
+              ]
+            ],
+            "footings": 0
+          },
+          {
+            "kind": "lantern_workshop",
+            "origin": [
+              1533,
+              -16,
+              1203
+            ],
+            "door": [
+              1524,
+              -15,
+              1206
+            ],
+            "front": "west",
+            "approach": [
+              1522,
+              -16,
+              1206
+            ],
+            "route": [
+              [
+                1526,
+                -21,
+                1228
+              ],
+              [
+                1526,
+                -21,
+                1227
+              ],
+              [
+                1526,
+                -21,
+                1226
+              ],
+              [
+                1526,
+                -21,
+                1225
+              ],
+              [
+                1526,
+                -21,
+                1224
+              ],
+              [
+                1526,
+                -20,
+                1223
+              ],
+              [
+                1526,
+                -20,
+                1222
+              ],
+              [
+                1526,
+                -20,
+                1221
+              ],
+              [
+                1526,
+                -20,
+                1220
+              ],
+              [
+                1526,
+                -19,
+                1219
+              ],
+              [
+                1526,
+                -19,
+                1218
+              ],
+              [
+                1526,
+                -19,
+                1217
+              ],
+              [
+                1526,
+                -18,
+                1216
+              ],
+              [
+                1526,
+                -18,
+                1215
+              ],
+              [
+                1526,
+                -18,
+                1214
+              ],
+              [
+                1525,
+                -18,
+                1214
+              ],
+              [
+                1524,
+                -18,
+                1214
+              ],
+              [
+                1524,
+                -18,
+                1213
+              ],
+              [
+                1523,
+                -18,
+                1213
+              ],
+              [
+                1522,
+                -18,
+                1213
+              ],
+              [
+                1522,
+                -17,
+                1212
+              ],
+              [
+                1522,
+                -17,
+                1211
+              ],
+              [
+                1522,
+                -17,
+                1210
+              ],
+              [
+                1522,
+                -16,
+                1209
+              ],
+              [
+                1522,
+                -16,
+                1208
+              ],
+              [
+                1522,
+                -16,
+                1207
+              ],
+              [
+                1522,
+                -16,
+                1206
+              ]
+            ],
+            "footings": 19
+          }
+        ],
+        "link": {
+          "rise": 6,
+          "steps": 26,
+          "placed": 5,
+          "stairs": 5,
+          "span": 0,
+          "nodes": [
+            [
+              1526,
+              -21,
+              1228
+            ],
+            [
+              1526,
+              -21,
+              1227
+            ],
+            [
+              1526,
+              -21,
+              1226
+            ],
+            [
+              1526,
+              -21,
+              1225
+            ],
+            [
+              1526,
+              -21,
+              1224
+            ],
+            [
+              1526,
+              -20,
+              1223
+            ],
+            [
+              1526,
+              -20,
+              1222
+            ],
+            [
+              1526,
+              -20,
+              1221
+            ],
+            [
+              1526,
+              -20,
+              1220
+            ],
+            [
+              1526,
+              -19,
+              1219
+            ],
+            [
+              1526,
+              -19,
+              1218
+            ],
+            [
+              1526,
+              -19,
+              1217
+            ],
+            [
+              1526,
+              -18,
+              1216
+            ],
+            [
+              1526,
+              -18,
+              1215
+            ],
+            [
+              1526,
+              -18,
+              1214
+            ],
+            [
+              1525,
+              -18,
+              1214
+            ],
+            [
+              1524,
+              -18,
+              1214
+            ],
+            [
+              1524,
+              -18,
+              1213
+            ],
+            [
+              1523,
+              -18,
+              1213
+            ],
+            [
+              1522,
+              -18,
+              1213
+            ],
+            [
+              1522,
+              -17,
+              1212
+            ],
+            [
+              1522,
+              -17,
+              1211
+            ],
+            [
+              1522,
+              -17,
+              1210
+            ],
+            [
+              1522,
+              -16,
+              1209
+            ],
+            [
+              1522,
+              -16,
+              1208
+            ],
+            [
+              1522,
+              -16,
+              1207
+            ],
+            [
+              1522,
+              -16,
+              1206
+            ]
+          ],
+          "blocks": [
+            [
+              1526,
+              -21,
+              1224
+            ],
+            [
+              1526,
+              -20,
+              1220
+            ],
+            [
+              1526,
+              -19,
+              1217
+            ],
+            [
+              1522,
+              -18,
+              1213
+            ],
+            [
+              1522,
+              -17,
+              1210
+            ]
+          ]
+        },
+        "entry": [
+          [
+            1526,
+            -21,
+            1228
+          ],
+          [
+            1526,
+            -21,
+            1227
+          ],
+          [
+            1526,
+            -21,
+            1226
+          ],
+          [
+            1526,
+            -21,
+            1225
+          ],
+          [
+            1526,
+            -21,
+            1224
+          ],
+          [
+            1526,
+            -20,
+            1223
+          ],
+          [
+            1526,
+            -20,
+            1222
+          ],
+          [
+            1526,
+            -20,
+            1221
+          ],
+          [
+            1526,
+            -20,
+            1220
+          ],
+          [
+            1526,
+            -19,
+            1219
+          ],
+          [
+            1526,
+            -19,
+            1218
+          ],
+          [
+            1526,
+            -19,
+            1217
+          ],
+          [
+            1526,
+            -18,
+            1216
+          ],
+          [
+            1526,
+            -18,
+            1215
+          ],
+          [
+            1526,
+            -18,
+            1214
+          ],
+          [
+            1525,
+            -18,
+            1214
+          ],
+          [
+            1524,
+            -18,
+            1214
+          ],
+          [
+            1524,
+            -18,
+            1213
+          ],
+          [
+            1523,
+            -18,
+            1213
+          ],
+          [
+            1522,
+            -18,
+            1213
+          ],
+          [
+            1522,
+            -17,
+            1212
+          ],
+          [
+            1522,
+            -17,
+            1211
+          ],
+          [
+            1522,
+            -17,
+            1210
+          ],
+          [
+            1522,
+            -16,
+            1209
+          ],
+          [
+            1522,
+            -16,
+            1208
+          ],
+          [
+            1522,
+            -16,
+            1207
+          ],
+          [
+            1522,
+            -16,
+            1206
+          ],
+          [
+            1522,
+            -15,
+            1205
+          ],
+          [
+            1522,
+            -14,
+            1204
+          ],
+          [
+            1522,
+            -14,
+            1203
+          ],
+          [
+            1522,
+            -14,
+            1202
+          ],
+          [
+            1522,
+            -13,
+            1201
+          ],
+          [
+            1521,
+            -12,
+            1201
+          ],
+          [
+            1520,
+            -11,
+            1201
+          ],
+          [
+            1519,
+            -10,
+            1201
+          ],
+          [
+            1519,
+            -9,
+            1200
+          ]
+        ],
+        "route_recheck": {
+          "blocked": [
+            [
+              1526,
+              -19,
+              1218
+            ],
+            [
+              1526,
+              -18,
+              1214
+            ],
+            [
+              1525,
+              -18,
+              1214
+            ]
+          ],
+          "steep": [],
+          "alternate": [
+            [
+              1526,
+              -21,
+              1228
+            ],
+            [
+              1525,
+              -21,
+              1228
+            ],
+            [
+              1524,
+              -21,
+              1228
+            ],
+            [
+              1523,
+              -21,
+              1228
+            ],
+            [
+              1523,
+              -21,
+              1227
+            ],
+            [
+              1523,
+              -21,
+              1226
+            ],
+            [
+              1523,
+              -21,
+              1225
+            ],
+            [
+              1522,
+              -21,
+              1225
+            ],
+            [
+              1522,
+              -21,
+              1224
+            ],
+            [
+              1522,
+              -21,
+              1223
+            ],
+            [
+              1522,
+              -21,
+              1222
+            ],
+            [
+              1522,
+              -21,
+              1221
+            ],
+            [
+              1522,
+              -21,
+              1220
+            ],
+            [
+              1522,
+              -20,
+              1219
+            ],
+            [
+              1522,
+              -20,
+              1218
+            ],
+            [
+              1522,
+              -20,
+              1217
+            ],
+            [
+              1522,
+              -19,
+              1216
+            ],
+            [
+              1522,
+              -19,
+              1215
+            ],
+            [
+              1522,
+              -18,
+              1214
+            ],
+            [
+              1522,
+              -18,
+              1213
+            ],
+            [
+              1522,
+              -17,
+              1212
+            ],
+            [
+              1522,
+              -17,
+              1211
+            ],
+            [
+              1522,
+              -17,
+              1210
+            ],
+            [
+              1522,
+              -16,
+              1209
+            ],
+            [
+              1522,
+              -16,
+              1208
+            ],
+            [
+              1522,
+              -16,
+              1207
+            ],
+            [
+              1522,
+              -16,
+              1206
+            ]
+          ]
+        }
+      },
+      "start": [
+        1526.5,
+        -18,
+        1216.5
+      ],
+      "audit": [
+        {
+          "kind": "gothic_residence",
+          "origin": [
+            1533,
+            -22,
+            1229
+          ],
+          "full_chunks": true,
+          "blocks": 970,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 152,
+          "footings": 0
+        },
+        {
+          "kind": "lantern_workshop",
+          "origin": [
+            1533,
+            -16,
+            1203
+          ],
+          "full_chunks": true,
+          "blocks": 451,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 86,
+          "footings": 19
+        }
+      ],
+      "wide": [
+        [
+          1545.5,
+          -14.120000000000001,
+          1185.5
+        ],
+        27.445952331067577,
+        2.6191344730703023
+      ],
+      "near": [
+        [
+          1548.5,
+          -16.12,
+          1246.5
+        ],
+        141.32863457280186,
+        1.736982557538151
+      ],
+      "after_client_readback": [
+        {
+          "kind": "gothic_residence",
+          "origin": [
+            1533,
+            -22,
+            1229
+          ],
+          "full_chunks": true,
+          "blocks": 970,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 152,
+          "footings": 0
+        },
+        {
+          "kind": "lantern_workshop",
+          "origin": [
+            1533,
+            -16,
+            1203
+          ],
+          "full_chunks": true,
+          "blocks": 451,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 86,
+          "footings": 19
+        }
+      ],
+      "anchor_repeated_on_restart": 0,
+      "route_materials": {
+        "minecraft:cobbled_deepslate_stairs": 5
+      }
+    },
+    "final-replay": {
+      "counters": {
+        "ABYSS_SHELF_WINDOW": 39,
+        "ABYSS_SHELF_SKIP": 28,
+        "ABYSS_TERRACE_LINK": 1,
+        "ABYSS_TERRACE_SINGLE": 10
+      },
+      "generation": {
+        "ready": "[10:25:53] [Server thread/INFO]: Done (30.597s)! For help, type \"help\"",
+        "startup_seconds": 72.62,
+        "areas": [
+          {
+            "area": [
+              1456,
+              976,
+              1695,
+              1215
+            ],
+            "force_and_save_seconds": 22.58,
+            "request": "[10:26:08] [Server thread/INFO]: Marked [91, 61] chunks in minecraft:overworld from [91, 61] to [105, 75] to be force loaded"
+          },
+          {
+            "area": [
+              1456,
+              1216,
+              1695,
+              1455
+            ],
+            "force_and_save_seconds": 13.32,
+            "request": "[10:26:24] [Server thread/INFO]: Marked [91, 76] chunks in minecraft:overworld from [91, 76] to [105, 90] to be force loaded"
+          }
+        ],
+        "rss": "VmRSS:\t 1983832 kB"
+      },
+      "houses": {
+        "2": 1,
+        "1": 10
+      }
+    },
+    "final-compact": {
+      "counters": {
+        "ABYSS_SHELF_WINDOW": 12,
+        "ABYSS_SHELF_SKIP": 10,
+        "ABYSS_TERRACE_SINGLE": 2
+      },
+      "generation": {
+        "ready": "[10:25:50] [Server thread/INFO]: Done (27.873s)! For help, type \"help\"",
+        "startup_seconds": 69.47,
+        "areas": [
+          {
+            "area": [
+              1472,
+              1168,
+              1567,
+              1215
+            ],
+            "force_and_save_seconds": 11.05,
+            "request": "[10:25:54] [Server thread/INFO]: Marked [92, 73] chunks in minecraft:overworld from [92, 73] to [97, 75] to be force loaded"
+          },
+          {
+            "area": [
+              1472,
+              1216,
+              1567,
+              1263
+            ],
+            "force_and_save_seconds": 5.01,
+            "request": "[10:26:03] [Server thread/INFO]: Marked [92, 76] chunks in minecraft:overworld from [92, 76] to [97, 78] to be force loaded"
+          },
+          {
+            "area": [
+              1456,
+              1152,
+              1615,
+              1295
+            ],
+            "force_and_save_seconds": 6.27,
+            "request": "[10:26:08] [Server thread/INFO]: Marked [91, 72] chunks in minecraft:overworld from [91, 72] to [100, 80] to be force loaded"
+          }
+        ],
+        "rss": "VmRSS:\t 1712464 kB"
+      },
+      "houses": {
+        "1": 2
+      }
+    },
+    "proved-a": {
+      "counters": {
+        "ABYSS_SHELF_WINDOW": 58,
+        "ABYSS_SHELF_SKIP": 51,
+        "ABYSS_TERRACE_SINGLE": 7
+      },
+      "generation": {
+        "ready": "[10:18:35] [Server thread/INFO]: Done (21.094s)! For help, type \"help\"",
+        "startup_seconds": 33.62,
+        "areas": [
+          {
+            "area": [
+              1456,
+              1216,
+              1695,
+              1455
+            ],
+            "force_and_save_seconds": 17.3,
+            "request": "[10:18:45] [Server thread/INFO]: Marked [91, 76] chunks in minecraft:overworld from [91, 76] to [105, 90] to be force loaded"
+          },
+          {
+            "area": [
+              1456,
+              976,
+              1695,
+              1215
+            ],
+            "force_and_save_seconds": 11.28,
+            "request": "[10:19:00] [Server thread/INFO]: Marked [91, 61] chunks in minecraft:overworld from [91, 61] to [105, 75] to be force loaded"
+          },
+          {
+            "area": [
+              1696,
+              1216,
+              1935,
+              1455
+            ],
+            "force_and_save_seconds": 10.79,
+            "request": "[10:19:10] [Server thread/INFO]: Marked [106, 76] chunks in minecraft:overworld from [106, 76] to [120, 90] to be force loaded"
+          }
+        ],
+        "rss": "VmRSS:\t 1992176 kB"
+      },
+      "houses": {
+        "1": 7
+      }
+    },
+    "proved-b": {
+      "counters": {
+        "ABYSS_SHELF_WINDOW": 70,
+        "ABYSS_SHELF_SKIP": 62,
+        "ABYSS_TERRACE_SINGLE": 8
+      },
+      "generation": {
+        "ready": "[10:18:36] [Server thread/INFO]: Done (22.113s)! For help, type \"help\"",
+        "startup_seconds": 34.87,
+        "areas": [
+          {
+            "area": [
+              464,
+              -80,
+              687,
+              143
+            ],
+            "force_and_save_seconds": 16.29,
+            "request": "[10:18:46] [Server thread/INFO]: Marked [29, -5] chunks in minecraft:overworld from [29, -5] to [42, 8] to be force loaded"
+          },
+          {
+            "area": [
+              464,
+              144,
+              703,
+              383
+            ],
+            "force_and_save_seconds": 12.29,
+            "request": "[10:19:00] [Server thread/INFO]: Marked [29, 9] chunks in minecraft:overworld from [29, 9] to [43, 23] to be force loaded"
+          },
+          {
+            "area": [
+              704,
+              -80,
+              943,
+              159
+            ],
+            "force_and_save_seconds": 12.8,
+            "request": "[10:19:13] [Server thread/INFO]: Marked [44, -5] chunks in minecraft:overworld from [44, -5] to [58, 9] to be force loaded"
+          },
+          {
+            "area": [
+              224,
+              -80,
+              463,
+              159
+            ],
+            "force_and_save_seconds": 10.3,
+            "request": "[10:19:25] [Server thread/INFO]: Marked [14, -5] chunks in minecraft:overworld from [14, -5] to [28, 9] to be force loaded"
+          }
+        ],
+        "rss": "VmRSS:\t 1783580 kB"
+      },
+      "houses": {
+        "1": 8
+      },
+      "site": {
+        "anchor": [
+          35,
+          7
+        ],
+        "count": 1,
+        "houses": [
+          {
+            "kind": "gothic_residence",
+            "origin": [
+              574,
+              -48,
+              106
+            ],
+            "door": [
+              575,
+              -47,
+              113
+            ],
+            "front": "west",
+            "approach": [
+              573,
+              -48,
+              113
+            ],
+            "route": [
+              [
+                573,
+                -48,
+                113
+              ]
+            ],
+            "footings": 24
+          }
+        ],
+        "entry": [
+          [
+            573,
+            -48,
+            113
+          ],
+          [
+            573,
+            -48,
+            114
+          ],
+          [
+            573,
+            -48,
+            115
+          ],
+          [
+            573,
+            -48,
+            116
+          ],
+          [
+            573,
+            -48,
+            117
+          ],
+          [
+            573,
+            -47,
+            118
+          ],
+          [
+            573,
+            -47,
+            119
+          ],
+          [
+            573,
+            -47,
+            120
+          ],
+          [
+            573,
+            -47,
+            121
+          ],
+          [
+            573,
+            -47,
+            122
+          ],
+          [
+            573,
+            -47,
+            123
+          ],
+          [
+            573,
+            -47,
+            124
+          ],
+          [
+            572,
+            -47,
+            124
+          ],
+          [
+            572,
+            -46,
+            125
+          ],
+          [
+            571,
+            -46,
+            125
+          ],
+          [
+            571,
+            -45,
+            126
+          ],
+          [
+            570,
+            -46,
+            126
+          ],
+          [
+            570,
+            -45,
+            127
+          ],
+          [
+            570,
+            -44,
+            128
+          ],
+          [
+            570,
+            -43,
+            129
+          ],
+          [
+            570,
+            -44,
+            130
+          ],
+          [
+            570,
+            -45,
+            131
+          ],
+          [
+            570,
+            -46,
+            132
+          ],
+          [
+            570,
+            -46,
+            133
+          ],
+          [
+            570,
+            -46,
+            134
+          ],
+          [
+            570,
+            -46,
+            135
+          ],
+          [
+            570,
+            -46,
+            136
+          ],
+          [
+            570,
+            -46,
+            137
+          ],
+          [
+            570,
+            -46,
+            138
+          ],
+          [
+            569,
+            -46,
+            138
+          ],
+          [
+            568,
+            -46,
+            138
+          ],
+          [
+            567,
+            -46,
+            138
+          ],
+          [
+            566,
+            -46,
+            138
+          ],
+          [
+            565,
+            -46,
+            138
+          ],
+          [
+            564,
+            -46,
+            138
+          ],
+          [
+            563,
+            -46,
+            138
+          ],
+          [
+            562,
+            -46,
+            138
+          ],
+          [
+            561,
+            -46,
+            138
+          ],
+          [
+            560,
+            -46,
+            138
+          ],
+          [
+            559,
+            -46,
+            138
+          ],
+          [
+            558,
+            -46,
+            138
+          ],
+          [
+            557,
+            -47,
+            138
+          ],
+          [
+            556,
+            -47,
+            138
+          ],
+          [
+            555,
+            -47,
+            138
+          ],
+          [
+            554,
+            -48,
+            138
+          ],
+          [
+            553,
+            -48,
+            138
+          ],
+          [
+            552,
+            -48,
+            138
+          ],
+          [
+            551,
+            -48,
+            138
+          ],
+          [
+            550,
+            -48,
+            138
+          ],
+          [
+            549,
+            -48,
+            138
+          ],
+          [
+            548,
+            -49,
+            138
+          ],
+          [
+            547,
+            -49,
+            138
+          ],
+          [
+            546,
+            -49,
+            138
+          ],
+          [
+            546,
+            -48,
+            139
+          ],
+          [
+            545,
+            -49,
+            139
+          ],
+          [
+            544,
+            -49,
+            139
+          ],
+          [
+            544,
+            -49,
+            140
+          ]
+        ]
+      },
+      "start": [
+        570.5,
+        -46,
+        138.5
+      ],
+      "audit": [
+        {
+          "kind": "gothic_residence",
+          "origin": [
+            574,
+            -48,
+            106
+          ],
+          "full_chunks": true,
+          "blocks": 970,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 152,
+          "footings": 24
+        }
+      ],
+      "wide": [
+        [
+          546.5,
+          -42.12,
+          101.5
+        ],
+        -70.61888198793461,
+        2.9385952841961656
+      ],
+      "near": [
+        [
+          546.5,
+          -42.12,
+          101.5
+        ],
+        -70.61888198793461,
+        2.9385952841961656
+      ],
+      "after_client_readback": [
+        {
+          "kind": "gothic_residence",
+          "origin": [
+            574,
+            -48,
+            106
+          ],
+          "full_chunks": true,
+          "blocks": 970,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 152,
+          "footings": 24
+        }
+      ],
+      "anchor_repeated_on_restart": 0
+    }
+  },
+  "client": {
+    "cert-final-north-walk": {
+      "session": {
+        "ready": "[10:31:27] [Server thread/INFO]: Done (4.673s)! For help, type \"help\"",
+        "startup_seconds": 13.55,
+        "scenario_start": [
+          1522.5,
+          -20,
+          1219.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 1606964 kB",
+        "position": "[10:33:00] [Server thread/INFO]: TerraceTester has the following entity data: [1522.4713097174854d, -20.0d, 1219.37038032405d]",
+        "health": "[10:33:00] [Server thread/INFO]: TerraceTester has the following entity data: 20.0f",
+        "flying": "[10:33:00] [Server thread/INFO]: TerraceTester has the following entity data: 0b",
+        "daytime": "[10:33:00] [Server thread/INFO]: The time is 13000"
+      },
+      "walk_segments": 13,
+      "planned_walk_nodes": 197,
+      "chunks": [
+        [
+          95,
+          75
+        ],
+        [
+          95,
+          76
+        ],
+        [
+          95,
+          77
+        ]
+      ],
+      "all_walks_survival": true,
+      "interactions": [
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1526.5,
+              -20.24,
+              1230.5
+            ],
+            "verify": "door"
+          },
+          "position": "(1526.4998329868374, -21.0, 1228.499467509141)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 20
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1522.5,
+              -20.45,
+              1238.5
+            ],
+            "verify": "container"
+          },
+          "position": "(1522.4626551738722, -21.0, 1237.6406409803656)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 24,
+          "screen": "net.minecraft.class_476"
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1524.5,
+              -14.24,
+              1206.5
+            ],
+            "verify": "door"
+          },
+          "position": "(1522.5008539243518, -15.0, 1206.6200736998508)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 15
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              1530.5,
+              -14.45,
+              1210.5
+            ],
+            "verify": "container"
+          },
+          "position": "(1530.5012920202944, -15.0, 1209.5980259202659)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 19,
+          "screen": "net.minecraft.class_494"
+        }
+      ],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "gothic_residence-interior.png"
+          },
+          "position": "(1526.499960767446, -21.0, 1231.5610204098305)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 18,
+          "chunks": "C: 243/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 954,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "storage.png"
+          },
+          "position": "(1522.4626551738722, -21.0, 1237.6406409803656)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 24,
+          "screen": "net.minecraft.class_476",
+          "chunks": "C: 172/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 1206,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "from-residence.png"
+          },
+          "position": "(1526.5000010742976, -21.0, 1228.4958574642844)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 26,
+          "chunks": "C: 117/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 1656,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "along-the-ledge.png"
+          },
+          "position": "(1523.4394217556408, -19.0, 1216.468609033954)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 28,
+          "chunks": "C: 113/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 2157,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "from-workshop.png"
+          },
+          "position": "(1522.5008539243518, -15.0, 1206.6200736998508)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 18,
+          "chunks": "C: 237/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 3294,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "lantern_workshop-interior.png"
+          },
+          "position": "(1525.5546630310866, -15.0, 1206.4985898889422)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 16,
+          "chunks": "C: 249/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 3468,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "loom.png"
+          },
+          "position": "(1530.5012920202944, -15.0, 1209.5980259202659)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 20,
+          "screen": "net.minecraft.class_494",
+          "chunks": "C: 179/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 3642,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "returned.png"
+          },
+          "position": "(1522.4713097174854, -20.0, 1219.37038032405)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 30,
+          "chunks": "C: 137/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 5592,
+            "config_status": "loaded"
+          }
+        }
+      ],
+      "video": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "16/1",
+            "nb_frames": "1186"
+          }
+        ],
+        "format": {
+          "duration": "74.125000",
+          "size": "24762365"
+        },
+        "sha256": "fde1b7df04eb3b6008744970b3ff156c7dadc5c73f5723257ed27e1e8a20090f"
+      }
+    },
+    "final-b-walk": {
+      "session": {
+        "ready": "[10:30:21] [Server thread/INFO]: Done (6.260s)! For help, type \"help\"",
+        "startup_seconds": 18.4,
+        "scenario_start": [
+          561.5,
+          -48,
+          113.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 1865248 kB",
+        "position": "[10:31:08] [Server thread/INFO]: TerraceTester has the following entity data: [561.5051915207525d, -48.0d, 113.50002912327494d]",
+        "health": "[10:31:08] [Server thread/INFO]: TerraceTester has the following entity data: 20.0f",
+        "flying": "[10:31:09] [Server thread/INFO]: TerraceTester has the following entity data: 0b",
+        "daytime": "[10:31:09] [Server thread/INFO]: The time is 13000"
+      },
+      "walk_segments": 6,
+      "planned_walk_nodes": 41,
+      "chunks": [
+        [
+          35,
+          7
+        ],
+        [
+          36,
+          6
+        ],
+        [
+          36,
+          7
+        ]
+      ],
+      "all_walks_survival": true,
+      "interactions": [
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              575.5,
+              -46.24,
+              113.5
+            ],
+            "verify": "door"
+          },
+          "position": "(573.4440342289703, -47.0, 113.5)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 24
+        },
+        {
+          "action": {
+            "kind": "use",
+            "target": [
+              576.5,
+              -46.45,
+              109.5
+            ],
+            "verify": "container"
+          },
+          "position": "(576.500456240781, -47.0, 110.43847631650155)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 15,
+          "screen": "net.minecraft.class_476"
+        }
+      ],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "gothic_residence-interior.png"
+          },
+          "position": "(576.505587168258, -47.0, 113.5)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 11,
+          "chunks": "C: 186/5400 (s) D: 7, pC: 077, pU: 06, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 552,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "storage.png"
+          },
+          "position": "(576.500456240781, -47.0, 110.43847631650155)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 28,
+          "screen": "net.minecraft.class_476",
+          "chunks": "C: 58/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 702,
+            "config_status": "loaded"
+          }
+        },
+        {
+          "action": {
+            "kind": "shot",
+            "file": "returned.png"
+          },
+          "position": "(561.5051915207525, -48.0, 113.50002912327494)",
+          "health": 20.0,
+          "flying": false,
+          "creative": false,
+          "sleeping": false,
+          "fps": 17,
+          "chunks": "C: 212/5400 (s) D: 7, pC: 349, pU: 06, aB: 00",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 1053,
+            "config_status": "loaded"
+          }
+        }
+      ],
+      "video": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "16/1",
+            "nb_frames": "289"
+          }
+        ],
+        "format": {
+          "duration": "18.062500",
+          "size": "5527023"
+        },
+        "sha256": "2758b591f2a9f0a2c1f0ce82fe3f7dcafc9c583f5377e85c44ac249602e3f53c"
+      }
+    },
+    "final-north-wide": {
+      "session": {
+        "ready": "[10:28:31] [Server thread/INFO]: Done (5.166s)! For help, type \"help\"",
+        "startup_seconds": 15.09,
+        "scenario_start": [
+          1545.5,
+          -14.120000000000001,
+          1185.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 1734440 kB",
+        "position": "[10:29:01] [Server thread/INFO]: TerraceTester has the following entity data: [1545.5d, -14.120000000000001d, 1185.5d]",
+        "health": "[10:29:02] [Server thread/INFO]: TerraceTester has the following entity data: 20.0f",
+        "flying": "[10:29:02] [Server thread/INFO]: TerraceTester has the following entity data: 1b",
+        "daytime": "[10:29:02] [Server thread/INFO]: The time is 13000"
+      },
+      "walk_segments": 0,
+      "planned_walk_nodes": 0,
+      "chunks": [],
+      "all_walks_survival": null,
+      "interactions": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue.png",
+            "steady": true
+          },
+          "position": "(1545.5, -14.120000000000001, 1185.5)",
+          "health": 20.0,
+          "flying": true,
+          "creative": false,
+          "sleeping": false,
+          "fps": 19,
+          "chunks": "C: 195/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 735,
+            "config_status": "loaded"
+          }
+        }
+      ]
+    },
+    "final-north-near": {
+      "session": {
+        "ready": "[10:29:23] [Server thread/INFO]: Done (7.006s)! For help, type \"help\"",
+        "startup_seconds": 18.1,
+        "scenario_start": [
+          1549.5,
+          -10.120000000000001,
+          1244.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 1798268 kB",
+        "position": "[10:29:58] [Server thread/INFO]: TerraceTester has the following entity data: [1549.5d, -10.120000000000001d, 1244.5d]",
+        "health": "[10:29:58] [Server thread/INFO]: TerraceTester has the following entity data: 20.0f",
+        "flying": "[10:29:59] [Server thread/INFO]: TerraceTester has the following entity data: 1b",
+        "daytime": "[10:29:59] [Server thread/INFO]: The time is 13000"
+      },
+      "walk_segments": 0,
+      "planned_walk_nodes": 0,
+      "chunks": [],
+      "all_walks_survival": null,
+      "interactions": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue.png",
+            "steady": true
+          },
+          "position": "(1549.5, -10.120000000000001, 1244.5)",
+          "health": 20.0,
+          "flying": true,
+          "creative": false,
+          "sleeping": false,
+          "fps": 17,
+          "chunks": "C: 143/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 582,
+            "config_status": "loaded"
+          }
+        }
+      ]
+    },
+    "order-north-wide": {
+      "session": {
+        "ready": "[10:24:18] [Server thread/INFO]: Done (6.230s)! For help, type \"help\"",
+        "startup_seconds": 18.18,
+        "scenario_start": [
+          1545.5,
+          -14.120000000000001,
+          1185.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 1689748 kB",
+        "position": "[10:25:16] [Server thread/INFO]: TerraceTester has the following entity data: [1545.5d, -14.120000000000001d, 1185.5d]",
+        "health": "[10:25:16] [Server thread/INFO]: TerraceTester has the following entity data: 20.0f",
+        "flying": "[10:25:16] [Server thread/INFO]: TerraceTester has the following entity data: 1b",
+        "daytime": "[10:25:16] [Server thread/INFO]: The time is 13000"
+      },
+      "walk_segments": 0,
+      "planned_walk_nodes": 0,
+      "chunks": [],
+      "all_walks_survival": null,
+      "interactions": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue.png",
+            "steady": true
+          },
+          "position": "(1545.5, -14.120000000000001, 1185.5)",
+          "health": 20.0,
+          "flying": true,
+          "creative": false,
+          "sleeping": false,
+          "fps": 14,
+          "chunks": "C: 199/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 414,
+            "config_status": "loaded"
+          }
+        }
+      ]
+    },
+    "order-north-near": {
+      "session": {
+        "ready": "[10:25:41] [Server thread/INFO]: Done (6.537s)! For help, type \"help\"",
+        "startup_seconds": 19.47,
+        "scenario_start": [
+          1548.5,
+          -16.12,
+          1246.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 1590668 kB",
+        "position": "[10:26:14] [Server thread/INFO]: TerraceTester has the following entity data: [1548.5d, -16.12d, 1246.5d]",
+        "health": "[10:26:14] [Server thread/INFO]: TerraceTester has the following entity data: 20.0f",
+        "flying": "[10:26:15] [Server thread/INFO]: TerraceTester has the following entity data: 1b",
+        "daytime": "[10:26:15] [Server thread/INFO]: The time is 13000"
+      },
+      "walk_segments": 0,
+      "planned_walk_nodes": 0,
+      "chunks": [],
+      "all_walks_survival": null,
+      "interactions": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue.png",
+            "steady": true
+          },
+          "position": "(1548.5, -16.12, 1246.5)",
+          "health": 20.0,
+          "flying": true,
+          "creative": false,
+          "sleeping": false,
+          "fps": 18,
+          "chunks": "C: 143/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 585,
+            "config_status": "loaded"
+          }
+        }
+      ]
+    },
+    "proved-b-wide": {
+      "session": {
+        "ready": "[10:21:37] [Server thread/INFO]: Done (6.920s)! For help, type \"help\"",
+        "startup_seconds": 17.06,
+        "scenario_start": [
+          546.5,
+          -42.12,
+          101.5
+        ],
+        "status": "PASS",
+        "rss_server": "VmRSS:\t 2183912 kB",
+        "position": "[10:22:11] [Server thread/INFO]: TerraceTester has the following entity data: [546.5d, -42.12d, 101.5d]",
+        "health": "[10:22:11] [Server thread/INFO]: TerraceTester has the following entity data: 20.0f",
+        "flying": "[10:22:12] [Server thread/INFO]: TerraceTester has the following entity data: 1b",
+        "daytime": "[10:22:12] [Server thread/INFO]: The time is 13000"
+      },
+      "walk_segments": 0,
+      "planned_walk_nodes": 0,
+      "chunks": [],
+      "all_walks_survival": null,
+      "interactions": [],
+      "shots": [
+        {
+          "action": {
+            "kind": "shot",
+            "file": "blue.png",
+            "steady": true
+          },
+          "position": "(546.5, -42.12, 101.5)",
+          "health": 20.0,
+          "flying": true,
+          "creative": false,
+          "sleeping": false,
+          "fps": 16,
+          "chunks": "C: 314/5400 (s) D: 7, pC: 000, pU: 00, aB: 04",
+          "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "gl_error": 0,
+          "space": {
+            "profile": "blue",
+            "active": true,
+            "natural_biome_blend": 1.0,
+            "natural_lift": false,
+            "overworld_local_scope": false,
+            "shader_ready": true,
+            "terrain_shader_selections": 684,
+            "config_status": "loaded"
+          }
+        }
+      ]
+    }
+  },
+  "upgrade": {
+    "baseline_sha256": "5d15e01827cd6c0a76fc9ee53479b33fac3b5be43afa5ad1ff3df599db7e0730",
+    "before": {
+      "ready": "[10:27:11] [Server thread/INFO]: Done (24.155s)! For help, type \"help\"",
+      "startup_seconds": 38.19,
+      "area": {
+        "area": [
+          1504,
+          1232,
+          1615,
+          1407
+        ],
+        "force_and_save_seconds": 11.29,
+        "request": "[10:27:16] [Server thread/INFO]: Marked [94, 77] chunks in minecraft:overworld from [94, 77] to [100, 87] to be force loaded"
+      },
+      "rss": "VmRSS:\t 1804120 kB",
+      "sample": [
+        17920,
+        "10e92c2b20239fd5abe383a163b31f26c80554454f8aeab6be903b5f670d8254"
+      ],
+      "marker": "minecraft:gold_block",
+      "site": [
+        {
+          "kind": "gothic_residence",
+          "origin": [
+            1568,
+            -51,
+            1358
+          ],
+          "full_chunks": true,
+          "blocks": 970,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 152,
+          "footings": 0
+        },
+        {
+          "kind": "lantern_workshop",
+          "origin": [
+            1584,
+            -50,
+            1352
+          ],
+          "full_chunks": true,
+          "blocks": 451,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 86,
+          "footings": 0
+        }
+      ]
+    },
+    "after": {
+      "ready": "[10:27:43] [Server thread/INFO]: Done (6.241s)! For help, type \"help\"",
+      "startup_seconds": 15.11,
+      "marker_server": "[10:27:47] [Server thread/INFO]: Test passed",
+      "sample": [
+        17920,
+        "10e92c2b20239fd5abe383a163b31f26c80554454f8aeab6be903b5f670d8254"
+      ],
+      "site": [
+        {
+          "kind": "gothic_residence",
+          "origin": [
+            1568,
+            -51,
+            1358
+          ],
+          "full_chunks": true,
+          "blocks": 970,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 152,
+          "footings": 0
+        },
+        {
+          "kind": "lantern_workshop",
+          "origin": [
+            1584,
+            -50,
+            1352
+          ],
+          "full_chunks": true,
+          "blocks": 451,
+          "mismatches": [],
+          "unsupported": 0,
+          "base_columns": 86,
+          "footings": 0
+        }
+      ],
+      "marker": "minecraft:gold_block",
+      "repeated_anchors": 0
+    },
+    "pass": true
+  },
+  "survey_checkpoints": {
+    "a-final": {
+      "ABYSS_SHELF_WINDOW": 108,
+      "ABYSS_SHELF_SKIP": 94,
+      "ABYSS_TERRACE_SINGLE": 14
+    },
+    "b-final": {
+      "ABYSS_SHELF_WINDOW": 155,
+      "ABYSS_SHELF_SKIP": 135,
+      "ABYSS_TERRACE_SINGLE": 20
+    },
+    "farther-c": {
+      "ABYSS_SHELF_WINDOW": 89,
+      "ABYSS_SHELF_SKIP": 87,
+      "ABYSS_TERRACE_SINGLE": 2
+    },
+    "tread-north": {
+      "ABYSS_SHELF_WINDOW": 39,
+      "ABYSS_SHELF_SKIP": 32,
+      "ABYSS_TERRACE_SINGLE": 7
+    },
+    "tread-replay": {
+      "ABYSS_SHELF_WINDOW": 39,
+      "ABYSS_SHELF_SKIP": 31,
+      "ABYSS_TERRACE_SINGLE": 8
+    },
+    "tread-west": {
+      "ABYSS_SHELF_WINDOW": 39,
+      "ABYSS_SHELF_SKIP": 28,
+      "ABYSS_TERRACE_SINGLE": 11
+    }
+  },
+  "manual_verification": {
+    "installed_candidate": true,
+    "released": false,
+    "windows": false,
+    "android": false
+  },
+  "post_generation_blocked_route_cells": {
+    "final-north": [
+      [
+        [
+          1522,
+          -20,
+          1218
+        ],
+        "minecraft:water",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      [
+        [
+          1522,
+          -18,
+          1214
+        ],
+        "minecraft:dripstone_block",
+        "minecraft:pointed_dripstone",
+        "minecraft:air"
+      ],
+      [
+        [
+          1522,
+          -17,
+          1212
+        ],
+        "minecraft:dripstone_block",
+        "minecraft:pointed_dripstone",
+        "minecraft:air"
+      ],
+      [
+        [
+          1522,
+          -17,
+          1211
+        ],
+        "minecraft:dripstone_block",
+        "minecraft:pointed_dripstone",
+        "minecraft:air"
+      ],
+      [
+        [
+          1522,
+          -16,
+          1208
+        ],
+        "minecraft:dripstone_block",
+        "minecraft:pointed_dripstone",
+        "minecraft:air"
+      ]
+    ],
+    "final-replay": [
+      [
+        [
+          1522,
+          -20,
+          1218
+        ],
+        "minecraft:water",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      [
+        [
+          1522,
+          -18,
+          1214
+        ],
+        "minecraft:dripstone_block",
+        "minecraft:pointed_dripstone",
+        "minecraft:air"
+      ],
+      [
+        [
+          1522,
+          -17,
+          1212
+        ],
+        "minecraft:dripstone_block",
+        "minecraft:pointed_dripstone",
+        "minecraft:air"
+      ],
+      [
+        [
+          1522,
+          -17,
+          1211
+        ],
+        "minecraft:dripstone_block",
+        "minecraft:pointed_dripstone",
+        "minecraft:air"
+      ],
+      [
+        [
+          1522,
+          -16,
+          1208
+        ],
+        "minecraft:dripstone_block",
+        "minecraft:pointed_dripstone",
+        "minecraft:air"
+      ]
+    ],
+    "order-north": [
+      [
+        [
+          1526,
+          -19,
+          1218
+        ],
+        "minecraft:dripstone_block",
+        "minecraft:pointed_dripstone",
+        "minecraft:air"
+      ],
+      [
+        [
+          1526,
+          -18,
+          1214
+        ],
+        "minecraft:dripstone_block",
+        "minecraft:pointed_dripstone",
+        "minecraft:pointed_dripstone"
+      ],
+      [
+        [
+          1525,
+          -18,
+          1214
+        ],
+        "minecraft:water",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    ]
+  }
+}
