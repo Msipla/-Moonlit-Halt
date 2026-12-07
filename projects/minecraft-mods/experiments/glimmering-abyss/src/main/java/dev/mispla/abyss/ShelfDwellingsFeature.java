@@ -40,6 +40,7 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
     private static final int OPTIONS = 32;
     private static final boolean AUDIT = Boolean.getBoolean("abyss.shelf.audit");
     private static final Direction[] SIDES = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
+    private static final Direction[] TERRACE_SIDES = {Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH};
     private static final int WRITE_FLAGS = Block.NOTIFY_LISTENERS | Block.FORCE_STATE;
 
     private record Asset(String name, int doorX, int doorZ, Direction front) { }
@@ -50,9 +51,11 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
     private static final Asset GOTHIC_RESIDENCE = new Asset("gothic_residence", 1, 7, Direction.WEST);
     private static final Asset LANTERN_WORKSHOP = new Asset("lantern_workshop", 3, 9, Direction.SOUTH);
 
+    private record Footprint(long[] required, long[] occupied) { }
+    private record Foundation(int footings, BlockPos roofContact) { }
     private record House(Asset asset, StructureTemplate template, StructurePlacementData data,
                          BlockBox box, BlockPos origin, BlockPos door, Direction front,
-                         BlockPos approach, long[] footprint, int footings, int score) { }
+                         BlockPos approach, Footprint footprint, Foundation foundation, int score) { }
 
     private record Link(List<BlockPos> path, Map<BlockPos, BlockState> blocks, int stairs, int span) { }
 
@@ -98,7 +101,7 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
             if (routes.size() < 16 || furthest(routes, home.approach).getManhattanDistance(home.approach) < 5) {
                 continue;
             }
-            if (chosen.isEmpty()) {
+            if (chosen.isEmpty() && home.foundation.roofContact == null) {
                 chosen = plan;
                 access = routes;
             }
@@ -111,7 +114,9 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                     int rise = Math.abs(neighbor.origin.getY() - home.origin.getY());
                     boolean preferredRise = rise >= 5 && rise <= 20;
                     if (rise < 3 || !preferredRise && fallback != null || neighbor.box.intersects(home.box)
-                            || home.door.getManhattanDistance(neighbor.door) < 15) continue;
+                            || home.door.getManhattanDistance(neighbor.door) < 15
+                            || home.foundation.roofContact != null
+                            && !world.getBlockState(home.foundation.roofContact).isOf(Blocks.DEEPSLATE)) continue;
                     var pair = List.of(home, neighbor);
                     var candidate = shelf.connect(pair);
                     if (candidate == null || candidate.blocks.keySet().stream()
@@ -163,7 +168,10 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
             shelf.place(house, context);
             if (AUDIT) System.out.printf("ABYSS_SHELF_HOUSE kind=%s origin=%s from=%s door=%s front=%s footings=%d route=%s%n",
                     house.asset.name, position(house.origin), position(house.approach), position(house.door),
-                    house.front.getName(), house.footings, path(access, house.approach));
+                    house.front.getName(), house.foundation.footings, path(access, house.approach));
+            if (AUDIT && house.foundation.roofContact != null) {
+                System.out.printf("ABYSS_TERRACE_ROOF_CONTACT at=%s%n", position(house.foundation.roofContact));
+            }
         }
         if (link != null) {
             link.blocks.forEach((pos, state) -> world.setBlockState(pos, state, WRITE_FLAGS));
@@ -280,16 +288,20 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                         data.getMirror(), rotation, data.getPosition());
                 int width = local.getBlockCountX();
                 int depth = local.getBlockCountZ();
-                long[] footprint = clearance(template, data, local, depth);
-                for (int x = minX + 2; x + width < minX + WIDTH - 1; x += 2) {
-                    for (int z = minZ + 2; z + depth < minZ + WIDTH - 1; z += 2) {
+                Footprint footprint = clearance(template, data, local, depth);
+                int interval = terraces ? 1 : 2;
+                for (int x = minX + 2; x + width < minX + WIDTH - 1; x += interval) {
+                    for (int z = minZ + 2; z + depth < minZ + WIDTH - 1; z += interval) {
                         int endX = x + width - 1;
                         int endZ = z + depth - 1;
                         if (!emptyChunks(x, z, endX, endZ)) continue;
-                        for (int y = HIGH - height + 1; y >= LOW + 4; y--) {
+                        boolean fineAlignment = terraces && (((x - minX) | (z - minZ)) & 1) != 0;
+                        int bottom = fineAlignment ? -47 : LOW + 4;
+                        for (int y = HIGH - height + 1; y >= bottom; y--) {
                             if (!support(x + width / 2, y - 1, z + depth / 2)) continue;
-                            int footings = foundation(x, y, z, endX, endZ, footprint);
-                            if (footings < 0) continue;
+                            Foundation base = foundation(x, y, z, endX, endZ, footprint,
+                                    terraces && asset == GOTHIC_RESIDENCE && y >= -47);
+                            if (base == null) continue;
                             BlockPos origin = new BlockPos(x - local.getMinX(), y, z - local.getMinZ());
                             BlockPos door = origin.add(localDoor);
                             BlockPos approach = door.offset(front, 2);
@@ -300,11 +312,11 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                                     approach.getX(), approach.getZ())) continue;
                             BlockBox box = new BlockBox(x, y, z, endX, y + height - 1, endZ);
                             if (!withinBiome(box, door)) continue;
-                            int score = 6 * (y - LOW) - 3 * footings
+                            int score = 6 * (y - LOW) - 3 * base.footings - (base.roofContact == null ? 0 : 25)
                                     - Math.abs(x + width / 2 - minX - WIDTH / 2)
                                     - Math.abs(z + depth / 2 - minZ - WIDTH / 2);
                             if (lava != null) score -= nearbyLava(approach) * 5;
-                            candidates.add(new House(asset, template, data, box, origin, door, front, approach, footprint, footings, score));
+                            candidates.add(new House(asset, template, data, box, origin, door, front, approach, footprint, base, score));
                         }
                     }
                 }
@@ -346,7 +358,7 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
         }
 
         /** Floor columns keep their interior clear. Projecting eaves only need their actual space. */
-        private long[] clearance(StructureTemplate template, StructurePlacementData data, BlockBox box, int depth) {
+        private Footprint clearance(StructureTemplate template, StructurePlacementData data, BlockBox box, int depth) {
             long[] footprint = new long[box.getBlockCountX() * depth];
             for (var raw : template.writeNbt(new NbtCompound()).getList("blocks", NbtElement.COMPOUND_TYPE)) {
                 var xyz = ((NbtCompound) raw).getList("pos", NbtElement.INT_TYPE);
@@ -355,27 +367,39 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                 int index = (pos.getX() - box.getMinX()) * depth + pos.getZ() - box.getMinZ();
                 footprint[index] |= 1L << pos.getY();
             }
+            long[] occupied = footprint.clone();
             for (int i = 0; i < footprint.length; i++) {
                 long mask = footprint[i];
                 if ((mask & 1L) != 0) {
                     footprint[i] = (Long.highestOneBit(mask) << 1) - 1;
                 }
             }
-            return footprint;
+            return new Footprint(footprint, occupied);
         }
 
-        private int foundation(int x, int y, int z, int endX, int endZ, long[] footprint) {
+        private Foundation foundation(int x, int y, int z, int endX, int endZ, Footprint footprint, boolean upperEave) {
             int footings = 0;
+            BlockPos roofContact = null;
             for (int xx = x; xx <= endX; xx++) for (int zz = z; zz <= endZ; zz++) {
-                long mask = footprint[(xx - x) * (endZ - z + 1) + zz - z];
-                long space = mask << (y - LOW);
-                if ((air[column(xx, zz)] & space) != space) return -1;
+                int index = (xx - x) * (endZ - z + 1) + zz - z;
+                long mask = footprint.required[index];
+                long solidInRoom = mask << (y - LOW) & ~air[column(xx, zz)];
+                if (solidInRoom != 0) {
+                    if (!upperEave || roofContact != null || Long.bitCount(solidInRoom) != 1
+                            || xx != x && xx != endX && zz != z && zz != endZ) return null;
+                    int blockY = LOW + Long.numberOfTrailingZeros(solidInRoom);
+                    if (blockY - y < 11 || (footprint.occupied[index] & (1L << (blockY - y))) == 0) return null;
+                    var contact = new BlockPos(xx, blockY, zz);
+                    if (!world.getBlockState(contact).isOf(Blocks.DEEPSLATE)
+                            || !world.getBlockState(contact.down()).isAir()) return null;
+                    roofContact = contact;
+                }
                 if ((mask & 1L) == 0) continue;
                 if (support(xx, y - 1, zz) && support(xx, y - 2, zz)) continue;
                 if (!skyFree(xx, y - 1, zz, 1) || !support(xx, y - 2, zz)
-                        || !support(xx, y - 3, zz) || ++footings > MAX_FOOTINGS) return -1;
+                        || !support(xx, y - 3, zz) || ++footings > MAX_FOOTINGS) return null;
             }
-            return footings;
+            return new Foundation(footings, roofContact);
         }
 
         void addConnected(List<House> options, List<House> plan) {
@@ -399,12 +423,12 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
         Map<BlockPos, BlockPos> routes(BlockPos from, List<House> plan) {
             var visited = new HashMap<BlockPos, BlockPos>();
             var queue = new ArrayDeque<BlockPos>();
-            if (obstructed(from, plan)) return visited;
+            if (obstructed(from, plan) || terraces && besideLava(from)) return visited;
             visited.put(from, null);
             queue.add(from);
             while (!queue.isEmpty()) {
                 BlockPos current = queue.remove();
-                for (Direction side : SIDES) {
+                for (Direction side : terraces ? TERRACE_SIDES : SIDES) {
                     BlockPos adjacent = current.offset(side);
                     for (int rise = -1; rise <= 1; rise++) {
                         BlockPos next = adjacent.up(rise);
@@ -449,15 +473,14 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                             || new HashSet<>(path).size() != path.size()
                             || path.stream().anyMatch(p -> blocks.containsKey(p) || blocks.containsKey(p.up()))) continue;
                     if (best == null || path.size() < best.path.size()) {
-                        best = new Link(path, blocks, 0, length - 1);
+                        Link candidate = fitStairs(pair, new Link(path, blocks, 0, length - 1));
+                        if (candidate != null) best = candidate;
                     }
                 }
             }
-            if (best == null) {
-                if (direct.isEmpty() || direct.size() > 100) return null;
-                best = new Link(direct, new LinkedHashMap<>(), 0, 0);
-            }
-            return fitStairs(pair, best);
+            if (best != null) return best;
+            if (direct.isEmpty() || direct.size() > 100) return null;
+            return fitStairs(pair, new Link(direct, new LinkedHashMap<>(), 0, 0));
         }
 
         private Map<BlockPos, BlockState> bridge(List<House> pair, BlockPos bank, Direction direction, int length) {
@@ -469,9 +492,7 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                 if (!inside(p.getX(), p.getZ()) || !support(p.getX(), p.getY(), p.getZ())) return Map.of();
             }
             boolean gap = false;
-            boolean eastWest = direction.getAxis() == Direction.Axis.X;
-            var rail = Blocks.IRON_BARS.getDefaultState().with(PaneBlock.EAST, eastWest)
-                    .with(PaneBlock.WEST, eastWest).with(PaneBlock.NORTH, !eastWest).with(PaneBlock.SOUTH, !eastWest);
+            var rail = rail(direction);
             for (int i = 1; i < length; i++) {
                 BlockPos tread = bank.offset(direction, i);
                 if (besideLava(tread) || !vacant(tread, 2, pair)) return Map.of();
@@ -488,6 +509,40 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                 }
             }
             return gap ? blocks : Map.of();
+        }
+
+        private BlockState rail(Direction direction) {
+            boolean eastWest = direction.getAxis() == Direction.Axis.X;
+            return Blocks.IRON_BARS.getDefaultState().with(PaneBlock.EAST, eastWest)
+                    .with(PaneBlock.WEST, eastWest).with(PaneBlock.NORTH, !eastWest).with(PaneBlock.SOUTH, !eastWest);
+        }
+
+        private boolean guardLedges(List<House> pair, List<BlockPos> path, Map<BlockPos, BlockState> blocks) {
+            var walkingSpace = new HashSet<BlockPos>();
+            for (BlockPos p : path) {
+                walkingSpace.add(p.down());
+                walkingSpace.add(p);
+                walkingSpace.add(p.up());
+            }
+            int added = 0;
+            for (int i = 1; i < path.size() - 1; i++) {
+                BlockPos p = path.get(i);
+                if (!walkable(p) || p.getY() < LOW + 3) continue;
+                BlockPos next = path.get(i + 1);
+                Direction heading = Direction.fromVector(next.getX() - p.getX(), 0, next.getZ() - p.getZ());
+                if (heading == null) continue;
+                for (Direction side : new Direction[]{heading.rotateYClockwise(), heading.rotateYCounterclockwise()}) {
+                    BlockPos edge = p.offset(side);
+                    if (!inside(edge.getX(), edge.getZ()) || !skyFree(edge.getX(), edge.getY() - 3, edge.getZ(), 5)
+                            || walkingSpace.contains(edge) || walkingSpace.contains(edge.down())
+                            || blocks.containsKey(edge)) continue;
+                    // The short catwalk bears directly against the natural rock under the tread.
+                    if (!vacant(edge.down(), 3, pair) || besideLava(edge) || ++added > 4) return false;
+                    blocks.put(edge.down(), Blocks.DEEPSLATE_TILES.getDefaultState());
+                    blocks.put(edge, rail(heading));
+                }
+            }
+            return true;
         }
 
         private Link fitStairs(List<House> pair, Link link) {
@@ -510,7 +565,7 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                     steps.add(lower);
                 }
             }
-            if (steps.isEmpty() || blocks.size() > 40) return null;
+            if (steps.isEmpty() || !guardLedges(pair, path, blocks) || blocks.size() > 40) return null;
             return new Link(path, blocks, steps.size(), link.span);
         }
 
@@ -539,7 +594,7 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
             int y = box.getMinY() - 1;
             for (int x = box.getMinX(); x <= box.getMaxX(); x++)
                 for (int z = box.getMinZ(); z <= box.getMaxZ(); z++) {
-                    long mask = house.footprint[(x - box.getMinX()) * box.getBlockCountZ() + z - box.getMinZ()];
+                    long mask = house.footprint.required[(x - box.getMinX()) * box.getBlockCountZ() + z - box.getMinZ()];
                     if ((mask & 1L) != 0 && skyFree(x, y, z, 1)) {
                         world.setBlockState(new BlockPos(x, y, z), Blocks.COBBLED_DEEPSLATE.getDefaultState(), WRITE_FLAGS);
                     }
