@@ -149,6 +149,12 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
             chosen = fallbackPair;
             access = shelf.routes(chosen.get(0).approach, chosen);
         }
+        if (abyss.lampStations() && chosen.size() == 1 && neighbors != null) {
+            var expanded = new ArrayList<>(chosen);
+            shelf.addConnected(neighbors, expanded);
+            chosen = List.copyOf(expanded);
+            access = shelf.routes(chosen.get(0).approach, chosen);
+        }
         if (chosen.isEmpty()) {
             if (AUDIT) {
                 System.out.printf("ABYSS_SHELF_SKIP seed=%d chunk=%d,%d candidates=%d%n", seed, x >> 4, z >> 4, homes.size());
@@ -160,12 +166,37 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
             System.out.printf("ABYSS_TERRACE_SINGLE seed=%d chunk=%d,%d homeY=%s workshopY=%s reason=no-safe-height-link%n",
                     seed, x >> 4, z >> 4, heights(homes), heights(neighbors));
         }
+        // Use the existing garden-house asset for a bunkhouse only when all three doors
+        // remain connected and its envelope leaves the previously fitted stairs clear.
+        if (abyss.lampStations() && chosen.size() == 2) {
+            List<House> expanded = new ArrayList<>(chosen);
+            Link built = link;
+            var bunkhouses = shelf.find(GARDEN).stream().filter(h -> built == null
+                    || built.path.stream().noneMatch(p -> h.box.contains(p) || h.box.contains(p.up()))
+                    && built.blocks.keySet().stream().noneMatch(h.box::contains)).toList();
+            shelf.addConnected(bunkhouses, expanded);
+            if (expanded.size() == 3) {
+                chosen = List.copyOf(expanded);
+                access = shelf.routes(chosen.get(0).approach, chosen);
+            }
+        }
         BlockPos approach = chosen.get(0).approach;
         BlockPos start = furthest(access, approach);
         if (AUDIT) System.out.printf("ABYSS_SHELF_SITE seed=%d chunk=%d,%d houses=%d start=%s%n",
                 seed, x >> 4, z >> 4, chosen.size(), position(start));
         for (House house : chosen) {
             shelf.place(house, context);
+            if (abyss.lampStations()) {
+                String supplies = house.asset == GARDEN ? "bunkhouse" : house.asset == LANTERN_WORKSHOP ? "dye_shop"
+                        : chosen.size() > 1 ? "keepers_house" : "outpost";
+                var barrels = house.template.getInfosForBlock(house.origin, house.data, Blocks.BARREL);
+                if (!barrels.isEmpty()) {
+                    var pos = barrels.get(0).pos();
+                    if (world.getBlockEntity(pos) instanceof net.minecraft.block.entity.LootableContainerBlockEntity barrel) {
+                        barrel.setLootTable(GlimmeringAbyss.id("chests/" + supplies), seed ^ pos.asLong());
+                    }
+                }
+            }
             if (AUDIT) System.out.printf("ABYSS_SHELF_HOUSE kind=%s origin=%s from=%s door=%s front=%s footings=%d route=%s%n",
                     house.asset.name, position(house.origin), position(house.approach), position(house.door),
                     house.front.getName(), house.foundation.footings, path(access, house.approach));
@@ -180,6 +211,36 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
                     link.blocks.size(), link.stairs, link.span,
                     String.join(";", link.path.stream().map(ShelfDwellingsFeature::position).toList()),
                     String.join(";", link.blocks.keySet().stream().map(ShelfDwellingsFeature::position).toList()));
+        }
+        if (abyss.lampStations()) {
+            List<BlockPos> path = link != null ? link.path : chosen.size() > 1
+                    ? points(access, chosen.get(1).approach) : List.of();
+            shelf.pave(path);
+            if (chosen.size() == 3) shelf.pave(points(access, chosen.get(2).approach));
+            // One shaft per group. The landing must connect to the door on foot.
+            var sites = access.keySet().stream().filter(p -> {
+                int distance = p.getManhattanDistance(approach);
+                return distance >= 5 && distance <= 20;
+            }).sorted(Comparator.comparingInt((BlockPos p) -> Math.abs(10 - p.getManhattanDistance(approach)))
+                    .thenComparingLong(BlockPos::asLong)).toList();
+            for (BlockPos landing : sites) {
+                int lx = landing.getX(), lz = landing.getZ();
+                if (!shelf.inside(lx-2, lz-2) || !shelf.inside(lx+2, lz+2)
+                        || !shelf.emptyChunks(lx-2, lz-2, lx+2, lz+2)) continue;
+                var walk = points(access, landing);
+                if (walk.stream().anyMatch(p -> !shelf.emptyChunks(p.getX(), p.getZ(), p.getX(), p.getZ()))) continue;
+                var previous = walk.get(walk.size()-2);
+                var backing = Direction.fromVector(lx-previous.getX(), 0, lz-previous.getZ());
+                if (backing == null || path.contains(landing) || path.contains(landing.offset(backing))
+                        || chosen.stream().anyMatch(h -> lx >= h.box.getMinX()-1 && lx <= h.box.getMaxX()+1
+                        && lz >= h.box.getMinZ()-1 && lz <= h.box.getMaxZ()+1)) continue;
+                if (LampStation.tryPlace(world, landing, backing)) {
+                    shelf.pave(walk);
+                    if (AUDIT) System.out.printf("ABYSS_LAMP_SHAFT landing=%s approach=%s route=%s%n",
+                            position(landing), position(approach), path(access, landing));
+                    break;
+                }
+            }
         }
         if (AUDIT) System.out.printf("ABYSS_SHELF_ENTRY route=%s%n", path(access, start));
         return true;
@@ -587,6 +648,17 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
 
         private boolean obstructed(BlockPos pos, List<House> plan) {
             return plan.stream().anyMatch(p -> p.box.contains(pos) || p.box.contains(pos.up()));
+        }
+
+        // A worked stone tread also removes the replaceable stone target used by dripstone pools.
+        void pave(List<BlockPos> path) {
+            for (BlockPos feet : path) {
+                var floor = feet.down();
+                if (emptyChunks(floor.getX(), floor.getZ(), floor.getX(), floor.getZ())
+                        && world.getBlockState(floor).isIn(net.minecraft.registry.tag.BlockTags.BASE_STONE_OVERWORLD)) {
+                    world.setBlockState(floor, Blocks.POLISHED_DEEPSLATE.getDefaultState(), WRITE_FLAGS);
+                }
+            }
         }
 
         void place(House house, FeatureContext<DefaultFeatureConfig> context) {

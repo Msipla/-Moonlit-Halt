@@ -26,9 +26,16 @@ public final class SceneSafety {
     public static boolean protects(ServerWorld world,double x,double y,double z){
         return protects(world)||world.getRegistryKey().equals(net.minecraft.world.World.OVERWORLD)&&OverworldSite.get(world).contains(x,y,z);
     }
+    public static boolean excludes(ServerWorld world, MobEntity mob) {
+        if (protects(world, mob.getX(), mob.getY(), mob.getZ())) return true;
+        return mob.getType().getSpawnGroup() == SpawnGroup.MONSTER
+                && world.getChunkManager().getChunkGenerator().getBiomeSource() instanceof NaturalAbyssBiomeSource source
+                && source.lampStations()
+                && NaturalAbyssBiomeSource.isShelfBiome(world.getBiome(mob.getBlockPos()));
+    }
     public static void initialize(){
         // Also covers old save entities, spawners and alternate insertion paths.
-        ServerEntityEvents.ENTITY_LOAD.register((entity,world)->{if(entity instanceof MobEntity&&protects(world,entity.getX(),entity.getY(),entity.getZ()))entity.discard();});
+        ServerEntityEvents.ENTITY_LOAD.register((entity,world)->{if(entity instanceof MobEntity mob&&excludes(world,mob))entity.discard();});
     }
     public static int probe(ServerCommandSource s,String label){
         try{

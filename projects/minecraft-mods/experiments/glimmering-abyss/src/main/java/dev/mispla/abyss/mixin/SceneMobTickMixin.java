@@ -13,6 +13,6 @@ public abstract class SceneMobTickMixin {
     @Inject(method="tick",at=@At("HEAD"),cancellable=true)
     private void abyss$removeEnteringMob(CallbackInfo ci){
         var mob=(MobEntity)(Object)this;
-        if(mob.getWorld() instanceof ServerWorld w&&SceneSafety.protects(w,mob.getX(),mob.getY(),mob.getZ())){mob.discard();ci.cancel();}
+        if(mob.getWorld() instanceof ServerWorld w&&SceneSafety.excludes(w,mob)){mob.discard();ci.cancel();}
     }
 }
