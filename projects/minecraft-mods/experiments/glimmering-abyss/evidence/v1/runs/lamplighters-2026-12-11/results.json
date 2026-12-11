@@ -620,7 +620,209 @@
       }
     }
   },
-  "second_seed_play": {},
+  "second_seed_play": {
+    "00-start": {
+      "x": 716.5,
+      "y": 83.0,
+      "z": 37.5,
+      "health": 20.0,
+      "screen": "",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {}
+    },
+    "01-down": {
+      "x": 717.6999999880791,
+      "y": -49.0,
+      "z": 41.48750001192093,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "36": "rotten_flesh x2"
+      }
+    },
+    "02-house": {
+      "x": 714.4811313431474,
+      "y": -48.0,
+      "z": 56.53924824526236,
+      "health": 20.0,
+      "screen": "木桶",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "0": "written_book x1",
+        "1": "torch x4",
+        "2": "bread x2",
+        "5": "blue_banner x1",
+        "14": "torch x1",
+        "15": "bread x2",
+        "18": "torch x1",
+        "23": "blue_banner x1",
+        "54": "rotten_flesh x2"
+      }
+    },
+    "03-book": {
+      "x": 717.6073981619171,
+      "y": -48.0,
+      "z": 55.49987958225095,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "36": "rotten_flesh x2",
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{author:\"岩台灯务所\",pages:['{\"text\":\"早班把最后两面蓝旗留在窗边的桶里了。住屋烟囱高，工坊的烟囱短。出门找另一扇亮着的窗。\"}','{\"text\":\"工坊的织布机旁有白染料。蓝底，白色斜纹，挂回地表井灯旁。下次大雪，巡线的人就认得这口井了。\"}'],resolved:1b,title:\"交班簿 · 雾蓝布旗\"}"
+    },
+    "04-shop": {
+      "x": 706.4963394224682,
+      "y": -49.0,
+      "z": 39.425365773098704,
+      "health": 20.0,
+      "screen": "木桶",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "4": "blue_banner x1",
+        "5": "light_blue_dye x1",
+        "7": "written_book x1",
+        "8": "white_dye x1",
+        "9": "white_dye x1",
+        "18": "shears x1",
+        "19": "light_blue_dye x1",
+        "21": "white_dye x1",
+        "24": "white_dye x1",
+        "54": "rotten_flesh x2",
+        "61": "written_book x1",
+        "62": "blue_banner x1"
+      },
+      "held_nbt": "{author:\"岩台灯务所\",pages:['{\"text\":\"早班把最后两面蓝旗留在窗边的桶里了。住屋烟囱高，工坊的烟囱短。出门找另一扇亮着的窗。\"}','{\"text\":\"工坊的织布机旁有白染料。蓝底，白色斜纹，挂回地表井灯旁。下次大雪，巡线的人就认得这口井了。\"}'],resolved:1b,title:\"交班簿 · 雾蓝布旗\"}"
+    },
+    "05-loom": {
+      "x": 706.5000231046112,
+      "y": -49.0,
+      "z": 38.436876376974496,
+      "health": 20.0,
+      "screen": "织布机",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "31": "rotten_flesh x2",
+        "37": "white_dye x1",
+        "38": "written_book x1",
+        "39": "blue_banner x1"
+      },
+      "held_nbt": "{author:\"岩台灯务所\",pages:['{\"text\":\"早班把最后两面蓝旗留在窗边的桶里了。住屋烟囱高，工坊的烟囱短。出门找另一扇亮着的窗。\"}','{\"text\":\"工坊的织布机旁有白染料。蓝底，白色斜纹，挂回地表井灯旁。下次大雪，巡线的人就认得这口井了。\"}'],resolved:1b,title:\"交班簿 · 雾蓝布旗\"}"
+    },
+    "06-pattern": {
+      "x": 706.5000231046112,
+      "y": -49.0,
+      "z": 38.436876376974496,
+      "health": 20.0,
+      "screen": "织布机",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "0": "blue_banner x1",
+        "1": "white_dye x1",
+        "3": "blue_banner x1",
+        "31": "rotten_flesh x2",
+        "38": "written_book x1"
+      },
+      "held_nbt": "{author:\"岩台灯务所\",pages:['{\"text\":\"早班把最后两面蓝旗留在窗边的桶里了。住屋烟囱高，工坊的烟囱短。出门找另一扇亮着的窗。\"}','{\"text\":\"工坊的织布机旁有白染料。蓝底，白色斜纹，挂回地表井灯旁。下次大雪，巡线的人就认得这口井了。\"}'],resolved:1b,title:\"交班簿 · 雾蓝布旗\"}"
+    },
+    "07-banner": {
+      "x": 706.5000231046112,
+      "y": -49.0,
+      "z": 38.436876376974496,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "36": "rotten_flesh x2",
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "08-street": {
+      "x": 717.499962544079,
+      "y": -48.0,
+      "z": 55.459928316585724,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "36": "rotten_flesh x2",
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "11-foot": {
+      "x": 717.5000085826825,
+      "y": -49.0,
+      "z": 41.51736842308163,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "36": "rotten_flesh x2",
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "12-up": {
+      "x": 716.5019986580163,
+      "y": 84.0,
+      "z": 41.49467234730889,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "36": "rotten_flesh x2",
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "13-return": {
+      "x": 716.4999739004523,
+      "y": 83.0,
+      "z": 37.501902444454956,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "36": "rotten_flesh x2",
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    }
+  },
   "second_seed": -92345,
   "second_site": [
     717,
@@ -725,5 +927,92 @@
     "failures": 0,
     "errors": 0,
     "skipped": 0
+  },
+  "replay_flag_readback": [
+    "[16:04:18] [Server thread/INFO]: 1579, 67, 1352 has the following block data: {x: 1579, y: 67, z: 1352, id: \"minecraft:banner\", Patterns: [{Pattern: \"drs\", Color: 0}]}",
+    "[16:04:27] [Server thread/INFO]: 1579, 67, 1352 has the following block data: {x: 1579, y: 67, z: 1352, id: \"minecraft:banner\", Patterns: [{Pattern: \"drs\", Color: 0}]}"
+  ],
+  "first_attempt_after_return": "On a second surface excursion a creeper killed the character. Full HP and crafted banner were already verified at spawn.",
+  "second_seed_site": {
+    "anchor": [
+      43,
+      3
+    ],
+    "houses": [
+      {
+        "kind": "gothic_residence",
+        "origin": [
+          716,
+          -49,
+          62
+        ],
+        "approach": [
+          717,
+          -49,
+          55
+        ],
+        "door": [
+          715,
+          -48,
+          55
+        ],
+        "front": "east"
+      },
+      {
+        "kind": "lantern_workshop",
+        "origin": [
+          702,
+          -50,
+          34
+        ],
+        "approach": [
+          705,
+          -50,
+          45
+        ],
+        "door": [
+          705,
+          -49,
+          43
+        ],
+        "front": "south"
+      }
+    ],
+    "foot": [
+      717,
+      -49,
+      41
+    ],
+    "top": [
+      717,
+      84,
+      41
+    ],
+    "bad_rungs": []
+  },
+  "samples": {
+    "current": {
+      "sites": 10,
+      "counts": {
+        "1": 2,
+        "2": 7,
+        "3": 1
+      },
+      "continuous_surface_shafts": 9
+    },
+    "second": {
+      "sites": 7,
+      "counts": {
+        "1": 3,
+        "2": 4,
+        "3": 0
+      },
+      "continuous_surface_shafts": 2
+    }
+  },
+  "footage_seconds": {
+    "current": 217.333333,
+    "replay": 183.416667,
+    "freshB": 153.333333
   }
 }
