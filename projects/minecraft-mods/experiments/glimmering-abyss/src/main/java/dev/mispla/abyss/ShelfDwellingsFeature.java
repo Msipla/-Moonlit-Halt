@@ -650,13 +650,15 @@ public final class ShelfDwellingsFeature extends Feature<DefaultFeatureConfig> {
             return plan.stream().anyMatch(p -> p.box.contains(pos) || p.box.contains(pos.up()));
         }
 
-        // A worked stone tread also removes the replaceable stone target used by dripstone pools.
+        // Mark only the narrow tread. Neighbor-chunk decoration can still run after this feature.
         void pave(List<BlockPos> path) {
             for (BlockPos feet : path) {
                 var floor = feet.down();
+                var state = world.getBlockState(floor);
                 if (emptyChunks(floor.getX(), floor.getZ(), floor.getX(), floor.getZ())
-                        && world.getBlockState(floor).isIn(net.minecraft.registry.tag.BlockTags.BASE_STONE_OVERWORLD)) {
-                    world.setBlockState(floor, Blocks.POLISHED_DEEPSLATE.getDefaultState(), WRITE_FLAGS);
+                        && (state.isIn(net.minecraft.registry.tag.BlockTags.BASE_STONE_OVERWORLD)
+                        || state.isOf(Blocks.DRIPSTONE_BLOCK) || state.isOf(Blocks.CALCITE))) {
+                    world.setBlockState(floor, GlimmeringAbyss.LAMP_PAVING.getDefaultState(), WRITE_FLAGS);
                 }
             }
         }

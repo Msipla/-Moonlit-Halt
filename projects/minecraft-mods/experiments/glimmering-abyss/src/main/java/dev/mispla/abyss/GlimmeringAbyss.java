@@ -43,6 +43,8 @@ public final class GlimmeringAbyss implements ModInitializer {
     public static final Block DARK = new Block(AbstractBlock.Settings.copy(Blocks.DEEPSLATE).luminance(s -> 0));
     public static final Block GLIMMER = new Block(AbstractBlock.Settings.copy(Blocks.DEEPSLATE).luminance(s -> 5));
     public static final Block REFERENCE = new Block(AbstractBlock.Settings.copy(Blocks.DEEPSLATE).luminance(s -> 15));
+    public static final Block LAMP_PAVING = new Block(AbstractBlock.Settings.copy(Blocks.POLISHED_DEEPSLATE)
+            .dropsLike(Blocks.POLISHED_DEEPSLATE));
     public static final Block WARM_WINDOW = new Block(AbstractBlock.Settings.copy(Blocks.DEEPSLATE).luminance(state -> 12));
     private static String mode = "glimmer";
     private static final java.util.Map<BlockPos,BlockState> lampBackup=new java.util.HashMap<>();
@@ -68,6 +70,7 @@ public final class GlimmeringAbyss implements ModInitializer {
         Registry.register(Registries.FEATURE, id("shelf_dwellings"), new ShelfDwellingsFeature());
         OverworldLandscape.initialize();
         Phase7Audit.initialize();
+        Registry.register(Registries.BLOCK, id("lamp_paving"), LAMP_PAVING);
         Registry.register(Registries.BLOCK, id("warm_window"), WARM_WINDOW);
         Registry.register(Registries.BLOCK, id("dark_marker"), DARK);
         Registry.register(Registries.BLOCK, id("glimmerstone"), GLIMMER);
