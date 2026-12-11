@@ -5,6 +5,7 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.LadderBlock;
 import net.minecraft.block.TrapdoorBlock;
+import net.minecraft.block.ConnectingBlock;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -58,6 +59,44 @@ final class LampStation {
         world.setBlockState(post.up(), Blocks.STRIPPED_DARK_OAK_LOG.getDefaultState(), FLAGS);
         world.setBlockState(post.up(2), GlimmeringAbyss.WARM_WINDOW.getDefaultState(), FLAGS);
         world.setBlockState(post.up(3), Blocks.DEEPSLATE_TILE_SLAB.getDefaultState(), FLAGS);
+        placeSurveyLanding(world, foot, top, backing);
+        return true;
+    }
+
+    // A small cantilever shares the existing post. Its rung and the fall line stay clear.
+    private static void placeSurveyLanding(StructureWorldAccess world, BlockPos foot, BlockPos top, Direction backing) {
+        for (int y = foot.getY() + 16; y < Math.min(10, top.getY() - 4); y += 16) {
+            BlockPos rung = foot.withY(y);
+            for (Direction side : new Direction[]{backing.rotateYClockwise(), backing.rotateYCounterclockwise()}) {
+                if (!landingFits(world, rung, side, backing)) continue;
+                for (int row = 1; row <= 2; row++) {
+                    for (int col = -1; col <= 1; col++) {
+                        var tile = rung.offset(side, row).offset(backing, col);
+                        world.setBlockState(tile.down(), Blocks.DARK_OAK_PLANKS.getDefaultState(), FLAGS);
+                        if (row == 2 || col != 0) {
+                            var rail = Blocks.IRON_BARS.getDefaultState();
+                            if (row == 2 && col < 1) rail = rail.with(ConnectingBlock.FACING_PROPERTIES.get(backing), true);
+                            if (row == 2 && col > -1) rail = rail.with(ConnectingBlock.FACING_PROPERTIES.get(backing.getOpposite()), true);
+                            if (col != 0) rail = rail.with(ConnectingBlock.FACING_PROPERTIES.get(row == 1 ? side : side.getOpposite()), true);
+                            world.setBlockState(tile, rail, FLAGS);
+                        }
+                    }
+                }
+                if (Boolean.getBoolean("abyss.shelf.audit"))
+                    System.out.printf("ABYSS_SURVEY_LANDING rung=%s deck=%s%n", rung.toShortString(), rung.offset(side).toShortString());
+                return;
+            }
+        }
+    }
+
+    private static boolean landingFits(StructureWorldAccess world, BlockPos rung, Direction side, Direction backing) {
+        for (int row = 1; row <= 2; row++) {
+            for (int col = -1; col <= 1; col++) {
+                BlockPos tile = rung.offset(side, row).offset(backing, col);
+                if (!world.getBlockState(tile.down()).isAir() || !world.getBlockState(tile).isAir()
+                        || !world.getBlockState(tile.up()).isAir()) return false;
+            }
+        }
         return true;
     }
 

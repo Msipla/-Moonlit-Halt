@@ -65,6 +65,7 @@ public final class GlimmeringAbyss implements ModInitializer {
     @Override public void onInitialize() {
         SceneSafety.initialize();
         Journey.initialize();
+        LampSurvey.initialize();
         CreativeDebug.initialize();
         Registry.register(Registries.BIOME_SOURCE, id("natural_abyss"), NaturalAbyssBiomeSource.CODEC);
         Registry.register(Registries.FEATURE, id("shelf_dwellings"), new ShelfDwellingsFeature());
