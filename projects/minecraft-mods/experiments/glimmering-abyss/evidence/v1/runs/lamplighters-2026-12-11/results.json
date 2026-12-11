@@ -1,0 +1,729 @@
+{
+  "source": "ec9f9ffb414cc16f344fd684a6ced220e4c82245",
+  "game": "Minecraft Java 1.20.1, Java 17, Fabric Loader 0.17.2, Linux software renderer, Hard Survival",
+  "preset": "glimmeringabyss:lamp_stations",
+  "install_zip": {
+    "filename": "Glimmering-Abyss-Lamplighters-Playable.zip",
+    "size": 18410006,
+    "sha256": "5272e220b3edc6eac2aa1b2e7a19f6a23303e8be3cf85038caf131f30b444dd6"
+  },
+  "mod": {
+    "filename": "glimmering-abyss-1.0.0-preview.4+lamplighters.2.jar",
+    "size": 5120036,
+    "sha256": "7a1de8cfb98904fef7464bb874c1c0f1f862ae0fdaab75a9e3005a6c61450215"
+  },
+  "fabric_api": {
+    "filename": "fabric-api-0.85.0+1.20.1.jar",
+    "size": 1977969,
+    "sha256": "2bef720e68c14b6e8ae23852236ec28c4c8fede76c0ac33e5e4a34268aff3146"
+  },
+  "seed": 74102002,
+  "spawn": [
+    1577,
+    63,
+    1373
+  ],
+  "shaft": [
+    [
+      1580,
+      66,
+      1353
+    ],
+    [
+      1580,
+      -51,
+      1353
+    ]
+  ],
+  "rungs": 117,
+  "missing_rungs": [],
+  "houses": [
+    {
+      "kind": "gothic_residence",
+      "origin": [
+        1584,
+        -50,
+        1352
+      ],
+      "approach": [
+        1583,
+        -50,
+        1359
+      ],
+      "door": [
+        1585,
+        -49,
+        1359
+      ],
+      "front": "west"
+    },
+    {
+      "kind": "lantern_workshop",
+      "origin": [
+        1570,
+        -51,
+        1358
+      ],
+      "approach": [
+        1573,
+        -51,
+        1369
+      ],
+      "door": [
+        1573,
+        -50,
+        1367
+      ],
+      "front": "south"
+    },
+    {
+      "kind": "garden_residence",
+      "origin": [
+        1596,
+        -51,
+        1348
+      ],
+      "approach": [
+        1589,
+        -51,
+        1349
+      ],
+      "door": [
+        1589,
+        -50,
+        1347
+      ],
+      "front": "south"
+    }
+  ],
+  "first_play": {
+    "00-start": {
+      "x": 1577.5,
+      "y": 63.0,
+      "z": 1373.5,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {}
+    },
+    "01-down": {
+      "x": 1580.500001105888,
+      "y": -51.0,
+      "z": 1353.487500011921,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {}
+    },
+    "02-house": {
+      "x": 1586.5222796966077,
+      "y": -49.0,
+      "z": 1358.4873143980342,
+      "health": 20.0,
+      "screen": "木桶",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "3": "torch x2",
+        "4": "blue_banner x1",
+        "5": "torch x2",
+        "12": "torch x1",
+        "14": "bread x1",
+        "15": "written_book x1",
+        "18": "blue_banner x1",
+        "23": "bread x1",
+        "24": "torch x1",
+        "26": "bread x2"
+      }
+    },
+    "03-book": {
+      "x": 1583.5478301942167,
+      "y": -49.0,
+      "z": 1359.502068467425,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{author:\"岩台灯务所\",pages:['{\"text\":\"早班把最后两面蓝旗留在窗边的桶里了。住屋烟囱高，工坊的烟囱短。出门找另一扇亮着的窗。\"}','{\"text\":\"工坊的织布机旁有白染料。蓝底，白色斜纹，挂回地表井灯旁。下次大雪，巡线的人就认得这口井了。\"}'],resolved:1b,title:\"交班簿 · 雾蓝布旗\"}"
+    },
+    "04-shop": {
+      "x": 1574.4978624903692,
+      "y": -50.0,
+      "z": 1363.433309701526,
+      "health": 20.0,
+      "screen": "木桶",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "0": "light_blue_dye x1",
+        "3": "white_dye x1",
+        "4": "white_dye x1",
+        "12": "light_blue_dye x1",
+        "16": "shears x1",
+        "18": "white_dye x2",
+        "19": "written_book x1",
+        "22": "blue_banner x1",
+        "61": "written_book x1",
+        "62": "blue_banner x1"
+      },
+      "held_nbt": "{author:\"岩台灯务所\",pages:['{\"text\":\"早班把最后两面蓝旗留在窗边的桶里了。住屋烟囱高，工坊的烟囱短。出门找另一扇亮着的窗。\"}','{\"text\":\"工坊的织布机旁有白染料。蓝底，白色斜纹，挂回地表井灯旁。下次大雪，巡线的人就认得这口井了。\"}'],resolved:1b,title:\"交班簿 · 雾蓝布旗\"}"
+    },
+    "05-loom": {
+      "x": 1574.4991050768308,
+      "y": -50.0,
+      "z": 1362.3162249436916,
+      "health": 20.0,
+      "screen": "织布机",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "37": "white_dye x1",
+        "38": "written_book x1",
+        "39": "blue_banner x1"
+      },
+      "held_nbt": "{author:\"岩台灯务所\",pages:['{\"text\":\"早班把最后两面蓝旗留在窗边的桶里了。住屋烟囱高，工坊的烟囱短。出门找另一扇亮着的窗。\"}','{\"text\":\"工坊的织布机旁有白染料。蓝底，白色斜纹，挂回地表井灯旁。下次大雪，巡线的人就认得这口井了。\"}'],resolved:1b,title:\"交班簿 · 雾蓝布旗\"}"
+    },
+    "06-pattern": {
+      "x": 1574.4991050768308,
+      "y": -50.0,
+      "z": 1362.3162249436916,
+      "health": 20.0,
+      "screen": "织布机",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "0": "blue_banner x1",
+        "1": "white_dye x1",
+        "3": "blue_banner x1",
+        "38": "written_book x1"
+      },
+      "held_nbt": "{author:\"岩台灯务所\",pages:['{\"text\":\"早班把最后两面蓝旗留在窗边的桶里了。住屋烟囱高，工坊的烟囱短。出门找另一扇亮着的窗。\"}','{\"text\":\"工坊的织布机旁有白染料。蓝底，白色斜纹，挂回地表井灯旁。下次大雪，巡线的人就认得这口井了。\"}'],resolved:1b,title:\"交班簿 · 雾蓝布旗\"}"
+    },
+    "07-banner": {
+      "x": 1574.4991050768308,
+      "y": -50.0,
+      "z": 1362.3162249436916,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "08-street": {
+      "x": 1583.4723134498543,
+      "y": -49.0,
+      "z": 1359.5194538161916,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "09-bunk": {
+      "x": 1592.5000078278144,
+      "y": -50.0,
+      "z": 1341.3946390548163,
+      "health": 20.0,
+      "screen": "木桶",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "61": "written_book x1",
+        "62": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "09-inspect": {
+      "x": 1592.5000078278144,
+      "y": -50.0,
+      "z": 1341.3946390548163,
+      "health": 20.0,
+      "screen": "木桶",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "61": "written_book x1",
+        "62": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "09-supplies": {
+      "x": 1594.5275874506021,
+      "y": -50.0,
+      "z": 1340.4476578287627,
+      "health": 20.0,
+      "screen": "木桶",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "0": "baked_potato x1",
+        "2": "baked_potato x1",
+        "5": "baked_potato x1",
+        "11": "baked_potato x1",
+        "12": "map x1",
+        "16": "baked_potato x1",
+        "20": "written_book x1",
+        "23": "mushroom_stew x1",
+        "61": "written_book x1",
+        "62": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "10-map": {
+      "x": 1583.5000544362415,
+      "y": -49.0,
+      "z": 1359.4599283165862,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "42": "map x1",
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "11-foot": {
+      "x": 1580.5000677891346,
+      "y": -51.0,
+      "z": 1353.6116670590432,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "42": "map x1",
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "12-up": {
+      "x": 1580.500028327476,
+      "y": 66.0,
+      "z": 1354.850576800811,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "42": "map x1",
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "13-return": {
+      "x": 1577.3850472090896,
+      "y": 63.0,
+      "z": 1373.488499212304,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "42": "map x1",
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "14-hang": {
+      "x": 1579.5128780952855,
+      "y": 66.0,
+      "z": 1354.8276761820432,
+      "health": 17.5,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "42": "map x1",
+        "43": "written_book x1"
+      }
+    }
+  },
+  "fresh_package_replay": {
+    "00-start": {
+      "x": 1577.5,
+      "y": 63.0,
+      "z": 1373.5,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {}
+    },
+    "01-down": {
+      "x": 1580.4999990684228,
+      "y": -51.0,
+      "z": 1353.487500011921,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {}
+    },
+    "02-house": {
+      "x": 1586.5451447343191,
+      "y": -49.0,
+      "z": 1358.4318335802266,
+      "health": 20.0,
+      "screen": "木桶",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "3": "torch x2",
+        "4": "blue_banner x1",
+        "5": "torch x2",
+        "12": "torch x1",
+        "14": "bread x1",
+        "15": "written_book x1",
+        "18": "blue_banner x1",
+        "23": "bread x1",
+        "24": "torch x1",
+        "26": "bread x2"
+      }
+    },
+    "03-book": {
+      "x": 1583.3867897869177,
+      "y": -49.0,
+      "z": 1359.5009231481838,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{author:\"岩台灯务所\",pages:['{\"text\":\"早班把最后两面蓝旗留在窗边的桶里了。住屋烟囱高，工坊的烟囱短。出门找另一扇亮着的窗。\"}','{\"text\":\"工坊的织布机旁有白染料。蓝底，白色斜纹，挂回地表井灯旁。下次大雪，巡线的人就认得这口井了。\"}'],resolved:1b,title:\"交班簿 · 雾蓝布旗\"}"
+    },
+    "04-shop": {
+      "x": 1574.4972939448896,
+      "y": -50.0,
+      "z": 1363.375783579044,
+      "health": 20.0,
+      "screen": "木桶",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "0": "light_blue_dye x1",
+        "3": "white_dye x1",
+        "4": "white_dye x1",
+        "12": "light_blue_dye x1",
+        "16": "shears x1",
+        "18": "white_dye x2",
+        "19": "written_book x1",
+        "22": "blue_banner x1",
+        "61": "written_book x1",
+        "62": "blue_banner x1"
+      },
+      "held_nbt": "{author:\"岩台灯务所\",pages:['{\"text\":\"早班把最后两面蓝旗留在窗边的桶里了。住屋烟囱高，工坊的烟囱短。出门找另一扇亮着的窗。\"}','{\"text\":\"工坊的织布机旁有白染料。蓝底，白色斜纹，挂回地表井灯旁。下次大雪，巡线的人就认得这口井了。\"}'],resolved:1b,title:\"交班簿 · 雾蓝布旗\"}"
+    },
+    "05-loom": {
+      "x": 1574.504665691431,
+      "y": -50.0,
+      "z": 1362.2667499435263,
+      "health": 20.0,
+      "screen": "织布机",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "37": "white_dye x1",
+        "38": "written_book x1",
+        "39": "blue_banner x1"
+      },
+      "held_nbt": "{author:\"岩台灯务所\",pages:['{\"text\":\"早班把最后两面蓝旗留在窗边的桶里了。住屋烟囱高，工坊的烟囱短。出门找另一扇亮着的窗。\"}','{\"text\":\"工坊的织布机旁有白染料。蓝底，白色斜纹，挂回地表井灯旁。下次大雪，巡线的人就认得这口井了。\"}'],resolved:1b,title:\"交班簿 · 雾蓝布旗\"}"
+    },
+    "06-pattern": {
+      "x": 1574.504665691431,
+      "y": -50.0,
+      "z": 1362.2667499435263,
+      "health": 20.0,
+      "screen": "织布机",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "0": "blue_banner x1",
+        "1": "white_dye x1",
+        "3": "blue_banner x1",
+        "38": "written_book x1"
+      },
+      "held_nbt": "{author:\"岩台灯务所\",pages:['{\"text\":\"早班把最后两面蓝旗留在窗边的桶里了。住屋烟囱高，工坊的烟囱短。出门找另一扇亮着的窗。\"}','{\"text\":\"工坊的织布机旁有白染料。蓝底，白色斜纹，挂回地表井灯旁。下次大雪，巡线的人就认得这口井了。\"}'],resolved:1b,title:\"交班簿 · 雾蓝布旗\"}"
+    },
+    "07-banner": {
+      "x": 1574.504665691431,
+      "y": -50.0,
+      "z": 1362.2667499435263,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "08-street": {
+      "x": 1583.4810716814331,
+      "y": -49.0,
+      "z": 1359.5169188880307,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "09-bunk": {
+      "x": 1594.5431028125213,
+      "y": -50.0,
+      "z": 1340.4467695942635,
+      "health": 20.0,
+      "screen": "木桶",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "0": "baked_potato x1",
+        "2": "baked_potato x1",
+        "5": "baked_potato x1",
+        "11": "baked_potato x1",
+        "12": "map x1",
+        "16": "baked_potato x1",
+        "20": "written_book x1",
+        "23": "mushroom_stew x1",
+        "61": "written_book x1",
+        "62": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "10-map": {
+      "x": 1583.500048147058,
+      "y": -49.0,
+      "z": 1359.4599283165862,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "42": "map x1",
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "11-foot": {
+      "x": 1580.5002300676083,
+      "y": -51.0,
+      "z": 1353.487500011921,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "42": "map x1",
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "12-up": {
+      "x": 1580.5001004078792,
+      "y": 66.0,
+      "z": 1354.6350017263512,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "42": "map x1",
+        "43": "written_book x1",
+        "44": "blue_banner x1"
+      },
+      "held_nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"drs\"}],id:\"minecraft:banner\"}}"
+    },
+    "13-hang": {
+      "x": 1579.4950632292698,
+      "y": 66.0,
+      "z": 1352.300000011921,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "42": "map x1",
+        "43": "written_book x1"
+      }
+    },
+    "14-return": {
+      "x": 1577.300000011921,
+      "y": 63.0,
+      "z": 1373.5127076517872,
+      "health": 20.0,
+      "screen": "world",
+      "error": "",
+      "creative": false,
+      "flying": false,
+      "slots": {
+        "42": "map x1",
+        "43": "written_book x1"
+      }
+    }
+  },
+  "second_seed_play": {},
+  "second_seed": -92345,
+  "second_site": [
+    717,
+    84,
+    41
+  ],
+  "road_before_after": {
+    "origin": "702,-50,34",
+    "steps": 22,
+    "route_identical": true,
+    "old_blocked": [
+      [
+        712,
+        -49,
+        47,
+        "dripstone_block",
+        "dripstone_block"
+      ],
+      [
+        711,
+        -49,
+        47,
+        "dripstone_block",
+        "dripstone_block"
+      ],
+      [
+        710,
+        -49,
+        47,
+        "dripstone_block",
+        "dripstone_block"
+      ],
+      [
+        709,
+        -49,
+        47,
+        "dripstone_block",
+        "dripstone_block"
+      ],
+      [
+        708,
+        -49,
+        47,
+        "dripstone_block",
+        "dripstone_block"
+      ],
+      [
+        707,
+        -50,
+        47,
+        "dripstone_block",
+        "dripstone_block"
+      ],
+      [
+        706,
+        -50,
+        47,
+        "dripstone_block",
+        "dripstone_block"
+      ],
+      [
+        705,
+        -50,
+        47,
+        "dripstone_block",
+        "dripstone_block"
+      ],
+      [
+        705,
+        -50,
+        46,
+        "dripstone_block",
+        "dripstone_block"
+      ],
+      [
+        705,
+        -50,
+        45,
+        "cobbled_deepslate_stairs",
+        "dripstone_block"
+      ]
+    ],
+    "new_blocked": []
+  },
+  "old_asset_entries_identical": 29,
+  "upgrade": {
+    "old": "lamplighters.1",
+    "new": "lamplighters.2",
+    "before": {
+      "cells": 3240,
+      "digest": "64bbbdb74bab50023a836810761c11304702ae58fca1a315240dcd5c57ea1386",
+      "marker": "gold_block"
+    },
+    "after": {
+      "cells": 3240,
+      "digest": "64bbbdb74bab50023a836810761c11304702ae58fca1a315240dcd5c57ea1386",
+      "marker": "gold_block"
+    }
+  },
+  "gradle_tests": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}
