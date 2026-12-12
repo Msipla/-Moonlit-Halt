@@ -1,0 +1,286 @@
+{
+  "source": "8193112c8efda835ff8271009a4dcb9b2574f9de",
+  "version": "1.0.0-preview.4+lamp-circuit.2",
+  "environment": "Java 17 / Minecraft 1.20.1 Fabric 0.17.2 / Linux llvmpipe / local dedicated server / Hard survival / automated client controls",
+  "install": {
+    "file": "Glimmering-Abyss-Lamp-Circuit-Playable.zip",
+    "bytes": 28634739,
+    "sha256": "c873790a892635d612f0ef51bbe2f4db4cb644269129a1f49b4c9536eeafbe45"
+  },
+  "jar": {
+    "file": "glimmering-abyss-1.0.0-preview.4+lamp-circuit.2.jar",
+    "bytes": 5130002,
+    "sha256": "eddd2340d1aff8c0e08e1b0c87a66edb79e9ee5cc86e9e139952d262fbcbe1b6"
+  },
+  "tests": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "route": {
+    "seed": 74102002,
+    "legs": {
+      "ab": {
+        "start": [
+          1580,
+          -51,
+          1353
+        ],
+        "end": [
+          1597,
+          -50,
+          1410
+        ],
+        "steps": 214,
+        "y_range": [
+          -53,
+          -45
+        ],
+        "chunks": 13
+      },
+      "bc": {
+        "start": [
+          1597,
+          -50,
+          1410
+        ],
+        "end": [
+          1531,
+          -51,
+          1467
+        ],
+        "steps": 195,
+        "y_range": [
+          -52,
+          -45
+        ],
+        "chunks": 14
+      },
+      "ca": {
+        "start": [
+          1531,
+          -51,
+          1467
+        ],
+        "end": [
+          1580,
+          -51,
+          1353
+        ],
+        "steps": 163,
+        "y_range": [
+          -54,
+          -51
+        ],
+        "chunks": 11
+      }
+    },
+    "events": {
+      "00-start": {
+        "x": 1577.5,
+        "y": 63.0,
+        "z": 1373.5,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {}
+      },
+      "02-down": {
+        "x": 1580.4997311151128,
+        "y": -51.0,
+        "z": 1353.487500011921,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {}
+      },
+      "05-enrol": {
+        "x": 1580.5024447259243,
+        "y": -51.0,
+        "z": 1354.413932411438,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {
+          "44": "written_book x1"
+        }
+      },
+      "07-gauge": {
+        "x": 1580.5009414272831,
+        "y": -51.0,
+        "z": 1353.487500011921,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {
+          "44": "written_book x1"
+        }
+      },
+      "08-second": {
+        "x": 1597.4999626674442,
+        "y": -50.0,
+        "z": 1410.5026819667685,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {
+          "44": "written_book x1"
+        }
+      },
+      "11-dawn": {
+        "x": 1589.5,
+        "y": -49.0,
+        "z": 1404.5,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {
+          "44": "written_book x1"
+        }
+      },
+      "14-clock": {
+        "x": 1597.4999574162753,
+        "y": -50.0,
+        "z": 1410.512499988079,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {
+          "36": "clock x1",
+          "44": "written_book x1"
+        }
+      },
+      "16-third": {
+        "x": 1531.5359131469215,
+        "y": -51.0,
+        "z": 1467.5355010092705,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {
+          "36": "clock x1",
+          "44": "written_book x1"
+        }
+      },
+      "18-home": {
+        "x": 1580.5407187482315,
+        "y": -51.0,
+        "z": 1353.500255425184,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {
+          "36": "clock x1",
+          "37": "compass x1",
+          "44": "written_book x1"
+        }
+      },
+      "19-repeat": {
+        "x": 1580.5407187482315,
+        "y": -51.0,
+        "z": 1353.500255425184,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {
+          "36": "clock x1",
+          "37": "compass x1",
+          "44": "written_book x1"
+        }
+      },
+      "21-needle": {
+        "x": 1580.5407187482315,
+        "y": -51.0,
+        "z": 1353.500255425184,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {
+          "36": "clock x1",
+          "37": "compass x1",
+          "44": "written_book x1"
+        }
+      },
+      "22-clock": {
+        "x": 1580.5407187482315,
+        "y": -51.0,
+        "z": 1353.500255425184,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {
+          "36": "clock x1",
+          "37": "compass x1",
+          "44": "written_book x1"
+        }
+      }
+    },
+    "server_day_before_after": [
+      0,
+      1
+    ],
+    "saved_inventory": {
+      "stations": 3,
+      "gauge": 16,
+      "home": [
+        1580,
+        -51,
+        1353
+      ],
+      "compass": 1,
+      "clock": 1,
+      "file": "saved-inventory.snbt"
+    },
+    "video_seconds": 312.5
+  },
+  "new_world": {
+    "seed": -92345,
+    "shaft": [
+      717,
+      84,
+      41
+    ],
+    "foot": [
+      717,
+      -49,
+      41
+    ],
+    "deck": [
+      716,
+      -33,
+      41
+    ],
+    "events": {
+      "d0": {
+        "x": 716.5,
+        "y": 83.0,
+        "z": 37.5,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {}
+      },
+      "d1": {
+        "x": 716.5,
+        "y": 84.0,
+        "z": 41.65099651558643,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {}
+      },
+      "d2": {
+        "x": 717.6367827999153,
+        "y": -49.0,
+        "z": 41.48750001192093,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {}
+      },
+      "d3": {
+        "x": 716.6605047514216,
+        "y": -33.0,
+        "z": 41.48750001192093,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {}
+      },
+      "d4": {
+        "x": 717.9372033256155,
+        "y": -49.0,
+        "z": 41.49581472938023,
+        "health": 20.0,
+        "screen": "world",
+        "slots": {}
+      }
+    },
+    "video_seconds": 64.67
+  }
+}
