@@ -10,6 +10,7 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtHelper;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.nbt.NbtString;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
@@ -69,6 +70,9 @@ final class LampSurvey {
         boolean ready = visits.size() >= 3 && data.getInt("Rise") >= 16;
         boolean reward = ready && !data.getBoolean("Returned") && rise == 0 && home.equals(foot);
         if (reward) data.putBoolean("Returned", true);
+        boolean dawn = rise >= 16 && data.contains("NightStation") && data.getLong("NightStation") == foot.asLong()
+                && !data.getBoolean("ClockIssued");
+        if (dawn) data.putBoolean("ClockIssued", true);
         BlockPos next = ready && !data.getBoolean("Returned") ? home : nearest(server, foot, visits);
         String lead = next == null ? "附近尚无可辨认的新井灯。可以循地表井标继续走，在另一处井底直接盖印。"
                 : bearing(foot, next) + "约 " + Math.round(Math.sqrt(horizontalDistance(foot, next)))
@@ -88,10 +92,45 @@ final class LampSurvey {
             compass.setCustomName(Text.literal("回灯针 · 首站"));
             player.getInventory().offerOrDrop(compass);
         }
-        String notice = reward ? "巡回已交班。回灯针指向你的首站。" : "已记 " + visits.size() + " 站 · 最高测点 +"
+        if (dawn) {
+            var clock = new ItemStack(Items.CLOCK);
+            clock.setCustomName(Text.literal("夜班怀表"));
+            player.getInventory().offerOrDrop(clock);
+        }
+        String notice = dawn ? "晨班收到。深处不见天光，怀表仍能辨认晨昏。" : reward ? "巡回已交班。回灯针指向你的首站。" : "已记 " + visits.size() + " 站 · 最高测点 +"
                 + data.getInt("Rise") + " 格。翻开路簿查看线索。";
         player.sendMessage(Text.literal(notice), true);
         return ActionResult.CONSUME;
+    }
+
+    static void recordNight(ServerPlayerEntity player, BlockPos bed) {
+        var world = player.getServerWorld();
+        if (world.getRegistryKey() != World.OVERWORLD || !(world.getChunkManager().getChunkGenerator().getBiomeSource()
+                instanceof NaturalAbyssBiomeSource source) || !source.lampStations()) return;
+        for (Hand hand : Hand.values()) {
+            ItemStack book = player.getStackInHand(hand);
+            NbtCompound data = book.getSubNbt(KEY);
+            if (!book.isOf(Items.WRITTEN_BOOK) || data == null || data.contains("NightStation")) continue;
+            long[] stations = data.getLongArray("Stations");
+            // Include home in the comparison to avoid crediting a neighbouring station.
+            long shortest = 40L * 40 + 1;
+            int index = -1;
+            for (int i = 0; i < stations.length; i++) {
+                BlockPos station = BlockPos.fromLong(stations[i]);
+                long distance = horizontalDistance(bed, station);
+                if (Math.abs(station.getY() - bed.getY()) <= 12 && distance < shortest) {
+                    index = i;
+                    shortest = distance;
+                }
+            }
+            if (index <= 0) continue;
+            data.putLong("NightStation", stations[index]);
+            data.putLong("Bed", bed.asLong());
+            data.putLong("Morning", world.getTimeOfDay() / 24000);
+            writeBook(book, java.util.Arrays.stream(stations).boxed().toList(), data, data.getString("Lead"));
+            player.sendMessage(Text.literal("天已亮。到本站井底上方第二盏灯交接晨班。"), false);
+            break;
+        }
     }
 
     private static boolean backlit(World w, BlockPos pos) {
@@ -103,6 +142,8 @@ final class LampSurvey {
 
     private static BlockPos litRung(World w, BlockPos pos) {
         if (backlit(w, pos)) return pos;
+        // The crosshair often touches the rung above a backing light.
+        if (w.getBlockState(pos).isOf(Blocks.LADDER) && backlit(w, pos.down())) return pos.down();
         if (w.getBlockState(pos).isOf(GlimmeringAbyss.WARM_WINDOW))
             for (Direction dir : Direction.Type.HORIZONTAL) {
                 var beside = pos.offset(dir);
@@ -160,9 +201,21 @@ final class LampSurvey {
         tag.putString("title", "岩台巡灯路簿");
         tag.putString("author", "岩台灯务所");
         tag.putBoolean("resolved", true);
+        tag.putInt("generation", 2);
         var pages = new NbtList();
+        data.putString("Lead", lead);
+        if (data.contains("NightStation") && !data.getBoolean("ClockIssued")) {
+            page(pages, "晨班交接\n\n回到 " + coords(BlockPos.fromLong(data.getLong("NightStation")))
+                    + " 的井梯，向上攀十六格或更高。持簿轻碰梯背暖灯，领取报时的怀表。\n\n下一页是原巡线方向。");
+        }
         page(pages, "巡灯手记　·　下一程\n\n" + lead + "\n\n已记 " + visits.size() + " 站　测深 +" + data.getInt("Rise") + " 格");
         page(pages, "交班约定\n\n持本簿碰各站井底的暖灯或灯前梯级。任一已记井上攀至第二盏灯，持簿测深。\n\n集齐三处井印和一次测深，回首站领回灯针。此后仍可续记，最多三十二站。");
+        if (!data.contains("NightStation")) {
+            page(pages, "夜班邀约\n\n登记第二站后，在首站以外任一已记井的井底四十格内，手持路簿睡到天亮。可以自带床。清晨到同井的高灯交班。");
+        } else {
+            page(pages, "客舍晨笺\n\n第 " + data.getLong("Morning") + " 日，床位 " + coords(BlockPos.fromLong(data.getLong("Bed")))
+                    + "。\n\n" + (data.getBoolean("ClockIssued") ? "晨班收到。井下的表针和地上的太阳重新对上了。" : "天已亮。请去井壁高灯留下晨班签注。"));
+        }
         if (data.contains("Gauge")) page(pages, "井尺拓记\n\n井底 " + coords(BlockPos.fromLong(data.getLong("Gauge")))
                 + "\n\n最高实测 +" + data.getInt("Rise") + " 格。旧班组将暖灯嵌在梯背，供巡线人分段记高。");
         if (data.getBoolean("Returned")) page(pages, "合班回执\n\n出巡与回井的印迹已核对。把回灯针收好，走进下一片黑暗时，指针还认得第一扇亮窗。");

@@ -82,7 +82,10 @@ public final class Journey {
         EntitySleepEvents.STOP_SLEEPING.register((e,p)->{
             if(e instanceof ServerPlayerEntity sp){
                 Long start=sleepStarts.remove(sp.getUuid());
-                if(start!=null&&sp.getWorld().getTime()-start>=95&&sp.getWorld().getTimeOfDay()%24000<1000)dream(sp);
+                if(start!=null&&sp.getWorld().getTime()-start>=95&&sp.getWorld().getTimeOfDay()%24000<1000) {
+                    LampSurvey.recordNight(sp,p);
+                    dream(sp);
+                }
                 else previewDream(sp,0);
                 dreaming.remove(sp.getUuid());
             }
