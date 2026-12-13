@@ -24,7 +24,7 @@ public final class Wayfarer implements ModInitializer {
     static final ResourceLocation CONTROL = id("control"), STATUS = id("status");
     static ResourceLocation id(String path) { return new ResourceLocation("wayfarer", path); }
     static final Block CORE = new Keel();
-    static final Block PANEL = plate(0), TRIM = plate(0), JET = plate(12), TREAD = plate(0);
+    static final Block PANEL = plate(0), TRIM = plate(0), JET = plate(12), TREAD = plate(0), TURBINE = plate(0);
     static final Item KIT = new Kit();
     static BlockEntityType<Drive> TYPE;
 
@@ -40,6 +40,7 @@ public final class Wayfarer implements ModInitializer {
         Registry.register(BuiltInRegistries.BLOCK, id("trim"), TRIM);
         Registry.register(BuiltInRegistries.BLOCK, id("jet"), JET);
         Registry.register(BuiltInRegistries.BLOCK, id("tread"), TREAD);
+        Registry.register(BuiltInRegistries.BLOCK, id("turbine"), TURBINE);
         Registry.register(BuiltInRegistries.ITEM, id("kit"), KIT);
         TYPE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("keel"),
             FabricBlockEntityTypeBuilder.create(Drive::new, CORE).build());
@@ -47,6 +48,12 @@ public final class Wayfarer implements ModInitializer {
         ServerPlayNetworking.registerGlobalReceiver(CONTROL, (server, player, handler, data, sender) -> {
             int action = data.readByte();
             server.execute(() -> {
+                if(action>=50 && action<68 && player.getMainHandItem().is(KIT) && player.mayBuild()) {
+                    var kit=player.getMainHandItem();
+                    kit.getOrCreateTag().putInt("Blueprint",action-50);
+                    player.displayClientMessage(Component.literal(Design.chosen(kit).title+" · 方案已装入展开器"),true);
+                    return;
+                }
                 Drive drive = Drive.aboard(player);
                 if (drive != null && drive.getLevel() == player.level()) drive.input(player, action);
             });
@@ -64,12 +71,16 @@ public final class Wayfarer implements ModInitializer {
 
     private static final class Kit extends Item {
         Kit() { super(new Properties().stacksTo(1)); }
+        public void appendHoverText(ItemStack kit, Level world, java.util.List<Component> lines, TooltipFlag flag) {
+            var d=Design.chosen(kit);
+            lines.add(Component.literal(d.title+" · "+d.purpose+"  /  主手按 G 配置"));
+            lines.add(Component.literal("向北展开 · 尾门朝南 · 部署前留出净空"));
+        }
         public InteractionResult useOn(UseOnContext ctx) {
             var player = ctx.getPlayer();
             if (player == null || !player.mayBuild()) return InteractionResult.FAIL;
             if (ctx.getLevel() instanceof ServerLevel world) {
-                BlockPos origin = ctx.getClickedPos().north(9).above(2);
-                String error = Hull.launch(world, origin, player);
+                String error = Hull.launch(world, ctx.getClickedPos(), player, Design.settings(ctx.getItemInHand()));
                 if (error != null) {
                     player.displayClientMessage(Component.literal(error), true);
                     return InteractionResult.FAIL;

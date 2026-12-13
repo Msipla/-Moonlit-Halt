@@ -15,6 +15,7 @@ import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 public final class Cockpit implements ClientModInitializer {
+    private static Design design=Design.ROVER;
     private static int ticks, mode, gear, cooldown;
     private static boolean running, sealed;
     private static float speed, height;
@@ -22,12 +23,19 @@ public final class Cockpit implements ClientModInitializer {
     private static KeyMapping key(String name,int code) {
         return KeyBindingHelper.registerKeyBinding(new KeyMapping("key.wayfarer."+name,code,"category.wayfarer"));
     }
-    private static void send(int action) {
+    static void send(int action) {
         var packet=PacketByteBufs.create();
         packet.writeByte(action);
         ClientPlayNetworking.send(Wayfarer.CONTROL,packet);
     }
     public void onInitializeClient() {
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(Wayfarer.TYPE,ctx->new RotorRenderer());
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents.BLOCK_ENTITY_LOAD.register((be,w)->{
+            if(be instanceof Drive d)Waterline.visible.add(d);
+        });
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents.BLOCK_ENTITY_UNLOAD.register((be,w)->{
+            if(be instanceof Drive d)Waterline.visible.remove(d);
+        });
         faster=key("faster",GLFW.GLFW_KEY_UP);
         slower=key("slower",GLFW.GLFW_KEY_DOWN);
         left=key("left",GLFW.GLFW_KEY_LEFT);
@@ -41,9 +49,10 @@ public final class Cockpit implements ClientModInitializer {
             boolean active=buf.readBoolean(), dry=buf.readBoolean();
             float v=buf.readFloat(), h=buf.readFloat();
             var pos=buf.readBlockPos();
+            var hull=Design.from(buf.readByte());
             client.execute(()->{
-                mode=m;gear=g;running=active;sealed=dry;speed=v;height=h;ticks=9;
-                if(client.player!=null)Cabin.update(client.player,pos,dry);
+                design=hull;mode=m;gear=g;running=active;sealed=dry;speed=v;height=h;ticks=9;
+                if(client.player!=null)Cabin.update(client.player,pos,dry,hull);
             });
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc->{
@@ -53,7 +62,11 @@ public final class Cockpit implements ClientModInitializer {
             if(faster.consumeClick() && ready)send(1);
             if(slower.consumeClick() && ready)send(2);
             if(brake.consumeClick() && ready)send(0);
-            if(panel.consumeClick() && ready)mc.setScreen(new Panel());
+            if(panel.consumeClick() && mc.screen==null && mc.player!=null) {
+                var held=mc.player.getMainHandItem();
+                if(ready)mc.setScreen(new Panel());
+                else if(held.is(Wayfarer.KIT))mc.setScreen(new Shipyard(Design.settings(held)));
+            }
             if(ready && ++cooldown%2==0) {
                 if(left.isDown()!=right.isDown())send(left.isDown()?3:4);
                 if(up.isDown()!=down.isDown())send(up.isDown()?5:6);
@@ -80,7 +93,7 @@ public final class Cockpit implements ClientModInitializer {
                 int i=m.ordinal();
                 var b=addRenderableWidget(Button.builder(Component.literal((i==mode?"◆ ":"")+m.title),btn->{send(10+i);onClose();})
                     .bounds(x+i*62,y-25,58,20).build());
-                b.active=!running && i!=mode;
+                b.active=!running && i!=mode && design.modes.contains(m);
             }
             addRenderableWidget(Button.builder(Component.literal("制动并驻停"),btn->{send(0);onClose();}).bounds(x,y+48,114,20).build());
             addRenderableWidget(Button.builder(Component.literal("返回舱内"),btn->onClose()).bounds(x+130,y+48,114,20).build());
@@ -89,7 +102,7 @@ public final class Cockpit implements ClientModInitializer {
             int x=width/2-122,y=height/2;
             g.fill(x-14,y-80,x+258,y+81,0xf012212c);
             g.fill(x-14,y-80,x+258,y-78,0xff82ead5);
-            g.drawString(font,"远 行 屋    /    WAYFARER     01",x,y-65,0xff89eddb);
+            g.drawString(font,design.title+"    /    WAYFARER     02",x,y-65,0xff89eddb);
             g.drawString(font,running?"巡航中 · 制动后可切换形态":"驻停中 · 浮航、潜航需要下方有水",x,y-45,0xffefcd92);
             g.drawString(font,"↑ ↓  加减挡 / 倒车       ← →  按住转向",x,y+5,0xfff9f5ef);
             g.drawString(font,up.getTranslatedKeyMessage().getString()+" / "+down.getTranslatedKeyMessage().getString()+"  升降或潜浮     离开生活舱自动制动",x,y+21,0xffc5d1da);

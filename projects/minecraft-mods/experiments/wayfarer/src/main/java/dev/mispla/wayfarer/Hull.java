@@ -76,8 +76,184 @@ final class Hull {
         put(0,0,0,CORE);
     }
 
+    // The preview and the actual assembly share this exact list of blocks.
+    record Blueprint(Map<BlockPos,BlockState> blocks, BlockPos low, BlockPos high) {
+        int spanX(){return high.getX()-low.getX()+1;}
+        int spanZ(){return high.getZ()-low.getZ()+1;}
+        int spanY(){return high.getY()-low.getY()+1;}
+        String size(){return spanX()+" × "+spanZ()+" × "+spanY();}
+    }
+
+    static Blueprint build(int options) {
+        var d=Design.from(options%3);
+        var h=new Hull();
+        if(d==Design.ROVER)h.cabin();
+        else h.salon(d);
+        if(options>=9) h.parts.keySet().removeIf(p -> Math.abs(p.getX())<d.width && Math.abs(p.getZ())<d.length
+                && p.getY()>0 && p.getY()<4);
+        int finish=options/3%3;
+        if(finish!=0) h.parts.replaceAll((p,s)->{
+            if(s.is(CYAN_TERRACOTTA)||s.is(WARPED_PLANKS)||s.is(CYAN_WOOL)||s.is(DARK_PRISMARINE))
+                return (finish==1 ? RED_TERRACOTTA : BLUE_TERRACOTTA).defaultBlockState();
+            if(s.is(LIGHT_BLUE_STAINED_GLASS))return (finish==1 ? GLASS : GRAY_STAINED_GLASS).defaultBlockState();
+            if(s.is(WHITE_WOOL) && finish==2)return LIGHT_GRAY_WOOL.defaultBlockState();
+            return s;
+        });
+        h.parts.putAll(frame(d.start,d));
+        var bounds=ShipAssembler.findMinAndMax(h.parts.keySet());
+        return new Blueprint(h.parts,bounds.getFirst(),bounds.getSecond());
+    }
+
+    private void salon(Design d) {
+        int w=d.width,l=d.length;
+        boolean sub=d==Design.BELUGA;
+        for(int z=-l;z<=l;z++)for(int x=-w;x<=w;x++){
+            int a=Math.abs(x),b=Math.abs(z);
+            boolean rim=a==w||b==l;
+            boolean rib=(a==w && (b==l || z==-4 || z==1 || z==5)) || (b==l && a==w-1);
+            put(x,0,z,rim?POLISHED_DEEPSLATE:sub && a==0 && b<5 ? LIGHT_BLUE_STAINED_GLASS : SPRUCE_PLANKS);
+            put(x,4,z, rim ? SMOOTH_QUARTZ : (a==w-1 && z%4==0 ? OCHRE_FROGLIGHT :
+                    (a==0 && !sub ? STRIPPED_DARK_OAK_WOOD : STRIPPED_BIRCH_WOOD)));
+            if(!rim)continue;
+            for(int y=1;y<=3;y++) {
+                Block plate=rib ? (y==2 && b==l && a==w?SEA_LANTERN:CYAN_TERRACOTTA) :
+                    (y==1 && z!=-l ? (sub ? DARK_PRISMARINE : WARPED_PLANKS):LIGHT_BLUE_STAINED_GLASS);
+                put(x,y,z,plate);
+            }
+        }
+        put(0,0,0,CORE);
+        for(int y=1;y<=2;y++) put(0,y,l,SPRUCE_DOOR.defaultBlockState().setValue(DoorBlock.FACING,Direction.NORTH)
+                .setValue(DoorBlock.HALF,y==1?DoubleBlockHalf.LOWER:DoubleBlockHalf.UPPER));
+        for(int x=-1;x<=1;x++) {
+            put(x,0,l+1,SPRUCE_PLANKS);
+            stair(x,-1,l+2,POLISHED_DEEPSLATE_STAIRS,Direction.NORTH,false);
+            if(x!=0)put(x,1,l+1,DARK_OAK_FENCE);
+        }
+        for(int side:new int[]{-1,1}) {
+            int x=side*(w-1);
+            Direction in=side<0?Direction.EAST:Direction.WEST;
+            put(x,1,4,BARREL.defaultBlockState().setValue(BarrelBlock.FACING,in));
+            put(x,1,5,BARREL.defaultBlockState().setValue(BarrelBlock.FACING,in));
+            put(x,1,-l+1,STRIPPED_DARK_OAK_WOOD);
+            stair(x,1,-l+2,DARK_OAK_STAIRS,Direction.SOUTH,false);
+            stair(x,1,-3,SPRUCE_STAIRS,in.getOpposite(),false);
+            stair(x,1,-2,SPRUCE_STAIRS,in.getOpposite(),false);
+            put(x,1,-4,BOOKSHELF);
+            put(x,1,-1,BOOKSHELF);
+            put(x,2,-1,LANTERN);
+            if(sub) {
+                put(x,1,6,side<0 ? CARTOGRAPHY_TABLE : LOOM);
+                put(x,1,-5,side<0 ? SMITHING_TABLE : CARTOGRAPHY_TABLE);
+            }
+        }
+        put(1-w,1,1,CRAFTING_TABLE);
+        put(1-w,1,2,FURNACE.defaultBlockState().setValue(FurnaceBlock.FACING,Direction.EAST));
+        put(1-w,1,3,SMOKER.defaultBlockState().setValue(SmokerBlock.FACING,Direction.EAST));
+        put(w-1,1,1,BOOKSHELF);
+        put(w-1,1,2,STRIPPED_SPRUCE_WOOD);
+        put(w-1,2,2,FLOWER_POT);
+        put(w-1,1,3,BOOKSHELF);
+        if(sub) bathyscaphe(); else airship();
+    }
+
+    private void bathyscaphe() {
+        // Outer pressure bands and swept brow frame an unobstructed observation window.
+        for(int s:new int[]{-1,1}) {
+            for(int z=-8;z<=8;z++) {
+                var inward=s<0 ? Direction.EAST : Direction.WEST;
+                stair(s*4,3,z,SMOOTH_QUARTZ_STAIRS,inward,false);
+                stair(s*4,0,z,POLISHED_DEEPSLATE_STAIRS,inward,true);
+                if(z==-8 || z==-4 || z==1 || z==5 || z==8) {
+                    put(s*4,1,z,CYAN_TERRACOTTA);
+                    put(s*4,2,z,z==-8?SEA_LANTERN:SMOOTH_QUARTZ);
+                }
+                if(Math.abs(z)<=6)put(s*2,-1,z,TRIM);
+                if(z==0 || Math.abs(z)==4)put(s*4,0,z,TRIM);
+            }
+            for(int z=-5;z<=6;z++) {
+                put(s*5,1,z,Math.abs(z)==5?CYAN_TERRACOTTA:SMOOTH_QUARTZ);
+                put(s*5,0,z,TRIM);
+            }
+            put(s*5,1,-6,SEA_LANTERN);
+            put(s*5,1,7,TURBINE);
+            for(int z=-1;z<=3;z++) {
+                put(s,5,z,SMOOTH_QUARTZ);
+                if(z>=0 && z<=2)put(s,6,z,CYAN_TERRACOTTA);
+            }
+        }
+        for(int x=-3;x<=3;x++){
+            stair(x,0,-9,POLISHED_DEEPSLATE_STAIRS,Direction.SOUTH,true);
+            stair(x,4,-9,SMOOTH_QUARTZ_STAIRS,Direction.SOUTH,false);
+            if(Math.abs(x)<=1)put(x,0,-10,CYAN_TERRACOTTA);
+        }
+        for(int z=-1;z<=3;z++) {
+            put(0,5,z,CYAN_TERRACOTTA);
+            if(z>=0 && z<=2)put(0,6,z,z==0?SEA_LANTERN:SMOOTH_QUARTZ);
+        }
+        put(0,7,2,POLISHED_BLACKSTONE_WALL);
+        put(0,8,2,REDSTONE_LAMP);
+    }
+
+    private void airship() {
+        for(int s:new int[]{-1,1}) {
+            for(int z=-7;z<=7;z++) {
+                put(s*3,0,z,SPRUCE_PLANKS);
+                put(s*4,0,z,DARK_OAK_PLANKS);
+                put(s*4,1,z,DARK_OAK_FENCE);
+                if(z==-6 || z==-2 || z==2 || z==6) {
+                    for(int y=2;y<=9;y++)put(s*4,y,z,y==2||y==7?STRIPPED_SPRUCE_WOOD:CHAIN);
+                    put(s*3,4,z,DARK_OAK_PLANKS);
+                    put(s*3,3,z,LANTERN.defaultBlockState().setValue(LanternBlock.HANGING,true));
+                }
+            }
+            for(int x=2;x<=4;x++) {
+                put(s*x,0,8,SPRUCE_PLANKS);
+                put(s*x,1,8,DARK_OAK_FENCE);
+            }
+            parts.remove(new BlockPos(s,1,8));
+            for(int z=-4;z<=4;z++) {
+                put(s*5,0,z,z==-4?SEA_LANTERN:CYAN_TERRACOTTA);
+                put(s*5,-1,z,TRIM);
+            }
+            put(s*5,0,5,TURBINE);
+            for(int z=-6;z<=6;z++)put(s,-1,z,TRIM);
+        }
+        // Hollow envelope with narrowing ends, longitudinal seams and transverse bands.
+        for(int z=-11;z<=11;z++)for(int y=6;y<=16;y++)for(int x=-5;x<=5;x++) {
+            if(!bag(x,y,z))continue;
+            if(bag(x+1,y,z)&&bag(x-1,y,z)&&bag(x,y+1,z)&&bag(x,y-1,z)&&bag(x,y,z+1)&&bag(x,y,z-1))continue;
+            int a=Math.abs(z);
+            Block fabric=a==7||a==2 ? STRIPPED_DARK_OAK_WOOD :
+                y==11||y==7||a>=10 ? CYAN_WOOL : y<10 ? LIGHT_GRAY_WOOL : WHITE_WOOL;
+            put(x,y,z,fabric);
+        }
+        for(int z=8;z<=11;z++) {
+            for(int x=-5;x<=5;x++) if(Math.abs(x)>=3)put(x,11,z,CYAN_WOOL);
+            for(int y=12;y<=15;y++)put(0,y,z,y==15?SMOOTH_QUARTZ:CYAN_WOOL);
+        }
+        for(int z=-7;z<=7;z++)put(0,5,z,STRIPPED_DARK_OAK_WOOD);
+        put(0,11,-12,SEA_LANTERN);
+    }
+
+    private static boolean bag(int x,int y,int z) {
+        int v=y-11;
+        return x*x+v*v+z*z*.21<27.5;
+    }
+
     // Only the reserved parts change. Player blocks never enter this map.
-    static Map<BlockPos,BlockState> frame(Mode mode) {
+    static Map<BlockPos,BlockState> frame(Mode mode,Design d) {
+        if(d==Design.AURORA)return Map.of();
+        if(d==Design.BELUGA){
+            var foils=new Hull();
+            for(int side:new int[]{-1,1}) {
+                
+                for(int i=0;i<3;i++)for(int j=0;j<3-i;j++) {
+                    if(mode==Mode.SEA)foils.put(side*5,2+i,1+j, i==2?JET:TRIM);
+                    else foils.put(side*(6+i),1,1+j,i==2?JET:PANEL);
+                }
+            }
+            return foils.parts;
+        }
         Hull h = new Hull();
         for(int s : new int[]{-1,1}) {
             for(int z=-5;z<=5;z++) {
@@ -120,51 +296,64 @@ final class Hull {
         return h.parts;
     }
 
-    static String launch(ServerLevel w, BlockPos origin, Player player) {
-        AABB area = new AABB(origin.offset(-3,-1,-7),origin.offset(4,5,9));
-        if(VSGameUtilsKt.isBlockInShipyard(w, origin) || VSGameUtilsKt.getShipsIntersecting(w,area).iterator().hasNext()
+    static String launch(ServerLevel w, BlockPos click, Player player,int options) {
+        Design plan=Design.from(options%3);
+        var kit=build(options);
+        var origin=click.north(kit.high.getZ()+1).above(2);
+        var low=origin.offset(kit.low);
+        var high=origin.offset(kit.high);
+        AABB area=new AABB(low,high.offset(1,1,1));
+        if(VSGameUtilsKt.isBlockInShipyard(w,origin) || VSGameUtilsKt.getShipsIntersecting(w,area).iterator().hasNext()
             || !w.getEntities((net.minecraft.world.entity.Entity)null,area,e -> !e.isSpectator()).isEmpty()) return "展开区域有实体或其他载具";
-        for(var pos: BlockPos.betweenClosed(origin.offset(-3,-1,-7),origin.offset(3,4,8))) {
+        for(var pos:BlockPos.betweenClosed(low,high)) {
             if(w.isOutsideBuildHeight(pos) || !w.getWorldBorder().isWithinBounds(pos) || !w.hasChunkAt(pos)
-                || !w.mayInteract(player,pos) || !w.isEmptyBlock(pos)) return "需要向北 16 格、宽 7 格、高 6 格的净空 · 受阻 " + pos.toShortString();
+                || !w.mayInteract(player,pos) || !w.isEmptyBlock(pos))return "需要向北净空 "+kit.size()+" · 受阻 "+pos.toShortString();
         }
-        Hull h = new Hull();
-        h.cabin();
-        h.parts.putAll(frame(Mode.LAND));
+        if(plan==Design.BELUGA) {
+            boolean water=false;
+            for(int depth=2;depth<=10;depth++) {
+                var p=origin.below(depth);
+                if(w.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)) {water=true;break;}
+                if(!w.getBlockState(p).getCollisionShape(w,p).isEmpty())break;
+            }
+            if(!water)return "请从码头北缘朝深水展开 · 艇底下方需要有水";
+        }
         Set<BlockPos> selection = new HashSet<>();
         try {
-            h.parts.forEach((p,state)-> {
+            kit.blocks.forEach((p,state)-> {
                 var dest = origin.offset(p);
                 if(!w.setBlock(dest,state,Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE)) throw new IllegalStateException("Deployment blocked");
                 selection.add(dest);
             });
-            ((Drive)w.getBlockEntity(origin)).claim(player);
+            var drive=(Drive)w.getBlockEntity(origin);
+            drive.claim(player);
+            drive.equip(plan);
             ServerShip ship = ShipAssembler.assembleToShip(w, selection, 1.0);
             ship.setStatic(true);
             return null;
         } catch(RuntimeException e) {
             org.slf4j.LoggerFactory.getLogger("wayfarer").error("Launch failed",e);
-            for(var p:selection) if(w.getBlockState(p)==h.parts.get(p.subtract(origin)))
+            for(var p:selection) if(w.getBlockState(p)==kit.blocks.get(p.subtract(origin)))
                 w.setBlock(p,AIR.defaultBlockState(),Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             return "装配未完成，请检查游戏日志";
         }
     }
 
-    static boolean sealed(ServerLevel w, BlockPos origin) {
-        for(int x=-2;x<=2;x++) for(int y=0;y<=4;y++) for(int z=-6;z<=6;z++) {
+    static boolean sealed(ServerLevel w, BlockPos origin,Design plan) {
+        for(int x=-plan.width;x<=plan.width;x++) for(int y=0;y<=4;y++) for(int z=-plan.length;z<=plan.length;z++) {
             var p = origin.offset(x,y,z);
             var state = w.getBlockState(p);
             if(!state.getFluidState().isEmpty()) return false;
-            if(Math.abs(x)!=2 && Math.abs(z)!=6 && y!=0 && y!=4) continue;
-            if(state.getBlock() instanceof DoorBlock && Math.abs(z)==6 && !state.getValue(DoorBlock.OPEN)) continue;
+            if(Math.abs(x)!=plan.width && Math.abs(z)!=plan.length && y!=0 && y!=4) continue;
+            if(state.getBlock() instanceof DoorBlock && Math.abs(z)==plan.length && !state.getValue(DoorBlock.OPEN)) continue;
             if(!state.isCollisionShapeFullBlock(w,p)) return false;
         }
         return true;
     }
 
-    static boolean change(ServerLevel w, ServerShip ship, BlockPos origin, Mode from, Mode to) {
-        var old = frame(from);
-        var next = frame(to);
+    static boolean change(ServerLevel w, ServerShip ship, BlockPos origin, Mode from, Mode to,Design plan) {
+        var old = frame(from,plan);
+        var next = frame(to,plan);
         for(var e:old.entrySet()) if(w.getBlockState(origin.offset(e.getKey()))!=e.getValue()) return false;
         for(var p:next.keySet()) {
             if(old.containsKey(p)) continue;
