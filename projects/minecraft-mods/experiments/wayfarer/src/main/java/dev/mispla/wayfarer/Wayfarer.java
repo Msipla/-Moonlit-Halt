@@ -48,7 +48,7 @@ public final class Wayfarer implements ModInitializer {
         ServerPlayNetworking.registerGlobalReceiver(CONTROL, (server, player, handler, data, sender) -> {
             int action = data.readByte();
             server.execute(() -> {
-                if(action>=50 && action<68 && player.getMainHandItem().is(KIT) && player.mayBuild()) {
+                if(action>=50 && action<50+Design.CONFIGURATIONS && player.getMainHandItem().is(KIT) && player.mayBuild()) {
                     var kit=player.getMainHandItem();
                     kit.getOrCreateTag().putInt("Blueprint",action-50);
                     player.displayClientMessage(Component.literal(Design.chosen(kit).title+" · 方案已装入展开器"),true);
@@ -74,7 +74,7 @@ public final class Wayfarer implements ModInitializer {
         public void appendHoverText(ItemStack kit, Level world, java.util.List<Component> lines, TooltipFlag flag) {
             var d=Design.chosen(kit);
             lines.add(Component.literal(d.title+" · "+d.purpose+"  /  主手按 G 配置"));
-            lines.add(Component.literal("向北展开 · 尾门朝南 · 部署前留出净空"));
+            lines.add(Component.literal("向北展开 · 从南端登舱 · 部署前留出净空"));
         }
         public InteractionResult useOn(UseOnContext ctx) {
             var player = ctx.getPlayer();

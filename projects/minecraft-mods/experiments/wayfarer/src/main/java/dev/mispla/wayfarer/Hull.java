@@ -91,6 +91,16 @@ final class Hull {
         else h.salon(d);
         if(options>=9) h.parts.keySet().removeIf(p -> Math.abs(p.getX())<d.width && Math.abs(p.getZ())<d.length
                 && p.getY()>0 && p.getY()<4);
+        if(options>=18) {
+            // Keep the floor, overhead structure and load-bearing ribs as a building guide.
+            h.parts.keySet().removeIf(p -> {
+                int x=Math.abs(p.getX()),z=Math.abs(p.getZ());
+                return p.getY()>0 && p.getY()<4 && x<=d.width && z<=d.length
+                        && !(x==d.width && (z==d.length || z==4));
+            });
+            for(int side:new int[]{-1,1})for(int z:new int[]{-4,4})for(int y=1;y<=3;y++)
+                h.put(side*d.width,y,z,CYAN_TERRACOTTA);
+        }
         int finish=options/3%3;
         if(finish!=0) h.parts.replaceAll((p,s)->{
             if(s.is(CYAN_TERRACOTTA)||s.is(WARPED_PLANKS)||s.is(CYAN_WOOL)||s.is(DARK_PRISMARINE))
@@ -196,6 +206,9 @@ final class Hull {
 
     private void airship() {
         for(int s:new int[]{-1,1}) {
+            for(int y=1;y<=2;y++) put(2*s,y,0,SPRUCE_DOOR.defaultBlockState()
+                .setValue(DoorBlock.FACING,s<0?Direction.EAST:Direction.WEST)
+                .setValue(DoorBlock.HALF,y==1?DoubleBlockHalf.LOWER:DoubleBlockHalf.UPPER));
             for(int z=-7;z<=7;z++) {
                 put(s*3,0,z,SPRUCE_PLANKS);
                 put(s*4,0,z,DARK_OAK_PLANKS);
@@ -345,7 +358,9 @@ final class Hull {
             var state = w.getBlockState(p);
             if(!state.getFluidState().isEmpty()) return false;
             if(Math.abs(x)!=plan.width && Math.abs(z)!=plan.length && y!=0 && y!=4) continue;
-            if(state.getBlock() instanceof DoorBlock && Math.abs(z)==plan.length && !state.getValue(DoorBlock.OPEN)) continue;
+            if(state.getBlock() instanceof DoorBlock && !state.getValue(DoorBlock.OPEN) && y>0 && y<4
+                    && (Math.abs(z)==plan.length && Math.abs(x)<plan.width && state.getValue(DoorBlock.FACING).getAxis()==Direction.Axis.Z
+                     || Math.abs(x)==plan.width && Math.abs(z)<plan.length && state.getValue(DoorBlock.FACING).getAxis()==Direction.Axis.X)) continue;
             if(!state.isCollisionShapeFullBlock(w,p)) return false;
         }
         return true;

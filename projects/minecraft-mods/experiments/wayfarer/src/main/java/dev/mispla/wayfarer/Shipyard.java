@@ -14,8 +14,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 final class Shipyard extends Screen {
     private static final String[] COLORS={"潮汐青","夕照红","深海蓝"};
-    private int type,color;
-    private boolean bare;
+    private static final String[] FIT={"精装    随船家具","空舱    自行布置","骨架    自建外壁"};
+    private int type,color,fit;
+    private boolean open;
     private Hull.Blueprint preview;
     private List<Map.Entry<BlockPos,BlockState>> surface;
     private int left,top,w,h,split;
@@ -24,9 +25,9 @@ final class Shipyard extends Screen {
         super(Component.literal("远行屋 · 船坞"));
         type=settings%3;
         color=settings/3%3;
-        bare=settings>=9;
+        fit=settings/9;
     }
-    private int settings(){return type+3*color+(bare?9:0);}
+    private int settings(){return type+3*color+9*fit;}
     private void option(int x,int y,int size,String text,Runnable action) {
         addRenderableWidget(Button.builder(Component.literal(text),b->action.run()).bounds(x,y,size,19).build());
     }
@@ -43,7 +44,13 @@ final class Shipyard extends Screen {
             option(row,top+37+i*22,112,(type==i?"◆  ":"")+d.title+"  ·  "+d.purpose,()->select(n));
         }
         option(row,top+112,112,"涂装    "+COLORS[color],()->{color=(color+1)%3;rebuildWidgets();});
-        option(row,top+135,112,bare?"空舱    自行布置":"精装    随船家具",()->{bare=!bare;rebuildWidgets();});
+        option(row,top+135,112,FIT[fit],()->{fit=(fit+1)%FIT.length;rebuildWidgets();});
+        option(row,top+158,112,open?"返回外观":"俯看舱内",()->{
+            open=!open;
+            yaw=open?86:32;
+            pitch=open?68:19;
+            rebuildWidgets();
+        });
         option(row,top+h-29,112,"装入展开器",()->{Cockpit.send(50+settings());onClose();});
     }
     public boolean mouseDragged(double x,double y,int button,double dx,double dy) {
@@ -65,24 +72,25 @@ final class Shipyard extends Screen {
         g.drawString(font,"0"+(type+1)+"   "+Design.from(type).title,split+11,top+14,0xffffd794);
         g.drawString(font,"长按拖动旋转",left+13,bottom-31,0xffa7cfce);
         g.drawString(font,"宽 × 长 × 高    "+preview.size(),left+13,bottom-17,0xffe3faf6);
-        if(h>=220) {
-            g.drawString(font,switch(type){case 1 ->"浮航  /  潜航";case 2 ->"飞行  /  观景甲板";default ->"陆  /  海  /  空  /  潜";},split+12,top+169,0xffaaf2dc);
-            g.drawString(font,type==1?"从码头北缘下水":"面向北方预留净空",split+12,top+183,0xffb7c5c7);
+        if(h>=252) {
+            g.drawString(font,switch(type){case 1 ->"浮航  /  潜航";case 2 ->"飞行  /  观景甲板";default ->"陆  /  海  /  空  /  潜";},split+12,top+188,0xffaaf2dc);
+            g.drawString(font,fit==2?"未封舱 · 无法隔水":type==1?"从码头北缘下水":"面向北方预留净空",split+12,top+202,0xffb7c5c7);
         }
         g.flush();
         g.enableScissor(left,top+27,split,bottom-36);
         var pose=g.pose();
         pose.pushPose();
         pose.translate((left+split)*.5,(top+bottom)*.5-4,170);
-        float scale=Math.min((split-left-20f)/(preview.spanZ()+3),(h-68f)/(preview.spanY()+8));
+        float scale=Math.min((split-left-20f)/(preview.spanZ()+2),(h-68f)/(open?preview.spanX()+3:preview.spanY()+8));
         pose.scale(scale,-scale,scale);
         pose.mulPose(Axis.XP.rotationDegrees(pitch));
         pose.mulPose(Axis.YP.rotationDegrees(yaw));
-        pose.translate(-.5,-(preview.low().getY()+preview.high().getY()+1)*.5,-.5);
+        pose.translate(-.5,open?-1:-(preview.low().getY()+preview.high().getY()+1)*.5,-.5);
         Lighting.setupFor3DItems();
         var renderer=minecraft.getBlockRenderer();
         for(var entry:surface) {
             var pos=entry.getKey();
+            if(open && pos.getY()>2)continue;
             pose.pushPose();
             pose.translate(pos.getX(),pos.getY(),pos.getZ());
             renderer.renderSingleBlock(entry.getValue(),pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);

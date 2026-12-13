@@ -8,6 +8,7 @@ enum Design {
     BELUGA("白鲸号", "深海科考艇", 3,8,Mode.SEA,9,Mode.SEA,Mode.DIVE),
     AURORA("极光号", "远航飞艇", 2,7,Mode.AIR,18,Mode.AIR);
 
+    static final int CONFIGURATIONS=27; // 3 designs × 3 finishes × 3 interiors
     final String title, purpose;
     final int width, length, ceiling;
     final Mode start;
@@ -24,7 +25,7 @@ enum Design {
     static Design from(int n) { return n>=0 && n<values().length?values()[n]:ROVER; }
     static int settings(ItemStack s) {
         int v=s.hasTag()?s.getTag().getInt("Blueprint"):0;
-        return v>=0 && v<18?v:0;
+        return v>=0 && v<CONFIGURATIONS?v:0;
     }
     static Design chosen(ItemStack kit) {return from(settings(kit)%3);}
     boolean inside(double x,double y,double z) {

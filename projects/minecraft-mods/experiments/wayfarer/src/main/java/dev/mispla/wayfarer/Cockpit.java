@@ -103,9 +103,14 @@ public final class Cockpit implements ClientModInitializer {
             g.fill(x-14,y-80,x+258,y+81,0xf012212c);
             g.fill(x-14,y-80,x+258,y-78,0xff82ead5);
             g.drawString(font,design.title+"    /    WAYFARER     02",x,y-65,0xff89eddb);
-            g.drawString(font,running?"巡航中 · 制动后可切换形态":"驻停中 · 浮航、潜航需要下方有水",x,y-45,0xffefcd92);
+            String hint=switch(design){
+                case AURORA -> "从两侧舱门可通往观景甲板";
+                case BELUGA -> sealed?"艇舱密封 · 停稳后可切换潜航或浮航":"请关门并补齐外壁再潜航";
+                case ROVER -> running?"制动后可切换形态":"浮航、潜航需要下方有水";
+            };
+            g.drawString(font,(running?"巡航中 · ":"驻停中 · ")+hint,x,y-45,0xffefcd92);
             g.drawString(font,"↑ ↓  加减挡 / 倒车       ← →  按住转向",x,y+5,0xfff9f5ef);
-            g.drawString(font,up.getTranslatedKeyMessage().getString()+" / "+down.getTranslatedKeyMessage().getString()+"  升降或潜浮     离开生活舱自动制动",x,y+21,0xffc5d1da);
+            g.drawString(font,up.getTranslatedKeyMessage().getString()+" / "+down.getTranslatedKeyMessage().getString()+"  升降或潜浮     驾驶员离船自动制动",x,y+21,0xffc5d1da);
             super.render(g,mx,my,delta);
         }
     }
