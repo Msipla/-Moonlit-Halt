@@ -1,0 +1,12 @@
+{
+  "type":"minecraft:crafting_shaped",
+  "pattern":["IPI","BCB","IRI"],
+  "key":{
+    "I":{"item":"minecraft:iron_block"},
+    "P":{"item":"minecraft:phantom_membrane"},
+    "B":{"item":"minecraft:barrel"},
+    "C":{"item":"minecraft:compass"},
+    "R":{"item":"minecraft:redstone_block"}
+  },
+  "result":{"item":"wayfarer:kit"}
+}

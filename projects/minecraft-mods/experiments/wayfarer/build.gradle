@@ -1,0 +1,21 @@
+plugins { id 'fabric-loom' version '1.10.5' }
+group = 'dev.mispla'
+version = '0.1.0'
+repositories { maven { url = "https://api.modrinth.com/maven"; content { includeGroup "maven.modrinth" } } }
+dependencies {
+    compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.0.0'
+    modImplementation('maven.modrinth:valkyrien-skies:qJr3y5vI') { transitive = false }
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.17.2'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.6+1.20.1'
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+loom { mixin { defaultRefmapName = 'wayfarer-refmap.json' } }
