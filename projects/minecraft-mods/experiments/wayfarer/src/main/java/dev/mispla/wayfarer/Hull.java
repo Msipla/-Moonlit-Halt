@@ -173,7 +173,10 @@ final class Hull {
             var area=new AABB(center.x-.71,center.y-.5,center.z-.71,center.x+.71,center.y+.5,center.z+.71);
             for(var other:VSGameUtilsKt.getShipsIntersecting(w,area)) if(other.getId()!=ship.getId()) return false;
             if(!w.isEmptyBlock(local) || !w.getEntities((net.minecraft.world.entity.Entity)null,area,e->!e.isSpectator()).isEmpty()) return false;
-            for(var b:BlockPos.betweenClosedStream(area.deflate(.015)).toList()) {
+            // The iterator reuses one mutable cursor. Check each position immediately.
+            var scan=area.deflate(.015);
+            for(var b:BlockPos.betweenClosed(BlockPos.containing(scan.minX,scan.minY,scan.minZ),
+                    BlockPos.containing(scan.maxX,scan.maxY,scan.maxZ))) {
                 if(!w.hasChunkAt(b) || !w.getWorldBorder().isWithinBounds(b) || w.isOutsideBuildHeight(b)) return false;
                 var state=w.getBlockState(b);
                 // VS treats some non-solid decorations as full voxels, including lanterns.
