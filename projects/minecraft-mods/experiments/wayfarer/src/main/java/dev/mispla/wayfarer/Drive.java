@@ -23,14 +23,29 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     private static final Map<ServerPlayer,BlockPos> CREW = new WeakHashMap<>();
     private UUID owner;
+    Room room=Room.stock(Design.ROVER);
+    List<BlockPos> motors=List.of();
+    private double course=Double.NaN, altitude=Double.NaN;
     private Mode mode = Mode.LAND;
     private Design plan = Design.ROVER;
     Design plan() { return plan; }
     boolean isSealed() { return sealed; }
-    void equip(Design design) { plan=design;mode=design.start;setChanged(); }
+    void equip(Design design) { plan=design;room=Room.stock(plan);mode=design.start;setChanged(); }
+    void custom(Room box,List<BlockPos> mounts) {
+        equip(Design.CUSTOM);
+        room=box;
+        motors=List.copyOf(mounts);
+    }
+    private void writePlan(CompoundTag tag) {
+        tag.putInt("Design",plan.ordinal());
+        if(plan==Design.CUSTOM){
+            tag.putLong("RoomMin",room.min().asLong());tag.putLong("RoomMax",room.max().asLong());
+            tag.putLongArray("Motors",motors.stream().mapToLong(BlockPos::asLong).toArray());
+        }
+    }
     @Override public CompoundTag getUpdateTag() {
         var tag=new CompoundTag();
-        tag.putInt("Design",plan.ordinal());
+        writePlan(tag);
         tag.putBoolean("Sealed",sealed);
         return tag;
     }
@@ -53,11 +68,16 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         super.saveAdditional(tag);
         if(owner!=null) tag.putUUID("Pilot",owner);
         tag.putString("Form",mode.name());
-        tag.putInt("Design",plan.ordinal());
+        writePlan(tag);
     }
     public void load(CompoundTag tag) {
         super.load(tag);
         plan=Design.from(tag.getInt("Design"));
+        room=Room.stock(plan);
+        if(plan==Design.CUSTOM){
+            room=new Room(BlockPos.of(tag.getLong("RoomMin")),BlockPos.of(tag.getLong("RoomMax")));
+            motors=Arrays.stream(tag.getLongArray("Motors")).limit(16).mapToObj(BlockPos::of).toList();
+        }
         if(tag.contains("Sealed"))sealed=tag.getBoolean("Sealed");
         if(tag.hasUUID("Pilot")) owner=tag.getUUID("Pilot");
         for(var m:Mode.values()) if(m.name().equals(tag.getString("Form"))) mode=m;
@@ -81,10 +101,10 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         for(var ship:VSGameUtilsKt.getShipsIntersecting(w,p.getBoundingBox())) {
             var v=ship.getWorldToShip().transformPosition(new Vector3d(p.getX(),p.getY(),p.getZ()));
             var feet=BlockPos.containing(v.x,v.y+.05,v.z);
-            for(var pos:BlockPos.betweenClosed(feet.offset(-2,-3,-7),feet.offset(2,-1,7))) {
+            for(var pos:BlockPos.betweenClosed(feet.offset(-15,-15,-15),feet.offset(15,0,15))) {
                 if(!w.hasChunkAt(pos) || !w.getBlockState(pos).is(Wayfarer.CORE))continue;
                 if(w.getBlockEntity(pos) instanceof Drive drive && drive.inside(ship,p)) {
-                    drive.sealed=Hull.sealed(w,pos,drive.plan);
+                    drive.sealed=drive.room.sealed(w,pos);
                     CREW.put(p,pos.immutable());
                     return drive.sealed;
                 }
@@ -94,12 +114,12 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     }
     private boolean inside(Ship ship,Player p) {
         var v=ship.getWorldToShip().transformPosition(new Vector3d(p.getX(),p.getY(),p.getZ()));
-        return plan.inside(v.x-worldPosition.getX()-.5,v.y-worldPosition.getY(),v.z-worldPosition.getZ()-.5);
+        return room.valid() && room.inside(v.x-worldPosition.getX(),v.y-worldPosition.getY(),v.z-worldPosition.getZ());
     }
 
     // The weather deck or a connected extension can carry a pilot without being a dry room.
     private boolean contains(Ship ship,Player p) {
-        if(inside(ship,p))return true;
+        if((plan!=Design.CUSTOM || sealed) && inside(ship,p))return true;
         var feet=ship.getWorldToShip().transformPosition(new Vector3d(p.getX(),p.getY(),p.getZ()));
         if(Math.abs(feet.x-worldPosition.getX())>18 || Math.abs(feet.z-worldPosition.getZ())>18)return false;
         for(var b:BlockPos.betweenClosed(BlockPos.containing(feet.x-.26,feet.y-1.65,feet.z-.26),
@@ -112,8 +132,25 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     private Vector3d at(Ship ship,double x,double z) {
         return ship.getShipToWorld().transformPosition(new Vector3d(worldPosition.getX()+.5+x,worldPosition.getY()+.5,worldPosition.getZ()+.5+z));
     }
-    private void stop() { gear=steer=lift=steeringTicks=liftTicks=0; }
-    private void say(Player p,String s) { p.displayClientMessage(Component.literal(s),true); }
+    private void stop() {
+        gear=steer=lift=steeringTicks=liftTicks=0;
+        course=altitude=Double.NaN;
+    }
+    private static double heading(Ship ship) {
+        var v=ship.getTransform().getShipToWorldRotation().transform(new Vector3d(0,0,-1));
+        return (Math.toDegrees(Math.atan2(v.x,-v.z))+360)%360;
+    }
+    private int power(){
+        if(plan!=Design.CUSTOM)return 2;
+        int n=0;
+        for(var pos:motors)if(level.getBlockState(worldPosition.offset(pos)).is(Wayfarer.MOTOR))n++;
+        return n;
+    }
+    private void say(ServerPlayer p,String s) {
+        var packet=PacketByteBufs.create();
+        packet.writeUtf(s);
+        ServerPlayNetworking.send(p,Wayfarer.NOTICE,packet);
+    }
 
     void input(ServerPlayer p,int a) {
         if(!p.getUUID().equals(owner) || p.isSpectator()) { say(p,"仅部署者可以驾驶");return; }
@@ -124,18 +161,21 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(a>=10 && a<=13) {
             var next=Mode.values()[a-10];
             if(mode==next || !plan.modes.contains(next))return;
-            if(active || !ship.isStatic()) { say(p,"先按 B 停稳再变形");return; }
-            if(next==Mode.DIVE && !Hull.sealed(w,worldPosition,plan)) { say(p,"潜航前请关门，检查外壳和舱内积水");return; }
+            if(active || !ship.isStatic()) { say(p,"请先制动并停稳");return; }
+            if(next==Mode.DIVE && !room.sealed(w,worldPosition)) { say(p,"潜航前请关门，检查外壳和舱内积水");return; }
             if((next==Mode.SEA || next==Mode.DIVE) && !Double.isFinite(water(w,center))) { say(p,"请先飞至水面上方 10 格以内");return; }
             if(next==Mode.LAND && !Double.isFinite(ground(w,ship))) { say(p,"请靠近陆地再变形");return; }
-            if(!Hull.change(w,ship,worldPosition,mode,next,plan)) { say(p,"变形受阻 · 请检查外侧净空和底盘");return; }
+            if(plan!=Design.CUSTOM && !Hull.change(w,ship,worldPosition,mode,next,plan)) { say(p,"变形受阻 · 请检查外侧净空和底盘");return; }
             mode=next;
             setChanged();
             say(p,"已切换至"+mode.title+" · 方向键启动");
             return;
         }
         if(a==0) { stop(); return; }
-        if(a<1 || a>6 || (a>=5 && mode!=Mode.AIR && mode!=Mode.DIVE)) return;
+        if(!(a>=1 && a<=6 || a>=20 && a<=27 || a>=30 && a<=36))return;
+        if((a==5 || a==6 || a==20 || a==21 || a==26 || a==27) && mode!=Mode.AIR && mode!=Mode.DIVE)return;
+        if(power()==0){say(p,"请在原来的安装位补回推进器");return;}
+        if(mode==Mode.DIVE && !sealed && a!=5 && a!=20 && a!=26){say(p,"舱室失密 · 请上浮或修补");return;}
         if(!active) {
             height=center.y;
             order=new Order(0,0,height);
@@ -143,9 +183,20 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             ship.setStatic(false);
         }
         idle=0;
+        if(a>=30){gear=a-32;return;}
+        if(a>=22 && a<=25){
+            double step=a<24?15:45;
+            course=((Double.isFinite(course)?course:heading(ship))+(a%2==0?-step:step)+360)%360;
+            return;
+        }
+        if(a>=20){
+            double step=a<26?3:10;
+            altitude=Mth.clamp((Double.isFinite(altitude)?altitude:height)+(a%2==0?step:-step),w.getMinBuildHeight()+2,w.getMaxBuildHeight()-plan.ceiling);
+            return;
+        }
         if(a<=2) gear=Mth.clamp(gear+(a==1 ? 1:-1),-2,4);
-        else if(a<=4) { steer=a==3 ? 1:-1; steeringTicks=4; }
-        else { lift=a==5 ? 1:-1; liftTicks=4; }
+        else if(a<=4) { course=Double.NaN;steer=a==3 ? 1:-1; steeringTicks=4; }
+        else { altitude=Double.NaN;lift=a==5 ? 1:-1; liftTicks=4; }
     }
 
     private double water(ServerLevel w,Vector3d c) {
@@ -179,12 +230,13 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(ship==null)return;
         var c=at(ship,0,0);
         if(w.getGameTime()%4==0) {
-            boolean dry=Hull.sealed(w,worldPosition,plan);
+            boolean dry=room.sealed(w,worldPosition);
             if(sealed!=dry) {
                 sealed=dry;
                 w.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
             }
         }
+        int engines=power();
         boolean pilot=false;
         for(ServerPlayer p:w.getEntitiesOfClass(ServerPlayer.class,new AABB(c.x-26,c.y-8,c.z-26,c.x+26,c.y+20,c.z+26))) {
             if(!contains(ship,p))continue;
@@ -197,6 +249,9 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                     .writeFloat(active ? (float)ship.getVelocity().length() : 0f).writeFloat((float)c.y);
                 data.writeBlockPos(worldPosition);
                 data.writeByte(plan.ordinal());
+                room.write(data);
+                data.writeFloat((float)heading(ship)).writeFloat((float)course).writeFloat((float)altitude)
+                    .writeByte(engines).writeBoolean(p.getUUID().equals(owner));
                 ServerPlayNetworking.send(p,Wayfarer.STATUS,data);
             }
         }
@@ -204,30 +259,45 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             if(!ship.isStatic())ship.setStatic(true);
             return;
         }
-        if(!pilot || !w.getWorldBorder().isWithinBounds(BlockPos.containing(c.x,c.y,c.z))) stop();
+        if(!pilot || engines==0 || !w.getWorldBorder().isWithinBounds(BlockPos.containing(c.x,c.y,c.z))) stop();
         if(steeringTicks--<=0)steer=0;
         if(liftTicks--<=0)lift=0;
+        double turn=steer*.53;
+        if(Double.isFinite(course)){
+            double error=Mth.wrapDegrees(heading(ship)-course);
+            if(Math.abs(error)<.35)course=Double.NaN;
+            else turn=Mth.clamp(Math.toRadians(error)*2,-.53,.53);
+        }
+        double vertical=lift;
+        if(Double.isFinite(altitude)){
+            if(Math.abs(height-altitude)<.04)altitude=Double.NaN;
+            else vertical=Mth.clamp((altitude-height)*6,-1,1);
+        }
         double desired=height;
         if(mode==Mode.LAND) {
             double ground=ground(w,ship);
             if(Double.isFinite(ground))desired=ground+1.64;
             else stop();
-        } else if(mode==Mode.AIR) desired+=lift*.16;
+        } else if(mode==Mode.AIR) desired+=vertical*.16;
         else {
             double water=water(w,c);
             if(!Double.isFinite(water)) stop();
             else if(mode==Mode.SEA)desired=water+.42;
-            else desired=Math.min(water+.42,desired+lift*.12);
+            else {
+                if(altitude>water+.42)altitude=water+.42;
+                desired=Math.min(water+.42,desired+vertical*.12);
+            }
         }
         // Do not accumulate a huge height command while pressing against rock.
         if(mode==Mode.AIR || mode==Mode.DIVE) desired=Mth.clamp(desired,c.y-2.5,c.y+2.5);
         height=Mth.clamp(desired,w.getMinBuildHeight()+2,w.getMaxBuildHeight()-plan.ceiling);
-        if(gear==0 && steer==0 && lift==0) {
+        if(gear==0 && turn==0 && vertical==0) {
             if(++idle>8 && ((ship.getVelocity().lengthSquared()<.008 && ship.getAngularVelocity().lengthSquared()<.002) || idle>50)) {
                 ship.setStatic(true); active=false; order=null; return;
             }
         } else idle=0;
-        order=new Order(gear*mode.speed*.25,steer*.53,height);
+        double thrust=engines<2?.75:1;
+        order=new Order(gear*mode.speed*.25*thrust,turn,height);
     }
 
     public void physTick(PhysShip ship, PhysLevel space) {

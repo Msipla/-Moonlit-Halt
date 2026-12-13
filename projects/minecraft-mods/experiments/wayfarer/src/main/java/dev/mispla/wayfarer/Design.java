@@ -6,7 +6,8 @@ import net.minecraft.world.item.ItemStack;
 enum Design {
     ROVER("远行屋", "四栖房车", 2,6,Mode.LAND,8,Mode.LAND,Mode.SEA,Mode.AIR,Mode.DIVE),
     BELUGA("白鲸号", "深海科考艇", 3,8,Mode.SEA,9,Mode.SEA,Mode.DIVE),
-    AURORA("极光号", "远航飞艇", 2,7,Mode.AIR,18,Mode.AIR);
+    AURORA("极光号", "远航飞艇", 2,7,Mode.AIR,18,Mode.AIR),
+    CUSTOM("自造船","自由建造",0,0,Mode.LAND,17,Mode.values());
 
     static final int CONFIGURATIONS=27; // 3 designs × 3 finishes × 3 interiors
     final String title, purpose;
@@ -28,7 +29,4 @@ enum Design {
         return v>=0 && v<CONFIGURATIONS?v:0;
     }
     static Design chosen(ItemStack kit) {return from(settings(kit)%3);}
-    boolean inside(double x,double y,double z) {
-        return Math.abs(x)<width-.45 && Math.abs(z)<length-.45 && y>.72 && y<4.05;
-    }
 }

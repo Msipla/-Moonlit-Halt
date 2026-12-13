@@ -18,10 +18,14 @@ public final class Cockpit implements ClientModInitializer {
     private static Design design=Design.ROVER;
     private static int ticks, mode, gear, cooldown;
     private static boolean running, sealed;
-    private static float speed, height;
+    private static float speed, height,heading,course,altitude;
+    private static boolean pilot;
+    private static int engines,noticeTicks;
+    private static String notice="";
+    private static String deg(float v){return Math.round(v)%360+"°";}
     private static KeyMapping faster, slower, left, right, up, down, brake, panel;
     private static KeyMapping key(String name,int code) {
-        return KeyBindingHelper.registerKeyBinding(new KeyMapping("key.wayfarer."+name,code,"category.wayfarer"));
+        return KeyBindingHelper.registerKeyBinding(new KeyMapping("key.wayfarer."+name,name.equals("panel")?code:GLFW.GLFW_KEY_UNKNOWN,"category.wayfarer"));
     }
     static void send(int action) {
         var packet=PacketByteBufs.create();
@@ -44,20 +48,48 @@ public final class Cockpit implements ClientModInitializer {
         down=key("down",GLFW.GLFW_KEY_O);
         brake=key("brake",GLFW.GLFW_KEY_B);
         panel=key("panel",GLFW.GLFW_KEY_G);
+        ClientPlayNetworking.registerGlobalReceiver(Wayfarer.NOTICE,(client,handler,buf,sender)->{
+            String msg=buf.readUtf();
+            client.execute(()->{
+                if(client.screen instanceof Panel){notice=msg;noticeTicks=45;}
+                else if(client.player!=null)client.player.displayClientMessage(Component.literal(msg),true);
+            });
+        });
+        ClientPlayNetworking.registerGlobalReceiver(Wayfarer.OPEN,(client,handler,buf,sender)->
+            client.execute(()->{if(client.player!=null)client.setScreen(new Panel());}));
+        ClientPlayNetworking.registerGlobalReceiver(Wayfarer.YARD,(client,handler,buf,sender)->
+            client.execute(()->{if(client.player!=null)client.setScreen(new Shipyard(Design.settings(client.player.getMainHandItem())));}));
+        ClientPlayNetworking.registerGlobalReceiver(Wayfarer.PREVIEW,(client,handler,buf,sender)->{
+            var blocks=new java.util.LinkedHashMap<net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState>();
+            int n=buf.readVarInt();
+            if(n<1||n>Assembly.LIMIT)return;
+            for(int j=0;j<n;j++)blocks.put(buf.readBlockPos(),net.minecraft.world.level.block.Block.stateById(buf.readVarInt()));
+            int power=buf.readVarInt();
+            boolean marked=buf.readBoolean();
+            var bounds=org.valkyrienskies.mod.common.assembly.ShipAssembler.findMinAndMax(blocks.keySet());
+            var shape=new Hull.Blueprint(blocks,bounds.getFirst(),bounds.getSecond());
+            client.execute(()->{if(client.player!=null)client.setScreen(new Shipyard(shape,power,marked));});
+        });
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.STATUS,(client,handler,buf,sender)->{
             int m=buf.readByte(), g=buf.readByte();
             boolean active=buf.readBoolean(), dry=buf.readBoolean();
             float v=buf.readFloat(), h=buf.readFloat();
             var pos=buf.readBlockPos();
             var hull=Design.from(buf.readByte());
+            var room=Room.read(buf);
+            float dir=buf.readFloat(),target=buf.readFloat(),level=buf.readFloat();
+            int count=buf.readByte();
+            boolean owner=buf.readBoolean();
             client.execute(()->{
+                heading=dir;course=target;altitude=level;engines=count;pilot=owner;
                 design=hull;mode=m;gear=g;running=active;sealed=dry;speed=v;height=h;ticks=9;
-                if(client.player!=null)Cabin.update(client.player,pos,dry,hull);
+                if(client.player!=null)Cabin.update(client.player,pos,dry,room);
             });
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc->{
             if(mc.player==null) ticks=0;
             if(ticks>0)ticks--;
+            if(noticeTicks>0)noticeTicks--;
             boolean ready=ticks>0 && mc.screen==null;
             if(faster.consumeClick() && ready)send(1);
             if(slower.consumeClick() && ready)send(2);
@@ -81,36 +113,83 @@ public final class Cockpit implements ClientModInitializer {
             g.drawString(mc.font,Hull.Mode.values()[mode].title+"  "+(running?"巡航 "+gear:"驻停"),x+8,12,0xff9befdc);
             g.drawString(mc.font,String.format(Locale.ROOT,"%.1f m/s   Y %.1f",speed,height),x+80,12,0xfff5f5e9);
             g.drawString(mc.font,sealed?"密封":"通风",x+190,12,sealed?0xff98f3dc:0xffffc578);
-            g.drawString(mc.font,"方向键 调速转向    B 制动    G 驾驶台",x+8,24,0xffc5d1da);
+            g.drawString(mc.font,deg(heading)+"    右击控制台或龙骨  /  "+panel.getTranslatedKeyMessage().getString()+" 驾驶台",x+8,24,0xffc5d1da);
         });
     }
     private static class Panel extends Screen {
-        Panel() { super(Component.literal("远行屋")); }
+        private int x,y;
+        private final Button[] modes=new Button[4];
+        private final java.util.List<Button> vertical=new java.util.ArrayList<>();
+        Panel() {super(Component.literal("航行控制台"));}
         public boolean isPauseScreen(){return false;}
+        private Button keycap(int dx,int dy,int w,String label,int code) {
+            var button=new Button(x+dx,y+dy,w,18,Component.literal(label),b->{
+                if(code<0)onClose();else send(code);
+            },narration->narration.get()){
+                @Override public void renderWidget(GuiGraphics g,int mx,int my,float delta){
+                    int bg=code==0?0xff873e36:0xff244453;
+                    boolean chosen=code>=10&&code<=13&&code==10+mode || code>=30&&code<=36&&gear==code-32;
+                    if(chosen)bg=0xff256b68;
+                    if(!active && !chosen)bg=0xff152a34;
+                    int color=chosen?0xff9bfff0:active?0xfff3f3de:0xff6f8b92;
+                    int a=getX(),b=getY();
+                    g.fill(a,b,a+getWidth(),b+18,isHoveredOrFocused()&&active?0xff407786:bg);
+                    if(chosen || isHoveredOrFocused()&&active)g.fill(a,b+16,a+getWidth(),b+18,0xff82e3cd);
+                    g.drawCenteredString(font,getMessage(),a+getWidth()/2,b+5,color);
+                }
+            };
+            if(code>=0)button.active=pilot;
+            if(code==20||code==21||code==26||code==27)vertical.add(button);
+            return addRenderableWidget(button);
+        }
         protected void init() {
-            int x=width/2-122,y=height/2;
+            x=(width-308)/2;y=(height-226)/2;
+            vertical.clear();
             for(var m:Hull.Mode.values()){
                 int i=m.ordinal();
-                var b=addRenderableWidget(Button.builder(Component.literal((i==mode?"◆ ":"")+m.title),btn->{send(10+i);onClose();})
-                    .bounds(x+i*62,y-25,58,20).build());
-                b.active=!running && i!=mode && design.modes.contains(m);
+                modes[i]=keycap(10+73*i,62,69,m.title,10+i);
             }
-            addRenderableWidget(Button.builder(Component.literal("制动并驻停"),btn->{send(0);onClose();}).bounds(x,y+48,114,20).build());
-            addRenderableWidget(Button.builder(Component.literal("返回舱内"),btn->onClose()).bounds(x+130,y+48,114,20).build());
+            for(int i=-2;i<=4;i++)
+                keycap(10+41*(i+2),99,38,i==0?"空挡":i<0?"倒 "+(-i):"前 "+i,32+i);
+            int[] codes={24,22,23,25};
+            String[] labels={"左 45°","左 15°","右 15°","右 45°"};
+            String[] rise={"降 10","降 3","升 3","升 10"};
+            int[] climb={27,21,20,26};
+            for(int j=0;j<4;j++) {
+                keycap(64+59*j,124,56,labels[j],codes[j]);
+                keycap(64+59*j,146,56,rise[j],climb[j]);
+            }
+            keycap(10,198,140,"制动  /  驻停",0);
+            keycap(157,198,141,"离开控制台",-1);
+        }
+        public void tick(){if(ticks<=0)onClose();}
+        private void label(GuiGraphics g,String msg,int dx,int dy,int color){
+            g.drawString(font,msg,x+dx,y+dy,color,false);
         }
         public void render(GuiGraphics g,int mx,int my,float delta) {
-            int x=width/2-122,y=height/2;
-            g.fill(x-14,y-80,x+258,y+81,0xf012212c);
-            g.fill(x-14,y-80,x+258,y-78,0xff82ead5);
-            g.drawString(font,design.title+"    /    WAYFARER     02",x,y-65,0xff89eddb);
-            String hint=switch(design){
-                case AURORA -> "从两侧舱门可通往观景甲板";
-                case BELUGA -> sealed?"艇舱密封 · 停稳后可切换潜航或浮航":"请关门并补齐外壁再潜航";
-                case ROVER -> running?"制动后可切换形态":"浮航、潜航需要下方有水";
-            };
-            g.drawString(font,(running?"巡航中 · ":"驻停中 · ")+hint,x,y-45,0xffefcd92);
-            g.drawString(font,"↑ ↓  加减挡 / 倒车       ← →  按住转向",x,y+5,0xfff9f5ef);
-            g.drawString(font,up.getTranslatedKeyMessage().getString()+" / "+down.getTranslatedKeyMessage().getString()+"  升降或潜浮     驾驶员离船自动制动",x,y+21,0xffc5d1da);
+            for(int i=0;i<4;i++)modes[i].active=pilot&&!running&&mode!=i&&design.modes.contains(Hull.Mode.values()[i]);
+            for(var b:vertical)b.active=pilot&&(mode==2||mode==3);
+            int mint=0xff98f5dc,white=0xffe5efea,gold=0xffffca84,muted=0xff96b3bd;
+            g.fillGradient(x,y,x+308,y+226,0xf310222d,0xf30e1b23);
+            g.fill(x,y,x+308,y+2,mint);
+            label(g,"航 行 控 制 台   /   "+design.title,11,10,mint);
+            label(g,running?"航行中":"已驻停",214,10,running?mint:gold);
+            label(g,sealed?"密封":"通风",266,10,sealed?mint:gold);
+            g.fill(x+10,y+26,x+298,y+55,0xff091820);
+            label(g,"航速  m/s",16,29,muted);
+            label(g,"航向  北 0°",101,29,muted);
+            label(g,"高度  Y",211,29,muted);
+            label(g,String.format(Locale.ROOT,"%.2f",speed),16,42,white);
+            label(g,deg(heading)+(Float.isFinite(course)?" → "+deg(course):""),101,42,white);
+            label(g,String.format(Locale.ROOT,"%.1f",Cockpit.height)+(Float.isFinite(altitude)?" → "+Math.round(altitude):""),211,42,white);
+            label(g,"巡航挡位     关面板后保持航行",11,85,muted);
+            label(g,"转向",15,129,white);
+            label(g,"升降",15,151,white);
+            String tip=!pilot?"仅部署者可以驾驶":engines==0?"推进器缺失，请补回原安装位":
+                mode==3&&!sealed?"舱室失密，请立即上浮或修补":
+                design==Design.CUSTOM?"推进器 × "+engines+"    "+(engines==1?"单机 75%":"全速")+"    "+(sealed?"可潜航":"潜航需密封舱"):
+                design==Design.AURORA?"从两侧舱门可通往观景甲板":"停稳后切换形态，驾驶员离船自动制动";
+            label(g,noticeTicks>0?notice:tip,11,175,gold);
             super.render(g,mx,my,delta);
         }
     }

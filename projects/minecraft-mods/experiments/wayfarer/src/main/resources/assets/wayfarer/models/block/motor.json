@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle":"minecraft:block/polished_deepslate","case":"minecraft:block/polished_deepslate","metal":"minecraft:block/iron_block","blue":"minecraft:block/warped_planks","dial":"minecraft:block/lodestone_top","port":"minecraft:block/blast_furnace_front"},
+  "elements": [
+    {"from":[0,0,0],"to":[16,16,16],"faces":{"north":{"texture":"#case"},"east":{"texture":"#case"},"south":{"texture":"#case"},"west":{"texture":"#case"},"up":{"texture":"#case"},"down":{"texture":"#case"}}},
+    {"from":[1,1,16],"to":[15,15,16.2],"faces":{"north":{"texture":"#port"},"east":{"texture":"#port"},"south":{"texture":"#port"},"west":{"texture":"#port"},"up":{"texture":"#port"},"down":{"texture":"#port"}}},
+    {"from":[3,3,16.2],"to":[13,13,16.4],"faces":{"north":{"texture":"#dial"},"east":{"texture":"#dial"},"south":{"texture":"#dial"},"west":{"texture":"#dial"},"up":{"texture":"#dial"},"down":{"texture":"#dial"}}},
+    {"from":[6,6,16.4],"to":[10,10,19],"faces":{"north":{"texture":"#metal"},"east":{"texture":"#metal"},"south":{"texture":"#metal"},"west":{"texture":"#metal"},"up":{"texture":"#metal"},"down":{"texture":"#metal"}}},
+    {"from":[-0.1,-0.1,2],"to":[16.1,16.1,4],"faces":{"north":{"texture":"#blue"},"east":{"texture":"#blue"},"south":{"texture":"#blue"},"west":{"texture":"#blue"},"up":{"texture":"#blue"},"down":{"texture":"#blue"}}},
+    {"from":[-0.1,-0.1,11],"to":[16.1,16.1,13],"faces":{"north":{"texture":"#blue"},"east":{"texture":"#blue"},"south":{"texture":"#blue"},"west":{"texture":"#blue"},"up":{"texture":"#blue"},"down":{"texture":"#blue"}}}
+  ]
+}

@@ -88,12 +88,14 @@ public final class Waterline {
             var pos=d.getBlockPos();
             var ship=VSGameUtilsKt.getLoadedShipManagingPos(mc.level,pos);
             if(ship==null)continue;
-            var plan=d.plan();
-            var local=new Matrix4d().translation(-pos.getX()-.5,-pos.getY()-2.5,-pos.getZ()-.5)
+            var a=d.room.min();var b=d.room.max();
+            var local=new Matrix4d().translation(-pos.getX()-(a.getX()+b.getX()+1)*.5,
+                    -pos.getY()-(a.getY()+b.getY()+1)*.5,-pos.getZ()-(a.getZ()+b.getZ()+1)*.5)
                 .mul(ship.getRenderTransform().getWorldToShip()).translate(eye.x,eye.y,eye.z);
             if(local.getTranslation(new Vector3d()).lengthSquared()>128*128)continue;
             GL20.glUniformMatrix4fv(matrices[n],false,local.get(scratch));
-            GL20.glUniform3f(bounds[n],plan.width+.48f,2.48f,plan.length+.48f);
+            GL20.glUniform3f(bounds[n],(b.getX()-a.getX())*.5f+.48f,
+                (b.getY()-a.getY())*.5f+.48f,(b.getZ()-a.getZ())*.5f+.48f);
             if(++n==LIMIT) break;
         }
         GL20.glUniform1i(count,n);

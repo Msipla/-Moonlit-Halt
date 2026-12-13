@@ -29,11 +29,14 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         spin.time=now;
         double speed=ship.getVelocity().length();
         spin.angle=(float)((spin.angle+dt*(speed<.24?0:Math.min(25,4+speed*3)))%360);
-        for(int s:new int[]{-1,1}) {
-            var mount=drive.getBlockPos().offset(5*s,sub?1:0,sub?7:5);
-            if(!world.getBlockState(mount).is(Wayfarer.TURBINE))continue;
+        boolean custom=drive.plan()==Design.CUSTOM;
+        for(int index=0;index<(custom?drive.motors.size():2);index++) {
+            var offset=custom?drive.motors.get(index):new net.minecraft.core.BlockPos(index==0?-5:5,sub?1:0,sub?7:5);
+            int s=offset.getX()<0?-1:1;
+            var mount=drive.getBlockPos().offset(offset);
+            if(!world.getBlockState(mount).is(custom?Wayfarer.MOTOR:Wayfarer.TURBINE))continue;
             pose.pushPose();
-            pose.translate(.5+5*s,sub?1.5:.5,sub?8.22:6.22);
+            pose.translate(.5+offset.getX(),.5+offset.getY(),1.22+offset.getZ());
             pose.mulPose(Axis.ZP.rotationDegrees(s*spin.angle));
             int blades=sub?5:4;
             for(int i=0;i<blades;i++) {

@@ -1,12 +1,15 @@
 {
   "item.wayfarer.kit": "远行屋 · 展开器（向北展开）",
-  "category.wayfarer":"远行屋",
-  "key.wayfarer.faster":"加挡",
-  "key.wayfarer.slower":"减挡或倒车",
-  "key.wayfarer.left":"向左转",
-  "key.wayfarer.right":"向右转",
-  "key.wayfarer.up":"上升",
-  "key.wayfarer.down":"下降",
-  "key.wayfarer.brake":"制动驻停",
-  "key.wayfarer.panel":"驾驶台与变形"
+  "category.wayfarer": "远行屋",
+  "key.wayfarer.faster": "加挡",
+  "key.wayfarer.slower": "减挡或倒车",
+  "key.wayfarer.left": "向左转",
+  "key.wayfarer.right": "向右转",
+  "key.wayfarer.up": "上升",
+  "key.wayfarer.down": "下降",
+  "key.wayfarer.brake": "制动驻停",
+  "key.wayfarer.panel": "驾驶台与变形",
+  "block.wayfarer.helm": "航行控制台",
+  "block.wayfarer.motor": "巡航推进器",
+  "block.wayfarer.marker": "舱界灯"
 }

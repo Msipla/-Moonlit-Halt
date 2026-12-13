@@ -101,6 +101,7 @@ final class Hull {
             for(int side:new int[]{-1,1})for(int z:new int[]{-4,4})for(int y=1;y<=3;y++)
                 h.put(side*d.width,y,z,CYAN_TERRACOTTA);
         }
+        if(options<9)h.put(1-d.width,1,1-d.length,HELM);
         int finish=options/3%3;
         if(finish!=0) h.parts.replaceAll((p,s)->{
             if(s.is(CYAN_TERRACOTTA)||s.is(WARPED_PLANKS)||s.is(CYAN_WOOL)||s.is(DARK_PRISMARINE))
@@ -255,7 +256,7 @@ final class Hull {
 
     // Only the reserved parts change. Player blocks never enter this map.
     static Map<BlockPos,BlockState> frame(Mode mode,Design d) {
-        if(d==Design.AURORA)return Map.of();
+        if(d==Design.AURORA || d==Design.CUSTOM)return Map.of();
         if(d==Design.BELUGA){
             var foils=new Hull();
             for(int side:new int[]{-1,1}) {
@@ -350,20 +351,6 @@ final class Hull {
                 w.setBlock(p,AIR.defaultBlockState(),Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             return "装配未完成，请检查游戏日志";
         }
-    }
-
-    static boolean sealed(ServerLevel w, BlockPos origin,Design plan) {
-        for(int x=-plan.width;x<=plan.width;x++) for(int y=0;y<=4;y++) for(int z=-plan.length;z<=plan.length;z++) {
-            var p = origin.offset(x,y,z);
-            var state = w.getBlockState(p);
-            if(!state.getFluidState().isEmpty()) return false;
-            if(Math.abs(x)!=plan.width && Math.abs(z)!=plan.length && y!=0 && y!=4) continue;
-            if(state.getBlock() instanceof DoorBlock && !state.getValue(DoorBlock.OPEN) && y>0 && y<4
-                    && (Math.abs(z)==plan.length && Math.abs(x)<plan.width && state.getValue(DoorBlock.FACING).getAxis()==Direction.Axis.Z
-                     || Math.abs(x)==plan.width && Math.abs(z)<plan.length && state.getValue(DoorBlock.FACING).getAxis()==Direction.Axis.X)) continue;
-            if(!state.isCollisionShapeFullBlock(w,p)) return false;
-        }
-        return true;
     }
 
     static boolean change(ServerLevel w, ServerShip ship, BlockPos origin, Mode from, Mode to,Design plan) {

@@ -1,6 +1,7 @@
 package dev.mispla.wayfarer;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
@@ -23,6 +24,10 @@ import net.minecraft.world.level.material.PushReaction;
 public final class Wayfarer implements ModInitializer {
     static final ResourceLocation CONTROL = id("control"), STATUS = id("status");
     static ResourceLocation id(String path) { return new ResourceLocation("wayfarer", path); }
+    static final ResourceLocation OPEN=id("open"), PREVIEW=id("preview"), YARD=id("yard"), NOTICE=id("notice");
+    static final Block HELM=new Helm();
+    static final Block MOTOR=new Block(BlockBehaviour.Properties.of().strength(2).sound(SoundType.METAL));
+    static final Block BEACON=new Block(BlockBehaviour.Properties.of().strength(1).lightLevel(s->14).sound(SoundType.GLASS));
     static final Block CORE = new Keel();
     static final Block PANEL = plate(0), TRIM = plate(0), JET = plate(12), TREAD = plate(0), TURBINE = plate(0);
     static final Item KIT = new Kit();
@@ -34,7 +39,12 @@ public final class Wayfarer implements ModInitializer {
     }
     private static Block plate(int light) { return new Block(metal(light)); }
 
+    private static void part(String name,Block block) {
+        Registry.register(BuiltInRegistries.BLOCK,id(name),block);
+        Registry.register(BuiltInRegistries.ITEM,id(name),new BlockItem(block,new Item.Properties()));
+    }
     public void onInitialize() {
+        part("helm",HELM);part("motor",MOTOR);part("marker",BEACON);
         Registry.register(BuiltInRegistries.BLOCK, id("keel"), CORE);
         Registry.register(BuiltInRegistries.BLOCK, id("panel"), PANEL);
         Registry.register(BuiltInRegistries.BLOCK, id("trim"), TRIM);
@@ -44,10 +54,11 @@ public final class Wayfarer implements ModInitializer {
         Registry.register(BuiltInRegistries.ITEM, id("kit"), KIT);
         TYPE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("keel"),
             FabricBlockEntityTypeBuilder.create(Drive::new, CORE).build());
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> e.accept(KIT));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(MOTOR);e.accept(BEACON);});
         ServerPlayNetworking.registerGlobalReceiver(CONTROL, (server, player, handler, data, sender) -> {
             int action = data.readByte();
             server.execute(() -> {
+                if(action==40){Assembly.confirm(player);return;}
                 if(action>=50 && action<50+Design.CONFIGURATIONS && player.getMainHandItem().is(KIT) && player.mayBuild()) {
                     var kit=player.getMainHandItem();
                     kit.getOrCreateTag().putInt("Blueprint",action-50);
@@ -62,6 +73,11 @@ public final class Wayfarer implements ModInitializer {
 
     private static final class Keel extends Block implements EntityBlock {
         Keel() { super(metal(7)); }
+        public InteractionResult use(BlockState s,Level w,BlockPos pos,net.minecraft.world.entity.player.Player p,
+                net.minecraft.world.InteractionHand hand,net.minecraft.world.phys.BlockHitResult hit) {
+            if(p.getItemInHand(hand).getItem() instanceof BlockItem)return InteractionResult.PASS;
+            return Helm.open(w,pos,p,hand);
+        }
         public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new Drive(pos, state); }
         public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
             if (level.isClientSide || type != TYPE) return null;
@@ -71,12 +87,18 @@ public final class Wayfarer implements ModInitializer {
 
     private static final class Kit extends Item {
         Kit() { super(new Properties().stacksTo(1)); }
+        public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level world,net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand) {
+            if(hand==net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof net.minecraft.server.level.ServerPlayer sp)
+                ServerPlayNetworking.send(sp,YARD,PacketByteBufs.create());
+            return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand),world.isClientSide);
+        }
         public void appendHoverText(ItemStack kit, Level world, java.util.List<Component> lines, TooltipFlag flag) {
             var d=Design.chosen(kit);
-            lines.add(Component.literal(d.title+" · "+d.purpose+"  /  主手按 G 配置"));
+            lines.add(Component.literal(d.title+" · "+d.purpose+"  /  对空右击选配"));
             lines.add(Component.literal("向北展开 · 从南端登舱 · 部署前留出净空"));
         }
         public InteractionResult useOn(UseOnContext ctx) {
+            if(ctx.getLevel().getBlockState(ctx.getClickedPos()).is(HELM))return InteractionResult.PASS;
             var player = ctx.getPlayer();
             if (player == null || !player.mayBuild()) return InteractionResult.FAIL;
             if (ctx.getLevel() instanceof ServerLevel world) {
@@ -86,7 +108,7 @@ public final class Wayfarer implements ModInitializer {
                     return InteractionResult.FAIL;
                 }
                 if (!player.isCreative()) ctx.getItemInHand().shrink(1);
-                player.displayClientMessage(Component.literal("远行屋已展开 · 从南端登舱，按 G 查看驾驶台"), false);
+                player.displayClientMessage(Component.literal("远行屋已展开 · 从南端登舱，右击控制台或龙骨驾驶"), false);
             }
             return InteractionResult.sidedSuccess(ctx.getLevel().isClientSide);
         }
