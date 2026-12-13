@@ -168,7 +168,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             if(plan!=Design.CUSTOM && !Hull.change(w,ship,worldPosition,mode,next,plan)) { say(p,"变形受阻 · 请检查外侧净空和底盘");return; }
             mode=next;
             setChanged();
-            say(p,"已切换至"+mode.title+" · 方向键启动");
+            say(p,"已切换至"+mode.title+" · 请选择巡航挡位");
             return;
         }
         if(a==0) { stop(); return; }
@@ -260,13 +260,14 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             return;
         }
         if(!pilot || engines==0 || !w.getWorldBorder().isWithinBounds(BlockPos.containing(c.x,c.y,c.z))) stop();
+        if(mode==Mode.DIVE && !sealed && (gear!=0 || lift<0 || altitude<height))stop();
         if(steeringTicks--<=0)steer=0;
         if(liftTicks--<=0)lift=0;
         double turn=steer*.53;
         if(Double.isFinite(course)){
             double error=Mth.wrapDegrees(heading(ship)-course);
-            if(Math.abs(error)<.35)course=Double.NaN;
-            else turn=Mth.clamp(Math.toRadians(error)*2,-.53,.53);
+            if(Math.abs(error)<.15 && Math.abs(ship.getAngularVelocity().y())<.018)course=Double.NaN;
+            else turn=Mth.clamp(Math.toRadians(error)*1.65,-.53,.53);
         }
         double vertical=lift;
         if(Double.isFinite(altitude)){

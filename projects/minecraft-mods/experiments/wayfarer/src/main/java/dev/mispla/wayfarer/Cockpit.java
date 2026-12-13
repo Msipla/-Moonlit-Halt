@@ -25,7 +25,7 @@ public final class Cockpit implements ClientModInitializer {
     private static String deg(float v){return Math.round(v)%360+"°";}
     private static KeyMapping faster, slower, left, right, up, down, brake, panel;
     private static KeyMapping key(String name,int code) {
-        return KeyBindingHelper.registerKeyBinding(new KeyMapping("key.wayfarer."+name,name.equals("panel")?code:GLFW.GLFW_KEY_UNKNOWN,"category.wayfarer"));
+        return KeyBindingHelper.registerKeyBinding(new KeyMapping("key.wayfarer."+name,code,"category.wayfarer"));
     }
     static void send(int action) {
         var packet=PacketByteBufs.create();
@@ -40,13 +40,13 @@ public final class Cockpit implements ClientModInitializer {
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents.BLOCK_ENTITY_UNLOAD.register((be,w)->{
             if(be instanceof Drive d)Waterline.visible.remove(d);
         });
-        faster=key("faster",GLFW.GLFW_KEY_UP);
-        slower=key("slower",GLFW.GLFW_KEY_DOWN);
-        left=key("left",GLFW.GLFW_KEY_LEFT);
-        right=key("right",GLFW.GLFW_KEY_RIGHT);
-        up=key("up",GLFW.GLFW_KEY_U);
-        down=key("down",GLFW.GLFW_KEY_O);
-        brake=key("brake",GLFW.GLFW_KEY_B);
+        faster=key("faster",GLFW.GLFW_KEY_UNKNOWN);
+        slower=key("slower",GLFW.GLFW_KEY_UNKNOWN);
+        left=key("left",GLFW.GLFW_KEY_UNKNOWN);
+        right=key("right",GLFW.GLFW_KEY_UNKNOWN);
+        up=key("up",GLFW.GLFW_KEY_UNKNOWN);
+        down=key("down",GLFW.GLFW_KEY_UNKNOWN);
+        brake=key("brake",GLFW.GLFW_KEY_UNKNOWN);
         panel=key("panel",GLFW.GLFW_KEY_G);
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.NOTICE,(client,handler,buf,sender)->{
             String msg=buf.readUtf();
