@@ -174,7 +174,11 @@ final class Hull {
             for(var other:VSGameUtilsKt.getShipsIntersecting(w,area)) if(other.getId()!=ship.getId()) return false;
             if(!w.isEmptyBlock(local) || !w.getEntities((net.minecraft.world.entity.Entity)null,area,e->!e.isSpectator()).isEmpty()) return false;
             for(var b:BlockPos.betweenClosedStream(area.deflate(.015)).toList()) {
-                if(!w.hasChunkAt(b) || !w.getWorldBorder().isWithinBounds(b) || !w.getBlockState(b).getCollisionShape(w,b).isEmpty()) return false;
+                if(!w.hasChunkAt(b) || !w.getWorldBorder().isWithinBounds(b) || w.isOutsideBuildHeight(b)) return false;
+                var state=w.getBlockState(b);
+                // VS treats some non-solid decorations as full voxels, including lanterns.
+                if(!state.isAir() && !state.is(WATER) && !state.is(KELP) && !state.is(KELP_PLANT)
+                    && !state.is(SEAGRASS) && !state.is(TALL_SEAGRASS)) return false;
             }
         }
         for(var p:old.keySet()) if(!next.containsKey(p)) w.setBlock(origin.offset(p),AIR.defaultBlockState(),Block.UPDATE_CLIENTS);
