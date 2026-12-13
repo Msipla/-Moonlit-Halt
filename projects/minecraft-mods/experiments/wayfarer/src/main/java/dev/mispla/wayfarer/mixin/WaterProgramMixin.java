@@ -12,7 +12,7 @@ abstract class WaterProgramMixin {
     @ModifyVariable(method="compileShaderInternal", at=@At("STORE"), index=5, require=0)
     private static String wayfarer$clip(String source, Program.Type type, String name,
                                          InputStream stream, String origin, GlslPreprocessor processor) {
-        if(!"rendertype_translucent".equals(name)) return source;
-        return Waterline.patch(source,type==Program.Type.VERTEX);
+        var layer=Waterline.layer(name);
+        return layer==null?source:layer.patch(source,type==Program.Type.VERTEX);
     }
 }

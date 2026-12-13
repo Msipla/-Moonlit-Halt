@@ -11,6 +11,7 @@ abstract class WaterUniformMixin {
     @Inject(method="apply",at=@At("RETURN"))
     private void wayfarer$volumes(CallbackInfo ci) {
         ShaderInstance shader=(ShaderInstance)(Object)this;
-        if("rendertype_translucent".equals(shader.getName())) Waterline.upload(shader);
+        var layer=Waterline.layer(shader.getName());
+        if(layer!=null) layer.upload(shader);
     }
 }
