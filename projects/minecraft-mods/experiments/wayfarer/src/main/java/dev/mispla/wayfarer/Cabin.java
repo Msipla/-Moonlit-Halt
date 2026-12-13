@@ -18,8 +18,7 @@ public final class Cabin {
     }
     public static boolean dry(Player p,Vec3 eye) {
         if(p instanceof ServerPlayer sp) {
-            var drive=Drive.aboard(sp);
-            return drive!=null && drive.dry();
+            return Drive.dry(sp);
         }
         if(keel==null || local.get()!=p || p.tickCount>expiry)return false;
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(p.level(),keel);

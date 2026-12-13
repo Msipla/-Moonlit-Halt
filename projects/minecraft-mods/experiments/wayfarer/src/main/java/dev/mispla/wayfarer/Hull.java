@@ -55,6 +55,7 @@ final class Hull {
             stair(side,1,-4,DARK_OAK_STAIRS,Direction.SOUTH,false);
             put(side,1,3,BARREL.defaultBlockState().setValue(BarrelBlock.FACING,side<0 ? Direction.EAST : Direction.WEST));
             put(side,0,7,POLISHED_DEEPSLATE);
+            stair(side,-1,8,POLISHED_DEEPSLATE_STAIRS,Direction.NORTH,false);
             put(side,1,7,SPRUCE_FENCE);
         }
         for(int x=-2;x<=2;x++) {
@@ -169,7 +170,8 @@ final class Hull {
             if(old.containsKey(p)) continue;
             var local=origin.offset(p);
             var center=ship.getShipToWorld().transformPosition(new Vector3d(local.getX()+.5,local.getY()+.5,local.getZ()+.5));
-            var area=new AABB(center.x-.5,center.y-.5,center.z-.5,center.x+.5,center.y+.5,center.z+.5);
+            var area=new AABB(center.x-.71,center.y-.5,center.z-.71,center.x+.71,center.y+.5,center.z+.71);
+            for(var other:VSGameUtilsKt.getShipsIntersecting(w,area)) if(other.getId()!=ship.getId()) return false;
             if(!w.isEmptyBlock(local) || !w.getEntities((net.minecraft.world.entity.Entity)null,area,e->!e.isSpectator()).isEmpty()) return false;
             for(var b:BlockPos.betweenClosedStream(area.deflate(.015)).toList()) {
                 if(!w.hasChunkAt(b) || !w.getWorldBorder().isWithinBounds(b) || !w.getBlockState(b).getCollisionShape(w,b).isEmpty()) return false;

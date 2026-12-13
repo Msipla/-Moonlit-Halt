@@ -21,7 +21,7 @@ import org.valkyrienskies.mod.api.BlockEntityPhysicsListener;
 import org.valkyrienskies.mod.common.VSGameUtilsKt;
 
 final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
-    private static final Map<ServerPlayer,Drive> CREW = new WeakHashMap<>();
+    private static final Map<ServerPlayer,BlockPos> CREW = new WeakHashMap<>();
     private UUID owner;
     private Mode mode = Mode.LAND;
     private boolean sealed, active;
@@ -47,13 +47,33 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         for(var m:Mode.values()) if(m.name().equals(tag.getString("Form"))) mode=m;
     }
     static Drive aboard(ServerPlayer p) {
-        Drive drive=CREW.get(p);
-        if(drive==null || drive.isRemoved() || drive.level!=p.level()) return null;
+        var pos=CREW.get(p);
+        if(pos==null || !p.serverLevel().hasChunkAt(pos) || !(p.level().getBlockEntity(pos) instanceof Drive drive)) return null;
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(p.serverLevel(),drive.worldPosition);
         return ship!=null && drive.contains(ship,p) ? drive : null;
     }
-    boolean dry() { return sealed; }
-    private boolean contains(ServerShip ship, Player p) {
+    // On world entry VS can expose the hull before its block ticker starts.
+    // Only accept an actual core inside the same hull and a complete dry shell.
+    static boolean dry(ServerPlayer p) {
+        Drive d=aboard(p);
+        if(d!=null) return d.sealed;
+        if(p.tickCount>100 || !p.level().getFluidState(BlockPos.containing(p.getEyePosition())).is(FluidTags.WATER))return false;
+        var w=p.serverLevel();
+        for(var ship:VSGameUtilsKt.getShipsIntersecting(w,p.getBoundingBox())) {
+            var v=ship.getWorldToShip().transformPosition(new Vector3d(p.getX(),p.getY(),p.getZ()));
+            var feet=BlockPos.containing(v.x,v.y+.05,v.z);
+            for(var pos:BlockPos.betweenClosed(feet.offset(-1,-3,-5),feet.offset(1,-1,5))) {
+                if(!w.hasChunkAt(pos) || !w.getBlockState(pos).is(Wayfarer.CORE))continue;
+                if(w.getBlockEntity(pos) instanceof Drive drive && drive.contains(ship,p)) {
+                    drive.sealed=Hull.sealed(w,pos);
+                    CREW.put(p,pos.immutable());
+                    return drive.sealed;
+                }
+            }
+        }
+        return false;
+    }
+    private boolean contains(Ship ship, Player p) {
         var v=ship.getWorldToShip().transformPosition(new Vector3d(p.getX(),p.getY(),p.getZ()));
         return Math.abs(v.x-worldPosition.getX()-.5)<1.55 && Math.abs(v.z-worldPosition.getZ()-.5)<5.55
             && v.y-worldPosition.getY()>.7 && v.y-worldPosition.getY()<3.8;
@@ -131,13 +151,13 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         boolean pilot=false;
         for(ServerPlayer p:w.getEntitiesOfClass(ServerPlayer.class,new AABB(c.x-9,c.y-3,c.z-9,c.x+9,c.y+6,c.z+9))) {
             if(!contains(ship,p))continue;
-            CREW.put(p,this);
-            if(owner==null)claim(p);
+            CREW.put(p,worldPosition);
+            if(owner==null && !p.isSpectator())claim(p);
             if(p.isAlive() && !p.isSpectator() && p.getUUID().equals(owner))pilot=true;
             if(w.getGameTime()%3==0) {
                 var data=PacketByteBufs.create();
                 data.writeByte(mode.ordinal()).writeByte(gear).writeBoolean(active).writeBoolean(sealed)
-                    .writeFloat((float)ship.getVelocity().length()).writeFloat((float)c.y);
+                    .writeFloat(active ? (float)ship.getVelocity().length() : 0f).writeFloat((float)c.y);
                 data.writeBlockPos(worldPosition);
                 ServerPlayNetworking.send(p,Wayfarer.STATUS,data);
             }
@@ -146,7 +166,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             if(!ship.isStatic())ship.setStatic(true);
             return;
         }
-        if(!pilot) stop();
+        if(!pilot || !w.getWorldBorder().isWithinBounds(BlockPos.containing(c.x,c.y,c.z))) stop();
         if(steeringTicks--<=0)steer=0;
         if(liftTicks--<=0)lift=0;
         double desired=height;
@@ -161,6 +181,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             else if(mode==Mode.SEA)desired=water+.42;
             else desired=Math.min(water+.42,desired+lift*.12);
         }
+        // Do not accumulate a huge height command while pressing against rock.
+        if(mode==Mode.AIR || mode==Mode.DIVE) desired=Mth.clamp(desired,c.y-2.5,c.y+2.5);
         height=Mth.clamp(desired,w.getMinBuildHeight()+2,w.getMaxBuildHeight()-8);
         if(gear==0 && steer==0 && lift==0) {
             if(++idle>8 && ((ship.getVelocity().lengthSquared()<.008 && ship.getAngularVelocity().lengthSquared()<.002) || idle>50)) {
@@ -185,7 +207,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         accel.sub(ship.getVelocity()).mul(3.3);
         if(accel.lengthSquared()>100)accel.normalize(10);
         accel.y+=space.getAerodynamicUtils().getAtmosphereForDimension(space.getDimension()).getThird();
-        ship.applyWorldForce(accel.mul(ship.getMass()),null);
+        ship.applyWorldForce(accel.mul(ship.getMass()),ship.getKinematics().getPosition());
 
         var up=rotation.transform(new Vector3d(0,1,0));
         var torque=up.cross(0,1,0).mul(26);
