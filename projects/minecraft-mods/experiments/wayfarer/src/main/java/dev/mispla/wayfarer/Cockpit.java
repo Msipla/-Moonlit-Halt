@@ -92,6 +92,7 @@ public final class Cockpit implements ClientModInitializer {
             if(mc.player==null) ticks=0;
             if(ticks>0)ticks--;
             if(noticeTicks>0)noticeTicks--;
+            Machinery.update(mc);
             boolean ready=ticks>0 && mc.screen==null;
             if(faster.consumeClick() && ready)send(1);
             if(slower.consumeClick() && ready)send(2);

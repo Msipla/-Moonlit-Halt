@@ -60,7 +60,7 @@ final class Chart extends Screen {
     }
     private static void send(int action,BlockPos p){
         var buf=PacketByteBufs.create();
-        buf.writeByte(action).writeBlockPos(p);
+        buf.writeByte(action);buf.writeBlockPos(p);
         ClientPlayNetworking.send(Wayfarer.NAV,buf);
     }
     // Use only loaded columns. The chart never forces terrain generation.

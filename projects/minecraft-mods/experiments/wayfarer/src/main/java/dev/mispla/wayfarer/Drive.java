@@ -137,7 +137,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     }
     void navigate(ServerPlayer p,int action,BlockPos target) {
         if(!p.getUUID().equals(owner) || p.isSpectator())return;
-        var ship=VSGameUtilsKt.getLoadedShipManagingPos(level,worldPosition);
+        var ship=VSGameUtilsKt.getLoadedShipManagingPos(p.serverLevel(),worldPosition);
         if(ship==null)return;
         var center=ship.getTransform().getPositionInWorld();
         if(action>=0 && action<Passage.SLOTS){
@@ -306,6 +306,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 course=trip.bearing;
                 double delta=Math.abs(Mth.wrapDegrees(course-yaw));
                 gear=delta>12?0:trip.distance>24?3:trip.distance>9?2:1;
+                if(trip.astern)gear=-Math.min(gear,2);
                 cruiseLimit=Math.max(.45,trip.distance*.55);
             }
         }
@@ -344,7 +345,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             }
         } else idle=0;
         double thrust=engines<2?.75:1;
-        order=new Order(Math.min(cruiseLimit,gear*mode.speed*.25*thrust),turn,height);
+        order=new Order(Mth.clamp(gear*mode.speed*.25*thrust,-cruiseLimit,cruiseLimit),turn,height);
     }
 
     public void physTick(PhysShip ship, PhysLevel space) {

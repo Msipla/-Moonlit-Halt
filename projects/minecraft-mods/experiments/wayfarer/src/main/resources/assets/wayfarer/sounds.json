@@ -1,0 +1,17 @@
+{
+  "engine": {
+    "sounds": [
+      "wayfarer:engine"
+    ]
+  },
+  "clutch": {
+    "sounds": [
+      "wayfarer:clutch"
+    ]
+  },
+  "brake": {
+    "sounds": [
+      "wayfarer:brake"
+    ]
+  }
+}

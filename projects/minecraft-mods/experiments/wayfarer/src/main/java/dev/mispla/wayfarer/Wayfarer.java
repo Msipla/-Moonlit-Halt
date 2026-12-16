@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -22,6 +23,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
 
 public final class Wayfarer implements ModInitializer {
+    static final SoundEvent ENGINE=SoundEvent.createVariableRangeEvent(id("engine"));
+    static final SoundEvent CLUTCH=SoundEvent.createVariableRangeEvent(id("clutch"));
+    static final SoundEvent BRAKE=SoundEvent.createVariableRangeEvent(id("brake"));
     static final ResourceLocation NAV=id("nav");
     static final ResourceLocation CONTROL = id("control"), STATUS = id("status");
     static ResourceLocation id(String path) { return new ResourceLocation("wayfarer", path); }
@@ -45,6 +49,8 @@ public final class Wayfarer implements ModInitializer {
         Registry.register(BuiltInRegistries.ITEM,id(name),new BlockItem(block,new Item.Properties()));
     }
     public void onInitialize() {
+        for(var sound:new SoundEvent[]{ENGINE,CLUTCH,BRAKE})
+            Registry.register(BuiltInRegistries.SOUND_EVENT,sound.getLocation(),sound);
         part("helm",HELM);part("motor",MOTOR);part("marker",BEACON);
         Registry.register(BuiltInRegistries.BLOCK, id("keel"), CORE);
         Registry.register(BuiltInRegistries.BLOCK, id("panel"), PANEL);

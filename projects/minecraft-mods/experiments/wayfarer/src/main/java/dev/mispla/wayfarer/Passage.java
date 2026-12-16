@@ -13,6 +13,7 @@ final class Passage {
     static final int SLOTS=4;
     final BlockPos[] log=new BlockPos[SLOTS];
     BlockPos target;
+    boolean astern;
     private int stalled;
     private double best;
     private long start;
@@ -44,6 +45,9 @@ final class Passage {
         distance=Math.hypot(dx,dz);
         if(distance<.85)return "抵达  ·  自动制动";
         bearing=(Math.toDegrees(Math.atan2(dx,-dz))+360)%360;
+        // Back away from a berth instead of pivoting a long hull through the pier.
+        if(best==Double.POSITIVE_INFINITY)astern=Math.abs(Mth.wrapDegrees(bearing-heading))>145;
+        if(astern)bearing=(bearing+180)%360;
         if(distance<best-.25){best=distance;stalled=0;}
         if(++stalled>200)return "航程受阻  ·  请接管";
         if(mode!=Hull.Mode.LAND && Math.abs(Mth.wrapDegrees(bearing-heading))<12
@@ -57,8 +61,10 @@ final class Passage {
         int reach=Mth.clamp((int)Math.ceil(ship.getVelocity().length()*.8)+2,3,10);
         int width=box.maxX()-box.minX(), high=box.maxY()-box.minY();
         if(width>64 || high>48)return true;
+        // Beyond the final stop the quay itself is allowed, not part of our path.
+        reach=Math.min(reach,(int)Math.ceil(distance));
         for(int z=1;z<=reach;z++)for(int i=0;i<=width;i++)for(int j=0;j<=high;j++){
-            ship.getShipToWorld().transformPosition(v.set(box.minX()+i+.5,box.minY()+j+.5,box.minZ()-z+.5));
+            ship.getShipToWorld().transformPosition(v.set(box.minX()+i+.5,box.minY()+j+.5,astern?box.maxZ()+z+.5:box.minZ()-z+.5));
             var p=BlockPos.containing(v.x,v.y,v.z);
             if(!w.hasChunkAt(p) || !w.getWorldBorder().isWithinBounds(p))return true;
             var state=w.getBlockState(p);
