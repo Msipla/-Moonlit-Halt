@@ -15,13 +15,14 @@ import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 public final class Cockpit implements ClientModInitializer {
+    static Chart.Fix fix;
     private static Design design=Design.ROVER;
-    private static int ticks, mode, gear, cooldown;
-    private static boolean running, sealed;
-    private static float speed, height,heading,course,altitude;
-    private static boolean pilot;
-    private static int engines,noticeTicks;
-    private static String notice="";
+    static int ticks, mode, gear, cooldown;
+    static boolean running, sealed;
+    static float speed, height,heading,course,altitude;
+    static boolean pilot;
+    static int engines,noticeTicks;
+    static String notice="";
     private static String deg(float v){return Math.round(v)%360+"°";}
     private static KeyMapping faster, slower, left, right, up, down, brake, panel;
     private static KeyMapping key(String name,int code) {
@@ -51,7 +52,7 @@ public final class Cockpit implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.NOTICE,(client,handler,buf,sender)->{
             String msg=buf.readUtf();
             client.execute(()->{
-                if(client.screen instanceof Panel){notice=msg;noticeTicks=45;}
+                if(client.screen instanceof Panel || client.screen instanceof Chart){notice=msg;noticeTicks=45;}
                 else if(client.player!=null)client.player.displayClientMessage(Component.literal(msg),true);
             });
         });
@@ -80,8 +81,9 @@ public final class Cockpit implements ClientModInitializer {
             float dir=buf.readFloat(),target=buf.readFloat(),level=buf.readFloat();
             int count=buf.readByte();
             boolean owner=buf.readBoolean();
+            var nav=Chart.Fix.decode(buf);
             client.execute(()->{
-                heading=dir;course=target;altitude=level;engines=count;pilot=owner;
+                fix=nav;heading=dir;course=target;altitude=level;engines=count;pilot=owner;
                 design=hull;mode=m;gear=g;running=active;sealed=dry;speed=v;height=h;ticks=9;
                 if(client.player!=null)Cabin.update(client.player,pos,dry,room);
             });
@@ -113,7 +115,7 @@ public final class Cockpit implements ClientModInitializer {
             g.drawString(mc.font,Hull.Mode.values()[mode].title+"  "+(running?"巡航 "+gear:"驻停"),x+8,12,0xff9befdc);
             g.drawString(mc.font,String.format(Locale.ROOT,"%.1f m/s   Y %.1f",speed,height),x+80,12,0xfff5f5e9);
             g.drawString(mc.font,sealed?"密封":"通风",x+190,12,sealed?0xff98f3dc:0xffffc578);
-            g.drawString(mc.font,deg(heading)+"    右击控制台或龙骨  /  "+panel.getTranslatedKeyMessage().getString()+" 驾驶台",x+8,24,0xffc5d1da);
+            g.drawString(mc.font,deg(heading)+"    "+(fix.progress().isEmpty()?"右击控制台或龙骨  /  "+panel.getTranslatedKeyMessage().getString()+" 驾驶台":fix.progress()),x+8,24,0xffc5d1da);
         });
     }
     private static class Panel extends Screen {
@@ -124,7 +126,7 @@ public final class Cockpit implements ClientModInitializer {
         public boolean isPauseScreen(){return false;}
         private Button keycap(int dx,int dy,int w,String label,int code) {
             var button=new Button(x+dx,y+dy,w,18,Component.literal(label),b->{
-                if(code<0)onClose();else send(code);
+                if(code==-2)minecraft.setScreen(new Chart(this));else if(code<0)onClose();else send(code);
             },narration->narration.get()){
                 @Override public void renderWidget(GuiGraphics g,int mx,int my,float delta){
                     int bg=code==0?0xff873e36:0xff244453;
@@ -159,8 +161,9 @@ public final class Cockpit implements ClientModInitializer {
                 keycap(64+59*j,124,56,labels[j],codes[j]);
                 keycap(64+59*j,146,56,rise[j],climb[j]);
             }
-            keycap(10,198,140,"制动  /  驻停",0);
-            keycap(157,198,141,"离开控制台",-1);
+            keycap(10,198,90,"制动驻停",0);
+            keycap(105,198,92,"航图  /  直航",-2);
+            keycap(202,198,96,"离开控制台",-1);
         }
         public void tick(){if(ticks<=0)onClose();}
         private void label(GuiGraphics g,String msg,int dx,int dy,int color){
@@ -189,7 +192,7 @@ public final class Cockpit implements ClientModInitializer {
                 mode==3&&!sealed?"舱室失密，请立即上浮或修补":
                 design==Design.CUSTOM?"推进器 × "+engines+"    "+(engines==1?"单机 75%":"全速")+"    "+(sealed?"可潜航":"潜航需密封舱"):
                 design==Design.AURORA?"从两侧舱门可通往观景甲板":"停稳后切换形态，驾驶员离船自动制动";
-            label(g,noticeTicks>0?notice:tip,11,175,gold);
+            label(g,noticeTicks>0?notice:!fix.progress().isEmpty()?fix.progress():tip,11,175,gold);
             super.render(g,mx,my,delta);
         }
     }

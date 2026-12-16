@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
 
 public final class Wayfarer implements ModInitializer {
+    static final ResourceLocation NAV=id("nav");
     static final ResourceLocation CONTROL = id("control"), STATUS = id("status");
     static ResourceLocation id(String path) { return new ResourceLocation("wayfarer", path); }
     static final ResourceLocation OPEN=id("open"), PREVIEW=id("preview"), YARD=id("yard"), NOTICE=id("notice");
@@ -55,6 +56,14 @@ public final class Wayfarer implements ModInitializer {
         TYPE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("keel"),
             FabricBlockEntityTypeBuilder.create(Drive::new, CORE).build());
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(MOTOR);e.accept(BEACON);});
+        ServerPlayNetworking.registerGlobalReceiver(NAV,(server,player,handler,buf,sender)->{
+            int action=buf.readByte();
+            BlockPos target=buf.readBlockPos();
+            server.execute(()->{
+                Drive drive=Drive.aboard(player);
+                if(drive!=null && drive.getLevel()==player.level())drive.navigate(player,action,target);
+            });
+        });
         ServerPlayNetworking.registerGlobalReceiver(CONTROL, (server, player, handler, data, sender) -> {
             int action = data.readByte();
             server.execute(() -> {
