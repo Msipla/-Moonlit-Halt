@@ -11,5 +11,8 @@
   "key.wayfarer.panel": "Controls",
   "block.wayfarer.helm": "Helm",
   "block.wayfarer.motor": "Propulsor",
-  "block.wayfarer.marker": "Cabin marker"
+  "block.wayfarer.marker": "Cabin marker",
+  "block.wayfarer.galley": "Lantern Galley",
+  "tooltip.wayfarer.galley": "At 1 block/s or faster: double cooking and fuel speed.",
+  "tooltip.wayfarer.galley.assembly": "Empty the smoker and let it cool before assembly."
 }

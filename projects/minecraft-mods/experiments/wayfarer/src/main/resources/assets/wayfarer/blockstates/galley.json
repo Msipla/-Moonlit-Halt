@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,lit=false,draft=false": {
+      "model": "wayfarer:block/galley",
+      "y": 0
+    },
+    "facing=north,lit=true,draft=false": {
+      "model": "wayfarer:block/galley_lit",
+      "y": 0
+    },
+    "facing=north,lit=true,draft=true": {
+      "model": "wayfarer:block/galley_draft",
+      "y": 0
+    },
+    "facing=north,lit=false,draft=true": {
+      "model": "wayfarer:block/galley",
+      "y": 0
+    },
+    "facing=east,lit=false,draft=false": {
+      "model": "wayfarer:block/galley",
+      "y": 90
+    },
+    "facing=east,lit=true,draft=false": {
+      "model": "wayfarer:block/galley_lit",
+      "y": 90
+    },
+    "facing=east,lit=true,draft=true": {
+      "model": "wayfarer:block/galley_draft",
+      "y": 90
+    },
+    "facing=east,lit=false,draft=true": {
+      "model": "wayfarer:block/galley",
+      "y": 90
+    },
+    "facing=south,lit=false,draft=false": {
+      "model": "wayfarer:block/galley",
+      "y": 180
+    },
+    "facing=south,lit=true,draft=false": {
+      "model": "wayfarer:block/galley_lit",
+      "y": 180
+    },
+    "facing=south,lit=true,draft=true": {
+      "model": "wayfarer:block/galley_draft",
+      "y": 180
+    },
+    "facing=south,lit=false,draft=true": {
+      "model": "wayfarer:block/galley",
+      "y": 180
+    },
+    "facing=west,lit=false,draft=false": {
+      "model": "wayfarer:block/galley",
+      "y": 270
+    },
+    "facing=west,lit=true,draft=false": {
+      "model": "wayfarer:block/galley_lit",
+      "y": 270
+    },
+    "facing=west,lit=true,draft=true": {
+      "model": "wayfarer:block/galley_draft",
+      "y": 270
+    },
+    "facing=west,lit=false,draft=true": {
+      "model": "wayfarer:block/galley",
+      "y": 270
+    }
+  }
+}

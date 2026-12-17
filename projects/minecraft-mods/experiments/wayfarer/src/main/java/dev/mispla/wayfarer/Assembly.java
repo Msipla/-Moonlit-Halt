@@ -51,6 +51,8 @@ final class Assembly {
                 && !(s.getBlock() instanceof PistonHeadBlock),"请移走流体、床、活塞或受保护方块");
             if(s.hasBlockEntity()){
                 var be=w.getBlockEntity(pos);
+                if(be instanceof Galley.Oven oven)
+                    require(oven.isEmpty() && !s.getValue(Galley.LIT),"请先取出舷灯灶内的全部物品并等火熄灭，再装配");
                 require(be instanceof BarrelBlockEntity || be instanceof ChestBlockEntity || be instanceof AbstractFurnaceBlockEntity
                     || be instanceof SignBlockEntity,"暂不支持这种方块实体 · "+pos.toShortString());
             }

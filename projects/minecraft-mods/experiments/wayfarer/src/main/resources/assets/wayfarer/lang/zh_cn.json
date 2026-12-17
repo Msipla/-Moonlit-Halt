@@ -11,5 +11,8 @@
   "key.wayfarer.panel": "驾驶台与变形",
   "block.wayfarer.helm": "航行控制台",
   "block.wayfarer.motor": "巡航推进器",
-  "block.wayfarer.marker": "舱界灯"
+  "block.wayfarer.marker": "舱界灯",
+  "block.wayfarer.galley": "舷灯灶",
+  "tooltip.wayfarer.galley": "航速达到 1 格/秒时，青灯亮起，烹饪和燃料消耗同步加快一倍。",
+  "tooltip.wayfarer.galley.assembly": "装配前请取空物品，等炉火熄灭。"
 }

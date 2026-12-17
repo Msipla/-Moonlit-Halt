@@ -1,0 +1,6 @@
+{
+  "parent": "wayfarer:block/galley_lit",
+  "textures": {
+    "dial": "minecraft:block/sea_lantern"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "wayfarer:block/galley",
+  "textures": {
+    "fire": "minecraft:block/shroomlight"
+  }
+}

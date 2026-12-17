@@ -33,6 +33,8 @@ public final class Wayfarer implements ModInitializer {
     static final Block HELM=new Helm();
     static final Block MOTOR=new Block(BlockBehaviour.Properties.of().strength(2).sound(SoundType.METAL));
     static final Block BEACON=new Block(BlockBehaviour.Properties.of().strength(1).lightLevel(s->14).sound(SoundType.GLASS));
+    static final Block GALLEY=new Galley();
+    static BlockEntityType<Galley.Oven> GALLEY_TYPE;
     static final Block CORE = new Keel();
     static final Block PANEL = plate(0), TRIM = plate(0), JET = plate(12), TREAD = plate(0), TURBINE = plate(0);
     static final Item KIT = new Kit();
@@ -61,7 +63,10 @@ public final class Wayfarer implements ModInitializer {
         Registry.register(BuiltInRegistries.ITEM, id("kit"), KIT);
         TYPE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("keel"),
             FabricBlockEntityTypeBuilder.create(Drive::new, CORE).build());
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(MOTOR);e.accept(BEACON);});
+        part("galley",GALLEY);
+        GALLEY_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("galley"),
+            FabricBlockEntityTypeBuilder.create(Galley.Oven::new,GALLEY).build());
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(MOTOR);e.accept(BEACON);e.accept(GALLEY);});
         ServerPlayNetworking.registerGlobalReceiver(NAV,(server,player,handler,buf,sender)->{
             int action=buf.readByte();
             BlockPos target=buf.readBlockPos();

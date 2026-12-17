@@ -1,12 +1,23 @@
-# 远行屋 · Wayfarer 0.4.0
+# 远行屋 · Wayfarer 0.5.0
 
 在船坞搭好一艘船，装配后用控制台选定目的地。离席后，推开舱门走到前窗，看浮灯、栈桥和灯塔依次靠近。
 
-[下载本体](artifacts/wayfarer-0.4.0.jar) · [往返与制动采样](evidence/tide.csv) · [任务与交付](TASK.md)
+[下载 0.5.0 本体](artifacts/wayfarer-0.5.0.jar) · [实机画面与采样](evidence/life-at-sea/README.md) · [任务与交付](TASK.md)
 
 ![暮灯屿试航时的停泊外景](evidence/twilight.jpg)
 
-## 装好以后
+## 0.5 · 试造、观察、生活
+
+- **确认前看清船体。** 自造船预览可切换完整外观、逐层剖开和仅看部件。逐层模式从龙骨往上显示，部件模式只显示龙骨位置、控制台、推进器和舱界灯。拖动转视角，滚轮缩放；只改变视图，不会改变装配范围。
+- **从驾驶台看地形。** 打开「航图 / 直航」→「中线测深」。剖面同时显示艏、艉方向各 34 格，以当前船位高度为基准；蓝色是水，橙色是固体或熔岩回波，斜纹是无数据或被遮挡。只读客户端已加载地形，不触发区块加载，不代表整艘船或航线的净空；屏幕右侧仍可制动。
+
+- **在船上开火做饭。** 舷灯灶（`wayfarer:galley`）用标准烟熏炉界面做食物。实际航速达到约 1 格/秒且正在烹调时显示青色抽风灯、烹调和燃料消耗同时加快，不增加每份燃料产量。把它放在舱内，不能代替密封墙。装配前必须取空三格、等熄火，以保护库存。合成：铜锭／碗／铜锭，第二排中间放烟熏炉。
+
+### 安装 0.5
+
+Minecraft **Java 1.20.1**、**Java 17**、**Fabric Loader 0.17.2**。把 [0.5.0 JAR](artifacts/wayfarer-0.5.0.jar)、[Fabric API 0.92.6+1.20.1](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.92.6%2B1.20.1/) 和 [Valkyrien Skies 2.4.11（Fabric）](https://modrinth.com/mod/valkyrien-skies/version/qJr3y5vI) 放入同一个实例的 `mods` 文件夹。不要同时保留两个远行屋 JAR。升级旧世界前先备份，推荐先在副本上试航。此版不改世界生成；0.4 暮灯屿独立地图可用旧整包，从下文回看原试航路线。
+
+## 0.4 暮灯屿：装好以后
 
 Java 17，Minecraft Java 1.20.1，Fabric Loader 0.17.2。单装本体还需下文两项前置。试玩整包另附模组、前置、独立的「暮灯屿」存档和操作说明。岛、航标、样船和码头仅存在于这张地图。请先备份，不覆盖同名存档。新建世界可直接制作部件自造船。
 
@@ -46,6 +57,8 @@ Java 17，Minecraft Java 1.20.1，Fabric Loader 0.17.2。单装本体还需下�
 也可在创造栏查找，或用 /give @s wayfarer:kit、wayfarer:helm、wayfarer:motor、wayfarer:marker。
 
 ## 0.4 试航 · 2026-12-16
+
+[0.4.0 本体](artifacts/wayfarer-0.4.0.jar) · [往返与制动采样](evidence/tide.csv)
 
 [航图](evidence/wcourse.jpg) · [生活舱](evidence/winside.jpg) · [途中开桶](evidence/wbarrel.jpg) · [重载选泊位](evidence/finalreload.jpg) · [返航](evidence/vhome2.jpg) · [障碍制动](evidence/barrier.jpg)
 

@@ -1,0 +1,3 @@
+{"CookTime": 60, "BurnTime": 741, "x": -28669951, "y": 127, "Items": [{"id": "minecraft:cod", "Count": 16, "Slot": 0}, {"id": "minecraft:charcoal", "Count": 1, "Slot": 1}, {"id": "minecraft:cooked_cod", "Count": 16, "Slot": 2}], "z": 12290047, "id": "wayfarer:galley", "CookTimeTotal": 100, "RecipesUsed": {"minecraft:cooked_cod_from_smoking": 16}, "region": "r.-55996.24003.mca", "LastUpdate": 3111}
+{"x": -28669951, "y": 127, "Items": [], "z": 12290045, "id": "minecraft:barrel", "region": "r.-55996.24003.mca", "LastUpdate": 3111}
+{"Design": 3, "Form": "SEA", "x": -28669952, "y": 126, "z": 12290052, "id": "wayfarer:keel", "region": "r.-55996.24004.mca", "LastUpdate": 2015}

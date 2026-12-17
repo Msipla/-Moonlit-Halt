@@ -44,6 +44,8 @@ final class Chart extends Screen {
     protected void init(){
         left=width/2-154;top=height/2-112;
         project();
+        addRenderableWidget(Button.builder(Component.literal("中线测深"),b->minecraft.setScreen(new Sounder(this)))
+            .bounds(left+118,top+3,80,16).build());
         for(int i=0;i<marks.length;i++){
             int index=i;
             marks[i]=button(41+i*19,"",()->{
@@ -109,7 +111,7 @@ final class Chart extends Screen {
         var nav=Cockpit.fix;
         g.fill(left,top,left+308,top+225,0xfb0e222c);
         g.fill(left,top,left+308,top+2,MINT);
-        label(g,"近岸航图     /     上北   右东",8,7,MINT);
+        label(g,"近岸航图  上北右东",8,7,MINT);
         label(g,"泊位记录",204,7,GOLD);
         int x=left+6,y=top+20;
         g.blit(MAP,x,y,0,0,SIZE,SIZE,SIZE,SIZE);
