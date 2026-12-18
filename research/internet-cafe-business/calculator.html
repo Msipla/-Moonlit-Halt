@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>门店增收测算 · 兰州</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f4;color:#132f37;font:16px/1.6 system-ui,sans-serif;margin:0}main{margin:auto;max-width:1000px;padding:24px 16px 80px}h1{font-size:clamp(24px,5vw,36px);margin:5px 0}h2{margin:18px 0 8px;font-size:20px}p,small{color:#4a636a;margin:8px 0}header{border-top:5px solid #14685f;padding:14px 0}small{font-size:13px}section{background:white;padding:18px;border:1px solid #dce4e1;border-radius:12px;margin:12px 0}section h2:first-child{margin-top:0}.grid,nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(204px,1fr));gap:12px}nav{grid-template-columns:2fr 1fr auto}label{font-size:14px;display:block}input,select,button{font:inherit;font-size:16px;border:1px solid #cad7d4;border-radius:6px;background:#fbfcfc;color:#15545e;padding:9px;min-width:0;width:100%}input{margin-top:4px;font-variant-numeric:tabular-nums}button{cursor:pointer;background:#15545e;color:white}#results div{padding:10px;background:#edf5f1;border-radius:6px}strong{font-size:21px;display:block;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.loss{color:#a8391b}.gain{color:#076754}summary{cursor:pointer;font-weight:bold}output{display:block;margin-top:12px;font-size:18px}footer{margin:13px 0;font-size:14px;color:#4a636a}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:9px}.grid>*{min-width:0}label{display:flex;flex-direction:column;justify-content:space-between;font-size:13px}nav{grid-template-columns:1fr 1fr}nav select:first-child{grid-column:span 2}section{padding:13px}strong{font-size:18px}small{font-size:12px}}@media print{body{background:white}section{break-inside:avoid}button{display:none}}
+</style>
+<main><header><small>兰州 · 经营研究　/　2026.12</small><h1>多做一单，家里能多留多少钱？</h1><p>离线月度试算，金额均为人民币。示例未经门店验证。切换业务或情景将重置上方模型，刷新后清空全部改动。可打印留存。</p></header>
+<nav><select id="biz" aria-label="业务"></select><select id="sc" aria-label="情景"><option>保守</option><option selected>基准</option><option>乐观</option></select><button id="reset">恢复示例</button></nav>
+<section><p id="hint"></p><div class="grid" id="results" aria-live="polite"></div><p id="warn"></p></section>
+<section><h2>替换为实际参数</h2><div class="grid" id="form"></div><p>按月稳定经营估算。渠道费、净赔损及外部分账均以原订单计。税费默认留空口径（填 0），请按实际增量补入。成本含设备损耗预留。首月按均匀开单、应收按流水全额滞后估算，未计信用期。回收按月利润摊算，不代表到账日。</p>
+<details><summary>口径和使用限制</summary><p>单笔贡献 = 单价扣渠道、赔损及分账 − 直接成本 − 获客耗材 − 被替代贡献 − 家庭计时。排班服务的直接成本按人时乘人数和时长，工资按全部排班计。月利润再扣工资、固定支出、固定管理工时及所填税费。保本价和保本量仅在其他项不变时成立。月结余扣了损耗预留，未扣家庭时间价值。代收、分账不能都算自己的收入。高峰挤占请另加到直接成本。</p><p>各业务独立分析，不要合并有重叠的时段、客人或商品。任何收费陪玩、护航及赛事需另行核实授权。该工具不联网、不保存信息。</p></details></section>
+<section><h2>用试验时段和对照时段复核</h2><p>独立计算，适用于同等可售容量、同样时长的两组时段。分别输入两店合计数，包含其他顾客的变化。按消费确认收入，充值本金不重复记。成本含商品、电耗、磨损、渠道、退款、获客、增量外聘人工和税费等。两列均不含家庭时间与一次性费用。</p><div class="grid" id="trial"></div><output id="actual" aria-live="polite"></output></section>
+<footer>不输入姓名、证件、账号、联系方式或流水明细。所有结果均依赖输入，不能替代账务核算。</footer></main>
+<script>
+const items=[
+['三人连座','一组 3 人 × 3 小时。原消费损失按相同 9 机时计算。',{
+ q:[12,32,60],p:[45,54,63],v:8.55,x:[80,40,20],b:45,f:2,r:1,a:2,m:6,F:30,o:3,S:60}],
+['球桌预约','一桌 90 分钟。扣除本来会卖出的台时或被挤掉的其他贡献。',{
+ q:[10,30,55],p:[24,30,36],v:3,x:[80,35,15],b:27,f:2,r:1,a:1,m:5,F:20,o:2,S:40}],
+['存量零售','仅输入扣除原销量及替代后的净增件数。核对全品类毛利和报损。',{
+ q:[20,80,180],p:6,v:3.5,x:0,b:0,f:1,r:0,a:0,m:0.5,F:10,o:1.5,S:20}],
+['单人陪玩','每单 1 小时，额外准备占用计入时长。队时是全员同时可用的小时数。',{
+ p:[40,60,85],H:120,u:[40,60,80],t:[1.1,1.05,1],n:1,w:[26,28,32],v:1.5,f:[10,6,3],r:[7,4,2],a:[8,5,3],m:6,F:300,o:12,S:500}],
+['双人纯绿护航','两个服务人员同步排班，包含补局。仅用于评估，未假设已获商业授权。',{
+ p:[100,128,168],H:120,u:[35,60,80],t:[1.5,1.15,0.9],n:2,w:[32,35,40],v:1.5,f:[10,6,3],r:[12,7,4],a:[20,12,6],m:10,F:500,o:20,S:1000}],
+['外部派单','按整单给外部服务团队分账，不另付队员保底，需独立确认供给、合同与责任。',{
+ q:[30,100,250],p:[100,128,168],d:[80,75,70],v:0,f:[8,5,3],r:[10,6,3],a:[18,10,5],m:10,F:400,o:18,S:500}]
+];
+const labels={q:'月完成量（组 / 桌次 / 件 / 单）',p:'单价（元）',x:'替代或挤占率 %',b:'原业务每单位贡献（元）',H:'每月排班队时',u:'有效利用率 %',t:'实际占队小时 / 单',n:'每队人数',w:'每人全成本 / 排班小时',v:'单位直接成本（排班为每人时）',f:'渠道及交易费率 %',r:'退款赔付净损失率 %',d:'外部分账占全单 %',a:'每单获客与耗材（元）',m:'每单家庭管理分钟',F:'每月新增固定支出（元）',o:'每月固定家庭工时',h:'家庭时间价值（元/时）',S:'一次性启动支出（元）',z:'新增月税费估计（元）',l:'平均收款天数',i:'额外库存占款（元）'};
+function scenario(idx,s){
+ let v=Object.fromEntries(Object.entries(items[idx][2]).map(([k,x])=>[k,Array.isArray(x)?x[s]:x]));
+ return {...v,h:25,z:0,l:idx>=3?7:0,i:0};
+}
+function calc(V){
+ const {q,p,x=0,b=0,H,u,t,n,w,v,f,r,d=0,a,m,F,o,h,S,z,l,i}=V;
+ const Q=H===undefined?q:Math.floor(H*u/(100*t)+1e-9);
+ const labor=H===undefined?0:H*n*w;
+ const direct=H===undefined?v:v*n*t;
+ const margin=1-(f+r+d)/100;
+ const unit=p*margin-direct-a-b*x/100;
+ const cm=unit-m*h/60;
+ const fixed=labor+F+o*h;
+ const cash=Q*unit-labor-F-z;
+ const profit=cash-(o+m*Q/60)*h;
+ const be=cm>0?Math.ceil((fixed+z)/cm-1e-9):null;
+ const price=margin>0&&Q>0?(direct+a+b*x/100+m*h/60+(fixed+z)/Q)/margin:null;
+ const due=p*Q*l/30;
+ return {Q,labor,direct,unit,cm,fixed,cash,profit,be,price,due,top:p*Q,first:cash-S-i-due,need:H===undefined||be===null?null:be*t/H*100,months:profit>0?(S+i+due)/profit:null};
+}
+
+const $=x=>document.getElementById(x),num=x=>x==null?'—':x.toLocaleString('zh-CN',{maximumFractionDigits:2,minimumFractionDigits:2});
+items.forEach(([s])=>$('biz').add(new Option(s)));
+function field(key,label,v){return '<label>'+label+'<input type="number" step="'+(['n','q'].includes(key)?1:'any')+'" id="'+key+'" min="'+(['H','n'].includes(key)?1:key==='t'?0.01:0)+'" '+(['f','r','x','u','d'].includes(key)?'max="100"':key==='l'?'max="30"':'')+' value="'+v+'" required></label>'}
+function read(id){let fields=[...$(id).querySelectorAll('input')];return fields.every(x=>x.validity.valid&&Number.isFinite(x.valueAsNumber)&&x.valueAsNumber<1e9)?Object.fromEntries(fields.map(x=>[x.id,x.valueAsNumber])):null}
+function update(){
+ let v=read('form');$('results').textContent='';$('warn').textContent='';
+ if(!v||v.f+v.r+(v.d||0)>100){$('warn').textContent='请核对非负数值、整数数量、费率合计不超过 100%、收款期不超过 30 天。';return}
+ let r=calc(v);
+ let fields=[['月增量利润',r.profit],['月结余（未扣家庭工时）',r.cash],['首月可用资金变化',r.first],['单位贡献（未摊固定项）',r.cm],['完成量 / 月',r.Q],['订单总额 / 月',r.top],['保本量 / 月',r.be],['当前量保本单价',r.price],['启动及占款回收（月）',r.months],['月底应收占用',r.due]];
+ if(v.H)fields.push(['队员月成本',r.labor],['保本利用率 %',r.need]);
+ $('results').innerHTML=fields.map(([k,y])=>'<div><small>'+k+'</small><strong class="'+(y<0?'loss':'gain')+'">'+(k.includes('量 / 月')?(y??'—'):num(y))+'</strong></div>').join('');
+ $('warn').textContent=(r.cm<=0?'每多一单都无法覆盖边际成本。':r.need>100?'保本所需工时超过可用排班。':r.profit<=0?'当前规模无正利润。':'请复核可用容量、真实需求和最差月份。')+(v.z===0?' 结果未扣新增税费。':' 已扣所填税费。');
+}
+function init(){let k=$('biz').selectedIndex; $('hint').textContent=items[k][1];$('form').innerHTML=Object.entries(scenario(k,$('sc').selectedIndex)).map(([key,v])=>field(key,labels[key],v)).join('');update()}
+$('form').oninput=update;$('reset').onclick=init;$('sc').onchange=init;$('biz').onchange=init;init();
+$('trial').innerHTML=['试验收入','对照收入','试验成本','对照成本','试验家庭工时','对照家庭工时','家庭每小时价值','额外一次性支出'].map((s,j)=>field('T'+j,s,j===6?25:0)).join('');
+function compare(){let x=read('trial');if(!x){$('actual').textContent='请补齐非负数值';return}
+let d=x.T0-x.T1-x.T2+x.T3-(x.T4-x.T5)*x.T6;
+$('actual').textContent='本期经营增量 '+num(d)+' 元，扣一次性支出后 '+num(d-x.T7)+' 元。'}
+$('trial').oninput=compare;compare();
+</script></html>
