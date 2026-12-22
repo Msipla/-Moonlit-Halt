@@ -1,0 +1,18 @@
+36 [ [ 2, '复盘' ] ]
+0 [ [ -34, '复盘' ] ]
+null [ [ '待补', '待补' ] ]
+32 [ [ -2, '复盘' ] ]
+{"kind":"table","sheet":"盘点","address":"B5:F13","rows":9,"cols":5,"values":[["商品","账面（件）","实盘（件）","实盘减账面","处理"],["矿泉水",36,32,-4,"复盘"],["冷萃茶",21,23,2,"复盘"],["气泡水",15,15,0,"一致"],["咖啡",8,8,0,"一致"],["果汁",19,19,0,"一致"],["苏打水",11,11,0,"一致"],[null,null,null,null,null],["合计（件）",110,108,-2,"复盘"]]}
+Handover.pdf Pages: 1
+Shift.pdf Pages: 4
+Stock.pdf Pages: 1
+LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5
+
+v24.24.0 账面 110 件　实盘 108 件　需复盘 2 款
+原行,商品,账面,实盘,差异
+1,矿泉水,36,32,-4
+2,冷萃茶,21,23,2
+PASS simulated DOM, CSV blob, clear, invalid x6, tabs, zero, 3000/3001, demo
+{'空键': 1, '金额不同': 1, '一致': 1, '仅甲': 1, '重复关联': 3, '仅乙': 1}
+{'空键': 1, '金额不同': 1, '一致': 1, '仅甲': 1, '重复关联': 3, '仅乙': 1}
+PASS replay, cent delta, source coverage, no overwrite, limits, precision, invalid key

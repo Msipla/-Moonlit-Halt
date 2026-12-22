@@ -1,0 +1,20 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>泊岸盘点</title><style>body{margin:6vh auto;padding:0 6%;max-width:840px;background:#f5f5ee;color:#103c3c;font:16px/1.6 system-ui}b{color:#00796b}textarea,pre{box-sizing:border-box;width:100%;background:white;border:1px solid #bbcfc8;border-radius:10px;padding:18px;font:16px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}button{border:0;background:#103c3c;color:white;padding:12px 18px;border-radius:8px;margin:4px;cursor:pointer}button:disabled{opacity:.4}h2{color:#a34120}</style>
+<b>泊岸球房　/　本机处理</b><h1>饮品盘点</h1>从 Excel 复制商品、账面、实盘三列，不含表头。每行一款，以制表符或英文逗号分隔。<textarea rows=6 aria-label="盘点数据" id=a></textarea>
+<button id=demo>载入虚构样例</button><button id=clearAll>清空</button><button id=save>下载差异清单</button><h2 id=h></h2><pre id=o></pre>
+<script>
+let csv
+function calc(){
+ save.disabled=true;o.textContent='';csv=''
+ let rows=a.value.split(/\r?\n/).map((v,i)=>[v,i+1]).filter(([v])=>v.trim()),seen=new Set(),x=0,y=0,z=[]
+ if(!rows.length||rows.length>3000){h.textContent='请输入 1 至 3000 行';return}
+ for(let [v,i] of rows){let f=v.split(/[,\t]/).map(t=>t.trim()),[n,b,c]=f
+ if(f.length!==3||!/^[\p{L}\p{N}][\p{L}\p{N} _-]{0,39}$/u.test(n)||seen.has(n)||![b,c].every(t=>/^\d{1,7}$/.test(t))){h.textContent='第 '+i+' 行有误，请检查重名、商品名特殊字符或数量（0 至 9999999 的整数）';return}
+ seen.add(n);x+=+b;y+=+c;if(b-c)z.push([i,n,b,c,c-b])}
+ h.textContent='账面 '+x+' 件　实盘 '+y+' 件　需复盘 '+z.length+' 款'
+ o.textContent=z.map(([i,n,b,c,d])=>i+'　'+n+'　'+b+' → '+c+'　差 '+d+' 件').join('\n')||'全部一致'
+ csv=['原行,商品,账面,实盘,差异',...z.map(r=>r.join(','))].join('\r\n');save.disabled=!z.length
+}
+a.oninput=calc;demo.onclick=()=>{a.value='矿泉水,36,32\n冷萃茶,21,23\n气泡水,15,15\n咖啡,8,8\n果汁,19,19\n苏打水,11,11';calc()}
+clearAll.onclick=()=>{a.value='';calc()}
+save.onclick=()=>{let l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));l.download='差异.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),2000)}
+demo.click()</script></html>
