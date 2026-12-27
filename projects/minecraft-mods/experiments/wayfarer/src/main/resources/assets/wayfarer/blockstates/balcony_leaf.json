@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=north,tile=0": {
+      "model": "wayfarer:block/balcony_leaf"
+    },
+    "facing=east,tile=0": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 90
+    },
+    "facing=south,tile=0": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 180
+    },
+    "facing=west,tile=0": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 270
+    },
+    "facing=north,tile=1": {
+      "model": "wayfarer:block/balcony_leaf"
+    },
+    "facing=east,tile=1": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 90
+    },
+    "facing=south,tile=1": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 180
+    },
+    "facing=west,tile=1": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 270
+    },
+    "facing=north,tile=2": {
+      "model": "wayfarer:block/balcony_leaf"
+    },
+    "facing=east,tile=2": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 90
+    },
+    "facing=south,tile=2": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 180
+    },
+    "facing=west,tile=2": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 270
+    },
+    "facing=north,tile=3": {
+      "model": "wayfarer:block/balcony_leaf"
+    },
+    "facing=east,tile=3": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 90
+    },
+    "facing=south,tile=3": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 180
+    },
+    "facing=west,tile=3": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 270
+    },
+    "facing=north,tile=4": {
+      "model": "wayfarer:block/balcony_bench"
+    },
+    "facing=east,tile=4": {
+      "model": "wayfarer:block/balcony_bench",
+      "y": 90
+    },
+    "facing=south,tile=4": {
+      "model": "wayfarer:block/balcony_bench",
+      "y": 180
+    },
+    "facing=west,tile=4": {
+      "model": "wayfarer:block/balcony_bench",
+      "y": 270
+    },
+    "facing=north,tile=5": {
+      "model": "wayfarer:block/balcony_leaf"
+    },
+    "facing=east,tile=5": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 90
+    },
+    "facing=south,tile=5": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 180
+    },
+    "facing=west,tile=5": {
+      "model": "wayfarer:block/balcony_leaf",
+      "y": 270
+    }
+  }
+}

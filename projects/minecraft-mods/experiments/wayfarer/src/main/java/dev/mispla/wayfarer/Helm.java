@@ -22,6 +22,7 @@ final class Helm extends Block {
     }
     @Override public void appendHoverText(ItemStack stack, net.minecraft.world.level.BlockGetter world,
                                            java.util.List<Component> lines, TooltipFlag flags) {
+        lines.add(Component.translatable("tooltip.wayfarer.helm.refit").withStyle(net.minecraft.ChatFormatting.AQUA));
         lines.add(Component.translatable("tooltip.wayfarer.helm.compass").withStyle(net.minecraft.ChatFormatting.GOLD));
         lines.add(Component.translatable("tooltip.wayfarer.helm.slip").withStyle(net.minecraft.ChatFormatting.GREEN));
         lines.add(Component.translatable("tooltip.wayfarer.helm.book").withStyle(net.minecraft.ChatFormatting.AQUA));

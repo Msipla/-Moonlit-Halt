@@ -1,0 +1,65 @@
+Wayfarer 0.6.0-refit.3   2026-12-27
+以下为独立测试输出的节选，保留原始行。测试时间来自云端环境。
+开发类路径编译，隔离服务端使用替代 VS 船舶索引。图形客户端和完整 VS 未验收。
+
+JDK 17 · PilotageTest / VoyageTest
+Passed 3024 simulated routes and focused manoeuvres
+[15:24:03] [main/INFO]: [STDOUT]: Refit checks passed: bound controls, save interruptions, all tread directions
+[15:24:03] [main/INFO]: [STDOUT]: Balcony checks passed: clearance, save interruptions, hinges and landings on four sides
+[15:24:03] [main/INFO]: [STDOUT]: Parlor checks passed on four sides, all half-ticks, doorway and interrupted saves
+[15:24:03] [main/INFO]: [STDOUT]: Chart test passed in 11 batches, 169 chunk lookups
+[15:24:04] [main/INFO]: [STDOUT]: Passage checks passed: bow, stern, turn, unloaded, four stops, cold return
+[15:24:04] [main/INFO]: [STDOUT]: Voyage checks passed on Minecraft 1.20.1
+
+761 格样船 · 原版结构加载、放置、装配前预检
+[15:16:51] [main/INFO]: [STDOUT]: Verified common entrypoint and 16 blocks
+[15:17:09] [main/INFO]: [STDOUT]: Placed 761, reached 761 from the keel
+[15:17:09] [main/INFO]: [STDOUT]: PASS vanilla template load, new world placement, connected first-assembly preview, empty cabinet guard, clear extension
+
+自造船整备与花厅 · 临时 GameTestServer
+[15:23:01] [main/INFO]: [STDOUT]: Verified common entrypoint and 16 blocks
+[15:23:23] [main/INFO]: [STDOUT]: Notice 仅部署者可以驾驶
+[15:23:23] [main/INFO]: [STDOUT]: Chat 船体已变化，请重新检查
+[15:23:23] [main/INFO]: [STDOUT]: Chat 舱壁有缺口 · 龙骨前3 上3
+[15:23:23] [main/INFO]: [STDOUT]: Notice 整备完成  ·  推进器 × 2  ·  舱室密封
+[15:23:23] [main/INFO]: [STDOUT]: PASS refit, ticket, access, room, inventory, berth, voyage
+[15:23:23] [main/INFO]: [STDOUT]: Notice 展开受阻  ·  向外 5 格  右3 格  第 6 层
+[15:23:23] [main/INFO]: [STDOUT]: Notice 岸边净空不足  ·  向外 5 格  右3 格
+[15:23:23] [main/INFO]: [STDOUT]: Notice 花厅正在展开  ·  听到锁定声后再上台
+[15:23:23] [main/INFO]: [STDOUT]: Notice 展开受阻  ·  向外 5 格  右3 格  第 3 层
+[15:23:23] [main/INFO]: [STDOUT]: Notice 花厅正在展开  ·  听到锁定声后再上台
+[15:23:23] [main/INFO]: [STDOUT]: Notice 花厅已锁定  ·  窗前从左到右为合成、制图、储物
+[15:23:23] [main/INFO]: [STDOUT]: PASS moving room: 140 parts. Last corner, shore and last-second interruption protected
+[15:23:23] [main/INFO]: [STDOUT]: Notice 有人正在使用花厅书桌
+[15:23:23] [main/INFO]: [STDOUT]: Notice 花厅尚未收起  ·  请先清空并收回
+[15:23:23] [main/INFO]: [STDOUT]: Notice 请移走新增方块  ·  向外 2 格  左1 格  第 2 层
+[15:23:23] [main/INFO]: [STDOUT]: Notice 花厅有人、生物或物品  ·  向外 3 格  中间
+[15:23:23] [main/INFO]: [STDOUT]: Notice 花厅已收起
+[15:23:23] [main/INFO]: [STDOUT]: PASS crew member made 4 sticks, copied filled map, 27 stacks persisted in same slots while folded and underway; furniture, occupancy, open menu and departure interlocks
+
+另一艘小船 · 简化 Krunch 刚体与脚本乘客
+[15:23:00] [main/INFO]: [STDOUT]: Verified common entrypoint and 16 blocks
+[15:23:20] [main/INFO]: [STDOUT]: Fixture 257 blocks, 100 pier and markers
+[15:23:23] [main/INFO]: [STDOUT]: Notice: 整备完成  ·  推进器 × 2  ·  开放甲板
+[15:23:23] [main/INFO]: [STDOUT]: Notice: 舷桥展开中  ·  听到锁定声后通行
+[15:23:23] [main/INFO]: [STDOUT]: Notice: 舷桥已锁定  ·  1 格  ·  岸边净空不足
+[15:23:23] [main/INFO]: [STDOUT]: Notice: 舷桥未收回  ·  请先在驾驶台收桥
+[15:23:23] [main/INFO]: [STDOUT]: Notice: 舷桥已收回
+[15:23:23] [main/INFO]: [STDOUT]: PASS moved propeller, refit and real pier footprint before sailing
+[15:23:23] [main/INFO]: [STDOUT]: Notice: 已切换至浮航 · 请选择巡航挡位
+[15:23:24] [main/INFO]: [STDOUT]: stopped after 24 ticks, retained 3
+[15:23:26] [main/INFO]: [STDOUT]: arrival error 0.2977942343856
+[15:23:26] [main/INFO]: [STDOUT]: Notice: 手记已誊好  ·  手持它打开航图可重走这条路
+[15:23:26] [main/INFO]: [STDOUT]: Notice: 已记下泊位  ·  上岸后手持归泊针潜行查看方向
+[15:23:26] [main/INFO]: [STDOUT]: PASS crossing: 11 commands, 313 status frames, 航程完成  ·  3 段     驻停  420 / 368
+[15:23:26] [main/INFO]: [STDOUT]: Notice: 舷桥展开中  ·  听到锁定声后通行
+[15:23:26] [main/INFO]: [STDOUT]: Notice: 舷桥已锁定  ·  3 格
+[15:23:26] [main/INFO]: [STDOUT]: Notice: 桥面有人或物品，请先让开
+[15:23:26] [main/INFO]: [STDOUT]: Notice: 舷桥已收回
+[15:23:26] [main/INFO]: [STDOUT]: Notice: 花厅有人、生物或物品  ·  向外 5 格  右2 格
+[15:23:26] [main/INFO]: [STDOUT]: Notice: 花厅正在展开  ·  听到锁定声后再上台
+[15:23:26] [main/INFO]: [STDOUT]: Notice: 花厅已锁定  ·  窗前从左到右为合成、制图、储物
+[15:23:26] [main/INFO]: [STDOUT]: Notice: 花厅有人、生物或物品  ·  向外 3 格  中间
+[15:23:26] [main/INFO]: [STDOUT]: Notice: 花厅已收起
+[15:23:26] [main/INFO]: [STDOUT]: PASS rotated parlor, withdraw slot 26 of ship stores after arrival, guest interlock and stow without duplication
+[15:23:26] [main/INFO]: [STDOUT]: PASS rotated gangway and passenger after arrival at ( 4.194E+2  6.392E+1  3.782E+2)

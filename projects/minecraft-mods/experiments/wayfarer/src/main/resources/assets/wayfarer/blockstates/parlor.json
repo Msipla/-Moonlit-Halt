@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "wayfarer:block/parlor"
+    },
+    "facing=east": {
+      "model": "wayfarer:block/parlor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "wayfarer:block/parlor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "wayfarer:block/parlor",
+      "y": 270
+    }
+  }
+}

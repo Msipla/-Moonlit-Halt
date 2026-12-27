@@ -30,6 +30,20 @@ final class Assembly {
         require(!p.isSpectator() && p.mayBuild() && p.getMainHandItem().is(KIT),"主手拿展开器，右击控制台预览自造船");
         require(origin.above().closerToCenterThan(p.position(),6) && !VSGameUtilsKt.isBlockInShipyard(w,origin),"请靠近待装配的控制台");
         require(w.getBlockState(origin).is(Blocks.IRON_BLOCK) && w.getBlockState(origin.above()).is(HELM),"控制台下方需要一个铁块作为龙骨");
+        var plan=layout(p,origin,null);
+        var blocks=plan.blocks;
+        var ends=ShipAssembler.findMinAndMax(blocks.keySet());
+        var area=new AABB(ends.getFirst(),ends.getSecond().offset(1,2,1)).deflate(.01);
+        require(!VSGameUtilsKt.getShipsIntersecting(w,area).iterator().hasNext(),"其他载具占用装配区域");
+        require(w.getEntities((net.minecraft.world.entity.Entity)null,area,e->!e.isSpectator()).isEmpty(),"请站在船体范围外，移走船内生物、物品和展示框");
+        return plan;
+    }
+
+    // Only first assembly moves blocks. A refit reads the connected ship in place,
+    // including its active containers, and never transfers or recreates a block entity.
+    private static Plan layout(ServerPlayer p, BlockPos origin, org.valkyrienskies.core.api.ships.LoadedServerShip ship) {
+        var w = p.serverLevel();
+        boolean refit = ship != null;
         var blocks=new LinkedHashMap<BlockPos,BlockState>();
         var queue=new ArrayDeque<BlockPos>();
         var seen=new HashSet<BlockPos>();
@@ -39,22 +53,33 @@ final class Assembly {
         while(!queue.isEmpty()){
             var pos=queue.removeFirst();
             if(!seen.add(pos))continue;
-            require(!w.isOutsideBuildHeight(pos) && w.hasChunkAt(pos) && w.getWorldBorder().isWithinBounds(pos),"超出已加载的可建造区域");
+            if (w.isOutsideBuildHeight(pos) && refit) continue;
+            require(!w.isOutsideBuildHeight(pos) && w.hasChunkAt(pos) &&
+                (refit || w.getWorldBorder().isWithinBounds(pos)), "超出已加载的可建造区域");
             var s=w.getBlockState(pos);
             if(s.isAir())continue;
             var rel=pos.subtract(origin);
             if(rel.getY()<0 || Math.abs(rel.getX())>15 || Math.abs(rel.getZ())>15 || rel.getY()>15)
-                throw new IllegalArgumentException("船底须悬空，四周断开 · 检查 "+pos.toShortString());
-            require(w.mayInteract(p,pos) && s.getDestroySpeed(w,pos)>=0 && s.getFluidState().isEmpty()
-                && !s.is(Blocks.NETHER_PORTAL) && !s.is(Blocks.MOVING_PISTON) && !s.is(Blocks.FIRE)
-                && !(s.getBlock() instanceof BedBlock) && !(s.getBlock() instanceof PistonBaseBlock)
-                && !(s.getBlock() instanceof PistonHeadBlock),"请移走流体、床、活塞或受保护方块");
-            if(s.hasBlockEntity()){
-                var be=w.getBlockEntity(pos);
-                if(be instanceof Galley.Oven oven)
-                    require(oven.isEmpty() && !s.getValue(Galley.LIT),"请先取出舷灯灶内的全部物品并等火熄灭，再装配");
-                require(be instanceof BarrelBlockEntity || be instanceof ChestBlockEntity || be instanceof AbstractFurnaceBlockEntity
-                    || be instanceof SignBlockEntity,"暂不支持这种方块实体 · "+pos.toShortString());
+                throw new IllegalArgumentException(refit ? "超出整备范围 · 龙骨左右前后各 15 格，向上 15 格"
+                    : "船底须悬空，四周断开 · 检查 "+pos.toShortString());
+            if (refit) {
+                require(VSGameUtilsKt.getLoadedShipManagingPos(w,pos)==ship, "发现不属于本船的连接");
+                require(!s.is(CORE) || pos.equals(origin), "发现第二根龙骨");
+                require(!s.is(Wayfarer.STEP) && !s.is(Wayfarer.LEAF) && !s.is(Wayfarer.PANE), "请先收起甲板部件");
+            } else {
+                require(w.mayInteract(p,pos) && s.getDestroySpeed(w,pos)>=0 && s.getFluidState().isEmpty()
+                    && !s.is(Blocks.NETHER_PORTAL) && !s.is(Blocks.MOVING_PISTON) && !s.is(Blocks.FIRE)
+                    && !(s.getBlock() instanceof BedBlock) && !(s.getBlock() instanceof PistonBaseBlock)
+                    && !(s.getBlock() instanceof PistonHeadBlock),"请移走流体、床、活塞或受保护方块");
+                if(s.hasBlockEntity()){
+                    var be=w.getBlockEntity(pos);
+                    if(be instanceof Galley.Oven oven)
+                        require(oven.isEmpty() && !s.getValue(Galley.LIT),"请先取出舷灯灶内的全部物品并等火熄灭，再装配");
+                    if (be instanceof ParlorDesk.Locker locker)
+                        require(locker.contents.isEmpty(),"请先取空花厅储物柜，再装配");
+                    require(be instanceof ParlorDesk.Locker || be instanceof BarrelBlockEntity || be instanceof ChestBlockEntity || be instanceof AbstractFurnaceBlockEntity
+                        || be instanceof SignBlockEntity,"暂不支持这种方块实体 · "+pos.toShortString());
+                }
             }
             if(s.is(MOTOR))motors.add(rel);
             if(s.is(BEACON))lamps.add(rel);
@@ -64,6 +89,7 @@ final class Assembly {
         }
         require(blocks.size()>=5,"先搭好甲板再装配");
         require(!motors.isEmpty() && motors.size()<=16,"请在船体上安装 1 至 16 台推进器，桨叶朝南");
+        if (refit) require(blocks.values().stream().anyMatch(s -> s.is(HELM)), "请在相连船体上安装控制台");
         Room room=Room.OPEN;
         if(!lamps.isEmpty()){
             require(lamps.size()==2,"使用两盏舱界灯标出密封舱相对的两个角，或全部取下");
@@ -71,30 +97,86 @@ final class Assembly {
             room=new Room(bounds.getFirst(),bounds.getSecond());
             require(room.valid(),"舱界灯应位于长方体外壳的两个对角，外尺寸至少 3 × 4 × 3");
         }
-        var ends=ShipAssembler.findMinAndMax(blocks.keySet());
-        var area=new AABB(ends.getFirst(),ends.getSecond().offset(1,2,1)).deflate(.01);
-        require(!VSGameUtilsKt.getShipsIntersecting(w,area).iterator().hasNext(),"其他载具占用装配区域");
-        require(w.getEntities((net.minecraft.world.entity.Entity)null,area,e->!e.isSpectator()).isEmpty(),"请站在船体范围外，移走船内生物、物品和展示框");
-        return new Plan(origin,blocks,motors,room);
+        return new Plan(origin,blocks,List.copyOf(motors),room);
+    }
+
+    private static net.minecraft.network.FriendlyByteBuf preview(ServerPlayer p,Plan plan) {
+        var base=plan.origin;
+        var buf=PacketByteBufs.create();
+        buf.writeVarInt(plan.blocks.size());
+        plan.blocks.forEach((pos,state)->{
+            buf.writeBlockPos(pos.subtract(base));
+            buf.writeVarInt(Block.getId(state));
+        });
+        buf.writeVarInt(plan.motors.size());
+        buf.writeBoolean(plan.room.valid());
+        if (plan.room.valid()) {
+            var fault = plan.room.inspect(p.serverLevel(), base);
+            buf.writeBoolean(fault != null);
+            if (fault != null) fault.write(buf);
+        }
+        return buf;
+    }
+
+    record Revision(BlockPos keel, long ticket, int previousMotors, boolean hadRoom) {
+        static final int BYTES=2*Long.BYTES+2;
+        void write(net.minecraft.network.FriendlyByteBuf buf) {
+            buf.writeBlockPos(keel).writeLong(ticket).writeByte(previousMotors).writeBoolean(hadRoom);
+        }
+        static Revision read(net.minecraft.network.FriendlyByteBuf buf) {
+            return new Revision(buf.readBlockPos(),buf.readLong(),buf.readUnsignedByte(),buf.readBoolean());
+        }
+    }
+    private record WorkOrder(java.lang.ref.WeakReference<Drive> drive, long expires, long ticket, Plan plan) {}
+    private static final Map<ServerPlayer,WorkOrder> orders = new WeakHashMap<>();
+
+    private static Plan current(ServerPlayer player, Drive drive) {
+        var w=player.serverLevel();
+        var origin=drive.getBlockPos();
+        require(player.isAlive() && player.mayBuild() && drive.ownedBy(player) && Drive.aboard(player)==drive,
+            "请由船主登船整备");
+        var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,origin);
+        require(ship!=null && ship.isStatic() && drive.readyForWork(), "请停稳自造船，退出潜航并收起驻泊部件");
+        return layout(player,origin,ship);
+    }
+
+    static void refit(ServerPlayer player,Drive drive) {
+        orders.remove(player);
+        try {
+            var plan=current(player,drive);
+            var w=player.serverLevel();
+            long ticket=w.random.nextLong();
+            var buf=preview(player,plan);
+            new Revision(plan.origin,ticket,drive.motors.size(),drive.room.valid()).write(buf);
+            orders.put(player,new WorkOrder(new java.lang.ref.WeakReference<>(drive),w.getGameTime()+1200,ticket,plan));
+            ServerPlayNetworking.send(player,PREVIEW,buf);
+        } catch (IllegalArgumentException ex) {drive.say(player,ex.getMessage());}
+    }
+
+    static void applyRefit(ServerPlayer player,BlockPos keel,long ticket) {
+        var order=orders.get(player);
+        if (order==null || ticket!=order.ticket || !keel.equals(order.plan.origin)) return;
+        orders.remove(player);
+        try {
+            var world=player.serverLevel();
+            var drive=order.drive.get();
+            require(drive!=null && world==drive.getLevel() && world.getGameTime()<=order.expires, "整备已过期，请重新检查");
+            var plan=current(player,drive);
+            require(order.plan.equals(plan), "船体已变化，请重新检查");
+            if (plan.room.valid()) {
+                var fault=plan.room.inspect(world,keel);
+                if (fault!=null) throw new IllegalArgumentException(fault.describe());
+            }
+            drive.refit(plan.room,plan.motors);
+            drive.say(player,"整备完成  ·  推进器 × "+plan.motors.size()+(plan.room.valid()?"  ·  舱室密封":"  ·  开放甲板"));
+        } catch (IllegalArgumentException ex) {note(player,ex.getMessage());}
     }
 
     static void inspect(ServerPlayer p,BlockPos base) {
         previews.remove(p);
         try {
             var plan=scan(p,base);
-            var buf=PacketByteBufs.create();
-            buf.writeVarInt(plan.blocks.size());
-            plan.blocks.forEach((pos,state)->{
-                buf.writeBlockPos(pos.subtract(base));
-                buf.writeVarInt(Block.getId(state));
-            });
-            buf.writeVarInt(plan.motors.size());
-            buf.writeBoolean(plan.room.valid());
-            if (plan.room.valid()) {
-                var fault = plan.room.inspect(p.serverLevel(), base);
-                buf.writeBoolean(fault != null);
-                if (fault != null) fault.write(buf);
-            }
+            var buf=preview(p,plan);
             previews.put(p,new Pending(p.level().dimension().location().toString(),p.level().getGameTime()+1200,plan));
             ServerPlayNetworking.send(p,PREVIEW,buf);
         } catch(IllegalArgumentException ex) {note(p,ex.getMessage());}

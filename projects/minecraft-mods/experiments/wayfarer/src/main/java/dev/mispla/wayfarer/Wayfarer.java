@@ -26,10 +26,14 @@ public final class Wayfarer implements ModInitializer {
     static final SoundEvent ENGINE=SoundEvent.createVariableRangeEvent(id("engine"));
     static final SoundEvent CLUTCH=SoundEvent.createVariableRangeEvent(id("clutch"));
     static final SoundEvent BRAKE=SoundEvent.createVariableRangeEvent(id("brake"));
-    static final ResourceLocation NAV=id("nav");
+    static final ResourceLocation NAV=id("nav"), REFIT=id("refit");
     static final ResourceLocation CONTROL = id("control"), STATUS = id("status");
     static ResourceLocation id(String path) { return new ResourceLocation("wayfarer", path); }
     static final ResourceLocation OPEN=id("open"), PREVIEW=id("preview"), YARD=id("yard"), NOTICE=id("notice");
+    static final Block GANGWAY=new DeckMount(), STEP=new Gangway.Tread();
+    static final Block BALCONY=new DeckMount(), LEAF=new Balcony.Leaf();
+    static final Block PARLOR=new ParlorDesk.Socket(), PANE=new Parlor.Panel();
+    static BlockEntityType<ParlorDesk.Locker> LOCKER_TYPE;
     static final Block HELM=new Helm();
     static final Block MOTOR=new Block(BlockBehaviour.Properties.of().strength(2).sound(SoundType.METAL));
     static final Block BEACON=new Block(BlockBehaviour.Properties.of().strength(1).lightLevel(s->14).sound(SoundType.GLASS));
@@ -64,9 +68,23 @@ public final class Wayfarer implements ModInitializer {
         TYPE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("keel"),
             FabricBlockEntityTypeBuilder.create(Drive::new, CORE).build());
         part("galley",GALLEY);
+        part("gangway",GANGWAY);
+        part("balcony",BALCONY);
+        Registry.register(BuiltInRegistries.BLOCK,id("balcony_leaf"),LEAF);
+        Registry.register(BuiltInRegistries.BLOCK,id("gangway_step"),STEP);
+        part("parlor",PARLOR);
+        Registry.register(BuiltInRegistries.BLOCK,id("parlor_panel"),PANE);
+        LOCKER_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("parlor"),
+            FabricBlockEntityTypeBuilder.create(ParlorDesk.Locker::new,PARLOR).build());
         GALLEY_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("galley"),
             FabricBlockEntityTypeBuilder.create(Galley.Oven::new,GALLEY).build());
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(MOTOR);e.accept(BEACON);e.accept(GALLEY);});
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(MOTOR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(PARLOR);});
+        ServerPlayNetworking.registerGlobalReceiver(REFIT,(server,player,handler,buf,sender)->{
+            if(buf.readableBytes()!=16)return;
+            var keel=buf.readBlockPos();
+            long ticket=buf.readLong();
+            server.execute(()->Assembly.applyRefit(player,keel,ticket));
+        });
         ServerPlayNetworking.registerGlobalReceiver(NAV,(server,player,handler,buf,sender)->{
             if (buf.readableBytes() < 9) return;
             int action = buf.readByte();
@@ -116,7 +134,7 @@ public final class Wayfarer implements ModInitializer {
             int size = packet.readableBytes();
             if (size != 1 && size != 9) return null;
             int action = packet.readUnsignedByte();
-            if (size == 9 && action >= 40) return null;
+            if (size == 9 && action >= 40 || size == 1 && (action >= 37 && action <= 39)) return null;
             return new Control(action, size == 9 ? packet.readBlockPos() : null);
         }
 

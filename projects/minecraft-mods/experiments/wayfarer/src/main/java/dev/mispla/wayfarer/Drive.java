@@ -23,6 +23,8 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     private static final Map<ServerPlayer,BlockPos> CREW = new WeakHashMap<>();
     private UUID owner;
+    final Gangway.Span bridge=new Gangway.Span();
+    final Balcony patio=new Balcony();
     private final Passage trip=new Passage();
     Room room=Room.stock(Design.ROVER);
     List<BlockPos> motors=List.of();
@@ -38,6 +40,21 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         room=box;
         motors=List.copyOf(mounts);
     }
+    boolean ownedBy(ServerPlayer player) {return player.getUUID().equals(owner) && !player.isSpectator();}
+    boolean docked() {return plan==Design.CUSTOM && !active && mode!=Mode.DIVE;}
+    boolean readyForWork() {return docked() && !bridge.out() && !patio.out();}
+    void refit(Room box,List<BlockPos> mounts) {
+        room=box;
+        motors=List.copyOf(mounts);
+        fault=room.inspect(level,worldPosition);
+        inspected=true;
+        sealed=fault==null;
+        syncHull();
+    }
+    void syncHull() {
+        setChanged();
+        level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
+    }
     private void writePlan(CompoundTag tag) {
         tag.putInt("Design",plan.ordinal());
         if(plan==Design.CUSTOM){
@@ -49,6 +66,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         var tag=new CompoundTag();
         writePlan(tag);
         tag.putBoolean("Sealed",sealed);
+        bridge.write(tag,true);
+        patio.write(tag,true);
         return tag;
     }
     @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket() {
@@ -71,6 +90,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         trip.write(tag);
+        bridge.write(tag,false);
+        patio.write(tag,false);
         if(owner!=null) tag.putUUID("Pilot",owner);
         tag.putString("Form",mode.name());
         writePlan(tag);
@@ -78,6 +99,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     public void load(CompoundTag tag) {
         super.load(tag);
         trip.read(tag);
+        bridge.read(tag,level!=null && level.isClientSide);
+        patio.read(tag,level!=null && level.isClientSide);
         // Reload into a live block entity must also cancel any physics order.
         order = null;
         active = inspected = false;
@@ -135,7 +158,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     private boolean contains(Ship ship,Player p) {
         if((plan!=Design.CUSTOM || sealed) && inside(ship,p))return true;
         var feet=ship.getWorldToShip().transformPosition(new Vector3d(p.getX(),p.getY(),p.getZ()));
-        if(Math.abs(feet.x-worldPosition.getX())>18 || Math.abs(feet.z-worldPosition.getZ())>18)return false;
+        if(Math.abs(feet.x-worldPosition.getX())>21 || Math.abs(feet.z-worldPosition.getZ())>21)return false;
         for(var b:BlockPos.betweenClosed(BlockPos.containing(feet.x-.26,feet.y-1.65,feet.z-.26),
                                         BlockPos.containing(feet.x+.26,feet.y-.02,feet.z+.26))) {
             if(level.hasChunkAt(b) && !level.getBlockState(b).getCollisionShape(level,b).isEmpty()
@@ -237,7 +260,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     private double thrust(int gear, int engines) {
         return gear * mode.speed * .25 * (engines < 2 ? .75 : 1);
     }
-    private void say(ServerPlayer p,String s) {
+    void say(ServerPlayer p,String s) {
         var packet=PacketByteBufs.create();
         packet.writeUtf(s);
         ServerPlayNetworking.send(p,Wayfarer.NOTICE,packet);
@@ -248,6 +271,11 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         ServerLevel w=p.serverLevel();
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,worldPosition);
         if(ship==null) return;
+        if (a==37) {Assembly.refit(p,this);return;}
+        if (a==38) {bridge.stow(this,p,ship);return;}
+        if (a==39) {patio.stow(this,p,ship);return;}
+        if (a!=0 && patio.out()) {say(p,patio.name()+"尚未收起  ·  请先清空并收回");return;}
+        if (a!=0 && bridge.out()) {say(p,"舷桥未收回  ·  请先在驾驶台收桥");return;}
         var center=at(ship,0,0);
         if(a>=10 && a<=13) {
             var next=Mode.values()[a-10];
@@ -266,7 +294,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(!(a>=1 && a<=6 || a>=20 && a<=27 || a>=30 && a<=36))return;
         if((a==5 || a==6 || a==20 || a==21 || a==26 || a==27) && mode!=Mode.AIR && mode!=Mode.DIVE)return;
         int engines = power();
-        if(engines==0){say(p,"请在原来的安装位补回推进器");return;}
+        if(engines==0){say(p,"请补装推进器并在船坞整备");return;}
         if(mode==Mode.DIVE && !sealed && a!=5 && a!=20 && a!=26){
             if (readyToDive(p)) say(p,"舱室正在复检，请稍候");
             return;
@@ -350,12 +378,12 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             }
         }
         int engines=power();
-        boolean pilot=false;
-        for(ServerPlayer p:w.getEntitiesOfClass(ServerPlayer.class,new AABB(c.x-26,c.y-8,c.z-26,c.x+26,c.y+20,c.z+26))) {
+        ServerPlayer pilot=null;
+        for(ServerPlayer p:w.getEntitiesOfClass(ServerPlayer.class,new AABB(c.x-31,c.y-8,c.z-31,c.x+31,c.y+24,c.z+31))) {
             if(!contains(ship,p))continue;
             CREW.put(p,worldPosition);
             if(owner==null && !p.isSpectator())claim(p);
-            if(p.isAlive() && !p.isSpectator() && p.getUUID().equals(owner))pilot=true;
+            if(p.isAlive() && ownedBy(p))pilot=p;
             if(w.getGameTime()%3==0) {
                 var data=PacketByteBufs.create();
                 data.writeByte(mode.ordinal()).writeByte(gear).writeBoolean(active).writeBoolean(sealed)
@@ -368,14 +396,20 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 var centre = ship.getTransform().getPositionInWorld();
                 trip.sync(data,centre.x(),centre.z(),w.getGameTime(), !active && ship.isStatic() && p.getUUID().equals(owner));
                 if (mode == Mode.DIVE && !sealed && fault != null) fault.write(data);
+                if (bridge.out() || patio.out()) {
+                    data.writeByte(bridge.moving()?4:bridge.length);
+                    if (patio.out()) data.writeByte(patio.status());
+                }
                 ServerPlayNetworking.send(p,Wayfarer.STATUS,data);
             }
         }
         if(!active) {
             if(!ship.isStatic())ship.setStatic(true);
+            bridge.tick(this,w,ship,pilot);
+            patio.tick(this,w,ship,pilot);
             return;
         }
-        if (!pilot) stop("驾驶员离船  ·  已制动");
+        if (pilot==null) stop("驾驶员离船  ·  已制动");
         else if (engines == 0) stop("推进器缺失  ·  已制动");
         else if (!w.getWorldBorder().isWithinBounds(BlockPos.containing(c.x,c.y,c.z))) stop("世界边界  ·  已制动");
         else if (mode == Mode.DIVE && !sealed && (trip.target != null || gear != 0 || lift < 0 || altitude < height))

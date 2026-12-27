@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "GSG",
+    "TAB",
+    "PMP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "S": {
+      "item": "minecraft:sea_lantern"
+    },
+    "T": {
+      "item": "minecraft:cartography_table"
+    },
+    "A": {
+      "item": "wayfarer:balcony"
+    },
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "P": {
+      "item": "minecraft:sticky_piston"
+    },
+    "M": {
+      "item": "minecraft:bookshelf"
+    }
+  },
+  "result": {
+    "item": "wayfarer:parlor"
+  }
+}

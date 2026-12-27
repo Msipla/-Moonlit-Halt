@@ -22,6 +22,11 @@ final class DockView {
         turning = true;
     }
 
+    // Rotate the chosen edge toward the viewer, keeping the hinge in front of the cabin.
+    void faceMount(net.minecraft.core.Direction side, boolean balcony, long now) {
+        turn(side.toYRot() - (balcony ? 36 : 0), balcony ? 35 : 62, now);
+    }
+
     void drag(double dx, double dy) {
         turning = false;
         yaw = Mth.wrapDegrees(yaw + (float) dx * .7f);
@@ -35,6 +40,23 @@ final class DockView {
         yaw = Mth.lerp(ease, fromYaw, toYaw);
         pitch = Mth.lerp(ease, fromPitch, toPitch);
         turning = t < 1;
+    }
+
+    // Project the same cell as the rotating model. Keep the corner marks legible at low zoom.
+    static void mark(net.minecraft.client.gui.GuiGraphics g, org.joml.Matrix4f frame, BlockPos cell, int color) {
+        var p=frame.transformPosition(cell.getX()+.5f,cell.getY()+1,cell.getZ()+.5f,new org.joml.Vector3f());
+        int x=Math.round(p.x), y=Math.round(p.y);
+        int r=Mth.clamp(Math.round(frame.getScale(new org.joml.Vector3f()).x*.46f),4,20);
+        int size=Mth.clamp(r/2,2,5);
+        for (int corner=0;corner<4;corner++) {
+            boolean right=(corner&1)!=0, bottom=(corner&2)!=0;
+            int a=right?x+r:x-r, b=bottom?y+r:y-r;
+            int u=right?a-size+1:a, v=bottom?b-size+1:b;
+            g.fill(u-1,b-1,u+size+1,b+2,Instruments.INK);
+            g.fill(a-1,v-1,a+2,v+size+1,Instruments.INK);
+            g.fill(u,b,u+size,b+1,color);
+            g.fill(a,v,a+1,v+size,color);
+        }
     }
 
     void apply(PoseStack pose, Hull.Blueprint shape, int cut, BlockPos target, int width, int height, float zoom) {

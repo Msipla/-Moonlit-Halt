@@ -1,0 +1,304 @@
+{
+  "variants": {
+    "facing=north,part=deck": {
+      "model": "wayfarer:block/parlor_deck"
+    },
+    "facing=east,part=deck": {
+      "model": "wayfarer:block/parlor_deck",
+      "y": 90
+    },
+    "facing=south,part=deck": {
+      "model": "wayfarer:block/parlor_deck",
+      "y": 180
+    },
+    "facing=west,part=deck": {
+      "model": "wayfarer:block/parlor_deck",
+      "y": 270
+    },
+    "facing=north,part=runner": {
+      "model": "wayfarer:block/parlor_runner"
+    },
+    "facing=east,part=runner": {
+      "model": "wayfarer:block/parlor_runner",
+      "y": 90
+    },
+    "facing=south,part=runner": {
+      "model": "wayfarer:block/parlor_runner",
+      "y": 180
+    },
+    "facing=west,part=runner": {
+      "model": "wayfarer:block/parlor_runner",
+      "y": 270
+    },
+    "facing=north,part=rose": {
+      "model": "wayfarer:block/parlor_rose"
+    },
+    "facing=east,part=rose": {
+      "model": "wayfarer:block/parlor_rose",
+      "y": 90
+    },
+    "facing=south,part=rose": {
+      "model": "wayfarer:block/parlor_rose",
+      "y": 180
+    },
+    "facing=west,part=rose": {
+      "model": "wayfarer:block/parlor_rose",
+      "y": 270
+    },
+    "facing=north,part=sill": {
+      "model": "wayfarer:block/parlor_sill"
+    },
+    "facing=east,part=sill": {
+      "model": "wayfarer:block/parlor_sill",
+      "y": 90
+    },
+    "facing=south,part=sill": {
+      "model": "wayfarer:block/parlor_sill",
+      "y": 180
+    },
+    "facing=west,part=sill": {
+      "model": "wayfarer:block/parlor_sill",
+      "y": 270
+    },
+    "facing=north,part=window": {
+      "model": "wayfarer:block/parlor_window"
+    },
+    "facing=east,part=window": {
+      "model": "wayfarer:block/parlor_window",
+      "y": 90
+    },
+    "facing=south,part=window": {
+      "model": "wayfarer:block/parlor_window",
+      "y": 180
+    },
+    "facing=west,part=window": {
+      "model": "wayfarer:block/parlor_window",
+      "y": 270
+    },
+    "facing=north,part=arch": {
+      "model": "wayfarer:block/parlor_arch"
+    },
+    "facing=east,part=arch": {
+      "model": "wayfarer:block/parlor_arch",
+      "y": 90
+    },
+    "facing=south,part=arch": {
+      "model": "wayfarer:block/parlor_arch",
+      "y": 180
+    },
+    "facing=west,part=arch": {
+      "model": "wayfarer:block/parlor_arch",
+      "y": 270
+    },
+    "facing=north,part=post": {
+      "model": "wayfarer:block/parlor_post"
+    },
+    "facing=east,part=post": {
+      "model": "wayfarer:block/parlor_post",
+      "y": 90
+    },
+    "facing=south,part=post": {
+      "model": "wayfarer:block/parlor_post",
+      "y": 180
+    },
+    "facing=west,part=post": {
+      "model": "wayfarer:block/parlor_post",
+      "y": 270
+    },
+    "facing=north,part=light": {
+      "model": "wayfarer:block/parlor_light"
+    },
+    "facing=east,part=light": {
+      "model": "wayfarer:block/parlor_light",
+      "y": 90
+    },
+    "facing=south,part=light": {
+      "model": "wayfarer:block/parlor_light",
+      "y": 180
+    },
+    "facing=west,part=light": {
+      "model": "wayfarer:block/parlor_light",
+      "y": 270
+    },
+    "facing=north,part=beam": {
+      "model": "wayfarer:block/parlor_beam"
+    },
+    "facing=east,part=beam": {
+      "model": "wayfarer:block/parlor_beam",
+      "y": 90
+    },
+    "facing=south,part=beam": {
+      "model": "wayfarer:block/parlor_beam",
+      "y": 180
+    },
+    "facing=west,part=beam": {
+      "model": "wayfarer:block/parlor_beam",
+      "y": 270
+    },
+    "facing=north,part=eave": {
+      "model": "wayfarer:block/parlor_eave"
+    },
+    "facing=east,part=eave": {
+      "model": "wayfarer:block/parlor_eave",
+      "y": 90
+    },
+    "facing=south,part=eave": {
+      "model": "wayfarer:block/parlor_eave",
+      "y": 180
+    },
+    "facing=west,part=eave": {
+      "model": "wayfarer:block/parlor_eave",
+      "y": 270
+    },
+    "facing=north,part=pitch": {
+      "model": "wayfarer:block/parlor_pitch"
+    },
+    "facing=east,part=pitch": {
+      "model": "wayfarer:block/parlor_pitch",
+      "y": 90
+    },
+    "facing=south,part=pitch": {
+      "model": "wayfarer:block/parlor_pitch",
+      "y": 180
+    },
+    "facing=west,part=pitch": {
+      "model": "wayfarer:block/parlor_pitch",
+      "y": 270
+    },
+    "facing=north,part=sky": {
+      "model": "wayfarer:block/parlor_sky"
+    },
+    "facing=east,part=sky": {
+      "model": "wayfarer:block/parlor_sky",
+      "y": 90
+    },
+    "facing=south,part=sky": {
+      "model": "wayfarer:block/parlor_sky",
+      "y": 180
+    },
+    "facing=west,part=sky": {
+      "model": "wayfarer:block/parlor_sky",
+      "y": 270
+    },
+    "facing=north,part=ridge": {
+      "model": "wayfarer:block/parlor_ridge"
+    },
+    "facing=east,part=ridge": {
+      "model": "wayfarer:block/parlor_ridge",
+      "y": 90
+    },
+    "facing=south,part=ridge": {
+      "model": "wayfarer:block/parlor_ridge",
+      "y": 180
+    },
+    "facing=west,part=ridge": {
+      "model": "wayfarer:block/parlor_ridge",
+      "y": 270
+    },
+    "facing=north,part=shelf": {
+      "model": "wayfarer:block/parlor_shelf"
+    },
+    "facing=east,part=shelf": {
+      "model": "wayfarer:block/parlor_shelf",
+      "y": 90
+    },
+    "facing=south,part=shelf": {
+      "model": "wayfarer:block/parlor_shelf",
+      "y": 180
+    },
+    "facing=west,part=shelf": {
+      "model": "wayfarer:block/parlor_shelf",
+      "y": 270
+    },
+    "facing=north,part=planter": {
+      "model": "wayfarer:block/parlor_planter"
+    },
+    "facing=east,part=planter": {
+      "model": "wayfarer:block/parlor_planter",
+      "y": 90
+    },
+    "facing=south,part=planter": {
+      "model": "wayfarer:block/parlor_planter",
+      "y": 180
+    },
+    "facing=west,part=planter": {
+      "model": "wayfarer:block/parlor_planter",
+      "y": 270
+    },
+    "facing=north,part=cushion": {
+      "model": "wayfarer:block/parlor_cushion"
+    },
+    "facing=east,part=cushion": {
+      "model": "wayfarer:block/parlor_cushion",
+      "y": 90
+    },
+    "facing=south,part=cushion": {
+      "model": "wayfarer:block/parlor_cushion",
+      "y": 180
+    },
+    "facing=west,part=cushion": {
+      "model": "wayfarer:block/parlor_cushion",
+      "y": 270
+    },
+    "facing=north,part=bench": {
+      "model": "wayfarer:block/parlor_bench"
+    },
+    "facing=east,part=bench": {
+      "model": "wayfarer:block/parlor_bench",
+      "y": 90
+    },
+    "facing=south,part=bench": {
+      "model": "wayfarer:block/parlor_bench",
+      "y": 180
+    },
+    "facing=west,part=bench": {
+      "model": "wayfarer:block/parlor_bench",
+      "y": 270
+    },
+    "facing=north,part=atlas": {
+      "model": "wayfarer:block/parlor_atlas"
+    },
+    "facing=east,part=atlas": {
+      "model": "wayfarer:block/parlor_atlas",
+      "y": 90
+    },
+    "facing=south,part=atlas": {
+      "model": "wayfarer:block/parlor_atlas",
+      "y": 180
+    },
+    "facing=west,part=atlas": {
+      "model": "wayfarer:block/parlor_atlas",
+      "y": 270
+    },
+    "facing=north,part=locker": {
+      "model": "wayfarer:block/parlor_locker"
+    },
+    "facing=east,part=locker": {
+      "model": "wayfarer:block/parlor_locker",
+      "y": 90
+    },
+    "facing=south,part=locker": {
+      "model": "wayfarer:block/parlor_locker",
+      "y": 180
+    },
+    "facing=west,part=locker": {
+      "model": "wayfarer:block/parlor_locker",
+      "y": 270
+    },
+    "facing=north,part=pendant": {
+      "model": "wayfarer:block/parlor_pendant"
+    },
+    "facing=east,part=pendant": {
+      "model": "wayfarer:block/parlor_pendant",
+      "y": 90
+    },
+    "facing=south,part=pendant": {
+      "model": "wayfarer:block/parlor_pendant",
+      "y": 180
+    },
+    "facing=west,part=pendant": {
+      "model": "wayfarer:block/parlor_pendant",
+      "y": 270
+    }
+  }
+}

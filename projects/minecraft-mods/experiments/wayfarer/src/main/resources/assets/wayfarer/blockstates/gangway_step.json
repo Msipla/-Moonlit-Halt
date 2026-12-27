@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "wayfarer:block/gangway_step"
+    },
+    "facing=east": {
+      "model": "wayfarer:block/gangway_step",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "wayfarer:block/gangway_step",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "wayfarer:block/gangway_step",
+      "y": 270
+    }
+  }
+}

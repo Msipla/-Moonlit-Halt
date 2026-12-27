@@ -280,6 +280,25 @@ final class Instruments {
             left, y + 4, IVORY, false);
     }
 
+    private static void benchHint(GuiGraphics g, Minecraft mc) {
+        if (Cockpit.patio != 1 && Cockpit.patio != 3 || mc.player == null || mc.level == null || mc.player.isSpectator()
+            || mc.player.isShiftKeyDown() || !mc.player.getMainHandItem().isEmpty()
+            || !(mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit)
+            || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return;
+        var state = mc.level.getBlockState(hit.getBlockPos());
+        String key;
+        if (state.is(Wayfarer.PANE) && state.getValue(Parlor.Panel.PART).desk())
+            key=state.getValue(Parlor.Panel.PART).getSerializedName();
+        else if (state.is(Wayfarer.LEAF) && state.getValue(Balcony.Leaf.TILE)==Balcony.BENCH) key="balcony";
+        else return;
+        var hint = Component.translatable("hint.wayfarer."+key, mc.options.keyUse.getTranslatedKeyMessage());
+        int x = g.guiWidth() / 2, y = g.guiHeight() / 2 + 14;
+        String label = fit(mc.font, hint.getString(), g.guiWidth()-24);
+        int radius = mc.font.width(label) / 2 + 6;
+        g.fill(x-radius, y, x+radius, y+15, 0xd30c1b1f);
+        g.drawCenteredString(mc.font, label, x, y+3, FOAM);
+    }
+
     static void hud(GuiGraphics g, float dt) {
         var mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.screen != null || mc.options.renderDebug) return;
@@ -307,6 +326,7 @@ final class Instruments {
             return;
         }
         String progress = nav.progress(Cockpit.gear, Cockpit.heading, Cockpit.course);
+        if (!leak && !paper && nav.warning().isEmpty()) benchHint(g, mc);
         // A parked home should stay quiet once the boarding hint has passed.
         if (parked > 100 && progress.isEmpty() && !leak && Cockpit.mode != 3) return;
         Font f = mc.font;

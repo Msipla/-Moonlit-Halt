@@ -1,0 +1,99 @@
+package dev.mispla.wayfarer;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import io.netty.buffer.Unpooled;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import org.joml.Vector3f;
+
+/** Wire compatibility, interrupted saves and the actual client matrices of each tread. */
+final class RefitTest {
+    private static void require(boolean valid, String name) {
+        if (!valid) throw new AssertionError(name);
+    }
+
+    static void check() {
+        var keel = new BlockPos(1444,64,453);
+        for (int action : new int[]{37,38,39}) {
+            var buf = new FriendlyByteBuf(Unpooled.buffer());
+            try {
+                buf.writeByte(action);
+                require(Wayfarer.Control.decode(buf)==null,"unbound dock control");
+                buf.clear().writeByte(action);
+                buf.writeBlockPos(keel);
+                var command = Wayfarer.Control.decode(buf);
+                require(command.matches(keel) && !command.matches(keel.south()),"wrong ship");
+                var rev = new Assembly.Revision(keel,Long.MIN_VALUE,16,true);
+                rev.write(buf);
+                require(buf.readableBytes()==18 && rev.equals(Assembly.Revision.read(buf)) && !buf.isReadable(),
+                    "revision packet");
+            } finally { buf.release(); }
+        }
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            for (int i=0;i<Gangway.REACH;i++) {
+                animate(side,i,1);
+                animate(side,i,-1);
+            }
+        }
+        var cell = keel.east(2);
+        for (int y=0;y<4;y++) {
+            var hit = cell.above(y);
+            require((Gangway.Span.obstruction(cell,true,hit::equals)!=null)==(y==1||y==2),"access above mount");
+            require((Gangway.Span.obstruction(cell,false,hit::equals)!=null)==(y<=2),"tread clearance");
+        }
+        require(cell.equals(Gangway.Span.obstruction(cell,false,p->true)),"lowest obstruction");
+        var saved = new CompoundTag();
+        var span = new Gangway.Span();
+        span.root = new BlockPos(15,15,-15);
+        span.length = Gangway.REACH;
+        span.write(saved,false);
+        span.read(saved,false);
+        require(span.length==3 && span.out() && !span.moving(),"full extension reload");
+        saved.getCompound("WayfarerGangway").putLong("Root",span.root.above().asLong());
+        span.read(saved,false);
+        require(!span.out(),"invalid mount");
+        System.out.println("Refit checks passed: bound controls, save interruptions, all tread directions");
+    }
+
+    private static void animate(Direction side,int length,int motion) {
+        var data = new CompoundTag();
+        var root = new BlockPos(-1,1,3);
+        data.putLong("Root",root.asLong());
+        data.putInt("Side",side.get2DDataValue());
+        data.putInt("Length",length);
+        data.putInt("Motion",motion);
+        data.putLong("Due",100+Gangway.TICKS);
+        var wire = new CompoundTag();
+        wire.put("WayfarerGangway",data);
+        var span = new Gangway.Span();
+        span.read(wire,true);
+        require(span.moving() && span.out() && span.facing==side && span.length==length,"client motion");
+        var save = new CompoundTag();
+        span.write(save,false);
+        var loaded = new Gangway.Span();
+        loaded.read(save,false);
+        require(!loaded.moving() && loaded.length==length && loaded.out()==(length>0),"resume after restart");
+        if (length>0) require(loaded.root.equals(root) && loaded.facing==side,"save direction");
+
+        var cell = root.relative(side,length+1);
+        float dx=side.getStepX(), dz=side.getStepZ(), x=(1-dx)/2, z=(1-dz)/2;
+        float previous = motion>0 ? 0 : 1;
+        for (int i=0;i<=28;i++) {
+            float fraction = span.fraction(100+i*Gangway.TICKS/28.);
+            require((fraction-previous)*motion>=0 && fraction>=0 && fraction<=1,"travel");
+            previous=fraction;
+            if (i==14) require(fraction==.5f,"mid-stroke");
+            if (fraction==0) continue;
+            var pose = new PoseStack();
+            RotorRenderer.extend(pose,span,length+1,fraction);
+            var matrix = pose.last().pose();
+            var near = matrix.transformPosition(x,1,z,new Vector3f());
+            var far = matrix.transformPosition(x+dx,1,z+dz,new Vector3f());
+            require(near.distance(cell.getX()+x,cell.getY()+1,cell.getZ()+z)<.0001f,"moving hinge");
+            require(far.distance(near.x+dx*fraction,near.y,near.z+dz*fraction)<.0001f,"deck discontinuity");
+        }
+        require(previous==(motion>0?1:0),"stroke end");
+    }
+}

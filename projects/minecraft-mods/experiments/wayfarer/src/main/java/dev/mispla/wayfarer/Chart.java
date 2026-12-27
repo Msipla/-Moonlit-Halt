@@ -312,9 +312,19 @@ final class Chart extends Screen {
         pending = 8;
     }
 
+    private int stow;
+
     private void sail() {
         if (!Cockpit.pilot || !connected()) return;
         if (Cockpit.running) { Cockpit.send(0); return; }
+        // Keep the draft. A late click must not stow another device or start the voyage.
+        if (stow!=0 || Cockpit.deckOut()) {
+            if (stow!=0 && stow==Cockpit.stowAction() && !Cockpit.deckBusy() && pending==0) {
+                Cockpit.send(stow);
+                pending=8;
+            }
+            return;
+        }
         if (grabbed >= 0 || draft.isEmpty() || pending > 0 || !problem().isEmpty()) return;
         var buf = PacketByteBufs.create();
         if (!Cockpit.fix.enhanced) {
@@ -493,14 +503,17 @@ final class Chart extends Screen {
         back.accent = printing ? GOLD : FOAM;
         back.selected = returning;
         if (!running) change(back, printing ? "誊写手记 ×1" : returning ? "返航预览中" : "预览返航");
-        String error = running ? "" : problem();
+        boolean docked = !running && Cockpit.deckOut();
+        boolean busy = Cockpit.deckBusy();
+        stow=docked?Cockpit.stowAction():0;
+        String error = running ? "" : docked ? busy ? "部件变形中" : stow==39 ? "先清空"+Cockpit.annex() : "先清空桥面" : problem();
         String status = running ? nav.target != null ? "剩余 " + nav.remaining() + " 格" : "手动航行" :
             compass ? "记录此刻船位" : !Cockpit.pilot ? "仅供查看" : !error.isEmpty() ? error :
             "全程 " + Math.round(SailingPlan.length(nav.x, nav.z, draft)) + " 格";
         label(g, fit(font, status, 98), 203, 154, !running && !draft.isEmpty() && !error.isEmpty() ? ALERT : GOLD);
-        go.active = Cockpit.pilot && (running || edit && error.isEmpty());
+        go.active = Cockpit.pilot && (running || edit && (docked ? !busy : error.isEmpty()));
         go.accent = running ? ALERT : GOLD;
-        change(go, running ? "制动并停航" : returning ? "沿航点返航" : draft.size() > 1 ? "沿航线出发" : "开始直航");
+        change(go, running ? "制动并停航" : docked ? busy ? "等待锁定" : stow==39 ? "收起"+Cockpit.annex() : "收回舷桥" : returning ? "沿航点返航" : draft.size() > 1 ? "沿航线出发" : "开始直航");
     }
 
     // A label can use either side of its marker. Reserve all dots first, then

@@ -22,6 +22,13 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         var world=drive.getLevel();
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(world,drive.getBlockPos());
         if(ship==null)return;
+        if (drive.patio.moving()) {
+            var annex=drive.patio;
+            float progress=annex.progress(world.getGameTime()+(double)partial);
+            if (annex.parlor) ParlorRenderer.render(annex.root,annex.facing,progress,false,pose,buffers,light,overlay);
+            else BalconyRenderer.render(annex.root,annex.facing,progress,pose,buffers,light,overlay);
+        }
+        if (drive.bridge.moving()) renderTread(drive.bridge,world.getGameTime()+(double)partial,pose,buffers,light,overlay);
         boolean sub=drive.plan()==Design.BELUGA;
         var spin = shafts.computeIfAbsent(drive, k -> new Shaft());
         var forward = ship.getShipToWorld().transformDirection(new Vector3d(0, 0, -1));
@@ -63,6 +70,21 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
             if (near) part(pose,buffers,light,overlay,Blocks.IRON_BLOCK,0,0,.32f,.15f,.15f,.12f);
             pose.popPose();
         }
+    }
+    static void extend(PoseStack pose,Gangway.Span span,int index,float fraction) {
+        var axis=span.facing;
+        var cell=span.at(index);
+        float scale=Math.max(.001f,fraction);
+        pose.translate(cell.getX()+Math.max(-axis.getStepX(),0)*(1-scale),cell.getY(),
+            cell.getZ()+Math.max(-axis.getStepZ(),0)*(1-scale));
+        pose.scale(axis.getStepX()!=0?scale:1,1,axis.getStepZ()!=0?scale:1);
+    }
+    private static void renderTread(Gangway.Span span,double now,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
+        if (span.fraction(now)<=.001f) return;
+        pose.pushPose();
+        extend(pose,span,span.length+1,span.fraction(now));
+        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(span.tread(span.length+1),pose,buffers,light,overlay);
+        pose.popPose();
     }
     private static void part(PoseStack p,MultiBufferSource out,int light,int overlay,Block material,
                              float x,float y,float z,float w,float h,float d) {

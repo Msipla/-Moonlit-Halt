@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "teak": "wayfarer:block/p_teak",
+    "panel": "wayfarer:block/p_panel",
+    "brass": "wayfarer:block/p_brass",
+    "spruce_planks": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {"from":[0,0,1],"to":[16,14,6],"faces":{"up":{"texture":"#teak"},"down":{"texture":"#teak"},"north":{"texture":"#panel","uv":[0,0,16,16]},"south":{"texture":"#panel","uv":[0,0,16,16]},"east":{"texture":"#teak"},"west":{"texture":"#teak"}}},
+    {"from":[0,1,0.5],"to":[16,2,6.5],"faces":{"up":{"texture":"#brass"},"down":{"texture":"#brass"},"north":{"texture":"#brass"},"south":{"texture":"#brass"},"east":{"texture":"#brass"},"west":{"texture":"#brass"}}},
+    {"from":[0,12,0.5],"to":[16,13,6.5],"faces":{"up":{"texture":"#brass"},"down":{"texture":"#brass"},"north":{"texture":"#brass"},"south":{"texture":"#brass"},"east":{"texture":"#brass"},"west":{"texture":"#brass"}}},
+    {"from":[0,14,0],"to":[16,16,7],"faces":{"up":{"texture":"#spruce_planks"},"down":{"texture":"#spruce_planks"},"north":{"texture":"#spruce_planks"},"south":{"texture":"#spruce_planks"},"east":{"texture":"#spruce_planks"},"west":{"texture":"#spruce_planks"}}}
+  ]
+}

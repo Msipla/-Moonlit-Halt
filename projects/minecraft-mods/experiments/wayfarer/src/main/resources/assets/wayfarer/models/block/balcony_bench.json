@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "rib": "minecraft:block/dark_prismarine",
+    "wood": "minecraft:block/spruce_planks",
+    "brass": "minecraft:block/gold_block",
+    "trim": "minecraft:block/cut_copper",
+    "lamp": "minecraft:block/ochre_froglight_side",
+    "light": "minecraft:block/stripped_birch_log",
+    "ink": "minecraft:block/polished_blackstone"
+  },
+  "elements": [
+    {"from":[0,12,0],"to":[16,13,16],"faces":{"up":{"texture":"#ink"},"down":{"texture":"#ink"},"north":{"texture":"#ink"},"south":{"texture":"#ink"},"east":{"texture":"#ink"},"west":{"texture":"#ink"}}},
+    {"from":[0,13,0],"to":[16,14.5,16],"faces":{"up":{"texture":"#rib"},"north":{"texture":"#rib"},"south":{"texture":"#rib"},"east":{"texture":"#rib"},"west":{"texture":"#rib"}}},
+    {"from":[0,14.5,0],"to":[1,15.93,16],"faces":{"up":{"texture":"#trim"},"north":{"texture":"#trim"},"south":{"texture":"#trim"},"east":{"texture":"#trim"},"west":{"texture":"#trim"}}},
+    {"from":[0,15.93,1],"to":[1,16,5],"faces":{"up":{"texture":"#lamp"},"north":{"texture":"#lamp"},"south":{"texture":"#lamp"},"east":{"texture":"#lamp"},"west":{"texture":"#lamp"}}},
+    {"from":[0,15.93,11],"to":[1,16,15],"faces":{"up":{"texture":"#lamp"},"north":{"texture":"#lamp"},"south":{"texture":"#lamp"},"east":{"texture":"#lamp"},"west":{"texture":"#lamp"}}},
+    {"from":[15,14.5,0],"to":[16,15.93,16],"faces":{"up":{"texture":"#trim"},"north":{"texture":"#trim"},"south":{"texture":"#trim"},"east":{"texture":"#trim"},"west":{"texture":"#trim"}}},
+    {"from":[15,15.93,1],"to":[16,16,5],"faces":{"up":{"texture":"#lamp"},"north":{"texture":"#lamp"},"south":{"texture":"#lamp"},"east":{"texture":"#lamp"},"west":{"texture":"#lamp"}}},
+    {"from":[15,15.93,11],"to":[16,16,15],"faces":{"up":{"texture":"#lamp"},"north":{"texture":"#lamp"},"south":{"texture":"#lamp"},"east":{"texture":"#lamp"},"west":{"texture":"#lamp"}}},
+    {"from":[1,14.5,0],"to":[15,15.62,16],"faces":{"up":{"texture":"#wood"},"north":{"texture":"#wood"},"south":{"texture":"#wood"},"east":{"texture":"#wood"},"west":{"texture":"#wood"}}},
+    {"from":[2,15.62,2],"to":[14,15.73,14],"faces":{"up":{"texture":"#brass"},"north":{"texture":"#brass"},"south":{"texture":"#brass"},"east":{"texture":"#brass"},"west":{"texture":"#brass"}}},
+    {"from":[2.5,15.73,2.5],"to":[13.5,15.85,13.5],"faces":{"up":{"texture":"#rib"},"north":{"texture":"#rib"},"south":{"texture":"#rib"},"east":{"texture":"#rib"},"west":{"texture":"#rib"}}},
+    {"from":[3.5,15.85,3.5],"to":[6.0,16,6.0],"faces":{"up":{"texture":"#light"},"north":{"texture":"#light"},"south":{"texture":"#light"},"east":{"texture":"#light"},"west":{"texture":"#light"}}},
+    {"from":[3.5,15.85,6.75],"to":[6.0,16,9.25],"faces":{"up":{"texture":"#light"},"north":{"texture":"#light"},"south":{"texture":"#light"},"east":{"texture":"#light"},"west":{"texture":"#light"}}},
+    {"from":[3.5,15.85,10],"to":[6.0,16,12.5],"faces":{"up":{"texture":"#light"},"north":{"texture":"#light"},"south":{"texture":"#light"},"east":{"texture":"#light"},"west":{"texture":"#light"}}},
+    {"from":[6.75,15.85,3.5],"to":[9.25,16,6.0],"faces":{"up":{"texture":"#light"},"north":{"texture":"#light"},"south":{"texture":"#light"},"east":{"texture":"#light"},"west":{"texture":"#light"}}},
+    {"from":[6.75,15.85,6.75],"to":[9.25,16,9.25],"faces":{"up":{"texture":"#light"},"north":{"texture":"#light"},"south":{"texture":"#light"},"east":{"texture":"#light"},"west":{"texture":"#light"}}},
+    {"from":[6.75,15.85,10],"to":[9.25,16,12.5],"faces":{"up":{"texture":"#light"},"north":{"texture":"#light"},"south":{"texture":"#light"},"east":{"texture":"#light"},"west":{"texture":"#light"}}},
+    {"from":[10,15.85,3.5],"to":[12.5,16,6.0],"faces":{"up":{"texture":"#light"},"north":{"texture":"#light"},"south":{"texture":"#light"},"east":{"texture":"#light"},"west":{"texture":"#light"}}},
+    {"from":[10,15.85,6.75],"to":[12.5,16,9.25],"faces":{"up":{"texture":"#light"},"north":{"texture":"#light"},"south":{"texture":"#light"},"east":{"texture":"#light"},"west":{"texture":"#light"}}},
+    {"from":[10,15.85,10],"to":[12.5,16,12.5],"faces":{"up":{"texture":"#light"},"north":{"texture":"#light"},"south":{"texture":"#light"},"east":{"texture":"#light"},"west":{"texture":"#light"}}}
+  ]
+}
