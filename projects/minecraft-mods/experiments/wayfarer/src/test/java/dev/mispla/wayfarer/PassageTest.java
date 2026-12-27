@@ -1,0 +1,149 @@
+package dev.mispla.wayfarer;
+
+import java.lang.reflect.Proxy;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.border.WorldBorder;
+import net.minecraft.world.level.storage.LevelData;
+import org.joml.Matrix4d;
+import org.joml.Vector3d;
+import org.joml.primitives.AABBi;
+import org.valkyrienskies.core.api.ships.Ship;
+import org.valkyrienskies.core.api.ships.properties.ShipTransform;
+
+/** Scripted poses, not a physics simulation. Feed production clearance and log code
+ * a 5 by 13 hull, a single obstacle and real vanilla block states. */
+final class PassageTest {
+    private final Vector3d centre = new Vector3d(), velocity = new Vector3d();
+    private final Matrix4d pose = new Matrix4d(), inverse = new Matrix4d();
+    private final WorldBorder border = new WorldBorder();
+    private final AABBi hull = new AABBi(-2, 0, -6, 3, 5, 7);
+    private long now;
+    private BlockPos rock;
+    private boolean loaded = true;
+    private double heading;
+    private final Passage trip = new Passage();
+
+    private static <T> T fixture(Class<T> type, java.lang.reflect.InvocationHandler handler) {
+        return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class[]{type}, handler));
+    }
+
+    private final ShipTransform transform = fixture(ShipTransform.class, (p, method, a) -> {
+        if (method.getName().equals("getPositionInWorld")) return centre;
+        throw new AssertionError(method);
+    });
+
+    private final Ship ship = fixture(Ship.class, (p, method, a) -> switch (method.getName()) {
+        case "getVelocity" -> velocity;
+        case "getTransform" -> transform;
+        case "getShipAABB" -> hull;
+        case "getShipToWorld" -> pose;
+        case "getWorldToShip" -> inverse;
+        default -> throw new AssertionError(method);
+    });
+
+    private final LevelData clock = fixture(LevelData.class, (p, method, a) -> {
+        if (method.getName().equals("getGameTime")) return now;
+        throw new AssertionError(method);
+    });
+
+    private final LevelAccessor sea = fixture(LevelAccessor.class, (p, method, a) -> switch (method.getName()) {
+        case "getLevelData" -> clock;
+        case "dayTime" -> 12000L + now;
+        case "getWorldBorder" -> border;
+        case "hasChunkAt" -> loaded;
+        case "getBlockState" -> {
+            if (!loaded) throw new AssertionError("loaded terrain for clearance check");
+            yield (a[0].equals(rock) ? Blocks.STONE : Blocks.AIR).defaultBlockState();
+        }
+        case "getChunk" -> {
+            if (a.length != 4 || !Boolean.FALSE.equals(a[3])) throw new AssertionError("forced biome lookup");
+            yield null;
+        }
+        default -> throw new AssertionError(method);
+    });
+
+    private void dock(BlockPos point, double yaw) {
+        heading = yaw;
+        centre.set(point.getX() + .5, 63.5, point.getZ() + .5);
+        pose.translation(centre).rotateY(-Math.toRadians(yaw)).translate(-.5, -.5, -.5);
+        pose.invert(inverse);
+    }
+
+    private String tick() {
+        now++;
+        return trip.steer(sea, ship, Hull.Mode.SEA, heading);
+    }
+
+    private void stopBefore(BlockPos from, BlockPos to, BlockPos obstacle, String reason) {
+        dock(from, 0);
+        rock = obstacle;
+        trip.start(from, List.of(to), now, LogStamp.observe(sea, from), 0, false);
+        String message = tick();
+        if (message == null || !message.startsWith(reason)) throw new AssertionError(reason + " / " + message);
+        trip.end(message);
+        if (!trip.returnTrack(centre.x, centre.z).isEmpty()) throw new AssertionError("logged failed voyage");
+    }
+
+    void check(List<BlockPos> route) {
+        BlockPos origin = route.get(0);
+        stopBefore(origin, origin.north(40), origin.north(7).above(63), "前方受阻");
+        stopBefore(origin, origin.south(40), origin.south(7).above(67), "船尾受阻");
+        stopBefore(origin, origin.east(40), origin.offset(3, 66, -6), "转向净空不足");
+        loaded = false;
+        stopBefore(origin, origin.north(40), null, "前方受阻");
+        loaded = true;
+        trip.start(origin, route.subList(1, route.size()), now, LogStamp.observe(sea, origin), 0, false);
+        for (int leg = 1; leg < route.size(); leg++) {
+            BlockPos a = route.get(leg - 1), b = route.get(leg);
+            dock(a, Pilotage.azimuth(b.getX() - a.getX(), b.getZ() - a.getZ()));
+            if (tick() != null || trip.pilot.gear <= 0) throw new AssertionError("clear channel");
+            dock(b, heading);
+            velocity.set(0, .5, -2);
+            if (tick() != null || trip.pilot.gear != 0) throw new AssertionError("coasting");
+            velocity.set(0, .5, 0);
+            for (int i = 0; i < 3; i++) if (tick() != null) throw new AssertionError("early finish");
+            var message = tick();
+            if (leg + 1 < route.size()) {
+                if (message != null || !trip.target.equals(route.get(leg + 1))) throw new AssertionError("next");
+            } else {
+                if (message == null || !message.startsWith("抵达")) throw new AssertionError("arrival");
+                trip.end(message);
+            }
+        }
+        var tag = new CompoundTag();
+        trip.write(tag);
+        var restored = new Passage();
+        restored.read(tag);
+        var expected = new ArrayList<>(route);
+        Collections.reverse(expected);
+        if (!restored.returnTrack(centre.x, centre.z).equals(expected) || restored.target != null
+            || !restored.returnTrack(centre.x + 4, centre.z).isEmpty()) throw new AssertionError("return");
+        var entry = VoyageBook.Entry.read(tag);
+        if (entry == null || entry.stamps().size() != route.size() || entry.peak() != 2)
+            throw new AssertionError("incomplete log after braking");
+        if (!tag.contains("ReturnHeading") || tag.getDouble("ReturnHeading") != 0)
+            throw new AssertionError("departure bearing");
+        var pilot = new Pilotage();
+        pilot.beginLeg(tag.getDouble("ReturnHeading"));
+        pilot.step(0, 20, 180, 0, true);
+        if (!pilot.astern || pilot.gear != 0) throw new AssertionError("turn before backing in");
+        pilot.step(0, 20, 0, 0, true);
+        if (pilot.gear >= 0) throw new AssertionError("stern approach");
+        pilot.beginLeg(90);
+        pilot.step(0, 20, 180, 0, true);
+        if (pilot.gear <= 0) throw new AssertionError("lateral berth must use normal approach");
+        pilot.beginLeg(0);
+        pilot.step(0, 20, 180, 0, false);
+        if (pilot.gear <= 0) throw new AssertionError("nonfinal turn");
+        pilot.beginLeg();
+        pilot.step(0, 20, 180, 0, true);
+        if (pilot.gear <= 0) throw new AssertionError("old voyage without heading");
+        System.out.println("Passage checks passed: bow, stern, turn, unloaded, four stops, cold return");
+    }
+}

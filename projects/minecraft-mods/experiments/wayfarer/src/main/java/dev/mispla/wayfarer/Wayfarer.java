@@ -68,16 +68,33 @@ public final class Wayfarer implements ModInitializer {
             FabricBlockEntityTypeBuilder.create(Galley.Oven::new,GALLEY).build());
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(MOTOR);e.accept(BEACON);e.accept(GALLEY);});
         ServerPlayNetworking.registerGlobalReceiver(NAV,(server,player,handler,buf,sender)->{
-            int action=buf.readByte();
-            BlockPos target=buf.readBlockPos();
-            server.execute(()->{
-                Drive drive=Drive.aboard(player);
-                if(drive!=null && drive.getLevel()==player.level())drive.navigate(player,action,target);
+            if (buf.readableBytes() < 9) return;
+            int action = buf.readByte();
+            BlockPos target = buf.readBlockPos();
+            // PLOT and RETURN carry a keel address so an old chart cannot steer another ship.
+            int count = 0;
+            if (action == SailingPlan.PLOT || action == SailingPlan.RETURN) {
+                if (!buf.isReadable()) return;
+                count = buf.readUnsignedByte();
+                if (count < 1 || count > Pilotage.MAX_LEGS) return;
+            } else if (action != 10 && action != SailingPlan.COPY
+                    && action != SailingPlan.BIND && action != SailingPlan.REBIND && action != SailingPlan.NOTE
+                    && (action < 0 || action >= Passage.SLOTS)) return;
+            if (buf.readableBytes() != count * 8) return;
+            var stops = new java.util.ArrayList<BlockPos>(count);
+            for (int i = 0; i < count; i++) stops.add(buf.readBlockPos());
+            server.execute(() -> {
+                Drive drive = Drive.aboard(player);
+                if (drive != null && drive.getLevel() == player.level() && player.isAlive())
+                    drive.navigate(player, action, target, stops);
             });
         });
         ServerPlayNetworking.registerGlobalReceiver(CONTROL, (server, player, handler, data, sender) -> {
-            int action = data.readByte();
+            var command = Control.decode(data);
+            if (command == null) return;
+            int action = command.action();
             server.execute(() -> {
+                if (!player.isAlive() || player.isSpectator()) return;
                 if(action==40){Assembly.confirm(player);return;}
                 if(action>=50 && action<50+Design.CONFIGURATIONS && player.getMainHandItem().is(KIT) && player.mayBuild()) {
                     var kit=player.getMainHandItem();
@@ -86,9 +103,24 @@ public final class Wayfarer implements ModInitializer {
                     return;
                 }
                 Drive drive = Drive.aboard(player);
-                if (drive != null && drive.getLevel() == player.level()) drive.input(player, action);
+                if (drive != null && drive.getLevel() == player.level() && command.matches(drive.getBlockPos()))
+                    drive.input(player, action);
             });
         });
+    }
+
+    // 0.5 and the construction kit use one byte. New helm orders also name
+    // the keel so a delayed packet cannot steer the next vessel boarded.
+    record Control(int action, BlockPos keel) {
+        static Control decode(net.minecraft.network.FriendlyByteBuf packet) {
+            int size = packet.readableBytes();
+            if (size != 1 && size != 9) return null;
+            int action = packet.readUnsignedByte();
+            if (size == 9 && action >= 40) return null;
+            return new Control(action, size == 9 ? packet.readBlockPos() : null);
+        }
+
+        boolean matches(BlockPos aboard) { return keel == null || keel.equals(aboard); }
     }
 
     private static final class Keel extends Block implements EntityBlock {
@@ -115,7 +147,8 @@ public final class Wayfarer implements ModInitializer {
         public void appendHoverText(ItemStack kit, Level world, java.util.List<Component> lines, TooltipFlag flag) {
             var d=Design.chosen(kit);
             lines.add(Component.literal(d.title+" · "+d.purpose+"  /  对空右击选配"));
-            lines.add(Component.literal("向北展开 · 从南端登舱 · 部署前留出净空"));
+            lines.add(Component.translatable("tooltip.wayfarer.kit.survey").withStyle(net.minecraft.ChatFormatting.AQUA));
+            lines.add(Component.translatable("tooltip.wayfarer.kit.launch").withStyle(net.minecraft.ChatFormatting.GOLD));
         }
         public InteractionResult useOn(UseOnContext ctx) {
             if(ctx.getLevel().getBlockState(ctx.getClickedPos()).is(HELM))return InteractionResult.PASS;

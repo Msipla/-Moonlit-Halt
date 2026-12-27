@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"minecraft:block/polished_deepslate"}}}
+{
+  "variants": {
+    "": {
+      "model": "wayfarer:block/motor"
+    }
+  }
+}

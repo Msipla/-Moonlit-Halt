@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"minecraft:block/sea_lantern"}}}
+{
+  "variants": {
+    "": {
+      "model": "wayfarer:block/jet"
+    }
+  }
+}

@@ -6,6 +6,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.client.multiplayer.ClientLevel;
+import org.valkyrienskies.core.api.ships.Ship;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.joml.Vector3d;
@@ -14,7 +16,18 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 final class Machinery extends AbstractTickableSoundInstance {
     private static Machinery engine;
     private static boolean engaged;
-    private static int lastMode=-1;
+    private static int lastMode=-1, retry;
+    // A muted or unavailable mixer never accepts the loop. Avoid submitting it every tick.
+    static boolean startLoop(boolean running, boolean audible, boolean playing) {
+        if (!running || !audible || playing) {
+            retry = 0;
+            return false;
+        }
+        if (retry > 0) { retry--; return false; }
+        retry = 39;
+        return true;
+    }
+
     private Machinery(){
         super(Wayfarer.ENGINE,SoundSource.BLOCKS,RandomSource.create());
         looping=true;
@@ -24,64 +37,114 @@ final class Machinery extends AbstractTickableSoundInstance {
     }
     public void tick(){
         if(Cockpit.ticks<=0){stop();return;}
-        float speed=Math.min(1,Cockpit.speed/7);
-        float gain=Cockpit.running?.18f+.32f*speed:0;
-        volume=Mth.lerp(.13f,volume,gain*(Cockpit.mode==3?.68f:1));
-        pitch=Mth.lerp(.1f,pitch,.72f+.52f*speed+(Cockpit.mode==2?.13f:0));
-        if(!Cockpit.running && volume<.008f)stop();
+        float speed = Math.min(1, Cockpit.speed / Hull.Mode.values()[Cockpit.mode].speed);
+        float throttle = Math.abs(Cockpit.gear) * .25f;
+        float load = Mth.clamp(throttle - speed, 0, 1);
+        float gain = Cockpit.running ? .10f + .23f * speed + .12f * load : 0;
+        // The engine picks up under load before the hull gains speed.
+        float cabin = Cockpit.mode == 3 ? .57f : Cockpit.sealed ? .76f : 1;
+        volume = Mth.lerp(.13f, volume, gain * cabin);
+        pitch = Mth.lerp(.10f, pitch, .69f + .51f * speed + .19f * load
+            + (Cockpit.mode == 2 ? .10f : Cockpit.mode == 3 ? -.06f : 0));
+        if (!Cockpit.running && volume < .008f) stop();
     }
     static void update(Minecraft mc){
-        if(mc.level==null || mc.player==null){engaged=false;lastMode=-1;engine=null;return;}
-        if(mc.isPaused())return;
-        if(Cockpit.ticks>0){
+        if (mc.level == null || mc.player == null) {
+            if (engine != null) engine.stop();
+            engaged = false;
+            lastMode = -1;
+            retry = 0;
+            engine = null;
+            return;
+        }
+        if (mc.isPaused()) return;
+        if (Cockpit.ticks <= 0) {
+            engaged = false;
+            lastMode = -1;
+            retry = 0;
+        } else {
             var sounds=mc.getSoundManager();
-            if(engaged!=Cockpit.running || (lastMode!=-1 && lastMode!=Cockpit.mode)){
+            if (Instruments.rangBell) {
+                mc.player.playSound(net.minecraft.sounds.SoundEvents.BELL_BLOCK, .23f, 1.32f);
+            } else if(lastMode!=-1 && (engaged!=Cockpit.running || lastMode!=Cockpit.mode)){
                 boolean start=Cockpit.running || lastMode!=Cockpit.mode;
                 mc.player.playSound(start?Wayfarer.CLUTCH:Wayfarer.BRAKE,.52f,1f);
             }
-            if(Cockpit.running && (engine==null || engine.isStopped() || !sounds.isActive(engine))){
-                engine=new Machinery();sounds.play(engine);
+            boolean audible = mc.options.getSoundSourceVolume(SoundSource.MASTER) > 0
+                && mc.options.getSoundSourceVolume(SoundSource.BLOCKS) > 0;
+            boolean playing = engine != null && !engine.isStopped() && sounds.isActive(engine);
+            if (startLoop(Cockpit.running, audible, playing)) {
+                engine = new Machinery();
+                sounds.play(engine);
             }
             engaged=Cockpit.running;
             lastMode=Cockpit.mode;
         }
-        if(mc.level.getGameTime()%2!=0)return;
-        var world=mc.level;
-        var random=world.random;
-        for(var d:Waterline.visible){
-            if(d.isRemoved() || d.getLevel()!=world)continue;
-            var ship=VSGameUtilsKt.getLoadedShipManagingPos(world,d.getBlockPos());
-            if(ship==null)continue;
-            var center=ship.getTransform().getPositionInWorld();
-            var box=ship.getShipAABB();
-            double speed=ship.getVelocity().length();
-            if(box==null || speed<.35 || mc.player.distanceToSqr(center.x(),center.y(),center.z())>96*96)continue;
-            var tr=ship.getShipToWorld();
-            var aft=tr.transformDirection(new Vector3d(0,0,1));
-            boolean reverse=aft.dot(ship.getVelocity())>0;
-            for(int s:new int[]{-1,1}){
-                double x=s<0?box.minX()+.5:box.maxX()-.5;
-                double z=reverse?box.minZ():box.maxZ();
-                var pt=tr.transformPosition(new Vector3d(x,d.getBlockPos().getY()+.5,z));
-                var pos=BlockPos.containing(pt.x,pt.y-1,pt.z);
-                if(!world.hasChunkAt(pos))continue;
-                boolean wet=world.getFluidState(pos).is(FluidTags.WATER);
-                boolean submerged=wet && world.getFluidState(pos.above(2)).is(FluidTags.WATER);
-                for(int i=0;i<Math.min(6,1+speed);i++){
-                    double dx=(random.nextDouble()-.5)*1.2,dz=(random.nextDouble()-.5)*1.2;
-                    double spread=s*(.04+random.nextDouble()*.13);
-                    double vx=aft.z*spread,vz=-aft.x*spread;
-                    if(submerged)world.addParticle(ParticleTypes.BUBBLE,pt.x+dx,pt.y-1,pt.z+dz,vx,.01,vz);
-                    else if(wet){
-                        double y=pos.getY()+1.05;
-                        if(world.getFluidState(pos.above()).is(FluidTags.WATER))y++;
-                        world.addParticle(i%2==0?ParticleTypes.SPLASH:ParticleTypes.BUBBLE_POP,pt.x+dx,y,pt.z+dz,vx,.07,vz);
-                        if(i==0)world.addParticle(ParticleTypes.CLOUD,pt.x,y,pt.z,vx,.006,vz);
-                    }else if(i==0 && speed>3) {
-                        world.addParticle(ParticleTypes.POOF,pt.x+dx,pt.y-.4,pt.z+dz,vx*.22,-.01,vz*.22);
+        if (mc.level.getGameTime() % 2 != 0) return;
+        int budget = 42;
+        for (var drive : Waterline.visible) {
+            if (drive.isRemoved() || drive.getLevel() != mc.level) continue;
+            if (Cockpit.ticks > 0 && drive.getBlockPos().equals(Cockpit.keel) && !Cockpit.running) continue;
+            var ship = VSGameUtilsKt.getLoadedShipManagingPos(mc.level, drive.getBlockPos());
+            if (ship == null) continue;
+            var center = ship.getTransform().getPositionInWorld();
+            double distance = mc.player.distanceToSqr(center.x(), center.y(), center.z());
+            if (distance > 88 * 88) continue;
+            budget -= wake(mc.level, drive, ship, distance < 32 * 32, budget);
+            if (budget <= 0) break;
+        }
+    }
+
+    // Water contact, not the selected mode, determines spray. No world mutation.
+    private static int wake(ClientLevel world, Drive drive, Ship ship, boolean near, int budget) {
+        var box = ship.getShipAABB();
+        if (box == null) return 0;
+        var tr = ship.getShipToWorld();
+        var aft = tr.transformDirection(new Vector3d(0, 0, 1));
+        double signed = aft.dot(ship.getVelocity());
+        double speed = Math.abs(signed);
+        if (speed < .4) return 0;
+        if (signed > 0) aft.negate();
+        double load = Math.min(1, speed / 5);
+        double trail = signed > 0 ? box.minZ() : box.maxZ();
+        double bow = signed > 0 ? box.maxZ() : box.minZ();
+        double width = box.maxX() - box.minX();
+        double centerX = (box.maxX() + box.minX()) * .5;
+        double keelY = drive.getBlockPos().getY() + .5;
+        var random = world.random;
+        int used = 0;
+        for (int side = -1; side <= 1; side += 2) {
+            double sx = aft.z * side, sz = -aft.x * side;
+            for (int end = 0; end < (near && speed > 1.8 ? 2 : 1); end++) {
+                boolean front = end == 1;
+                double lateral = (width - 1) * (front ? .35 : .47) * side;
+                if (signed > 0) lateral = -lateral;
+                var pt = tr.transformPosition(new Vector3d(centerX + lateral, keelY, front ? bow : trail));
+                var water = BlockPos.containing(pt.x, pt.y - 1, pt.z);
+                if (!world.hasChunkAt(water) || !world.getFluidState(water).is(FluidTags.WATER)) continue;
+                boolean deep = world.getFluidState(water.above(2)).is(FluidTags.WATER);
+                if (deep && front) continue;
+                if (world.getFluidState(water.above()).is(FluidTags.WATER)) water = water.above();
+                int count = Math.min(budget - used, near ? 1 + (int)((front ? 2 : 4) * load) : 1);
+                for (int i = 0; i < count; i++) {
+                    double offset = (random.nextDouble() - .5) * .85;
+                    double drift = random.nextDouble() * (front ? .8 : 1.4);
+                    double x = pt.x + sx * offset + aft.x * drift;
+                    double z = pt.z + sz * offset + aft.z * drift;
+                    double spread = (.025 + .11 * load) * (front ? 1 : .7);
+                    double vx = sx * spread + aft.x * .06 * load;
+                    double vz = sz * spread + aft.z * .06 * load;
+                    if (deep) {
+                        world.addParticle(ParticleTypes.BUBBLE, x, pt.y - .35, z, vx, .02, vz);
+                    } else {
+                        double y = water.getY() + 1.01;
+                        var particle = front || i % 3 == 0 ? ParticleTypes.SPLASH : ParticleTypes.BUBBLE_POP;
+                        world.addParticle(particle, x, y, z, vx, (front ? .12 : .055) * load, vz);
                     }
+                    used++;
                 }
             }
         }
+        return used;
     }
 }

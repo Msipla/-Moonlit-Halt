@@ -1,7 +1,6 @@
 package dev.mispla.wayfarer;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.BlockPos;
@@ -21,7 +20,7 @@ final class Sounder extends Screen {
     private final String[] readings=new String[RANGE*2+1];
     private final BlockPos.MutableBlockPos cell=new BlockPos.MutableBlockPos();
     private DynamicTexture plot;
-    private Button brake;
+    private Instruments.Key brake;
     private int left,top,level,heading,age;
 
     Sounder(Chart chart){super(Component.literal("中线测深"));this.chart=chart;}
@@ -37,14 +36,13 @@ final class Sounder extends Screen {
             plot=new DynamicTexture(WIDTH,HEIGHT,false);
             minecraft.getTextureManager().register(IMAGE,plot);
         }
-        brake=addRenderableWidget(Button.builder(Component.literal("制动驻停"),b->Cockpit.send(0))
-            .bounds(left+143,top+198,75,18).build());
-        addRenderableWidget(Button.builder(Component.literal("返回航图"),b->onClose())
-            .bounds(left+222,top+198,75,18).build());
+        brake = addRenderableWidget(new Instruments.Key(left+143, top+198, 75, 18, "制动驻停", () -> { if (chart.connected()) Cockpit.send(0); }));
+        brake.accent = Instruments.ALERT;
+        addRenderableWidget(new Instruments.Key(left+222, top+198, 75, 18, "返回航图", this::onClose));
         sample();
     }
     public void tick(){
-        if(Cockpit.ticks<=0 || minecraft.level==null){minecraft.setScreen(null);return;}
+        if(Cockpit.ticks<=0 || minecraft.level==null || !chart.connected()){minecraft.setScreen(null);return;}
         if(++age%5==0)sample();
     }
 
@@ -109,12 +107,11 @@ final class Sounder extends Screen {
 
     public void render(GuiGraphics g,int mx,int my,float dt){
         int x=left+16,y=top+40,cx=x+WIDTH/2,cy=y+UP*2+1;
-        g.fill(left,top,left+308,top+225,0xfb0e222c);
-        g.fill(left,top,left+308,top+2,MINT);
+        Instruments.frame(g, left, top, 225);
         g.drawString(font,"中线测深   /   龙骨 Y "+level,left+10,top+9,MINT,false);
         g.drawString(font,"航向 "+heading+"°",left+153,top+9,FOG,false);
         var nav=Cockpit.fix;
-        String state=nav.target()!=null?"余 "+nav.range(nav.target())+" 格":Cockpit.running?"航行中":"已驻停";
+        String state=nav.target()!=null?"余 "+nav.remaining()+" 格":Cockpit.running?"航行中":"已驻停";
         g.drawString(font,state,left+294-font.width(state),top+9,Cockpit.running?MINT:GOLD,false);
         g.drawString(font,"船尾",x,top+26,FOG,false);
         g.drawCenteredString(font,"船位",cx,top+26,MINT);
@@ -139,7 +136,8 @@ final class Sounder extends Screen {
         }
         String offset=d==0?"船位":(d<0?"船尾 ":"船首 ")+Math.abs(d)+" 格";
         g.drawString(font,offset+"    "+readings[d+RANGE],x,top+171,GOLD,false);
-        g.drawString(font,"蓝 水域    橙 回波    斜纹 未知    悬停读数",x,top+184,FOG,false);
+        if (Cockpit.leaking()) g.drawString(font, Instruments.fit(font, Cockpit.alarm(), WIDTH), x, top+184, Instruments.ALERT, false);
+        else g.drawString(font,"蓝 水域    橙 回波    斜纹 未知    悬停读数",x,top+184,FOG,false);
         g.drawString(font,"仅中线，不代表船底净空",left+10,top+203,FOG,false);
         brake.active=Cockpit.pilot && Cockpit.running;
         super.render(g,mx,my,dt);

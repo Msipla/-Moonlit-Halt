@@ -1,15 +1,18 @@
 {
   "engine": {
+    "subtitle": "subtitles.wayfarer.engine",
     "sounds": [
       "wayfarer:engine"
     ]
   },
   "clutch": {
+    "subtitle": "subtitles.wayfarer.clutch",
     "sounds": [
       "wayfarer:clutch"
     ]
   },
   "brake": {
+    "subtitle": "subtitles.wayfarer.brake",
     "sounds": [
       "wayfarer:brake"
     ]

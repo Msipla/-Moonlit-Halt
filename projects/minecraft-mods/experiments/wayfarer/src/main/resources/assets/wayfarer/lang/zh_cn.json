@@ -1,4 +1,7 @@
 {
+  "subtitles.wayfarer.engine": "推进器运转",
+  "subtitles.wayfarer.clutch": "传动机构接合",
+  "subtitles.wayfarer.brake": "制动器锁定",
   "item.wayfarer.kit": "远行屋 · 展开器（向北展开）",
   "category.wayfarer": "远行屋",
   "key.wayfarer.faster": "加挡",
@@ -14,5 +17,14 @@
   "block.wayfarer.marker": "舱界灯",
   "block.wayfarer.galley": "舷灯灶",
   "tooltip.wayfarer.galley": "航速达到 1 格/秒时，青灯亮起，烹饪和燃料消耗同步加快一倍。",
-  "tooltip.wayfarer.galley.assembly": "装配前请取空物品，等炉火熄灭。"
+  "tooltip.wayfarer.galley.assembly": "装配前请取空物品，等炉火熄灭。",
+  "tooltip.wayfarer.helm.slip": "途中手持普通纸张，潜行时按驾驶台键写下沿途笺。",
+  "tooltip.wayfarer.helm.book": "到港后，手持普通书打开航图，点「誊写手记」。",
+  "tooltip.wayfarer.helm.replay": "手持手记在航线任一端打开航图，可预览来路。",
+  "item.wayfarer.berth_compass": "归泊针",
+  "tooltip.wayfarer.helm.compass": "停稳后主手持指南针打开航图，可标记泊位。",
+  "tooltip.wayfarer.galley.ready": "第一份出炉时响铃，琥珀灯亮时可取餐。",
+  "message.wayfarer.galley.ready": "舷灯灶  ·  %s 已出炉",
+  "tooltip.wayfarer.kit.survey": "潜行瞄准地面预览范围，橙框标出受阻位置。",
+  "tooltip.wayfarer.kit.launch": "右击地面直接向北展开，从南端登舱。"
 }

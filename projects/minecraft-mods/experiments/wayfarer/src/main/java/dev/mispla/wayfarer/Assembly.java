@@ -90,6 +90,11 @@ final class Assembly {
             });
             buf.writeVarInt(plan.motors.size());
             buf.writeBoolean(plan.room.valid());
+            if (plan.room.valid()) {
+                var fault = plan.room.inspect(p.serverLevel(), base);
+                buf.writeBoolean(fault != null);
+                if (fault != null) fault.write(buf);
+            }
             previews.put(p,new Pending(p.level().dimension().location().toString(),p.level().getGameTime()+1200,plan));
             ServerPlayNetworking.send(p,PREVIEW,buf);
         } catch(IllegalArgumentException ex) {note(p,ex.getMessage());}

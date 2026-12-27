@@ -1,78 +1,229 @@
 package dev.mispla.wayfarer;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.util.Mth;
 import org.joml.Vector3d;
 import org.valkyrienskies.core.api.ships.Ship;
 
-// Chart fixes track the horizontal centre of mass. Only moorings persist across sessions.
 final class Passage {
-    static final int SLOTS=4;
-    private static final double ARRIVAL_RADIUS=.85;
-    final BlockPos[] log=new BlockPos[SLOTS];
+    static final String ARRIVED = "抵达  ·  自动制动";
+    static final int SLOTS = 4;
+    final BlockPos[] log = new BlockPos[SLOTS];
+    final Pilotage pilot = new Pilotage();
+    private List<BlockPos> course = List.of(), home = List.of();
+    // Only coordinates survive a stop or reload. No throttle, live target,
+    // return privilege, or pending instruction crosses that boundary.
+    private List<BlockPos> unfinished = List.of();
+    private long start, lookAt;
+    private boolean advancing;
+    private int leg;
+    private double peak, departureHeading, homeHeading = Double.NaN, approach;
+    private VoyageBook.Entry latest;
+    private final List<LogStamp> stamps = new ArrayList<>();
     BlockPos target;
-    boolean astern;
-    private int stalled;
-    private double best;
-    private long start;
-    double distance,bearing;
-    String warning="";
+    String warning = "";
     int warningTime;
 
     void write(CompoundTag tag) {
-        for(int i=0;i<SLOTS;i++)if(log[i]!=null)tag.putLong("Mooring"+i,log[i].asLong());
+        for (int i = 0; i < SLOTS; i++)
+            if (log[i] != null) tag.putLong("Mooring" + i, log[i].asLong());
+        if (latest != null) latest.write(tag);
+        if (unfinished.isEmpty()) tag.remove("UnfinishedStops");
+        else tag.putLongArray("UnfinishedStops", unfinished.stream().mapToLong(BlockPos::asLong).toArray());
+        // Return privileges belong only to a completed passage.
+        if (!home.isEmpty() && Double.isFinite(homeHeading)) tag.putDouble("ReturnHeading", homeHeading);
+        if (!home.isEmpty()) tag.putLongArray("ReturnTrack", home.stream().mapToLong(BlockPos::asLong).toArray());
     }
+
     void read(CompoundTag tag) {
-        for(int i=0;i<SLOTS;i++)log[i]=tag.contains("Mooring"+i)?BlockPos.of(tag.getLong("Mooring"+i)):null;
+        for (int i = 0; i < SLOTS; i++)
+            log[i] = tag.contains("Mooring" + i) ? BlockPos.of(tag.getLong("Mooring" + i)) : null;
+        latest = VoyageBook.Entry.read(tag);
+        target = null;
+        leg = warningTime = 0;
+        course = unfinished = List.of();
+        stamps.clear();
+        if (tag.get("UnfinishedStops") instanceof net.minecraft.nbt.LongArrayTag savedStops
+                && savedStops.size() > 0 && savedStops.size() <= Pilotage.MAX_LEGS) {
+            var points = Arrays.stream(savedStops.getAsLongArray()).mapToObj(BlockPos::of).toList();
+            if (points.stream().allMatch(p -> p.getY() == 0)) unfinished = points;
+        }
+        double saved = tag.getDouble("ReturnHeading");
+        homeHeading = tag.contains("ReturnHeading", 99) && saved >= 0 && saved < 360 ? saved : Double.NaN;
+        long[] track = tag.getLongArray("ReturnTrack");
+        home = track.length >= 2 && track.length <= SailingPlan.MAX_POINTS
+            ? Arrays.stream(track).mapToObj(BlockPos::of).toList() : List.of();
     }
-    void sync(FriendlyByteBuf buf,Ship ship,long now){
-        var pt=ship.getTransform().getPositionInWorld();
-        buf.writeDouble(pt.x()).writeDouble(pt.z());
-        buf.writeNullable(target,FriendlyByteBuf::writeBlockPos);
-        for(var mark:log)buf.writeNullable(mark,FriendlyByteBuf::writeBlockPos);
-        buf.writeUtf(warningTime>0?warning:"");
-        buf.writeVarInt(target==null?0:(int)((now-start)/20));
+
+    String copyBook(net.minecraft.server.level.ServerPlayer player, Design design) {
+        return VoyageBook.copy(player, design, latest, home);
     }
-    void start(BlockPos pos,long tick){
-        target=pos;best=Double.POSITIVE_INFINITY;stalled=warningTime=0;start=tick;
+
+    List<BlockPos> returnTrack(double x, double z) {
+        return !home.isEmpty() && SailingPlan.distance(x, z, home.get(0)) <= 3 ? home : List.of();
     }
-    void end(String reason){target=null;warning=reason;warningTime=100;}
-    String steer(ServerLevel w,Ship ship,Hull.Mode mode,double heading){
-        var pt=ship.getTransform().getPositionInWorld();
-        double dx=target.getX()+.5-pt.x(),dz=target.getZ()+.5-pt.z();
-        distance=Math.hypot(dx,dz);
-        if(distance<ARRIVAL_RADIUS)return "抵达  ·  自动制动";
-        bearing=(Math.toDegrees(Math.atan2(dx,-dz))+360)%360;
-        // Back away from a berth instead of pivoting a long hull through the pier.
-        if(best==Double.POSITIVE_INFINITY)astern=Math.abs(Mth.wrapDegrees(bearing-heading))>145;
-        if(astern)bearing=(bearing+180)%360;
-        if(distance<best-.25){best=distance;stalled=0;}
-        if(++stalled>200)return "航程受阻  ·  请接管";
-        if(mode!=Hull.Mode.LAND && Math.abs(Mth.wrapDegrees(bearing-heading))<12
-                && w.getGameTime()%4==0 && blocked(w,ship))return "前方受阻  ·  已制动";
+
+    void sync(FriendlyByteBuf buf, double x, double z, long now, boolean showDraft) {
+        buf.writeDouble(x).writeDouble(z);
+        buf.writeNullable(target, FriendlyByteBuf::writeBlockPos);
+        for (var mark : log) buf.writeNullable(mark, FriendlyByteBuf::writeBlockPos);
+        buf.writeUtf(warningTime > 0 ? warning : "");
+        buf.writeVarInt(target == null ? 0 : (int)((now - start) / 20));
+        // Append after the original status fields, leaving the 0.5 prefix intact.
+        var track = target == null ? returnTrack(x, z) : course;
+        buf.writeByte(leg).writeByte(track.size());
+        for (var point : track) buf.writeBlockPos(point);
+        // Include a zero count before an optional live compartment fault.
+        if (target == null) {
+            buf.writeByte(showDraft ? unfinished.size() : 0);
+            if (showDraft) for (var point : unfinished) buf.writeBlockPos(point);
+        }
+    }
+
+    void start(BlockPos origin, List<BlockPos> stops, long tick, LogStamp departure,
+               double heading, boolean alignBerth) {
+        departureHeading = (Pilotage.wrap(heading) + 360) % 360;
+        approach = alignBerth ? homeHeading : Double.NaN;
+        stamps.clear();
+        stamps.add(departure);
+        var path = new ArrayList<BlockPos>(stops.size() + 1);
+        path.add(origin);
+        path.addAll(stops);
+        course = List.copyOf(path);
+        leg = 1;
+        target = course.get(leg);
+        unfinished = course.subList(leg, course.size());
+        pilot.beginLeg(approach);
+        start = tick;
+        lookAt = tick;
+        advancing = false;
+        peak = 0;
+        warningTime = 0;
+    }
+
+    void end(String reason) {
+        target = null;
+        course = List.of();
+        stamps.clear();
+        leg = 0;
+        warning = reason;
+        warningTime = 100;
+    }
+
+    String steer(LevelAccessor w, Ship ship, Hull.Mode mode, double heading) {
+        long now = w.getLevelData().getGameTime();
+        var pt = ship.getTransform().getPositionInWorld();
+        var velocity = ship.getVelocity();
+        double speed = Math.hypot(velocity.x(), velocity.z());
+        peak = Math.max(peak, speed);
+        var step = pilot.step(target.getX() + .5 - pt.x(), target.getZ() + .5 - pt.z(),
+                              heading, speed, leg == course.size() - 1);
+        if (step == Pilotage.Step.NEXT || step == Pilotage.Step.ARRIVED)
+            stamps.add(LogStamp.observe(w, BlockPos.containing(pt.x(), pt.y(), pt.z())));
+        switch (step) {
+            case ARRIVED -> {
+                var reverse = new ArrayList<>(course);
+                Collections.reverse(reverse);
+                home = List.copyOf(reverse);
+                unfinished = List.of();
+                homeHeading = departureHeading;
+                latest = new VoyageBook.Entry(w.dayTime(), (int)((now - start) / 20), mode.ordinal(), peak, stamps);
+                return ARRIVED;
+            }
+            case STALLED -> { return "航程受阻  ·  请接管"; }
+            case SETTLE -> { return null; }
+            case NEXT -> {
+                target = course.get(++leg);
+                unfinished = course.subList(leg, course.size());
+                lookAt = now;
+                advancing = false;
+                pilot.beginLeg(approach);
+                return null;
+            }
+            case SAIL -> { }
+        }
+        if (mode == Hull.Mode.LAND) return null;
+        // Check before the first rotation and before engaging thrust after a pivot.
+        boolean engaging = pilot.gear != 0 && !advancing;
+        advancing = pilot.gear != 0;
+        if (!engaging && now < lookAt) return null;
+        lookAt = now + 4;
+        double delta = Pilotage.wrap(pilot.bearing - heading);
+        if (Math.abs(delta) > 2 && sweptTurn(w, ship, delta))
+            return "转向净空不足  ·  已制动";
+        if (advancing && blocked(w, ship)) return pilot.astern ? "船尾受阻  ·  已制动" : "前方受阻  ·  已制动";
         return null;
     }
-    private boolean blocked(ServerLevel w,Ship ship){
-        var box=ship.getShipAABB();
-        if(box==null)return true;
-        var v=new Vector3d();
-        int reach=Mth.clamp((int)Math.ceil(ship.getVelocity().length()*.8)+2,3,10);
-        int width=box.maxX()-box.minX(), high=box.maxY()-box.minY();
-        if(width>64 || high>48)return true;
-        // VS bounds are half-open. Sweep the leading row of block centres,
-        // stopping at the berth with a little allowance for braking drift.
-        double travel=Math.min(reach,distance-ARRIVAL_RADIUS+.3);
-        for(int z=1;z<=Math.ceil(travel);z++)for(int i=0;i<width;i++)for(int j=0;j<high;j++){
-            double step=Math.min(z,travel);
-            double forward=astern ? box.maxZ()-.5+step : box.minZ()+.5-step;
-            ship.getShipToWorld().transformPosition(v.set(box.minX()+i+.5,box.minY()+j+.5,forward));
-            var p=BlockPos.containing(v.x,v.y,v.z);
-            if(!w.hasChunkAt(p) || !w.getWorldBorder().isWithinBounds(p))return true;
-            var state=w.getBlockState(p);
-            if(!state.isAir() && !state.getCollisionShape(w,p).isEmpty())return true;
+
+    private static boolean obstructed(LevelReader world, Vector3d point, BlockPos.MutableBlockPos pos) {
+        pos.set(Mth.floor(point.x), Mth.floor(point.y), Mth.floor(point.z));
+        if (!world.hasChunkAt(pos) || !world.getWorldBorder().isWithinBounds(pos)) return true;
+        var state = world.getBlockState(pos);
+        return !state.isAir() && !state.getCollisionShape(world, pos).isEmpty();
+    }
+
+    // For a commanded turn inspect the outside rows at successive yaw offsets.
+    // Rotate around the centre of mass, which can be far from a custom keel.
+    private boolean sweptTurn(LevelReader w, Ship ship, double delta) {
+        var box = ship.getShipAABB();
+        if (box == null) return true;
+        int width = box.maxX() - box.minX(), length = box.maxZ() - box.minZ();
+        int height = box.maxY() - box.minY();
+        if (width > 64 || length > 64 || height > 48 || width <= 0 || length <= 0 || height <= 0)
+            return true;
+        var pivot = ship.getTransform().getPositionInWorld();
+        var centre = ship.getWorldToShip().transformPosition(new Vector3d(pivot.x(), pivot.y(), pivot.z()));
+        double radius = Math.hypot(Math.max(centre.x - box.minX(), box.maxX() - centre.x),
+                                   Math.max(centre.z - box.minZ(), box.maxZ() - centre.z));
+        double angle = Math.toRadians(Mth.clamp(delta, -15, 15));
+        int samples = Math.max(1, (int)Math.ceil(Math.abs(angle) * radius / .85));
+        // Oversized extensions need manual manoeuvring. Bound server work per check.
+        if ((long)samples * 2 * (width + length) * height > 24000) return true;
+        var p = new Vector3d();
+        var cell = new BlockPos.MutableBlockPos();
+        for (int n = 1; n <= samples; n++) {
+            double a = angle * n / samples, s = Math.sin(a), c = Math.cos(a);
+            for (int side = 0; side < 4; side++) {
+                boolean end = side < 2;
+                for (int i = end ? 0 : 1; i < (end ? width : length - 1); i++) {
+                    double dx = box.minX() + .5 + (end ? i : side == 2 ? 0 : width - 1) - centre.x;
+                    double dz = box.minZ() + .5 + (!end ? i : side == 0 ? 0 : length - 1) - centre.z;
+                    double x = centre.x + c * dx - s * dz;
+                    double z = centre.z + s * dx + c * dz;
+                    for (int j = 0; j < height; j++) {
+                        ship.getShipToWorld().transformPosition(p.set(x, box.minY() + j + .5, z));
+                        if (obstructed(w, p, cell)) return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean blocked(LevelReader w, Ship ship) {
+        var box = ship.getShipAABB();
+        if (box == null) return true;
+        var v = new Vector3d();
+        var cell = new BlockPos.MutableBlockPos();
+        int reach = Mth.clamp((int)Math.ceil(ship.getVelocity().length() * .8) + 2, 3, 10);
+        int width = box.maxX() - box.minX(), high = box.maxY() - box.minY();
+        if (width > 64 || high > 48 || width <= 0 || high <= 0) return true;
+        double travel = Math.min(reach, pilot.distance - Pilotage.radius(leg == course.size() - 1) + .3);
+        for (int z = 1; z <= Math.ceil(travel); z++) {
+            double step = Math.min(z, travel);
+            double front = pilot.astern ? box.maxZ() - .5 + step : box.minZ() + .5 - step;
+            for (int i = 0; i < width; i++) for (int j = 0; j < high; j++) {
+                ship.getShipToWorld().transformPosition(v.set(box.minX() + i + .5, box.minY() + j + .5, front));
+                if (obstructed(w, v, cell)) return true;
+            }
         }
         return false;
     }

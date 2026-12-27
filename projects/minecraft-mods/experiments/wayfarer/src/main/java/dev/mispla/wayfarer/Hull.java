@@ -68,7 +68,7 @@ final class Hull {
             .setValue(DoorBlock.HALF,y==1 ? DoubleBlockHalf.LOWER : DoubleBlockHalf.UPPER));
         put(-1,1,-2,CRAFTING_TABLE);
         put(-1,1,-1,FURNACE.defaultBlockState().setValue(FurnaceBlock.FACING,Direction.EAST));
-        put(-1,1,0,SMOKER.defaultBlockState().setValue(SmokerBlock.FACING,Direction.EAST));
+        put(-1,1,0,GALLEY.defaultBlockState().setValue(SmokerBlock.FACING,Direction.EAST));
         put(1,1,-2,BOOKSHELF);
         stair(1,1,-1,SPRUCE_STAIRS,Direction.EAST,false);
         stair(1,1,0,SPRUCE_STAIRS,Direction.EAST,false);
@@ -159,7 +159,7 @@ final class Hull {
         }
         put(1-w,1,1,CRAFTING_TABLE);
         put(1-w,1,2,FURNACE.defaultBlockState().setValue(FurnaceBlock.FACING,Direction.EAST));
-        put(1-w,1,3,SMOKER.defaultBlockState().setValue(SmokerBlock.FACING,Direction.EAST));
+        put(1-w,1,3,GALLEY.defaultBlockState().setValue(SmokerBlock.FACING,Direction.EAST));
         put(w-1,1,1,BOOKSHELF);
         put(w-1,1,2,STRIPPED_SPRUCE_WOOD);
         put(w-1,2,2,FLOWER_POT);
@@ -310,28 +310,42 @@ final class Hull {
         return h.parts;
     }
 
+    // A preview never reserves space. Deployment checks the same volume again
+    // on the server, including permissions and entities that just moved into it.
+    record Site(BlockPos origin, AABB area, BlockPos problem, String reason) {
+        boolean clear() { return reason == null; }
+    }
+
+    static Site survey(net.minecraft.world.level.Level w, BlockPos click, Player player, Design plan, Blueprint kit) {
+        var origin = click.north(kit.high.getZ()+1).above(2);
+        var low = origin.offset(kit.low);
+        var high = origin.offset(kit.high);
+        AABB area = new AABB(low,high.offset(1,1,1));
+        if (VSGameUtilsKt.isBlockInShipyard(w,origin) || VSGameUtilsKt.getShipsIntersecting(w,area).iterator().hasNext()
+            || !w.getEntities((net.minecraft.world.entity.Entity)null,area,e -> !e.isSpectator()).isEmpty())
+            return new Site(origin, area, null, "展开区域有实体或其他载具");
+        for (var pos : BlockPos.betweenClosed(low,high)) {
+            if (w.isOutsideBuildHeight(pos) || !w.getWorldBorder().isWithinBounds(pos) || !w.hasChunkAt(pos)
+                    || !w.mayInteract(player,pos) || !w.isEmptyBlock(pos))
+                return new Site(origin, area, pos.immutable(), "净空受阻  ·  " + pos.toShortString());
+        }
+        if (plan == Design.BELUGA) {
+            for (int depth = 2; depth <= 10; depth++) {
+                var p = origin.below(depth);
+                if (w.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)) return new Site(origin, area, null, null);
+                if (!w.getBlockState(p).getCollisionShape(w,p).isEmpty()) break;
+            }
+            return new Site(origin, area, origin.below(2), "请从码头北缘朝深水展开 · 艇底下方需要有水");
+        }
+        return new Site(origin, area, null, null);
+    }
+
     static String launch(ServerLevel w, BlockPos click, Player player,int options) {
         Design plan=Design.from(options%3);
         var kit=build(options);
-        var origin=click.north(kit.high.getZ()+1).above(2);
-        var low=origin.offset(kit.low);
-        var high=origin.offset(kit.high);
-        AABB area=new AABB(low,high.offset(1,1,1));
-        if(VSGameUtilsKt.isBlockInShipyard(w,origin) || VSGameUtilsKt.getShipsIntersecting(w,area).iterator().hasNext()
-            || !w.getEntities((net.minecraft.world.entity.Entity)null,area,e -> !e.isSpectator()).isEmpty()) return "展开区域有实体或其他载具";
-        for(var pos:BlockPos.betweenClosed(low,high)) {
-            if(w.isOutsideBuildHeight(pos) || !w.getWorldBorder().isWithinBounds(pos) || !w.hasChunkAt(pos)
-                || !w.mayInteract(player,pos) || !w.isEmptyBlock(pos))return "需要向北净空 "+kit.size()+" · 受阻 "+pos.toShortString();
-        }
-        if(plan==Design.BELUGA) {
-            boolean water=false;
-            for(int depth=2;depth<=10;depth++) {
-                var p=origin.below(depth);
-                if(w.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)) {water=true;break;}
-                if(!w.getBlockState(p).getCollisionShape(w,p).isEmpty())break;
-            }
-            if(!water)return "请从码头北缘朝深水展开 · 艇底下方需要有水";
-        }
+        var site=survey(w, click, player, plan, kit);
+        if (!site.clear()) return site.reason();
+        var origin=site.origin();
         Set<BlockPos> selection = new HashSet<>();
         try {
             kit.blocks.forEach((p,state)-> {

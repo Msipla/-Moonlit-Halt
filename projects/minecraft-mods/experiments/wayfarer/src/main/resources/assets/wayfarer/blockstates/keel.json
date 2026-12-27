@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"minecraft:block/lodestone"}}}
+{
+  "variants": {
+    "": {
+      "model": "wayfarer:block/keel"
+    }
+  }
+}

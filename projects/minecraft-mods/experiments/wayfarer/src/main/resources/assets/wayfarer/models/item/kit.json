@@ -1,1 +1,6 @@
-{"parent":"minecraft:block/lodestone"}
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "wayfarer:item/chart_case"
+  }
+}

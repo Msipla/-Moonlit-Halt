@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"minecraft:block/polished_blackstone"}}}
+{
+  "variants": {
+    "": {
+      "model": "wayfarer:block/tread"
+    }
+  }
+}

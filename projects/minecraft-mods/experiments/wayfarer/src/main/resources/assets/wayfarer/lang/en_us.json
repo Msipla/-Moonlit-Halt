@@ -1,4 +1,7 @@
 {
+  "subtitles.wayfarer.engine": "Propeller whirs",
+  "subtitles.wayfarer.clutch": "Clutch engages",
+  "subtitles.wayfarer.brake": "Brake locks",
   "item.wayfarer.kit": "Wayfarer • Deploy north",
   "category.wayfarer": "Wayfarer",
   "key.wayfarer.faster": "Gear up",
@@ -14,5 +17,14 @@
   "block.wayfarer.marker": "Cabin marker",
   "block.wayfarer.galley": "Lantern Galley",
   "tooltip.wayfarer.galley": "At 1 block/s or faster: double cooking and fuel speed.",
-  "tooltip.wayfarer.galley.assembly": "Empty the smoker and let it cool before assembly."
+  "tooltip.wayfarer.galley.assembly": "Empty the smoker and let it cool before assembly.",
+  "tooltip.wayfarer.helm.slip": "While moving, hold plain paper and sneak + press the helm key to jot a field note.",
+  "tooltip.wayfarer.helm.book": "After docking, hold a plain book and select Copy logbook on the chart.",
+  "tooltip.wayfarer.helm.replay": "Hold a logbook at either end of the passage to preview its route.",
+  "item.wayfarer.berth_compass": "Berth Compass",
+  "tooltip.wayfarer.helm.compass": "Open the chart with a compass while parked to mark this berth.",
+  "tooltip.wayfarer.galley.ready": "A chime marks the first serving. The amber lamp stays on until collected.",
+  "message.wayfarer.galley.ready": "Galley  ·  %s is ready",
+  "tooltip.wayfarer.kit.survey": "Sneak and aim at a block to preview clearance. Orange marks an obstruction.",
+  "tooltip.wayfarer.kit.launch": "Use on a block to deploy north immediately. Board from the south."
 }

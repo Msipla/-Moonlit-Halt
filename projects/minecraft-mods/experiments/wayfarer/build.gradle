@@ -1,6 +1,6 @@
 plugins { id 'fabric-loom' version '1.10.5' }
 group = 'dev.mispla'
-version = '0.5.0'
+version = '0.6.0-night.1'
 repositories { maven { url = "https://api.modrinth.com/maven"; content { includeGroup "maven.modrinth" } } }
 dependencies {
     compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.0.0'
@@ -19,3 +19,21 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 loom { mixin { defaultRefmapName = 'wayfarer-refmap.json' } }
+
+def pilotageCheck = tasks.register('pilotageCheck', JavaExec) {
+    group = 'verification'
+    description = 'Check free-water steering, braking and propeller inertia.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.mispla.wayfarer.PilotageTest'
+}
+tasks.named('check') { dependsOn pilotageCheck }
+
+def voyageCheck = tasks.register('voyageCheck', JavaExec) {
+    group = 'verification'
+    description = 'Check book items, persisted stops and voyage packets without loading a world.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.mispla.wayfarer.VoyageTest'
+}
+tasks.named('check') { dependsOn voyageCheck }

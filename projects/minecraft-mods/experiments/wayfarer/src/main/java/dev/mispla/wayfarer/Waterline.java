@@ -5,9 +5,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
-import org.joml.*;
+import org.joml.Matrix4d;
+import org.joml.Vector3f;
 import org.lwjgl.opengl.GL20;
-import org.valkyrienskies.core.api.ships.ClientShip;
 import org.valkyrienskies.mod.common.VSGameUtilsKt;
 
 // Terrain is cached by chunk, so moving a ship must not rebake that mesh.
@@ -52,6 +52,48 @@ public final class Waterline {
     private int count;
     private final int[] matrices=new int[LIMIT], bounds=new int[LIMIT];
     private static final float[] scratch=new float[16];
+    private final Volumes volumes = new Volumes();
+    private final Matrix4d local = new Matrix4d();
+
+    // A crowded harbour can contain more cabins than the shader has slots.
+    // Rank by distance to the hull surface so a large cabin enclosing the eye
+    // always wins over a nearby keel, independent of weak-set iteration order.
+    static final class Volumes {
+        final Matrix4d[] frames = new Matrix4d[LIMIT];
+        final Vector3f[] extents = new Vector3f[LIMIT];
+        private final double[] distance = new double[LIMIT];
+        int size;
+
+        Volumes() {
+            for (int i=0; i<LIMIT; i++) {
+                frames[i] = new Matrix4d();
+                extents[i] = new Vector3f();
+            }
+        }
+
+        void add(Matrix4d frame, Room room) {
+            var a = room.min();
+            var b = room.max();
+            float x = (b.getX()-a.getX())*.5f+.48f;
+            float y = (b.getY()-a.getY())*.5f+.48f;
+            float z = (b.getZ()-a.getZ())*.5f+.48f;
+            double dx = Math.max(0, Math.abs(frame.m30()) - x);
+            double dy = Math.max(0, Math.abs(frame.m31()) - y);
+            double dz = Math.max(0, Math.abs(frame.m32()) - z);
+            double d = dx*dx + dy*dy + dz*dz;
+            if (!(d <= 128*128)) return;
+            int slot = size;
+            if (size < LIMIT) size++;
+            else {
+                slot = 0;
+                for (int j=1; j<LIMIT; j++) if (distance[j] > distance[slot]) slot = j;
+                if (d >= distance[slot]) return;
+            }
+            frames[slot].set(frame);
+            extents[slot].set(x,y,z);
+            distance[slot] = d;
+        }
+    }
 
     public String patch(String source,boolean vertex) {
         if(!source.contains(MAIN))return source;
@@ -82,22 +124,23 @@ public final class Waterline {
         if(count<0)return;
         Minecraft mc=Minecraft.getInstance();
         var eye=mc.gameRenderer.getMainCamera().getPosition();
-        int n=0;
+        volumes.size = 0;
         for(var d:visible) {
             if(d.isRemoved() || d.getLevel()!=mc.level || !d.isSealed())continue;
             var pos=d.getBlockPos();
             var ship=VSGameUtilsKt.getLoadedShipManagingPos(mc.level,pos);
             if(ship==null)continue;
             var a=d.room.min();var b=d.room.max();
-            var local=new Matrix4d().translation(-pos.getX()-(a.getX()+b.getX()+1)*.5,
+            local.translation(-pos.getX()-(a.getX()+b.getX()+1)*.5,
                     -pos.getY()-(a.getY()+b.getY()+1)*.5,-pos.getZ()-(a.getZ()+b.getZ()+1)*.5)
                 .mul(ship.getRenderTransform().getWorldToShip()).translate(eye.x,eye.y,eye.z);
-            if(local.getTranslation(new Vector3d()).lengthSquared()>128*128)continue;
-            GL20.glUniformMatrix4fv(matrices[n],false,local.get(scratch));
-            GL20.glUniform3f(bounds[n],(b.getX()-a.getX())*.5f+.48f,
-                (b.getY()-a.getY())*.5f+.48f,(b.getZ()-a.getZ())*.5f+.48f);
-            if(++n==LIMIT) break;
+            volumes.add(local, d.room);
         }
-        GL20.glUniform1i(count,n);
+        for (int i=0; i<volumes.size; i++) {
+            GL20.glUniformMatrix4fv(matrices[i],false,volumes.frames[i].get(scratch));
+            var radius = volumes.extents[i];
+            GL20.glUniform3f(bounds[i],radius.x,radius.y,radius.z);
+        }
+        GL20.glUniform1i(count,volumes.size);
     }
 }

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle":"minecraft:block/copper_block","rim":"minecraft:block/copper_block","amber":"minecraft:block/ochre_froglight_side"},
+  "elements": [
+    {"from":[5,10,0.75],"to":[11,10.5,2],"faces":{"north":{"texture":"#rim"},"south":{"texture":"#rim"},"west":{"texture":"#rim"},"east":{"texture":"#rim"},"up":{"texture":"#rim"},"down":{"texture":"#rim"}}},
+    {"from":[5.25,10.5,0.875],"to":[10.75,11.75,1.875],"faces":{"north":{"texture":"#amber"},"south":{"texture":"#amber"},"west":{"texture":"#amber"},"east":{"texture":"#amber"},"up":{"texture":"#amber"},"down":{"texture":"#amber"}}},
+    {"from":[5,11.75,0.75],"to":[11,12,2],"faces":{"north":{"texture":"#rim"},"south":{"texture":"#rim"},"west":{"texture":"#rim"},"east":{"texture":"#rim"},"up":{"texture":"#rim"},"down":{"texture":"#rim"}}},
+    {"from":[5,10.5,0.75],"to":[5.25,11.75,2],"faces":{"north":{"texture":"#rim"},"south":{"texture":"#rim"},"west":{"texture":"#rim"},"east":{"texture":"#rim"},"up":{"texture":"#rim"},"down":{"texture":"#rim"}}},
+    {"from":[10.75,10.5,0.75],"to":[11,11.75,2],"faces":{"north":{"texture":"#rim"},"south":{"texture":"#rim"},"west":{"texture":"#rim"},"east":{"texture":"#rim"},"up":{"texture":"#rim"},"down":{"texture":"#rim"}}},
+    {"from":[7.875,10.5,0.75],"to":[8.125,11.75,0.875],"faces":{"north":{"texture":"#rim"},"south":{"texture":"#rim"},"west":{"texture":"#rim"},"east":{"texture":"#rim"},"up":{"texture":"#rim"},"down":{"texture":"#rim"}}}
+  ]
+}
