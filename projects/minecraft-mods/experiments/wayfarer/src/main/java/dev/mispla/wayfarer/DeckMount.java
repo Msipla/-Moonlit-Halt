@@ -52,6 +52,8 @@ class DeckMount extends HorizontalDirectionalBlock {
             if (drive==null || ship==null || !drive.ownedBy(player) || !player.mayBuild() || !player.isAlive()
                 || ship!=VSGameUtilsKt.getLoadedShipManagingPos(player.serverLevel(),drive.getBlockPos())) {
                 player.displayClientMessage(Component.literal("请由船主登船操作甲板部件"),true);
+            } else if (drive.wings.moving()) {
+                drive.say(player,"请等折翼锁定");
             } else if (this!=Wayfarer.GANGWAY && drive.patio.out()) {
                 if (pos.equals(drive.getBlockPos().offset(drive.patio.root))) drive.patio.stow(drive,player,ship);
                 else drive.say(player,"请先在驾驶台收起已展开的侧舱");
@@ -76,16 +78,28 @@ class DeckMount extends HorizontalDirectionalBlock {
     }
 
     static String outside(ServerPlayer player,LoadedServerShip ship,BlockPos cell,boolean extend,String occupied,double top) {
+        return outside(player,ship,cell,extend,occupied,.75,top);
+    }
+
+    static String outside(ServerPlayer player,LoadedServerShip ship,BlockPos cell,boolean extend,String occupied,double bottom,double top) {
+        var area=footprint(ship,cell,bottom,top);
         var world=player.serverLevel();
-        // Transform the full walking volume, including head clearance, into terrain space.
-        int x=cell.getX(),y=cell.getY(),z=cell.getZ();
-        var b=new AABBd(x+.002,y+.75,z+.002,x+.998,y+top-.002,z+.998).transform(ship.getShipToWorld());
-        var area=new AABB(b.minX,b.minY,b.minZ,b.maxX,b.maxY,b.maxZ);
-        if (!world.getEntities((Entity)null,area,e->!e.isSpectator()).isEmpty())
-            return occupied;
+        if (!world.getEntities((Entity)null,area,e->!e.isSpectator()).isEmpty())return occupied;
         if (!extend) return null;
         for (var other:VSGameUtilsKt.getShipsIntersecting(world,area))
             if (other!=ship && other.getId()!=ship.getId()) return "附近有其他载具";
+        return terrain(player,area);
+    }
+
+    static AABB footprint(LoadedServerShip ship,BlockPos cell,double bottom,double top) {
+        // Transform the full walking volume, including head clearance, into terrain space.
+        int x=cell.getX(),y=cell.getY(),z=cell.getZ();
+        var b=new AABBd(x+.002,y+bottom,z+.002,x+.998,y+top-.002,z+.998).transform(ship.getShipToWorld());
+        return new AABB(b.minX,b.minY,b.minZ,b.maxX,b.maxY,b.maxZ);
+    }
+
+    static String terrain(ServerPlayer player,AABB area) {
+        var world=player.serverLevel();
         for (var p:BlockPos.betweenClosed(BlockPos.containing(area.minX,area.minY,area.minZ),
                                           BlockPos.containing(area.maxX,area.maxY,area.maxZ))) {
             if (world.isOutsideBuildHeight(p) || !world.hasChunkAt(p) || !world.getWorldBorder().isWithinBounds(p)

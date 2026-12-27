@@ -20,7 +20,8 @@
       "wayfarer:marker",
       "wayfarer:gangway",
       "wayfarer:balcony",
-      "wayfarer:parlor"
+      "wayfarer:parlor",
+      "wayfarer:spindle"
     ]
   }
 }

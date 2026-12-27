@@ -25,6 +25,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     private UUID owner;
     final Gangway.Span bridge=new Gangway.Span();
     final Balcony patio=new Balcony();
+    final Wings wings=new Wings();
     private final Passage trip=new Passage();
     Room room=Room.stock(Design.ROVER);
     List<BlockPos> motors=List.of();
@@ -42,7 +43,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     }
     boolean ownedBy(ServerPlayer player) {return player.getUUID().equals(owner) && !player.isSpectator();}
     boolean docked() {return plan==Design.CUSTOM && !active && mode!=Mode.DIVE;}
-    boolean readyForWork() {return docked() && !bridge.out() && !patio.out();}
+    boolean readyForWork() {return docked() && !bridge.out() && !patio.out() && !wings.out();}
     void refit(Room box,List<BlockPos> mounts) {
         room=box;
         motors=List.copyOf(mounts);
@@ -68,6 +69,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         tag.putBoolean("Sealed",sealed);
         bridge.write(tag,true);
         patio.write(tag,true);
+        wings.write(tag,true);
         return tag;
     }
     @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket() {
@@ -92,6 +94,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         trip.write(tag);
         bridge.write(tag,false);
         patio.write(tag,false);
+        wings.write(tag,false);
         if(owner!=null) tag.putUUID("Pilot",owner);
         tag.putString("Form",mode.name());
         writePlan(tag);
@@ -101,6 +104,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         trip.read(tag);
         bridge.read(tag,level!=null && level.isClientSide);
         patio.read(tag,level!=null && level.isClientSide);
+        wings.read(tag,level!=null && level.isClientSide);
         // Reload into a live block entity must also cancel any physics order.
         order = null;
         active = inspected = false;
@@ -272,8 +276,14 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,worldPosition);
         if(ship==null) return;
         if (a==37) {Assembly.refit(p,this);return;}
+        if (a!=0 && wings.moving()) {say(p,"请等折翼锁定");return;}
         if (a==38) {bridge.stow(this,p,ship);return;}
-        if (a==39) {patio.stow(this,p,ship);return;}
+        if (a==39) {
+            if(wings.out())wings.stowLast(this,p,ship);
+            else patio.stow(this,p,ship);
+            return;
+        }
+        if (a!=0 && wings.out()) {say(p,"折翼尚未收起  ·  可在驾驶台逐片收回");return;}
         if (a!=0 && patio.out()) {say(p,patio.name()+"尚未收起  ·  请先清空并收回");return;}
         if (a!=0 && bridge.out()) {say(p,"舷桥未收回  ·  请先在驾驶台收桥");return;}
         var center=at(ship,0,0);
@@ -396,9 +406,10 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 var centre = ship.getTransform().getPositionInWorld();
                 trip.sync(data,centre.x(),centre.z(),w.getGameTime(), !active && ship.isStatic() && p.getUUID().equals(owner));
                 if (mode == Mode.DIVE && !sealed && fault != null) fault.write(data);
-                if (bridge.out() || patio.out()) {
+                if (bridge.out() || patio.out() || wings.out()) {
                     data.writeByte(bridge.moving()?4:bridge.length);
-                    if (patio.out()) data.writeByte(patio.status());
+                    if (wings.out() && !patio.moving()) data.writeByte(wings.status());
+                    else if (patio.out()) data.writeByte(patio.status());
                 }
                 ServerPlayNetworking.send(p,Wayfarer.STATUS,data);
             }
@@ -407,6 +418,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             if(!ship.isStatic())ship.setStatic(true);
             bridge.tick(this,w,ship,pilot);
             patio.tick(this,w,ship,pilot);
+            wings.tick(this,w,ship,pilot);
             return;
         }
         if (pilot==null) stop("驾驶员离船  ·  已制动");

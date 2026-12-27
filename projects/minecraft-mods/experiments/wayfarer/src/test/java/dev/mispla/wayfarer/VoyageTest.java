@@ -280,6 +280,7 @@ public final class VoyageTest {
         RefitTest.check();
         BalconyTest.check();
         ParlorTest.check();
+        WingPlanTest.check();
         CoastTest.check();
         new PassageTest().check(POINTS);
         System.out.println("Voyage checks passed on Minecraft " + SharedConstants.getCurrentVersion().getName());

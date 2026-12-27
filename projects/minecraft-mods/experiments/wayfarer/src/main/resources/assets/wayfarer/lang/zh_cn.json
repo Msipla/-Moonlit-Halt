@@ -47,5 +47,9 @@
   "container.wayfarer.locker": "随船储物柜",
   "hint.wayfarer.bench": "%s  ·  窗边工作台",
   "hint.wayfarer.atlas": "%s  ·  海图桌",
-  "hint.wayfarer.locker": "%s  ·  随船储物柜"
+  "hint.wayfarer.locker": "%s  ·  随船储物柜",
+  "block.wayfarer.spindle": "折翼枢轴",
+  "block.wayfarer.wing": "折翼面板",
+  "tooltip.wayfarer.spindle.edit": "面朝外嵌入自造船甲板。装配后，双手空空潜行右击改图。",
+  "tooltip.wayfarer.spindle.use": "船主停稳后空手右击收放。左右两舷可分别设计。"
 }

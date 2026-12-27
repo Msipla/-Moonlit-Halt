@@ -65,7 +65,7 @@ final class Assembly {
             if (refit) {
                 require(VSGameUtilsKt.getLoadedShipManagingPos(w,pos)==ship, "发现不属于本船的连接");
                 require(!s.is(CORE) || pos.equals(origin), "发现第二根龙骨");
-                require(!s.is(Wayfarer.STEP) && !s.is(Wayfarer.LEAF) && !s.is(Wayfarer.PANE), "请先收起甲板部件");
+                require(!s.is(Wayfarer.STEP) && !s.is(Wayfarer.LEAF) && !s.is(Wayfarer.PANE) && !s.is(Wayfarer.WING), "请先收起甲板部件");
             } else {
                 require(w.mayInteract(p,pos) && s.getDestroySpeed(w,pos)>=0 && s.getFluidState().isEmpty()
                     && !s.is(Blocks.NETHER_PORTAL) && !s.is(Blocks.MOVING_PISTON) && !s.is(Blocks.FIRE)

@@ -1,0 +1,7 @@
+{
+  "parent": "wayfarer:block/wing_1",
+  "textures": {
+    "inlay": "wayfarer:block/p_teak",
+    "edge": "wayfarer:block/p_teak"
+  }
+}

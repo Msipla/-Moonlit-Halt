@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "bend=0,facing=north,ink=1": {
+      "model": "wayfarer:block/wing_0_1",
+      "y": 0
+    },
+    "bend=0,facing=east,ink=1": {
+      "model": "wayfarer:block/wing_0_1",
+      "y": 90
+    },
+    "bend=0,facing=south,ink=1": {
+      "model": "wayfarer:block/wing_0_1",
+      "y": 180
+    },
+    "bend=0,facing=west,ink=1": {
+      "model": "wayfarer:block/wing_0_1",
+      "y": 270
+    },
+    "bend=0,facing=north,ink=2": {
+      "model": "wayfarer:block/wing_0_2",
+      "y": 0
+    },
+    "bend=0,facing=east,ink=2": {
+      "model": "wayfarer:block/wing_0_2",
+      "y": 90
+    },
+    "bend=0,facing=south,ink=2": {
+      "model": "wayfarer:block/wing_0_2",
+      "y": 180
+    },
+    "bend=0,facing=west,ink=2": {
+      "model": "wayfarer:block/wing_0_2",
+      "y": 270
+    },
+    "bend=0,facing=north,ink=3": {
+      "model": "wayfarer:block/wing_0_3",
+      "y": 0
+    },
+    "bend=0,facing=east,ink=3": {
+      "model": "wayfarer:block/wing_0_3",
+      "y": 90
+    },
+    "bend=0,facing=south,ink=3": {
+      "model": "wayfarer:block/wing_0_3",
+      "y": 180
+    },
+    "bend=0,facing=west,ink=3": {
+      "model": "wayfarer:block/wing_0_3",
+      "y": 270
+    },
+    "bend=0,facing=north,ink=4": {
+      "model": "wayfarer:block/wing_0_4",
+      "y": 0
+    },
+    "bend=0,facing=east,ink=4": {
+      "model": "wayfarer:block/wing_0_4",
+      "y": 90
+    },
+    "bend=0,facing=south,ink=4": {
+      "model": "wayfarer:block/wing_0_4",
+      "y": 180
+    },
+    "bend=0,facing=west,ink=4": {
+      "model": "wayfarer:block/wing_0_4",
+      "y": 270
+    },
+    "bend=0,facing=north,ink=5": {
+      "model": "wayfarer:block/wing_0_5",
+      "y": 0
+    },
+    "bend=0,facing=east,ink=5": {
+      "model": "wayfarer:block/wing_0_5",
+      "y": 90
+    },
+    "bend=0,facing=south,ink=5": {
+      "model": "wayfarer:block/wing_0_5",
+      "y": 180
+    },
+    "bend=0,facing=west,ink=5": {
+      "model": "wayfarer:block/wing_0_5",
+      "y": 270
+    },
+    "bend=1,facing=north,ink=1": {
+      "model": "wayfarer:block/wing_1_1",
+      "y": 0
+    },
+    "bend=1,facing=east,ink=1": {
+      "model": "wayfarer:block/wing_1_1",
+      "y": 90
+    },
+    "bend=1,facing=south,ink=1": {
+      "model": "wayfarer:block/wing_1_1",
+      "y": 180
+    },
+    "bend=1,facing=west,ink=1": {
+      "model": "wayfarer:block/wing_1_1",
+      "y": 270
+    },
+    "bend=1,facing=north,ink=2": {
+      "model": "wayfarer:block/wing_1_2",
+      "y": 0
+    },
+    "bend=1,facing=east,ink=2": {
+      "model": "wayfarer:block/wing_1_2",
+      "y": 90
+    },
+    "bend=1,facing=south,ink=2": {
+      "model": "wayfarer:block/wing_1_2",
+      "y": 180
+    },
+    "bend=1,facing=west,ink=2": {
+      "model": "wayfarer:block/wing_1_2",
+      "y": 270
+    },
+    "bend=1,facing=north,ink=3": {
+      "model": "wayfarer:block/wing_1_3",
+      "y": 0
+    },
+    "bend=1,facing=east,ink=3": {
+      "model": "wayfarer:block/wing_1_3",
+      "y": 90
+    },
+    "bend=1,facing=south,ink=3": {
+      "model": "wayfarer:block/wing_1_3",
+      "y": 180
+    },
+    "bend=1,facing=west,ink=3": {
+      "model": "wayfarer:block/wing_1_3",
+      "y": 270
+    },
+    "bend=1,facing=north,ink=4": {
+      "model": "wayfarer:block/wing_1_4",
+      "y": 0
+    },
+    "bend=1,facing=east,ink=4": {
+      "model": "wayfarer:block/wing_1_4",
+      "y": 90
+    },
+    "bend=1,facing=south,ink=4": {
+      "model": "wayfarer:block/wing_1_4",
+      "y": 180
+    },
+    "bend=1,facing=west,ink=4": {
+      "model": "wayfarer:block/wing_1_4",
+      "y": 270
+    },
+    "bend=1,facing=north,ink=5": {
+      "model": "wayfarer:block/wing_1_5",
+      "y": 0
+    },
+    "bend=1,facing=east,ink=5": {
+      "model": "wayfarer:block/wing_1_5",
+      "y": 90
+    },
+    "bend=1,facing=south,ink=5": {
+      "model": "wayfarer:block/wing_1_5",
+      "y": 180
+    },
+    "bend=1,facing=west,ink=5": {
+      "model": "wayfarer:block/wing_1_5",
+      "y": 270
+    },
+    "bend=2,facing=north,ink=1": {
+      "model": "wayfarer:block/wing_2_1",
+      "y": 0
+    },
+    "bend=2,facing=east,ink=1": {
+      "model": "wayfarer:block/wing_2_1",
+      "y": 90
+    },
+    "bend=2,facing=south,ink=1": {
+      "model": "wayfarer:block/wing_2_1",
+      "y": 180
+    },
+    "bend=2,facing=west,ink=1": {
+      "model": "wayfarer:block/wing_2_1",
+      "y": 270
+    },
+    "bend=2,facing=north,ink=2": {
+      "model": "wayfarer:block/wing_2_2",
+      "y": 0
+    },
+    "bend=2,facing=east,ink=2": {
+      "model": "wayfarer:block/wing_2_2",
+      "y": 90
+    },
+    "bend=2,facing=south,ink=2": {
+      "model": "wayfarer:block/wing_2_2",
+      "y": 180
+    },
+    "bend=2,facing=west,ink=2": {
+      "model": "wayfarer:block/wing_2_2",
+      "y": 270
+    },
+    "bend=2,facing=north,ink=3": {
+      "model": "wayfarer:block/wing_2_3",
+      "y": 0
+    },
+    "bend=2,facing=east,ink=3": {
+      "model": "wayfarer:block/wing_2_3",
+      "y": 90
+    },
+    "bend=2,facing=south,ink=3": {
+      "model": "wayfarer:block/wing_2_3",
+      "y": 180
+    },
+    "bend=2,facing=west,ink=3": {
+      "model": "wayfarer:block/wing_2_3",
+      "y": 270
+    },
+    "bend=2,facing=north,ink=4": {
+      "model": "wayfarer:block/wing_2_4",
+      "y": 0
+    },
+    "bend=2,facing=east,ink=4": {
+      "model": "wayfarer:block/wing_2_4",
+      "y": 90
+    },
+    "bend=2,facing=south,ink=4": {
+      "model": "wayfarer:block/wing_2_4",
+      "y": 180
+    },
+    "bend=2,facing=west,ink=4": {
+      "model": "wayfarer:block/wing_2_4",
+      "y": 270
+    },
+    "bend=2,facing=north,ink=5": {
+      "model": "wayfarer:block/wing_2_5",
+      "y": 0
+    },
+    "bend=2,facing=east,ink=5": {
+      "model": "wayfarer:block/wing_2_5",
+      "y": 90
+    },
+    "bend=2,facing=south,ink=5": {
+      "model": "wayfarer:block/wing_2_5",
+      "y": 180
+    },
+    "bend=2,facing=west,ink=5": {
+      "model": "wayfarer:block/wing_2_5",
+      "y": 270
+    }
+  }
+}

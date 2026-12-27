@@ -153,7 +153,7 @@ final class Balcony {
     }
 
     // Stage the whole attachment before sending neighbour notifications. A player edit is never erased.
-    private record Panel(BlockPos pos,BlockState state) {}
+    record Panel(BlockPos pos,BlockState state) {}
     private boolean changePanels(ServerLevel w,Drive d,boolean place) {
         var panels=new java.util.ArrayList<Panel>();
         if (parlor) {
@@ -162,6 +162,13 @@ final class Balcony {
         } else {
             for (int i=0;i<TILES;i++) panels.add(new Panel(cell(d,i),floor(facing,i)));
         }
+        boolean ok=placePanels(w,panels,place);
+        open=ok?place:panels.stream().anyMatch(b->w.getBlockState(b.pos)==b.state);
+        if(!ok)d.syncHull();
+        return ok;
+    }
+
+    static boolean placePanels(ServerLevel w,java.util.List<Panel> panels,boolean place) {
         int flags=Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
         var changed=new java.util.ArrayList<Panel>();
         var air=Blocks.AIR.defaultBlockState();
@@ -173,13 +180,10 @@ final class Balcony {
                     if (w.getBlockState(prev.pos)==(place?prev.state:air))
                         w.setBlock(prev.pos,place?air:prev.state,flags);
                 }
-                open=panels.stream().anyMatch(b->w.getBlockState(b.pos)==b.state);
-                d.syncHull();
                 return false;
             }
             changed.add(panel);
         }
-        open=place;
         for (var panel:changed) w.updateNeighborsAt(panel.pos,panel.state.getBlock());
         return true;
     }

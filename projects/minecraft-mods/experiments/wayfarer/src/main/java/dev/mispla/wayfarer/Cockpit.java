@@ -33,11 +33,11 @@ public final class Cockpit implements ClientModInitializer {
     static boolean pilot;
     private static boolean waitForRelease;
     static int engines,noticeTicks,bridge,patio;
-    static String annex() {return patio>=3?"花厅":"阳台";}
-    static boolean folding() {return patio==2 || patio==4;}
+    static String annex() {return patio>=5?"折翼":patio>=3?"花厅":"阳台";}
+    static boolean folding() {return patio==2 || patio==4 || patio==6;}
     static boolean deckOut() {return bridge!=0 || patio!=0;}
     static boolean deckBusy() {return bridge==4 || folding();}
-    static int stowAction() {return patio==1 || patio==3 ? 39 : bridge>0 && bridge<=3 ? 38 : 0;}
+    static int stowAction() {return patio==1 || patio==3 || patio==5 ? 39 : bridge>0 && bridge<=3 ? 38 : 0;}
     static String notice="";
     private static KeyMapping faster, slower, left, right, up, down, brake, panel;
     private static KeyMapping key(String name,int code) {
@@ -88,6 +88,19 @@ public final class Cockpit implements ClientModInitializer {
         down=key("down",InputConstants.UNKNOWN.getValue());
         brake=key("brake",InputConstants.UNKNOWN.getValue());
         panel=key("panel",InputConstants.KEY_G);
+        net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(
+            Wayfarer.WING,net.minecraft.client.renderer.RenderType.cutout());
+        ClientPlayNetworking.registerGlobalReceiver(Wayfarer.WING_EDIT,(client,handler,buf,sender)->{
+            if(buf.readableBytes()!=16+WingPlan.BYTES+WingPlan.CELLS)return;
+            var station=buf.readBlockPos();
+            long ticket=buf.readLong();
+            var bytes=new byte[WingPlan.BYTES];buf.readBytes(bytes);
+            var mask=new byte[WingPlan.CELLS];buf.readBytes(mask);
+            var draft=WingPlan.decode(bytes);
+            if(draft!=null)client.execute(()->{
+                if(client.player!=null)client.setScreen(new WingStudio(station,ticket,draft,mask));
+            });
+        });
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.NOTICE,(client,handler,buf,sender)->{
             String msg=buf.readUtf();
             client.execute(()->{
@@ -318,6 +331,7 @@ public final class Cockpit implements ClientModInitializer {
             label(g,"升降",15,154,(mode==2||mode==3)?IVORY:MUTED);
             String tip=folding()?annex()+"正在变形，请等待锁定":
                 pair && bridge!=4?annex()+"和舷桥已展开  ·  离港前分别收起":
+                patio==5?"折翼已锁定  ·  驾驶台按展开的逆序收回":
                 patio==3 && bridge==0?"窗前书桌  ·  合成、制图、储物":
                 patio==1 && bridge==0?"阳台已展开  ·  外排九宫格可合成物品":
                 bridge==4?"舷桥正在伸缩，请等待锁定":bridge>0?"舷桥已展开 "+bridge+" 格  ·  离港前请清空桥面":

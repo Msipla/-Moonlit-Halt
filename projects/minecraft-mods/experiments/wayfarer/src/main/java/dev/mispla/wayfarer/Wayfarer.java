@@ -30,6 +30,8 @@ public final class Wayfarer implements ModInitializer {
     static final ResourceLocation CONTROL = id("control"), STATUS = id("status");
     static ResourceLocation id(String path) { return new ResourceLocation("wayfarer", path); }
     static final ResourceLocation OPEN=id("open"), PREVIEW=id("preview"), YARD=id("yard"), NOTICE=id("notice");
+    static final ResourceLocation WING_EDIT=id("wing_edit"), WING_SAVE=id("wing_save");
+    static final Block SPINDLE=new WingPanel.Spindle(), WING=new WingPanel();
     static final Block GANGWAY=new DeckMount(), STEP=new Gangway.Tread();
     static final Block BALCONY=new DeckMount(), LEAF=new Balcony.Leaf();
     static final Block PARLOR=new ParlorDesk.Socket(), PANE=new Parlor.Panel();
@@ -73,12 +75,26 @@ public final class Wayfarer implements ModInitializer {
         Registry.register(BuiltInRegistries.BLOCK,id("balcony_leaf"),LEAF);
         Registry.register(BuiltInRegistries.BLOCK,id("gangway_step"),STEP);
         part("parlor",PARLOR);
+        part("spindle",SPINDLE);
+        Registry.register(BuiltInRegistries.BLOCK,id("wing"),WING);
         Registry.register(BuiltInRegistries.BLOCK,id("parlor_panel"),PANE);
         LOCKER_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("parlor"),
             FabricBlockEntityTypeBuilder.create(ParlorDesk.Locker::new,PARLOR).build());
         GALLEY_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("galley"),
             FabricBlockEntityTypeBuilder.create(Galley.Oven::new,GALLEY).build());
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(MOTOR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(PARLOR);});
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(MOTOR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(PARLOR);e.accept(SPINDLE);});
+        ServerPlayNetworking.registerGlobalReceiver(WING_SAVE,(server,player,handler,buf,sender)->{
+            if(buf.readableBytes()!=16+WingPlan.BYTES)return;
+            var keel=buf.readBlockPos();
+            long ticket=buf.readLong();
+            var bytes=new byte[WingPlan.BYTES];buf.readBytes(bytes);
+            var plan=WingPlan.decode(bytes);
+            if(plan==null)return;
+            server.execute(()->{
+                Drive d=Drive.aboard(player);
+                if(d!=null && d.getBlockPos().equals(keel))d.wings.save(d,player,ticket,plan);
+            });
+        });
         ServerPlayNetworking.registerGlobalReceiver(REFIT,(server,player,handler,buf,sender)->{
             if(buf.readableBytes()!=16)return;
             var keel=buf.readBlockPos();

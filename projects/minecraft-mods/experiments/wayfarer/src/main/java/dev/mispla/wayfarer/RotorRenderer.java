@@ -22,6 +22,12 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         var world=drive.getLevel();
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(world,drive.getBlockPos());
         if(ship==null)return;
+        var stroke=drive.wings.animation();
+        if(stroke!=null) {
+            var wing=stroke.mount();
+            WingRenderer.draw(pose,buffers,light,overlay,wing.root(),wing.face(),wing.plan(),stroke.tiles(),
+                stroke.tick(world.getGameTime()+(double)partial));
+        }
         if (drive.patio.moving()) {
             var annex=drive.patio;
             float progress=annex.progress(world.getGameTime()+(double)partial);

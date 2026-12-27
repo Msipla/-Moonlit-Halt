@@ -24,7 +24,7 @@ final class Shipyard extends Screen {
     private final Gangway.Span demo=new Gangway.Span();
     private Hull.Blueprint extended;
     private BlockPos obstruction;
-    private boolean balcony,parlor,interior;
+    private boolean balcony,parlor,interior,spindles;
     private Hull.Blueprint cabin;
     private long started;
     private static final int TRIAL=3;
@@ -32,6 +32,7 @@ final class Shipyard extends Screen {
         this(0);
         this.revision=revision;
         this.preview=shape;
+        spindles=shape.blocks().values().stream().anyMatch(s->s.is(Wayfarer.SPINDLE));
         mounts=shape.blocks().entrySet().stream().filter(e->e.getValue().getBlock() instanceof DeckMount)
             .map(Map.Entry::getKey).sorted().toList();
         this.motors=motors;
@@ -148,7 +149,7 @@ final class Shipyard extends Screen {
         return switch(inspectMode) {
             case 1 -> entry.getKey().getY()<=deck;
             case 2 -> entry.getKey().equals(BlockPos.ZERO) || state.is(Wayfarer.MOTOR)
-                || state.is(Wayfarer.HELM) || state.is(Wayfarer.BEACON) || state.is(Wayfarer.GALLEY) || state.getBlock() instanceof DeckMount;
+                || state.is(Wayfarer.HELM) || state.is(Wayfarer.BEACON) || state.is(Wayfarer.GALLEY) || state.is(Wayfarer.SPINDLE) || state.getBlock() instanceof DeckMount;
             default -> true;
         };
     }
@@ -272,7 +273,7 @@ final class Shipyard extends Screen {
             String subtitle=switch(inspectMode) {
                 case 1 -> faultOnDeck() ? "橙色标记 · 第 "+(deck-preview.low().getY()+1)+" 层"
                     : "从龙骨向上 · 第 "+(deck-preview.low().getY()+1)+" 层";
-                case 2 -> "龙骨 · 驾驶 · 推进 · 舱界 · 炉灶 · 甲板部件";
+                case 2 -> spindles ? "装配后潜行空手使用折翼枢轴改图" : "龙骨 · 驾驶 · 推进 · 舱界 · 炉灶 · 甲板部件";
                 case TRIAL -> (parlor?"花厅 ":balcony?"阳台 ":"舷桥 ")+(mount+1)+"/"+mounts.size()+"  ·  "+
                     (parlor ? obstruction==null?"7 × 5 格":"展开受阻":balcony ? obstruction==null?"3 × 2 格":"展开受阻":demo.length==0?"船体遮挡":"可伸出 "+demo.length+" 格");
                 default -> "完整船体  /  "+Math.round(zoom*100)+"%";
