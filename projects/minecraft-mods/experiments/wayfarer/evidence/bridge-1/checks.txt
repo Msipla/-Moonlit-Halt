@@ -1,0 +1,62 @@
+远行屋 0.6.0-bridge.1   驾驶台验证   2026-12-28
+父版本 5aef2937c3180958e689749f4be7619440b2274f   0.6.0-hinge.1
+开发包 SHA-256   7e792a9bf3fc1d2d2481744923279690bccb3cad8538fdbac1e2d77624a63675
+
+Java 17 手工编译，Mojang 映射和 Tiny Remapper。开发依赖视图等效开放 Fabric 所需的成员，游戏运行使用原版客户端与 Fabric。未运行标准 Loom 构建。
+本地可用 Gradle 运行 pilotageCheck 和 voyageCheck。以下为本次直接执行两个 Java 入口的结果，省略时间戳。
+Passed 3024 simulated routes and focused manoeuvres
+Refit checks passed: bound controls, save interruptions, all tread directions
+Loft checks passed: six faces, cut plane, group undo, material balance, protected slots, wire limits
+Slide checks passed: 24 tracks, return survey, bounds, obstacles, materials and recovery tags
+Shift checks passed: 12 paths, 17172 reversal samples, clock and old saves
+Telegraph checks passed: 35 crouch rays, controls, held use, 255 rudder values, subframes, north crossing and reset
+Balcony checks passed: clearance, save interruptions, hinges and landings on four sides
+Parlor checks passed on four sides, all half-ticks, doorway and interrupted saves
+Wing checks passed: 52 full layouts, three cutouts, clearance, four bearings, editing and NBT
+Chart test passed in 11 batches, 169 chunk lookups
+Passage checks passed: bow, stern, turn, unloaded, four stops, cold return
+Voyage checks passed on Minecraft 1.20.1
+
+客户端试验
+Linux 软件渲染，1024 × 640，Minecraft Java 1.20.1，Fabric Loader 0.17.2，Fabric API 0.92.6+1.20.1，Valkyrien Skies Fabric 2.4.11。每个试验使用单独客户端和集成服。测试驱动独立于开发包，通过脚本布置世界、操作屏幕、瞄准和触发按键。未使用玩家世界。下列数字从客户端状态同步采样，首列为脚本游戏刻。非真人盲测。
+
+四栖房车   面板推二挡 → 拖舵右转 15° → 退出面板 → 双手空空潜行点击车钟右侧三次（各隔 4 刻）→ 点击左舵 → 红钮制动。
+实测挡位序列 0、2、3、0。最高速度 3.747 格/秒，最大右转 15.129°，停稳时偏离正北 0.001°。rudder 是归一化转向指令。
+195 run=false gear=0 v=0.0 bearing=0.0 rudder=0.0
+265 run=true gear=2 v=2.4354713 bearing=3.3062283E-6 rudder=0.0
+295 run=true gear=2 v=2.4981804 bearing=3.0640742E-5 rudder=0.0
+310 run=true gear=2 v=2.4977329 bearing=3.9962463 rudder=0.6535433
+325 run=true gear=2 v=2.494961 bearing=13.804994 rudder=0.07874016
+355 run=true gear=2 v=2.4986393 bearing=15.129141 rudder=0.0
+385 run=true gear=3 v=3.5537608 bearing=15.129376 rudder=0.0
+415 run=true gear=3 v=3.746279 bearing=15.129413 rudder=0.0
+425 run=true gear=3 v=3.7452984 bearing=10.805006 rudder=-0.62992126
+435 run=true gear=3 v=3.7398186 bearing=3.6950612 rudder=-0.22834645
+460 run=true gear=3 v=3.7467837 bearing=0.0044499994 rudder=0.0
+490 run=true gear=0 v=1.6537973 bearing=0.001197546 rudder=0.0
+515 run=false gear=0 v=0.0 bearing=0.0012000662 rudder=0.0
+535 run=false gear=0 v=0.0 bearing=0.0012000662 rudder=0.0
+
+自建基地   7 × 9 甲板、两座驾驶台、一台推进器。实物装配和整备均打开建造台。服务端确认两座驾驶台和归属。右击面板切换飞行，再通过实体升降键先升后降。
+305 RISE height=72.5 target=NaN
+315 RISE height=72.5 target=75.5
+350 RISE height=75.445564 target=NaN
+355 RISE height=75.48287 target=NaN
+370 DESCEND height=75.49619 target=NaN
+385 DESCEND height=75.18021 target=72.49619
+420 DESCEND height=72.498856 target=NaN
+
+白鲸号   新测试池上方展开。浮航一挡后制动，面板切换潜航，在舵台下潜再上浮。dry 为舱体检测结果。创造模式，不能据此认定生存氧气和窒息逻辑已经验收。
+170 mode=1 dry=true gear=1 run=true speed=0.0 height=72.5 target=NaN air=300
+200 mode=1 dry=true gear=1 run=true speed=1.4314054 height=70.42713 target=NaN air=300
+260 mode=1 dry=true gear=0 run=false speed=0.0 height=70.419815 target=NaN air=300
+360 mode=3 dry=true gear=0 run=false speed=0.0 height=70.419815 target=NaN air=300
+400 mode=3 dry=true gear=0 run=true speed=1.6995158 height=70.02474 target=67.419815 air=300
+450 mode=3 dry=true gear=0 run=false speed=0.0 height=67.45473 target=NaN air=300
+470 mode=3 dry=true gear=0 run=false speed=0.0 height=67.45473 target=NaN air=300
+510 mode=3 dry=true gear=0 run=true speed=1.3427191 height=70.04126 target=NaN air=300
+550 mode=3 dry=true gear=0 run=false speed=0.0 height=70.39291 target=NaN air=300
+
+旧版回读   单独复制本轮用 hinge.1 创建并关闭的测试世界。改动前复现舵台上方缺少轮盘和指针。修复后同机位、首次交互前已能看见这些部件。控制台后方的原有深色橡木楼梯保留。面板打开，一挡车速约 1.25 格/秒，再次停车归零。只核对该房车样本。
+录像   828 次读回，覆盖 19.32 秒。按实际时间戳取最近帧，保留停顿，不插算机械姿态。游戏 OpenAL 输出经增益和首尾淡入淡出。离线环境有认证和图标警告，部分原版音频缺失。
+未测   多人、独立服务端、Windows、光影、复杂整合包、长期跨区块航行、所有旧世界组合及完整生存试航。软件渲染和读回有额外开销，不能推算玩家设备帧率。

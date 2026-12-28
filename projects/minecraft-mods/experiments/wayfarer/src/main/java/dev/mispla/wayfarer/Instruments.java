@@ -328,7 +328,9 @@ final class Instruments {
             return;
         }
         String progress = nav.progress(Cockpit.gear, Cockpit.heading, Cockpit.course);
-        if (!leak && !paper && nav.warning().isEmpty()) benchHint(g, mc);
+        boolean quiet=!leak && !paper && nav.warning().isEmpty();
+        boolean atHelm=quiet && HelmRenderer.hint(g,mc);
+        if (quiet && !atHelm) benchHint(g, mc);
         // A parked home should stay quiet once the boarding hint has passed.
         if (parked > 100 && progress.isEmpty() && !leak && Cockpit.mode != 3) return;
         Font f = mc.font;
@@ -342,7 +344,7 @@ final class Instruments {
         right(g, f, "Y " + Math.round(Cockpit.height) + (Cockpit.sealed ? " 密封" : " 通风"),
               x + 231, y + 13, Cockpit.sealed ? FOAM : leak ? ALERT : GOLD);
         String hint = leak ? help(mc) : !progress.isEmpty() ? progress :
-            !Cockpit.running ? "右击控制台或龙骨驾驶" : "";
+            !Cockpit.running && !atHelm ? "右击控制台或龙骨驾驶" : "";
         if (paper) {
             legs(g, x + 7, y + 38, 224, dt);
         } else if (!hint.isEmpty()) {

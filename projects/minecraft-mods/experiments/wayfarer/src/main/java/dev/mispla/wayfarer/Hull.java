@@ -101,7 +101,11 @@ final class Hull {
             for(int side:new int[]{-1,1})for(int z:new int[]{-4,4})for(int y=1;y<=3;y++)
                 h.put(side*d.width,y,z,CYAN_TERRACOTTA);
         }
-        if(options<9)h.put(1-d.width,1,1-d.length,HELM);
+        if(options<9){
+            h.put(1-d.width,1,1-d.length,HELM);
+            // Leave eye height stable when stepping up to the wheel.
+            h.parts.remove(new BlockPos(1-d.width,1,2-d.length));
+        }
         int finish=options/3%3;
         if(finish!=0) h.parts.replaceAll((p,s)->{
             if(s.is(CYAN_TERRACOTTA)||s.is(WARPED_PLANKS)||s.is(CYAN_WOOL)||s.is(DARK_PRISMARINE))

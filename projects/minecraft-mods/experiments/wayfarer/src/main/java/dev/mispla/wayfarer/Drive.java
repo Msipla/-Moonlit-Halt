@@ -472,13 +472,12 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 var centre = ship.getTransform().getPositionInWorld();
                 trip.sync(data,centre.x(),centre.z(),w.getGameTime(), !active && ship.isStatic() && p.getUUID().equals(owner));
                 if (mode == Mode.DIVE && !sealed && fault != null) fault.write(data);
-                if (bridge.out() || patio.out() || wings.out() || slide.plan!=null) {
-                    data.writeByte(bridge.moving()?4:bridge.length);
-                    if (slide.out()) data.writeByte(slide.moving()?8:7);
-                    else if (wings.out() && !patio.moving()) data.writeByte(wings.status());
-                    else if (patio.out()) data.writeByte(patio.status());
-                    else if(slide.plan!=null)data.writeByte(9);
-                }
+                // Preserve both optional deck slots before appending the signed rudder order.
+                data.writeByte(bridge.moving()?4:bridge.length);
+                data.writeByte(slide.out()?(slide.moving()?8:7):wings.out()&&!patio.moving()?wings.status():
+                    patio.out()?patio.status():slide.plan!=null?9:0);
+                var current=order;
+                data.writeByte(Telegraph.rudder(active&&current!=null?current.turn:0));
                 ServerPlayNetworking.send(p,Wayfarer.STATUS,data);
             }
         }

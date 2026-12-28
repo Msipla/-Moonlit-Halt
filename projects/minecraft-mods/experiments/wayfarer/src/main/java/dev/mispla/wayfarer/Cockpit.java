@@ -29,6 +29,8 @@ public final class Cockpit implements ClientModInitializer {
     private static Design design=Design.ROVER;
     static int ticks, mode, gear, cooldown;
     static boolean running, sealed;
+    static final Telegraph.Motion instruments=new Telegraph.Motion();
+    static float rudder;
     static float speed, height,heading,course,altitude;
     static boolean pilot;
     private static boolean waitForRelease;
@@ -44,9 +46,10 @@ public final class Cockpit implements ClientModInitializer {
     private static KeyMapping key(String name,int code) {
         return KeyBindingHelper.registerKeyBinding(new KeyMapping("key.wayfarer."+name,code,"category.wayfarer"));
     }
+    static void holdBrake(){waitForRelease=true;}
     static void send(int action) {
         if (action < 40 && (ticks <= 0 || !pilot || keel == null || fix == null)) return;
-        if (action == 0) waitForRelease = true;
+        if (action == 0) holdBrake();
         var packet=PacketByteBufs.create();
         packet.writeByte(action);
         if (action < 40 && fix.enhanced()) packet.writeBlockPos(keel);
@@ -75,6 +78,7 @@ public final class Cockpit implements ClientModInitializer {
         net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(
             Wayfarer.PANE,net.minecraft.client.renderer.RenderType.cutout());
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(Wayfarer.TYPE,ctx->new RotorRenderer());
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(Wayfarer.HELM_TYPE,ctx->new HelmRenderer());
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents.BLOCK_ENTITY_LOAD.register((be,w)->{
             if(be instanceof Drive d)Waterline.visible.add(d);
         });
@@ -162,6 +166,7 @@ public final class Cockpit implements ClientModInitializer {
             var fault = !dry && m == Hull.Mode.DIVE.ordinal() && buf.isReadable() ? Room.Fault.read(buf) : null;
             int span=buf.isReadable()?buf.readUnsignedByte():0;
             int balcony=buf.isReadable()?buf.readUnsignedByte():0;
+            float input=buf.isReadable()?Telegraph.fraction(buf.readByte()):0;
             client.execute(()->{
                 railReady=balcony==9;
                 if (deckOut() && span==0 && (balcony==0||railReady)) waitForRelease=true;
@@ -171,7 +176,11 @@ public final class Cockpit implements ClientModInitializer {
                 if (sameShip && sealed && fault != null && client.player != null)
                     client.player.playSound(net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE, .42f, .64f);
                 breach = fault;
+                rudder=input;
+                if(sameShip && active && running && g!=gear && client.player!=null && nav.target()==null)
+                    client.player.playSound(Wayfarer.CLUTCH,.21f,g==0?1.16f:g<0?1.32f:1.42f+.07f*g);
                 if (!sameShip) {
+                    instruments.reset();
                     waitForRelease = true;
                     noticeTicks = 0;
                 }
@@ -234,6 +243,23 @@ public final class Cockpit implements ClientModInitializer {
         private Key brake, view, stowBridge, stowPatio, rail, leave, map, survey;
         private long releaseUntil;
         private boolean inspect;
+        private final BridgePanel desk=new BridgePanel();
+        private boolean canDrive(){
+            return station!=null&&station.equals(keel)&&ticks>0&&pilot&&!inspect&&!deckOut()&&ShiftDisplay.current()==null;
+        }
+        @Override public boolean mouseClicked(double mx,double my,int button){
+            if(button==0 && canDrive() && desk.begin(mx-x,my-y))return true;
+            return super.mouseClicked(mx,my,button);
+        }
+        @Override public boolean mouseDragged(double mx,double my,int button,double dx,double dy){
+            return button==0&&desk.dragging() || super.mouseDragged(mx,my,button,dx,dy);
+        }
+        @Override public boolean mouseReleased(double mx,double my,int button){
+            if(button!=0 || !desk.dragging())return super.mouseReleased(mx,my,button);
+            int code=desk.release(mx-x,my-y);
+            if(code>=0 && canDrive())send(code);
+            return true;
+        }
         private void railAction(){
             if(!pilot||station==null||!station.equals(keel)||ticks<=0)return;
             if(patio==7){
@@ -254,7 +280,7 @@ public final class Cockpit implements ClientModInitializer {
         public boolean isPauseScreen(){return false;}
 
         private Key keycap(int dx, int dy, int w, String label, int code) {
-            var key = new Key(x + dx, y + dy, w, 18, label, () -> {
+            var key = new Brass.Key(x + dx, y + dy, w, 18, label, () -> {
                 if (station == null || !station.equals(keel) || ticks <= 0) { onClose(); return; }
                 if (code == -2) minecraft.setScreen(new Chart(this));
                 else if (code < 0) onClose();
@@ -269,7 +295,7 @@ public final class Cockpit implements ClientModInitializer {
 
         protected void init() {
             x=(width-308)/2;y=(height-226)/2;
-            vertical.clear();
+            vertical.clear();desk.cancel();
             view = addRenderableWidget(new Brass.Key(x+134, y+5, 65, 16, scenic ? "观景模式" : "显示仪表", () -> {
                 scenic = !scenic;
                 view.setMessage(Component.literal(scenic ? "观景模式" : "显示仪表"));
@@ -289,14 +315,14 @@ public final class Cockpit implements ClientModInitializer {
                 }));
             }
             for(int i=-2;i<=4;i++)
-                gears[i+2]=keycap(10+41*(i+2),104,38,i==0?"空挡":i<0?"倒 "+(-i):"前 "+i,32+i);
+                gears[i+2]=keycap(131+24*(i+2),104,21,i==0?"N":i<0?""+i:"+"+i,32+i);
             int[] codes={24,22,23,25};
-            String[] labels={"左 45°","左 15°","右 15°","右 45°"};
+            String[] labels={"45°","15°","15°","45°"};
             String[] rise={"降 10","降 3","升 3","升 10"};
             int[] climb={27,21,20,26};
             for(int j=0;j<4;j++) {
-                turns[j]=keycap(64+59*j,127,56,labels[j],codes[j]);
-                keycap(64+59*j,149,56,rise[j],climb[j]);
+                turns[j]=keycap(j<2?12:94,j==0||j==3?136:113,27,labels[j],codes[j]);
+                keycap(129+42*j,146,40,rise[j],climb[j]);
             }
             brake=addRenderableWidget(new Key(x+10,y+198,90,18,"制动驻停",()->{
                 if (station==null || !station.equals(keel) || ticks<=0) { onClose();return; }
@@ -331,6 +357,7 @@ public final class Cockpit implements ClientModInitializer {
             }
             for(int i=0;i<gears.length;i++){
                 gears[i].selected=gear==i-2;
+                gears[i].accent=gears[i].selected?GOLD:FOAM;
                 gears[i].visible=!model;
                 gears[i].active=!model && pilot && !deckOut();
             }
@@ -362,7 +389,8 @@ public final class Cockpit implements ClientModInitializer {
             brake.active=inspect||!pair && pilot && shownAction>=0 && (shift==null||!shift.returning());
             map.visible=!model;
             for(var b:turns)b.visible=!model;
-            for(var b:vertical)b.visible=!model;
+            for(var b:vertical)b.visible=!model&&mode>=2;
+            if(!canDrive())desk.cancel();
             for(var b:turns)b.active=!model&&pilot&&!deckOut();
             for(var b:vertical)b.active=!model&&pilot&&!deckOut()&&(mode==2||mode==3);
             Brass.base(g,x,y,308,226);
@@ -387,11 +415,7 @@ public final class Cockpit implements ClientModInitializer {
                 super.render(g,mx,my,dt);
                 return;
             }
-            label(g,"巡航挡位",11,93,BRASS);
-            right(g,font,!pilot ? running ? "手持纸张可在航图记录沿途见闻" : "乘客可查看航图和标记归泊针"
-                : deckOut()?"停驻部件已锁定动力与形态":fix.target()!=null?"手动操作将接管航线":mode==0?"离开驾驶台后保持行驶":"离开驾驶台后保持航行",x+297,y+93,MUTED);
-            label(g,"转向",15,132,IVORY);
-            label(g,"升降",15,154,(mode==2||mode==3)?IVORY:MUTED);
+            desk.render(g,x,y,mx,my,dt);
             String tip=folding()?annex()+"正在变形，请等待锁定":
                 pair && bridge!=4?annex()+"和舷桥已展开  ·  离港前分别收起":
                 patio==7?"滑舱已锁定  ·  收回前请清空滑道":
@@ -418,8 +442,10 @@ public final class Cockpit implements ClientModInitializer {
             }
             if(survey.visible&&survey.isMouseOver(mx,my))tip="查看正前方五格  ·  基地可直接清理岩土";
             String progress = fix.progress(gear, heading, course);
+            String aim=pilot&&!deckOut()?desk.hint(mx-x,my-y):null;
+            if(aim!=null&&fix.target()!=null)aim="接管航线  ·  "+aim;
             String msg=confirm?"解除定程，舱体留在当前位置。再次确认或等待取消。":leaking()?alarm():
-                noticeTicks>0?notice:deckOut()?tip:!progress.isEmpty()?progress:tip;
+                noticeTicks>0?notice:deckOut()?tip:aim!=null?aim:!progress.isEmpty()?progress:tip;
             g.fill(x+10,y+172,x+298,y+191,INK);
             label(g,fit(font,msg,274),16,178,mode==3&&!sealed?ALERT:GOLD);
             legs(g, x + 11, y + 192, 288, dt);

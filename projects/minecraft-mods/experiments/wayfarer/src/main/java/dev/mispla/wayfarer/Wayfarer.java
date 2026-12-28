@@ -42,6 +42,7 @@ public final class Wayfarer implements ModInitializer {
     static final Block BALCONY=new DeckMount(), LEAF=new Balcony.Leaf();
     static final Block PARLOR=new ParlorDesk.Socket(), PANE=new Parlor.Panel();
     static BlockEntityType<ParlorDesk.Locker> LOCKER_TYPE;
+    static BlockEntityType<Helm.Station> HELM_TYPE;
     static final Block HELM=new Helm();
     static final Block MOTOR=new Block(BlockBehaviour.Properties.of().strength(2).sound(SoundType.METAL));
     static final Block BEACON=new Block(BlockBehaviour.Properties.of().strength(1).lightLevel(s->14).sound(SoundType.GLASS));
@@ -87,6 +88,9 @@ public final class Wayfarer implements ModInitializer {
         Registry.register(BuiltInRegistries.BLOCK,id("slide_shoe"),SHOE);
         Registry.register(BuiltInRegistries.BLOCK,id("wing"),WING);
         Registry.register(BuiltInRegistries.BLOCK,id("parlor_panel"),PANE);
+        HELM_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("helm"),
+            FabricBlockEntityTypeBuilder.create(Helm.Station::new,HELM).build());
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents.CHUNK_LOAD.register(Helm::restore);
         LOCKER_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("parlor"),
             FabricBlockEntityTypeBuilder.create(ParlorDesk.Locker::new,PARLOR).build());
         GALLEY_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("galley"),
