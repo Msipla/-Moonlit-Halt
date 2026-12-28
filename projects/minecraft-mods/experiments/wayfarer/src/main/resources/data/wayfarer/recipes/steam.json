@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "BMB",
+    " C "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:water_bucket"
+    },
+    "B": {
+      "item": "minecraft:copper_ingot"
+    },
+    "C": {
+      "item": "minecraft:magma_block"
+    },
+    "M": {
+      "item": "wayfarer:motor"
+    }
+  },
+  "result": {
+    "item": "wayfarer:steam"
+  }
+}

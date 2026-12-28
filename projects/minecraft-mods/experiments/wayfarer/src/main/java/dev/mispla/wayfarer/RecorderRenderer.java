@@ -42,6 +42,7 @@ final class RecorderRenderer implements BlockEntityRenderer<Recorder.Unit> {
         String reading=String.format(java.util.Locale.ROOT,"当前 %.2f   ·   峰值 %.2f m/s",Cockpit.speed,
             Math.max(Cockpit.speed,Cockpit.log.peak()));
         if(Cockpit.mode>=2)reading+=String.format(java.util.Locale.ROOT,"   ·   升降 %+.1f m/s",lift);
+        if(Cockpit.power.flags()!=0)reading+="   ·   "+Cockpit.power.display(Hull.Mode.values()[Cockpit.mode]);
         String line=Instruments.fit(mc.font,reading,g.guiWidth()-28);
         int x=g.guiWidth()/2,y=g.guiHeight()-69,r=mc.font.width(line)/2+7;
         g.fill(x-r,y,x+r,y+15,0xe20d1b20);

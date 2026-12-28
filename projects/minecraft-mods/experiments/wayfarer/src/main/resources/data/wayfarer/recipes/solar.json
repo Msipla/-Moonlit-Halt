@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "BMB",
+    " C "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:daylight_detector"
+    },
+    "B": {
+      "item": "minecraft:quartz"
+    },
+    "C": {
+      "item": "minecraft:redstone"
+    },
+    "M": {
+      "item": "wayfarer:motor"
+    }
+  },
+  "result": {
+    "item": "wayfarer:solar"
+  }
+}

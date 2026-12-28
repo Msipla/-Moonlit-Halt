@@ -98,6 +98,11 @@ final class Machinery extends AbstractTickableSoundInstance {
         }else{
             gain=.074f+.13f*work+.053f*flow;
             frequency=.65f+.035f*log.rpm()+(form==Hull.Mode.AIR?.12f:form==Hull.Mode.DIVE?-.07f:0);
+            if(Cockpit.power.quiet(Cockpit.gear)){gain*=.26f;frequency*=1.32f;}
+            else if(Cockpit.power.steam()){
+                gain*=.92f+.28f*Mth.cos(2*log.rotation(1)*Mth.DEG_TO_RAD);
+                frequency*=.78f;
+            }
         }
         float target=Cockpit.running?Math.max(.002f,gain*air):contact&&hover?.033f:0;
         volume=Mth.lerp(contact?.17f:.24f,volume,target);
@@ -163,8 +168,24 @@ final class Machinery extends AbstractTickableSoundInstance {
             double distance = mc.player.distanceToSqr(center.x(), center.y(), center.z());
             if (distance > 88 * 88) continue;
             budget -= wake(mc.level, drive, ship, distance < 32 * 32, budget);
+            if(budget>0 && Cockpit.ticks>0 && drive.getBlockPos().equals(Cockpit.keel) && Cockpit.running && Cockpit.power.steam()
+                && !Cockpit.power.quiet(Cockpit.gear) && worldPuff(mc.level,drive,ship))budget--;
             if (budget <= 0) break;
         }
+    }
+
+    private static boolean worldPuff(ClientLevel w,Drive d,Ship ship){
+        if(d.motors.isEmpty())return false;
+        int n=(int)(w.getGameTime()/2 % d.motors.size());
+        var pos=d.getBlockPos().offset(d.motors.get(n));
+        if(!w.getBlockState(pos).is(Wayfarer.STEAM)||!w.isEmptyBlock(pos.above()))return false;
+        double vent=(w.getGameTime()/2/d.motors.size())%2==0?.27:.73;
+        var at=ship.getShipToWorld().transformPosition(new Vector3d(pos.getX()+.5,pos.getY()+1.03,pos.getZ()+vent));
+        var cell=BlockPos.containing(at.x,at.y,at.z);
+        if(!w.hasChunkAt(cell))return false;
+        boolean wet=w.getFluidState(cell).is(FluidTags.WATER);
+        w.addParticle(wet?ParticleTypes.BUBBLE:ParticleTypes.CLOUD,at.x,at.y,at.z,0,.034,0);
+        return true;
     }
 
     // Water contact, not the selected mode, determines spray. No world mutation.

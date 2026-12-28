@@ -17,8 +17,10 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 final class RotorRenderer implements BlockEntityRenderer<Drive> {
     private static final class Motion {
         final Shaft prop=new Shaft();
+        final EngineRenderer plant=new EngineRenderer();
         final ShiftClock clock=new ShiftClock();
         final Chassis chassis=new Chassis();
+        final RunningGear road=new RunningGear();
         FrameMotion frame;
         double previous=Double.NaN;
         float roll;
@@ -107,6 +109,7 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         var viewer = Minecraft.getInstance().player;
         boolean near = viewer != null && viewer.distanceToSqr(center.x(), center.y(), center.z()) < 32 * 32;
         int lit=LightTexture.pack(Math.max(6,LightTexture.block(light)),Math.max(10,LightTexture.sky(light)));
+        if(!drive.motors.isEmpty())spin.plant.draw(drive,pose,buffers,now,onboard?Cockpit.log.rotation(partial):angle,lit,overlay);
         if(drive.shift==null||drive.plan()==Design.CUSTOM){
             if(spin.frame!=null&&!spin.frame.hold(drive.form(),now,pose,buffers,lit,overlay))spin.frame=null;
         }else{
@@ -116,14 +119,11 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         if(modular){
             float roll=spin.travel(now,drive.form()==Hull.Mode.LAND?velocity:0);
             angle+=roll;
-            var unit=new Outrigger(pose,buffers,lit,overlay,near);
             if(drive.plan()==Design.ROVER){
-                for(int s=-1;s<=1;s+=2){
-                    pose.pushPose();pose.translate(.5+2*s,.5,8.23);
-                    unit.draw(rig,angle,roll,s);pose.popPose();
-                }
+                spin.road.render(drive,ship,now,velocity,progress,rig,angle,roll,pose,buffers,lit,overlay,near);
                 return;
             }
+            var unit=new Outrigger(pose,buffers,lit,overlay,near);
             if(!drive.motors.isEmpty()){
                 for(var axle:spin.chassis.mounts(world,drive.getBlockPos())){
                     for(int s=-1;s<=1;s+=2){
@@ -138,7 +138,7 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
             }
             for(var offset:drive.motors){
                 var mount=drive.getBlockPos().offset(offset);
-                if(!world.getBlockState(mount).is(Wayfarer.MOTOR)||!world.getBlockState(mount.south()).isAir())continue;
+                if(!Engine.motor(world.getBlockState(mount))||!world.getBlockState(mount.south()).isAir())continue;
                 // A row of closely spaced motors shares the two outward assemblies.
                 boolean port=true,starboard=true;
                 for(var other:drive.motors){

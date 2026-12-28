@@ -156,7 +156,7 @@ final class Shipyard extends Screen {
         var state=entry.getValue();
         return switch(inspectMode) {
             case 1 -> entry.getKey().getY()<=deck;
-            case 2 -> entry.getKey().equals(BlockPos.ZERO) || state.is(Wayfarer.MOTOR)
+            case 2 -> entry.getKey().equals(BlockPos.ZERO) || Engine.motor(state)
                 || state.is(Wayfarer.RECORDER) || state.is(Wayfarer.HELM) || state.is(Wayfarer.BEACON) || state.is(Wayfarer.GALLEY) || state.is(Wayfarer.SPINDLE) || state.getBlock() instanceof DeckMount;
             default -> true;
         };
@@ -274,7 +274,7 @@ final class Shipyard extends Screen {
             String cabin = !marked ? "开放式甲板" : !surveyed ? "已设定舱室边界"
                 : fault == null ? "舱室密封通过" : fault.cause();
             String[] lines=revision!=null ? new String[]{"相连主体  "+surface.size()+" 格",cabin,
-                "推进器  "+revision.previousMotors()+" → "+motors, "保留物资与航线"} : new String[]{"主体 "+surface.size()+" 格  ·  桨 "+motors,cabin,"前方朝北 · 桨向南","装配后不可还原"};
+                "机组  "+revision.previousMotors()+" → "+motors, "保留物资与航线"} : new String[]{"主体 "+surface.size()+" 格  ·  机组 "+motors,cabin,"前方朝北 · 桨向南","装配后不可还原"};
             for(int i=0;i<lines.length;i++)g.drawString(font,Instruments.fit(font,lines[i],109),split+11,top+35+i*15,
                 i==1&&fault!=null?Instruments.ALERT:i<3?Instruments.FOAM:Instruments.GOLD);
             String subtitle=switch(inspectMode) {

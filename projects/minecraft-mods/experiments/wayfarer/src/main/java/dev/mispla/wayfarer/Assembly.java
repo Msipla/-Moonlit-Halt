@@ -82,14 +82,14 @@ final class Assembly {
                         || be instanceof SignBlockEntity,"暂不支持这种方块实体 · "+pos.toShortString());
                 }
             }
-            if(s.is(MOTOR))motors.add(rel);
+            if(Engine.motor(s))motors.add(rel);
             if(s.is(BEACON))lamps.add(rel);
             blocks.put(pos,s);
             require(blocks.size()<=LIMIT,"相连方块超过 2048，请检查支架、码头和主体");
             for(var dir:Direction.values())queue.addLast(pos.relative(dir));
         }
         require(blocks.size()>=5,"先搭好甲板再装配");
-        require(!motors.isEmpty() && motors.size()<=16,"请在主体上安装 1 至 16 台推进器，桨叶朝南");
+        require(!motors.isEmpty() && motors.size()<=16,"请在主体上装 1 至 16 台推进器、蒸汽机或日光电机");
         if (refit) require(blocks.values().stream().anyMatch(s -> s.is(HELM)), "请在相连主体上安装控制台");
         Room room=Room.OPEN;
         if(!lamps.isEmpty()){
@@ -194,7 +194,7 @@ final class Assembly {
                 if (fault!=null) throw new IllegalArgumentException(fault.describe());
             }
             drive.refit(plan.room,plan.motors);
-            drive.say(player,"整备完成  ·  推进器 × "+plan.motors.size()+(plan.room.valid()?"  ·  舱室密封":"  ·  开放甲板"));
+            drive.say(player,"整备完成  ·  机组 × "+plan.motors.size()+(plan.room.valid()?"  ·  舱室密封":"  ·  开放甲板"));
         } catch (IllegalArgumentException ex) {note(player,ex.getMessage());}
     }
 

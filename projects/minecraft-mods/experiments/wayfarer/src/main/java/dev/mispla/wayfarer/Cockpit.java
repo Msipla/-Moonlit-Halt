@@ -41,6 +41,7 @@ public final class Cockpit implements ClientModInitializer {
     static boolean pilot;
     private static boolean waitForRelease;
     static boolean railReady;
+    static Power power=Power.FACTORY;
     static int engines,noticeTicks,bridge,patio;
     static String annex() {return patio>=7?"滑舱":patio>=5?"折翼":patio>=3?"花厅":"阳台";}
     static boolean folding() {return patio==2 || patio==4 || patio==6 || patio==8;}
@@ -178,6 +179,7 @@ public final class Cockpit implements ClientModInitializer {
             float signed=detailed?RunLog.decode(buf.readByte()):g<0?-v:v;
             float commanded=detailed?RunLog.decode(buf.readByte()):g*.25f*Hull.Mode.values()[m].speed;
             float upSpeed=buf.isReadable()?RunLog.decode(buf.readByte()):0;
+            var plant=new Power(count,buf.isReadable()?buf.readUnsignedByte():0);
             client.execute(()->{
                 railReady=balcony==9;
                 if (deckOut() && span==0 && (balcony==0||railReady)) waitForRelease=true;
@@ -196,7 +198,7 @@ public final class Cockpit implements ClientModInitializer {
                     noticeTicks = 0;
                 }
                 keel=pos;
-                fix=nav;heading=dir;course=target;altitude=level;engines=count;pilot=owner;
+                fix=nav;heading=dir;course=target;altitude=level;power=plant;engines=count;pilot=owner;
                 design=hull;mode=m;gear=g;running=active;sealed=dry;speed=v;height=h;ticks=STATUS_TICKS+GRACE_TICKS;
                 if(client.player!=null)Cabin.update(client.player,pos,dry,room);
             });
@@ -444,10 +446,11 @@ public final class Cockpit implements ClientModInitializer {
                 bridge==4?"舷桥正在伸缩，请等待锁定":bridge>0?"舷桥已展开 "+bridge+" 格  ·  离港前请清空桥面":
                 !pilot?"仅部署者可以驾驶":
                 design==Design.CUSTOM && mode==3 && !running?"切出潜航后可整备主体与操作舷桥":
-                engines==0?"推进器缺失，请补装并在基地整备":
+                engines==0?"动力缺失，请补装机组并在基地整备":
                 !running && !fix.unfinished().isEmpty()?"航图保留了未走完的航点，载入后可重新规划":
                 !running && !fix.track().isEmpty()?"手持普通书打开航图，可誊写本次航行手记":
-                design==Design.CUSTOM?"推进器 × "+engines+"    "+(engines==1?"单机 75%":"全速")+"    "+(sealed?"可潜航":"潜航需密封舱"):
+                power.flags()!=0||design==Design.CUSTOM?power.display(Hull.Mode.values()[mode])+
+                    (design==Design.CUSTOM&&!sealed?"  ·  潜航需密封":""):
                 design==Design.AURORA?"从两侧舱门可通往观景甲板":"停稳后切换形态，驾驶员离开基地自动制动";
             for(int n=0;n<modes.length;n++)if(modes[n].isMouseOver(mx,my)){
                 var form=Hull.Mode.values()[n];

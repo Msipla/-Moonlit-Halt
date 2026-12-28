@@ -1,4 +1,9 @@
 {
+  "block.wayfarer.steam": "Magma Steam Engine",
+  "block.wayfarer.solar": "Solar Motor",
+  "tooltip.wayfarer.steam": "Closed cycle · more pull in low gears, full speed solo except in flight",
+  "tooltip.wayfarer.solar": "Full solo power in direct daylight · quiet redstone backup in shade",
+  "tooltip.wayfarer.engine.mount": "Assemble as a motor or fit aboard a stopped preset. Use empty-handed to link.",
   "subtitles.wayfarer.release": "Brake valve vents",
   "subtitles.wayfarer.cavitation": "Propeller churns underwater",
   "subtitles.wayfarer.downwash": "Rotors beat",

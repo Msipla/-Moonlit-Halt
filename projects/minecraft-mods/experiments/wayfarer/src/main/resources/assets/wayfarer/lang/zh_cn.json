@@ -1,4 +1,9 @@
 {
+  "block.wayfarer.steam": "熔芯蒸汽机",
+  "block.wayfarer.solar": "日光电机",
+  "tooltip.wayfarer.steam": "密闭循环 · 低挡牵引增强，单机飞行 75%，其余形态满速",
+  "tooltip.wayfarer.solar": "露天白昼单机满速 · 遮挡或入夜切换备用，低噪行驶",
+  "tooltip.wayfarer.engine.mount": "自建基地按推进器装配 · 预设停稳后登船安装，可空手接入",
   "subtitles.wayfarer.release": "制动阀排气",
   "subtitles.wayfarer.cavitation": "水下桨声",
   "subtitles.wayfarer.downwash": "旋翼掠风",

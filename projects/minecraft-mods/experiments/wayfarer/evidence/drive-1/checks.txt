@@ -1,0 +1,97 @@
+Wayfarer 0.6.0-drive.1   2026-12-29   基线 58241c65653ffc1148548d868fe67a41662063fa
+wayfarer-0.6.0-drive.1.jar   SHA-256 e3abb3377e56670f2926aad0c9d4bf03404c10375056703d76e834c8a1019969
+Linux · Java 17 手工编译、Tiny Remapper、Mixin 目标重映射。未运行 Gradle Loom。
+
+Passed 3024 simulated routes and focused manoeuvres
+Refit checks passed: bound controls, save interruptions, all tread directions
+Loft checks passed: six faces, cut plane, group undo, material balance, protected slots, wire limits
+Slide checks passed: 24 tracks, return survey, bounds, obstacles, materials and recovery tags
+Shift checks passed: 12 paths, 17172 reversal samples, clock and old saves
+Telegraph checks passed: 35 crouch rays, controls, held use, 255 rudder values, subframes, north crossing and reset
+RunLog passed: 4 forms, 1441 crank angles, ring wrap, parked trace, lift, reversal and new keel
+Running gear passed: 4097 belt poses, opposite tracks, 119 strut heights, 4 forms and hybrid power
+Balcony checks passed: clearance, save interruptions, hinges and landings on four sides
+Parlor checks passed on four sides, all half-ticks, doorway and interrupted saves
+Wing checks passed: 52 full layouts, three cutouts, clearance, four bearings, editing and NBT
+Chart test passed in 11 batches, 169 chunk lookups
+Passage checks passed: bow, stern, turn, unloaded, four stops, cold return
+Voyage checks passed on Minecraft 1.20.1
+
+实机 · Linux 离屏客户端和集成服务器，Minecraft 1.20.1、Fabric Loader 0.17.2、Fabric API 0.92.6+1.20.1、VS2 Fabric 2.4.11。
+独立的测试模组在空白创造世界放置方块、调节日照、下达驾驶指令、跟拍和记录。预设机组通过 setPlacedBy 接入。游戏负责物理、动力、形态检查和渲染。
+实测不含人工操作、多人、Windows、完整原版音频、长途生存和玩家存档。离线环境有认证与图标警告、VS 数据修复器提示，部分原版声音缺失。
+脚本时间 t 以客户端刻计。v 为速度大小，含升降。height 为龙骨中心高度。mode 0 陆巡、1 浮航、2 飞行、3 潜航。
+flags 按位表示 1 蒸汽、2 日光、4 采光、8 预设带附加机组。预设无附加时 count 2 代表内置满速。sunMask 只读客户端龙骨各机位收到的采光位。
+试验中的昼夜切换、遮光或更换机组均由脚本在游戏内操作。试验摄像机和脚本均未进入交付 JAR。
+
+自建主体 · 单日光机。245 入夜，285 恢复白天，327 加盖，359 停车，362 移盖，393 换蒸汽机，515 拆掉最后机组。recipes 为两个配方是否加载。
+t=230 v=4.985222 flags=6 count=1 gear=4 height=71.644936 mode=0 on=true sunMask=1
+t=280 v=3.7487338 flags=2 count=1 gear=4 height=71.64 mode=0 on=true sunMask=0
+t=320 v=4.987839 flags=6 count=1 gear=4 height=71.64 mode=0 on=true sunMask=1
+t=350 v=3.8866885 flags=2 count=1 gear=4 height=71.63999 mode=0 on=true sunMask=0
+t=370 v=0.9426614 flags=6 count=1 gear=0 height=71.64 mode=0 on=true sunMask=1
+recipes true true
+t=440 v=2.497119 flags=1 count=1 gear=2 height=71.64 mode=0 on=true sunMask=0
+t=490 v=4.9885983 flags=1 count=1 gear=4 height=71.64 mode=0 on=true sunMask=0
+t=520 v=3.9863563 flags=0 count=0 gear=0 height=71.64 mode=0 on=true sunMask=0
+t=550 v=0.0 flags=0 count=0 gear=0 height=71.64 mode=0 on=false sunMask=0
+
+房车 · 两台日光机。依次进行无遮挡、遮住第一台、改遮第二台、撤去遮挡、夜间。另在副本检查第 1 与 16 位的传输及不落盘。
+slot check true false true saved false
+t=170 v=0.0 flags=14 count=2 gear=0 height=72.5 mode=0 on=false sunMask=3
+t=220 v=0.0 flags=14 count=2 gear=0 height=72.5 mode=0 on=false sunMask=2
+t=280 v=0.0 flags=14 count=2 gear=0 height=72.5 mode=0 on=false sunMask=1
+t=320 v=0.0 flags=14 count=2 gear=0 height=72.5 mode=0 on=false sunMask=3
+t=380 v=0.0 flags=10 count=2 gear=0 height=72.5 mode=0 on=false sunMask=0
+
+房车 · 混动，二挡、四挡、制动、倒车、停车。aux 为附加机位 NBT 读回。路边请求飞行时未切入，重开副本定位见最后一项。547 拆机组，恢复内置动力。
+aux 2 reload 2
+t=210 v=2.497062 flags=15 count=2 gear=2 height=71.6511 mode=0 on=true sunMask=1
+t=280 v=4.9942136 flags=15 count=2 gear=4 height=71.64 mode=0 on=true sunMask=1
+t=320 v=3.3249757 flags=15 count=2 gear=0 height=71.64 mode=0 on=true sunMask=1
+t=370 v=2.490364 flags=15 count=2 gear=-2 height=71.64 mode=0 on=true sunMask=1
+t=430 v=0.0 flags=15 count=2 gear=0 height=71.64 mode=0 on=false sunMask=1
+t=490 v=0.0 flags=15 count=2 gear=0 height=71.64 mode=0 on=false sunMask=1
+t=560 v=0.0 flags=0 count=2 gear=0 height=71.64 mode=0 on=false sunMask=0
+
+白鲸号 · 舱顶加装蒸汽机，水面三挡，制动，切入潜航，下降十格，二挡平航，停车。
+t=230 v=4.164099 flags=9 count=1 gear=3 height=70.41999 mode=1 on=true sunMask=0
+t=280 v=0.0 flags=9 count=1 gear=0 height=70.42 mode=1 on=false sunMask=0
+t=350 v=0.0 flags=9 count=1 gear=0 height=70.42 mode=3 on=false sunMask=0
+t=410 v=2.4585793 flags=9 count=1 gear=0 height=65.73925 mode=3 on=true sunMask=0
+t=480 v=1.7659222 flags=9 count=1 gear=2 height=60.43135 mode=3 on=true sunMask=0
+t=540 v=0.0 flags=9 count=1 gear=0 height=60.43255 mode=3 on=false sunMask=0
+
+房车 · 同一位置，翼尖处有灯笼时和移走后分别请求飞行。最后升高。
+clearance class_2338{x=7, y=74, z=3} was Block{minecraft:air} shift null form LAND
+t=170 v=0.0 flags=15 count=2 gear=0 height=72.5 mode=0 on=false sunMask=1
+flight test null LAND
+t=200 v=0.0 flags=15 count=2 gear=0 height=72.5 mode=0 on=false sunMask=1
+clearance class_2338{x=7, y=74, z=3} was Block{minecraft:lantern}[hanging=false,waterlogged=false] shift null form LAND
+t=230 v=0.0 flags=15 count=2 gear=0 height=72.5 mode=0 on=false sunMask=1
+flight test Shift[from=LAND, to=AIR, start=251, returning=false] LAND
+t=260 v=0.0 flags=15 count=2 gear=0 height=72.5 mode=0 on=false sunMask=1
+flight test null AIR
+t=300 v=0.0 flags=15 count=2 gear=0 height=72.5 mode=2 on=false sunMask=1
+t=320 v=2.7921095 flags=15 count=2 gear=0 height=73.57291 mode=2 on=true sunMask=1
+t=360 v=0.0 flags=15 count=2 gear=0 height=75.49728 mode=2 on=false sunMask=1
+
+试验路副本重开 · 两个机位仍在，原位补回日光和蒸汽机。第 94 刻请求飞行，左翼碰到路灯。169 刻仅由测试脚本移走该灯，192 刻在相同位置再次请求飞行。
+client 40 0 Power[count=2, flags=0]
+stage 72 on board true
+aux 2 mode LAND shift null pos ( 5.000E-1  7.164E+1 -1.951E+1)
+obstacle class_2338{x=-7, y=2, z=3} class_2339{x=-8, y=74, z=-16} Block{minecraft:lantern}[hanging=true,waterlogged=false]
+client 80 0 Power[count=2, flags=15]
+client 120 0 Power[count=2, flags=15]
+stage 132 on board true
+aux 2 mode LAND shift null pos ( 5.000E-1  7.164E+1 -1.951E+1)
+obstacle class_2338{x=-7, y=2, z=3} class_2339{x=-8, y=74, z=-16} Block{minecraft:lantern}[hanging=true,waterlogged=false]
+client 160 0 Power[count=2, flags=15]
+removed test lantern class_2338{x=-8, y=74, z=-16}
+client 200 0 Power[count=2, flags=15]
+stage 210 on board true
+aux 2 mode LAND shift Shift[from=LAND, to=AIR, start=812, returning=false] pos ( 5.000E-1  7.164E+1 -1.951E+1)
+client 240 0 Power[count=2, flags=15]
+stage 278 on board true
+aux 2 mode AIR shift null pos ( 5.000E-1  7.164E+1 -1.951E+1)
+client 280 2 Power[count=2, flags=15]

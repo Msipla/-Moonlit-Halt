@@ -47,6 +47,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         equip(Design.CUSTOM);
         room=box;
         motors=List.copyOf(mounts);
+        sampleAt=Long.MIN_VALUE;
     }
     boolean ownedBy(ServerPlayer player) {return player.getUUID().equals(owner) && !player.isSpectator();}
     boolean docked() {return shift==null && plan==Design.CUSTOM && !active && mode!=Mode.DIVE;}
@@ -54,6 +55,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     void refit(Room box,List<BlockPos> mounts) {
         room=box;
         motors=List.copyOf(mounts);
+        sampleAt=Long.MIN_VALUE;
         fault=room.inspect(level,worldPosition);
         inspected=true;
         sealed=fault==null;
@@ -65,6 +67,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     }
     private void writePlan(CompoundTag tag) {
         tag.putInt("Design",plan.ordinal());
+        if(plan!=Design.CUSTOM && !motors.isEmpty())
+            tag.putLongArray("Auxiliary",motors.stream().mapToLong(BlockPos::asLong).toArray());
         if(plan==Design.CUSTOM){
             tag.putLong("RoomMin",room.min().asLong());tag.putLong("RoomMax",room.max().asLong());
             tag.putLongArray("Motors",motors.stream().mapToLong(BlockPos::asLong).toArray());
@@ -74,6 +78,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         var tag=new CompoundTag();
         writePlan(tag);
         tag.putBoolean("Sealed",sealed);
+        // Transient, aligned to the same motor list on board and ashore.
+        if(illuminated!=0)tag.putShort("Sunlit",(short)illuminated);
         tag.putString("Form",mode.name());
         if(shift!=null)shift.write(tag);
         bridge.write(tag,true);
@@ -92,7 +98,9 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     private double height;
     private volatile String dimension = "";
     // A single immutable sample crosses from Minecraft to the physics thread.
-    private record Order(double speed, double turn, double height,Mode form) {}
+    private record Order(double speed, double turn, double height,Mode form,float pull) {
+        Order(double speed,double turn,double height,Mode form){this(speed,turn,height,form,1);}
+    }
     private volatile Order order;
 
     Drive(BlockPos pos, BlockState s) { super(Wayfarer.TYPE,pos,s); }
@@ -129,7 +137,10 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             room=new Room(BlockPos.of(tag.getLong("RoomMin")),BlockPos.of(tag.getLong("RoomMax")));
             motors=Arrays.stream(tag.getLongArray("Motors")).limit(16).mapToObj(BlockPos::of).toList();
         }
-        else motors = List.of();
+        else motors=Arrays.stream(tag.getLongArray("Auxiliary")).limit(16).mapToObj(BlockPos::of)
+            .filter(Drive::withinRack).distinct().toList();
+        sampleAt=Long.MIN_VALUE;
+        illuminated=Short.toUnsignedInt(tag.getShort("Sunlit"));
         sealed = tag.getBoolean("Sealed");
         owner = tag.hasUUID("Pilot") ? tag.getUUID("Pilot") : null;
         mode = plan.start;
@@ -268,14 +279,55 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         var v=ship.getTransform().getShipToWorldRotation().transform(new Vector3d(0,0,-1));
         return (Math.toDegrees(Math.atan2(v.x,-v.z))+360)%360;
     }
-    private int power(){
-        if(plan!=Design.CUSTOM)return 2;
-        int n=0;
-        for(var pos:motors)if(level.getBlockState(worldPosition.offset(pos)).is(Wayfarer.MOTOR))n++;
-        return n;
+    private static boolean withinRack(BlockPos pos){
+        return Math.abs((long)pos.getX())<=15 && Math.abs((long)pos.getZ())<=15 &&
+            pos.getY()>=0 && pos.getY()<=18;
     }
-    private double thrust(int gear, int engines) {
-        return gear * mode.speed * .25 * (engines < 2 ? .75 : 1);
+    void connect(ServerPlayer p,BlockPos pos,LoadedServerShip ship){
+        var offset=pos.subtract(worldPosition);
+        if(!ownedBy(p)||!p.isAlive()||!p.mayBuild()||!(level.getBlockState(pos).getBlock() instanceof Engine))return;
+        if(!withinRack(offset)){say(p,"请把机组装在龙骨前后左右 15 格以内、上方 18 格以内");return;}
+        if(!motors.contains(offset)){
+            if(plan==Design.CUSTOM){say(p,"请在舵台整备主体，接入新机组");return;}
+            if(active||shift!=null||!ship.isStatic()){say(p,"请停稳后空手右击机组接入");return;}
+            var slots=new ArrayList<>(motors);
+            slots.removeIf(o->!(level.getBlockState(worldPosition.offset(o)).getBlock() instanceof Engine));
+            if(slots.size()>=16){say(p,"附加机组已满 16 台");return;}
+            slots.add(offset.immutable());
+            motors=List.copyOf(slots);
+            syncHull();
+        }
+        sampleAt=Long.MIN_VALUE;
+        say(p,"已接入  ·  "+power(ship).display(mode));
+    }
+    private long sampleAt=Long.MIN_VALUE;
+    private int illuminated;
+    boolean sunlit(int slot){return (illuminated & (1<<slot))!=0;}
+    private Power power(Ship ship){
+        if(plan!=Design.CUSTOM && motors.isEmpty())return Power.FACTORY;
+        int n=0,flags=0;
+        long now=level.getGameTime();
+        boolean sample=now>=sampleAt || sampleAt-now>8;
+        int previous=illuminated;
+        if(sample){sampleAt=now+8;illuminated=0;}
+        for(int i=0;i<motors.size();i++){
+            var pos=worldPosition.offset(motors.get(i));
+            if(!level.hasChunkAt(pos))continue;
+            var s=level.getBlockState(pos);
+            if(s.getBlock() instanceof Engine unit){
+                if(VSGameUtilsKt.getLoadedShipManagingPos(level,pos)!=ship)continue;
+                flags|=unit.kind;
+                if(unit.kind==Power.SOLAR){
+                    if(sample && Engine.sun(level,ship,pos))illuminated|=1<<i;
+                    if(sunlit(i))flags|=Power.SUN;
+                }
+                n++;
+            }else if(plan==Design.CUSTOM && s.is(Wayfarer.MOTOR))n++;
+        }
+        // Client sky darkening can disagree with the server at night.
+        // Only resend the keel when an individual leaf actually changes state.
+        if(previous!=illuminated)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
+        return plan!=Design.CUSTOM && n==0?Power.FACTORY:new Power(n,plan==Design.CUSTOM?flags:flags|Power.BUILTIN);
     }
     void say(ServerPlayer p,String s) {
         var packet=PacketByteBufs.create();
@@ -288,7 +340,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         var w=p.serverLevel();
         if(!plan.modes.contains(next)||next==mode||!ship.isStatic()||active||bridge.out()||
             slide.out()||patio.out()||wings.out()||!ownedBy(p)||!p.isAlive()||aboard(p)!=this)return false;
-        if(power()==0){say(p,"推进器缺失，请先整备");return false;}
+        if(power(ship).count()==0){say(p,"动力缺失，请先整备");return false;}
         if(next==Mode.DIVE && !readyToDive(p))return false;
         if((next==Mode.SEA||next==Mode.DIVE)&&!Double.isFinite(water(w,at(ship,0,0)))){
             say(p,"请先飞至水面上方 10 格以内");return false;
@@ -366,8 +418,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(a==0) { stop(); return; }
         if(!(a>=1 && a<=6 || a>=20 && a<=27 || a>=30 && a<=36))return;
         if((a==5 || a==6 || a==20 || a==21 || a==26 || a==27) && mode!=Mode.AIR && mode!=Mode.DIVE)return;
-        int engines = power();
-        if(engines==0){say(p,"请补装推进器并在基地整备");return;}
+        var power=power(ship);
+        if(power.count()==0){say(p,"请补装机组并在基地整备");return;}
         if(mode==Mode.DIVE && !sealed && a!=5 && a!=20 && a!=26){
             if (readyToDive(p)) say(p,"舱室正在复检，请稍候");
             return;
@@ -376,7 +428,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             // Releasing the cruise speed limit must not turn a course correction
             // into a burst of full gear thrust beside a pier.
             boolean trim = a >= 3 && a <= 6 || a >= 20 && a <= 27;
-            boolean coast = trim && Math.abs(thrust(gear, engines)) > trip.pilot.limit + .001;
+            boolean coast = trim && Math.abs(power.thrust(gear,mode)) > trip.pilot.limit + .001;
             if (coast) gear = 0;
             trip.end(coast ? "手动接管  ·  已收至空挡" : "已切换手动驾驶");
             course = Double.NaN;
@@ -452,7 +504,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 w.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
             }
         }
-        int engines=power();
+        var power=power(ship);
         ServerPlayer pilot=null;
         for(ServerPlayer p:w.getEntitiesOfClass(ServerPlayer.class,new AABB(c.x-31,c.y-8,c.z-31,c.x+31,c.y+24,c.z+31))) {
             Boarding.check(this,ship,p);
@@ -468,7 +520,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 data.writeByte(plan.ordinal());
                 room.write(data);
                 data.writeFloat((float)heading(ship)).writeFloat((float)course).writeFloat((float)altitude)
-                    .writeByte(engines).writeBoolean(p.getUUID().equals(owner));
+                    .writeByte(power.count()).writeBoolean(p.getUUID().equals(owner));
                 var centre = ship.getTransform().getPositionInWorld();
                 trip.sync(data,centre.x(),centre.z(),w.getGameTime(), !active && ship.isStatic() && p.getUUID().equals(owner));
                 if (mode == Mode.DIVE && !sealed && fault != null) fault.write(data);
@@ -484,6 +536,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 data.writeByte(RunLog.encode(active?bow.dot(ship.getVelocity()):0));
                 data.writeByte(RunLog.encode(active&&current!=null?current.speed:0));
                 data.writeByte(RunLog.encode(active?ship.getVelocity().y():0));
+                data.writeByte(power.flags());
                 ServerPlayNetworking.send(p,Wayfarer.STATUS,data);
             }
         }
@@ -500,7 +553,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             return;
         }
         if (pilot==null) stop("驾驶员离开基地  ·  已制动");
-        else if (engines == 0) stop("推进器缺失  ·  已制动");
+        else if (power.count()==0) stop("动力缺失  ·  已制动");
         else if (!w.getWorldBorder().isWithinBounds(BlockPos.containing(c.x,c.y,c.z))) stop("世界边界  ·  已制动");
         else if (mode == Mode.DIVE && !sealed && (trip.target != null || gear != 0 || lift < 0 || altitude < height))
             stop("舱室失密  ·  已制动");
@@ -570,7 +623,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 ship.setStatic(true); active=false; order=null; return;
             }
         } else idle=0;
-        order=new Order(Mth.clamp(thrust(gear, engines), -cruiseLimit, cruiseLimit),turn,height,mode);
+        order=new Order(Mth.clamp(power.thrust(gear,mode), -cruiseLimit, cruiseLimit),turn,height,mode,power.takeoff(gear));
     }
 
     public void physTick(PhysShip ship, PhysLevel space) {
@@ -593,7 +646,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             case DIVE -> 1.85;
         };
         double along=velocity.dot(accel);
-        accel.sub(velocity).mul(along>=0 && along<target.speed*target.speed?response:3.3);
+        accel.sub(velocity).mul(along>=0 && along<target.speed*target.speed?response*target.pull:3.3);
         // Dampen heave independently of horizontal throttle. Ease into the
         // surface instead of passing below it and springing back up.
         double climb = Mth.clamp(error * 2.4, -4.5, 4.5);

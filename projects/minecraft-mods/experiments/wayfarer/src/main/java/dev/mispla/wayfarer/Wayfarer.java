@@ -51,12 +51,13 @@ public final class Wayfarer implements ModInitializer {
     static BlockEntityType<Recorder.Unit> RECORDER_TYPE;
     static final Block RECORDER=new Recorder();
     static final Block HELM=new Helm();
+    static final Block STEAM=new Engine(Power.STEAM), SOLAR=new Engine(Power.SOLAR);
     static final Block MOTOR=new Block(BlockBehaviour.Properties.of().strength(2).sound(SoundType.METAL));
     static final Block BEACON=new Block(BlockBehaviour.Properties.of().strength(1).lightLevel(s->14).sound(SoundType.GLASS));
     static final Block GALLEY=new Galley();
     static BlockEntityType<Galley.Oven> GALLEY_TYPE;
     static final Block CORE = new Keel();
-    static final Block PANEL = plate(0), TRIM = plate(0), JET = plate(12), TREAD = plate(0), TURBINE = new Block(metal(0));
+    static final Block PANEL = plate(0), TRIM = plate(0), JET = plate(12), TREAD = new FramePlate(metal(0).noOcclusion()), TURBINE = new Block(metal(0));
     static final Item KIT = new Kit();
     static BlockEntityType<Drive> TYPE;
 
@@ -75,7 +76,7 @@ public final class Wayfarer implements ModInitializer {
         for(var sound:new SoundEvent[]{ENGINE,CLUTCH,BRAKE,SERVO,ROLL,WASH,DOWNWASH,BUBBLES,RELEASE})
             Registry.register(BuiltInRegistries.SOUND_EVENT,sound.getLocation(),sound);
         part("recorder",RECORDER);
-        part("helm",HELM);part("motor",MOTOR);part("marker",BEACON);
+        part("helm",HELM);part("motor",MOTOR);part("steam",STEAM);part("solar",SOLAR);part("marker",BEACON);
         Registry.register(BuiltInRegistries.BLOCK, id("keel"), CORE);
         Registry.register(BuiltInRegistries.BLOCK, id("panel"), PANEL);
         Registry.register(BuiltInRegistries.BLOCK, id("trim"), TRIM);
@@ -105,7 +106,7 @@ public final class Wayfarer implements ModInitializer {
             FabricBlockEntityTypeBuilder.create(ParlorDesk.Locker::new,PARLOR).build());
         GALLEY_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("galley"),
             FabricBlockEntityTypeBuilder.create(Galley.Oven::new,GALLEY).build());
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(RECORDER);e.accept(MOTOR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(PARLOR);e.accept(SPINDLE);e.accept(RAIL);});
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(RECORDER);e.accept(MOTOR);e.accept(STEAM);e.accept(SOLAR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(PARLOR);e.accept(SPINDLE);e.accept(RAIL);});
         ServerPlayNetworking.registerGlobalReceiver(WING_SAVE,(server,player,handler,buf,sender)->{
             if(buf.readableBytes()!=16+WingPlan.BYTES)return;
             var keel=buf.readBlockPos();

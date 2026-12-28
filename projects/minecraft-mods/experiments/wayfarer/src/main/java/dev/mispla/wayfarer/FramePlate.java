@@ -24,7 +24,7 @@ final class FramePlate extends Block {
         return state.getValue(MOVING)?RenderShape.INVISIBLE:RenderShape.MODEL;
     }
     public VoxelShape getOcclusionShape(BlockState s,BlockGetter w,BlockPos pos){
-        return s.getValue(MOVING)?Shapes.empty():Shapes.block();
+        return s.getValue(MOVING)||s.is(Wayfarer.TREAD)?Shapes.empty():Shapes.block();
     }
     static void begin(Drive d){active.add(d);}
     static void release(Drive d,ServerLevel w){
