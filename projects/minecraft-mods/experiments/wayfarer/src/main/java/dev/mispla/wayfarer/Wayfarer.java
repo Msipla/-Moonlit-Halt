@@ -26,6 +26,7 @@ import net.minecraft.world.level.material.PushReaction;
 public final class Wayfarer implements ModInitializer {
     static final SoundEvent ENGINE=SoundEvent.createVariableRangeEvent(id("engine"));
     static final SoundEvent CLUTCH=SoundEvent.createVariableRangeEvent(id("clutch"));
+    static final SoundEvent SERVO=SoundEvent.createVariableRangeEvent(id("servo"));
     static final SoundEvent BRAKE=SoundEvent.createVariableRangeEvent(id("brake"));
     static final Block RAIL=new SlideRail(), SHOE=new SlideRail.Shoe();
     static final ResourceLocation ROAD=id("road");
@@ -63,7 +64,7 @@ public final class Wayfarer implements ModInitializer {
     }
     public void onInitialize() {
         ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->Boarding.join(handler.player));
-        for(var sound:new SoundEvent[]{ENGINE,CLUTCH,BRAKE})
+        for(var sound:new SoundEvent[]{ENGINE,CLUTCH,BRAKE,SERVO})
             Registry.register(BuiltInRegistries.SOUND_EVENT,sound.getLocation(),sound);
         part("helm",HELM);part("motor",MOTOR);part("marker",BEACON);
         Registry.register(BuiltInRegistries.BLOCK, id("keel"), CORE);

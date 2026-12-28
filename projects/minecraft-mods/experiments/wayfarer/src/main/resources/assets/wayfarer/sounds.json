@@ -1,4 +1,8 @@
 {
+  "servo": {
+    "subtitle": "subtitles.wayfarer.servo",
+    "sounds": ["wayfarer:servo"]
+  },
   "engine": {
     "subtitle": "subtitles.wayfarer.engine",
     "sounds": [

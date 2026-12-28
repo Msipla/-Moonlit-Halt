@@ -5,6 +5,8 @@ package dev.mispla.wayfarer;
 final class Shaft {
     private double previous = Double.NaN, angle, rate;
 
+    float angle(){return (float)angle;}
+
     float advance(double now, double velocity) {
         if (!Double.isFinite(now) || now <= previous) return (float)angle;
         double dt = Double.isFinite(previous) ? Math.min(3, now - previous) : 0;

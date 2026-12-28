@@ -17,6 +17,31 @@ final class Machinery extends AbstractTickableSoundInstance {
     private static Machinery engine;
     private static boolean engaged;
     private static int shiftStage;
+
+    /** One continuous loop for the occupant. A mid-stroke brake reverses the
+     * mechanism without leaving a second, uncancellable sample playing. */
+    private static final class Servo extends AbstractTickableSoundInstance {
+        private final Drive drive;
+        Servo(Drive drive){
+            super(Wayfarer.SERVO,SoundSource.BLOCKS,RandomSource.create());
+            this.drive=drive;
+            looping=true;
+            relative=true;
+            attenuation=Attenuation.NONE;
+            volume=.01f;
+        }
+        public void tick(){
+            var motion=drive.shift;
+            if(motion==null||drive!=ShiftDisplay.currentDrive()||drive.isRemoved()){
+                stop();
+                return;
+            }
+            float t=motion.position(drive.getLevel().getGameTime());
+            float effort=motion.load(t,drive.plan()==Design.BELUGA);
+            volume=Mth.lerp(.45f,volume,.17f*effort);
+            pitch=Mth.lerp(.33f,pitch,(motion.returning()?.58f:.68f)+effort*.48f);
+        }
+    }
     private static int lastMode=-1, retry;
     // A muted or unavailable mixer never accepts the loop. Avoid submitting it every tick.
     static boolean startLoop(boolean running, boolean audible, boolean playing) {
@@ -67,12 +92,14 @@ final class Machinery extends AbstractTickableSoundInstance {
             retry = 0;
         } else {
             var sounds=mc.getSoundManager();
-            var shift=ShiftDisplay.current();
-            int step=shift==null?0:shift.returning()?3:shift.position(mc.level.getGameTime())<.42f?1:2;
-            if(step!=shiftStage && step!=0){
-                mc.player.playSound(step==2?net.minecraft.sounds.SoundEvents.PISTON_EXTEND:
-                    step==3?net.minecraft.sounds.SoundEvents.PISTON_CONTRACT:Wayfarer.CLUTCH,
-                    step==2?.26f:.36f,step==1?.76f:1.19f);
+            var drive=ShiftDisplay.currentDrive();
+            var shift=drive==null?null:drive.shift;
+            int step=shift==null?0:shift.returning()?2:1;
+            if(step!=shiftStage){
+                if(shiftStage==0)sounds.play(new Servo(drive));
+                if(step==1)mc.player.playSound(Wayfarer.CLUTCH,.34f,.77f);
+                else if(step==2)mc.player.playSound(Wayfarer.BRAKE,.25f,1.22f);
+                else if(shiftStage==2)mc.player.playSound(Wayfarer.CLUTCH,.36f,1.06f);
             }
             shiftStage=step;
             if (Instruments.rangBell) {

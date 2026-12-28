@@ -11,18 +11,24 @@ import static dev.mispla.wayfarer.Hull.Mode;
 
 /** A live mechanical diagram between the compass and the controls. No guessed start on click. */
 final class ShiftDisplay {
-    static Shift current(){
+    static Drive currentDrive(){
         var level=Minecraft.getInstance().level;
         var at=Cockpit.keel;
         return Cockpit.ticks>0 && at!=null && level!=null && level.hasChunkAt(at) &&
-            level.getBlockEntity(at) instanceof Drive d?d.shift:null;
+            level.getBlockEntity(at) instanceof Drive d?d:null;
+    }
+    static Shift current(){
+        var drive=currentDrive();
+        return drive==null?null:drive.shift;
     }
     private static String title(Mode m){return m==Mode.LAND?"房车":m.title;}
     private static String stage(Shift shift,float progress,boolean sub){
         if(shift.returning())return "复位";
-        if(progress<.26f)return "解锁";
+        if(progress<.11f)return "解锁";
         if(progress>.89f)return "锁定";
         if(sub)return shift.to()==Mode.DIVE?"放平侧翼":"立起侧翼";
+        if(progress<.28f)return "支臂让位";
+        if(progress>.81f)return "支臂就位";
         return switch(shift.to()){
             case LAND -> "放下轮组";
             case SEA -> "撑开浮筒";
@@ -32,7 +38,7 @@ final class ShiftDisplay {
     }
     static void compact(GuiGraphics g,Shift change,float dt){
         var mc=Minecraft.getInstance();
-        float t=change.position(mc.level.getGameTime()+(double)dt);
+        float t=RotorRenderer.progress(currentDrive(),change,mc.level.getGameTime()+(double)dt);
         int x=g.guiWidth()/2-82;
         g.fill(x,8,x+164,26,0xdd0b1c22);
         g.drawCenteredString(mc.font,title(change.from())+"    /    "+(change.returning()?"复位":title(change.to())),x+82,12,IVORY);
@@ -51,8 +57,9 @@ final class ShiftDisplay {
     static void render(GuiGraphics g,int x,int y,Shift change,boolean sub,float dt){
         var mc=Minecraft.getInstance();
         double now=mc.level.getGameTime()+(double)dt;
-        float t=change==null?1:change.position(now);
-        var mode=change==null?Mode.values()[Cockpit.mode]:change.to();
+        var drive=currentDrive();
+        float t=change==null?1:RotorRenderer.progress(drive,change,now);
+        var mode=change!=null?change.to():drive!=null?drive.form():Mode.values()[Cockpit.mode];
         var rig=change==null?Shift.Rig.locked(mode):Shift.Rig.sample(change,t);
         String phase=change==null?"已锁定":stage(change,t,sub);
         Brass.chart(g,x+10,y+93,288,98);
@@ -65,8 +72,8 @@ final class ShiftDisplay {
         var p=g.pose();
         p.pushPose();
         // Keep one continuous camera scale across both end stops.
-        p.translate(x+154,y+140+rig.wing()*8,170);
-        float zoom=sub?12:20-2*rig.wing();
+        p.translate(x+154,y+143,170);
+        float zoom=sub?12:17;
         p.scale(zoom,-zoom,zoom);
         p.mulPose(Axis.XP.rotationDegrees(24));
         p.mulPose(Axis.YP.rotationDegrees(-19));
@@ -83,9 +90,8 @@ final class ShiftDisplay {
                 p.popPose();
             }
         }else{
-            float angle=(float)((now%360)*12);
-            new Outrigger(p,out,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,true)
-                .draw(rig,angle,0,0);
+            var unit=new Outrigger(p,out,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,true);
+            RotorRenderer.diagram(drive,unit,rig);
         }
         g.flush();
         p.popPose();

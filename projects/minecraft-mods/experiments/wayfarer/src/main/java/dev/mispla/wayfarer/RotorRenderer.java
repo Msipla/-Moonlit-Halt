@@ -17,6 +17,7 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 final class RotorRenderer implements BlockEntityRenderer<Drive> {
     private static final class Motion {
         final Shaft prop=new Shaft();
+        final ShiftClock clock=new ShiftClock();
         final Chassis chassis=new Chassis();
         FrameMotion frame;
         double previous=Double.NaN;
@@ -27,7 +28,17 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
             return roll;
         }
     }
-    private final WeakHashMap<Drive,Motion> shafts=new WeakHashMap<>();
+    private static final WeakHashMap<Drive,Motion> shafts=new WeakHashMap<>();
+
+    static float progress(Drive drive,Shift shift,double now){
+        if(drive==null)return shift.position(now);
+        return shafts.computeIfAbsent(drive,k->new Motion()).clock.sample(shift,now);
+    }
+    static void diagram(Drive drive,Outrigger unit,Shift.Rig rig){
+        var motion=shafts.get(drive);
+        if(motion==null)unit.draw(rig,0,0,0);
+        else unit.draw(rig,motion.roll+motion.prop.angle(),motion.roll,0);
+    }
 
     public boolean shouldRenderOffScreen(Drive drive) {return true;}
     public void render(Drive drive,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
@@ -77,10 +88,12 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
             velocity = Math.abs(ship.getVelocity().y()) * .65;
         if (Cockpit.ticks > 0 && drive.getBlockPos().equals(Cockpit.keel) && !Cockpit.running) velocity = 0;
         double now=world.getGameTime()+(double)partial;
-        var rig=drive.shift==null?Shift.Rig.locked(drive.form()):Shift.Rig.sample(drive.shift,drive.shift.position(now));
+        float progress=drive.shift==null?1:spin.clock.sample(drive.shift,now);
+        var rig=drive.shift==null?Shift.Rig.locked(drive.form()):Shift.Rig.sample(drive.shift,progress);
         boolean modular=drive.plan()==Design.CUSTOM || drive.plan()==Design.ROVER;
-        float angle=spin.prop.advance(now,modular&&rig.wing()>.01f?
-            rig.wing()*(2.9+Math.abs(velocity)*.46+Math.abs(ship.getVelocity().y())*.5):velocity);
+        float angle=spin.prop.advance(now,modular&&rig.lift()>.01f?
+            rig.lift()*(2.9+Math.abs(velocity)*.46+Math.abs(ship.getVelocity().y())*.5):
+            modular&&drive.form()==Hull.Mode.LAND?0:velocity);
         var center = ship.getTransform().getPositionInWorld();
         var viewer = Minecraft.getInstance().player;
         boolean near = viewer != null && viewer.distanceToSqr(center.x(), center.y(), center.z()) < 32 * 32;
@@ -89,10 +102,11 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
             if(spin.frame!=null&&!spin.frame.hold(drive.form(),now,pose,buffers,lit,overlay))spin.frame=null;
         }else{
             if(spin.frame==null||!drive.shift.equals(spin.frame.change))spin.frame=new FrameMotion(drive.shift,drive.plan());
-            spin.frame.render(drive,now,pose,buffers,lit,overlay);
+            spin.frame.render(drive,progress,pose,buffers,lit,overlay);
         }
         if(modular){
-            float roll=spin.travel(now,velocity);
+            float roll=spin.travel(now,drive.form()==Hull.Mode.LAND?velocity:0);
+            angle+=roll;
             var unit=new Outrigger(pose,buffers,lit,overlay,near);
             if(drive.plan()==Design.ROVER){
                 for(int s=-1;s<=1;s+=2){

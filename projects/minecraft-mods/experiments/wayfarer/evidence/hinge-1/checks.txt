@@ -1,0 +1,75 @@
+Wayfarer 0.6.0-hinge.1   |   2026-12-28
+Base 8547ccaeb4c460a79df4eb6259b65ec5ef34d2a4
+SHA-256 (client jar) 853ce211e522c9805b94ca8ec3dc9954d7d1300cfc0c5332884ad62d57f976d0
+
+JDK 17 / Minecraft 1.20.1 named classes / TinyRemapper
+Full source + tests compiled. No Gradle invocation.
+Passed 3024 simulated routes and focused manoeuvres
+Refit checks passed: bound controls, save interruptions, all tread directions
+Loft checks passed: six faces, cut plane, group undo, material balance, protected slots, wire limits
+Slide checks passed: 24 tracks, return survey, bounds, obstacles, materials and recovery tags
+Shift checks passed: 12 paths, 17172 reversal samples, clock and old saves
+Balcony checks passed: clearance, save interruptions, hinges and landings on four sides
+Parlor checks passed on four sides, all half-ticks, doorway and interrupted saves
+Wing checks passed: 52 full layouts, three cutouts, clearance, four bearings, editing and NBT
+Chart test passed in 11 batches, 169 chunk lookups
+Passage checks passed: bow, stern, turn, unloaded, four stops, cold return
+Voyage checks passed on Minecraft 1.20.1
+
+Fabric 0.17.2, API 0.92.6, VS 2.4.11, offline integrated server, disposable flat level
+ROVER (including helm click and obstruction)
+control 12 LAND Shift[from=LAND, to=AIR, start=179, returning=false] @179
+plate check AIR count=78 mismatch=0
+LOCK AIR null @246
+control 11 AIR Shift[from=AIR, to=SEA, start=259, returning=false] @259
+plate check SEA count=84 mismatch=0
+LOCK SEA null @324
+control 13 SEA Shift[from=SEA, to=DIVE, start=338, returning=false] @338
+plate check DIVE count=73 mismatch=0
+LOCK DIVE null @403
+control 10 DIVE Shift[from=DIVE, to=LAND, start=416, returning=false] @416
+plate check LAND count=50 mismatch=0
+LOCK LAND null @482
+control 12 LAND Shift[from=LAND, to=AIR, start=496, returning=false] @496
+control 0 LAND Shift[from=LAND, to=AIR, start=488, returning=true] @518
+plate check LAND count=50 mismatch=0
+LOCK LAND null @562
+via UI Shift[from=LAND, to=AIR, start=578, returning=false]
+via UI Shift[from=LAND, to=AIR, start=578, returning=false]
+via UI Shift[from=LAND, to=AIR, start=578, returning=false]
+screen LOCK AIR null
+return request Shift[from=AIR, to=LAND, start=669, returning=false]
+obstacle true
+obstructed AIR Shift[from=AIR, to=LAND, start=721, returning=true] glass Block{minecraft:glass}
+obstructed AIR null glass Block{minecraft:glass}
+plate check AIR count=78 mismatch=0
+Captured 570 in-world frames in 20.184s at 960x640. Software GL, frame readback and file I/O included.
+Median 29.6 ms | p95 69.7 ms | max 170.0 ms. No hardware FPS claim.
+OpenAL Soft, 48000 Hz stereo. Captured peak 0.0608 / RMS 0.0064
+
+Fabric 0.17.2, API 0.92.6, VS 2.4.11, offline integrated server, disposable flat level
+CUSTOM (physical blocks, two cabin markers, one stern motor, barrel)
+control 12 LAND Shift[from=LAND, to=AIR, start=223, returning=false] @223
+LOCK AIR null @288 sealed true barrel Block{minecraft:barrel}[facing=north,open=false]
+control 11 AIR Shift[from=AIR, to=SEA, start=302, returning=false] @302
+LOCK SEA null @368 sealed true barrel Block{minecraft:barrel}[facing=north,open=false]
+control 13 SEA Shift[from=SEA, to=DIVE, start=381, returning=false] @381
+LOCK DIVE null @447 sealed true barrel Block{minecraft:barrel}[facing=north,open=false]
+control 10 DIVE Shift[from=DIVE, to=LAND, start=460, returning=false] @460
+LOCK LAND null @525 sealed true barrel Block{minecraft:barrel}[facing=north,open=false]
+control 12 LAND Shift[from=LAND, to=AIR, start=540, returning=false] @540
+control 0 LAND Shift[from=LAND, to=AIR, start=532, returning=true] @562
+LOCK LAND null @606 sealed true barrel Block{minecraft:barrel}[facing=north,open=false]
+Captured 642 in-world frames in 20.186s at 960x640. Software GL, frame readback and file I/O included.
+Median 28.2 ms | p95 57.5 ms | max 166.3 ms. No hardware FPS claim.
+OpenAL Soft, 48000 Hz stereo. Captured peak 0.1554 / RMS 0.0074
+
+Diagnostic CPU samples for a pair of detailed arms. 1200 warmups then 1800 samples per run.
+Render-thread CPU for geometry emission only. Excludes buffer flush, GPU work and the world.
+Early prototypes before the last sound and plate handover changes. Single runs, not FPS.
+flux.1 | CPU ns per twin rig n=1800 median 104819 p95 148985
+hinge, block dispatch | CPU ns per twin rig n=1800 median 237574 p95 3124485
+hinge, batched | CPU ns per twin rig n=1800 median 93542 p95 585476
+
+Offline authentication, missing vanilla sound assets, icon and optional VS compatibility warnings remain.
+No dedicated server, Windows, large pack or long-haul validation.
