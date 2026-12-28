@@ -132,7 +132,7 @@ final class Slide {
         sound(d,ship,open?SoundEvents.PISTON_CONTRACT:SoundEvents.PISTON_EXTEND,.7f);
         d.syncHull();
     }
-    private static boolean replace(ServerLevel w,Map<BlockPos,BlockState> targets){
+    static boolean replace(ServerLevel w,Map<BlockPos,BlockState> targets){
         var before=new LinkedHashMap<BlockPos,BlockState>();
         for(var pos:targets.keySet())before.put(pos,w.getBlockState(pos));
         var touched=new ArrayList<BlockPos>();

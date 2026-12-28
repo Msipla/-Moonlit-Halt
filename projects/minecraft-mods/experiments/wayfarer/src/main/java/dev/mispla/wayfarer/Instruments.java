@@ -305,6 +305,8 @@ final class Instruments {
         if (Cockpit.ticks <= 0) { if (!LaunchPreview.hint(g, mc.font)) ashore(g, mc); return; }
         Chart.Fix nav = Cockpit.fix;
         boolean leak = Cockpit.leaking();
+        var shift=ShiftDisplay.current();
+        if(!scenic&&!leak&&shift!=null){ShiftDisplay.compact(g,shift,dt);return;}
         if (!leak && !landfall.note().isEmpty()) {
             int cx = g.guiWidth() / 2;
             String text = fit(mc.font, landfall.note(), 224);

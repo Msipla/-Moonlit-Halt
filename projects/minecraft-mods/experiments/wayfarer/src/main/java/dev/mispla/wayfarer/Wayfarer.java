@@ -47,7 +47,7 @@ public final class Wayfarer implements ModInitializer {
     static final Block GALLEY=new Galley();
     static BlockEntityType<Galley.Oven> GALLEY_TYPE;
     static final Block CORE = new Keel();
-    static final Block PANEL = plate(0), TRIM = plate(0), JET = plate(12), TREAD = plate(0), TURBINE = plate(0);
+    static final Block PANEL = plate(0), TRIM = plate(0), JET = plate(12), TREAD = plate(0), TURBINE = new Block(metal(0));
     static final Item KIT = new Kit();
     static BlockEntityType<Drive> TYPE;
 
@@ -55,7 +55,7 @@ public final class Wayfarer implements ModInitializer {
         return BlockBehaviour.Properties.of().strength(-1, 3600000).sound(SoundType.NETHERITE_BLOCK)
             .pushReaction(PushReaction.BLOCK).noLootTable().lightLevel(s -> light);
     }
-    private static Block plate(int light) { return new Block(metal(light)); }
+    private static Block plate(int light) { return new FramePlate(metal(light)); }
 
     private static void part(String name,Block block) {
         Registry.register(BuiltInRegistries.BLOCK,id(name),block);

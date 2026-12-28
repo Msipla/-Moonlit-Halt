@@ -280,6 +280,7 @@ public final class VoyageTest {
         RefitTest.check();
         LoftTest.check();
         SlideTest.check();
+        ShiftTest.check();
         BalconyTest.check();
         ParlorTest.check();
         WingPlanTest.check();

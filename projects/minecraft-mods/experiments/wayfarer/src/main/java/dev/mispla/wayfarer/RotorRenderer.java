@@ -15,11 +15,23 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 
 // Each shaft turns independently of the physics step. Mirrored pitch cancels the visual roll.
 final class RotorRenderer implements BlockEntityRenderer<Drive> {
-    private final WeakHashMap<Drive,Shaft> shafts=new WeakHashMap<>();
+    private static final class Motion {
+        final Shaft prop=new Shaft();
+        final Chassis chassis=new Chassis();
+        FrameMotion frame;
+        double previous=Double.NaN;
+        float roll;
+        float travel(double now,double velocity){
+            if(Double.isFinite(previous))roll=(roll-(float)(Math.min(3,Math.max(0,now-previous))*velocity*180/(20*Math.PI*.73)))%360;
+            previous=now;
+            return roll;
+        }
+    }
+    private final WeakHashMap<Drive,Motion> shafts=new WeakHashMap<>();
 
-    public boolean shouldRenderOffScreen(Drive drive) {return drive.plan()!=Design.ROVER;}
+    public boolean shouldRenderOffScreen(Drive drive) {return true;}
     public void render(Drive drive,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
-        if(drive.plan()==Design.ROVER || drive.getLevel()==null)return;
+        if(drive.getLevel()==null)return;
         var world=drive.getLevel();
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(world,drive.getBlockPos());
         if(ship==null)return;
@@ -58,22 +70,75 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         }
         if (drive.bridge.moving()) renderTread(drive.bridge,world.getGameTime()+(double)partial,pose,buffers,light,overlay);
         boolean sub=drive.plan()==Design.BELUGA;
-        var spin = shafts.computeIfAbsent(drive, k -> new Shaft());
+        var spin = shafts.computeIfAbsent(drive, k -> new Motion());
         var forward = ship.getShipToWorld().transformDirection(new Vector3d(0, 0, -1));
         double velocity = forward.dot(ship.getVelocity());
         if (!sub && drive.plan() == Design.AURORA && Math.abs(velocity) < .2)
             velocity = Math.abs(ship.getVelocity().y()) * .65;
         if (Cockpit.ticks > 0 && drive.getBlockPos().equals(Cockpit.keel) && !Cockpit.running) velocity = 0;
-        float angle = spin.advance(world.getGameTime() + (double)partial, velocity);
+        double now=world.getGameTime()+(double)partial;
+        var rig=drive.shift==null?Shift.Rig.locked(drive.form()):Shift.Rig.sample(drive.shift,drive.shift.position(now));
+        boolean modular=drive.plan()==Design.CUSTOM || drive.plan()==Design.ROVER;
+        float angle=spin.prop.advance(now,modular&&rig.wing()>.01f?
+            rig.wing()*(2.9+Math.abs(velocity)*.46+Math.abs(ship.getVelocity().y())*.5):velocity);
         var center = ship.getTransform().getPositionInWorld();
         var viewer = Minecraft.getInstance().player;
         boolean near = viewer != null && viewer.distanceToSqr(center.x(), center.y(), center.z()) < 32 * 32;
-        boolean custom=drive.plan()==Design.CUSTOM;
-        for(int index=0;index<(custom?drive.motors.size():2);index++) {
-            var offset=custom?drive.motors.get(index):new net.minecraft.core.BlockPos(index==0?-5:5,sub?1:0,sub?7:5);
+        int lit=LightTexture.pack(Math.max(6,LightTexture.block(light)),Math.max(10,LightTexture.sky(light)));
+        if(drive.shift==null||drive.plan()==Design.CUSTOM){
+            if(spin.frame!=null&&!spin.frame.hold(drive.form(),now,pose,buffers,lit,overlay))spin.frame=null;
+        }else{
+            if(spin.frame==null||!drive.shift.equals(spin.frame.change))spin.frame=new FrameMotion(drive.shift,drive.plan());
+            spin.frame.render(drive,now,pose,buffers,lit,overlay);
+        }
+        if(modular){
+            float roll=spin.travel(now,velocity);
+            var unit=new Outrigger(pose,buffers,lit,overlay,near);
+            if(drive.plan()==Design.ROVER){
+                for(int s=-1;s<=1;s+=2){
+                    pose.pushPose();pose.translate(.5+2*s,.5,8.23);
+                    unit.draw(rig,angle,roll,s);pose.popPose();
+                }
+                return;
+            }
+            if(!drive.motors.isEmpty()){
+                for(var axle:spin.chassis.mounts(world,drive.getBlockPos())){
+                    for(int s=-1;s<=1;s+=2){
+                        int x=s<0?axle.left():axle.right();
+                        if(!world.getBlockState(drive.getBlockPos().offset(x+s,0,axle.z())).isAir())continue;
+                        pose.pushPose();
+                        pose.translate(.5+x,.5,.5+axle.z());
+                        unit.side(s,rig,angle,roll);
+                        pose.popPose();
+                    }
+                }
+            }
+            for(var offset:drive.motors){
+                var mount=drive.getBlockPos().offset(offset);
+                if(!world.getBlockState(mount).is(Wayfarer.MOTOR)||!world.getBlockState(mount.south()).isAir())continue;
+                // A row of closely spaced motors shares the two outward assemblies.
+                boolean port=true,starboard=true;
+                for(var other:drive.motors){
+                    if(other==offset || Math.abs(offset.getY()-other.getY())>2||Math.abs(offset.getZ()-other.getZ())>2)continue;
+                    int dx=other.getX()-offset.getX();
+                    if(Math.abs(dx)<10){
+                        if(dx<0)port=false;
+                        if(dx>0)starboard=false;
+                    }
+                }
+                if(!port&&!starboard)continue;
+                pose.pushPose();
+                pose.translate(.5+offset.getX(),.5+offset.getY(),2.34+offset.getZ());
+                unit.draw(rig,angle,roll,port&&starboard?0:port?-1:1);
+                pose.popPose();
+            }
+            return;
+        }
+        for(int index=0;index<2;index++) {
+            var offset=new net.minecraft.core.BlockPos(index==0?-5:5,sub?1:0,sub?7:5);
             int s=offset.getX()<0?-1:1;
             var mount=drive.getBlockPos().offset(offset);
-            if(!world.getBlockState(mount).is(custom?Wayfarer.MOTOR:Wayfarer.TURBINE))continue;
+            if(!world.getBlockState(mount).is(Wayfarer.TURBINE))continue;
             pose.pushPose();
             pose.translate(.5+offset.getX(),.5+offset.getY(),1.22+offset.getZ());
             pose.mulPose(Axis.ZP.rotationDegrees(s*angle));
@@ -114,7 +179,7 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         Minecraft.getInstance().getBlockRenderer().renderSingleBlock(span.tread(span.length+1),pose,buffers,light,overlay);
         pose.popPose();
     }
-    private static void part(PoseStack p,MultiBufferSource out,int light,int overlay,Block material,
+    static void part(PoseStack p,MultiBufferSource out,int light,int overlay,Block material,
                              float x,float y,float z,float w,float h,float d) {
         p.pushPose();
         p.translate(x,y,z);

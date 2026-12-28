@@ -16,6 +16,7 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 final class Machinery extends AbstractTickableSoundInstance {
     private static Machinery engine;
     private static boolean engaged;
+    private static int shiftStage;
     private static int lastMode=-1, retry;
     // A muted or unavailable mixer never accepts the loop. Avoid submitting it every tick.
     static boolean startLoop(boolean running, boolean audible, boolean playing) {
@@ -51,6 +52,7 @@ final class Machinery extends AbstractTickableSoundInstance {
     static void update(Minecraft mc){
         if (mc.level == null || mc.player == null) {
             if (engine != null) engine.stop();
+            shiftStage=0;
             engaged = false;
             lastMode = -1;
             retry = 0;
@@ -59,11 +61,20 @@ final class Machinery extends AbstractTickableSoundInstance {
         }
         if (mc.isPaused()) return;
         if (Cockpit.ticks <= 0) {
+            shiftStage=0;
             engaged = false;
             lastMode = -1;
             retry = 0;
         } else {
             var sounds=mc.getSoundManager();
+            var shift=ShiftDisplay.current();
+            int step=shift==null?0:shift.returning()?3:shift.position(mc.level.getGameTime())<.42f?1:2;
+            if(step!=shiftStage && step!=0){
+                mc.player.playSound(step==2?net.minecraft.sounds.SoundEvents.PISTON_EXTEND:
+                    step==3?net.minecraft.sounds.SoundEvents.PISTON_CONTRACT:Wayfarer.CLUTCH,
+                    step==2?.26f:.36f,step==1?.76f:1.19f);
+            }
+            shiftStage=step;
             if (Instruments.rangBell) {
                 mc.player.playSound(net.minecraft.sounds.SoundEvents.BELL_BLOCK, .23f, 1.32f);
             } else if(lastMode!=-1 && (engaged!=Cockpit.running || lastMode!=Cockpit.mode)){

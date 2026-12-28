@@ -1,0 +1,94 @@
+package dev.mispla.wayfarer;
+
+import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import static dev.mispla.wayfarer.Instruments.*;
+import static dev.mispla.wayfarer.Hull.Mode;
+
+/** A live mechanical diagram between the compass and the controls. No guessed start on click. */
+final class ShiftDisplay {
+    static Shift current(){
+        var level=Minecraft.getInstance().level;
+        var at=Cockpit.keel;
+        return Cockpit.ticks>0 && at!=null && level!=null && level.hasChunkAt(at) &&
+            level.getBlockEntity(at) instanceof Drive d?d.shift:null;
+    }
+    private static String title(Mode m){return m==Mode.LAND?"房车":m.title;}
+    private static String stage(Shift shift,float progress,boolean sub){
+        if(shift.returning())return "复位";
+        if(progress<.26f)return "解锁";
+        if(progress>.89f)return "锁定";
+        if(sub)return shift.to()==Mode.DIVE?"放平侧翼":"立起侧翼";
+        return switch(shift.to()){
+            case LAND -> "放下轮组";
+            case SEA -> "撑开浮筒";
+            case AIR -> "翻转升力桨";
+            case DIVE -> "展开潜舵";
+        };
+    }
+    static void compact(GuiGraphics g,Shift change,float dt){
+        var mc=Minecraft.getInstance();
+        float t=change.position(mc.level.getGameTime()+(double)dt);
+        int x=g.guiWidth()/2-82;
+        g.fill(x,8,x+164,26,0xdd0b1c22);
+        g.drawCenteredString(mc.font,title(change.from())+"    /    "+(change.returning()?"复位":title(change.to())),x+82,12,IVORY);
+        track(g,x+3,24,158,t);
+    }
+    private static void track(GuiGraphics g,int x,int y,int w,float t){
+        int tip=x+Math.round(t*w);
+        g.fill(x,y,x+w,y+1,EDGE);
+        g.fill(x,y,tip,y+1,FOAM);
+        for(int i=0;i<5;i++){
+            int u=x+w*i/4;
+            g.fill(u-1,y-1,u+1,y+2,u<=tip?GOLD:EDGE);
+        }
+        g.fill(tip-1,y-2,tip+2,y+3,GOLD);
+    }
+    static void render(GuiGraphics g,int x,int y,Shift change,boolean sub,float dt){
+        var mc=Minecraft.getInstance();
+        double now=mc.level.getGameTime()+(double)dt;
+        float t=change==null?1:change.position(now);
+        var mode=change==null?Mode.values()[Cockpit.mode]:change.to();
+        var rig=change==null?Shift.Rig.locked(mode):Shift.Rig.sample(change,t);
+        String phase=change==null?"已锁定":stage(change,t,sub);
+        Brass.chart(g,x+10,y+93,288,98);
+        g.drawString(mc.font,change==null?title(mode)+"机组":title(change.from())+"  /  "+title(mode),x+18,y+100,IVORY,false);
+        right(g,mc.font,phase,x+291,y+100,GOLD);
+        track(g,x+20,y+184,268,t);
+        g.flush();
+        g.enableScissor(x+12,y+96,x+296,y+181);
+        Lighting.setupFor3DItems();
+        var p=g.pose();
+        p.pushPose();
+        // Keep one continuous camera scale across both end stops.
+        p.translate(x+154,y+140+rig.wing()*8,170);
+        float zoom=sub?12:20-2*rig.wing();
+        p.scale(zoom,-zoom,zoom);
+        p.mulPose(Axis.XP.rotationDegrees(24));
+        p.mulPose(Axis.YP.rotationDegrees(-19));
+        var out=g.bufferSource();
+        if(sub){
+            float opened=change==null?(mode==Mode.DIVE?1:0):mode==Mode.DIVE?t:1-t;
+            for(int s=-1;s<=1;s+=2){
+                p.pushPose();
+                p.translate(2*s,-1,-1);
+                p.mulPose(Axis.ZP.rotationDegrees(-90*s*Shift.ease(opened,.15f,.90f)));
+                for(int i=0;i<3;i++)for(int j=0;j<3-i;j++)
+                    RotorRenderer.part(p,out,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,
+                        i==2?Wayfarer.JET:Wayfarer.PANEL,0,i+.5f,j,1,1,1);
+                p.popPose();
+            }
+        }else{
+            float angle=(float)((now%360)*12);
+            new Outrigger(p,out,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,true)
+                .draw(rig,angle,0,0);
+        }
+        g.flush();
+        p.popPose();
+        g.disableScissor();
+    }
+}

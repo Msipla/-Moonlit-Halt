@@ -1,0 +1,74 @@
+Wayfarer 0.6.0-flux.1 / JDK 17 / 1.20.1 / Fabric Loader 0.17.2 / Fabric API 0.92.6 / VS2 2.4.11
+Private test JAR SHA-256 f7a8090e4eb637b02611eb53d7316cfebd69da9a33940d58529933b14d20f99b
+
+JVM checks
+Passed 3024 simulated routes and focused manoeuvres
+Refit checks passed: bound controls, save interruptions, all tread directions
+Loft checks passed: six faces, cut plane, group undo, material balance, protected slots, wire limits
+Slide checks passed: 24 tracks, return survey, bounds, obstacles, materials and recovery tags
+Shift checks passed: 12 paths, 10332 reversal samples, clock and old saves
+Balcony checks passed: clearance, save interruptions, hinges and landings on four sides
+Parlor checks passed on four sides, all half-ticks, doorway and interrupted saves
+Wing checks passed: 52 full layouts, three cutouts, clearance, four bearings, editing and NBT
+Chart test passed in 11 batches, 169 chunk lookups
+Passage checks passed: bow, stern, turn, unloaded, four stops, cold return
+Voyage checks passed on Minecraft 1.20.1
+
+Disposable client + integrated server / sub
+LAUNCH null
+STOCK 211 BELUGA SEA shift=Shift[from=SEA, to=DIVE, start=165, returning=false] wrong=0 masked=12 sealed=true pos=(0.5, 73.0, 0.5)
+STOCK 240 BELUGA SEA shift=Shift[from=SEA, to=DIVE, start=205, returning=true] wrong=0 masked=12 sealed=true pos=(0.5, 73.0, 0.5)
+OBSTACLE Block{minecraft:glass} form=SEA
+STOCK 300 BELUGA SEA shift=null wrong=0 masked=0 sealed=true pos=(0.5, 73.0, 0.5)
+STOCK 400 BELUGA DIVE shift=null wrong=0 masked=0 sealed=true pos=(0.5, 73.0, 0.5)
+STOCK 460 BELUGA SEA shift=null wrong=0 masked=0 sealed=true pos=(0.5, 73.0, 0.5)
+STOCK 540 BELUGA DIVE shift=null wrong=0 masked=0 sealed=true pos=(0.5, 73.0, 0.5)
+STOCK 600 BELUGA SEA shift=null wrong=0 masked=0 sealed=true pos=(0.5, 73.0, 0.5)
+STOCK 900 BELUGA DIVE shift=null wrong=0 masked=0 sealed=true pos=(0.49999975040555, 70.03359999864969, -4.2987144608050585)
+
+Disposable client + integrated server / rover
+LAUNCH null
+STOCK 211 ROVER LAND shift=Shift[from=LAND, to=AIR, start=222, returning=false] wrong=0 masked=28 sealed=true pos=(0.5, 73.0, 0.5)
+STOCK 240 ROVER LAND shift=Shift[from=LAND, to=AIR, start=262, returning=true] wrong=0 masked=28 sealed=true pos=(0.5, 73.0, 0.5)
+OBSTACLE Block{minecraft:glass} form=LAND
+STOCK 300 ROVER LAND shift=null wrong=0 masked=0 sealed=true pos=(0.5, 73.0, 0.5)
+STOCK 400 ROVER AIR shift=null wrong=0 masked=0 sealed=true pos=(0.5, 73.0, 0.5)
+STOCK 460 ROVER SEA shift=null wrong=0 masked=0 sealed=true pos=(0.5, 73.0, 0.5)
+STOCK 540 ROVER DIVE shift=null wrong=0 masked=0 sealed=true pos=(0.5, 73.0, 0.5)
+STOCK 600 ROVER LAND shift=null wrong=0 masked=0 sealed=true pos=(0.5, 73.0, 0.5)
+STOCK 900 ROVER AIR shift=null wrong=0 masked=0 sealed=true pos=(0.5000055134296417, 75.99519984038618, -9.618633234873414)
+
+Disposable client + integrated server / custom
+new entry plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open true moving false count 79 shoes 0 table Block{minecraft:crafting_table} barrel 27 diamond
+TRACK 280 LAND static=true slide=false tick=1541 shift=Shift[from=LAND, to=AIR, start=1502, returning=false] save=LAND
+TRACK 320 AIR static=true slide=false tick=1589 shift=null save=AIR
+TRACK 380 SEA static=true slide=false tick=1658 shift=null save=SEA
+TRACK 460 DIVE static=true slide=false tick=1728 shift=null save=DIVE
+TRACK 520 LAND static=true slide=false tick=1793 shift=null save=LAND
+button 飞行 true
+CLIENT 580 mode=0 shift=Shift[from=LAND, to=AIR, start=1854, returning=false] y=72.62323 speed=0.0
+TRACK 660 AIR static=true slide=false tick=1948 shift=null save=AIR
+CMD 734 form=AIR tick=2004 shift=Shift[from=AIR, to=DIVE, start=1999, returning=false]
+TRACK 740 AIR static=true slide=false tick=2009 shift=Shift[from=AIR, to=DIVE, start=1999, returning=false] save=AIR
+TRACK 780 DIVE static=true slide=false tick=2068 shift=null save=DIVE
+CMD 806 form=DIVE tick=2093 shift=Shift[from=DIVE, to=AIR, start=2068, returning=true]
+TRACK 860 DIVE static=true slide=false tick=2148 shift=null save=DIVE
+VOYAGE 875 DIVE shift=Shift[from=DIVE, to=AIR, start=2164, returning=false] at=(-0.4999999850988388, 73.12322821983574, 3.500000022351742)
+VOYAGE 946 AIR shift=null at=(-0.4999999850988388, 73.12322821983574, 3.500000022351742)
+CLIENT 980 mode=2 shift=null y=75.441444 speed=3.4369595
+VOYAGE 1035 AIR shift=null at=(-0.4989285096526146, 76.1185916779873, -10.554926639422774)
+CLIENT 1040 mode=2 shift=null y=75.61842 speed=3.3618371
+CLIENT 1120 mode=2 shift=null y=75.61843 speed=0.0
+VOYAGE 1140 AIR shift=Shift[from=AIR, to=SEA, start=2430, returning=false] at=(-2.4975078962743282, 76.11842904039831, -14.587329814210534)
+VOYAGE 1210 SEA shift=null at=(-2.497509177774191, 76.11842904040208, -14.587329432368279)
+CLIENT 1260 mode=1 shift=null y=72.41514 speed=1.115441
+VOYAGE 1300 SEA shift=null at=(-2.4958157390356064, 72.92000292638545, -18.935122083872557)
+CLIENT 1360 mode=1 shift=null y=72.42 speed=0.0
+VOYAGE 1390 SEA shift=Shift[from=SEA, to=DIVE, start=2681, returning=false] at=(-2.495692417025566, 72.92000070841019, -19.24106364324689)
+VOYAGE 1460 DIVE shift=null at=(-2.495692763477564, 72.92000070841019, -19.241063648834825)
+CLIENT 1520 mode=3 shift=null y=69.45724 speed=0.0
+VOYAGE 1550 DIVE shift=null at=(-2.4956841729581356, 69.95723680203646, -19.263841848820448)
+CLIENT 1620 mode=3 shift=null y=66.50024 speed=0.0
+after voyage plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open false moving false count 79 shoes 0 table Block{minecraft:crafting_table} barrel 27 diamond
+VOYAGE 1670 DIVE shift=null at=(-2.4956933557987213, 67.00021950556334, -19.263924987986684)
+CLIENT 1680 mode=3 shift=null y=66.50024 speed=0.0

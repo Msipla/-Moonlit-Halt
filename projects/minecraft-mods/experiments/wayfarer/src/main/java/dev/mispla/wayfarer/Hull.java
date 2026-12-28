@@ -367,17 +367,31 @@ final class Hull {
         }
     }
 
-    static boolean change(ServerLevel w, ServerShip ship, BlockPos origin, Mode from, Mode to,Design plan) {
+    static boolean change(ServerLevel w, ServerShip ship, BlockPos origin, Mode from, Mode to,Design plan,boolean apply) {
         var old = frame(from,plan);
         var next = frame(to,plan);
-        for(var e:old.entrySet()) if(w.getBlockState(origin.offset(e.getKey()))!=e.getValue()) return false;
+        var changes=new LinkedHashMap<BlockPos,BlockState>();
+        for(var e:old.entrySet()){
+            var cell=e.getKey();var pos=origin.offset(cell);
+            var block=e.getValue();var target=next.get(cell);
+            boolean moves=target!=block;
+            var hidden=block.setValue(FramePlate.MOVING,true);
+            if(!w.hasChunkAt(pos)||w.getBlockState(pos)!=(moves&&apply?hidden:block))return false;
+            if(target==null){
+                // The collision stays at source until lock. Do not withdraw a floor from a passenger.
+                var center=ship.getShipToWorld().transformPosition(new Vector3d(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5));
+                var support=new AABB(center.x-.71,center.y-.49,center.z-.71,center.x+.71,center.y+.64,center.z+.71);
+                if(!w.getEntities((net.minecraft.world.entity.Entity)null,support,passenger->!passenger.isSpectator()).isEmpty())return false;
+            }
+            if(moves)changes.put(pos,apply?(target==null?AIR.defaultBlockState():target):hidden);
+        }
         for(var p:next.keySet()) {
             if(old.containsKey(p)) continue;
             var local=origin.offset(p);
             var center=ship.getShipToWorld().transformPosition(new Vector3d(local.getX()+.5,local.getY()+.5,local.getZ()+.5));
             var area=new AABB(center.x-.71,center.y-.5,center.z-.71,center.x+.71,center.y+.5,center.z+.71);
             for(var other:VSGameUtilsKt.getShipsIntersecting(w,area)) if(other.getId()!=ship.getId()) return false;
-            if(!w.isEmptyBlock(local) || !w.getEntities((net.minecraft.world.entity.Entity)null,area,e->!e.isSpectator()).isEmpty()) return false;
+            if(!w.hasChunkAt(local) || !w.isEmptyBlock(local) || !w.getEntities((net.minecraft.world.entity.Entity)null,area,e->!e.isSpectator()).isEmpty()) return false;
             // The iterator reuses one mutable cursor. Check each position immediately.
             var scan=area.deflate(.015);
             for(var b:BlockPos.betweenClosed(BlockPos.containing(scan.minX,scan.minY,scan.minZ),
@@ -389,8 +403,9 @@ final class Hull {
                     && !state.is(SEAGRASS) && !state.is(TALL_SEAGRASS)) return false;
             }
         }
-        for(var p:old.keySet()) if(!next.containsKey(p)) w.setBlock(origin.offset(p),AIR.defaultBlockState(),Block.UPDATE_CLIENTS);
-        next.forEach((p,s)->w.setBlock(origin.offset(p),s,Block.UPDATE_CLIENTS));
+        if(apply)next.forEach((cell,state)->{if(!old.containsKey(cell))changes.put(origin.offset(cell),state);});
+        if(!Slide.replace(w,changes))return false;
+        if(!apply)changes.forEach((pos,s)->w.scheduleTick(pos,s.getBlock(),100));
         return true;
     }
 }
