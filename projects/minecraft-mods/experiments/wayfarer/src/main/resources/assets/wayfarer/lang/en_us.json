@@ -51,5 +51,5 @@
   "block.wayfarer.spindle": "Folding spindle",
   "block.wayfarer.wing": "Wing panel",
   "tooltip.wayfarer.spindle.edit": "Place facing out from your deck. Sneak and use with empty hands to draw after assembly.",
-  "tooltip.wayfarer.spindle.use": "At rest, the owner can use an empty hand to fold or deploy each wing."
+  "tooltip.wayfarer.spindle.use": "Empty hand to fold. Use a brush with a sample block in your off hand to change the finish."
 }

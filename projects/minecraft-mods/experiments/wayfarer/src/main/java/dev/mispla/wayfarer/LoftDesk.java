@@ -1,0 +1,386 @@
+package dev.mispla.wayfarer;
+
+import com.mojang.blaze3d.platform.Lighting;
+import java.util.*;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
+import net.minecraft.Util;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+import static dev.mispla.wayfarer.Instruments.*;
+
+final class LoftDesk extends Screen {
+    private static final String[] TOOLS={"添建","换材","拆除","取样","框选","粘贴"};
+    private static final int[] ICONS={1,2,3,4,8,9};
+    private static final String[] GROUP={"木作","窗灯","石材"};
+    private final Shipyard yard;
+    final Loft draft;
+    private final long ticket;
+    private final boolean aboard;
+    private final DockView camera=new DockView();
+    private final ItemStack[] swatches=Loft.STOCK.stream().map(ItemStack::new).toArray(ItemStack[]::new);
+    private final Brass.Key[] tools=new Brass.Key[TOOLS.length];
+    private Brass.Key undo,redo,mirror,commit,up,down;
+    private final Map<BlockPos,BlockState> clip=new LinkedHashMap<>();
+    private BlockPos corner;
+    private int x,y,w,h,l,r,t,b,paletteX,paletteY,slot,tool,material=9,cut;
+    private float panX,panY,zoom=1;
+    private int drag=-1;
+    private boolean mirrored,review;
+    private long until,discardUntil;
+    private String message,problem,hover;
+    private Matrix4f frame;
+    private Hull.Blueprint bounds;
+    private int[] bill;
+    private Loft.Quote quote;
+
+    LoftDesk(Shipyard yard,Hull.Blueprint hull,boolean aboard,long ticket) {
+        super(Component.literal("船体蓝图"));
+        this.yard=yard;this.aboard=aboard;this.ticket=ticket;
+        draft=new Loft(hull.blocks());
+        bounds=hull;cut=hull.high().getY();
+        camera.turn(33,27,0);camera.update(500);
+        bill=draft.bill();
+    }
+    public boolean isPauseScreen(){return false;}
+    private Brass.Key key(int a,int z,int width,int height,String name,Runnable action){
+        return addRenderableWidget(new Brass.Key(a,z,width,height,name,action));
+    }
+    private Brass.Key stamp(int a,int z,int icon,String name,Runnable action){
+        var k=key(a,z,20,19,name,action);k.icon=icon;return k;
+    }
+    private void reset(){
+        camera.turn(33,27,Util.getMillis());zoom=1;panX=panY=0;cut=bounds.high().getY();controls();
+    }
+    private void controls(){
+        if(review||commit==null)return;
+        for(int i=0;i<tools.length;i++)tools[i].selected=tool==i;
+        tools[5].active=!clip.isEmpty();
+        undo.active=draft.hasHistory(false);redo.active=draft.hasHistory(true);
+        mirror.selected=mirrored;commit.active=problem==null&&!draft.changes().isEmpty();
+        up.active=cut<bounds.high().getY();down.active=cut>bounds.low().getY();
+    }
+    private void select(int i){tool=i;corner=null;until=0;controls();}
+    private void change(int delta){
+        cut=Mth.clamp(cut+delta,bounds.low().getY(),bounds.high().getY());
+        controls();
+    }
+    private void review(boolean on){
+        review=on;drag=-1;
+        if(on)quote=minecraft.player.isCreative()?null:draft.quote(minecraft.player.getInventory().items);
+        rebuildWidgets();
+    }
+    private void send(){
+        if(problem!=null||draft.changes().isEmpty()||quote!=null&&quote.fault()!=null)return;
+        var buf=PacketByteBufs.create();
+        buf.writeBoolean(aboard).writeLong(ticket);
+        Loft.write(buf,draft.changes());
+        ClientPlayNetworking.send(Wayfarer.BUILD,buf);
+        minecraft.setScreen(null);
+    }
+    private int sheetWidth(){return Math.min(w-24,332);}
+    private int sheetHeight(){return Math.min(h-14,216);}
+    protected void init(){
+        w=Math.min(650,width-12);h=Math.min(420,height-12);
+        x=(width-w)/2;y=(height-h)/2;
+        l=x+36;r=x+w-34;t=y+29;b=y+h-63;
+        slot=Math.min(26,(w-120)/8);paletteX=x+(w-8*slot)/2;paletteY=b+6;
+        if(review){
+            int sx=(width-sheetWidth())/2,sy=(height+sheetHeight())/2;
+            key(sx+10,sy-26,62,18,"再改改",()->review(false));
+            var k=key(sx+sheetWidth()-86,sy-26,76,18,"确认施工",this::send);
+            k.accent=GOLD;k.active=quote==null||quote.fault()==null;
+            return;
+        }
+        int end=x+w-9;
+        undo=stamp(end-152,y+4,5,"撤销",()->history(false));
+        redo=stamp(end-130,y+4,6,"重做",()->history(true));
+        mirror=stamp(end-108,y+4,7,"左右镜像",()->{mirrored=!mirrored;controls();});
+        key(end-83,y+5,80,17,"船况与"+(aboard?"整备":"装配"),()->{
+            if(draft.changes().isEmpty())minecraft.setScreen(yard);
+            else warn("请先施工，或撤销改动再返回");
+        });
+        int step=Math.min(25,(b-t)/TOOLS.length);
+        for(int i=0;i<TOOLS.length;i++){
+            int k=i;
+            tools[i]=stamp(x+9,t+2+i*step,ICONS[i],TOOLS[i],()->select(k));
+        }
+        up=key(r+6,t+2,19,16,"+",()->change(1));
+        down=key(r+6,t+42,19,16,"−",()->change(-1));
+        key(r+4,b-40,23,17,"俯",()->camera.turn(0,90,Util.getMillis()));
+        key(r+4,b-19,23,17,"全",this::reset);
+        key(x+10,paletteY+2,42,19,GROUP[material/8]+" ›",()->{
+            material=(material+8)%24;rebuildWidgets();
+        });
+        key(end-43,paletteY+2,40,19,"清稿",()->{
+            if(draft.changes().isEmpty())return;
+            var edits=new LinkedHashMap<BlockPos,BlockState>();
+            draft.changes().keySet().forEach(pos->edits.put(pos,draft.original(pos)));
+            stage(edits);
+        });
+        commit=key(end-70,y+h-26,68,18,"核对用料",()->review(true));commit.accent=GOLD;controls();
+    }
+    private void warn(String msg){message=msg;until=Util.getMillis()+2700;}
+    private void history(boolean forward){draft.history(forward);refresh();}
+    private void refresh(){
+        problem=draft.problem();bill=draft.bill();until=discardUntil=0;
+        int old=bounds.high().getY();
+        var box=net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(BlockPos.ZERO,BlockPos.ZERO);
+        draft.model.keySet().forEach(box::encapsulate);
+        bounds=new Hull.Blueprint(draft.model,new BlockPos(box.minX(),box.minY(),box.minZ()),
+            new BlockPos(box.maxX(),box.maxY(),box.maxZ()));
+        cut=Mth.clamp(cut==old?bounds.high().getY():cut,bounds.low().getY(),bounds.high().getY());
+        controls();
+    }
+    private void stage(Map<BlockPos,BlockState> change){
+        String issue=draft.stage(change);
+        if(issue!=null)warn(issue);else refresh();
+    }
+    private boolean inside(double u,double v){return u>=l&&u<r&&v>=t&&v<b;}
+    BlockPick pick(double u,double v){
+        return frame==null||!inside(u,v)?null:BlockPick.find(frame,draft.model.keySet(),cut,u,v);
+    }
+    private int swatch(double u,double v){
+        if(u<paletteX||u>=paletteX+slot*8||v<paletteY||v>=paletteY+slot)return -1;
+        return material/8*8+(int)(u-paletteX)/slot;
+    }
+    private void copy(BlockPos at){
+        if(corner==null){corner=at;return;}
+        var found=new LinkedHashMap<BlockPos,BlockState>();
+        for(var p:BlockPos.betweenClosed(corner,at)){
+            var state=draft.model.get(p);
+            if(state==null)continue;
+            if(Loft.code(state)<1){warn("框选仅支持材料栏中的方块");corner=null;return;}
+            found.put(p.immutable().subtract(corner),state);
+            if(found.size()>Loft.LIMIT){warn("请缩小框选范围");corner=null;return;}
+        }
+        clip.clear();clip.putAll(found);select(5);
+    }
+    private void edit(BlockPick hit,int action){
+        if(hit==null)return;
+        var at=hit.at();
+        if(action==3){
+            int n=Loft.code(draft.model.get(at));
+            if(n<1){warn("这类部件需要手动安装");return;}
+            material=n-1;select(1);rebuildWidgets();return;
+        }
+        if(action==4){copy(at);return;}
+        var target=action==0||action==5?at.relative(hit.side()):at;
+        var edits=new LinkedHashMap<BlockPos,BlockState>();
+        if(action==5){
+            if(clip.isEmpty())return;
+            clip.forEach((offset,state)->edits.put(target.offset(offset),state));
+        }else edits.put(target,action==2?Loft.EMPTY:Loft.material(material+1));
+        if(mirrored)for(var e:new ArrayList<>(edits.entrySet())){
+            var a=e.getKey();
+            var opposite=new BlockPos(-a.getX(),a.getY(),a.getZ());
+            var prev=edits.putIfAbsent(opposite,e.getValue());
+            if(prev!=null&&prev!=e.getValue()){warn("镜像在中线重叠");return;}
+        }
+        if((action==0||action==5)&&edits.keySet().stream().anyMatch(draft.model::containsKey)){
+            warn("这里已有方块，换材请用铅笔");return;
+        }
+        stage(edits);
+        if(draft.model.containsKey(target)){cut=Math.max(cut,target.getY());controls();}
+    }
+    public boolean mouseClicked(double u,double v,int btn){
+        if(review)return super.mouseClicked(u,v,btn);
+        int n=swatch(u,v);
+        if(n>=0){material=n;if(tool>1)select(1);return true;}
+        if(inside(u,v)){
+            if(btn==1||btn==0&&hasShiftDown())drag=btn;
+            else edit(pick(u,v),btn==2?3:tool);
+            return true;
+        }
+        return super.mouseClicked(u,v,btn);
+    }
+    public boolean mouseDragged(double u,double v,int btn,double dx,double dy){
+        if(!review&&drag==btn){
+            if(btn==0||hasShiftDown()){
+                panX=Mth.clamp(panX+(float)dx,-w,w);panY=Mth.clamp(panY+(float)dy,-h,h);
+            }else camera.drag(dx,dy);
+            return true;
+        }
+        return super.mouseDragged(u,v,btn,dx,dy);
+    }
+    public boolean mouseReleased(double u,double v,int btn){
+        drag=-1;return super.mouseReleased(u,v,btn);
+    }
+    public boolean mouseScrolled(double u,double v,double n){
+        if(review||!inside(u,v))return super.mouseScrolled(u,v,n);
+        if(hasShiftDown()){change(n>0?1:-1);return true;}
+        float old=zoom;
+        zoom=Mth.clamp(zoom*(float)Math.pow(1.15,n),.6f,5);
+        float dx=(float)(u-(l+r)*.5),dy=(float)(v-(t+b)*.5);
+        panX=dx-(dx-panX)*zoom/old;panY=dy-(dy-panY)*zoom/old;return true;
+    }
+    public boolean keyPressed(int k,int sc,int mod){
+        if(!review&&hasControlDown()&&(k==90||k==89)){history(k==89||hasShiftDown());return true;}
+        if(k==256&&review){review(false);return true;}
+        if(k==256&&corner!=null){corner=null;return true;}
+        if(k==256&&!draft.changes().isEmpty()&&Util.getMillis()>discardUntil){
+            discardUntil=Util.getMillis()+2600;
+            warn("图纸尚未施工，再按一次 Esc 放弃");
+            return true;
+        }
+        return super.keyPressed(k,sc,mod);
+    }
+    private static void line(GuiGraphics g,Vector3f a,Vector3f b,int rgb) {
+        float u=b.x-a.x,v=b.y-a.y;
+        int count=Math.max(1,(int)Math.ceil(Math.max(Math.abs(u),Math.abs(v))));
+        for(int i=0;i<=count;i++){
+            int px=Math.round(a.x+u*i/count),py=Math.round(a.y+v*i/count);
+            g.fill(px,py,px+1,py+1,rgb);
+        }
+    }
+    // Trace the exact selected face. For an addition, project a second rim one block out.
+    private void trace(GuiGraphics g,BlockPick hit){
+        var at=hit.at();var d=hit.side();
+        boolean add=tool==0||tool==5;
+        int color=tool==2||add&&(!Loft.fits(at.relative(d))||draft.model.containsKey(at.relative(d)))?ALERT:GOLD;
+        var u=d.getAxis()==Direction.Axis.X?Direction.SOUTH:Direction.EAST;
+        var v=d.getAxis()==Direction.Axis.Y?Direction.SOUTH:Direction.UP;
+        var ring=new Vector3f[4];
+        for(int layer=0;layer<=(add?1:0);layer++){
+            for(int i=0;i<4;i++){
+                float a=(i==0||i==3)?-.5f:.5f,b=i<2?-.5f:.5f;
+                var point=frame.transformPosition(at.getX()+.5f+d.getStepX()*(.5f+layer)+a*u.getStepX()+b*v.getStepX(),
+                    at.getY()+.5f+d.getStepY()*(.5f+layer)+b*v.getStepY(),
+                    at.getZ()+.5f+d.getStepZ()*(.5f+layer)+a*u.getStepZ()+b*v.getStepZ(),new Vector3f());
+                if(layer>0)line(g,ring[i],point,color&0x88ffffff);
+                ring[i]=point;
+            }
+            for(int i=0;i<4;i++)line(g,ring[i],ring[(i+1)%4],layer==0?color:color&0xccffffff);
+        }
+    }
+    private void scene(GuiGraphics g,int mx,int my) {
+        Brass.chart(g,l,t,r-l,b-t);
+        g.flush();g.enableScissor(l,t,r,b);
+        var pose=g.pose();pose.pushPose();
+        pose.translate((l+r)*.5+panX,(t+b)*.5+panY,165);
+        camera.update(Util.getMillis());
+        camera.apply(pose,bounds,cut,null,r-l,b-t,zoom);
+        // Compress depth only. Very close zoom must not clip the bow or cover controls.
+        var matrix=pose.last().pose();
+        matrix.m02(matrix.m02()*.12f).m12(matrix.m12()*.12f).m22(matrix.m22()*.12f).m32(165+(matrix.m32()-165)*.12f);
+        frame=new Matrix4f(matrix);
+        Lighting.setupFor3DItems();
+        var renderer=minecraft.getBlockRenderer();
+        for(var e:draft.model.entrySet()){
+            var pos=e.getKey();if(pos.getY()>cut)continue;
+            pose.pushPose();pose.translate(pos.getX(),pos.getY(),pos.getZ());
+            renderer.renderSingleBlock(e.getValue(),pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
+            pose.popPose();
+        }
+        g.flush();pose.popPose();
+        pose.pushPose();pose.translate(0,0,384);
+        for(var e:draft.changes().entrySet()){
+            var pos=e.getKey();if(pos.getY()>cut)continue;
+            var dot=frame.transformPosition(pos.getX()+.5f,pos.getY()+.7f,pos.getZ()+.5f,new Vector3f());
+            int a=Math.round(dot.x),z=Math.round(dot.y);
+            g.fill(a-2,z-2,a+2,z+2,INK);
+            g.fill(a-1,z-1,a+1,z+1,e.getValue()==Loft.EMPTY?ALERT:FOAM);
+        }
+        if(corner!=null)DockView.mark(g,frame,corner,GOLD);
+        var hit=review?null:pick(mx,my);
+        if(hit!=null){
+            var at=hit.at();
+            var side=hit.side();
+            trace(g,hit);
+            String name=draft.model.get(at).getBlock().getName().getString();
+            hover=switch(tool){
+                case 0 -> "添建  "+swatches[material].getHoverName().getString()+"  ·  "+at.relative(side).toShortString();
+                case 1 -> name+"  →  "+swatches[material].getHoverName().getString();
+                case 4 -> corner==null?"框选起点  ·  "+at.toShortString():"复制到此  ·  "+at.toShortString();
+                default -> TOOLS[tool]+"  ·  "+name+"    "+at.toShortString();
+            };
+        }
+        g.flush();pose.popPose();g.disableScissor();
+    }
+    private void text(GuiGraphics g,String s,int x,int y,int limit,int color){
+        g.drawString(font,fit(font,s,limit),x,y,color,false);
+    }
+    private void sheet(GuiGraphics g){
+        int sw=sheetWidth(),sh=sheetHeight(),a=(width-sw)/2,z=(height-sh)/2;
+        g.fill(0,0,width,height,0xba050d13);Brass.base(g,a,z,sw,sh);
+        text(g,"用料单   /   "+draft.changes().size()+" 格",a+30,z+10,sw-46,GOLD);
+        Brass.patch(g,a+9,z+29,sw-18,sh-79,0,320,192,96);
+        int count=0;
+        for(int n:bill)if(n!=0)count++;
+        int row=0,columns=count<=12?1:2,span=(sw-26)/columns;
+        int stride=Math.min(20,(sh-87)/Math.max(1,Math.min(count,12)));
+        for(int i=0;i<bill.length;i++)if(bill[i]!=0){
+            int left=a+14+span*(row/12),top=z+35+stride*(row%12);
+            int color=bill[i]>0?Brass.BROWN:0xff155555;
+            String amount="× "+Math.abs(bill[i]);
+            int label=left;
+            if(stride>=18){
+                g.renderItem(swatches[i],left,top-4);
+                label+=20;
+                g.fill(left,top+12,left+span-4,top+13,0x50442720);
+            }
+            text(g,(bill[i]>0?"用  ":"还  ")+swatches[i].getHoverName().getString(),
+                label,top,span-12-font.width(amount)-(label-left),color);
+            g.drawString(font,amount,left+span-6-font.width(amount),top,color,false);
+            row++;
+        }
+        if(row==0)text(g,"复用拆下的材料，无需补料",a+14,z+38,sw-32,Brass.BROWN);
+        String note=quote==null?"创造模式  ·  不消耗材料":quote.fault()!=null?quote.fault():"背包材料齐全  ·  余料放回背包";
+        text(g,note,a+11,z+sh-43,sw-22,quote!=null&&quote.fault()!=null?ALERT:FOAM);
+    }
+    public void render(GuiGraphics g,int mx,int my,float dt) {
+        hover=null;
+        g.fill(0,0,width,height,0xb0081116);
+        Brass.base(g,x,y,w,h);
+        text(g,"造船台",x+30,y+10,40,IVORY);
+        text(g,(aboard?"驻泊":"船坞")+"  /  "+draft.model.size()+" 格",x+71,y+10,w-234,GOLD);
+        scene(g,mx,my);
+        if(!review){
+            int amount=draft.changes().size();
+            if(amount>0){
+                g.pose().pushPose();g.pose().translate(0,0,390);
+                g.drawString(font,"已改 "+amount+" 格",l+6,b-14,GOLD,true);
+                g.pose().popPose();
+            }
+            if(up.isMouseOver(mx,my)||down.isMouseOver(mx,my))hover="逐层查看  ·  Shift + 滚轮";
+        }
+        text(g,"层",r+11,t+20,15,MUTED);
+        text(g,""+(cut+1),r+10,t+31,17,GOLD);
+        if(!review){
+            for(int i=0;i<tools.length;i++){
+                if(tools[i].isMouseOver(mx,my))hover=TOOLS[i]+(i==4?"  ·  依次点两个对角，第一点为粘贴锚点":"");
+            }
+            if(inside(mx,my)&&hover==null&&corner==null&&problem==null&&tool<2)
+                hover="右拖旋转  ·  滚轮缩放  ·  Shift 拖动平移";
+            if(mirror.isMouseOver(mx,my))hover="沿龙骨左右镜像  ·  同时修改两舷";
+            if(undo.isMouseOver(mx,my))hover="撤销  Ctrl + Z";
+            if(redo.isMouseOver(mx,my))hover="重做  Ctrl + Y";
+        }
+        int over=swatch(mx,my);
+        for(int j=0;j<8;j++){
+            int i=material/8*8+j,a=paletteX+slot*j;
+            g.fill(a,paletteY,a+slot-2,paletteY+slot-2,0xff102023);
+            Brass.border(g,a,paletteY,slot-2,slot-2,material==i?GOLD:i==over?FOAM:EDGE);
+            g.renderItem(swatches[i],a+(slot-18)/2,paletteY+(slot-18)/2);
+            if(i==over)hover=swatches[i].getHoverName().getString();
+        }
+        String hint=hover!=null?hover:corner!=null?"点另一角复制  ·  Esc 取消":problem!=null?problem:
+            TOOLS[tool]+"  "+(tool<2?swatches[material].getHoverName().getString():tool==5?clip.size()+" 格":"")+
+            "    右拖旋转  ·  滚轮缩放  ·  Shift 拖动平移";
+        boolean alert=until>Util.getMillis();
+        text(g,alert?message:hint,x+11,y+h-21,w-96,alert||problem!=null?ALERT:FOAM);
+        if(review){
+            g.flush();g.pose().pushPose();g.pose().translate(0,0,450);
+            sheet(g);super.render(g,mx,my,dt);g.flush();g.pose().popPose();
+        }else super.render(g,mx,my,dt);
+    }
+}

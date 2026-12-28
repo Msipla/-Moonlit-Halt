@@ -129,11 +129,12 @@ public final class Cockpit implements ClientModInitializer {
             boolean marked=buf.readBoolean();
             boolean surveyed=marked && buf.isReadable();
             Room.Fault fault = surveyed && buf.readBoolean() ? Room.Fault.read(buf) : null;
-            if (buf.isReadable() && buf.readableBytes()!=Assembly.Revision.BYTES) return;
-            var revision=buf.isReadable() ? Assembly.Revision.read(buf) : null;
+            if (buf.isReadable() && buf.readableBytes()!=8 && buf.readableBytes()!=Assembly.Revision.BYTES) return;
+            var revision=buf.readableBytes()==Assembly.Revision.BYTES ? Assembly.Revision.read(buf) : null;
+            Long ticket=revision!=null?Long.valueOf(revision.ticket()):buf.isReadable()?Long.valueOf(buf.readLong()):null;
             var bounds=org.valkyrienskies.mod.common.assembly.ShipAssembler.findMinAndMax(blocks.keySet());
             var shape=new Hull.Blueprint(blocks,bounds.getFirst(),bounds.getSecond());
-            client.execute(()->{if(client.player!=null)client.setScreen(new Shipyard(shape, power, marked, surveyed, fault, revision));});
+            client.execute(()->{if(client.player!=null)client.setScreen(new Shipyard(shape, power, marked, surveyed, fault, revision).desk(ticket));});
         });
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.STATUS,(client,handler,buf,sender)->{
             int m=buf.readByte(), g=buf.readByte();

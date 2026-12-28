@@ -26,6 +26,7 @@ public final class Wayfarer implements ModInitializer {
     static final SoundEvent ENGINE=SoundEvent.createVariableRangeEvent(id("engine"));
     static final SoundEvent CLUTCH=SoundEvent.createVariableRangeEvent(id("clutch"));
     static final SoundEvent BRAKE=SoundEvent.createVariableRangeEvent(id("brake"));
+    static final ResourceLocation BUILD=id("loft_build");
     static final ResourceLocation NAV=id("nav"), REFIT=id("refit");
     static final ResourceLocation CONTROL = id("control"), STATUS = id("status");
     static ResourceLocation id(String path) { return new ResourceLocation("wayfarer", path); }
@@ -94,6 +95,13 @@ public final class Wayfarer implements ModInitializer {
                 Drive d=Drive.aboard(player);
                 if(d!=null && d.getBlockPos().equals(keel))d.wings.save(d,player,ticket,plan);
             });
+        });
+        ServerPlayNetworking.registerGlobalReceiver(BUILD,(server,player,handler,buf,sender)->{
+            if(buf.readableBytes()<14||buf.readableBytes()>10+Loft.LIMIT*4)return;
+            boolean aboard=buf.readBoolean();
+            long ticket=buf.readLong();
+            var changes=Loft.read(buf);
+            if(changes!=null)server.execute(()->Assembly.construct(player,aboard,ticket,changes));
         });
         ServerPlayNetworking.registerGlobalReceiver(REFIT,(server,player,handler,buf,sender)->{
             if(buf.readableBytes()!=16)return;

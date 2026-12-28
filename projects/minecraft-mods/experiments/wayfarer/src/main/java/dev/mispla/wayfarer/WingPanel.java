@@ -38,6 +38,15 @@ final class WingPanel extends HorizontalDirectionalBlock {
         };
     }
 
+    // A brush copies a finish, not a block. No placing, breaking or issuing items.
+    @Override public InteractionResult use(BlockState state,Level w,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
+        if(hand!=InteractionHand.MAIN_HAND||!player.getMainHandItem().is(Items.BRUSH))return InteractionResult.PASS;
+        if(player instanceof ServerPlayer p){
+            var d=Drive.aboard(p);
+            if(d!=null)d.wings.sample(d,p,pos);
+        }
+        return InteractionResult.sidedSuccess(w.isClientSide);
+    }
     static final class Spindle extends HorizontalDirectionalBlock {
         Spindle() {
             super(Properties.of().strength(3).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK));

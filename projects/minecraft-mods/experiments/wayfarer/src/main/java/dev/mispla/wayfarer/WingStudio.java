@@ -39,7 +39,7 @@ final class WingStudio extends Screen {
     private Key back,again,paste,play,save;
     private int x,y,w,h,cell,split,extra,brush=1,sample;
     private boolean painting,scrubbing,orbit;
-    private int lastX=-1,lastY;
+    private int lastX=-1,lastY,fold;
     private float progress=1,zoom=1;
     private long playing=-1;
 
@@ -52,7 +52,11 @@ final class WingStudio extends Screen {
 
     public boolean isPauseScreen(){return false;}
     private Key button(int at,int top,int width,String text,Runnable action){
-        return addRenderableWidget(new Key(at,top,width,16,text,action));
+        var key=new Brass.Key(at,top,width,16,text,action);
+        key.icon=switch(text){
+            case "撤销"->5;case "重做"->6;case "镜像"->7;case "复制"->8;case "粘贴"->9;default->-1;
+        };
+        return addRenderableWidget(key);
     }
     private void set(WingPlan next) {
         plan=next;layout=plan.layout();
@@ -108,11 +112,11 @@ final class WingStudio extends Screen {
         extra=7*(cell-15);h=228+extra;w=308+Math.max(0,Math.min(236,width-320));
         x=(width-w)/2;y=(height-h)/2;split=x+138+extra;
         int end=x+w-9;
-        back=button(end-185,y+6,35,"撤销",()->history(undo,redo));
-        again=button(end-148,y+6,35,"重做",()->history(redo,undo));
-        button(end-111,y+6,35,"镜像",()->change(plan.mirrored()));
-        button(end-74,y+6,35,"复制",()->{clipboard=plan;paste.active=true;});
-        paste=button(end-37,y+6,37,"粘贴",()->{if(clipboard!=null)change(clipboard);});
+        back=button(end-122,y+5,22,"撤销",()->history(undo,redo));
+        again=button(end-98,y+5,22,"重做",()->history(redo,undo));
+        button(end-74,y+5,22,"镜像",()->change(plan.mirrored()));
+        button(end-50,y+5,22,"复制",()->{clipboard=plan;paste.active=true;});
+        paste=button(end-26,y+5,22,"粘贴",()->{if(clipboard!=null)change(clipboard);});
         int line=y+extra;
         for(int j=0;j<6;j++){
             int slot=(j+1)%6,span=(120+extra)/6;
@@ -186,6 +190,11 @@ final class WingStudio extends Screen {
     }
     private boolean inView(double mx,double my){return mx>=split&&mx<x+w-9&&my>=y+27&&my<y+113+extra;}
     public boolean mouseClicked(double mx,double my,int b){
+        if(b==0&&mx>=x+6&&mx<x+23&&my>=y+27&&my<y+29+7*cell){
+            double row=7-(my-y-28)/cell;
+            fold=row>plan.deck()+plan.rise()/2.0?2:1;
+            return true;
+        }
         if((b==0||b==1)&&grid(mx,my)){painting=false;lastX=-1;paint(mx,my,b);return true;}
         if(b==0&&mx>=split+42&&mx<=x+w-9&&my>=y+116+extra&&my<y+132+extra){
             scrubbing=true;seek(mx);return true;
@@ -198,13 +207,25 @@ final class WingStudio extends Screen {
         return super.mouseClicked(mx,my,b);
     }
     public boolean mouseDragged(double mx,double my,int b,double dx,double dy) {
+        if(fold!=0){
+            int n=7-(int)Math.round((my-y-28)/cell);
+            int edge=plan.deck()+plan.rise();
+            int first=fold==1?Mth.clamp(n,1,edge):plan.deck();
+            int second=fold==2?Mth.clamp(n,first,7):edge;
+            var next=new WingPlan(plan.tiles(),first,second-first,plan.turns(),plan.pace());
+            if(!next.equals(plan)){
+                if(!painting)remember();
+                painting=true;set(next);
+            }
+            return true;
+        }
         if(scrubbing){seek(mx);return true;}
         if(orbit){view.drag(dx,dy);return true;}
         if((b==0||b==1)&&grid(mx,my)&&lastX>=0){paint(mx,my,b);return true;}
         return super.mouseDragged(mx,my,b,dx,dy);
     }
     public boolean mouseReleased(double mx,double my,int b){
-        painting=scrubbing=orbit=false;lastX=-1;
+        fold=0;painting=scrubbing=orbit=false;lastX=-1;
         return super.mouseReleased(mx,my,b);
     }
     public boolean mouseScrolled(double mx,double my,double delta) {
@@ -213,8 +234,8 @@ final class WingStudio extends Screen {
     }
     private void scene(GuiGraphics g,int line,long now) {
         int width=x+w-9-split,height=line+113-y-27;
-        g.fillGradient(split,y+27,split+width,line+113,0xff08161c,0xff204145);
-        for(int i=split+6;i<split+width;i+=14)for(int j=y+32;j<line+113;j+=14)g.fill(i,j,i+1,j+1,0xff2b474c);
+        Brass.chart(g,split,y+27,width,height);
+
         g.flush();g.enableScissor(split,y+27,x+w-9,line+113);
         var pose=g.pose();pose.pushPose();
         pose.translate(split+width*.5,y+27+height*.5,160);
@@ -238,11 +259,10 @@ final class WingStudio extends Screen {
         refresh();
         int end=x+w-9,line=y+extra;
         g.fill(0,0,width,height,0x99061118);
-        g.fill(x+2,y+3,x+w+3,y+h+3,0x60000000);
-        g.fill(x,y,x+w,y+h,EDGE);g.fillGradient(x+1,y+1,x+w-1,y+h-1,SLATE,INK);
-        g.fill(x+1,y,x+63,y+1,BRASS);
-        g.drawString(font,"折翼工坊",x+10,y+10,IVORY,false);
-        g.drawString(font,layout.size()+" / 49",x+60,y+10,FOAM,false);
+        Brass.base(g,x,y,w,h);
+        g.drawString(font,"折翼工坊",x+30,y+10,IVORY,false);
+        g.drawString(font,layout.size()+" / 49",x+82,y+10,GOLD,false);
+        Brass.patch(g,x+22,y+27,7*cell+1,7*cell+1,192,320,150,95);
         for(int j=0;j<7;j++){
             int at=y+28+(6-j)*cell,stage=plan.stage(j);
             g.drawString(font,Integer.toString(j+1),x+9,at+(cell-8)/2,GROUP[stage],false);
@@ -250,19 +270,20 @@ final class WingStudio extends Screen {
             for(int i=0;i<7;i++){
                 int l=x+23+cell*i,n=plan.at(i,j),r=l+cell-1,b=at+cell-1;
                 boolean over=mx>=l&&mx<=r&&my>=at&&my<=b;
-                g.fill(l,at,r,b,over?IVORY:EDGE);
-                g.fill(l+1,at+1,r-1,b-1,COLOR[n]);
-                if(n==3){
-                    g.fill(l+3,at+3,r-3,b-3,0xff275364);
-                    g.fill(l+cell/2-1,at+3,l+cell/2,b-3,COLOR[n]);
-                }else if(n==5 || n==4){
-                    g.fill(l+3,at+3,r-3,b-3,n==5?0xffe6943b:INK);
-                    g.fill(l+5,at+5,r-5,b-5,n==5?IVORY:GOLD);
-                }else if(n>0)g.fill(l+2,at+cell/2,r-2,at+cell/2+1,0x60301808);
+                if(n==0)g.fill(l,at,r,b,0xff11272e);
+                else Brass.tile(g,l,at,cell-1,cell-1,n);
+                if(over)Brass.border(g,l,at,cell-1,cell-1,IVORY);
                 if(j==0&&i==3)g.fill(l+1,b-2,r-1,b+1,n==0?ALERT:GOLD);
             }
         }
-        g.drawString(font,"从下往上画 · 右键擦除",x+10,line+162,MUTED,false);
+        for(int i=1;i<3;i++){
+            int at=y+28+cell*(7-plan.start(i));
+            if(plan.start(i)>=7)continue;
+            g.fill(x+15,at-2,x+22,at+2,GROUP[i]);
+            for(int j=x+23;j<x+21+7*cell;j+=6)g.fill(j,at-1,j+3,at,GROUP[i]);
+        }
+        String guide=fold!=0||mx>=x+6&&mx<x+23&&my>=y+27&&my<=line+134?"拖动色带移动折线":"从下往上画 · 右键擦除";
+        g.drawString(font,guide,x+10,line+162,MUTED,false);
         scene(g,line,now);
         int rail=split+44,tip=end-3,playhead=rail+Math.round(progress*(tip-rail));
         g.fill(rail,line+123,tip,line+126,EDGE);
@@ -290,5 +311,7 @@ final class WingStudio extends Screen {
         if(obstruction!=null)info="受阻  "+Parlor.location(obstruction.getX(),-obstruction.getZ())+"  第 "+(obstruction.getY()+1)+" 层";
         g.drawString(font,fit(font,info,end-120-x),x+9,line+209,save.active&&obstruction==null?FOAM:ALERT,false);
         super.render(g,mx,my,dt);
+        for(var widget:children())if(widget instanceof Brass.Key key&&key.icon>=0&&key.isHovered())
+            g.renderTooltip(font,key.getMessage(),mx,my);
     }
 }

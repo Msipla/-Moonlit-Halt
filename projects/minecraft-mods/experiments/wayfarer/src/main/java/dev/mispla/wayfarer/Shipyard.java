@@ -40,6 +40,12 @@ final class Shipyard extends Screen {
         this.surveyed=surveyed;
         this.fault=fault;
     }
+    private LoftDesk editor;
+    Screen desk(Long ticket) {
+        if(ticket==null)return this;
+        editor=new LoftDesk(this,preview,revision!=null,ticket);
+        return editor;
+    }
     private void confirm() {
         if (revision==null) Cockpit.send(40);
         else {
@@ -68,7 +74,7 @@ final class Shipyard extends Screen {
     }
     private int settings(){return type+3*color+9*fit;}
     private Instruments.Key option(int x,int y,int size,String text,Runnable action) {
-        return addRenderableWidget(new Instruments.Key(x,y,size,19,text,action));
+        return addRenderableWidget(new Brass.Key(x,y,size,19,text,action));
     }
     // A local fit test. Terrain, people and other vessels are checked again at deployment.
     private String partName() {
@@ -207,7 +213,8 @@ final class Shipyard extends Screen {
                     }).accent=Instruments.FOAM;
                 } else option(row, top + 149, 112, "还原视角", this::resetView);
             }
-            option(row,top+h-53,112,"取消",this::onClose);
+            if(editor!=null)option(row,top+h-53,112,"回到蓝图",()->minecraft.setScreen(editor));
+            else option(row,top+h-53,112,"取消",this::onClose);
             String action=revision==null?"确认装配":fault!=null?"需先修补":!marked&&revision.hadRoom()?"改为开放甲板":"确认整备";
             var apply=option(row,top+h-29,112,action,this::confirm);
             apply.active=revision==null || fault==null;
@@ -239,12 +246,10 @@ final class Shipyard extends Screen {
         long now=Util.getMillis();
         g.fill(0,0,width,height,0x90061118);
         int bottom=top+h;
-        g.fillGradient(left,top,split,bottom,Instruments.INK,0xff2b494b);
-        g.fill(split,top,left+w,bottom,Instruments.SLATE);
-        g.fill(left,top,left+w,top+1,Instruments.BRASS);
-        for(int x=left+14;x<split;x+=20)for(int y=top+38;y<bottom-34;y+=20)g.fill(x,y,x+1,y+1,0x406fc1c2);
-        g.drawString(font,"远 行 屋    /    船 坞",left+13,top+13,0xffb9fff1);
-        g.drawString(font,revision!=null?"自造船   /   整备":motors>0?"自造船   /   预览":"0"+(type+1)+"   "+Design.from(type).title,split+11,top+14,0xffffd794);
+        Brass.base(g,left,top,w,h);
+        Brass.chart(g,left+7,viewTop(),split-left-8,bottom-36-viewTop());
+        g.drawString(font,"远行屋    /    船坞",left+30,top+10,Instruments.IVORY,false);
+        g.drawString(font,revision!=null?"自造船   /   整备":motors>0?"自造船   /   预览":"0"+(type+1)+"   "+Design.from(type).title,split+11,top+10,0xffffd794);
         float roomTravel=net.minecraft.util.Mth.clamp((now-started-300)/(Parlor.TICKS*50f),0,1);
         String guide = inspectMode==TRIAL ?
             parlor ? obstruction!=null?"橙框标出受阻位置":interior?"合成  /  制图  /  储物":

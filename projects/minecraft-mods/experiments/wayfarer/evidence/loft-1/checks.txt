@@ -1,0 +1,97 @@
+Wayfarer 0.6.0-loft.1 / 2026-12-28  |  selected log lines, client-side test harness
+Linux x64 / JDK 17.0.19 / Minecraft 1.20.1 / Fabric Loader 0.17.2 / API 0.92.6 / Valkyrien Skies 2.4.11
+GLFW null platform + OSMesa. Temporary offline single-player flat world. Test harness not distributed.
+SHA-256 of the test JAR    f4b6b1cbc56eedbcbc813eac894f463e991e14a9b1faae8749692bad96979fbd
+
+Development classpath (JDK 17, remapped dependencies)
+Passed 3024 simulated routes and focused manoeuvres
+Refit checks passed: bound controls, save interruptions, all tread directions
+Loft checks passed: six faces, cut plane, group undo, material balance, protected slots, wire limits
+Balcony checks passed: clearance, save interruptions, hinges and landings on four sides
+Parlor checks passed on four sides, all half-ticks, doorway and interrupted saves
+Wing checks passed: 52 full layouts, three cutouts, clearance, four bearings, editing and NBT
+Chart test passed in 11 batches, 169 chunk lookups
+Passage checks passed: bow, stern, turn, unloaded, four stops, cold return
+Voyage checks passed on Minecraft 1.20.1
+
+Integrated client and server, new level
+LOFT/ creating flat level
+LOFT/ placed hull including ordinary glass and barrel
+LOFT/ panel dev.mispla.wayfarer.LoftDesk@44720558
+LOFT/ blocks 67
+LOFT/ button 换材 true
+LOFT/ Click glass 164/123 class_2338{x=-2, y=2, z=-1} side west
+LOFT/ 已将截图保存为loft.png
+LOFT/ delta: {class_2338{x=-2, y=2, z=-1}=Block{minecraft:light_blue_stained_glass}}
+LOFT/ button 核对用料 true
+LOFT/ 已将截图保存为paint.png
+LOFT/ button 确认施工 true
+[12:52:21] [Render thread/INFO]: [System] [CHAT] 改造完成  ·  1 格  ·  已重新测绘
+LOFT/ 已将截图保存为review.png
+LOFT/ reopened Block{minecraft:light_blue_stained_glass}
+LOFT/ current dev.mispla.wayfarer.LoftDesk@33027549
+LOFT/ returned clear 1
+LOFT/ actual Block{minecraft:light_blue_stained_glass} glass 5 light_blue_stained_glass
+LOFT/ 已将截图保存为after.png
+[12:52:24] [Render thread/INFO]: [System] [CHAT] 自造船装配完成 · 登船后右击控制台或龙骨，船头朝北
+LOFT/ post-assembly keel site Block{minecraft:air}
+LOFT/ aboard dev.mispla.wayfarer.Drive@2398c3fd
+LOFT/ real ItemStack.useOn CONSUME world Block{minecraft:cyan_stained_glass}
+LOFT/ 已将截图保存为deck.png
+LOFT/ refit? dev.mispla.wayfarer.LoftDesk@4f01a62f
+LOFT/ read physical Block{minecraft:cyan_stained_glass}
+LOFT/ button 换材 true
+LOFT/ Click glass 179/132 class_2338{x=-2, y=2, z=0} side west
+LOFT/ 已将截图保存为refit.png
+LOFT/ button 核对用料 true
+LOFT/ button 确认施工 true
+[12:52:32] [Render thread/INFO]: [System] [CHAT] 改造完成  ·  1 格  ·  已重新测绘
+LOFT/ refit state Block{minecraft:light_blue_stained_glass}
+LOFT/ starting conflict test
+LOFT/ button 换材 true
+LOFT/ Click glass 194/144 class_2338{x=-2, y=2, z=1} side west
+LOFT/ button 核对用料 true
+LOFT/ button 确认施工 true
+[12:52:36] [Render thread/INFO]: [System] [CHAT] 船体已变化，未施工，请重读蓝图
+LOFT/ after concurrent change Block{minecraft:bricks} inventory 5
+LOFT/ barrel after 27 diamond
+LOFT/ start deploy 6
+LOFT/ 已将截图保存为deployed.png
+LOFT/ deployed 5 panel Block{wayfarer:wing}[bend=0,facing=east,ink=1]
+LOFT/ brushed: state Block{wayfarer:wing}[bend=0,facing=east,ink=5] ink 5 offhand 1 sea_lantern
+LOFT/ stowed 0
+LOFT/ server wing editor dev.mispla.wayfarer.WingStudio@43ba47be
+LOFT/ 已将截图保存为wing.png
+LOFT/ button 写入枢轴 true
+LOFT/ wing readback: ink 5 rise 3
+LOFT/ sample 761
+LOFT/ 已将截图保存为tide.png
+LOFT/ button 换材 true
+LOFT/ button 左右镜像 true
+LOFT/ sample mirror staged 2
+LOFT/ button 撤销 true
+LOFT/ sample after undo 0
+LOFT/ button 重做 true
+LOFT/ sample after redo 2
+LOFT/ button 撤销 true
+LOFT/ button 左右镜像 true
+LOFT/ button 添建 true
+LOFT/ sample add 1
+LOFT/ button 撤销 true
+LOFT/ button 框选 true
+LOFT/ sample paste 1
+LOFT/ button 撤销 true
+LOFT/ button 拆除 true
+LOFT/ sample remove 1
+LOFT/ button 撤销 true
+LOFT/ button 添建 true
+LOFT/ 已将截图保存为compact.png
+LOFT/ button 船况与装配 true
+LOFT/ 已将截图保存为yard.png
+LOFT/ before full reload class_2338{x=-28669952, y=126, z=12290047}
+
+Cold JVM, copy of the same disposable level
+LOFT/ loading disposable test world
+LOFT/ reloaded drive dev.mispla.wayfarer.Drive@4c60081a
+LOFT/ cold read: brushed 5 rise 3 window Block{minecraft:light_blue_stained_glass} physical Block{minecraft:cyan_stained_glass} stored 27 diamond
+LOFT/ 已将截图保存为reload.png

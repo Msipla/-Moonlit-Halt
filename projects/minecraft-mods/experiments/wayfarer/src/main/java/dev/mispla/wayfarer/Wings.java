@@ -215,6 +215,34 @@ final class Wings {
         return ok;
     }
 
+    void sample(Drive d,ServerPlayer p,BlockPos pos) {
+        var w=p.serverLevel();
+        var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,d.getBlockPos());
+        if(ship==null||!near(p,ship,pos)||moving()||!d.ownedBy(p)||!p.mayBuild()||
+            !w.hasChunkAt(pos)||VSGameUtilsKt.getLoadedShipManagingPos(w,pos)!=ship)return;
+        var item=p.getOffhandItem();
+        int ink=0;
+        for(int i=0;i<Loft.STOCK.size();i++)if(item.is(Loft.STOCK.get(i).asItem())){
+            ink=i<8?1:i<13?3:i<16?5:i>=22?2:4;break;
+        }
+        if(ink==0){d.say(p,"副手拿木板、切制铜块、玻璃、砖石或灯作样本");return;}
+        for(var mount:open.values()){
+            var root=d.getBlockPos().offset(mount.root);
+            if(!here(d,p,ship,root,mount.face))continue;
+            for(var tile:mount.plan.layout()){
+                if(!tile.pos(root,mount.face).equals(pos))continue;
+                var expected=WingPanel.state(tile,mount.face);
+                if(w.getBlockState(pos)!=expected||tile.ink()==ink)return;
+                var next=mount.plan.paint(tile.x()+WingPlan.MID,tile.row(),ink);
+                if(!w.setBlock(pos,expected.setValue(WingPanel.INK,ink),net.minecraft.world.level.block.Block.UPDATE_CLIENTS))return;
+                designs.put(mount.root,next);
+                open.put(mount.root,new Mount(mount.root,mount.face,next));
+                d.setChanged();
+                d.say(p,"折翼图已同步  ·  第 "+(tile.row()+1)+" 排");
+                return;
+            }
+        }
+    }
     void stowLast(Drive d,ServerPlayer p,LoadedServerShip ship) {
         Mount last=null;
         for(var m:open.values())last=m;

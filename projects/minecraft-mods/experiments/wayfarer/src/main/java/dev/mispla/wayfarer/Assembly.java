@@ -18,7 +18,7 @@ import static dev.mispla.wayfarer.Wayfarer.*;
 final class Assembly {
     static final int LIMIT=2048;
     record Plan(BlockPos origin, Map<BlockPos,BlockState> blocks, List<BlockPos> motors, Room room) {}
-    private record Pending(String dimension,long until,Plan plan) {}
+    private record Pending(String dimension,long until,long ticket,Plan plan) {}
     private static final Map<ServerPlayer,Pending> previews=new WeakHashMap<>();
     private static void note(ServerPlayer p,String s) {p.displayClientMessage(Component.literal(s),false);}
     private static void require(boolean ok,String reason) {
@@ -148,7 +148,7 @@ final class Assembly {
             long ticket=w.random.nextLong();
             var buf=preview(player,plan);
             new Revision(plan.origin,ticket,drive.motors.size(),drive.room.valid()).write(buf);
-            orders.put(player,new WorkOrder(new java.lang.ref.WeakReference<>(drive),w.getGameTime()+1200,ticket,plan));
+            orders.put(player,new WorkOrder(new java.lang.ref.WeakReference<>(drive),w.getGameTime()+12000,ticket,plan));
             ServerPlayNetworking.send(player,PREVIEW,buf);
         } catch (IllegalArgumentException ex) {drive.say(player,ex.getMessage());}
     }
@@ -177,9 +177,37 @@ final class Assembly {
         try {
             var plan=scan(p,base);
             var buf=preview(p,plan);
-            previews.put(p,new Pending(p.level().dimension().location().toString(),p.level().getGameTime()+1200,plan));
+            long ticket=p.serverLevel().random.nextLong();
+            buf.writeLong(ticket);
+            previews.put(p,new Pending(p.level().dimension().location().toString(),p.level().getGameTime()+12000,ticket,plan));
             ServerPlayNetworking.send(p,PREVIEW,buf);
         } catch(IllegalArgumentException ex) {note(p,ex.getMessage());}
+    }
+
+    static void construct(ServerPlayer p,boolean aboard,long ticket,Map<BlockPos,BlockState> changes){
+        var w=p.serverLevel();
+        try {
+            if(aboard){
+                var order=orders.get(p);
+                if(order==null||ticket!=order.ticket)return;
+                orders.remove(p);
+                var d=order.drive.get();
+                require(d!=null && d.getLevel()==w && order.expires>=w.getGameTime(),"整备已过期，请重新打开");
+                require(order.plan.equals(current(p,d)),"船体已变化，未施工，请重读蓝图");
+                Shipwright.build(p,order.plan,changes,true);
+                refit(p,d);
+            } else {
+                var pending=previews.get(p);
+                if(pending==null||ticket!=pending.ticket)return;
+                previews.remove(p);
+                require(pending.dimension.equals(w.dimension().location().toString()) && pending.until>=w.getGameTime(),
+                    "预览已过期，请重新打开");
+                require(pending.plan.equals(scan(p,pending.plan.origin)),"船体已变化，未施工，请重读蓝图");
+                Shipwright.build(p,pending.plan,changes,false);
+                inspect(p,pending.plan.origin);
+            }
+            note(p,"改造完成  ·  "+changes.size()+" 格  ·  已重新测绘");
+        }catch(IllegalArgumentException e){note(p,e.getMessage());}
     }
 
     static void confirm(ServerPlayer p) {
