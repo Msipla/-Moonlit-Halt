@@ -14,8 +14,10 @@ import org.joml.Vector3d;
 import org.valkyrienskies.mod.common.VSGameUtilsKt;
 
 final class Machinery extends AbstractTickableSoundInstance {
-    private static Machinery engine;
-    private static boolean engaged;
+    private static final Channel driveSound=new Channel(), contactSound=new Channel();
+    private static BlockPos vessel;
+    private final boolean contact;
+    private static boolean engaged,hover;
     private static int shiftStage;
 
     /** One continuous loop for the occupant. A mid-stroke brake reverses the
@@ -42,20 +44,35 @@ final class Machinery extends AbstractTickableSoundInstance {
             pitch=Mth.lerp(.33f,pitch,(motion.returning()?.58f:.68f)+effort*.48f);
         }
     }
-    private static int lastMode=-1, retry;
-    // A muted or unavailable mixer never accepts the loop. Avoid submitting it every tick.
-    static boolean startLoop(boolean running, boolean audible, boolean playing) {
-        if (!running || !audible || playing) {
-            retry = 0;
-            return false;
+    private static int lastMode=-1;
+    private static final class Channel {
+        private Machinery loop;
+        private int retry;
+        void clear(){
+            if(loop!=null)loop.stop();
+            loop=null;
+            retry=0;
         }
-        if (retry > 0) { retry--; return false; }
-        retry = 39;
-        return true;
+        void follow(Minecraft mc,boolean audible,boolean contact){
+            if(!audible){clear();return;}
+            if(!Cockpit.running && !(contact&&hover)){retry=0;return;} // tick() lets the tail decay.
+            var sounds=mc.getSoundManager();
+            if(loop!=null&&!loop.isStopped()&&sounds.isActive(loop)){retry=0;return;}
+            if(retry>0){retry--;return;}
+            retry=39;
+            if(loop!=null)loop.stop();
+            loop=new Machinery(contact);
+            sounds.play(loop);
+        }
     }
-
-    private Machinery(){
-        super(Wayfarer.ENGINE,SoundSource.BLOCKS,RandomSource.create());
+    private Machinery(boolean contact){
+        super(!contact?Wayfarer.ENGINE:switch(Hull.Mode.values()[Cockpit.mode]){
+            case LAND -> Wayfarer.ROLL;
+            case SEA -> Wayfarer.WASH;
+            case AIR -> Wayfarer.DOWNWASH;
+            case DIVE -> Wayfarer.BUBBLES;
+        },SoundSource.BLOCKS,RandomSource.create());
+        this.contact=contact;
         looping=true;
         relative=true;
         attenuation=Attenuation.NONE;
@@ -63,34 +80,44 @@ final class Machinery extends AbstractTickableSoundInstance {
     }
     public void tick(){
         if(Cockpit.ticks<=0){stop();return;}
-        float speed = Math.min(1, Cockpit.speed / Hull.Mode.values()[Cockpit.mode].speed);
-        float throttle = Math.abs(Cockpit.gear) * .25f;
-        float load = Mth.clamp(throttle - speed, 0, 1);
-        float gain = Cockpit.running ? .10f + .23f * speed + .12f * load : 0;
-        // The engine picks up under load before the hull gains speed.
-        float cabin = Cockpit.mode == 3 ? .57f : Cockpit.sealed ? .76f : 1;
-        volume = Mth.lerp(.13f, volume, gain * cabin);
-        pitch = Mth.lerp(.10f, pitch, .69f + .51f * speed + .19f * load
-            + (Cockpit.mode == 2 ? .10f : Cockpit.mode == 3 ? -.06f : 0));
-        if (!Cockpit.running && volume < .008f) stop();
+        var log=Cockpit.log;
+        var form=Hull.Mode.values()[Cockpit.mode];
+        float air=form==Hull.Mode.DIVE?.68f:Cockpit.sealed?.84f:1;
+        float flow=log.flow(),work=log.effort();
+        float gain,frequency;
+        if(contact){
+            // Tyre, wake and water noise follow travel. Blade beat also
+            // follows lift when the flight controls command a vertical climb.
+            gain=switch(form){
+                case LAND -> .29f*flow;
+                case SEA -> .34f*flow;
+                case AIR -> .07f+.17f*work+.1f*flow;
+                case DIVE -> .28f*flow+.11f*work;
+            };
+            frequency=form==Hull.Mode.AIR?.7f+.5f*work:.64f+.62f*flow;
+        }else{
+            gain=.074f+.13f*work+.053f*flow;
+            frequency=.65f+.035f*log.rpm()+(form==Hull.Mode.AIR?.12f:form==Hull.Mode.DIVE?-.07f:0);
+        }
+        float target=Cockpit.running?Math.max(.002f,gain*air):contact&&hover?.033f:0;
+        volume=Mth.lerp(contact?.17f:.24f,volume,target);
+        pitch=Mth.lerp(.23f,pitch,frequency);
+        if(target==0&&volume<.004f)stop();
+    }
+    private static void disconnect(){
+        driveSound.clear();
+        contactSound.clear();
+        shiftStage=0;engaged=hover=false;lastMode=-1;vessel=null;
     }
     static void update(Minecraft mc){
-        if (mc.level == null || mc.player == null) {
-            if (engine != null) engine.stop();
-            shiftStage=0;
-            engaged = false;
-            lastMode = -1;
-            retry = 0;
-            engine = null;
-            return;
-        }
-        if (mc.isPaused()) return;
-        if (Cockpit.ticks <= 0) {
-            shiftStage=0;
-            engaged = false;
-            lastMode = -1;
-            retry = 0;
-        } else {
+        if(mc.level==null||mc.player==null){disconnect();return;}
+        if(mc.isPaused())return;
+        if(Cockpit.ticks<=0)disconnect();
+        else {
+            if(!Cockpit.keel.equals(vessel)){
+                disconnect();
+                vessel=Cockpit.keel;
+            }
             var sounds=mc.getSoundManager();
             var drive=ShiftDisplay.currentDrive();
             var shift=drive==null?null:drive.shift;
@@ -110,11 +137,18 @@ final class Machinery extends AbstractTickableSoundInstance {
             }
             boolean audible = mc.options.getSoundSourceVolume(SoundSource.MASTER) > 0
                 && mc.options.getSoundSourceVolume(SoundSource.BLOCKS) > 0;
-            boolean playing = engine != null && !engine.isStopped() && sounds.isActive(engine);
-            if (startLoop(Cockpit.running, audible, playing)) {
-                engine = new Machinery();
-                sounds.play(engine);
-            }
+            // The rig can lock one tick before the cabin status arrives.
+            // Wait for both before picking a loop for a stationary aircraft.
+            hover=drive!=null && shift==null && drive.form()==Hull.Mode.AIR
+                && Cockpit.mode==Hull.Mode.AIR.ordinal()
+                &&(drive.plan()==Design.CUSTOM||drive.plan()==Design.ROVER);
+            if(lastMode!=Cockpit.mode)contactSound.clear();
+            driveSound.follow(mc,audible,false);
+            contactSound.follow(mc,audible,true);
+            if(audible&&Cockpit.log.strike()&&engaged&&Cockpit.mode!=Hull.Mode.DIVE.ordinal())
+                sounds.play(new SimpleSoundInstance(Wayfarer.RELEASE.getLocation(),SoundSource.BLOCKS,
+                    .33f,Cockpit.mode==Hull.Mode.LAND.ordinal()?1.14f:.83f,RandomSource.create(),false,0,
+                    Attenuation.NONE,0,0,0,true));
             engaged=Cockpit.running;
             lastMode=Cockpit.mode;
         }

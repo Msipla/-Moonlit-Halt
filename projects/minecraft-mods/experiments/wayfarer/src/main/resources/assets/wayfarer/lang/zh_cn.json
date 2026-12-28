@@ -1,4 +1,11 @@
 {
+  "subtitles.wayfarer.release": "制动阀排气",
+  "subtitles.wayfarer.cavitation": "水下桨声",
+  "subtitles.wayfarer.downwash": "旋翼掠风",
+  "subtitles.wayfarer.wash": "水花拍舷",
+  "subtitles.wayfarer.tread": "车轮碾过路面",
+  "tooltip.wayfarer.recorder": "装在舱壁上，纸带记录近十秒的速度。铜标保留本次起步后的峰值。",
+  "block.wayfarer.recorder": "航速记录仪",
   "subtitles.wayfarer.servo": "支臂传动",
   "subtitles.wayfarer.engine": "推进器运转",
   "subtitles.wayfarer.clutch": "传动机构接合",

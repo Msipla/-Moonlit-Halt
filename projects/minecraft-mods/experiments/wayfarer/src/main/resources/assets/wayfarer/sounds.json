@@ -1,7 +1,9 @@
 {
   "servo": {
     "subtitle": "subtitles.wayfarer.servo",
-    "sounds": ["wayfarer:servo"]
+    "sounds": [
+      "wayfarer:servo"
+    ]
   },
   "engine": {
     "subtitle": "subtitles.wayfarer.engine",
@@ -19,6 +21,36 @@
     "subtitle": "subtitles.wayfarer.brake",
     "sounds": [
       "wayfarer:brake"
+    ]
+  },
+  "tread": {
+    "subtitle": "subtitles.wayfarer.tread",
+    "sounds": [
+      "wayfarer:tread"
+    ]
+  },
+  "wash": {
+    "subtitle": "subtitles.wayfarer.wash",
+    "sounds": [
+      "wayfarer:wash"
+    ]
+  },
+  "downwash": {
+    "subtitle": "subtitles.wayfarer.downwash",
+    "sounds": [
+      "wayfarer:downwash"
+    ]
+  },
+  "cavitation": {
+    "subtitle": "subtitles.wayfarer.cavitation",
+    "sounds": [
+      "wayfarer:cavitation"
+    ]
+  },
+  "release": {
+    "subtitle": "subtitles.wayfarer.release",
+    "sounds": [
+      "wayfarer:release"
     ]
   }
 }

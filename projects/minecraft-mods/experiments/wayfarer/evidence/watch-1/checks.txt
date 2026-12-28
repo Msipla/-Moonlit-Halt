@@ -1,0 +1,145 @@
+Wayfarer 0.6.0-watch.1 | codex/wayfarer | 2026-12-28
+Parent f642d94c4a7f630b5ab5414a63d01866f2607219
+Private development build SHA-256  495fca26a17c484125aa3612fd2a5e205483a3d71b0f5878a2a0030f377e9c96
+JDK 17, javac --release 17 -proc:none, Mojang names, TinyRemapper to intermediary,
+Mixin method targets remapped separately. Manual build, not a Gradle Loom run.
+Test entry points: dev.mispla.wayfarer.PilotageTest and VoyageTest, assertions on.
+Passed 3024 simulated routes and focused manoeuvres
+Refit checks passed: bound controls, save interruptions, all tread directions
+Loft checks passed: six faces, cut plane, group undo, material balance, protected slots, wire limits
+Slide checks passed: 24 tracks, return survey, bounds, obstacles, materials and recovery tags
+Shift checks passed: 12 paths, 17172 reversal samples, clock and old saves
+Telegraph checks passed: 35 crouch rays, controls, held use, 255 rudder values, subframes, north crossing and reset
+RunLog passed: 4 forms, 1441 crank angles, ring wrap, parked trace, lift, reversal and new keel
+Balcony checks passed: clearance, save interruptions, hinges and landings on four sides
+Parlor checks passed on four sides, all half-ticks, doorway and interrupted saves
+Wing checks passed: 52 full layouts, three cutouts, clearance, four bearings, editing and NBT
+Chart test passed in 11 batches, 169 chunk lookups
+Passage checks passed: bow, stern, turn, unloaded, four stops, cold return
+Voyage checks passed on Minecraft 1.20.1
+Minecraft Java 1.20.1 / Loader 0.17.2 / Fabric API 0.92.6+1.20.1 / VS Fabric 2.4.11
+Three fresh creative flat worlds, Linux offscreen client + integrated server,
+1024x640 software rendering, separate scripted probe outside the tested JAR.
+Game setup and camera are scripted. Travel orders use the normal cockpit packets.
+Client render captures and sound manager event starts, OpenAL 48 kHz stereo mix.
+Some vanilla sounds absent offline. Timing includes frame readback and IO.
+No player saves, manual listening panel, Windows/GPU, multiplayer or endurance run.
+Ticks are relative to the probe, not server TPS. v is speed in blocks per second.
+sea is the sealed-room flag. mode 0 land, 1 sea, 2 air, 3 dive.
+rpm is the internal visual flywheel step (degrees per client tick, not rev/min).
+Peaks are local to the occupied base and reset on the next start.
+
+Furnished rover, HUD off. Step away from helm via right/back keys; 2,4,1,3,brake.
+Captured 916 frames over 19.280 s, largest interval 0.082 s, mix max |sample| 7857/32768.
+sound 187 wayfarer:clutch
+sound 187 wayfarer:engine
+sound 187 wayfarer:tread
+200 sea=true running=true gear=2 v=2.4464154 height=71.91606 mode=0 peak=2.4464154 rpm=8.074891 loss=0.0
+walk 213 -0.5000002309679985 -3.249999910593033
+230 sea=true running=true gear=2 v=2.4980729 height=71.63896 mode=0 peak=2.4980729 rpm=7.9299927 loss=0.0
+240 sea=true running=true gear=2 v=2.4985783 height=71.63988 mode=0 peak=2.4985783 rpm=7.9256873 loss=0.0
+walk 243 0.6999996118247509 -1.7426881212741137
+sound 303 wayfarer:clutch
+330 sea=true running=true gear=4 v=4.973513 height=71.64 mode=0 peak=4.973513 rpm=13.675446 loss=0.0
+sound 351 wayfarer:clutch
+sound 355 wayfarer:release
+360 sea=true running=true gear=1 v=2.901206 height=71.64 mode=0 peak=4.994515 rpm=10.816527 loss=0.72039706
+380 sea=true running=true gear=1 v=1.2962499 height=71.64 mode=0 peak=4.994515 rpm=6.19766 loss=0.0041847313
+sound 390 wayfarer:clutch
+430 sea=true running=true gear=3 v=3.7462335 height=71.64 mode=0 peak=4.994515 rpm=11.060831 loss=1.529626E-10
+sound 457 wayfarer:release
+460 sea=true running=true gear=0 v=1.9598573 height=71.64 mode=0 peak=4.994515 rpm=9.149931 loss=0.642089
+480 sea=true running=true gear=0 v=0.092325136 height=71.64 mode=0 peak=4.994515 rpm=3.6192262 loss=0.019254945
+sound 481 wayfarer:brake
+490 sea=true running=false gear=0 v=0.0 height=71.64 mode=0 peak=4.994515 rpm=1.2913488 loss=6.267952E-4
+540 sea=true running=false gear=0 v=0.0 height=71.64 mode=0 peak=4.994515 rpm=0.0 loss=2.2910965E-11
+
+Beluga in test tank. Third gear, stop, shift, dive ten blocks, then second gear.
+Captured 1053 frames over 19.335 s, largest interval 0.085 s, mix max |sample| 7294/32768.
+sound 164 wayfarer:clutch
+sound 164 wayfarer:engine
+sound 164 wayfarer:wash
+210 sea=true running=true gear=3 v=4.1649847 height=70.41752 mode=1 peak=4.38086 rpm=11.350858 loss=0.0
+sound 242 wayfarer:release
+250 sea=true running=true gear=0 v=1.8302884 height=70.42 mode=1 peak=4.38086 rpm=6.917784 loss=0.8858347
+sound 269 wayfarer:brake
+280 sea=true running=false gear=0 v=0.0 height=70.41854 mode=1 peak=4.38086 rpm=0.9473763 loss=3.124863E-4
+sound 292 wayfarer:servo
+sound 292 wayfarer:clutch
+sound 344 wayfarer:clutch
+350 sea=true running=false gear=0 v=0.0 height=70.41854 mode=3 peak=4.38086 rpm=0.0 loss=1.210363E-14
+sound 362 wayfarer:clutch
+sound 362 wayfarer:engine
+sound 362 wayfarer:cavitation
+400 sea=true running=true gear=0 v=2.3531168 height=67.07564 mode=3 peak=2.3637848 rpm=13.75883 loss=4.4241834E-22
+430 sea=true running=true gear=0 v=2.4311736 height=63.48742 mode=3 peak=2.4461424 rpm=14.002815 loss=1.5261029E-26
+sound 435 wayfarer:clutch
+460 sea=true running=true gear=2 v=1.6416856 height=60.525433 mode=3 peak=2.5769477 rpm=10.679553 loss=5.2642243E-31
+480 sea=true running=true gear=2 v=1.6936417 height=60.429615 mode=3 peak=2.5769477 rpm=8.560918 loss=5.578295E-34
+sound 512 wayfarer:brake
+520 sea=true running=false gear=0 v=0.0 height=60.431087 mode=3 peak=2.5769477 rpm=1.4678924 loss=7.436364E-4
+
+7x9 built platform, two helms, recorder. Inspect, assemble, refit, shift, rise ten blocks, hover, travel, descend, brake.
+Captured 940 frames over 17.823 s, largest interval 0.133 s, mix max |sample| 7490/32768.
+ends dev.mispla.wayfarer.Helm$Station dev.mispla.wayfarer.Helm$Station owner true
+mounted dev.mispla.wayfarer.Recorder$Unit recipe true
+refit dev.mispla.wayfarer.LoftDesk
+sound 196 wayfarer:servo
+sound 196 wayfarer:clutch
+200 sea=false running=false gear=0 v=0.0 height=72.5 mode=0 peak=0.0 rpm=0.0 loss=0.0
+sound 248 wayfarer:clutch
+sound 248 wayfarer:downwash
+250 sea=false running=false gear=0 v=0.0 height=72.5 mode=2 peak=0.0 rpm=0.0 loss=0.0
+sound 269 wayfarer:clutch
+sound 269 wayfarer:engine
+300 sea=false running=true gear=0 v=3.2034898 height=76.22229 mode=2 peak=3.2036035 rpm=16.14445 loss=0.0
+350 sea=false running=true gear=0 v=0.089111336 height=82.49328 mode=2 peak=3.2875698 rpm=7.068385 loss=0.0
+sound 353 wayfarer:brake
+370 sea=false running=false gear=0 v=0.0 height=82.49703 mode=2 peak=3.2875698 rpm=0.86884105 loss=0.0
+sound 374 wayfarer:clutch
+sound 374 wayfarer:engine
+400 sea=false running=true gear=2 v=3.3139467 height=82.49723 mode=2 peak=3.3139467 rpm=7.010757 loss=0.0
+450 sea=false running=true gear=2 v=4.6206884 height=78.13344 mode=2 peak=4.622938 rpm=16.70338 loss=0.0
+sound 479 wayfarer:release
+sound 503 wayfarer:brake
+520 sea=false running=false gear=0 v=0.0 height=72.494194 mode=2 peak=4.6264844 rpm=0.7449483 loss=4.7509748E-5
+
+In the earlier flight trial a tread start was logged one tick before downwash.
+Hover now requires both cabin and rig in AIR. Final trial logged downwash with no tread start.
+
+One extra integration test: interruption while flying a self-built base.
+In a separate disposable integrated server the test probe scheduled a 540 ms
+server-thread delay at its client tick 402 during steady flight, asked for
+a ten-block descent at 412 via Cockpit.send(27), braked at 478 and moved
+the player off the ship at 530. No artificial delay in the three video trials.
+This probes one gap, not general network loss or dedicated-server latency.
+ttl is Cockpit.ticks. The client may bridge 7 extra ticks only if still aboard.
+Control ownership and location are always checked again by the server.
+
+Before SHA-256  b720d2bdbf2a30b50ab560e96528e2e4f4ac674cb156d95bdb87d402ad1d4b6e
+ray 300 true BLOCK Block{wayfarer:recorder}[facing=east]
+state 408 ttl=1 run=true v=3.3272805 rpm=6.77717 h=82.499916
+state 409 ttl=0 run=true v=3.3272805 rpm=6.77717 h=82.499916
+state 412 ttl=0 run=true v=3.3272805 rpm=6.77717 h=82.499916
+state 413 ttl=9 run=true v=3.343509 rpm=0.0 h=82.499855
+sound 413 wayfarer:engine
+sound 413 wayfarer:downwash
+state 414 ttl=9 run=true v=3.3646758 rpm=1.3390411 h=82.499825
+ray 440 true BLOCK Block{wayfarer:recorder}[facing=east]
+450 sea=false running=true gear=2 v=3.367808 height=82.49983 mode=2 peak=3.367808 rpm=6.5133753 loss=0.0
+sound 481 wayfarer:release
+520 sea=false running=false gear=0 v=0.0 height=82.49837 mode=2 peak=3.3678193 rpm=0.4222926 loss=3.7314385E-5
+left 0
+
+After SHA-256  495fca26a17c484125aa3612fd2a5e205483a3d71b0f5878a2a0030f377e9c96
+ray 300 true BLOCK Block{wayfarer:recorder}[facing=east]
+state 408 ttl=8 run=true v=3.3248982 rpm=6.7773213 h=82.49742
+state 409 ttl=7 run=true v=3.3248982 rpm=6.768302 h=82.49742
+state 412 ttl=4 run=true v=3.3248982 rpm=6.7470436 h=82.49742
+state 413 ttl=3 run=true v=3.3248982 rpm=6.741508 h=82.49742
+state 414 ttl=16 run=true v=3.365752 rpm=6.736594 h=82.496475
+ray 440 true BLOCK Block{wayfarer:recorder}[facing=east]
+450 sea=false running=true gear=2 v=4.7312517 height=76.98772 mode=2 peak=5.536901 rpm=16.888618 loss=0.0
+sound 481 wayfarer:release
+520 sea=false running=false gear=0 v=0.0 height=72.522446 mode=2 peak=5.536901 rpm=0.49907458 loss=3.691802E-5
+left 0

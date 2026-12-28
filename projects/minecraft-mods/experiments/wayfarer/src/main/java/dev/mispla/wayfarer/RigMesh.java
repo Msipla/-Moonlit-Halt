@@ -40,6 +40,19 @@ final class RigMesh {
         face(n.transform(0,1,0,normal),tile,light,2,6,7,3);
         face(n.transform(0,-1,0,normal),tile,light,4,0,1,5);
     }
+    // A single quad per ink segment. Overlap ends to hide cracks at steep slopes.
+    void stroke(PoseStack.Pose pose,Block ink,int light,float x,float y,float u,float v,float z,float width){
+        var tile=tiles.computeIfAbsent(ink,b->Minecraft.getInstance().getBlockRenderer()
+            .getBlockModel(b.defaultBlockState()).getParticleIcon());
+        float dx=u-x,dy=v-y,k=width*.5f/(float)Math.hypot(dx,dy);
+        float a=dx*k,b=dy*k;
+        var m=pose.pose();
+        m.transformPosition(x-a-b,y-b+a,z,points[0]);
+        m.transformPosition(x-a+b,y-b-a,z,points[1]);
+        m.transformPosition(u+a+b,v+b-a,z,points[2]);
+        m.transformPosition(u+a-b,v+b+a,z,points[3]);
+        face(pose.normal().transform(0,0,1,normal),tile,light,0,1,2,3);
+    }
     private void face(Vector3f n,TextureAtlasSprite t,int light,int a,int b,int c,int d){
         vertex(points[a],n,t.getU0(),t.getV0(),light);
         vertex(points[b],n,t.getU0(),t.getV1(),light);

@@ -172,7 +172,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     }
 
     // The weather deck or a connected extension can carry a pilot without being a dry room.
-    private boolean contains(Ship ship,Player p) {
+    boolean contains(Ship ship,Player p) {
         if((plan!=Design.CUSTOM || sealed) && inside(ship,p))return true;
         var feet=ship.getWorldToShip().transformPosition(new Vector3d(p.getX(),p.getY(),p.getZ()));
         if(Math.abs(feet.x-worldPosition.getX())>21 || Math.abs(feet.z-worldPosition.getZ())>21)return false;
@@ -478,6 +478,12 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                     patio.out()?patio.status():slide.plan!=null?9:0);
                 var current=order;
                 data.writeByte(Telegraph.rudder(active&&current!=null?current.turn:0));
+                // Same velocity sample as the helm. Preserve the signed travel
+                // and capped pilot request, including a reversal through zero.
+                var bow=ship.getTransform().getShipToWorldRotation().transform(new Vector3d(0,0,-1));
+                data.writeByte(RunLog.encode(active?bow.dot(ship.getVelocity()):0));
+                data.writeByte(RunLog.encode(active&&current!=null?current.speed:0));
+                data.writeByte(RunLog.encode(active?ship.getVelocity().y():0));
                 ServerPlayNetworking.send(p,Wayfarer.STATUS,data);
             }
         }

@@ -282,6 +282,7 @@ public final class VoyageTest {
         SlideTest.check();
         ShiftTest.check();
         TelegraphTest.check();
+        RunLogTest.check();
         BalconyTest.check();
         ParlorTest.check();
         WingPlanTest.check();

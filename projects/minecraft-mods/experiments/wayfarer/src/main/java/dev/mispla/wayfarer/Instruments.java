@@ -109,7 +109,8 @@ final class Instruments {
 
     static String gear() {
         int n = Cockpit.gear;
-        return !Cockpit.running ? "驻停" : n == 0 ? "空挡" : n < 0 ? "倒 " + (-n) : "前 " + n;
+        if(!Cockpit.running)return Cockpit.mode==Hull.Mode.AIR.ordinal()?"悬停":"驻停";
+        return n == 0 ? "空挡" : n < 0 ? "倒 " + (-n) : "前 " + n;
     }
 
     static String fit(Font font, String value, int width) {
@@ -330,7 +331,7 @@ final class Instruments {
         String progress = nav.progress(Cockpit.gear, Cockpit.heading, Cockpit.course);
         boolean quiet=!leak && !paper && nav.warning().isEmpty();
         boolean atHelm=quiet && HelmRenderer.hint(g,mc);
-        if (quiet && !atHelm) benchHint(g, mc);
+        if (quiet && !atHelm && !RecorderRenderer.reading(g,mc)) benchHint(g, mc);
         // A parked home should stay quiet once the boarding hint has passed.
         if (parked > 100 && progress.isEmpty() && !leak && Cockpit.mode != 3) return;
         Font f = mc.font;

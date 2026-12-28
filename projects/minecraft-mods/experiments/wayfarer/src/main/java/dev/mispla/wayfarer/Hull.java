@@ -103,6 +103,8 @@ final class Hull {
         }
         if(options<9){
             h.put(1-d.width,1,1-d.length,HELM);
+            var meter=new BlockPos(1-d.width,2,d==Design.ROVER?-2:1);
+            h.parts.putIfAbsent(meter,RECORDER.defaultBlockState().setValue(Recorder.FACING,Direction.EAST));
             // Leave eye height stable when stepping up to the wheel.
             h.parts.remove(new BlockPos(1-d.width,1,2-d.length));
         }

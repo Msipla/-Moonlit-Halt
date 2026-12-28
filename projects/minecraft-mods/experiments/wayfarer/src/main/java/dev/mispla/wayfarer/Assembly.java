@@ -78,7 +78,7 @@ final class Assembly {
                         require(oven.isEmpty() && !s.getValue(Galley.LIT),"请先取出舷灯灶内的全部物品并等火熄灭，再装配");
                     if (be instanceof ParlorDesk.Locker locker)
                         require(locker.contents.isEmpty(),"请先取空花厅储物柜，再装配");
-                    require(be instanceof Helm.Station || be instanceof ParlorDesk.Locker || be instanceof BarrelBlockEntity || be instanceof ChestBlockEntity || be instanceof AbstractFurnaceBlockEntity
+                    require(be instanceof Recorder.Unit || be instanceof Helm.Station || be instanceof ParlorDesk.Locker || be instanceof BarrelBlockEntity || be instanceof ChestBlockEntity || be instanceof AbstractFurnaceBlockEntity
                         || be instanceof SignBlockEntity,"暂不支持这种方块实体 · "+pos.toShortString());
                 }
             }

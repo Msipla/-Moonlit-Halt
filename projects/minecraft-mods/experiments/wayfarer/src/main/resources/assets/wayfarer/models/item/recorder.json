@@ -1,0 +1,22 @@
+{
+  "parent": "wayfarer:block/recorder",
+  "display": {
+    "gui": {
+      "rotation": [
+        12,
+        154,
+        0
+      ],
+      "translation": [
+        1.1,
+        0,
+        0
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ]
+    }
+  }
+}

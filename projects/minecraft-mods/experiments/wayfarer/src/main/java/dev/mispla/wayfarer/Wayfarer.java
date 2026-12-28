@@ -24,6 +24,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
 
 public final class Wayfarer implements ModInitializer {
+    static final SoundEvent ROLL=SoundEvent.createVariableRangeEvent(id("tread"));
+    static final SoundEvent WASH=SoundEvent.createVariableRangeEvent(id("wash"));
+    static final SoundEvent DOWNWASH=SoundEvent.createVariableRangeEvent(id("downwash"));
+    static final SoundEvent BUBBLES=SoundEvent.createVariableRangeEvent(id("cavitation"));
+    static final SoundEvent RELEASE=SoundEvent.createVariableRangeEvent(id("release"));
     static final SoundEvent ENGINE=SoundEvent.createVariableRangeEvent(id("engine"));
     static final SoundEvent CLUTCH=SoundEvent.createVariableRangeEvent(id("clutch"));
     static final SoundEvent SERVO=SoundEvent.createVariableRangeEvent(id("servo"));
@@ -43,6 +48,8 @@ public final class Wayfarer implements ModInitializer {
     static final Block PARLOR=new ParlorDesk.Socket(), PANE=new Parlor.Panel();
     static BlockEntityType<ParlorDesk.Locker> LOCKER_TYPE;
     static BlockEntityType<Helm.Station> HELM_TYPE;
+    static BlockEntityType<Recorder.Unit> RECORDER_TYPE;
+    static final Block RECORDER=new Recorder();
     static final Block HELM=new Helm();
     static final Block MOTOR=new Block(BlockBehaviour.Properties.of().strength(2).sound(SoundType.METAL));
     static final Block BEACON=new Block(BlockBehaviour.Properties.of().strength(1).lightLevel(s->14).sound(SoundType.GLASS));
@@ -65,8 +72,9 @@ public final class Wayfarer implements ModInitializer {
     }
     public void onInitialize() {
         ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->Boarding.join(handler.player));
-        for(var sound:new SoundEvent[]{ENGINE,CLUTCH,BRAKE,SERVO})
+        for(var sound:new SoundEvent[]{ENGINE,CLUTCH,BRAKE,SERVO,ROLL,WASH,DOWNWASH,BUBBLES,RELEASE})
             Registry.register(BuiltInRegistries.SOUND_EVENT,sound.getLocation(),sound);
+        part("recorder",RECORDER);
         part("helm",HELM);part("motor",MOTOR);part("marker",BEACON);
         Registry.register(BuiltInRegistries.BLOCK, id("keel"), CORE);
         Registry.register(BuiltInRegistries.BLOCK, id("panel"), PANEL);
@@ -88,6 +96,8 @@ public final class Wayfarer implements ModInitializer {
         Registry.register(BuiltInRegistries.BLOCK,id("slide_shoe"),SHOE);
         Registry.register(BuiltInRegistries.BLOCK,id("wing"),WING);
         Registry.register(BuiltInRegistries.BLOCK,id("parlor_panel"),PANE);
+        RECORDER_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("recorder"),
+            FabricBlockEntityTypeBuilder.create(Recorder.Unit::new,RECORDER).build());
         HELM_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("helm"),
             FabricBlockEntityTypeBuilder.create(Helm.Station::new,HELM).build());
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents.CHUNK_LOAD.register(Helm::restore);
@@ -95,7 +105,7 @@ public final class Wayfarer implements ModInitializer {
             FabricBlockEntityTypeBuilder.create(ParlorDesk.Locker::new,PARLOR).build());
         GALLEY_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("galley"),
             FabricBlockEntityTypeBuilder.create(Galley.Oven::new,GALLEY).build());
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(MOTOR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(PARLOR);e.accept(SPINDLE);e.accept(RAIL);});
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(RECORDER);e.accept(MOTOR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(PARLOR);e.accept(SPINDLE);e.accept(RAIL);});
         ServerPlayNetworking.registerGlobalReceiver(WING_SAVE,(server,player,handler,buf,sender)->{
             if(buf.readableBytes()!=16+WingPlan.BYTES)return;
             var keel=buf.readBlockPos();

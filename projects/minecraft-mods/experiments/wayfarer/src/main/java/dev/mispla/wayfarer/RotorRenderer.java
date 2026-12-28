@@ -86,14 +86,23 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         double velocity = forward.dot(ship.getVelocity());
         if (!sub && drive.plan() == Design.AURORA && Math.abs(velocity) < .2)
             velocity = Math.abs(ship.getVelocity().y()) * .65;
-        if (Cockpit.ticks > 0 && drive.getBlockPos().equals(Cockpit.keel) && !Cockpit.running) velocity = 0;
+        boolean onboard=Cockpit.ticks>0 && drive.getBlockPos().equals(Cockpit.keel);
+        if(onboard && !Cockpit.running)velocity=0;
+        // The screw can turn before translation and on vertical dives. Keep
+        // road wheel rotation tied strictly to measured travel.
+        double shaftSpeed=velocity;
+        if(onboard && Cockpit.running && drive.form()!=Hull.Mode.LAND && drive.shift==null){
+            double load=Cockpit.log.effort()*drive.form().speed;
+            double direction=Cockpit.gear<0?-1:Cockpit.gear>0?1:velocity<-.12?-1:1;
+            if(Math.abs(shaftSpeed)<load)shaftSpeed=direction*load;
+        }
         double now=world.getGameTime()+(double)partial;
         float progress=drive.shift==null?1:spin.clock.sample(drive.shift,now);
         var rig=drive.shift==null?Shift.Rig.locked(drive.form()):Shift.Rig.sample(drive.shift,progress);
         boolean modular=drive.plan()==Design.CUSTOM || drive.plan()==Design.ROVER;
         float angle=spin.prop.advance(now,modular&&rig.lift()>.01f?
-            rig.lift()*(2.9+Math.abs(velocity)*.46+Math.abs(ship.getVelocity().y())*.5):
-            modular&&drive.form()==Hull.Mode.LAND?0:velocity);
+            rig.lift()*(2.9+Math.abs(shaftSpeed)*.46+Math.abs(ship.getVelocity().y())*.5):
+            modular&&drive.form()==Hull.Mode.LAND?0:shaftSpeed);
         var center = ship.getTransform().getPositionInWorld();
         var viewer = Minecraft.getInstance().player;
         boolean near = viewer != null && viewer.distanceToSqr(center.x(), center.y(), center.z()) < 32 * 32;

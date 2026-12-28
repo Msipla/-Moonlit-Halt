@@ -13,7 +13,7 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 final class HelmRenderer implements BlockEntityRenderer<Helm.Station> {
     private static final Block BRASS=STRIPPED_OAK_WOOD, INK=POLISHED_BLACKSTONE, MILK=SMOOTH_QUARTZ,
         TEAK=STRIPPED_DARK_OAK_WOOD, GREEN=OXIDIZED_COPPER, RED=RED_CONCRETE;
-    static boolean linked(Helm.Station station){
+    static boolean linked(net.minecraft.world.level.block.entity.BlockEntity station){
         var w=station.getLevel();
         if(w==null||Cockpit.ticks<=0||Cockpit.keel==null||!w.hasChunkAt(Cockpit.keel))return false;
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,station.getBlockPos());
@@ -142,7 +142,7 @@ final class HelmRenderer implements BlockEntityRenderer<Helm.Station> {
                 box(mat,9.91f,9.91f,11.63f-.78f*i,.8f,.15f,.29f);
                 box(BRASS,12.59f,9.91f,11.63f-.78f*i,.48f,.15f,.15f);
             }
-            float button=on&&Cockpit.running?10.17f:9.86f;
+            float button=on&&Cockpit.running&&!(Cockpit.gear==0&&Cockpit.log.loss()>.1f)?10.17f:9.86f;
             box(RED,14.62f,button,12.9f,1.43f,.86f,1.87f);
             box(MILK,14.62f,button+.44f,12.9f,.85f,.085f,.21f);
             box(on&&Cockpit.running?SHROOMLIGHT:INK,14.59f,9.25f,14.18f,.71f,.36f,.21f);

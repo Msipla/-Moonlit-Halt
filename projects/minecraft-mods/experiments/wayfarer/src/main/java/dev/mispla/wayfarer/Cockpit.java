@@ -1,6 +1,7 @@
 package dev.mispla.wayfarer;
 
 import java.util.Locale;
+import org.valkyrienskies.mod.common.VSGameUtilsKt;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -27,7 +28,12 @@ public final class Cockpit implements ClientModInitializer {
 
     static BlockPos keel;
     private static Design design=Design.ROVER;
+    // A status normally arrives every 3 ticks. After three missed updates
+    // bridge one short stall only while the local player is still on board.
+    private static final int STATUS_TICKS=9, GRACE_TICKS=7;
     static int ticks, mode, gear, cooldown;
+    static final RunLog log=new RunLog();
+    private static float along,request,heave;
     static boolean running, sealed;
     static final Telegraph.Motion instruments=new Telegraph.Motion();
     static float rudder;
@@ -77,6 +83,7 @@ public final class Cockpit implements ClientModInitializer {
     public void onInitializeClient() {
         net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(
             Wayfarer.PANE,net.minecraft.client.renderer.RenderType.cutout());
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(Wayfarer.RECORDER_TYPE,ctx->new RecorderRenderer());
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(Wayfarer.TYPE,ctx->new RotorRenderer());
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(Wayfarer.HELM_TYPE,ctx->new HelmRenderer());
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents.BLOCK_ENTITY_LOAD.register((be,w)->{
@@ -167,6 +174,10 @@ public final class Cockpit implements ClientModInitializer {
             int span=buf.isReadable()?buf.readUnsignedByte():0;
             int balcony=buf.isReadable()?buf.readUnsignedByte():0;
             float input=buf.isReadable()?Telegraph.fraction(buf.readByte()):0;
+            boolean detailed=buf.readableBytes()>=2;
+            float signed=detailed?RunLog.decode(buf.readByte()):g<0?-v:v;
+            float commanded=detailed?RunLog.decode(buf.readByte()):g*.25f*Hull.Mode.values()[m].speed;
+            float upSpeed=buf.isReadable()?RunLog.decode(buf.readByte()):0;
             client.execute(()->{
                 railReady=balcony==9;
                 if (deckOut() && span==0 && (balcony==0||railReady)) waitForRelease=true;
@@ -176,25 +187,33 @@ public final class Cockpit implements ClientModInitializer {
                 if (sameShip && sealed && fault != null && client.player != null)
                     client.player.playSound(net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE, .42f, .64f);
                 breach = fault;
-                rudder=input;
-                if(sameShip && active && running && g!=gear && client.player!=null && nav.target()==null)
-                    client.player.playSound(Wayfarer.CLUTCH,.21f,g==0?1.16f:g<0?1.32f:1.42f+.07f*g);
+                rudder=input;along=signed;request=commanded;heave=upSpeed;
+                if(sameShip && active && running && g!=gear && g!=0 && client.player!=null && nav.target()==null)
+                    client.player.playSound(Wayfarer.CLUTCH,.21f,g<0?1.32f:1.42f+.07f*g);
                 if (!sameShip) {
-                    instruments.reset();
+                    instruments.reset();log.reset();
                     waitForRelease = true;
                     noticeTicks = 0;
                 }
                 keel=pos;
                 fix=nav;heading=dir;course=target;altitude=level;engines=count;pilot=owner;
-                design=hull;mode=m;gear=g;running=active;sealed=dry;speed=v;height=h;ticks=9;
+                design=hull;mode=m;gear=g;running=active;sealed=dry;speed=v;height=h;ticks=STATUS_TICKS+GRACE_TICKS;
                 if(client.player!=null)Cabin.update(client.player,pos,dry,room);
             });
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc->{
             if (mc.player == null) { ticks=0; keel=null; fix=null; }
             if (ticks>0 && !mc.isPaused()) ticks--;
+            if (ticks>0 && ticks<=GRACE_TICKS && !mc.isPaused()) {
+                var drive=ShiftDisplay.currentDrive();
+                var ship=drive==null?null:VSGameUtilsKt.getLoadedShipManagingPos(mc.level,keel);
+                if(ship==null || !drive.contains(ship,mc.player))ticks=0;
+            }
             if(noticeTicks>0)noticeTicks--;
-            if (!mc.isPaused()) Instruments.update();
+            if (!mc.isPaused()){
+                if(ticks>0)log.tick(Hull.Mode.values()[mode],running,speed,along,request,rudder,heave);
+                Instruments.update();
+            }
             Machinery.update(mc);
             LaunchPreview.update(mc);
             boolean ready=ticks>0 && mc.screen==null;

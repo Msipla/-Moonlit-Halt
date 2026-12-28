@@ -1,4 +1,11 @@
 {
+  "subtitles.wayfarer.release": "Brake valve vents",
+  "subtitles.wayfarer.cavitation": "Propeller churns underwater",
+  "subtitles.wayfarer.downwash": "Rotors beat",
+  "subtitles.wayfarer.wash": "Wake washes past",
+  "subtitles.wayfarer.tread": "Wheels rumble",
+  "tooltip.wayfarer.recorder": "Mount on a bulkhead. The paper shows ten seconds of speed. The brass tab marks the peak since departure.",
+  "block.wayfarer.recorder": "Speed Recorder",
   "subtitles.wayfarer.servo": "Actuator whirs",
   "subtitles.wayfarer.engine": "Propeller whirs",
   "subtitles.wayfarer.clutch": "Clutch engages",
