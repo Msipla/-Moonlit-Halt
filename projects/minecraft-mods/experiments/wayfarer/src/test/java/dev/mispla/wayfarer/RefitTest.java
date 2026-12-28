@@ -16,7 +16,7 @@ final class RefitTest {
 
     static void check() {
         var keel = new BlockPos(1444,64,453);
-        for (int action : new int[]{37,38,39}) {
+        for (int action : new int[]{14,15,16,37,38,39}) {
             var buf = new FriendlyByteBuf(Unpooled.buffer());
             try {
                 buf.writeByte(action);
@@ -31,6 +31,25 @@ final class RefitTest {
                     "revision packet");
             } finally { buf.release(); }
         }
+        var feet=new net.minecraft.world.phys.Vec3(-.5,73,3.5);
+        require(Boarding.dropped(feet,feet.add(-.2,-2,0)),"late deck collision");
+        require(!Boarding.dropped(feet,feet.add(-1,-2,0))&&!Boarding.dropped(feet,feet.add(0,-.5,0)), "walk off or settle");
+        var road = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            var hit=new Road.Hit(keel.north(),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),5,true);
+            var face=new Road.Face(2,1,java.util.Arrays.asList(null,hit));
+            require(new Road.Face(2,1,java.util.List.of(hit,hit)).batch().size()==1,"duplicate rays");
+            var rows=new java.util.ArrayList<Road.Hit>();
+            for(int i=0;i<60;i++)rows.add(new Road.Hit(keel.east(i),hit.state(),1,i!=0));
+            var batch=new Road.Face(10,6,rows).batch();
+            require(batch.size()==Road.LIMIT&&batch.get(0).pos().equals(keel.east()),"protected cells and pass limit");
+            face.write(road);
+            require(face.equals(Road.Face.read(road))&&!road.isReadable(),"road cross section");
+            road.clear().writeByte(33).writeByte(24);
+            require(Road.Face.read(road)==null,"road width");
+            road.clear().writeByte(1).writeByte(1).writeByte(6);
+            require(Road.Face.read(road)==null,"road depth");
+        } finally {road.release();}
         for (Direction side : Direction.Plane.HORIZONTAL) {
             for (int i=0;i<Gangway.REACH;i++) {
                 animate(side,i,1);

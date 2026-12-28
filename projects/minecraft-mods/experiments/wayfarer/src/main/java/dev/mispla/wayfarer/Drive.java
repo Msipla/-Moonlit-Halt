@@ -26,6 +26,11 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     final Gangway.Span bridge=new Gangway.Span();
     final Balcony patio=new Balcony();
     final Wings wings=new Wings();
+    private final Road road=new Road();
+    boolean roadReady(){return (plan==Design.CUSTOM||plan==Design.ROVER)&&mode==Mode.LAND&&!active&&
+        !bridge.out()&&!patio.out()&&!wings.out()&&!slide.out();}
+    void cut(ServerPlayer p,long id,int cell){road.cut(this,p,id,cell);}
+    final Slide slide=new Slide();
     private final Passage trip=new Passage();
     Room room=Room.stock(Design.ROVER);
     List<BlockPos> motors=List.of();
@@ -43,7 +48,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     }
     boolean ownedBy(ServerPlayer player) {return player.getUUID().equals(owner) && !player.isSpectator();}
     boolean docked() {return plan==Design.CUSTOM && !active && mode!=Mode.DIVE;}
-    boolean readyForWork() {return docked() && !bridge.out() && !patio.out() && !wings.out();}
+    boolean readyForWork() {return docked() && !bridge.out() && !patio.out() && !wings.out() && !slide.out();}
     void refit(Room box,List<BlockPos> mounts) {
         room=box;
         motors=List.copyOf(mounts);
@@ -70,6 +75,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         bridge.write(tag,true);
         patio.write(tag,true);
         wings.write(tag,true);
+        slide.write(tag);
         return tag;
     }
     @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket() {
@@ -78,7 +84,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     private boolean sealed, active;
     private Room.Fault fault;
     private boolean inspected;
-    private int gear, steer, lift, steeringTicks, liftTicks, idle;
+    private int gear, steer, lift, steeringTicks, liftTicks, idle, stalledLift;
     private double height;
     private volatile String dimension = "";
     // A single immutable sample crosses from Minecraft to the physics thread.
@@ -95,6 +101,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         bridge.write(tag,false);
         patio.write(tag,false);
         wings.write(tag,false);
+        slide.write(tag);
         if(owner!=null) tag.putUUID("Pilot",owner);
         tag.putString("Form",mode.name());
         writePlan(tag);
@@ -105,11 +112,12 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         bridge.read(tag,level!=null && level.isClientSide);
         patio.read(tag,level!=null && level.isClientSide);
         wings.read(tag,level!=null && level.isClientSide);
+        slide.read(tag,level!=null && level.isClientSide);
         // Reload into a live block entity must also cancel any physics order.
         order = null;
         active = inspected = false;
         fault = null;
-        idle = gear = steer = lift = steeringTicks = liftTicks = 0;
+        stalledLift = idle = gear = steer = lift = steeringTicks = liftTicks = 0;
         course = altitude = Double.NaN;
         plan=Design.from(tag.getInt("Design"));
         room=Room.stock(plan);
@@ -276,6 +284,21 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,worldPosition);
         if(ship==null) return;
         if (a==37) {Assembly.refit(p,this);return;}
+        if(a==16){road.inspect(this,p);return;}
+        if(a==14){if(readyForWork()&&slide.plan!=null)slide.toggle(this,p);return;}
+        if(a==15){
+            if(slide.open&&!slide.moving()&&docked()&&ship.isStatic()&&p.isAlive()&&p.mayBuild()&&aboard(p)==this){
+                slide.open=false;slide.plan=null;syncHull();
+                say(p,"已解除滑轨定程，舱体留在原处 · 请重新整备");
+            }
+            return;
+        }
+        if (a!=0 && slide.out()) {
+            if (slide.moving())say(p,"请等滑舱锁定");
+            else if (a==39)slide.toggle(this,p);
+            else say(p,"请先在驾驶台收回滑舱");
+            return;
+        }
         if (a!=0 && wings.moving()) {say(p,"请等折翼锁定");return;}
         if (a==38) {bridge.stow(this,p,ship);return;}
         if (a==39) {
@@ -297,14 +320,14 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             if(plan!=Design.CUSTOM && !Hull.change(w,ship,worldPosition,mode,next,plan)) { say(p,"变形受阻 · 请检查外侧净空和底盘");return; }
             mode=next;
             setChanged();
-            say(p,"已切换至"+mode.title+" · 请选择巡航挡位");
+            say(p,"已切换至"+(mode==Mode.LAND?"房车":mode.title)+" · 请选择巡航挡位");
             return;
         }
         if(a==0) { stop(); return; }
         if(!(a>=1 && a<=6 || a>=20 && a<=27 || a>=30 && a<=36))return;
         if((a==5 || a==6 || a==20 || a==21 || a==26 || a==27) && mode!=Mode.AIR && mode!=Mode.DIVE)return;
         int engines = power();
-        if(engines==0){say(p,"请补装推进器并在船坞整备");return;}
+        if(engines==0){say(p,"请补装推进器并在基地整备");return;}
         if(mode==Mode.DIVE && !sealed && a!=5 && a!=20 && a!=26){
             if (readyToDive(p)) say(p,"舱室正在复检，请稍候");
             return;
@@ -334,6 +357,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             return;
         }
         if(a>=20){
+            stalledLift=0;
             double step=a<26?3:10;
             altitude=Mth.clamp((Double.isFinite(altitude)?altitude:height)+(a%2==0?step:-step),w.getMinBuildHeight()+2,w.getMaxBuildHeight()-plan.ceiling);
             return;
@@ -390,6 +414,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         int engines=power();
         ServerPlayer pilot=null;
         for(ServerPlayer p:w.getEntitiesOfClass(ServerPlayer.class,new AABB(c.x-31,c.y-8,c.z-31,c.x+31,c.y+24,c.z+31))) {
+            Boarding.check(this,ship,p);
             if(!contains(ship,p))continue;
             CREW.put(p,worldPosition);
             if(owner==null && !p.isSpectator())claim(p);
@@ -406,10 +431,12 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 var centre = ship.getTransform().getPositionInWorld();
                 trip.sync(data,centre.x(),centre.z(),w.getGameTime(), !active && ship.isStatic() && p.getUUID().equals(owner));
                 if (mode == Mode.DIVE && !sealed && fault != null) fault.write(data);
-                if (bridge.out() || patio.out() || wings.out()) {
+                if (bridge.out() || patio.out() || wings.out() || slide.plan!=null) {
                     data.writeByte(bridge.moving()?4:bridge.length);
-                    if (wings.out() && !patio.moving()) data.writeByte(wings.status());
+                    if (slide.out()) data.writeByte(slide.moving()?8:7);
+                    else if (wings.out() && !patio.moving()) data.writeByte(wings.status());
                     else if (patio.out()) data.writeByte(patio.status());
+                    else if(slide.plan!=null)data.writeByte(9);
                 }
                 ServerPlayNetworking.send(p,Wayfarer.STATUS,data);
             }
@@ -419,9 +446,10 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             bridge.tick(this,w,ship,pilot);
             patio.tick(this,w,ship,pilot);
             wings.tick(this,w,ship,pilot);
+            slide.tick(this,w,ship,pilot);
             return;
         }
-        if (pilot==null) stop("驾驶员离船  ·  已制动");
+        if (pilot==null) stop("驾驶员离开基地  ·  已制动");
         else if (engines == 0) stop("推进器缺失  ·  已制动");
         else if (!w.getWorldBorder().isWithinBounds(BlockPos.containing(c.x,c.y,c.z))) stop("世界边界  ·  已制动");
         else if (mode == Mode.DIVE && !sealed && (trip.target != null || gear != 0 || lift < 0 || altitude < height))
@@ -472,6 +500,15 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         // Do not accumulate a huge height command while pressing against rock.
         if(mode==Mode.AIR || mode==Mode.DIVE) desired=Mth.clamp(desired,c.y-2.5,c.y+2.5);
         height=Mth.clamp(desired,w.getMinBuildHeight()+2,w.getMaxBuildHeight()-plan.ceiling);
+        // Under a roof or resting on a ledge a preset height may be unreachable.
+        // A moment of zero vertical speed at a reversal must not cancel a climb.
+        if((mode==Mode.DIVE||mode==Mode.AIR)&&Double.isFinite(altitude)
+            &&Math.abs(altitude-c.y)>.25&&Math.abs(ship.getVelocity().y())<.045){
+            if(++stalledLift>=40){
+                height=c.y;vertical=0;stalledLift=0;
+                stop("升降受阻  ·  已取消目标高度并制动");
+            }
+        }else stalledLift=0;
         if(trip.target==null && gear==0 && turn==0 && vertical==0) {
             // A vertical reversal also has near-zero velocity. Only moor when
             // the keel is at its target, with a timeout for a blocked hull.

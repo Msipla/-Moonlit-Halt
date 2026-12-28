@@ -16,7 +16,7 @@ final class Shipwright {
         var w=p.serverLevel();
         var keel=plan.origin();
         var ship=aboard?VSGameUtilsKt.getLoadedShipManagingPos(w,keel):null;
-        check(!aboard||ship!=null,"舰体尚未就绪");
+        check(!aboard||ship!=null,"基地尚未就绪");
         var local=new LinkedHashMap<BlockPos,BlockState>();
         plan.blocks().forEach((pos,s)->local.put(pos.subtract(keel),s));
         var draft=new Loft(local);
@@ -45,7 +45,7 @@ final class Shipwright {
             }else check(w.getWorldBorder().isWithinBounds(pos)&&w.mayInteract(p,pos)
                 && !VSGameUtilsKt.isBlockInShipyard(w,pos),"施工区域不可用");
             for(var other:VSGameUtilsKt.getShipsIntersecting(w,area))
-                check(ship!=null&&other.getId()==ship.getId(),"施工区域与其他船体重叠");
+                check(ship!=null&&other.getId()==ship.getId(),"施工区域与其他基地重叠");
             if(next==Loft.EMPTY)area=area.expandTowards(0,.14,0);
             check(w.getEntities((net.minecraft.world.entity.Entity)null,area,x->!x.isSpectator()).isEmpty(),
                 "施工处有人或物品  ·  "+rel.toShortString());
@@ -71,7 +71,7 @@ final class Shipwright {
                 var at=e.getKey();
                 check(w.getBlockState(at)==before.get(at),"施工过程中现场有变化");
                 written.add(at);
-                check(w.setBlock(at,e.getValue(),flags)&&w.getBlockState(at)==e.getValue(),"船体写入失败");
+                check(w.setBlock(at,e.getValue(),flags)&&w.getBlockState(at)==e.getValue(),"基地写入失败");
             }
             if(sealed)check(plan.room().inspect(w,keel)==null,"这次拆除会破坏密封舱");
             if(quote!=null)for(int i=0;i<slots.size();i++){

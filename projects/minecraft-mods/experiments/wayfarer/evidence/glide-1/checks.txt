@@ -1,0 +1,74 @@
+0.6.0-glide.1 / JDK 17 / Minecraft 1.20.1 + Fabric + VS2
+Private test JAR SHA-256 8d73ed21705a51f70e0c83557b91e7f45f0e20d6f0c810ba22c8d8c0a9a5122c
+
+Java checks
+Passed 3024 simulated routes and focused manoeuvres
+Refit checks passed: bound controls, save interruptions, all tread directions
+Loft checks passed: six faces, cut plane, group undo, material balance, protected slots, wire limits
+Slide checks passed: 24 tracks, return survey, bounds, obstacles, materials and recovery tags
+Balcony checks passed: clearance, save interruptions, hinges and landings on four sides
+Parlor checks passed on four sides, all half-ticks, doorway and interrupted saves
+Wing checks passed: 52 full layouts, three cutouts, clearance, four bearings, editing and NBT
+Chart test passed in 11 batches, 169 chunk lookups
+Passage checks passed: bow, stern, turn, unloaded, four stops, cold return
+Voyage checks passed on Minecraft 1.20.1
+
+Single-player game + integrated server / trial
+selected BlockPos{x=1, y=1, z=-2}
+selected BlockPos{x=5, y=4, z=2}
+button 定程并展开 true
+first 357 plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open false moving true count 79 shoes 79 table Block{wayfarer:slide_shoe}[stock=25] barrel 27 diamond
+first 406 plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open true moving false count 79 shoes 0 table Block{minecraft:crafting_table} barrel 27 diamond
+prevent drive true
+obstacle rejected true
+window useOn CONSUME
+after return plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open false moving false count 79 shoes 0 table Block{minecraft:crafting_table} barrel 27 diamond
+manual window at home Block{minecraft:cyan_stained_glass}
+occupant rejected true
+road brake ready=true warning=前方受阻  ·  已制动，停稳后可勘路
+face 10x5 seen 15 eligible 8
+button 清理这一格 true
+CUT read Block{minecraft:bricks} empty=true survival=true cleared=0 protected=Block{minecraft:barrel}[facing=north,open=false] adjacent=Block{minecraft:stone}
+button 一键开路 true
+CUT read Block{minecraft:air} empty=true survival=true cleared=8 protected=Block{minecraft:barrel}[facing=north,open=false] adjacent=Block{minecraft:stone}
+physical rail moving true
+interruption plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open false moving false count 80 shoes 0 table Block{minecraft:crafting_table} barrel 27 diamond
+intrusion retained Block{minecraft:stone}
+intruding entity spawned
+entity abort plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open true moving false count 79 shoes 0 table Block{minecraft:crafting_table} barrel 27 diamond
+save extended plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open true moving false count 79 shoes 0 table Block{minecraft:crafting_table} barrel 27 diamond
+
+Single-player game + integrated server / finalmodes
+modes restart plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open true moving false count 79 shoes 0 table Block{minecraft:crafting_table} barrel 27 diamond
+TRACK 275 mode=true LAND static=true slide=false at=( 5.000E-1  7.262E+1  5.000E-1) feet=(-2.4999999701976776, 73.12322816926607, 0.500000013038516)
+HUD 324 0 active=true speed=0.9359971 z=-1.3081423978128501 y=72.64001
+TRACK 470 mode=true LAND static=true slide=false at=( 5.000E-1  7.264E+1 -2.664E+0) feet=(-2.4999782368540764, 73.1400000264114, -2.663947243243456)
+HUD 547 2 active=true speed=1.6841795 z=-8.186066945954618 y=75.635185
+TRACK 645 mode=true AIR static=true slide=false at=( 5.005E-1  7.564E+1 -1.044E+1) feet=(-2.4995434172451496, 76.13520010424394, -10.438600758090615)
+TRACK 760 mode=true AIR static=true slide=true at=( 5.005E-1  7.564E+1 -1.044E+1) feet=(-2.49954516813159, 76.13520010425019, -10.438599951565266)
+TRACK 820 mode=true AIR static=true slide=false at=( 5.005E-1  7.564E+1 -1.044E+1) feet=(-2.499546054750681, 76.13520010425346, -10.438599618151784)
+HUD 1002 1 active=true speed=1.1246867 z=-11.9766275485657 y=72.42667
+TRACK 1210 mode=true SEA static=true slide=false at=( 5.013E-1  7.242E+1 -1.730E+1) feet=(-2.498669546097517, 72.91854171195308, -17.299813589081168)
+HUD 1314 3 active=false speed=0.0 z=-17.31245082732306 y=69.45344
+TRACK 1335 mode=true DIVE static=true slide=false at=( 5.013E-1  6.945E+1 -1.732E+1) feet=(-2.498667225241661, 69.95343438950562, -17.321351131424308)
+TRACK 1445 mode=true DIVE static=true slide=false at=( 5.013E-1  6.649E+1 -1.732E+1) feet=(-2.4986683540046215, 66.99017146105479, -17.321357376873493)
+sealed=true far table=Block{minecraft:air}
+end of four modes plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open false moving false count 79 shoes 0 table Block{minecraft:crafting_table} barrel 27 diamond
+TRACK 1620 mode=true DIVE static=true slide=false at=( 5.005E-1  6.450E+1 -1.732E+1) feet=(-2.4994881339371204, 65.00026655812022, -17.325410895049572)
+floor stop=true warning=
+
+Single-player game + integrated server / reloaded
+rejoin at tick 52 (-0.4999999850988388, 73.12322821983304, 3.500000022351742)
+test-only two block drop
+rejoin pos=(-0.4999999850988388, 73.12322822731804, 3.500000022351742) attached=true
+sealed=true far table=Block{minecraft:crafting_table}
+reopened plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open true moving false count 79 shoes 0 table Block{minecraft:crafting_table} barrel 27 diamond
+restored plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open false moving false count 79 shoes 0 table Block{minecraft:crafting_table} barrel 27 diamond
+reloaded window Block{minecraft:cyan_stained_glass}
+from helm plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open true moving false count 79 shoes 0 table Block{minecraft:crafting_table} barrel 27 diamond
+saved panel SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3]
+before release plan SlidePlan[low=BlockPos{x=1, y=1, z=-2}, high=BlockPos{x=5, y=4, z=2}, face=east, travel=3] open true moving false count 79 shoes 0 table Block{minecraft:crafting_table} barrel 27 diamond
+button 原地固定… true
+button 确认原地固定 true
+sealed=true far table=Block{minecraft:crafting_table}
+converted plan null open false moving false count 79 shoes 0 table Block{minecraft:air} barrel 27 diamond

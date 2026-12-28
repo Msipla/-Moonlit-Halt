@@ -27,7 +27,7 @@ final class Assembly {
 
     private static Plan scan(ServerPlayer p,BlockPos origin) {
         ServerLevel w=p.serverLevel();
-        require(!p.isSpectator() && p.mayBuild() && p.getMainHandItem().is(KIT),"主手拿展开器，右击控制台预览自造船");
+        require(!p.isSpectator() && p.mayBuild() && p.getMainHandItem().is(KIT),"主手拿展开器，右击控制台预览自建基地");
         require(origin.above().closerToCenterThan(p.position(),6) && !VSGameUtilsKt.isBlockInShipyard(w,origin),"请靠近待装配的控制台");
         require(w.getBlockState(origin).is(Blocks.IRON_BLOCK) && w.getBlockState(origin.above()).is(HELM),"控制台下方需要一个铁块作为龙骨");
         var plan=layout(p,origin,null);
@@ -35,13 +35,13 @@ final class Assembly {
         var ends=ShipAssembler.findMinAndMax(blocks.keySet());
         var area=new AABB(ends.getFirst(),ends.getSecond().offset(1,2,1)).deflate(.01);
         require(!VSGameUtilsKt.getShipsIntersecting(w,area).iterator().hasNext(),"其他载具占用装配区域");
-        require(w.getEntities((net.minecraft.world.entity.Entity)null,area,e->!e.isSpectator()).isEmpty(),"请站在船体范围外，移走船内生物、物品和展示框");
+        require(w.getEntities((net.minecraft.world.entity.Entity)null,area,e->!e.isSpectator()).isEmpty(),"请站在基地范围外，移走内部生物、物品和展示框");
         return plan;
     }
 
     // Only first assembly moves blocks. A refit reads the connected ship in place,
     // including its active containers, and never transfers or recreates a block entity.
-    private static Plan layout(ServerPlayer p, BlockPos origin, org.valkyrienskies.core.api.ships.LoadedServerShip ship) {
+    static Plan layout(ServerPlayer p, BlockPos origin, org.valkyrienskies.core.api.ships.LoadedServerShip ship) {
         var w = p.serverLevel();
         boolean refit = ship != null;
         var blocks=new LinkedHashMap<BlockPos,BlockState>();
@@ -58,10 +58,11 @@ final class Assembly {
                 (refit || w.getWorldBorder().isWithinBounds(pos)), "超出已加载的可建造区域");
             var s=w.getBlockState(pos);
             if(s.isAir())continue;
+            require(!s.is(SHOE),"请等待滑轨复位");
             var rel=pos.subtract(origin);
             if(rel.getY()<0 || Math.abs(rel.getX())>15 || Math.abs(rel.getZ())>15 || rel.getY()>15)
                 throw new IllegalArgumentException(refit ? "超出整备范围 · 龙骨左右前后各 15 格，向上 15 格"
-                    : "船底须悬空，四周断开 · 检查 "+pos.toShortString());
+                    : "底盘须悬空，四周断开 · 检查 "+pos.toShortString());
             if (refit) {
                 require(VSGameUtilsKt.getLoadedShipManagingPos(w,pos)==ship, "发现不属于本船的连接");
                 require(!s.is(CORE) || pos.equals(origin), "发现第二根龙骨");
@@ -84,12 +85,12 @@ final class Assembly {
             if(s.is(MOTOR))motors.add(rel);
             if(s.is(BEACON))lamps.add(rel);
             blocks.put(pos,s);
-            require(blocks.size()<=LIMIT,"相连方块超过 2048，请检查支架、码头和船体");
+            require(blocks.size()<=LIMIT,"相连方块超过 2048，请检查支架、码头和主体");
             for(var dir:Direction.values())queue.addLast(pos.relative(dir));
         }
         require(blocks.size()>=5,"先搭好甲板再装配");
-        require(!motors.isEmpty() && motors.size()<=16,"请在船体上安装 1 至 16 台推进器，桨叶朝南");
-        if (refit) require(blocks.values().stream().anyMatch(s -> s.is(HELM)), "请在相连船体上安装控制台");
+        require(!motors.isEmpty() && motors.size()<=16,"请在主体上安装 1 至 16 台推进器，桨叶朝南");
+        if (refit) require(blocks.values().stream().anyMatch(s -> s.is(HELM)), "请在相连主体上安装控制台");
         Room room=Room.OPEN;
         if(!lamps.isEmpty()){
             require(lamps.size()==2,"使用两盏舱界灯标出密封舱相对的两个角，或全部取下");
@@ -134,9 +135,9 @@ final class Assembly {
         var w=player.serverLevel();
         var origin=drive.getBlockPos();
         require(player.isAlive() && player.mayBuild() && drive.ownedBy(player) && Drive.aboard(player)==drive,
-            "请由船主登船整备");
+            "请由基地主人在基地上整备");
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,origin);
-        require(ship!=null && ship.isStatic() && drive.readyForWork(), "请停稳自造船，退出潜航并收起驻泊部件");
+        require(ship!=null && ship.isStatic() && drive.readyForWork(), "请停稳自建基地，退出潜航并收起停驻部件");
         return layout(player,origin,ship);
     }
 
@@ -148,9 +149,34 @@ final class Assembly {
             long ticket=w.random.nextLong();
             var buf=preview(player,plan);
             new Revision(plan.origin,ticket,drive.motors.size(),drive.room.valid()).write(buf);
+            if(drive.slide.plan!=null)buf.writeBytes(drive.slide.plan.encode());
             orders.put(player,new WorkOrder(new java.lang.ref.WeakReference<>(drive),w.getGameTime()+12000,ticket,plan));
             ServerPlayNetworking.send(player,PREVIEW,buf);
         } catch (IllegalArgumentException ex) {drive.say(player,ex.getMessage());}
+    }
+
+    static Map<BlockPos,BlockState> relative(Plan plan){
+        var model=new LinkedHashMap<BlockPos,BlockState>();
+        plan.blocks.forEach((p,state)->model.put(p.subtract(plan.origin),state));
+        return model;
+    }
+
+    static void rail(ServerPlayer p,long ticket,SlidePlan plan,boolean deploy){
+        var order=orders.get(p);
+        if(order==null||order.ticket!=ticket)return;
+        orders.remove(p);
+        var d=order.drive.get();
+        try{
+            var w=p.serverLevel();
+            require(d!=null&&d.getLevel()==w&&w.getGameTime()<=order.expires,"整备已过期，请重读蓝图");
+            var live=current(p,d);
+            require(order.plan.equals(live),"主体已变化，请重读蓝图");
+            var survey=plan.survey(relative(live),false);
+            require(survey.error()==null,survey.error());
+            d.slide.plan=plan;d.syncHull();
+            if(deploy)d.slide.toggle(d,p);
+            else d.say(p,"滑轨已定程 · 空手操作滑轨座或从蓝图展开");
+        }catch(IllegalArgumentException ex){note(p,ex.getMessage());}
     }
 
     static void applyRefit(ServerPlayer player,BlockPos keel,long ticket) {
@@ -162,7 +188,7 @@ final class Assembly {
             var drive=order.drive.get();
             require(drive!=null && world==drive.getLevel() && world.getGameTime()<=order.expires, "整备已过期，请重新检查");
             var plan=current(player,drive);
-            require(order.plan.equals(plan), "船体已变化，请重新检查");
+            require(order.plan.equals(plan), "主体已变化，请重新检查");
             if (plan.room.valid()) {
                 var fault=plan.room.inspect(world,keel);
                 if (fault!=null) throw new IllegalArgumentException(fault.describe());
@@ -193,7 +219,7 @@ final class Assembly {
                 orders.remove(p);
                 var d=order.drive.get();
                 require(d!=null && d.getLevel()==w && order.expires>=w.getGameTime(),"整备已过期，请重新打开");
-                require(order.plan.equals(current(p,d)),"船体已变化，未施工，请重读蓝图");
+                require(order.plan.equals(current(p,d)),"主体已变化，未施工，请重读蓝图");
                 Shipwright.build(p,order.plan,changes,true);
                 refit(p,d);
             } else {
@@ -202,7 +228,7 @@ final class Assembly {
                 previews.remove(p);
                 require(pending.dimension.equals(w.dimension().location().toString()) && pending.until>=w.getGameTime(),
                     "预览已过期，请重新打开");
-                require(pending.plan.equals(scan(p,pending.plan.origin)),"船体已变化，未施工，请重读蓝图");
+                require(pending.plan.equals(scan(p,pending.plan.origin)),"主体已变化，未施工，请重读蓝图");
                 Shipwright.build(p,pending.plan,changes,false);
                 inspect(p,pending.plan.origin);
             }
@@ -219,7 +245,7 @@ final class Assembly {
         Plan plan;
         try {
             plan=scan(p,pending.plan.origin);
-            require(plan.equals(pending.plan),"船体已变化，请重新预览");
+            require(plan.equals(pending.plan),"主体已变化，请重新预览");
         } catch(IllegalArgumentException ex) {note(p,ex.getMessage());return;}
         var base=plan.origin;
         if(!w.setBlock(base,CORE.defaultBlockState(),Block.UPDATE_CLIENTS)){note(p,"无法安装龙骨");return;}
@@ -235,6 +261,6 @@ final class Assembly {
             note(p,"物理装配中断，请检查存档和日志");return;
         }
         if(!p.isCreative())p.getMainHandItem().shrink(1);
-        note(p,"自造船装配完成 · 登船后右击控制台或龙骨，船头朝北");
+        note(p,"基地装配完成 · 登上后右击控制台或龙骨，正前方朝北");
     }
 }

@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
@@ -26,6 +27,9 @@ public final class Wayfarer implements ModInitializer {
     static final SoundEvent ENGINE=SoundEvent.createVariableRangeEvent(id("engine"));
     static final SoundEvent CLUTCH=SoundEvent.createVariableRangeEvent(id("clutch"));
     static final SoundEvent BRAKE=SoundEvent.createVariableRangeEvent(id("brake"));
+    static final Block RAIL=new SlideRail(), SHOE=new SlideRail.Shoe();
+    static final ResourceLocation ROAD=id("road");
+    static final ResourceLocation SLIDE=id("slide");
     static final ResourceLocation BUILD=id("loft_build");
     static final ResourceLocation NAV=id("nav"), REFIT=id("refit");
     static final ResourceLocation CONTROL = id("control"), STATUS = id("status");
@@ -58,6 +62,7 @@ public final class Wayfarer implements ModInitializer {
         Registry.register(BuiltInRegistries.ITEM,id(name),new BlockItem(block,new Item.Properties()));
     }
     public void onInitialize() {
+        ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->Boarding.join(handler.player));
         for(var sound:new SoundEvent[]{ENGINE,CLUTCH,BRAKE})
             Registry.register(BuiltInRegistries.SOUND_EVENT,sound.getLocation(),sound);
         part("helm",HELM);part("motor",MOTOR);part("marker",BEACON);
@@ -77,13 +82,15 @@ public final class Wayfarer implements ModInitializer {
         Registry.register(BuiltInRegistries.BLOCK,id("gangway_step"),STEP);
         part("parlor",PARLOR);
         part("spindle",SPINDLE);
+        part("rail",RAIL);
+        Registry.register(BuiltInRegistries.BLOCK,id("slide_shoe"),SHOE);
         Registry.register(BuiltInRegistries.BLOCK,id("wing"),WING);
         Registry.register(BuiltInRegistries.BLOCK,id("parlor_panel"),PANE);
         LOCKER_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("parlor"),
             FabricBlockEntityTypeBuilder.create(ParlorDesk.Locker::new,PARLOR).build());
         GALLEY_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("galley"),
             FabricBlockEntityTypeBuilder.create(Galley.Oven::new,GALLEY).build());
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(MOTOR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(PARLOR);e.accept(SPINDLE);});
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(MOTOR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(PARLOR);e.accept(SPINDLE);e.accept(RAIL);});
         ServerPlayNetworking.registerGlobalReceiver(WING_SAVE,(server,player,handler,buf,sender)->{
             if(buf.readableBytes()!=16+WingPlan.BYTES)return;
             var keel=buf.readBlockPos();
@@ -95,6 +102,22 @@ public final class Wayfarer implements ModInitializer {
                 Drive d=Drive.aboard(player);
                 if(d!=null && d.getBlockPos().equals(keel))d.wings.save(d,player,ticket,plan);
             });
+        });
+        ServerPlayNetworking.registerGlobalReceiver(ROAD,(server,player,handler,buf,sender)->{
+            if(buf.readableBytes()!=18)return;
+            var keel=buf.readBlockPos();long id=buf.readLong();int cell=buf.readUnsignedShort();
+            server.execute(()->{
+                var d=Drive.aboard(player);
+                if(d!=null&&keel.equals(d.getBlockPos()))d.cut(player,id,cell);
+            });
+        });
+        ServerPlayNetworking.registerGlobalReceiver(SLIDE,(server,player,handler,buf,sender)->{
+            if(buf.readableBytes()!=9+SlidePlan.BYTES)return;
+            long ticket=buf.readLong();
+            int act=buf.readUnsignedByte();
+            byte[] bytes=new byte[SlidePlan.BYTES];buf.readBytes(bytes);
+            var plan=SlidePlan.decode(bytes);
+            if(plan!=null&&act<=1)server.execute(()->Assembly.rail(player,ticket,plan,act==1));
         });
         ServerPlayNetworking.registerGlobalReceiver(BUILD,(server,player,handler,buf,sender)->{
             if(buf.readableBytes()<14||buf.readableBytes()>10+Loft.LIMIT*4)return;
@@ -158,7 +181,7 @@ public final class Wayfarer implements ModInitializer {
             int size = packet.readableBytes();
             if (size != 1 && size != 9) return null;
             int action = packet.readUnsignedByte();
-            if (size == 9 && action >= 40 || size == 1 && (action >= 37 && action <= 39)) return null;
+            if (size == 9 && action >= 40 || size == 1 && (action>=14 && action<=16 || action >= 37 && action <= 39)) return null;
             return new Control(action, size == 9 ? packet.readBlockPos() : null);
         }
 

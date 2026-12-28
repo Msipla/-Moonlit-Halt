@@ -150,16 +150,20 @@ final class Passage {
             }
             case SAIL -> { }
         }
-        if (mode == Hull.Mode.LAND) return null;
+        // Wheel-height steps can be followed by the suspension. Check the body and roof.
+        boolean road=mode==Hull.Mode.LAND;
         // Check before the first rotation and before engaging thrust after a pivot.
         boolean engaging = pilot.gear != 0 && !advancing;
         advancing = pilot.gear != 0;
         if (!engaging && now < lookAt) return null;
         lookAt = now + 4;
         double delta = Pilotage.wrap(pilot.bearing - heading);
-        if (Math.abs(delta) > 2 && sweptTurn(w, ship, delta))
+        if (Math.abs(delta) > 2 && sweptTurn(w, ship, delta, road))
             return "转向净空不足  ·  已制动";
-        if (advancing && blocked(w, ship)) return pilot.astern ? "船尾受阻  ·  已制动" : "前方受阻  ·  已制动";
+        if (advancing && blocked(w, ship, road)) {
+            if(road)return pilot.astern?"后方受阻  ·  已制动":"前方受阻  ·  已制动，停稳后可勘路";
+            return pilot.astern ? "船尾受阻  ·  已制动" : "前方受阻  ·  已制动";
+        }
         return null;
     }
 
@@ -172,7 +176,7 @@ final class Passage {
 
     // For a commanded turn inspect the outside rows at successive yaw offsets.
     // Rotate around the centre of mass, which can be far from a custom keel.
-    private boolean sweptTurn(LevelReader w, Ship ship, double delta) {
+    private boolean sweptTurn(LevelReader w, Ship ship, double delta,boolean road) {
         var box = ship.getShipAABB();
         if (box == null) return true;
         int width = box.maxX() - box.minX(), length = box.maxZ() - box.minZ();
@@ -198,7 +202,7 @@ final class Passage {
                     double dz = box.minZ() + .5 + (!end ? i : side == 0 ? 0 : length - 1) - centre.z;
                     double x = centre.x + c * dx - s * dz;
                     double z = centre.z + s * dx + c * dz;
-                    for (int j = 0; j < height; j++) {
+                    for (int j = road&&height>1?1:0; j < height; j++) {
                         ship.getShipToWorld().transformPosition(p.set(x, box.minY() + j + .5, z));
                         if (obstructed(w, p, cell)) return true;
                     }
@@ -208,7 +212,7 @@ final class Passage {
         return false;
     }
 
-    private boolean blocked(LevelReader w, Ship ship) {
+    private boolean blocked(LevelReader w, Ship ship,boolean road) {
         var box = ship.getShipAABB();
         if (box == null) return true;
         var v = new Vector3d();
@@ -220,7 +224,7 @@ final class Passage {
         for (int z = 1; z <= Math.ceil(travel); z++) {
             double step = Math.min(z, travel);
             double front = pilot.astern ? box.maxZ() - .5 + step : box.minZ() + .5 - step;
-            for (int i = 0; i < width; i++) for (int j = 0; j < high; j++) {
+            for (int i = 0; i < width; i++) for (int j = road&&high>1?1:0; j < high; j++) {
                 ship.getShipToWorld().transformPosition(v.set(box.minX() + i + .5, box.minY() + j + .5, front));
                 if (obstructed(w, v, cell)) return true;
             }

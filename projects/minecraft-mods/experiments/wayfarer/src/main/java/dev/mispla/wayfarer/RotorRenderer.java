@@ -6,6 +6,7 @@ import java.util.WeakHashMap;
 import org.joml.Vector3d;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -22,6 +23,27 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         var world=drive.getLevel();
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(world,drive.getBlockPos());
         if(ship==null)return;
+        var slide=drive.slide;
+        if(slide.moving()){
+            var face=slide.plan.face();
+            float step=slide.position(world.getGameTime()+(double)partial);
+            pose.pushPose();
+            pose.translate(face.getStepX()*step,0,face.getStepZ()*step);
+            var renderer=Minecraft.getInstance().getBlockRenderer();
+            int sky=world.getBrightness(net.minecraft.world.level.LightLayer.SKY,
+                drive.getBlockPos().offset(slide.plan.high()).above());
+            for(var cell:slide.cargo().entrySet()){
+                pose.pushPose();
+                var pos=cell.getKey();
+                pose.translate(pos.getX(),pos.getY(),pos.getZ());
+                var state=SlidePlan.material(cell.getValue());
+                // Sample daylight above the roof. The keel is usually below an opaque deck.
+                int lit=LightTexture.pack(Math.max(state.getLightEmission(),LightTexture.block(light)),sky);
+                renderer.renderSingleBlock(state,pose,buffers,lit,overlay);
+                pose.popPose();
+            }
+            pose.popPose();
+        }
         var stroke=drive.wings.animation();
         if(stroke!=null) {
             var wing=stroke.mount();

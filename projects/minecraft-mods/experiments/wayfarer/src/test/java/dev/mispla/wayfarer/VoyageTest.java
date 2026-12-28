@@ -279,6 +279,7 @@ public final class VoyageTest {
         DockViewTest.check();
         RefitTest.check();
         LoftTest.check();
+        SlideTest.check();
         BalconyTest.check();
         ParlorTest.check();
         WingPlanTest.check();

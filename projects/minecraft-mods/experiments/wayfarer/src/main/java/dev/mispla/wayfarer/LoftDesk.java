@@ -22,6 +22,8 @@ final class LoftDesk extends Screen {
     private static final String[] TOOLS={"添建","换材","拆除","取样","框选","粘贴"};
     private static final int[] ICONS={1,2,3,4,8,9};
     private static final String[] GROUP={"木作","窗灯","石材"};
+    SlidePlan saved;
+    private SlideBench rail;
     private final Shipyard yard;
     final Loft draft;
     private final long ticket;
@@ -39,12 +41,12 @@ final class LoftDesk extends Screen {
     private long until,discardUntil;
     private String message,problem,hover;
     private Matrix4f frame;
-    private Hull.Blueprint bounds;
+    Hull.Blueprint bounds;
     private int[] bill;
     private Loft.Quote quote;
 
     LoftDesk(Shipyard yard,Hull.Blueprint hull,boolean aboard,long ticket) {
-        super(Component.literal("船体蓝图"));
+        super(Component.literal("基地蓝图"));
         this.yard=yard;this.aboard=aboard;this.ticket=ticket;
         draft=new Loft(hull.blocks());
         bounds=hull;cut=hull.high().getY();
@@ -52,7 +54,7 @@ final class LoftDesk extends Screen {
         bill=draft.bill();
     }
     public boolean isPauseScreen(){return false;}
-    private Brass.Key key(int a,int z,int width,int height,String name,Runnable action){
+    Brass.Key key(int a,int z,int width,int height,String name,Runnable action){
         return addRenderableWidget(new Brass.Key(a,z,width,height,name,action));
     }
     private Brass.Key stamp(int a,int z,int icon,String name,Runnable action){
@@ -62,12 +64,19 @@ final class LoftDesk extends Screen {
         camera.turn(33,27,Util.getMillis());zoom=1;panX=panY=0;cut=bounds.high().getY();controls();
     }
     private void controls(){
-        if(review||commit==null)return;
+        if(review)return;
+        up.active=cut<bounds.high().getY();down.active=cut>bounds.low().getY();
+        if(rail!=null||commit==null)return;
         for(int i=0;i<tools.length;i++)tools[i].selected=tool==i;
         tools[5].active=!clip.isEmpty();
         undo.active=draft.hasHistory(false);redo.active=draft.hasHistory(true);
         mirror.selected=mirrored;commit.active=problem==null&&!draft.changes().isEmpty();
-        up.active=cut<bounds.high().getY();down.active=cut>bounds.low().getY();
+    }
+    void rebuild(){drag=-1;rebuildWidgets();}
+    void leaveRail(){rail=null;rebuild();}
+    private void openRail(){
+        if(!draft.changes().isEmpty()){warn("请先施工或撤销改动，再为实船设定滑轨");return;}
+        corner=null;rail=new SlideBench(this,ticket);rebuild();
     }
     private void select(int i){tool=i;corner=null;until=0;controls();}
     private void change(int delta){
@@ -101,11 +110,17 @@ final class LoftDesk extends Screen {
             k.accent=GOLD;k.active=quote==null||quote.fault()==null;
             return;
         }
+        up=key(r+6,t+2,19,16,"+",()->change(1));
+        down=key(r+6,t+42,19,16,"−",()->change(-1));
+        key(r+4,b-40,23,17,"俯",()->camera.turn(0,90,Util.getMillis()));
+        key(r+4,b-19,23,17,"全",this::reset);
+        if(rail!=null){rail.init(x,y,w,h);controls();return;}
         int end=x+w-9;
+        if(aboard)key(end-195,y+5,40,17,"滑轨",this::openRail).accent=GOLD;
         undo=stamp(end-152,y+4,5,"撤销",()->history(false));
         redo=stamp(end-130,y+4,6,"重做",()->history(true));
         mirror=stamp(end-108,y+4,7,"左右镜像",()->{mirrored=!mirrored;controls();});
-        key(end-83,y+5,80,17,"船况与"+(aboard?"整备":"装配"),()->{
+        key(end-83,y+5,80,17,"检查与"+(aboard?"整备":"装配"),()->{
             if(draft.changes().isEmpty())minecraft.setScreen(yard);
             else warn("请先施工，或撤销改动再返回");
         });
@@ -114,10 +129,6 @@ final class LoftDesk extends Screen {
             int k=i;
             tools[i]=stamp(x+9,t+2+i*step,ICONS[i],TOOLS[i],()->select(k));
         }
-        up=key(r+6,t+2,19,16,"+",()->change(1));
-        down=key(r+6,t+42,19,16,"−",()->change(-1));
-        key(r+4,b-40,23,17,"俯",()->camera.turn(0,90,Util.getMillis()));
-        key(r+4,b-19,23,17,"全",this::reset);
         key(x+10,paletteY+2,42,19,GROUP[material/8]+" ›",()->{
             material=(material+8)%24;rebuildWidgets();
         });
@@ -194,16 +205,19 @@ final class LoftDesk extends Screen {
     }
     public boolean mouseClicked(double u,double v,int btn){
         if(review)return super.mouseClicked(u,v,btn);
-        int n=swatch(u,v);
+        if(rail!=null&&btn==0&&rail.press(u,v))return true;
+        int n=rail==null?swatch(u,v):-1;
         if(n>=0){material=n;if(tool>1)select(1);return true;}
         if(inside(u,v)){
             if(btn==1||btn==0&&hasShiftDown())drag=btn;
+            else if(rail!=null)rail.click(pick(u,v));
             else edit(pick(u,v),btn==2?3:tool);
             return true;
         }
         return super.mouseClicked(u,v,btn);
     }
     public boolean mouseDragged(double u,double v,int btn,double dx,double dy){
+        if(rail!=null&&btn==0&&rail.drag(u))return true;
         if(!review&&drag==btn){
             if(btn==0||hasShiftDown()){
                 panX=Mth.clamp(panX+(float)dx,-w,w);panY=Mth.clamp(panY+(float)dy,-h,h);
@@ -213,6 +227,7 @@ final class LoftDesk extends Screen {
         return super.mouseDragged(u,v,btn,dx,dy);
     }
     public boolean mouseReleased(double u,double v,int btn){
+        if(rail!=null)rail.release();
         drag=-1;return super.mouseReleased(u,v,btn);
     }
     public boolean mouseScrolled(double u,double v,double n){
@@ -224,6 +239,7 @@ final class LoftDesk extends Screen {
         panX=dx-(dx-panX)*zoom/old;panY=dy-(dy-panY)*zoom/old;return true;
     }
     public boolean keyPressed(int k,int sc,int mod){
+        if(rail!=null){if(k==256){leaveRail();return true;}return super.keyPressed(k,sc,mod);}
         if(!review&&hasControlDown()&&(k==90||k==89)){history(k==89||hasShiftDown());return true;}
         if(k==256&&review){review(false);return true;}
         if(k==256&&corner!=null){corner=null;return true;}
@@ -234,7 +250,7 @@ final class LoftDesk extends Screen {
         }
         return super.keyPressed(k,sc,mod);
     }
-    private static void line(GuiGraphics g,Vector3f a,Vector3f b,int rgb) {
+    static void line(GuiGraphics g,Vector3f a,Vector3f b,int rgb) {
         float u=b.x-a.x,v=b.y-a.y;
         int count=Math.max(1,(int)Math.ceil(Math.max(Math.abs(u),Math.abs(v))));
         for(int i=0;i<=count;i++){
@@ -268,7 +284,7 @@ final class LoftDesk extends Screen {
         var pose=g.pose();pose.pushPose();
         pose.translate((l+r)*.5+panX,(t+b)*.5+panY,165);
         camera.update(Util.getMillis());
-        camera.apply(pose,bounds,cut,null,r-l,b-t,zoom);
+        camera.apply(pose,rail==null?bounds:rail.view(),cut,null,r-l,b-t,zoom);
         // Compress depth only. Very close zoom must not clip the bow or cover controls.
         var matrix=pose.last().pose();
         matrix.m02(matrix.m02()*.12f).m12(matrix.m12()*.12f).m22(matrix.m22()*.12f).m32(165+(matrix.m32()-165)*.12f);
@@ -278,6 +294,10 @@ final class LoftDesk extends Screen {
         for(var e:draft.model.entrySet()){
             var pos=e.getKey();if(pos.getY()>cut)continue;
             pose.pushPose();pose.translate(pos.getX(),pos.getY(),pos.getZ());
+            if(rail!=null){
+                float amount=rail.offset(pos);
+                pose.translate(amount*rail.dx(),0,amount*rail.dz());
+            }
             renderer.renderSingleBlock(e.getValue(),pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
             pose.popPose();
         }
@@ -289,6 +309,10 @@ final class LoftDesk extends Screen {
             int a=Math.round(dot.x),z=Math.round(dot.y);
             g.fill(a-2,z-2,a+2,z+2,INK);
             g.fill(a-1,z-1,a+1,z+1,e.getValue()==Loft.EMPTY?ALERT:FOAM);
+        }
+        if(rail!=null){
+            rail.overlay(g,frame,rail.picking()?pick(mx,my):null,cut);
+            g.flush();pose.popPose();g.disableScissor();return;
         }
         if(corner!=null)DockView.mark(g,frame,corner,GOLD);
         var hit=review?null:pick(mx,my);
@@ -306,7 +330,7 @@ final class LoftDesk extends Screen {
         }
         g.flush();pose.popPose();g.disableScissor();
     }
-    private void text(GuiGraphics g,String s,int x,int y,int limit,int color){
+    void text(GuiGraphics g,String s,int x,int y,int limit,int color){
         g.drawString(font,fit(font,s,limit),x,y,color,false);
     }
     private void sheet(GuiGraphics g){
@@ -341,8 +365,15 @@ final class LoftDesk extends Screen {
         hover=null;
         g.fill(0,0,width,height,0xb0081116);
         Brass.base(g,x,y,w,h);
-        text(g,"造船台",x+30,y+10,40,IVORY);
-        text(g,(aboard?"驻泊":"船坞")+"  /  "+draft.model.size()+" 格",x+71,y+10,w-234,GOLD);
+        if(rail!=null){
+            scene(g,mx,my);
+            text(g,"层",r+11,t+20,15,MUTED);
+            text(g,""+(cut+1),r+10,t+31,17,GOLD);
+            rail.paint(g,mx,my,rail.picking()?pick(mx,my):null);
+            super.render(g,mx,my,dt);return;
+        }
+        text(g,"建造台",x+30,y+10,40,IVORY);
+        text(g,(aboard?"停驻":"工坊")+"  /  "+draft.model.size()+" 格",x+71,y+10,w-(aboard?278:234),GOLD);
         scene(g,mx,my);
         if(!review){
             int amount=draft.changes().size();

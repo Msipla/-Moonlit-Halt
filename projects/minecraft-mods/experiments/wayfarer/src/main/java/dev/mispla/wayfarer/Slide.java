@@ -1,0 +1,197 @@
+package dev.mispla.wayfarer;
+
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.*;
+import net.minecraft.sounds.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import org.joml.Vector3d;
+import org.valkyrienskies.core.api.ships.LoadedServerShip;
+import org.valkyrienskies.mod.common.VSGameUtilsKt;
+
+/** The motor owns geometry, never an inventory. Survey real blocks anew at either stop. */
+final class Slide {
+    SlidePlan plan;
+    boolean open;
+    private long start;
+    private Map<BlockPos,Integer> cargo=Map.of();
+    private boolean interrupted;
+    private Map<BlockPos,BlockState> fixed=Map.of();
+    private static final int FLAGS=Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE|Block.UPDATE_SUPPRESS_DROPS;
+    private static final Set<Drive> running=Collections.newSetFromMap(new WeakHashMap<>());
+
+    boolean moving(){return !cargo.isEmpty();}
+    boolean out(){return open||moving();}
+    Map<BlockPos,Integer> cargo(){return cargo;}
+    float position(double now){
+        float f=SlidePlan.ease((now-start)/plan.duration());
+        return (open?1-f:f)*plan.travel();
+    }
+    static boolean busy(ServerLevel level,BlockPos pos){
+        for(var d:running){
+            var s=d.slide;
+            if(d.isRemoved()||d.getLevel()!=level||!s.moving()||level.getGameTime()-s.start>80)continue;
+            var rel=pos.subtract(d.getBlockPos());
+            if(s.cargo.containsKey(s.open?rel.relative(s.plan.face(),-s.plan.travel()):rel))return true;
+        }
+        return false;
+    }
+    void write(CompoundTag tag){
+        if(plan==null)return;
+        tag.putByteArray("Rail",plan.encode());
+        tag.putBoolean("RailOpen",open);
+        if(!moving())return;
+        tag.putLong("RailStart",start);
+        byte[] stock=new byte[cargo.size()*4];
+        int i=0;
+        for(var e:cargo.entrySet()){
+            var p=e.getKey();
+            stock[i++]=(byte)p.getX();stock[i++]=(byte)p.getY();stock[i++]=(byte)p.getZ();stock[i++]=e.getValue().byteValue();
+        }
+        tag.putByteArray("RailStock",stock);
+    }
+    void read(CompoundTag tag,boolean client){
+        plan=SlidePlan.decode(tag.getByteArray("Rail"));
+        open=plan!=null&&tag.getBoolean("RailOpen");
+        cargo=Map.of();fixed=Map.of();interrupted=false;
+        var stock=tag.getByteArray("RailStock");
+        if(plan==null||stock.length==0||stock.length>4*SlidePlan.LIMIT||stock.length%4!=0)return;
+        Map<BlockPos,Integer> saved=new LinkedHashMap<>();
+        for(int i=0;i<stock.length;i+=4){
+            var p=new BlockPos(stock[i],stock[i+1],stock[i+2]);
+            int id=stock[i+3];
+            if(!plan.contains(p)||id<1||id>32||saved.put(p,id)!=null)return;
+        }
+        start=tag.getLong("RailStart");cargo=saved;
+        // After a server restart restore only surviving shoes. Never spawn cargo from a tag.
+        interrupted=!client;
+    }
+    private BlockState shoe(int id){
+        return Wayfarer.SHOE.defaultBlockState().setValue(SlideRail.Shoe.ID,id);
+    }
+    private BlockPos home(BlockPos p){return open?p.relative(plan.face(),-plan.travel()):p;}
+    private String clearance(Drive d,ServerPlayer p,LoadedServerShip ship,boolean underway,boolean full){
+        var w=p.serverLevel();var keel=d.getBlockPos();
+        for(var cell:plan.sweep()){
+            var pos=keel.offset(cell);
+            if(w.isOutsideBuildHeight(pos)||!w.hasChunkAt(pos)||VSGameUtilsKt.getLoadedShipManagingPos(w,pos)!=ship||
+                !w.mayInteract(p,pos))return "滑道越过基地边界";
+            var id=cargo.get(home(cell));
+            var expected=id==null?Loft.EMPTY:underway?shoe(id):SlidePlan.material(id);
+            if(w.getBlockState(pos)!=expected||w.getBlockEntity(pos)!=null)return "滑道有变化 · "+cell.toShortString();
+            if(full&&id!=null){
+                for(var dir:Direction.values()){
+                    var n=pos.relative(dir);
+                    if(w.isOutsideBuildHeight(n))continue;
+                    if(!w.hasChunkAt(n))return "滑道附近尚未加载";
+                    var s=w.getBlockState(n);
+                    if(!s.isAir()&&!s.is(Wayfarer.HELM)&&!s.is(Wayfarer.SHOE)&&SlidePlan.code(s)<1&&
+                        (!s.isCollisionShapeFullBlock(w,n)||s.getBlock() instanceof FallingBlock))
+                        return "请移走舱外附着物 · "+n.subtract(keel).toShortString();
+                }
+            }
+            String reason=DeckMount.outside(p,ship,pos,full,"请清空滑道和舱顶",0,1.12);
+            if(reason!=null)return reason;
+        }
+        return null;
+    }
+    void toggle(Drive d,ServerPlayer p){
+        var w=p.serverLevel();
+        var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,d.getBlockPos());
+        if(plan==null||moving()||ship==null||!ship.isStatic()||!d.docked()||!p.isAlive()||!p.mayBuild()||
+            !d.ownedBy(p)||Drive.aboard(p)!=d||d.patio.out()||d.wings.out()||d.bridge.out()){
+            d.say(p,"请由基地主人停稳、退出潜航并收起其他部件");return;
+        }
+        Assembly.Plan hull;
+        try{hull=Assembly.layout(p,d.getBlockPos(),ship);}
+        catch(IllegalArgumentException ex){d.say(p,ex.getMessage());return;}
+        var survey=plan.survey(Assembly.relative(hull),open);
+        if(survey.error()!=null){d.say(p,survey.error());return;}
+        for(var room:List.of(d.room,hull.room())){
+            if(!room.valid())continue;
+            for(var cell:plan.sweep()){
+                if(cell.getX()>=room.min().getX()&&cell.getX()<=room.max().getX()&&cell.getY()>=room.min().getY()
+                    &&cell.getY()<=room.max().getY()&&cell.getZ()>=room.min().getZ()&&cell.getZ()<=room.max().getZ()){
+                    d.say(p,"滑道穿过密封舱，请调整舱界");return;
+                }
+            }
+        }
+        cargo=survey.cargo();
+        var fault=clearance(d,p,ship,false,true);
+        if(fault!=null){cargo=Map.of();d.say(p,fault);return;}
+        fixed=new HashMap<>(hull.blocks());
+        for(var cell:cargo.keySet())fixed.remove(d.getBlockPos().offset(plan.at(cell,open)));
+        start=w.getGameTime();running.add(d);
+        var reserve=new LinkedHashMap<BlockPos,BlockState>();
+        cargo.forEach((cell,id)->reserve.put(d.getBlockPos().offset(plan.at(cell,open)),shoe(id)));
+        if(!replace(w,reserve)){
+            cancel(d,w);d.say(p,"滑轨未能锁定");return;
+        }
+        sound(d,ship,open?SoundEvents.PISTON_CONTRACT:SoundEvents.PISTON_EXTEND,.7f);
+        d.syncHull();
+    }
+    private static boolean replace(ServerLevel w,Map<BlockPos,BlockState> targets){
+        var before=new LinkedHashMap<BlockPos,BlockState>();
+        for(var pos:targets.keySet())before.put(pos,w.getBlockState(pos));
+        var touched=new ArrayList<BlockPos>();
+        try{
+            for(var e:targets.entrySet()){
+                var pos=e.getKey();
+                if(w.getBlockState(pos)!=before.get(pos))throw new IllegalStateException();
+                touched.add(pos);
+                if(!w.setBlock(pos,e.getValue(),FLAGS)||w.getBlockState(pos)!=e.getValue())throw new IllegalStateException();
+            }
+            return true;
+        }catch(RuntimeException error){
+            Collections.reverse(touched);
+            for(var pos:touched)if(w.getBlockState(pos)==targets.get(pos))w.setBlock(pos,before.get(pos),FLAGS);
+            return false;
+        }
+    }
+    private void clear(Drive d){
+        running.remove(d);cargo=Map.of();fixed=Map.of();interrupted=false;d.syncHull();
+    }
+    private void cancel(Drive d,ServerLevel w){
+        cargo.forEach((cell,id)->{
+            var pos=d.getBlockPos().offset(plan.at(cell,open));
+            if(w.hasChunkAt(pos)&&w.getBlockState(pos)==shoe(id))w.setBlock(pos,SlidePlan.material(id),FLAGS);
+        });
+        clear(d);
+    }
+    void tick(Drive d,ServerLevel w,LoadedServerShip ship,ServerPlayer pilot){
+        if(!moving())return;
+        long elapsed=w.getGameTime()-start;
+        boolean end=elapsed>=plan.duration();
+        if(interrupted||pilot==null||!pilot.mayBuild()||!d.docked()||elapsed<0||elapsed>80){
+            cancel(d,w);return;
+        }
+        if(!end&&elapsed%3!=0)return;
+        var fault=clearance(d,pilot,ship,true,end);
+        if(fault!=null){cancel(d,w);d.say(pilot,fault+"，已停回原位");return;}
+        if(!end)return;
+        for(var e:fixed.entrySet()){
+            if(!w.hasChunkAt(e.getKey())||w.getBlockState(e.getKey())!=e.getValue()){
+                cancel(d,w);d.say(pilot,"滑轨或固定结构发生变化，已停回原位");return;
+            }
+        }
+        var after=new LinkedHashMap<BlockPos,BlockState>();
+        cargo.forEach((cell,id)->after.put(d.getBlockPos().offset(plan.at(cell,open)),Loft.EMPTY));
+        cargo.forEach((cell,id)->after.put(d.getBlockPos().offset(plan.at(cell,!open)),SlidePlan.material(id)));
+        if(!replace(w,after)){cancel(d,w);d.say(pilot,"未能锁定，已停回原位");return;}
+        open=!open;
+        clear(d);
+        for(var pos:after.keySet()){
+            w.blockUpdated(pos,Wayfarer.SHOE);
+            w.getBlockState(pos).updateNeighbourShapes(w,pos,Block.UPDATE_CLIENTS);
+        }
+        sound(d,ship,Wayfarer.CLUTCH,1.12f);
+        d.say(pilot,open?"滑舱已展开 · 现在可以入舱":"滑舱已归位");
+    }
+    private void sound(Drive d,LoadedServerShip ship,SoundEvent sound,float pitch){
+        var pos=d.getBlockPos().offset(plan.low());
+        var v=ship.getShipToWorld().transformPosition(new Vector3d(pos.getX()+.5,pos.getY(),pos.getZ()+.5));
+        d.getLevel().playSound(null,v.x,v.y,v.z,sound,SoundSource.BLOCKS,.5f,pitch);
+    }
+}

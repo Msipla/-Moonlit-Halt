@@ -1,0 +1,66 @@
+package dev.mispla.wayfarer;
+
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.state.BlockState;
+import static net.minecraft.world.level.block.Blocks.*;
+
+final class SlideTest {
+    private static void require(boolean value,String desc){
+        if(!value)throw new AssertionError(desc);
+    }
+    static void check(){
+        for(int id=1;id<=32;id++)require(SlidePlan.code(SlidePlan.material(id))==id,"shoe material "+id);
+        require(SlidePlan.code(BARREL.defaultBlockState())<0,"container");
+        for(var side:Direction.Plane.HORIZONTAL)for(int n=1;n<=6;n++){
+            var model=new HashMap<BlockPos,BlockState>();
+            var root=BlockPos.ZERO;
+            var rail=root.relative(side,n+1);
+            for(int i=0;i<=n;i++)model.put(root.relative(side,i),SPRUCE_PLANKS.defaultBlockState());
+            model.put(rail,IRON_BLOCK.defaultBlockState());
+            for(int i=0;i<=n;i++)model.put(rail.above().relative(side,-i),GLASS.defaultBlockState());
+            model.put(rail.above(2),BOOKSHELF.defaultBlockState());
+            var p=SlidePlan.between(rail.above(2),root.above().relative(side),side,n);
+            require(p.equals(SlidePlan.decode(p.encode())),"plan round trip");
+            var result=p.survey(model,false,IRON_BLOCK);
+            require(result.error()==null&&result.cargo().size()==n+2&&rail.equals(result.rail()),"support "+side+" "+n);
+            var deployed=new HashMap<>(model);
+            result.cargo().keySet().forEach(deployed::remove);
+            result.cargo().forEach((pos,id)->deployed.put(p.at(pos,true),SlidePlan.material(id)));
+            require(result.equals(p.survey(deployed,true,IRON_BLOCK)),"reverse survey");
+            deployed.put(rail.above().relative(side,-n),GLASS.defaultBlockState());
+            require(p.survey(deployed,true,IRON_BLOCK).error()!=null,"occupied return");
+            var stop=rail.above().relative(side);
+            model.put(stop,GLASS.defaultBlockState());
+            require(stop.equals(p.survey(model,false,IRON_BLOCK).fault()),"sweep");
+            model.remove(stop);model.put(rail.above(2),CHEST.defaultBlockState());
+            require(p.survey(model,false,IRON_BLOCK).error()!=null,"non-movable");
+            model.remove(rail.above(2));
+            model.put(rail.above(2).relative(side.getClockWise()),GLASS.defaultBlockState());
+            require(p.survey(model,false,IRON_BLOCK).error()!=null,"unsupported remaining structure");
+            model.remove(rail.above(2).relative(side.getClockWise()));model.remove(rail);
+            require(p.survey(model,false,IRON_BLOCK).error()!=null,"missing support");
+            var tag=new CompoundTag();tag.putByteArray("Rail",p.encode());tag.putBoolean("RailOpen",true);
+            var motion=new Slide();motion.read(tag,false);
+            require(motion.open&&!motion.moving()&&motion.out(),"deployed state");
+            tag.putByteArray("RailStock",new byte[]{(byte)rail.getX(),1,(byte)rail.getZ(),9});
+            motion.read(tag,true);
+            require(motion.moving()&&motion.position(0)==n&&motion.position(p.duration())==0,"return motion");
+            for(int t=1;t<=p.duration();t++)require(motion.position(t)<=motion.position(t-1),"backward");
+            var live=new CompoundTag();motion.write(live);
+            var restart=new Slide();restart.read(live,false);
+            require(restart.cargo().equals(motion.cargo())&&restart.plan.equals(p)&&restart.open,"recovery data");
+            live.putByteArray("RailStock",new byte[]{0,1,0,127});
+            restart.read(live,true);
+            require(!restart.moving(),"invalid stock");
+        }
+        require(SlidePlan.decode(new byte[0])==null,"old saves");
+        require(SlidePlan.decode(new byte[]{1,1,1,2,2,2,4,1})==null,"direction");
+        require(SlidePlan.decode(new byte[]{1,1,1,12,6,12,1,1})==null,"volume");
+        require(SlidePlan.decode(new byte[]{0,0,0,2,2,2,1,1})==null,"keel");
+        require(SlidePlan.decode(new byte[]{1,1,1,15,2,2,3,1})==null,"border");
+        require(SlidePlan.decode(new byte[]{1,1,1,2,2,2,1,7})==null,"travel");
+        System.out.println("Slide checks passed: 24 tracks, return survey, bounds, obstacles, materials and recovery tags");
+    }
+}

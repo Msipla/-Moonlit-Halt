@@ -95,6 +95,15 @@ final class PassageTest {
         stopBefore(origin, origin.north(40), origin.north(7).above(63), "前方受阻");
         stopBefore(origin, origin.south(40), origin.south(7).above(67), "船尾受阻");
         stopBefore(origin, origin.east(40), origin.offset(3, 66, -6), "转向净空不足");
+        for(int y:new int[]{63,64,67}){
+            dock(origin,0);rock=origin.north(7).above(y);
+            trip.start(origin,List.of(origin.north(30)),now,LogStamp.observe(sea,origin),0,false);
+            now++;
+            var result=trip.steer(sea,ship,Hull.Mode.LAND,0);
+            if((y==63&&result!=null)||(y!=63&&(result==null||!result.startsWith("前方受阻"))))
+                throw new AssertionError("land clearance at "+y+" "+result);
+            trip.end("test");
+        }
         loaded = false;
         stopBefore(origin, origin.north(40), null, "前方受阻");
         loaded = true;

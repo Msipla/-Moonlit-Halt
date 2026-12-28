@@ -1,0 +1,174 @@
+package dev.mispla.wayfarer;
+
+import java.util.*;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
+import net.minecraft.Util;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.*;
+import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+import static dev.mispla.wayfarer.Instruments.*;
+
+/** A second sheet on the same drawing table. Shares its camera, section cut and hit test. */
+final class SlideBench {
+    private final LoftDesk desk;
+    private final ItemStack mount=new ItemStack(Wayfarer.RAIL);
+    private final List<BlockPos> rails;
+    private final long ticket;
+    private Direction direction=Direction.EAST;
+    private int travel=2;
+    private BlockPos first;
+    private SlidePlan plan;
+    private SlidePlan.Survey survey;
+    private Hull.Blueprint frame;
+    private float stop,progress;
+    private long play;
+    private int x,y,w,h,left,right,bar;
+    private boolean dragging;
+    private Brass.Key test,save,deploy;
+    private static final String[] LABELS={"后侧","右侧","前侧","左侧"};
+    private static final Direction[] SIDES={Direction.SOUTH,Direction.EAST,Direction.NORTH,Direction.WEST};
+
+    SlideBench(LoftDesk desk,long ticket){
+        this.desk=desk;this.ticket=ticket;
+        rails=desk.draft.model.entrySet().stream().filter(e->e.getValue().is(Wayfarer.RAIL)).map(Map.Entry::getKey).toList();
+        plan=desk.saved;
+        if(plan!=null){direction=plan.face();travel=plan.travel();}
+        update();
+    }
+    private void update(){
+        survey=plan==null?null:plan.survey(desk.draft.model,false);
+        play=0;progress=stop=0;dragging=false;
+        frame=desk.bounds;
+        if(ready()){
+            var box=net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(frame.low(),frame.high());
+            box.encapsulate(plan.at(plan.low(),true));box.encapsulate(plan.at(plan.high(),true));
+            frame=new Hull.Blueprint(frame.blocks(),new BlockPos(box.minX(),box.minY(),box.minZ()),
+                new BlockPos(box.maxX(),box.maxY(),box.maxZ()));
+        }
+    }
+    private boolean ready(){return survey!=null&&survey.error()==null;}
+    void click(BlockPick hit){
+        if(hit==null||plan!=null)return;
+        if(first==null)first=hit.at();
+        else{
+            plan=SlidePlan.between(first,hit.at(),direction,travel);
+            first=null;
+            update();desk.rebuild();
+        }
+    }
+    private void adjust(Direction side,int length){
+        direction=side;travel=length;
+        if(plan!=null)plan=new SlidePlan(plan.low(),plan.high(),direction,travel);
+        update();desk.rebuild();
+    }
+    void init(int x,int y,int w,int h){
+        this.x=x;this.y=y;this.w=w;this.h=h;
+        bar=y+h-46;left=x+89;right=x+w-113;
+        desk.key(x+w-69,y+5,60,17,"回到建造台",desk::leaveRail);
+        desk.key(x+w-118,y+5,44,17,"重选",()->{plan=null;first=null;update();desk.rebuild();});
+        for(int i=0;i<4;i++){
+            int k=i;
+            var side=desk.key(x+8,y+32+i*23,25,20,LABELS[i],()->adjust(SIDES[k],travel));
+            side.selected=direction==SIDES[i];
+            side.accent=side.selected?GOLD:FOAM;
+        }
+        desk.key(x+10,bar-9,18,18,"短",()->adjust(direction,travel-1)).active=travel>1;
+        desk.key(x+61,bar-9,18,18,"长",()->adjust(direction,travel+1)).active=travel<6;
+        test=desk.key(x+w-103,bar-9,43,18,"试推",()->{
+            play=Util.getMillis();stop=0;
+        });
+        save=desk.key(x+w-56,bar-9,45,18,"定程",()->send(false));
+        deploy=desk.key(x+w-78,y+h-26,67,18,"定程并展开",()->send(true));
+        deploy.accent=GOLD;
+        test.active=save.active=deploy.active=ready();
+    }
+    private void send(boolean open){
+        if(!ready())return;
+        var buf=PacketByteBufs.create();
+        buf.writeLong(ticket).writeByte(open?1:0).writeBytes(plan.encode());
+        ClientPlayNetworking.send(Wayfarer.SLIDE,buf);
+        desk.onClose();
+    }
+    boolean press(double u,double v){
+        return dragging=ready()&&Math.abs(v-bar)<=9&&u>=left-4&&u<=right+4&&scrub(u);
+    }
+    boolean scrub(double u){
+        play=0;stop=Mth.clamp((float)(u-left)/(right-left),0,1);return true;
+    }
+    boolean drag(double u){return dragging&&scrub(u);}
+    void release(){dragging=false;}
+    boolean picking(){return plan==null;}
+    Hull.Blueprint view(){
+        progress=stop;
+        if(play!=0){
+            double time=(Util.getMillis()-play)/50d/plan.duration();
+            progress=SlidePlan.ease(time<1?time:2.45-time);
+            if(time>=2.45)play=0;
+        }
+        return frame;
+    }
+    float offset(BlockPos cell){return ready()&&plan.contains(cell)?travel*progress:0;}
+    int dx(){return direction.getStepX();}
+    int dz(){return direction.getStepZ();}
+    void overlay(GuiGraphics g,Matrix4f matrix,BlockPick hit,int cut){
+        if(first!=null)DockView.mark(g,matrix,first,GOLD);
+        if(survey!=null&&survey.fault()!=null)DockView.mark(g,matrix,survey.fault(),ALERT);
+        for(var p:rails)if(p.getY()<=cut&&(plan==null||ready()&&cut==p.getY()&&p.equals(survey.rail())))DockView.mark(g,matrix,p,FOAM);
+        var outline=plan==null&&first!=null&&hit!=null?SlidePlan.between(first,hit.at(),direction,travel):plan;
+        if(outline==null){
+            if(hit!=null)DockView.mark(g,matrix,hit.at(),GOLD);
+            return;
+        }
+        var lo=outline.low();var hi=outline.high();
+        float x0=lo.getX(),x1=hi.getX()+1,y0=lo.getY(),y1=hi.getY()+1,z0=lo.getZ(),z1=hi.getZ()+1;
+        var pts=new Vector3f[8];
+        int shade=ready()?FOAM:plan==null?GOLD:ALERT;
+        for(int i=0;i<8;i++){
+            float a=(i&1)==0?x0:x1,b=(i&2)==0?y0:y1,c=(i&4)==0?z0:z1;
+            var pos=matrix.transformPosition(a+dx()*progress*travel,b,c+dz()*progress*travel,new Vector3f());
+            pts[i]=pos;
+            for(int bit=1;bit<8;bit*=2)if((i&bit)!=0)
+                LoftDesk.line(g,pts[i-bit],pos,(bit==2?0x70000000:0xa5000000)|(shade&0xffffff));
+        }
+        if(!ready())return;
+        float a=(dx()==0?(x0+x1)/2:dx()>0?x1:x0), c=(dz()==0?(z0+z1)/2:dz()>0?z1:z0);
+        var last=matrix.transformPosition(a,y1,c,new Vector3f());
+        for(int i=0;i<=travel;i++){
+            var dot=matrix.transformPosition(a+dx()*i,y1,c+dz()*i,new Vector3f());
+            LoftDesk.line(g,last,dot,GOLD);
+            int u=Math.round(dot.x),v=Math.round(dot.y);
+            g.fill(u-2,v-2,u+3,v+3,INK);g.fill(u-1,v-1,u+2,v+2,i==travel?IVORY:GOLD);
+            last=dot;
+        }
+    }
+    void paint(GuiGraphics g,int mx,int my,BlockPick hit){
+        String count=plan==null?"选择对角":(plan.high().getX()-plan.low().getX()+1)+" × "+
+            (plan.high().getY()-plan.low().getY()+1)+" × "+(plan.high().getZ()-plan.low().getZ()+1);
+        desk.text(g,"滑舱图纸",x+30,y+10,43,IVORY);
+        desk.text(g,count+(ready()?"   /   "+survey.cargo().size()+" 块":""),x+82,y+10,w-204,GOLD);
+        desk.text(g,travel+" 格",x+34,bar-4,26,IVORY);
+        Brass.patch(g,left-5,bar-8,right-left+10,17,0,320,192,32);
+        g.fill(left,bar,right,bar+2,Brass.BROWN);
+        int head=left+Math.round(progress*(right-left));
+        g.fill(left,bar,head,bar+2,0xff1c6b69);
+        for(int i=0;i<=travel*4;i++){
+            int at=left+(right-left)*i/(travel*4);
+            g.fill(at,bar-(i%4==0?5:2),at+1,bar+4,Brass.LINE);
+        }
+        Brass.border(g,head-3,bar-7,7,15,INK);
+        g.fill(head-2,bar-6,head+3,bar+7,ready()?0xff247779:Brass.LINE);
+        g.fill(head,bar-4,head+1,bar+5,IVORY);
+        String hint=rails.isEmpty()?"先把滑轨座嵌在地板下方的固定甲板里":
+            plan==null?(first==null?"点选房间一角":"点选另一对角")+(hit==null?"  ·  右拖旋转，Shift 滚轮切层":"   "+hit.at().toShortString()):
+            !ready()?survey.error():test.isMouseOver(mx,my)?"查看往返动作，不改变实船":
+            save.isMouseOver(mx,my)?"保存行程，空手右击滑轨座收放":
+            deploy.isMouseOver(mx,my)?"保存并展开实船，驾驶台可收回":
+            "拖动标尺预演   ·   "+Math.round(progress*100)+"%    "+(plan.equals(desk.saved)?"已定程":"待定程");
+        g.renderItem(mount,x+9,y+h-25);
+        desk.text(g,hint,x+29,y+h-21,w-112,plan!=null&&!ready()||rails.isEmpty()?ALERT:FOAM);
+    }
+}

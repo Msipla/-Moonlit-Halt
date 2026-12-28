@@ -66,7 +66,7 @@ final class Loft {
             if(!fits(pos))return "越过整备范围";
             if(pos.equals(BlockPos.ZERO))return "请保留龙骨";
             var old=model.getOrDefault(pos,EMPTY);
-            if(code(old)<0||code(e.getValue())<0)return "这类方块请在船上亲手改造";
+            if(code(old)<0||code(e.getValue())<0)return "这类方块请在基地上亲手改造";
             if(old==e.getValue())continue;
             if(e.getValue()==original(pos))size--;else if(!delta.containsKey(pos))size++;
             strokes.add(new Stroke(pos.immutable(),old,e.getValue()));
@@ -86,7 +86,7 @@ final class Loft {
         (forward?undo:redo).push(stroke);
     }
     String problem(){
-        if(model.size()<5||model.size()>Assembly.LIMIT)return "船体需要 5 至 2048 格";
+        if(model.size()<5||model.size()>Assembly.LIMIT)return "基地需要 5 至 2048 格";
         var remaining=new HashSet<>(model.keySet());
         var q=new ArrayDeque<BlockPos>();
         if(remaining.remove(BlockPos.ZERO))q.add(BlockPos.ZERO);
@@ -97,7 +97,7 @@ final class Loft {
                 if(remaining.remove(n))q.addLast(n);
             }
         }
-        return remaining.isEmpty()?null:"有 "+remaining.size()+" 格未接回船体";
+        return remaining.isEmpty()?null:"有 "+remaining.size()+" 格未接回基地";
     }
 
     /** Net costs. A dismantled panel can move across the ship in the same operation. */

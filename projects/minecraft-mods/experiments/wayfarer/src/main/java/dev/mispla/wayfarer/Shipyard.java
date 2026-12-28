@@ -41,9 +41,11 @@ final class Shipyard extends Screen {
         this.fault=fault;
     }
     private LoftDesk editor;
-    Screen desk(Long ticket) {
+    Screen desk(Long ticket) {return desk(ticket,null);}
+    Screen desk(Long ticket,SlidePlan rail) {
         if(ticket==null)return this;
         editor=new LoftDesk(this,preview,revision!=null,ticket);
+        editor.saved=rail;
         return editor;
     }
     private void confirm() {
@@ -67,7 +69,7 @@ final class Shipyard extends Screen {
     private boolean deckInitialized;
     private Instruments.Key deckDown,deckUp;
     Shipyard(int settings) {
-        super(Component.literal("远行屋 · 船坞"));
+        super(Component.literal("远行屋 · 工坊"));
         type=settings%3;
         color=settings/3%3;
         fit=settings/9;
@@ -248,8 +250,8 @@ final class Shipyard extends Screen {
         int bottom=top+h;
         Brass.base(g,left,top,w,h);
         Brass.chart(g,left+7,viewTop(),split-left-8,bottom-36-viewTop());
-        g.drawString(font,"远行屋    /    船坞",left+30,top+10,Instruments.IVORY,false);
-        g.drawString(font,revision!=null?"自造船   /   整备":motors>0?"自造船   /   预览":"0"+(type+1)+"   "+Design.from(type).title,split+11,top+10,0xffffd794);
+        g.drawString(font,"远行屋    /    工坊",left+30,top+10,Instruments.IVORY,false);
+        g.drawString(font,revision!=null?"自建基地   /   整备":motors>0?"自建基地   /   预览":"0"+(type+1)+"   "+Design.from(type).title,split+11,top+10,0xffffd794);
         float roomTravel=net.minecraft.util.Mth.clamp((now-started-300)/(Parlor.TICKS*50f),0,1);
         String guide = inspectMode==TRIAL ?
             parlor ? obstruction!=null?"橙框标出受阻位置":interior?"合成  /  制图  /  储物":
@@ -271,8 +273,8 @@ final class Shipyard extends Screen {
         if(motors>0){
             String cabin = !marked ? "开放式甲板" : !surveyed ? "已设定舱室边界"
                 : fault == null ? "舱室密封通过" : fault.cause();
-            String[] lines=revision!=null ? new String[]{"相连船体  "+surface.size()+" 格",cabin,
-                "推进器  "+revision.previousMotors()+" → "+motors, "保留物资与航线"} : new String[]{"船体 "+surface.size()+" 格  ·  桨 "+motors,cabin,"船头向北 · 桨向南","装配后不可还原"};
+            String[] lines=revision!=null ? new String[]{"相连主体  "+surface.size()+" 格",cabin,
+                "推进器  "+revision.previousMotors()+" → "+motors, "保留物资与航线"} : new String[]{"主体 "+surface.size()+" 格  ·  桨 "+motors,cabin,"前方朝北 · 桨向南","装配后不可还原"};
             for(int i=0;i<lines.length;i++)g.drawString(font,Instruments.fit(font,lines[i],109),split+11,top+35+i*15,
                 i==1&&fault!=null?Instruments.ALERT:i<3?Instruments.FOAM:Instruments.GOLD);
             String subtitle=switch(inspectMode) {
@@ -280,8 +282,8 @@ final class Shipyard extends Screen {
                     : "从龙骨向上 · 第 "+(deck-preview.low().getY()+1)+" 层";
                 case 2 -> spindles ? "装配后潜行空手使用折翼枢轴改图" : "龙骨 · 驾驶 · 推进 · 舱界 · 炉灶 · 甲板部件";
                 case TRIAL -> (parlor?"花厅 ":balcony?"阳台 ":"舷桥 ")+(mount+1)+"/"+mounts.size()+"  ·  "+
-                    (parlor ? obstruction==null?"7 × 5 格":"展开受阻":balcony ? obstruction==null?"3 × 2 格":"展开受阻":demo.length==0?"船体遮挡":"可伸出 "+demo.length+" 格");
-                default -> "完整船体  /  "+Math.round(zoom*100)+"%";
+                    (parlor ? obstruction==null?"7 × 5 格":"展开受阻":balcony ? obstruction==null?"3 × 2 格":"展开受阻":demo.length==0?"主体遮挡":"可伸出 "+demo.length+" 格");
+                default -> "完整主体  /  "+Math.round(zoom*100)+"%";
             };
             g.drawString(font,Instruments.fit(font,subtitle,split-left-19),left+13,top+27,0xffa7cfce);
         } else {

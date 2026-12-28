@@ -62,7 +62,7 @@ final class WingPanel extends HorizontalDirectionalBlock {
             if(hand!=InteractionHand.MAIN_HAND || !player.getMainHandItem().isEmpty())return InteractionResult.PASS;
             if(player instanceof ServerPlayer p) {
                 var d=Drive.aboard(p);
-                if(d==null)p.displayClientMessage(Component.literal("装配自造船后，登船操作折翼枢轴"),true);
+                if(d==null)p.displayClientMessage(Component.literal("装配基地后，在基地上操作折翼枢轴"),true);
                 else d.wings.use(d,p,pos,s.getValue(FACING),p.isShiftKeyDown());
             }
             return InteractionResult.sidedSuccess(w.isClientSide);

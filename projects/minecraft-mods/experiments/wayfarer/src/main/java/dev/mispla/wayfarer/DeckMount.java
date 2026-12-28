@@ -51,7 +51,9 @@ class DeckMount extends HorizontalDirectionalBlock {
             var ship=VSGameUtilsKt.getLoadedShipManagingPos(player.serverLevel(),pos);
             if (drive==null || ship==null || !drive.ownedBy(player) || !player.mayBuild() || !player.isAlive()
                 || ship!=VSGameUtilsKt.getLoadedShipManagingPos(player.serverLevel(),drive.getBlockPos())) {
-                player.displayClientMessage(Component.literal("请由船主登船操作甲板部件"),true);
+                player.displayClientMessage(Component.literal("请由基地主人在基地上操作甲板部件"),true);
+            } else if (drive.slide.out()) {
+                drive.say(player,"请先收回滑舱");
             } else if (drive.wings.moving()) {
                 drive.say(player,"请等折翼锁定");
             } else if (this!=Wayfarer.GANGWAY && drive.patio.out()) {
@@ -61,7 +63,7 @@ class DeckMount extends HorizontalDirectionalBlock {
                 if (pos.equals(drive.getBlockPos().offset(drive.bridge.root))) drive.bridge.stow(drive,player,ship);
                 else drive.say(player,"请先收回另一座舷桥 · 可在驾驶台操作");
             } else if (!drive.docked() || !ship.isStatic()) {
-                drive.say(player,"仅供自造船使用  ·  请退出潜航并停稳");
+                drive.say(player,"仅供自建基地使用  ·  请退出潜航并停稳");
             } else if (drive.bridge.moving() || drive.patio.moving()) {
                 drive.say(player,"请等另一部件锁定");
             } else if (this!=Wayfarer.GANGWAY) {

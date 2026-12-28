@@ -32,12 +32,13 @@ public final class Cockpit implements ClientModInitializer {
     static float speed, height,heading,course,altitude;
     static boolean pilot;
     private static boolean waitForRelease;
+    static boolean railReady;
     static int engines,noticeTicks,bridge,patio;
-    static String annex() {return patio>=5?"折翼":patio>=3?"花厅":"阳台";}
-    static boolean folding() {return patio==2 || patio==4 || patio==6;}
+    static String annex() {return patio>=7?"滑舱":patio>=5?"折翼":patio>=3?"花厅":"阳台";}
+    static boolean folding() {return patio==2 || patio==4 || patio==6 || patio==8;}
     static boolean deckOut() {return bridge!=0 || patio!=0;}
     static boolean deckBusy() {return bridge==4 || folding();}
-    static int stowAction() {return patio==1 || patio==3 || patio==5 ? 39 : bridge>0 && bridge<=3 ? 38 : 0;}
+    static int stowAction() {return patio==1 || patio==3 || patio==5 || patio==7 ? 39 : bridge>0 && bridge<=3 ? 38 : 0;}
     static String notice="";
     private static KeyMapping faster, slower, left, right, up, down, brake, panel;
     private static KeyMapping key(String name,int code) {
@@ -120,6 +121,14 @@ public final class Cockpit implements ClientModInitializer {
             }));
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.YARD,(client,handler,buf,sender)->
             client.execute(()->{if(client.player!=null)client.setScreen(new Shipyard(Design.settings(client.player.getMainHandItem())));}));
+        ClientPlayNetworking.registerGlobalReceiver(Wayfarer.ROAD,(client,handler,buf,sender)->{
+            var core=buf.readBlockPos();long id=buf.readLong();var face=Road.Face.read(buf);
+            if(face==null||buf.isReadable())return;
+            client.execute(()->{
+                if(core.equals(keel)&&(client.screen instanceof Panel||client.screen instanceof RoadView))
+                    client.setScreen(new RoadView(core,id,face));
+            });
+        });
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.PREVIEW,(client,handler,buf,sender)->{
             var blocks=new java.util.LinkedHashMap<net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState>();
             int n=buf.readVarInt();
@@ -129,12 +138,15 @@ public final class Cockpit implements ClientModInitializer {
             boolean marked=buf.readBoolean();
             boolean surveyed=marked && buf.isReadable();
             Room.Fault fault = surveyed && buf.readBoolean() ? Room.Fault.read(buf) : null;
-            if (buf.isReadable() && buf.readableBytes()!=8 && buf.readableBytes()!=Assembly.Revision.BYTES) return;
-            var revision=buf.readableBytes()==Assembly.Revision.BYTES ? Assembly.Revision.read(buf) : null;
+            boolean rail=buf.readableBytes()==Assembly.Revision.BYTES+SlidePlan.BYTES;
+            if (!rail && buf.isReadable() && buf.readableBytes()!=8 && buf.readableBytes()!=Assembly.Revision.BYTES) return;
+            var revision=rail || buf.readableBytes()==Assembly.Revision.BYTES ? Assembly.Revision.read(buf) : null;
+            var bytes=new byte[SlidePlan.BYTES];
+            if(rail)buf.readBytes(bytes);
             Long ticket=revision!=null?Long.valueOf(revision.ticket()):buf.isReadable()?Long.valueOf(buf.readLong()):null;
             var bounds=org.valkyrienskies.mod.common.assembly.ShipAssembler.findMinAndMax(blocks.keySet());
             var shape=new Hull.Blueprint(blocks,bounds.getFirst(),bounds.getSecond());
-            client.execute(()->{if(client.player!=null)client.setScreen(new Shipyard(shape, power, marked, surveyed, fault, revision).desk(ticket));});
+            client.execute(()->{if(client.player!=null)client.setScreen(new Shipyard(shape, power, marked, surveyed, fault, revision).desk(ticket,SlidePlan.decode(bytes)));});
         });
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.STATUS,(client,handler,buf,sender)->{
             int m=buf.readByte(), g=buf.readByte();
@@ -151,9 +163,10 @@ public final class Cockpit implements ClientModInitializer {
             int span=buf.isReadable()?buf.readUnsignedByte():0;
             int balcony=buf.isReadable()?buf.readUnsignedByte():0;
             client.execute(()->{
-                if (deckOut() && span==0 && balcony==0) waitForRelease=true;
+                railReady=balcony==9;
+                if (deckOut() && span==0 && (balcony==0||railReady)) waitForRelease=true;
                 bridge=span;
-                patio=balcony;
+                patio=railReady?0:balcony;
                 boolean sameShip = ticks > 0 && pos.equals(keel);
                 if (sameShip && sealed && fault != null && client.player != null)
                     client.player.playSound(net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE, .42f, .64f);
@@ -217,7 +230,17 @@ public final class Cockpit implements ClientModInitializer {
         private final Key[] modes=new Key[4], gears=new Key[7];
         private final java.util.List<Key> vertical=new java.util.ArrayList<>();
         private final Key[] turns=new Key[4];
-        private Key brake, view, stowBridge, stowPatio;
+        private Key brake, view, stowBridge, stowPatio, rail, leave, map, survey;
+        private long releaseUntil;
+        private void railAction(){
+            if(!pilot||station==null||!station.equals(keel)||ticks<=0)return;
+            if(patio==7){
+                long now=net.minecraft.Util.getMillis();
+                if(now>=releaseUntil){releaseUntil=now+4000;return;}
+                if(releaseUntil-now>3500)return;
+                releaseUntil=0;send(15);
+            }else if(railReady&&!deckOut()&&!running&&mode!=3)send(14);
+        }
         private int shownAction=-1;
         private int dockAction() {
             if (running) return 0;
@@ -244,15 +267,20 @@ public final class Cockpit implements ClientModInitializer {
         protected void init() {
             x=(width-308)/2;y=(height-226)/2;
             vertical.clear();
-            view = addRenderableWidget(new Key(x+134, y+4, 65, 16, scenic ? "观景模式" : "显示仪表", () -> {
+            view = addRenderableWidget(new Brass.Key(x+134, y+5, 65, 16, scenic ? "观景模式" : "显示仪表", () -> {
                 scenic = !scenic;
                 view.setMessage(Component.literal(scenic ? "观景模式" : "显示仪表"));
                 notice = scenic ? "隐藏航行仪表，保留失密与抵达等提醒" : "已恢复航行仪表";
                 noticeTicks = 45;
             }));
+            survey=addRenderableWidget(new Brass.Key(x+165,y+5,33,16,"勘路",()->{
+                if(station!=null&&station.equals(keel)&&ticks>0)send(16);
+            }));
             for(var m:Hull.Mode.values()){
                 int i=m.ordinal();
-                modes[i]=keycap(10+73*i,70,69,m.title,10+i);
+                modes[i]=addRenderableWidget(new ModeDial(x+10+73*i,y+69,m,()->{
+                    if(station!=null&&station.equals(keel)&&ticks>0)send(10+i);
+                }));
             }
             for(int i=-2;i<=4;i++)
                 gears[i+2]=keycap(10+41*(i+2),104,38,i==0?"空挡":i<0?"倒 "+(-i):"前 "+i,32+i);
@@ -274,8 +302,10 @@ public final class Cockpit implements ClientModInitializer {
             stowBridge=keycap(56,198,44,"收舷桥",38);
             stowPatio.accent=stowBridge.accent=GOLD;
             stowPatio.visible=stowBridge.visible=false;
-            keycap(105,198,92,"航图 / 航线",-2);
-            keycap(202,198,96,"离开控制台",-1);
+            map=keycap(105,198,92,"航图 / 航线",-2);
+            leave=keycap(202,198,96,"离开控制台",-1);
+            rail=addRenderableWidget(new Key(x+160,y+198,77,18,"展开滑舱",this::railAction));
+            rail.visible=false;
         }
 
         public void tick(){if(ticks<=0 || station == null || !station.equals(keel))onClose();}
@@ -293,29 +323,42 @@ public final class Cockpit implements ClientModInitializer {
                 gears[i].selected=gear==i-2;
                 gears[i].active=pilot && !deckOut();
             }
+            survey.visible=pilot&&mode==0&&!running&&!deckOut();
+            view.setX(x+(survey.visible?113:134));view.setWidth(survey.visible?48:65);
             view.selected=scenic;
+            rail.visible=pilot&&!running&&mode!=3&&(patio==7||railReady&&!deckOut());
+            if(map.getWidth()!=(rail.visible?50:92)){
+                map.setWidth(rail.visible?50:92);map.setMessage(Component.literal(rail.visible?"航图":"航图 / 航线"));
+                leave.setWidth(rail.visible?56:96);leave.setX(x+(rail.visible?242:202));
+                leave.setMessage(Component.literal(rail.visible?"离开":"离开控制台"));
+            }
+            if(patio!=7)releaseUntil=0;
+            boolean confirm=releaseUntil>net.minecraft.Util.getMillis();
+            String caption=confirm?"确认原地固定":patio==7?"原地固定…":"展开滑舱";
+            if(!rail.getMessage().getString().equals(caption))rail.setMessage(Component.literal(caption));
+            rail.accent=confirm?ALERT:FOAM;
             boolean pair=bridge!=0 && patio!=0;
             if (pair && !stowPatio.getMessage().getString().equals("收"+annex()))
                 stowPatio.setMessage(Component.literal("收"+annex()));
             stowBridge.visible=stowPatio.visible=pair;
             stowBridge.active=stowPatio.active=pair && pilot && !deckBusy();
             brake.visible=!pair;
-            String action=running?"制动驻停":folding()?"折叠中":patio!=0?"收起"+annex():bridge==4?"伸缩中":
-                bridge>0?"收回舷桥":design==Design.CUSTOM?"船坞整备":"制动驻停";
+            String action=running?"制动驻停":patio==8?"滑动中":folding()?"折叠中":patio!=0?"收起"+annex():bridge==4?"伸缩中":
+                bridge>0?"收回舷桥":design==Design.CUSTOM?"基地整备":"制动驻停";
             if (!brake.getMessage().getString().equals(action)) brake.setMessage(Component.literal(action));
             brake.accent=running ? ALERT : GOLD;
             shownAction=dockAction();
             brake.active=!pair && pilot && shownAction>=0;
             for(var b:turns)b.active=pilot&&!deckOut();
             for(var b:vertical)b.active=pilot&&!deckOut()&&(mode==2||mode==3);
-            frame(g,x,y,226);
-            label(g,design.title+"   /   驾驶台",11,9,IVORY);
-            right(g,font,(running?"航行中":"驻停")+"    "+(sealed?"舱室密封":"舱室通风"),x+297,y+9,
+            Brass.base(g,x,y,308,226);
+            label(g,design==Design.CUSTOM?"基地驾驶台":design.title+"驾驶台",29,10,IVORY);
+            right(g,font,(running?mode==0?"行驶中":mode==2?"飞行中":"航行中":"驻停")+"    "+(sealed?"舱室密封":"舱室通风"),x+297,y+10,
                 mode==3&&!sealed?ALERT:running?FOAM:GOLD);
             g.fill(x+10,y+24,x+298,y+64,INK);
             g.fill(x+77,y+30,x+78,y+58,EDGE);
             g.fill(x+229,y+30,x+230,y+58,EDGE);
-            label(g,"航速  m/s",16,30,MUTED);
+            label(g,mode==0?"车速  m/s":"航速  m/s",16,30,MUTED);
             label(g,String.format(Locale.ROOT,"%.2f",speed),16,44,FOAM);
             for(int i=0;i<10;i++)g.fill(x+16+i*5,y+56,x+20+i*5,y+58,
                 speed>i*Hull.Mode.values()[mode].speed*.1f?FOAM:EDGE);
@@ -327,24 +370,36 @@ public final class Cockpit implements ClientModInitializer {
             if(Float.isFinite(altitude))label(g,"→ "+Math.round(altitude),237,52,GOLD);
             label(g,"巡航挡位",11,93,BRASS);
             right(g,font,!pilot ? running ? "手持纸张可在航图记录沿途见闻" : "乘客可查看航图和标记归泊针"
-                : deckOut()?"驻泊部件已锁定动力与形态":fix.target()!=null?"手动操作将接管航线":"离开控制台后保持航行",x+297,y+93,MUTED);
+                : deckOut()?"停驻部件已锁定动力与形态":fix.target()!=null?"手动操作将接管航线":mode==0?"离开驾驶台后保持行驶":"离开驾驶台后保持航行",x+297,y+93,MUTED);
             label(g,"转向",15,132,IVORY);
             label(g,"升降",15,154,(mode==2||mode==3)?IVORY:MUTED);
             String tip=folding()?annex()+"正在变形，请等待锁定":
                 pair && bridge!=4?annex()+"和舷桥已展开  ·  离港前分别收起":
+                patio==7?"滑舱已锁定  ·  收回前请清空滑道":
                 patio==5?"折翼已锁定  ·  驾驶台按展开的逆序收回":
                 patio==3 && bridge==0?"窗前书桌  ·  合成、制图、储物":
                 patio==1 && bridge==0?"阳台已展开  ·  外排九宫格可合成物品":
                 bridge==4?"舷桥正在伸缩，请等待锁定":bridge>0?"舷桥已展开 "+bridge+" 格  ·  离港前请清空桥面":
                 !pilot?"仅部署者可以驾驶":
-                design==Design.CUSTOM && mode==3 && !running?"切出潜航后可整备船体与操作舷桥":
-                engines==0?"推进器缺失，请补装并在船坞整备":
+                design==Design.CUSTOM && mode==3 && !running?"切出潜航后可整备主体与操作舷桥":
+                engines==0?"推进器缺失，请补装并在基地整备":
                 !running && !fix.unfinished().isEmpty()?"航图保留了未走完的航点，载入后可重新规划":
                 !running && !fix.track().isEmpty()?"手持普通书打开航图，可誊写本次航行手记":
                 design==Design.CUSTOM?"推进器 × "+engines+"    "+(engines==1?"单机 75%":"全速")+"    "+(sealed?"可潜航":"潜航需密封舱"):
-                design==Design.AURORA?"从两侧舱门可通往观景甲板":"停稳后切换形态，驾驶员离船自动制动";
+                design==Design.AURORA?"从两侧舱门可通往观景甲板":"停稳后切换形态，驾驶员离开基地自动制动";
+            for(int n=0;n<modes.length;n++)if(modes[n].isMouseOver(mx,my)){
+                var form=Hull.Mode.values()[n];
+                tip=!design.modes.contains(form)?"当前预设不支持这种形态":running?"请先制动停稳":
+                    deckOut()?"请先收起停驻部件":switch(form){
+                        case LAND -> "房车  ·  接近地面后切换，行驶中跟随地势";
+                        case SEA -> "浮航  ·  接近水面后切换，随水面调整高度";
+                        case AIR -> "飞行  ·  用升降控制离地高度，停车可悬停";
+                        case DIVE -> "潜航  ·  需在水域上方并保持密封，出水再扩建";
+                    };
+            }
+            if(survey.visible&&survey.isMouseOver(mx,my))tip="查看正前方五格  ·  基地可直接清理岩土";
             String progress = fix.progress(gear, heading, course);
-            String msg=leaking()?alarm():
+            String msg=confirm?"解除定程，舱体留在当前位置。再次确认或等待取消。":leaking()?alarm():
                 noticeTicks>0?notice:deckOut()?tip:!progress.isEmpty()?progress:tip;
             g.fill(x+10,y+172,x+298,y+191,INK);
             label(g,fit(font,msg,274),16,178,mode==3&&!sealed?ALERT:GOLD);

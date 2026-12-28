@@ -94,7 +94,7 @@ final class Wings {
 
     private static boolean here(Drive d,ServerPlayer p,LoadedServerShip ship,BlockPos pos,Direction face) {
         var w=p.serverLevel();
-        if(ship==null || !p.isAlive() || !d.ownedBy(p) || !p.mayBuild() || !d.docked() || !ship.isStatic()
+        if(ship==null || !p.isAlive() || !d.ownedBy(p) || !p.mayBuild() || !d.docked() || d.slide.out() || !ship.isStatic()
             || d.getLevel()!=w || d.isRemoved() || !w.hasChunkAt(pos) || !Gangway.Span.inReach(pos.subtract(d.getBlockPos()))
             || VSGameUtilsKt.getLoadedShipManagingPos(w,pos)!=ship) return false;
         var state=w.getBlockState(pos);
@@ -109,7 +109,7 @@ final class Wings {
         var w=p.serverLevel();
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,d.getBlockPos());
         if(!here(d,p,ship,pos,face)||!near(p,ship,pos)) {
-            d.say(p,"请由船主停稳自造船，退出潜航并靠近枢轴");return;
+            d.say(p,"请由基地主人停稳自建基地，退出潜航并靠近枢轴");return;
         }
         if(moving()||d.bridge.moving()||d.patio.moving()){d.say(p,"请等甲板部件锁定");return;}
         var root=pos.subtract(d.getBlockPos());
@@ -276,7 +276,7 @@ final class Wings {
         boolean seam=position>0 && position<total && (position==m.plan.begins(1)||position==m.plan.begins(2));
         String issue=null;
         if(motion.deploy) {
-            if(owner==null)issue="船主已离船";
+            if(owner==null)issue="基地主人已离船";
             else if(done||seam)issue=check(d,owner,ship,m,true);
         }
         if(!done && issue==null) {

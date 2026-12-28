@@ -21,7 +21,8 @@
       "wayfarer:gangway",
       "wayfarer:balcony",
       "wayfarer:parlor",
-      "wayfarer:spindle"
+      "wayfarer:spindle",
+      "wayfarer:rail"
     ]
   }
 }

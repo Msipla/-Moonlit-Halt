@@ -51,5 +51,9 @@
   "block.wayfarer.spindle": "Folding spindle",
   "block.wayfarer.wing": "Wing panel",
   "tooltip.wayfarer.spindle.edit": "Place facing out from your deck. Sneak and use with empty hands to draw after assembly.",
-  "tooltip.wayfarer.spindle.use": "Empty hand to fold. Use a brush with a sample block in your off hand to change the finish."
+  "tooltip.wayfarer.spindle.use": "Empty hand to fold. Use a brush with a sample block in your off hand to change the finish.",
+  "block.wayfarer.rail": "Slide Rail",
+  "tooltip.wayfarer.rail.place": "Set into the fixed deck under a moving floor.",
+  "tooltip.wayfarer.rail.use": "Set travel in the docked blueprint. Use empty-handed to move.",
+  "block.wayfarer.slide_shoe": "Sliding Room in Transit"
 }
