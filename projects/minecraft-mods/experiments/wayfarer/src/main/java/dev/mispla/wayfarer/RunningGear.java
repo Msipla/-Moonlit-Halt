@@ -19,7 +19,7 @@ final class RunningGear {
     private final float[] travel=new float[6];
     private double last=Double.NaN;
 
-    private float strut(int i,Level level,Ship ship,BlockPos keel,double x,double z,float dt){
+    static float strut(float[] travel,int i,Level level,Ship ship,BlockPos keel,double x,double z,float dt){
         var center=ship.getShipToWorld().transformPosition(new Vector3d(keel.getX()+.5+x,keel.getY()+.5,keel.getZ()+.5+z));
         var pos=BlockPos.containing(center.x,center.y-.4,center.z).mutable();
         float target=0;
@@ -52,7 +52,7 @@ final class RunningGear {
                 if(d.shift==null)distance[index]+=dt*v/20;
                 for(int axle=0;axle<2;axle++){
                     int z=axle==0?-4:4;
-                    float offset=strut(2*index+axle,d.getLevel(),ship,d.getBlockPos(),2.89*side,z,settle);
+                    float offset=strut(travel,2*index+axle,d.getLevel(),ship,d.getBlockPos(),2.89*side,z,settle);
                     // Each shoe remains rigid. Raise the bogie into its well and slide it behind the skirt.
                     p.pushPose();
                     float depth=(1.64f-FOOT+offset)*(1-retract)+.19f*retract;
@@ -62,7 +62,7 @@ final class RunningGear {
                     bogie(p,mesh,side,light,distance[index],detail);
                     p.popPose();
                 }
-                drop=strut(4+index,d.getLevel(),ship,d.getBlockPos(),side*3.86,7.73,settle)*(1-retract);
+                drop=strut(travel,4+index,d.getLevel(),ship,d.getBlockPos(),side*3.86,7.73,settle)*(1-retract);
             }
             p.pushPose();p.translate(2*side,0,7.73);
             unit.draw(foot(rig,drop),spin,roll,side);

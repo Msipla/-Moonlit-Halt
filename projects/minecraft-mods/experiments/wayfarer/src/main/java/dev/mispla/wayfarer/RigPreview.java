@@ -51,10 +51,7 @@ final class RigPreview {
         }
         return null;
     }
-    String conflict(SlidePlan rail){
-        var issue=passage(rail,home);
-        return issue==null?null:issue.message();
-    }
+    RigPlan.Fault conflict(SlidePlan rail){return passage(rail,home);}
     Hull.Blueprint view(Hull.Blueprint hull){
         if(!plan.manual())return hull;
         var box=net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(hull.low(),hull.high());

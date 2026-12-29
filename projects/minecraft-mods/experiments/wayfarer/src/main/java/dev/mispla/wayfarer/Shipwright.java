@@ -29,6 +29,7 @@ final class Shipwright {
         var mode=drive==null?Hull.Mode.LAND:drive.form();
         var hit=rig.inspect(draft.model::containsKey,mode,mode);
         if(hit!=null)throw new IllegalArgumentException(hit.message());
+        if(drive!=null)rig.requireSpace(w,ship,keel,mode,drive.rig);
         var slots=p.getInventory().items;
         var quote=p.isCreative()?null:draft.quote(slots);
         if(quote!=null)check(quote.fault()==null,quote.fault());

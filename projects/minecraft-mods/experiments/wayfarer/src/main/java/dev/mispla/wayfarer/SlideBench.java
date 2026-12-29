@@ -23,6 +23,7 @@ final class SlideBench {
     private BlockPos first;
     private SlidePlan plan;
     private SlidePlan.Survey survey;
+    private RigPlan.Fault clash;
     private Hull.Blueprint frame;
     private float stop,progress,fold;
     private long play;
@@ -41,10 +42,7 @@ final class SlideBench {
     }
     private void update(){
         survey=plan==null?null:plan.survey(desk.draft.model,false);
-        if(ready()){
-            String clash=desk.rigs.conflict(plan);
-            if(clash!=null)survey=SlidePlan.Survey.fail(clash,null);
-        }
+        clash=validRoom()?desk.rigs.conflict(plan):null;
         play=0;progress=stop=0;dragging=false;
         frame=desk.bounds;
         if(ready()){
@@ -54,7 +52,8 @@ final class SlideBench {
                 new BlockPos(box.maxX(),box.maxY(),box.maxZ()));
         }
     }
-    private boolean ready(){return survey!=null&&survey.error()==null;}
+    private boolean validRoom(){return survey!=null&&survey.error()==null;}
+    private boolean ready(){return validRoom()&&clash==null;}
     void click(BlockPick hit){
         if(hit==null||plan!=null)return;
         if(first==null)first=hit.at();
@@ -88,10 +87,12 @@ final class SlideBench {
         save=desk.key(x+w-56,bar-9,45,18,"定程",()->send(false));
         deploy=desk.key(x+w-78,y+h-26,67,18,"定程并展开",()->send(true));
         deploy.accent=GOLD;
-        test.active=save.active=deploy.active=ready();
+        // Keep a sound room design while its owner moves the gear in the way.
+        save.active=validRoom();
+        test.active=deploy.active=ready();
     }
     private void send(boolean open){
-        if(!ready())return;
+        if(!validRoom()||open&&clash!=null)return;
         var buf=PacketByteBufs.create();
         buf.writeLong(ticket).writeByte(open?1:0).writeBytes(plan.encode());
         ClientPlayNetworking.send(Wayfarer.SLIDE,buf);
@@ -127,6 +128,10 @@ final class SlideBench {
     int dz(){return direction.getStepZ();}
     void overlay(GuiGraphics g,Matrix4f matrix,BlockPick hit,int cut){
         if(first!=null)DockView.mark(g,matrix,first,GOLD);
+        if(clash!=null){
+            DockView.mark(g,matrix,clash.mount().root(),GOLD);
+            DockView.mark(g,matrix,clash.cell(),ALERT);
+        }
         if(survey!=null&&survey.fault()!=null)DockView.mark(g,matrix,survey.fault(),ALERT);
         for(var p:rails)if(p.getY()<=cut&&(plan==null||ready()&&cut==p.getY()&&p.equals(survey.rail())))DockView.mark(g,matrix,p,FOAM);
         var outline=plan==null&&first!=null&&hit!=null?SlidePlan.between(first,hit.at(),direction,travel):plan;
@@ -175,6 +180,7 @@ final class SlideBench {
         g.fill(head,bar-4,head+1,bar+5,IVORY);
         String hint=rails.isEmpty()?"先把滑轨座嵌在地板下方的固定甲板里":
             plan==null?(first==null?"点选房间一角":"点选另一对角")+(hit==null?"  ·  右拖旋转，Shift 滚轮切层":"   "+hit.at().toShortString()):
+            clash!=null?clash.message()+"  ·  可先定程，再挪机座":
             !ready()?survey.error():test.isMouseOver(mx,my)?"查看往返动作，不改变实船":
             save.isMouseOver(mx,my)?"保存行程，空手右击滑轨座收放":
             deploy.isMouseOver(mx,my)?"保存并展开实船，驾驶台可收回":

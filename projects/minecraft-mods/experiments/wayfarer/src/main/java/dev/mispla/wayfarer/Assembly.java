@@ -202,7 +202,9 @@ final class Assembly {
                 var fault=plan.room.inspect(world,keel);
                 if (fault!=null) throw new IllegalArgumentException(fault.describe());
             }
-            drive.rig=fitted(plan,drive.form());
+            var rig=fitted(plan,drive.form());
+            rig.requireSpace(world,VSGameUtilsKt.getLoadedShipManagingPos(world,keel),keel,drive.form(),drive.rig);
+            drive.rig=rig;
             drive.refit(plan.room,plan.motors);
             drive.say(player,"整备完成  ·  "+(drive.rig.manual()?"手装 × "+drive.rig.mounts().size():"自动配装")+"  ·  机组 × "+plan.motors.size()+(plan.room.valid()?"  ·  舱室密封":"  ·  开放甲板"));
         } catch (IllegalArgumentException ex) {note(player,ex.getMessage());}
@@ -258,6 +260,7 @@ final class Assembly {
             plan=scan(p,pending.plan.origin);
             require(plan.equals(pending.plan),"主体已变化，请重新预览");
             rig=fitted(plan,Hull.Mode.LAND);
+            rig.requireSpace(w,null,plan.origin,Hull.Mode.LAND,RigPlan.AUTO);
         } catch(IllegalArgumentException ex) {note(p,ex.getMessage());return;}
         var base=plan.origin;
         if(!w.setBlock(base,CORE.defaultBlockState(),Block.UPDATE_CLIENTS)){note(p,"无法安装龙骨");return;}

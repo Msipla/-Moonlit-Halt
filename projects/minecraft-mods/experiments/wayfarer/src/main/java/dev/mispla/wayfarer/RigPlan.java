@@ -77,6 +77,7 @@ record RigPlan(List<Mount> mounts) {
         if(mounts.size()>LIMIT)return new Fault(mounts.get(LIMIT),mounts.get(LIMIT).root,"超过 12 座，移除");
         var taken=new HashMap<BlockPos,Mount>();
         for(var m:mounts){
+            if(m.kind!=Kind.FAN&&m.face.getAxis()!=Direction.Axis.X)return new Fault(m,m.root,"请转向左右舷");
             if(m.kind!=Kind.FAN&&m.root.getY()!=0)return new Fault(m,m.root,"请移至龙骨层");
             for(var c:m.space(from,to).cells()){
                 if(occupied.test(c))return new Fault(m,c.immutable(),"移开挡块");
@@ -94,7 +95,8 @@ record RigPlan(List<Mount> mounts) {
 
     // The list is a survey of installed hardware, never a second material store.
     void write(CompoundTag tag){
-        if(manual())tag.putIntArray("RigSockets",mounts.stream().mapToInt(m->
+        if(!manual())tag.remove("RigSockets");
+        else tag.putIntArray("RigSockets",mounts.stream().mapToInt(m->
             (m.code()<<14)|((m.root.getX()+15)<<9)|((m.root.getZ()+15)<<4)|m.root.getY()).toArray());
     }
     static RigPlan read(CompoundTag tag){
@@ -112,30 +114,62 @@ record RigPlan(List<Mount> mounts) {
         }
         return new RigPlan(List.copyOf(list));
     }
+    // During construction the new anchors may not even exist yet. Check only
+    // newly added workspaces, so removing a jammed fitting stays possible.
+    void requireSpace(ServerLevel w,ServerShip ship,BlockPos base,Mode mode,RigPlan previous){
+        if(!manual()||equals(previous))return;
+        for(var m:mounts)if(!previous.mounts.contains(m)){
+            var hit=outside(w,ship,base,m.space(mode,mode),mode);
+            if(hit!=null)throw new IllegalArgumentException(m.kind.title+" "+m.root.toShortString()+
+                " · "+hit.object().getString()+" "+hit.contact().toShortString()+" · "+hit.instruction());
+        }
+    }
     Clearance check(ServerLevel w,ServerShip ship,BlockPos base,Mode from,Mode to){
         if(!manual())return null;
         var tr=ship.getShipToWorld();
-        var fault=inspect(c->w.hasChunkAt(base.offset(c))&&!w.isEmptyBlock(base.offset(c)),from,to);
+        List<Mount> working=null;
+        for(var m:mounts){
+            var anchor=base.offset(m.root);
+            if(!w.hasChunkAt(anchor))
+                return new Clearance(to,Clearance.Kind.UNLOADED,m.root,Clearance.world(tr,anchor),Component.literal("机座附近未加载"));
+            if(!m.matches(w.getBlockState(anchor))){
+                // Under water the refit desk is unavailable. A missing socket
+                // has no moving parts; allow surfacing on the remaining gear.
+                if(from==Mode.DIVE&&to==Mode.SEA){
+                    if(working==null)working=new ArrayList<>(mounts);
+                    working.remove(m);
+                    continue;
+                }
+                return new Clearance(to,Clearance.Kind.FRAME,m.root,Clearance.world(tr,anchor),Component.literal("机座有变，请整备"));
+            }
+        }
+        var moving=working==null?this:new RigPlan(working);
+        var fault=moving.inspect(c->w.hasChunkAt(base.offset(c))&&!w.isEmptyBlock(base.offset(c)),from,to);
         if(fault!=null){
             var pos=base.offset(fault.cell);
             return new Clearance(to,Clearance.Kind.FITTING,fault.cell,Clearance.world(tr,pos),Component.literal(fault.message()));
         }
-        for(var m:mounts){
-            var anchor=base.offset(m.root);
-            if(!w.hasChunkAt(anchor)||!m.matches(w.getBlockState(anchor)))
-                return new Clearance(to,Clearance.Kind.FRAME,m.root,Clearance.world(tr,anchor),Component.literal("机座有变，请整备"));
-            var zone=m.space(from,to);
-            for(var cell:zone.cells()){
-                var at=base.offset(cell);
-                var world=Clearance.world(tr,at);
-                if(!w.hasChunkAt(at))return new Clearance(to,Clearance.Kind.UNLOADED,cell,world,Component.literal("机座附近未加载"));
-                double bottom=cell.getY()==zone.low.getY()?zone.below:0;
-                var box=new AABBd(at.getX()+.02,at.getY()-bottom,at.getZ()+.02,
-                    at.getX()+.98,at.getY()+.98,at.getZ()+.98).transform(tr);
-                var area=new AABB(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ);
-                var hit=Hull.obstacle(w,ship,area,to,cell,world);
-                if(hit!=null)return hit;
-            }
+        for(var m:moving.mounts){
+            var hit=outside(w,ship,base,m.space(from,to),to);
+            if(hit!=null)return hit;
+        }
+        return null;
+    }
+    private static Clearance outside(ServerLevel w,ServerShip ship,BlockPos base,Zone zone,Mode to){
+        var tr=ship==null?null:ship.getShipToWorld();
+        for(var cell:zone.cells()){
+            var at=base.offset(cell);
+            var world=tr==null?at:Clearance.world(tr,at);
+            if(!w.hasChunkAt(at))return new Clearance(to,Clearance.Kind.UNLOADED,cell,world,Component.literal("机座附近未加载"));
+            double bottom=cell.getY()==zone.low.getY()?zone.below:0;
+            // Before assembly a one-block gap below the keel is sufficient.
+            if(tr==null)bottom=Math.min(1,bottom);
+            var box=new AABBd(at.getX()+.02,at.getY()-bottom,at.getZ()+.02,
+                at.getX()+.98,at.getY()+.98,at.getZ()+.98);
+            if(tr!=null)box.transform(tr);
+            var area=new AABB(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ);
+            var hit=Hull.obstacle(w,ship,area,to,cell,world);
+            if(hit!=null)return hit;
         }
         return null;
     }

@@ -26,9 +26,13 @@ final class RigRenderer {
     static final class Travel {
         private final Shaft fan=new Shaft();
         private double last=Double.NaN,run,turn;
+        private RigPlan fitted=RigPlan.AUTO;
+        private final float[] springs=new float[RigPlan.LIMIT];
         void draw(Drive d,Ship ship,double now,double speed,double load,RigMotion r,float spin,float roll,
                   PoseStack pose,MultiBufferSource out,int lit,int overlay,boolean near){
             double dt=Double.isFinite(last)?Math.max(0,Math.min(3,now-last))/20:0;
+            float settle=fitted.equals(d.rig)?(float)(dt*20):40;
+            fitted=d.rig;
             last=now;
             if(d.shift==null&&d.form()==Hull.Mode.LAND){
                 run+=speed*dt;
@@ -36,20 +40,34 @@ final class RigRenderer {
             }
             float rotation=fan.advance(now,r.clutch()*(2.35+Math.abs(load)*.38));
             var renderer=new RigRenderer(pose,out,lit,overlay,near);
-            for(var m:d.rig.mounts()){
+            for(int i=0;i<fitted.mounts().size();i++){
+                var m=fitted.mounts().get(i);
                 var pos=d.getBlockPos().offset(m.root());
-                if(m.matches(d.getLevel().getBlockState(pos)))
-                    renderer.draw(m,r,spin,roll,rotation,run+turn*(m.root().getX()+1.26*m.side()));
+                if(!m.matches(d.getLevel().getBlockState(pos)))continue;
+                boolean wheel=m.kind()==RigPlan.Kind.ARM;
+                double x=m.root().getX()+(wheel?2.56:1.26)*m.side();
+                float drop=0;
+                if(m.kind()!=RigPlan.Kind.FAN&&r.stowed()<1){
+                    drop=RunningGear.strut(springs,i,d.getLevel(),ship,d.getBlockPos(),x,m.root().getZ(),settle);
+                    if(!wheel)drop=Math.min(.34f,drop); // respect both .8-block links
+                }
+                // Axles on the outside of a turn cover more ground. Keep the
+                // extra phase through folding, even with the road wheels idle.
+                float bias=wheel?(float)(Math.toDegrees(-turn*x/.73)%360):0;
+                renderer.draw(m,r,spin+bias,roll+bias,rotation,run+turn*x,drop);
             }
         }
     }
     void draw(RigPlan.Mount mount,RigMotion r,float spin,float roll,float fan,double distance){
+        draw(mount,r,spin,roll,fan,distance,0);
+    }
+    private void draw(RigPlan.Mount mount,RigMotion r,float spin,float roll,float fan,double distance,float drop){
         var pos=mount.root();
         p.pushPose();
         p.translate(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5);
         switch(mount.kind()){
-            case ARM -> arm.side(mount.side(),r.arm(),spin,roll);
-            case BELT -> track(mount.side(),r,distance);
+            case ARM -> arm.side(mount.side(),Track.foot(r.arm(),drop*(1-r.stowed())),spin,roll);
+            case BELT -> track(mount.side(),r,distance,drop);
             case FAN -> {
                 p.mulPose(Axis.YP.rotationDegrees(270-mount.face().toYRot()));
                 crown(r,fan*mount.side());
@@ -60,17 +78,18 @@ final class RigRenderer {
     private void box(Block b,float x,float y,float z,float w,float h,float l){
         mesh.box(p.last(),b,b==SEA_LANTERN||b==SHROOMLIGHT?LightTexture.FULL_BRIGHT:lit,x,y,z,w,h,l);
     }
-    private void track(int side,RigMotion r,double distance){
-        float depth=(1.64f-Track.FOOT)*(1-r.stowed())+.16f*r.stowed();
+    private void track(int side,RigMotion r,double distance,float drop){
+        float depth=(1.64f-Track.FOOT+drop)*(1-r.stowed())+.16f*r.stowed();
         box(DARK,.68f*side,.04f,0,.55f,.43f,.8f);
         box(RIM,.87f*side,.04f,0,.12f,.51f,.96f);
-        for(int end:new int[]{-1,1}){
+        box(STEEL,1.04f*side,.1f,0,.26f,.24f,2.08f);
+        for(int end=-1;end<=1;end+=2){
             // Two crank ends with a central knee and fixed length .80.
             float half=(depth+.10f)*.5f;
             float span=(float)Math.sqrt(.64f-half*half);
             p.pushPose();
             p.translate(side*1.04,.1,end*.92);
-            box(STEEL,0,0,-end*.54f,.26f,.24f,1.32f);
+            box(RIM,0,0,0,.32f,.28f,.22f);
             for(int i=0;i<2;i++){
                 p.pushPose();
                 p.translate(.13*i*side,-half*i,-end*span*i);

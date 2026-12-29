@@ -423,7 +423,7 @@ final class Hull {
     }
 
     static Clearance obstacle(ServerLevel w,ServerShip ship,AABB area,Mode to,BlockPos p,BlockPos cell){
-        for(var other:VSGameUtilsKt.getShipsIntersecting(w,area)) if(other.getId()!=ship.getId())
+        for(var other:VSGameUtilsKt.getShipsIntersecting(w,area)) if(ship==null||other.getId()!=ship.getId())
             return new Clearance(to,NEIGHBOUR,p,cell,Component.literal("其他基地"));
         var passenger=occupied(w,area,to,p,cell);
         if(passenger!=null)return passenger;

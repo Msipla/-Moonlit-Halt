@@ -25,7 +25,16 @@ final class RigTest {
             tag.putIntArray("RigSockets",bad);
             check(!read(tag).manual(),"corrupt survey");
         }
+        AUTO.write(tag);
+        check(!tag.contains("RigSockets"),"last socket removed");
         var root=new BlockPos(4,0,-1);
+        var invalid=new Mount(root,Kind.ARM,Direction.NORTH);
+        check(new RigPlan(List.of(invalid)).inspect(p->false,Mode.LAND,Mode.LAND)!=null,"longitudinal axle");
+        for(int i=0;i<=65;i++){
+            float drop=i*.01f-.31f;
+            float crank=(1.64f-Track.FOOT+drop+.10f)*.5f;
+            check(crank<.8f,"no over-extension");
+        }
         var arm=new Mount(root,Kind.ARM,Direction.EAST);
         var belt=new Mount(root,Kind.BELT,Direction.EAST);
         var aft=new Mount(root.south(4).above(2),Kind.FAN,Direction.SOUTH);
@@ -39,6 +48,9 @@ final class RigTest {
               low.inspect(obstacle::equals,Mode.LAND,Mode.AIR).cell().equals(obstacle),"air envelope");
         var pair=new RigPlan(List.of(arm,new Mount(root.south(),Kind.BELT,Direction.EAST)));
         check(pair.inspect(p->false,Mode.LAND,Mode.AIR)!=null,"overlapping mounts");
+        var aftBlocked=new RigPlan(List.of(arm,new Mount(root.south(3).above(),Kind.FAN,Direction.EAST)));
+        check(aftBlocked.inspect(p->false,Mode.LAND,Mode.LAND)==null&&
+            aftBlocked.inspect(p->false,Mode.LAND,Mode.AIR)!=null,"clear folded, conflict at takeoff");
         for(var from:Mode.values())for(var to:Mode.values())if(from!=to){
             var motion=new Shift(from,to,0,false);
             check(RigMotion.sample(from,motion,0).equals(RigMotion.sample(from,null,1)),"start "+from);
