@@ -9,7 +9,7 @@ final class RunLog {
     private final float[] strip=new float[WINDOW+2];
     private int head,tail,feed;
     private boolean moving,writing;
-    private float peak,dial,angle,rpm,oldAngle,effort,loss,flow;
+    private float peak,dial,angle,rpm,oldAngle,oldEffort,effort,loss,flow;
     private int hold;
     private float lift;
     private boolean strike;
@@ -18,7 +18,7 @@ final class RunLog {
     void reset(){
         java.util.Arrays.fill(strip,0);
         head=tail=feed=hold=0;
-        peak=dial=angle=rpm=oldAngle=effort=loss=flow=lift=0;
+        peak=dial=angle=rpm=oldAngle=oldEffort=effort=loss=flow=lift=0;
         moving=writing=strike=false;
     }
 
@@ -41,6 +41,7 @@ final class RunLog {
         float rise=heave<.58f?0:Math.min(1,heave*.32f);
         float pull=braking?0:Math.min(1,mismatch*.43f);
         float power=Math.max(Math.abs(turn)*.49f,Math.max(rise,.65f*demand+.35f*pull));
+        oldEffort=effort;
         effort=Mth.lerp(power>effort?.48f:.17f,effort,power);
         flow=Mth.lerp(.21f,flow,Math.min(1,speed/form.speed));
         float desired=active?2.2f+power*13+flow*3:0;
@@ -67,6 +68,7 @@ final class RunLog {
     float lift(){return lift;}
     float peak(){return peak;}
     float effort(){return effort;}
+    float effort(float dt){return Mth.clamp(Mth.lerp(dt,oldEffort,effort),0,1);}
     float loss(){return loss;}
     float flow(){return flow;}
     float rpm(){return rpm;}

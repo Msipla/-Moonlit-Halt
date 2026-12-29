@@ -1,0 +1,105 @@
+Wayfarer 0.6.0-keel.1  |  2026-12-29  |  codex/wayfarer
+Parent b52d213ccca15fd2e6d00cfc07f1ea5b2bdb03a7
+JDK 17.0.2, Minecraft Java 1.20.1, Fabric Loader 0.17.2, Fabric API 0.92.6+1.20.1, Valkyrien Skies 2.4.11 (qJr3y5vI)
+Scripted offscreen client, Linux, Mesa software rendering, 1024 x 640, integrated server, disposable creative flat worlds (seed 1513).
+Distribution SHA-256
+63ac30f06584e96165055849799b11ebe937a90e1596520f4f03a8c65fae15ae  wayfarer-0.6.0-keel.1.jar (Gradle remapJar)
+Gradle 8.12, Loom 1.10.5, check build. BUILD SUCCESSFUL in 4m 29s, 9 actionable tasks, 9 executed.
+Unmodified project sources and plugin. The isolated build JVM uses a temporary NIO provider declaring unsupported Unix-domain sockets unavailable.
+The provider, test classes and client driver are absent from the mod. Deprecated API and Gradle deprecation warnings remain.
+
+Earlier same-source runs used for the screenshots, motion clips and detailed scenario log below.
+Manual javac 17 build + Tiny Remapper + mixin targets, separate client driver. SHA-256
+dc1de5eaa5182751387f23f421c7fc580ba665f5e21041237059891ba47e2dde  wayfarer-0.6.0-keel.1.jar (manual)
+
+Reproduction
+1. Park the four-form rover, helm facing north, keel at (0,72,0). Hang a lantern at (-7,74,3). Select flight.
+   Observe the left wingtip, lantern icon, world coordinates. Close the helm. Inspect the outline from the window (locate.png).
+   Remove only the lantern. The first point goes green. There is no change of form until a new request.
+2. Request flight again. During deployment put a hay block at (7,74,3). Wait through reversal.
+   Check right wingtip (returned.png), LAND, shift cleared and block intact. Remove hay, retry, verify AIR.
+3. In a separate level step off the vehicle near the same lamp. Look up, then remove the lamp.
+   Aboard=false with mark=true before and after. Reboard, try a polished andesite block attached at the port tip.
+   Remove the fitting and put a stationary armor stand at (7.5,74.01,3.5). Verify both refusals and intact objects.
+   Last mark clears on exit. This is an entity test, not a second human player.
+4. Mount solar (-1,+5,-3) and steam (+1,+5,-3) relative to keel on a fresh rover. Daytime.
+   Select +2 and +4 using the helm. Check each icon, pointer, location and label (solar.png).
+   Cover only the solar collector, brake on the engine screen, remove the cover, then set night.
+   Remove steam and solar in turn. Re-engage gear 2 on built-in propulsion.
+5. Assemble a custom 5 by 8 deck with 16 mixed units in two banks, iron keel and helm (full.png).
+   Leave only slot 16 as solar. Observe daylight, switch to night and engage +4. Remove the last unit.
+   Check the controller drops to neutral, speed decays and the ship parks.
+
+Selected client and integrated-server output from the first pass of each scenario.
+t values are driver ticks, not server time. Speed is blocks per second. Flag values are 1 for steam, 2 for solar, 4 for sunlight and 8 for factory backup.
+A factory-only rover reuses the legacy effective power count of 2. This is not a claim of two physical blocks.
+
+t=200 blocked=true mode=0 shift=null
+t=420 blocked=false mode=0 shift=Shift[from=LAND, to=AIR, start=395, returning=false]
+t=440 blocked=true mode=0 shift=Shift[from=LAND, to=AIR, start=447, returning=true]
+t=480 blocked=true mode=0 shift=null
+blocked return LAND null obstacle Block{minecraft:hay_block}[axis=y]
+t=500 blocked=true mode=0 shift=null
+t=540 blocked=false mode=0 shift=Shift[from=LAND, to=AIR, start=555, returning=false]
+t=600 blocked=false mode=2 shift=null
+restored AIR null
+
+safety 220 aboard=false mark=true
+safety 250 aboard=false mark=true
+vessel LAND shift null fitting Block{minecraft:polished_andesite}
+vessel LAND shift null dummy true
+safety 420 aboard=false mark=false
+
+plant 220 Power[count=2, flags=15] gear=2 active=true v=2.498966 light=SUNLIT
+plant 310 Power[count=2, flags=15] gear=4 active=true v=4.9938397 light=SUNLIT
+plant 350 Power[count=2, flags=11] gear=4 active=true v=4.994255 light=ROOF
+plant 430 Power[count=2, flags=15] gear=0 active=false v=0.0 light=SUNLIT
+plant 460 Power[count=2, flags=11] gear=0 active=false v=0.0 light=DARK
+plant 500 Power[count=1, flags=10] gear=0 active=false v=0.0 light=DARK
+plant 560 Power[count=2, flags=0] gear=0 active=false v=0.0 light=PENDING
+plant 600 Power[count=2, flags=0] gear=2 active=true v=2.4038508 light=PENDING
+
+trial 200 Power[count=16, flags=7] gear=0 active=false v=0.0 light=PENDING
+trial 240 Power[count=1, flags=6] gear=0 active=false v=0.0 light=SUNLIT
+trial 280 Power[count=1, flags=2] gear=0 active=false v=0.0 light=DARK
+trial 370 Power[count=1, flags=2] gear=4 active=true v=3.7359846 light=DARK
+trial 390 Power[count=0, flags=0] gear=0 active=true v=0.7873166 light=PENDING
+trial 420 Power[count=0, flags=0] gear=0 active=false v=0.0 light=PENDING
+
+Assertion suites (Java, independent of the client runs)
+Passed 3024 simulated routes and focused manoeuvres
+Refit checks passed: bound controls, save interruptions, all tread directions
+Loft checks passed: six faces, cut plane, group undo, material balance, protected slots, wire limits
+Slide checks passed: 24 tracks, return survey, bounds, obstacles, materials and recovery tags
+Shift checks passed: 12 paths, 17172 reversal samples, clock and old saves
+Telegraph checks passed: 35 crouch rays, controls, held use, 255 rudder values, subframes, north crossing and reset
+RunLog passed: 4 forms, 1441 crank angles, ring wrap, parked trace, lift, reversal and new keel
+Running gear passed: 4097 belt poses, opposite tracks, 119 strut heights, 4 forms, hybrid power, 16 independent collectors and dial
+Clearance passed: 32 notice round trips, moving cursor, port/starboard and four world bearings
+Balcony checks passed: clearance, save interruptions, hinges and landings on four sides
+Parlor checks passed on four sides, all half-ticks, doorway and interrupted saves
+Wing checks passed: 52 full layouts, three cutouts, clearance, four bearings, editing and NBT
+Chart test passed in 11 batches, 169 chunk lookups
+Passage checks passed: bow, stern, turn, unloaded, four stops, cold return
+Voyage checks passed on Minecraft 1.20.1
+
+Offline test limitations
+Microsoft session and some vanilla assets were not available. The client logged authentication, optional assets, compatibility and VS startup warnings.
+Music was disabled. Clips are cut from actual client frames with recorded mod audio, cursor marker and captions. Uneven frame pacing on the software renderer.
+No Windows, dedicated server, multiplayer, survival endurance, complete vanilla mix, old player saves or human acceptance. No real-game claim for all map bearings, a second ship or the world border.
+
+Gradle distribution, separate clean worlds. Both installed copies have the distribution SHA-256 above.
+t=200 blocked=true mode=0 shift=null
+t=420 blocked=false mode=0 shift=Shift[from=LAND, to=AIR, start=411, returning=false]
+t=440 blocked=true mode=0 shift=Shift[from=LAND, to=AIR, start=463, returning=true]
+t=480 blocked=true mode=0 shift=null
+blocked return LAND null obstacle Block{minecraft:hay_block}[axis=y]
+t=500 blocked=true mode=0 shift=null
+t=600 blocked=false mode=2 shift=null
+restored AIR null
+trial 200 Power[count=16, flags=7] gear=0 active=false v=0.0 light=PENDING
+trial 240 Power[count=1, flags=6] gear=0 active=false v=0.0 light=SUNLIT
+trial 280 Power[count=1, flags=2] gear=0 active=false v=0.0 light=DARK
+trial 370 Power[count=1, flags=2] gear=4 active=true v=3.735987 light=DARK
+trial 390 Power[count=0, flags=0] gear=0 active=true v=2.1833308 light=PENDING
+trial 420 Power[count=0, flags=0] gear=0 active=false v=0.0 light=PENDING

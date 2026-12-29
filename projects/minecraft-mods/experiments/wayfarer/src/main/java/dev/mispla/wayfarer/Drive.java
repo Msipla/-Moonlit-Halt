@@ -47,6 +47,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         equip(Design.CUSTOM);
         room=box;
         motors=List.copyOf(mounts);
+        exposure=0;
         sampleAt=Long.MIN_VALUE;
     }
     boolean ownedBy(ServerPlayer player) {return player.getUUID().equals(owner) && !player.isSpectator();}
@@ -55,6 +56,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     void refit(Room box,List<BlockPos> mounts) {
         room=box;
         motors=List.copyOf(mounts);
+        exposure=0;
         sampleAt=Long.MIN_VALUE;
         fault=room.inspect(level,worldPosition);
         inspected=true;
@@ -79,7 +81,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         writePlan(tag);
         tag.putBoolean("Sealed",sealed);
         // Transient, aligned to the same motor list on board and ashore.
-        if(illuminated!=0)tag.putShort("Sunlit",(short)illuminated);
+        if(exposure!=0)tag.putLong("CollectorLight",exposure);
         tag.putString("Form",mode.name());
         if(shift!=null)shift.write(tag);
         bridge.write(tag,true);
@@ -140,7 +142,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         else motors=Arrays.stream(tag.getLongArray("Auxiliary")).limit(16).mapToObj(BlockPos::of)
             .filter(Drive::withinRack).distinct().toList();
         sampleAt=Long.MIN_VALUE;
-        illuminated=Short.toUnsignedInt(tag.getShort("Sunlit"));
+        exposure=tag.getLong("CollectorLight");
         sealed = tag.getBoolean("Sealed");
         owner = tag.hasUUID("Pilot") ? tag.getUUID("Pilot") : null;
         mode = plan.start;
@@ -295,21 +297,23 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             if(slots.size()>=16){say(p,"附加机组已满 16 台");return;}
             slots.add(offset.immutable());
             motors=List.copyOf(slots);
+            exposure=0;
             syncHull();
         }
         sampleAt=Long.MIN_VALUE;
         say(p,"已接入  ·  "+power(ship).display(mode));
     }
     private long sampleAt=Long.MIN_VALUE;
-    private int illuminated;
-    boolean sunlit(int slot){return (illuminated & (1<<slot))!=0;}
+    private long exposure;
+    Power.Light light(int slot){return Power.Light.at(exposure,slot);}
+    boolean sunlit(int slot){return light(slot)==Power.Light.SUNLIT;}
     private Power power(Ship ship){
         if(plan!=Design.CUSTOM && motors.isEmpty())return Power.FACTORY;
         int n=0,flags=0;
         long now=level.getGameTime();
         boolean sample=now>=sampleAt || sampleAt-now>8;
-        int previous=illuminated;
-        if(sample){sampleAt=now+8;illuminated=0;}
+        long previous=exposure;
+        if(sample){sampleAt=now+8;exposure=0;}
         for(int i=0;i<motors.size();i++){
             var pos=worldPosition.offset(motors.get(i));
             if(!level.hasChunkAt(pos))continue;
@@ -318,7 +322,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 if(VSGameUtilsKt.getLoadedShipManagingPos(level,pos)!=ship)continue;
                 flags|=unit.kind;
                 if(unit.kind==Power.SOLAR){
-                    if(sample && Engine.sun(level,ship,pos))illuminated|=1<<i;
+                    if(sample)exposure=Engine.exposure(level,ship,pos).set(exposure,i);
                     if(sunlit(i))flags|=Power.SUN;
                 }
                 n++;
@@ -326,7 +330,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         }
         // Client sky darkening can disagree with the server at night.
         // Only resend the keel when an individual leaf actually changes state.
-        if(previous!=illuminated)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
+        if(previous!=exposure)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
         return plan!=Design.CUSTOM && n==0?Power.FACTORY:new Power(n,plan==Design.CUSTOM?flags:flags|Power.BUILTIN);
     }
     void say(ServerPlayer p,String s) {
@@ -348,8 +352,19 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(next==Mode.LAND&&!Double.isFinite(ground(w,ship))){
             say(p,"请靠近陆地再变形");return false;
         }
-        if(plan!=Design.CUSTOM&&!Hull.change(w,ship,worldPosition,mode,next,plan,apply)){
-            say(p,"变形受阻 · 请检查外侧净空和底盘");return false;
+        if(plan!=Design.CUSTOM){
+            var hit=Hull.change(w,ship,worldPosition,mode,next,plan,apply);
+            if(hit!=null){
+                if(hit.kind()==Clearance.Kind.WRITE)say(p,"机架更新失败，请检查后重试");
+                else{
+                    var data=PacketByteBufs.create();
+                    data.writeUtf(hit.station()+"受阻  ·  "+hit.instruction());
+                    data.writeBlockPos(worldPosition);
+                    hit.write(data);
+                    ServerPlayNetworking.send(p,Wayfarer.NOTICE,data);
+                }
+                return false;
+            }
         }
         return true;
     }

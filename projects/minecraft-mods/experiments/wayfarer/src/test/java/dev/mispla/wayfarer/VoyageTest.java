@@ -284,6 +284,7 @@ public final class VoyageTest {
         TelegraphTest.check();
         RunLogTest.check();
         RunningGearTest.check();
+        ClearanceTest.check();
         BalconyTest.check();
         ParlorTest.check();
         WingPlanTest.check();

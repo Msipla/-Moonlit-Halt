@@ -1,4 +1,10 @@
 {
+  "block.wayfarer.keel": "Keel",
+  "block.wayfarer.panel": "Folding panel",
+  "block.wayfarer.trim": "Fairing",
+  "block.wayfarer.jet": "Engine nacelle",
+  "block.wayfarer.tread": "Track guard",
+  "block.wayfarer.turbine": "Turbine",
   "block.wayfarer.steam": "Magma Steam Engine",
   "block.wayfarer.solar": "Solar Motor",
   "tooltip.wayfarer.steam": "Closed cycle · more pull in low gears, full speed solo except in flight",

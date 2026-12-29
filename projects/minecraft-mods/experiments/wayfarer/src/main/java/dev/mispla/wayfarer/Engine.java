@@ -1,6 +1,7 @@
 package dev.mispla.wayfarer;
 
 import java.util.List;
+import static dev.mispla.wayfarer.Power.Light;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -47,17 +48,21 @@ final class Engine extends Block {
     }
     // Sky data in VS storage chunks does not describe the actual weather.
     // Check the roof in ship space, then the sky at the moving panel in world space.
-    static boolean sun(Level w,Ship ship,BlockPos pos){
-        if(!w.dimensionType().hasSkyLight()||!w.isDay())return false;
+    static Light exposure(Level w,Ship ship,BlockPos pos){
+        if(!w.dimensionType().hasSkyLight())return Light.NO_SKY;
+        if(!w.isDay())return Light.DARK;
         var top=pos.mutable();
         for(int i=0;i<32;i++){
             top.move(0,1,0);
             if(w.isOutsideBuildHeight(top))break;
             var s=w.getBlockState(top);
-            if(!s.isAir() && (s.getLightBlock(w,top)>0||!s.getFluidState().isEmpty()))return false;
+            if(!s.getFluidState().isEmpty())return Light.WET;
+            if(!s.isAir() && s.getLightBlock(w,top)>0)return Light.ROOF;
         }
         var pt=ship.getShipToWorld().transformPosition(new Vector3d(pos.getX()+.5,pos.getY()+1.01,pos.getZ()+.5));
         var sky=BlockPos.containing(pt.x,pt.y,pt.z);
-        return w.hasChunkAt(sky) && w.canSeeSky(sky) && w.getFluidState(sky).isEmpty();
+        if(!w.hasChunkAt(sky))return Light.PENDING;
+        if(!w.getFluidState(sky).isEmpty())return Light.WET;
+        return w.canSeeSky(sky)?Light.SUNLIT:Light.SHADOW;
     }
 }

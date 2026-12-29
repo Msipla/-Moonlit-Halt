@@ -6,6 +6,20 @@ import static dev.mispla.wayfarer.Power.*;
 final class RunningGearTest {
     private static void expect(boolean ok,String s){if(!ok)throw new AssertionError(s);}
     static void check(){
+        long mask=0;
+        for(int n=0;n<16;n++)mask=Light.ROOF.set(mask,n);
+        for(int n=0;n<16;n++){
+            for(var state:Light.values()){
+                long changed=state.set(mask,n);
+                for(int k=0;k<16;k++)expect(Light.at(changed,k)==(k==n?state:Light.ROOF),"collector isolation");
+            }
+        }
+        expect(Light.at(-1L,15)==Light.PENDING,"unknown light");
+        var gauge=new RunLog();
+        gauge.tick(LAND,true,0,0,LAND.speed,0,0);
+        expect(gauge.effort(0)==0 && gauge.effort(.5f)>0 && gauge.effort(.5f)<gauge.effort(1),"needle");
+        gauge.reset();
+        expect(gauge.effort(.5f)==0,"reset needle");
         for(var mode:values())for(int gear=-2;gear<=4;gear++){
             double cap=gear*mode.speed*.25;
             expect(FACTORY.thrust(gear,mode)==cap,"factory velocity");
@@ -44,6 +58,6 @@ final class RunningGearTest {
             float b=Track.stow(new Shift(mode,LAND,0,false),1-t);
             expect(Math.abs(a-b)<.0001,"returning rack");
         }
-        System.out.println("Running gear passed: 4097 belt poses, opposite tracks, 119 strut heights, 4 forms and hybrid power");
+        System.out.println("Running gear passed: 4097 belt poses, opposite tracks, 119 strut heights, 4 forms, hybrid power, 16 independent collectors and dial");
     }
 }

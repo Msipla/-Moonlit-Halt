@@ -5,6 +5,22 @@ package dev.mispla.wayfarer;
 record Power(int count,int flags) {
     static final int STEAM=1, SOLAR=2, SUN=4, BUILTIN=8;
     static final Power FACTORY=new Power(2,0);
+    // Four bits per mounting point. Only the server samples the environment.
+    enum Light {
+        PENDING("等待读数"), SUNLIT("采光正常"), DARK("天色暗，备用"), ROOF("上方有遮挡，备用"),
+        SHADOW("外界遮光，备用"), WET("浸水，备用"), NO_SKY("无天光，备用");
+        final String label;
+        Light(String label){this.label=label;}
+        private static final Light[] STATES=values();
+        static Light at(long mask,int slot){
+            int code=(int)(mask>>>(slot*4))&15;
+            return code<STATES.length?STATES[code]:PENDING;
+        }
+        long set(long mask,int slot){
+            int shift=4*slot;
+            return (mask&~(15L<<shift)) | ((long)ordinal()<<shift);
+        }
+    }
     boolean steam(){return (flags&STEAM)!=0;}
     boolean solar(){return (flags&SOLAR)!=0;}
     boolean lit(){return solar() && (flags&SUN)!=0;}

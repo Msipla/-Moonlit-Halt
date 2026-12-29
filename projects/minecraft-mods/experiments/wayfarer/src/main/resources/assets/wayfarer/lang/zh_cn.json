@@ -1,4 +1,10 @@
 {
+  "block.wayfarer.keel": "远行屋龙骨",
+  "block.wayfarer.panel": "变形翼板",
+  "block.wayfarer.trim": "机架整流罩",
+  "block.wayfarer.jet": "动力舱",
+  "block.wayfarer.tread": "履带护板",
+  "block.wayfarer.turbine": "涡轮",
   "block.wayfarer.steam": "熔芯蒸汽机",
   "block.wayfarer.solar": "日光电机",
   "tooltip.wayfarer.steam": "密闭循环 · 低挡牵引增强，单机飞行 75%，其余形态满速",

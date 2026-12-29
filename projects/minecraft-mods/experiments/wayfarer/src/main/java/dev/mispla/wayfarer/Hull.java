@@ -2,6 +2,8 @@ package dev.mispla.wayfarer;
 
 import java.util.*;
 import net.minecraft.core.*;
+import net.minecraft.network.chat.Component;
+import static dev.mispla.wayfarer.Clearance.Kind.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.*;
@@ -373,7 +375,14 @@ final class Hull {
         }
     }
 
-    static boolean change(ServerLevel w, ServerShip ship, BlockPos origin, Mode from, Mode to,Design plan,boolean apply) {
+    private static Clearance occupied(ServerLevel w,AABB area,Mode to,BlockPos part,BlockPos cell){
+        var occupants=w.getEntities((net.minecraft.world.entity.Entity)null,area,e->!e.isSpectator());
+        if(occupants.isEmpty())return null;
+        return new Clearance(to,PASSENGER,part,cell,occupants.get(0).getType().getDescription());
+    }
+
+    // Use the very cell that vetoed movement. Never rescan or mutate to produce a hint.
+    static Clearance change(ServerLevel w, ServerShip ship, BlockPos origin, Mode from, Mode to,Design plan,boolean apply) {
         var old = frame(from,plan);
         var next = frame(to,plan);
         var changes=new LinkedHashMap<BlockPos,BlockState>();
@@ -382,12 +391,16 @@ final class Hull {
             var block=e.getValue();var target=next.get(cell);
             boolean moves=target!=block;
             var hidden=block.setValue(FramePlate.MOVING,true);
-            if(!w.hasChunkAt(pos)||w.getBlockState(pos)!=(moves&&apply?hidden:block))return false;
+            if(!w.hasChunkAt(pos))
+                return new Clearance(to,UNLOADED,cell,Clearance.world(ship.getShipToWorld(),pos),Component.literal("机架未加载"));
+            if(w.getBlockState(pos)!=(moves&&apply?hidden:block))
+                return new Clearance(to,FRAME,cell,Clearance.world(ship.getShipToWorld(),pos),block.getBlock().getName());
             if(target==null){
                 // The collision stays at source until lock. Do not withdraw a floor from a passenger.
                 var center=ship.getShipToWorld().transformPosition(new Vector3d(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5));
                 var support=new AABB(center.x-.71,center.y-.49,center.z-.71,center.x+.71,center.y+.64,center.z+.71);
-                if(!w.getEntities((net.minecraft.world.entity.Entity)null,support,passenger->!passenger.isSpectator()).isEmpty())return false;
+                var passenger=occupied(w,support,to,cell,BlockPos.containing(center.x,center.y,center.z));
+                if(passenger!=null)return passenger;
             }
             if(moves)changes.put(pos,apply?(target==null?AIR.defaultBlockState():target):hidden);
         }
@@ -396,22 +409,31 @@ final class Hull {
             var local=origin.offset(p);
             var center=ship.getShipToWorld().transformPosition(new Vector3d(local.getX()+.5,local.getY()+.5,local.getZ()+.5));
             var area=new AABB(center.x-.71,center.y-.5,center.z-.71,center.x+.71,center.y+.5,center.z+.71);
-            for(var other:VSGameUtilsKt.getShipsIntersecting(w,area)) if(other.getId()!=ship.getId()) return false;
-            if(!w.hasChunkAt(local) || !w.isEmptyBlock(local) || !w.getEntities((net.minecraft.world.entity.Entity)null,area,e->!e.isSpectator()).isEmpty()) return false;
+            var cell=BlockPos.containing(center.x,center.y,center.z);
+            for(var other:VSGameUtilsKt.getShipsIntersecting(w,area)) if(other.getId()!=ship.getId())
+                return new Clearance(to,NEIGHBOUR,p,cell,Component.literal("其他基地"));
+            if(!w.hasChunkAt(local))return new Clearance(to,UNLOADED,p,cell,Component.literal("机架未加载"));
+            if(!w.isEmptyBlock(local))return new Clearance(to,FITTING,p,cell,w.getBlockState(local).getBlock().getName());
+            var passenger=occupied(w,area,to,p,cell);
+            if(passenger!=null)return passenger;
             // The iterator reuses one mutable cursor. Check each position immediately.
             var scan=area.deflate(.015);
             for(var b:BlockPos.betweenClosed(BlockPos.containing(scan.minX,scan.minY,scan.minZ),
                     BlockPos.containing(scan.maxX,scan.maxY,scan.maxZ))) {
-                if(!w.hasChunkAt(b) || !w.getWorldBorder().isWithinBounds(b) || w.isOutsideBuildHeight(b)) return false;
+                if(!w.getWorldBorder().isWithinBounds(b)||w.isOutsideBuildHeight(b))
+                    return new Clearance(to,BOUNDARY,p,b,Component.literal("世界边界"));
+                if(!w.hasChunkAt(b))return new Clearance(to,UNLOADED,p,b,Component.literal("区块未加载"));
                 var state=w.getBlockState(b);
                 // VS treats some non-solid decorations as full voxels, including lanterns.
                 if(!state.isAir() && !state.is(WATER) && !state.is(KELP) && !state.is(KELP_PLANT)
-                    && !state.is(SEAGRASS) && !state.is(TALL_SEAGRASS)) return false;
+                    && !state.is(SEAGRASS) && !state.is(TALL_SEAGRASS))
+                    return new Clearance(to,TERRAIN,p,b,state.getBlock().getName());
             }
         }
         if(apply)next.forEach((cell,state)->{if(!old.containsKey(cell))changes.put(origin.offset(cell),state);});
-        if(!Slide.replace(w,changes))return false;
+        if(!Slide.replace(w,changes))
+            return new Clearance(to,WRITE,BlockPos.ZERO,Clearance.world(ship.getShipToWorld(),origin),Component.literal("机架更新失败"));
         if(!apply)changes.forEach((pos,s)->w.scheduleTick(pos,s.getBlock(),100));
-        return true;
+        return null;
     }
 }

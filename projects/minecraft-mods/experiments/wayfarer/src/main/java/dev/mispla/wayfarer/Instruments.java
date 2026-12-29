@@ -303,11 +303,16 @@ final class Instruments {
     static void hud(GuiGraphics g, float dt) {
         var mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.screen != null || mc.options.renderDebug) return;
-        if (Cockpit.ticks <= 0) { if (!LaunchPreview.hint(g, mc.font)) ashore(g, mc); return; }
+        if (Cockpit.ticks <= 0) {
+            if(Cockpit.obstruction!=null && Cockpit.obstruction.hud(g,mc))return;
+            if(!LaunchPreview.hint(g,mc.font))ashore(g,mc);
+            return;
+        }
         Chart.Fix nav = Cockpit.fix;
         boolean leak = Cockpit.leaking();
         var shift=ShiftDisplay.current();
         if(!scenic&&!leak&&shift!=null){ShiftDisplay.compact(g,shift,dt);return;}
+        if(!leak && shift==null && nav.warning().isEmpty() && Cockpit.obstruction!=null && Cockpit.obstruction.hud(g,mc))return;
         if (!leak && !landfall.note().isEmpty()) {
             int cx = g.guiWidth() / 2;
             String text = fit(mc.font, landfall.note(), 224);
