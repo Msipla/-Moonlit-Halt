@@ -13,6 +13,13 @@ final class SlideTest {
     static void check(){
         for(int id=1;id<=32;id++)require(SlidePlan.code(SlidePlan.material(id))==id,"shoe material "+id);
         require(SlidePlan.code(BARREL.defaultBlockState())<0,"container");
+        for(var step:List.of(SPRUCE_SLAB,SPRUCE_STAIRS)){
+            var state=step.defaultBlockState();
+            require(Loft.fixedStep(state)&&SlidePlan.code(state)<0,"fixed landing only");
+            require(!Loft.fixedStep(state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED,true)),"wet landing");
+        }
+        for(var unsafe:List.of(WALL_TORCH,OAK_WALL_SIGN,SPRUCE_DOOR,SAND))
+            require(!Loft.fixedStep(unsafe.defaultBlockState()),"retain support guard");
         for(var side:Direction.Plane.HORIZONTAL)for(int n=1;n<=6;n++){
             var model=new HashMap<BlockPos,BlockState>();
             var root=BlockPos.ZERO;

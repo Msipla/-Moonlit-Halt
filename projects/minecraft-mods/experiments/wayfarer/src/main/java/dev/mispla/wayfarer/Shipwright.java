@@ -64,7 +64,7 @@ final class Shipwright {
                 if(adjacent.isAir())continue;
                 check(plan.blocks().containsKey(n),"请与周围建筑断开连接");
                 // A removal must not pop a torch, sign, door or other attached block.
-                if(old!=Loft.EMPTY&&(next==Loft.EMPTY||!next.isCollisionShapeFullBlock(w,pos)))check(Loft.code(adjacent)>0||adjacent.isCollisionShapeFullBlock(w,n)
+                if(old!=Loft.EMPTY&&(next==Loft.EMPTY||!next.isCollisionShapeFullBlock(w,pos)))check(Loft.code(adjacent)>0||Loft.fixedStep(adjacent)||adjacent.isCollisionShapeFullBlock(w,n)
                     && !(adjacent.getBlock() instanceof FallingBlock),"请先移开旁边的附着物");
             }
             before.put(pos,old);after.put(pos,next);

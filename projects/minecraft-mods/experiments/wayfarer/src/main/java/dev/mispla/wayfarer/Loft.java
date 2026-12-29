@@ -29,6 +29,12 @@ final class Loft {
         return slot<24?STOCK.get(slot):slot==24?Wayfarer.DESK:slot==25?Wayfarer.LAMP:HOME.get(slot-26);
     }
     static final BlockState EMPTY=AIR.defaultBlockState();
+    // A dry, fixed landing needs no support from the adjacent wall. Do not
+    // infer this from the shape alone (torches, signs and doors can detach).
+    static boolean fixedStep(BlockState s){
+        var type=s.getBlock().getClass();
+        return (type==SlabBlock.class||type==StairBlock.class)&&s.getFluidState().isEmpty();
+    }
     static int code(BlockState s) {
         if(s==EMPTY)return 0;
         if(s.getBlock() instanceof RigSocket socket)return socket.kind.code(s.getValue(Interior.FRONT));

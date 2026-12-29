@@ -94,7 +94,7 @@ final class Slide {
                     if(w.isOutsideBuildHeight(n))continue;
                     if(!w.hasChunkAt(n))return "滑道附近尚未加载";
                     var s=w.getBlockState(n);
-                    if(!s.isAir()&&!s.is(Wayfarer.HELM)&&!s.is(Wayfarer.SHOE)&&SlidePlan.code(s)<1&&
+                    if(!s.isAir()&&!s.is(Wayfarer.HELM)&&!s.is(Wayfarer.SHOE)&&SlidePlan.code(s)<1&&!Loft.fixedStep(s)&&
                         (!s.isCollisionShapeFullBlock(w,n)||s.getBlock() instanceof FallingBlock))
                         return "请移走舱外附着物 · "+n.subtract(keel).toShortString();
                 }
