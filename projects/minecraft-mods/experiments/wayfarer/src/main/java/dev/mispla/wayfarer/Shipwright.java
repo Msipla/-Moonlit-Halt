@@ -24,6 +24,11 @@ final class Shipwright {
         check(problem==null,problem);
         problem=draft.problem();
         check(problem==null,problem);
+        var drive=aboard&&w.getBlockEntity(keel) instanceof Drive d?d:null;
+        var rig=RigPlan.survey(draft.model);
+        var mode=drive==null?Hull.Mode.LAND:drive.form();
+        var hit=rig.inspect(draft.model::containsKey,mode,mode);
+        if(hit!=null)throw new IllegalArgumentException(hit.message());
         var slots=p.getInventory().items;
         var quote=p.isCreative()?null:draft.quote(slots);
         if(quote!=null)check(quote.fault()==null,quote.fault());
@@ -87,6 +92,10 @@ final class Shipwright {
             Collections.reverse(written);
             for(var pos:written)if(w.getBlockState(pos)==after.get(pos))w.setBlock(pos,before.get(pos),flags);
             throw failure;
+        }
+        if(drive!=null&&!drive.rig.equals(rig)){
+            drive.rig=rig;
+            drive.syncHull();
         }
         if(!debited.isEmpty()){
             p.getInventory().setChanged();

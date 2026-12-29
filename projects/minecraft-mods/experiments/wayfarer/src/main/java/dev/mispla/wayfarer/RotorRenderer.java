@@ -51,6 +51,7 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         final ShiftClock clock=new ShiftClock();
         final Chassis chassis=new Chassis();
         final RunningGear road=new RunningGear();
+        final RigRenderer.Travel manual=new RigRenderer.Travel();
         FrameMotion frame;
         double previous=Double.NaN;
         float roll;
@@ -131,6 +132,11 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
             angle+=roll;
             if(drive.plan()==Design.ROVER){
                 spin.road.render(drive,ship,now,velocity,progress,rig,angle,roll,pose,buffers,lit,overlay,near);
+                return;
+            }
+            if(drive.rig.manual()){
+                var motion=RigMotion.sample(drive.form(),drive.shift,progress);
+                spin.manual.draw(drive,ship,now,velocity,shaftSpeed,motion,angle,roll,pose,buffers,lit,overlay,near);
                 return;
             }
             var unit=new Outrigger(pose,buffers,lit,overlay,near);

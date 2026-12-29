@@ -88,6 +88,14 @@ class DeckMount extends HorizontalDirectionalBlock {
         var world=player.serverLevel();
         if (!world.getEntities((Entity)null,area,e->!e.isSpectator()).isEmpty())return occupied;
         if (!extend) return null;
+        var drive=Drive.aboard(player);
+        if(drive!=null&&drive.rig.manual()&&!drive.slide.open){
+            var offset=cell.subtract(drive.getBlockPos());
+            for(int i=(int)Math.floor(bottom);i<Math.ceil(top);i++){
+                String hit=drive.rig.obstruction(offset.above(i),drive.form());
+                if(hit!=null)return hit;
+            }
+        }
         for (var other:VSGameUtilsKt.getShipsIntersecting(world,area))
             if (other!=ship && other.getId()!=ship.getId()) return "附近有其他载具";
         return terrain(player,area);

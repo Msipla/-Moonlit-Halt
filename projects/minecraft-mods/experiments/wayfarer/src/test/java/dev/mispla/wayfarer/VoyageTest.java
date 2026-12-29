@@ -278,6 +278,7 @@ public final class VoyageTest {
         book();
         DockViewTest.check();
         RefitTest.check();
+        RigTest.check();
         LoftTest.check();
         SlideTest.check();
         ShiftTest.check();

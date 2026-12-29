@@ -105,5 +105,13 @@
   "block.wayfarer.enamel_panel": "Enamel Wainscot",
   "block.wayfarer.ribbed_ceiling": "Ribbed Ceiling",
   "block.wayfarer.fitted_locker": "Fitted Locker",
-  "tooltip.wayfarer.fitted_locker": "27 slots. Empty before assembly. Keeps contents through refits."
+  "tooltip.wayfarer.fitted_locker": "27 slots. Empty before assembly. Keeps contents through refits.",
+  "tooltip.wayfarer.rig": "Custom hulls · replaces automatic rigs. Refit at the helm.",
+  "tooltip.wayfarer.free": "Free build · Helm above iron block, attach motor, use kit on helm from outside.",
+  "block.wayfarer.swing_arm": "Gimbal Outrigger",
+  "block.wayfarer.swing_arm.hint": "Keel level, port or starboard. Leave room for its gimbal.",
+  "block.wayfarer.belt_unit": "Low Profile Track",
+  "block.wayfarer.belt_unit.hint": "Keel level, port or starboard. Leaves the room above clear.",
+  "block.wayfarer.crown_rotor": "Crown Rotor",
+  "block.wayfarer.crown_rotor.hint": "Any outward face. Extends, rises and opens in flight."
 }

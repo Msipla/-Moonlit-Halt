@@ -410,30 +410,36 @@ final class Hull {
             var center=ship.getShipToWorld().transformPosition(new Vector3d(local.getX()+.5,local.getY()+.5,local.getZ()+.5));
             var area=new AABB(center.x-.71,center.y-.5,center.z-.71,center.x+.71,center.y+.5,center.z+.71);
             var cell=BlockPos.containing(center.x,center.y,center.z);
-            for(var other:VSGameUtilsKt.getShipsIntersecting(w,area)) if(other.getId()!=ship.getId())
-                return new Clearance(to,NEIGHBOUR,p,cell,Component.literal("其他基地"));
             if(!w.hasChunkAt(local))return new Clearance(to,UNLOADED,p,cell,Component.literal("机架未加载"));
             if(!w.isEmptyBlock(local))return new Clearance(to,FITTING,p,cell,w.getBlockState(local).getBlock().getName());
-            var passenger=occupied(w,area,to,p,cell);
-            if(passenger!=null)return passenger;
-            // The iterator reuses one mutable cursor. Check each position immediately.
-            var scan=area.deflate(.015);
-            for(var b:BlockPos.betweenClosed(BlockPos.containing(scan.minX,scan.minY,scan.minZ),
-                    BlockPos.containing(scan.maxX,scan.maxY,scan.maxZ))) {
-                if(!w.getWorldBorder().isWithinBounds(b)||w.isOutsideBuildHeight(b))
-                    return new Clearance(to,BOUNDARY,p,b,Component.literal("世界边界"));
-                if(!w.hasChunkAt(b))return new Clearance(to,UNLOADED,p,b,Component.literal("区块未加载"));
-                var state=w.getBlockState(b);
-                // VS treats some non-solid decorations as full voxels, including lanterns.
-                if(!state.isAir() && !state.is(WATER) && !state.is(KELP) && !state.is(KELP_PLANT)
-                    && !state.is(SEAGRASS) && !state.is(TALL_SEAGRASS))
-                    return new Clearance(to,TERRAIN,p,b,state.getBlock().getName());
-            }
+            var hit=obstacle(w,ship,area,to,p,cell);
+            if(hit!=null)return hit;
         }
         if(apply)next.forEach((cell,state)->{if(!old.containsKey(cell))changes.put(origin.offset(cell),state);});
         if(!Slide.replace(w,changes))
             return new Clearance(to,WRITE,BlockPos.ZERO,Clearance.world(ship.getShipToWorld(),origin),Component.literal("机架更新失败"));
         if(!apply)changes.forEach((pos,s)->w.scheduleTick(pos,s.getBlock(),100));
+        return null;
+    }
+
+    static Clearance obstacle(ServerLevel w,ServerShip ship,AABB area,Mode to,BlockPos p,BlockPos cell){
+        for(var other:VSGameUtilsKt.getShipsIntersecting(w,area)) if(other.getId()!=ship.getId())
+            return new Clearance(to,NEIGHBOUR,p,cell,Component.literal("其他基地"));
+        var passenger=occupied(w,area,to,p,cell);
+        if(passenger!=null)return passenger;
+        // The iterator reuses one mutable cursor. Check each position immediately.
+        var scan=area.deflate(.015);
+        for(var b:BlockPos.betweenClosed(BlockPos.containing(scan.minX,scan.minY,scan.minZ),
+                BlockPos.containing(scan.maxX,scan.maxY,scan.maxZ))) {
+            if(!w.getWorldBorder().isWithinBounds(b)||w.isOutsideBuildHeight(b))
+                return new Clearance(to,BOUNDARY,p,b,Component.literal("世界边界"));
+            if(!w.hasChunkAt(b))return new Clearance(to,UNLOADED,p,b,Component.literal("区块未加载"));
+            var state=w.getBlockState(b);
+            // VS treats some non-solid decorations as full voxels, including lanterns.
+            if(!state.isAir() && !state.is(WATER) && !state.is(KELP) && !state.is(KELP_PLANT)
+                && !state.is(SEAGRASS) && !state.is(TALL_SEAGRASS))
+                return new Clearance(to,TERRAIN,p,b,state.getBlock().getName());
+        }
         return null;
     }
 }

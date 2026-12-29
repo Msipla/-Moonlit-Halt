@@ -18,17 +18,20 @@ final class Loft {
         SMOOTH_QUARTZ, WHITE_CONCRETE, CYAN_TERRACOTTA, BRICKS, STONE_BRICKS, POLISHED_DEEPSLATE, CUT_COPPER, OXIDIZED_CUT_COPPER);
     // Slots 24 and 25 are the desk and lamp. Save IDs 25..32 predate the interior palette.
     private static final List<Block> HOME=List.of(CRAFTING_TABLE,BOOKSHELF,CARTOGRAPHY_TABLE,SMITHING_TABLE,WHITE_WOOL,RED_WOOL);
-    static final int SLOTS=32+Furnishing.ALL.length, DESK=33, LAMP=37, LAST=Furnishing.LAST;
+    static final int RIG=32+Furnishing.ALL.length, SLOTS=RIG+3, DESK=33, LAMP=37, LAST=Furnishing.LAST;
     static int slot(int id){
+        if(id>=RigPlan.FIRST)return RIG+RigPlan.Kind.of(id).ordinal();
         if(id>=Furnishing.FIRST)return 32+Furnishing.of(id).ordinal();
         return id>=LAMP?25:id>=DESK?24:id>=25?id+1:id-1;}
     static Block sample(int slot){
+        if(slot>=RIG)return switch(slot-RIG){case 0->Wayfarer.ARM;case 1->Wayfarer.BELT;default->Wayfarer.FAN;};
         if(slot>=32)return Furnishing.ALL[slot-32].block();
         return slot<24?STOCK.get(slot):slot==24?Wayfarer.DESK:slot==25?Wayfarer.LAMP:HOME.get(slot-26);
     }
     static final BlockState EMPTY=AIR.defaultBlockState();
     static int code(BlockState s) {
         if(s==EMPTY)return 0;
+        if(s.getBlock() instanceof RigSocket socket)return socket.kind.code(s.getValue(Interior.FRONT));
         if(s.getBlock() instanceof Furniture f)return f.kind.encode(s);
         if(s.getBlock() instanceof Interior.Desk)return DESK+s.getValue(Interior.FRONT).get2DDataValue();
         if(s.getBlock() instanceof Interior.Lamp)return LAMP+s.getValue(Interior.LIGHT);
@@ -39,6 +42,7 @@ final class Loft {
     }
     static BlockState material(int id){
         if(id==0)return EMPTY;
+        if(id>=RigPlan.FIRST)return sample(slot(id)).defaultBlockState().setValue(Interior.FRONT,RigPlan.Kind.of(id).face(id));
         if(id>=Furnishing.FIRST)return Furnishing.of(id).state(id);
         if(id>=LAMP)return Wayfarer.LAMP.defaultBlockState().setValue(Interior.LIGHT,id-LAMP);
         if(id>=DESK)return Wayfarer.DESK.defaultBlockState().setValue(Interior.FRONT,Direction.from2DDataValue(id-DESK));
@@ -59,7 +63,7 @@ final class Loft {
         for(int i=0;i<count;i++){
             var pos=new BlockPos(buf.readByte(),buf.readByte(),buf.readByte());
             int id=buf.readUnsignedByte();
-            if(!fits(pos)||pos.equals(BlockPos.ZERO)||id>LAST||id==31||id==32||edit.put(pos,material(id))!=null)return null;
+            if(!fits(pos)||pos.equals(BlockPos.ZERO)||id>RigPlan.LAST||id==31||id==32||edit.put(pos,material(id))!=null)return null;
         }
         return edit;
     }

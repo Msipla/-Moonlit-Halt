@@ -105,5 +105,13 @@
   "block.wayfarer.enamel_panel": "象牙釉护墙板",
   "block.wayfarer.ribbed_ceiling": "弧棱天花板",
   "block.wayfarer.fitted_locker": "嵌墙柜",
-  "tooltip.wayfarer.fitted_locker": "固定安装，27 格储物。装配前请取空，整备时可以保留。"
+  "tooltip.wayfarer.fitted_locker": "固定安装，27 格储物。装配前请取空，整备时可以保留。",
+  "tooltip.wayfarer.rig": "自建专用 · 首座接管自动机构，装好后在舵台整备",
+  "tooltip.wayfarer.free": "自由建造 · 铁块上放控制台，接入机组，站在外面右击控制台",
+  "block.wayfarer.swing_arm": "轮桨摇臂",
+  "block.wayfarer.swing_arm.hint": "龙骨层朝左或右 · 变形时让出窗外空间",
+  "block.wayfarer.belt_unit": "贴舷履带",
+  "block.wayfarer.belt_unit.hint": "龙骨层朝左或右 · 舱底收放，留出上层滑道",
+  "block.wayfarer.crown_rotor": "折冠旋翼",
+  "block.wayfarer.crown_rotor.hint": "四面任选 · 外伸升桅，飞行时展开四叶桨"
 }

@@ -1,0 +1,59 @@
+package dev.mispla.wayfarer;
+
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.nbt.CompoundTag;
+import static dev.mispla.wayfarer.RigPlan.*;
+import static dev.mispla.wayfarer.Hull.Mode;
+
+final class RigTest {
+    private static void check(boolean ok,String part){if(!ok)throw new AssertionError(part);}
+    static void check(){
+        var tag=new CompoundTag();
+        check(read(tag).equals(AUTO),"unmodified hull");
+        for(int i=FIRST;i<=LAST;i++){
+            var k=Kind.of(i);
+            var m=new Mount(new BlockPos(-15,k==Kind.FAN?15:0,15),k,k.face(i));
+            var rig=new RigPlan(List.of(m));
+            rig.write(tag);
+            check(m.code()==i&&Loft.slot(i)==Loft.RIG+k.ordinal()&&read(tag).equals(rig),"socket "+i);
+            var z=m.space(Mode.LAND,Mode.AIR);
+            check(z.contains(m.root().relative(m.face()))&&!z.contains(m.root()),"outboard");
+        }
+        int id=tag.getIntArray("RigSockets")[0];
+        for(int[] bad:List.of(new int[]{id,id},new int[]{-1},new int[13],new int[]{id|31<<9})){
+            tag.putIntArray("RigSockets",bad);
+            check(!read(tag).manual(),"corrupt survey");
+        }
+        var root=new BlockPos(4,0,-1);
+        var arm=new Mount(root,Kind.ARM,Direction.EAST);
+        var belt=new Mount(root,Kind.BELT,Direction.EAST);
+        var aft=new Mount(root.south(4).above(2),Kind.FAN,Direction.SOUTH);
+        var rig=new RigPlan(List.of(arm,aft));
+        var low=new RigPlan(List.of(belt,aft));
+        var path=root.above().east(2);
+        check(rig.obstruction(path,Mode.LAND)!=null&&low.obstruction(path,Mode.LAND)==null,"window clearance");
+        check(rig.inspect(path::equals,Mode.LAND,Mode.LAND).cell().equals(path),"stable obstruction");
+        var obstacle=aft.root().south(3).above(2);
+        check(low.inspect(obstacle::equals,Mode.LAND,Mode.LAND)==null&&
+              low.inspect(obstacle::equals,Mode.LAND,Mode.AIR).cell().equals(obstacle),"air envelope");
+        var pair=new RigPlan(List.of(arm,new Mount(root.south(),Kind.BELT,Direction.EAST)));
+        check(pair.inspect(p->false,Mode.LAND,Mode.AIR)!=null,"overlapping mounts");
+        for(var from:Mode.values())for(var to:Mode.values())if(from!=to){
+            var motion=new Shift(from,to,0,false);
+            check(RigMotion.sample(from,motion,0).equals(RigMotion.sample(from,null,1)),"start "+from);
+            check(RigMotion.sample(from,motion,1).equals(RigMotion.sample(to,null,0)),"end "+to);
+            for(int j=0;j<=Shift.TICKS;j++){
+                var r=RigMotion.sample(from,motion,motion.position(j));
+                var reversed=motion.reverse(j);
+                var back=RigMotion.sample(from,reversed,reversed.position(j));
+                check(Math.abs(back.reach()-r.reach())<1e-5 && Math.abs(back.height()-r.height())<1e-5
+                    &&Math.abs(back.fan()-r.fan())<1e-5 && Math.abs(back.clutch()-r.clutch())<1e-5
+                    &&Math.abs(back.stowed()-r.stowed())<1e-5,"cancel "+j);
+                check(r.reach()-.21f-1.44f*Math.sin(Math.toRadians(89*r.fan()+1))>.5,"rotor clears cabin");
+                check(r.clutch()==0||r.fan()>.95,"blade before clutch");
+            }
+        }
+        System.out.println("Rig checks passed: 8 orientations, NBT limits, dock and flight clearance, 12 changes and reversal");
+    }
+}

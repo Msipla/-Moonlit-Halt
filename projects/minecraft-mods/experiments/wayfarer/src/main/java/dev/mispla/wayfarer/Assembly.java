@@ -180,6 +180,14 @@ final class Assembly {
         }catch(IllegalArgumentException ex){note(p,ex.getMessage());}
     }
 
+    private static RigPlan fitted(Plan plan,Hull.Mode mode){
+        var model=relative(plan);
+        var rig=RigPlan.survey(model);
+        var issue=rig.inspect(model::containsKey,mode,mode);
+        if(issue!=null)throw new IllegalArgumentException(issue.message());
+        return rig;
+    }
+
     static void applyRefit(ServerPlayer player,BlockPos keel,long ticket) {
         var order=orders.get(player);
         if (order==null || ticket!=order.ticket || !keel.equals(order.plan.origin)) return;
@@ -194,8 +202,9 @@ final class Assembly {
                 var fault=plan.room.inspect(world,keel);
                 if (fault!=null) throw new IllegalArgumentException(fault.describe());
             }
+            drive.rig=fitted(plan,drive.form());
             drive.refit(plan.room,plan.motors);
-            drive.say(player,"整备完成  ·  机组 × "+plan.motors.size()+(plan.room.valid()?"  ·  舱室密封":"  ·  开放甲板"));
+            drive.say(player,"整备完成  ·  "+(drive.rig.manual()?"手装 × "+drive.rig.mounts().size():"自动配装")+"  ·  机组 × "+plan.motors.size()+(plan.room.valid()?"  ·  舱室密封":"  ·  开放甲板"));
         } catch (IllegalArgumentException ex) {note(player,ex.getMessage());}
     }
 
@@ -244,9 +253,11 @@ final class Assembly {
             note(p,"预览已过期，请重新右击控制台");return;
         }
         Plan plan;
+        RigPlan rig;
         try {
             plan=scan(p,pending.plan.origin);
             require(plan.equals(pending.plan),"主体已变化，请重新预览");
+            rig=fitted(plan,Hull.Mode.LAND);
         } catch(IllegalArgumentException ex) {note(p,ex.getMessage());return;}
         var base=plan.origin;
         if(!w.setBlock(base,CORE.defaultBlockState(),Block.UPDATE_CLIENTS)){note(p,"无法安装龙骨");return;}
@@ -254,6 +265,7 @@ final class Assembly {
             var drive=(Drive)w.getBlockEntity(base);
             drive.claim(p);
             drive.custom(plan.room,plan.motors);
+            drive.rig=rig;
             var ship=ShipAssembler.assembleToShip(w,new HashSet<>(plan.blocks.keySet()),1.0);
             ship.setStatic(true);
         } catch(RuntimeException ex){

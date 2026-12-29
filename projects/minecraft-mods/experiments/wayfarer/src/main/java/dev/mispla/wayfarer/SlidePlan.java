@@ -46,7 +46,7 @@ record SlidePlan(BlockPos low,BlockPos high,Direction face,int travel) {
         if(state==Blocks.CYAN_WOOL.defaultBlockState())return 31;
         if(state==Blocks.GRAY_WOOL.defaultBlockState())return 32;
         int id=Loft.code(state);
-        return id>0?id:-1;
+        return id>0&&id<=Loft.LAST?id:-1;
     }
     static BlockState material(int code){
         if(code==31)return Blocks.CYAN_WOOL.defaultBlockState();

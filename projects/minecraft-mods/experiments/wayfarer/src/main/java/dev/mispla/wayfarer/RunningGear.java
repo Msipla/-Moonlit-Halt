@@ -106,7 +106,7 @@ final class RunningGear {
             p.popPose();
         }
     }
-    private static void bogie(PoseStack p,RigMesh m,int side,int lit,double run,boolean near){
+    static void bogie(PoseStack p,RigMesh m,int side,int lit,double run,boolean near){
         m.box(p.last(),TYRE,lit,0,.02f,0,.84f,.58f,2.39f);
         int links=near?LINKS:LINKS/2;
         for(int i=0;i<links;i++){

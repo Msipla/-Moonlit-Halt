@@ -33,6 +33,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     final Slide slide=new Slide();
     private final Passage trip=new Passage();
     Room room=Room.stock(Design.ROVER);
+    RigPlan rig=RigPlan.AUTO;
     List<BlockPos> motors=List.of();
     private double course=Double.NaN, altitude=Double.NaN;
     private Mode mode = Mode.LAND;
@@ -73,6 +74,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             tag.putLongArray("Auxiliary",motors.stream().mapToLong(BlockPos::asLong).toArray());
         if(plan==Design.CUSTOM){
             tag.putLong("RoomMin",room.min().asLong());tag.putLong("RoomMax",room.max().asLong());
+            rig.write(tag);
             tag.putLongArray("Motors",motors.stream().mapToLong(BlockPos::asLong).toArray());
         }
     }
@@ -135,6 +137,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         course = altitude = Double.NaN;
         plan=Design.from(tag.getInt("Design"));
         room=Room.stock(plan);
+        rig=plan==Design.CUSTOM?RigPlan.read(tag):RigPlan.AUTO;
         if(plan==Design.CUSTOM){
             room=new Room(BlockPos.of(tag.getLong("RoomMin")),BlockPos.of(tag.getLong("RoomMax")));
             motors=Arrays.stream(tag.getLongArray("Motors")).limit(16).mapToObj(BlockPos::of).toList();
@@ -352,27 +355,30 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(next==Mode.LAND&&!Double.isFinite(ground(w,ship))){
             say(p,"请靠近陆地再变形");return false;
         }
-        if(plan!=Design.CUSTOM){
-            var hit=Hull.change(w,ship,worldPosition,mode,next,plan,apply);
-            if(hit!=null){
-                if(hit.kind()==Clearance.Kind.WRITE)say(p,"机架更新失败，请检查后重试");
-                else{
-                    var data=PacketByteBufs.create();
-                    data.writeUtf(hit.station()+"受阻  ·  "+hit.instruction());
-                    data.writeBlockPos(worldPosition);
-                    hit.write(data);
-                    ServerPlayNetworking.send(p,Wayfarer.NOTICE,data);
-                }
-                return false;
-            }
+        return report(p,plan==Design.CUSTOM?rig.check(w,ship,worldPosition,mode,next):
+            Hull.change(w,ship,worldPosition,mode,next,plan,apply));
+    }
+    private boolean report(ServerPlayer p,Clearance hit){
+        if(hit==null)return true;
+        if(hit.kind()==Clearance.Kind.WRITE)say(p,"机架更新失败，请检查后重试");
+        else{
+            var data=PacketByteBufs.create();
+            data.writeUtf(hit.station()+"受阻  ·  "+hit.instruction());
+            data.writeBlockPos(worldPosition);
+            hit.write(data);
+            ServerPlayNetworking.send(p,Wayfarer.NOTICE,data);
         }
-        return true;
+        return false;
     }
     private void tickShift(ServerLevel w,ServerShip ship,ServerPlayer p){
         long now=w.getGameTime();
         if(p==null || !ship.isStatic() || now<shift.start()){
             shift=null;
-        }else if(!shift.finished(now))return;
+        }else if(!shift.finished(now)){
+            if(shift.returning()||!rig.manual()||(now-shift.start())%4!=0||
+                report(p,rig.check(w,ship,worldPosition,mode,shift.to())))return;
+            shift=shift.reverse(now);
+        }
         else if(shift.returning())shift=null;
         else if(clear(p,ship,shift.to(),true)){
             mode=shift.to();shift=null;
