@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "parts": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": ["minecraft:copper_ingot", "wayfarer:kit", "wayfarer:helm"] }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "wayfarer:swing_arm",
+      "wayfarer:belt_unit",
+      "wayfarer:crown_rotor"
+    ]
+  }
+}
