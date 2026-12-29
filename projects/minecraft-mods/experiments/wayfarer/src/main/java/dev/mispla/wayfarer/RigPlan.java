@@ -157,13 +157,23 @@ record RigPlan(List<Mount> mounts) {
     }
     private static Clearance outside(ServerLevel w,ServerShip ship,BlockPos base,Zone zone,Mode to){
         var tr=ship==null?null:ship.getShipToWorld();
+        var low=base.offset(zone.low);
+        var high=base.offset(zone.high);
+        // Empty approaches are common. Ask VS about neighbours and passengers
+        // once for the whole rack. Resolve an exact cell only for a possible hit.
+        double down=tr==null?Math.min(1,zone.below):zone.below;
+        if(w.hasChunksAt(low,high)){
+            var bounds=new AABBd(low.getX()+.02,low.getY()-down,low.getZ()+.02,
+                high.getX()+.98,high.getY()+.98,high.getZ()+.98);
+            if(tr!=null)bounds.transform(tr);
+            var sweep=new AABB(bounds.minX,bounds.minY,bounds.minZ,bounds.maxX,bounds.maxY,bounds.maxZ);
+            if(Hull.obstacle(w,ship,sweep,to,zone.low,low)==null)return null;
+        }
         for(var cell:zone.cells()){
             var at=base.offset(cell);
             var world=tr==null?at:Clearance.world(tr,at);
             if(!w.hasChunkAt(at))return new Clearance(to,Clearance.Kind.UNLOADED,cell,world,Component.literal("机座附近未加载"));
-            double bottom=cell.getY()==zone.low.getY()?zone.below:0;
-            // Before assembly a one-block gap below the keel is sufficient.
-            if(tr==null)bottom=Math.min(1,bottom);
+            double bottom=cell.getY()==zone.low.getY()?down:0;
             var box=new AABBd(at.getX()+.02,at.getY()-bottom,at.getZ()+.02,
                 at.getX()+.98,at.getY()+.98,at.getZ()+.98);
             if(tr!=null)box.transform(tr);

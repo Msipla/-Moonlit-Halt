@@ -157,6 +157,13 @@ public final class Cockpit implements ClientModInitializer {
                     client.setScreen(new RoadView(core,id,face));
             });
         });
+        ClientPlayNetworking.registerGlobalReceiver(Wayfarer.LAUNCH,(client,handler,buf,sender)->{
+            if(buf.readableBytes()!=9&&buf.readableBytes()!=17)return;
+            long ticket=buf.readLong();
+            if(buf.readBoolean()!=(buf.readableBytes()==8))return;
+            Long id=buf.isReadable()?buf.readLong():null;
+            client.execute(()->{if(client.screen instanceof Shipyard yard)yard.accept(ticket,id);});
+        });
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.PREVIEW,(client,handler,buf,sender)->{
             var blocks=new java.util.LinkedHashMap<net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState>();
             int n=buf.readVarInt();

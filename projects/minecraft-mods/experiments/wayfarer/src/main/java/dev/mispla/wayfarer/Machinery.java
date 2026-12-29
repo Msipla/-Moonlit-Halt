@@ -51,7 +51,7 @@ final class Machinery extends AbstractTickableSoundInstance {
                 return;
             }
             float t=motion.position(drive.getLevel().getGameTime());
-            float effort=motion.load(t,drive.plan()==Design.BELUGA);
+            float effort=drive.rig.manual()?RigMotion.work(drive.rig,motion,t):motion.load(t,drive.plan()==Design.BELUGA);
             volume=Mth.lerp(.45f,volume,.17f*effort);
             pitch=Mth.lerp(.33f,pitch,(motion.returning()?.58f:.68f)+effort*.48f);
         }

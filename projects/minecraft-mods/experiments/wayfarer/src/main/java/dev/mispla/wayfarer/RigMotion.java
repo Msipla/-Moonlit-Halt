@@ -4,6 +4,24 @@ import static dev.mispla.wayfarer.Hull.Mode;
 
 /** One set of cams drives the blueprint, the exterior and the reverse stroke. */
 record RigMotion(Shift.Rig arm,float stowed,float reach,float height,float fan,float clutch){
+    // Peak work, not a sum per socket: fitting a second identical drive should
+    // not double the cabin volume. Use the same cam derivatives on the way back.
+    static float work(RigPlan plan,Shift shift,float t){
+        float half=.5f/Shift.TICKS;
+        var a=sample(shift.from(),shift,t-half);
+        var b=sample(shift.from(),shift,t+half);
+        float peak=0;
+        for(var mount:plan.mounts()){
+            float effort=switch(mount.kind()){
+                case ARM -> shift.load(t,false);
+                case BELT -> 12*Math.abs(a.stowed-b.stowed);
+                case FAN -> 8*Math.abs(a.reach-b.reach)+5*Math.abs(a.height-b.height)+
+                    10*Math.abs(a.fan-b.fan)+4*Math.abs(a.clutch-b.clutch);
+            };
+            peak=Math.max(peak,effort);
+        }
+        return Math.min(1,peak);
+    }
     static RigMotion sample(Mode locked,Shift shift,float t){
         var arm=shift==null?Shift.Rig.locked(locked):Shift.Rig.sample(shift,t);
         float belt=shift==null?(locked==Mode.LAND?0:1):Track.stow(shift,t);

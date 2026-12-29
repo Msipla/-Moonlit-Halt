@@ -21,7 +21,10 @@ final class ShiftDisplay {
         var drive=currentDrive();
         return drive==null?null:drive.shift;
     }
-    private static String title(Mode m){return m==Mode.LAND?"房车":m.title;}
+    private static String title(Mode m){
+        var d=currentDrive();
+        return m==Mode.LAND&&d!=null&&d.plan()==Design.ROVER?"房车":m.title;
+    }
     private static String stage(Shift shift,float progress,boolean sub){
         if(shift.returning())return "复位";
         if(progress<.11f)return "解锁";
@@ -62,6 +65,13 @@ final class ShiftDisplay {
         var mode=change!=null?change.to():drive!=null?drive.form():Mode.values()[Cockpit.mode];
         var rig=change==null?Shift.Rig.locked(mode):Shift.Rig.sample(change,t);
         String phase=change==null?"已锁定":stage(change,t,sub);
+        if(change!=null&&drive!=null&&drive.rig.manual()&&!change.returning()&&t>.11&&t<.89){
+            boolean lifting=change.to()==Mode.AIR;
+            if((lifting||change.from()==Mode.AIR)&&drive.rig.mounts().stream().anyMatch(m->m.kind()==RigPlan.Kind.FAN))
+                phase=lifting?(t<.46?"伸出桨座":t<.81?"张开桨叶":"接合旋翼"):(t<.53?"收拢桨叶":"收回桨座");
+            else if(drive.rig.mounts().stream().noneMatch(m->m.kind()==RigPlan.Kind.ARM))
+                phase=change.from()==Mode.LAND?"提起履带":change.to()==Mode.LAND?"放下履带":"切换传动";
+        }
         Brass.chart(g,x+10,y+93,288,98);
         g.drawString(mc.font,change==null?title(mode)+"机组":title(change.from())+"  /  "+title(mode),x+18,y+100,IVORY,false);
         right(g,mc.font,phase,x+291,y+100,GOLD);

@@ -250,9 +250,19 @@ final class Assembly {
 
     static void confirm(ServerPlayer p) {
         var pending=previews.remove(p);
+        if(pending==null){note(p,"预览已过期，请重新右击控制台");return;}
+        Long id=launch(p,pending);
+        if(ServerPlayNetworking.canSend(p,LAUNCH)){
+            var reply=PacketByteBufs.create();
+            reply.writeLong(pending.ticket).writeBoolean(id!=null);
+            if(id!=null)reply.writeLong(id);
+            ServerPlayNetworking.send(p,LAUNCH,reply);
+        }
+    }
+    private static Long launch(ServerPlayer p,Pending pending){
         var w=p.serverLevel();
-        if(pending==null || pending.until<w.getGameTime() || !pending.dimension.equals(w.dimension().location().toString())){
-            note(p,"预览已过期，请重新右击控制台");return;
+        if(pending.until<w.getGameTime() || !pending.dimension.equals(w.dimension().location().toString())){
+            note(p,"预览已过期，请重新右击控制台");return null;
         }
         Plan plan;
         RigPlan rig;
@@ -261,9 +271,10 @@ final class Assembly {
             require(plan.equals(pending.plan),"主体已变化，请重新预览");
             rig=fitted(plan,Hull.Mode.LAND);
             rig.requireSpace(w,null,plan.origin,Hull.Mode.LAND,RigPlan.AUTO);
-        } catch(IllegalArgumentException ex) {note(p,ex.getMessage());return;}
+        } catch(IllegalArgumentException ex) {note(p,ex.getMessage());return null;}
         var base=plan.origin;
-        if(!w.setBlock(base,CORE.defaultBlockState(),Block.UPDATE_CLIENTS)){note(p,"无法安装龙骨");return;}
+        if(!w.setBlock(base,CORE.defaultBlockState(),Block.UPDATE_CLIENTS)){note(p,"无法安装龙骨");return null;}
+        long id;
         try {
             var drive=(Drive)w.getBlockEntity(base);
             drive.claim(p);
@@ -271,12 +282,14 @@ final class Assembly {
             drive.rig=rig;
             var ship=ShipAssembler.assembleToShip(w,new HashSet<>(plan.blocks.keySet()),1.0);
             ship.setStatic(true);
+            id=ship.getId();
         } catch(RuntimeException ex){
             if(w.getBlockState(base).is(CORE))w.setBlock(base,Blocks.IRON_BLOCK.defaultBlockState(),Block.UPDATE_CLIENTS);
             org.slf4j.LoggerFactory.getLogger("wayfarer").error("Custom assembly failed",ex);
-            note(p,"物理装配中断，请检查存档和日志");return;
+            note(p,"物理装配中断，请检查存档和日志");return null;
         }
         if(!p.isCreative())p.getMainHandItem().shrink(1);
         note(p,"基地装配完成 · 登上后右击控制台或龙骨，正前方朝北");
+        return id;
     }
 }

@@ -41,7 +41,7 @@ public final class Wayfarer implements ModInitializer {
     static BlockEntityType<Furniture.Pivot> PIVOT_TYPE;
     static final Block RAIL=new SlideRail(), SHOE=new SlideRail.Shoe();
     static final ResourceLocation ROAD=id("road");
-    static final ResourceLocation SLIDE=id("slide");
+    static final ResourceLocation SLIDE=id("slide"), LAUNCH=id("launch");
     static final ResourceLocation BUILD=id("loft_build");
     static final ResourceLocation NAV=id("nav"), REFIT=id("refit");
     static final ResourceLocation CONTROL = id("control"), STATUS = id("status");

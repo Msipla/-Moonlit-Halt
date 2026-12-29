@@ -57,6 +57,10 @@ final class RigTest {
             check(RigMotion.sample(from,motion,1).equals(RigMotion.sample(to,null,0)),"end "+to);
             for(int j=0;j<=Shift.TICKS;j++){
                 var r=RigMotion.sample(from,motion,motion.position(j));
+                float sound=RigMotion.work(low,motion,motion.position(j));
+                check(sound>=0&&sound<=1,"servo limit");
+                if((from==Mode.SEA&&to==Mode.DIVE)||(from==Mode.DIVE&&to==Mode.SEA))
+                    check(sound==0,"idle belt and folded crown");
                 var reversed=motion.reverse(j);
                 var back=RigMotion.sample(from,reversed,reversed.position(j));
                 check(Math.abs(back.reach()-r.reach())<1e-5 && Math.abs(back.height()-r.height())<1e-5

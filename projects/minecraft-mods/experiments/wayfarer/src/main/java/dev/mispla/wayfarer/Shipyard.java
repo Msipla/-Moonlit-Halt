@@ -49,18 +49,41 @@ final class Shipyard extends Screen {
     Screen desk(Long ticket) {return desk(ticket,null);}
     Screen desk(Long ticket,SlidePlan rail) {
         if(ticket==null)return this;
+        this.ticket=ticket;
         editor=new LoftDesk(this,preview,revision!=null,ticket);
         editor.saved=rail;
         editor.rigs.rail(rail);
         return editor;
     }
+    // VS retires the terrain mesh before the independent hull sections arrive.
+    // Keep the actual plan interactive through the handoff. Esc always leaves.
+    private long ticket,deadline,firstFrame;
+    private Long launched;
+    public boolean isPauseScreen(){return deadline==0;}
+    void accept(long ticket,Long ship){
+        if(deadline==0||ticket!=this.ticket)return;
+        if(ship==null)onClose();
+        else launched=ship;
+    }
+    void drawn(long id){
+        if(launched!=null&&launched==id&&firstFrame==0)firstFrame=Util.getMillis();
+    }
+    public void tick(){
+        if(deadline==0)return;
+        long now=Util.getMillis();
+        if(now>=deadline||firstFrame!=0&&now-firstFrame>780)onClose();
+    }
     private void confirm() {
-        if (revision==null) Cockpit.send(40);
-        else {
-            var buf=net.fabricmc.fabric.api.networking.v1.PacketByteBufs.create();
-            buf.writeBlockPos(revision.keel()).writeLong(revision.ticket());
-            net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(Wayfarer.REFIT,buf);
+        if (revision==null){
+            if(deadline!=0)return;
+            deadline=Util.getMillis()+8500;
+            inspectMode=0;resetView();rebuildWidgets();
+            Cockpit.send(40);
+            return;
         }
+        var buf=net.fabricmc.fabric.api.networking.v1.PacketByteBufs.create();
+        buf.writeBlockPos(revision.keel()).writeLong(revision.ticket());
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(Wayfarer.REFIT,buf);
         onClose();
     }
     private boolean open;
@@ -179,6 +202,10 @@ final class Shipyard extends Screen {
         if(motors==0)preview=guideOpen?lesson():Hull.build(settings());
         surface=new ArrayList<>(preview.blocks().entrySet());
         var row=split+9;
+        if(deadline!=0){
+            option(row,top+h-29,112,"返回现场",this::onClose);
+            return;
+        }
         if(motors!=0) {
             if(!deckInitialized){deck=preview.high().getY();deckInitialized=true;}
             if(h>=177)option(row,top+101,112,"查看 · "+(inspectMode==TRIAL?partName():INSPECTIONS[inspectMode]),()->{
@@ -264,7 +291,7 @@ final class Shipyard extends Screen {
         {"保持底部、四周悬空","拆掉支架，朝北为前","大小和轮廓由你定"},
         {"底层嵌入铁块","上方放航行控制台","靠外沿，船外够得着"},
         {"连入 1 至 16 台机组","站在外面，用展开器","右击控制台再装配","登船右击舵台驾驶"},
-        {"蓝图里选「机械」","首座接管自动布局","再点机座可以换向","停稳后可在舵台整备"}
+        {"蓝图里选「机械」","首座接管自动布局","再点材料图标换向","停稳后可在舵台整备"}
     };
     private Hull.Blueprint lesson(){
         var map=new LinkedHashMap<BlockPos,BlockState>();
@@ -336,6 +363,11 @@ final class Shipyard extends Screen {
                     (parlor ? obstruction==null?"7 × 5 格":"展开受阻":balcony ? obstruction==null?"3 × 2 格":"展开受阻":demo.length==0?"主体遮挡":"可伸出 "+demo.length+" 格");
                 default -> "完整主体  /  "+Math.round(zoom*100)+"%";
             };
+            if(deadline!=0){
+                subtitle=launched==null?"正在核对装配现场":firstFrame==0?"龙骨就位  ·  正在接合船体":"已接合  ·  可以登舱";
+                String[] help={"登舱后空手右击舵台","选档后可以离席","停稳再整备或换形"};
+                for(int i=0;i<help.length;i++)g.drawString(font,help[i],split+11,top+111+i*16,Instruments.GOLD,false);
+            }
             if(rigs.installation!=null)subtitle=rigs.installation.message();
             g.drawString(font,Instruments.fit(font,subtitle,split-left-19),left+13,top+27,
                 rigs.installation==null?0xffa7cfce:Instruments.ALERT);

@@ -79,6 +79,7 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         var world=drive.getLevel();
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(world,drive.getBlockPos());
         if(ship==null)return;
+        if(Minecraft.getInstance().screen instanceof Shipyard yard)yard.drawn(ship.getId());
         var spin=shafts.computeIfAbsent(drive,k->new Motion());
         spin.rail.draw(drive,world.getGameTime()+(double)partial,pose,buffers,overlay);
         var stroke=drive.wings.animation();

@@ -40,11 +40,25 @@ final class RailView {
             // Sample the source per cell. The shoe keeps the room's light sources alive.
             int local=LevelRenderer.getLightColor(w,at);
             int block=Math.max(state.getLightEmission(),LightTexture.block(local));
+            int sky=LightTexture.sky(local);
             if(state.isSolidRender(w,at)){
-                int inside=LevelRenderer.getLightColor(w,at.above());
-                block=Math.max(block,LightTexture.block(inside)-1);
+                // After latching the shoe is an opaque wall again. Its interior
+                // has no light, even with the exposed face in full sunlight.
+                // Sample the exposed cells while the section mesh catches up.
+                if(!live){
+                    for(var dir:net.minecraft.core.Direction.values()){
+                        var neighbour=at.relative(dir);
+                        if(!w.hasChunkAt(neighbour)||w.getBlockState(neighbour).isSolidRender(w,neighbour))continue;
+                        int outside=LevelRenderer.getLightColor(w,neighbour);
+                        sky=Math.max(sky,LightTexture.sky(outside));
+                        block=Math.max(block,LightTexture.block(outside));
+                    }
+                }else{
+                    int inside=LevelRenderer.getLightColor(w,at.above());
+                    block=Math.max(block,LightTexture.block(inside)-1);
+                }
             }
-            int lit=LightTexture.pack(block,LightTexture.sky(local));
+            int lit=LightTexture.pack(block,sky);
             pose.pushPose();
             pose.translate(pos.getX(),pos.getY(),pos.getZ());
             if(!live){
