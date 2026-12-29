@@ -41,6 +41,7 @@ public final class Cockpit implements ClientModInitializer {
     static float speed, height,heading,course,altitude;
     static boolean pilot;
     private static boolean waitForRelease;
+    private static int brakeTicks;
     static boolean railReady;
     static Power power=Power.FACTORY;
     static int engines,noticeTicks,bridge,patio;
@@ -56,7 +57,8 @@ public final class Cockpit implements ClientModInitializer {
     }
     static void holdBrake(){waitForRelease=true;}
     static void send(int action) {
-        if (action < 40 && (ticks <= 0 || !pilot || keel == null || fix == null)) return;
+        if (action < 40 && (!pilot || keel == null || fix == null ||
+                !Wayfarer.Control.current(action,ticks,brakeTicks,fix.enhanced()))) return;
         if (action == 0) holdBrake();
         var packet=PacketByteBufs.create();
         packet.writeByte(action);
@@ -224,11 +226,13 @@ public final class Cockpit implements ClientModInitializer {
                 keel=pos;
                 fix=nav;heading=dir;course=target;altitude=level;power=plant;engines=count;pilot=owner;
                 design=hull;mode=m;gear=g;running=active;sealed=dry;speed=v;height=h;ticks=STATUS_TICKS+GRACE_TICKS;
+                brakeTicks=40;
                 if(client.player!=null)Cabin.update(client.player,pos,dry,room);
             });
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc->{
-            if (mc.player == null) { ticks=0; keel=null; fix=null; }
+            if (mc.player == null) { ticks=brakeTicks=0; keel=null; fix=null; }
+            if (brakeTicks>0 && !mc.isPaused()) brakeTicks--;
             if (ticks>0 && !mc.isPaused()) ticks--;
             if (ticks>0 && ticks<=GRACE_TICKS && !mc.isPaused()) {
                 var drive=ShiftDisplay.currentDrive();
@@ -250,7 +254,7 @@ public final class Cockpit implements ClientModInitializer {
             boolean ready=ticks>0 && mc.screen==null;
             boolean ahead = pressed(faster), astern = pressed(slower), stop = pressed(brake);
             boolean open = pressed(panel);
-            if (ready && pilot && stop) { send(0); return; }
+            if (mc.screen==null && pilot && stop) { send(0); return; }
             if (open && mc.screen==null && mc.player!=null) {
                 var held=mc.player.getMainHandItem();
                 if (ready && mc.player.isShiftKeyDown() && paperInHand(mc)) {

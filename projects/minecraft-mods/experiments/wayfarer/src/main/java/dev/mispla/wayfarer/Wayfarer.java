@@ -215,6 +215,11 @@ public final class Wayfarer implements ModInitializer {
             return new Control(action, size == 9 ? packet.readBlockPos() : null);
         }
 
+        // A brief status gap can close the panel during a key press. Only a
+        // stop bound to this specific keel may outlive fresh telemetry.
+        static boolean current(int action,int ticks,int brakeTicks,boolean bound) {
+            return ticks>0 || action==0 && bound && brakeTicks>0;
+        }
         boolean matches(BlockPos aboard) { return keel == null || keel.equals(aboard); }
     }
 

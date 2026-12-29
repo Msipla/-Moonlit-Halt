@@ -494,11 +494,17 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         }
         return Double.NaN;
     }
-    private double ground(ServerLevel w,Ship ship) {
+    // A road may ford a single layer of water. A deeper bed would put
+    // the keel under water, even if the ground probe still finds a floor.
+    static boolean flooded(double floor,double surface) {
+        return Double.isFinite(surface) && surface-floor>1;
+    }
+    private double ground(ServerLevel w,Ship ship) {return ground(w,ship,0);}
+    private double ground(ServerLevel w,Ship ship,int lead) {
         double top=Double.NEGATIVE_INFINITY;
         BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
         for(int x=-2;x<=2;x+=2) for(int z=-6;z<=6;z+=3) {
-            var c=at(ship,x,z);
+            var c=at(ship,x,z+lead);
             for(int y=Mth.floor(c.y);y>=c.y-9;y--) {
                 pos.set(Mth.floor(c.x),y,Mth.floor(c.z));
                 if(!w.getBlockState(pos).getCollisionShape(w,pos).isEmpty()) { top=Math.max(top,y+1);break; }
@@ -610,8 +616,21 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         double desired=height;
         if(mode==Mode.LAND) {
             double ground=ground(w,ship);
-            if(Double.isFinite(ground))desired=ground+1.64;
-            else { stop("地面落差过大  ·  已制动"); turn = 0; }
+            if(!Double.isFinite(ground)){
+                stop("地面落差过大  ·  已制动");turn=0;
+            }else{
+                // Look about two stopping distances down the road, in either
+                // direction. Do not command a descent while coasting to rest.
+                int lead=-3*Integer.signum(gear);
+                double surface=water(w,c);
+                if(!flooded(ground,surface))desired=ground+1.64;
+                if(lead!=0){
+                    double ahead=water(w,at(ship,0,lead));
+                    if(Double.isFinite(ahead)&&flooded(ground(w,ship,lead),ahead)){
+                        stop("深水前已制动  ·  可切换浮航或退回岸上");turn=0;
+                    }
+                }
+            }
         } else if(mode==Mode.AIR) desired+=vertical*.16;
         else {
             double water=water(w,c);

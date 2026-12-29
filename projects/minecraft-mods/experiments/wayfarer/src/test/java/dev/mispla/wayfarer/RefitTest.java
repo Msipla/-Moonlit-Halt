@@ -16,6 +16,12 @@ final class RefitTest {
 
     static void check() {
         var keel = new BlockPos(1444,64,453);
+        require(Wayfarer.Control.current(0,0,1,true),"bound emergency stop");
+        require(!Wayfarer.Control.current(0,0,0,true)&&!Wayfarer.Control.current(0,0,40,false),"stale or unbound brake");
+        for(int i=1;i<40;i++)require(!Wayfarer.Control.current(i,0,40,true)&&
+            Wayfarer.Control.current(i,1,0,false),"fresh orders only");
+        require(!Drive.flooded(65,Double.NaN)&&!Drive.flooded(65,66)&&!Drive.flooded(66,65),"road and ford");
+        require(Drive.flooded(65,67)&&Drive.flooded(Double.NEGATIVE_INFINITY,67),"deep water");
         for (int action : new int[]{14,15,16,37,38,39}) {
             var buf = new FriendlyByteBuf(Unpooled.buffer());
             try {
