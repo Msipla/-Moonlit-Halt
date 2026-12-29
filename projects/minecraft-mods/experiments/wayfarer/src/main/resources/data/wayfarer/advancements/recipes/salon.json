@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "boards": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "minecraft:planks"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "wayfarer:salon_chair",
+      "wayfarer:drop_table",
+      "wayfarer:day_berth",
+      "wayfarer:pantry_hatch",
+      "wayfarer:pendant",
+      "wayfarer:cabin_sconce",
+      "wayfarer:roller_blind",
+      "wayfarer:tide_clock",
+      "wayfarer:herb_box",
+      "wayfarer:cup_rail",
+      "wayfarer:log_shelf",
+      "wayfarer:sea_rug",
+      "wayfarer:sun_rug",
+      "wayfarer:teak_floor",
+      "wayfarer:enamel_panel",
+      "wayfarer:ribbed_ceiling",
+      "wayfarer:fitted_locker"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "flax": "wayfarer:block/nook_flax",
+    "tidal": "wayfarer:block/nook_tidal",
+    "particle": "#flax"
+  },
+  "elements": [
+    {"from":[0,0,0],"to":[16,0.75,16],"faces":{"north":{"texture":"#flax","uv":[0,0,16,16]},"south":{"texture":"#flax","uv":[0,0,16,16]},"west":{"texture":"#flax","uv":[0,0,16,16]},"east":{"texture":"#flax","uv":[0,0,16,16]},"up":{"texture":"#tidal","uv":[0,0,16,16]},"down":{"texture":"#flax","uv":[0,0,16,16]}}}
+  ]
+}

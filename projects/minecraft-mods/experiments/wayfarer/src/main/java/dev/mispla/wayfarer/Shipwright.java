@@ -35,7 +35,7 @@ final class Shipwright {
             var old=draft.original(rel);
             var next=e.getValue();
             check(!w.isOutsideBuildHeight(pos)&&w.hasChunkAt(pos)&&w.getBlockState(pos)==old
-                    && w.getBlockEntity(pos)==null,"施工处已经变化，请重读蓝图");
+                    && Furniture.ready(w,pos)&&!CabinRest.busy(w,pos)&&!CabinStorage.busy(w,pos),"施工处已经变化，请重读蓝图");
             check(old==Loft.EMPTY||old.getDestroySpeed(w,pos)>=0,"方块受保护");
             if(old.getBlock() instanceof Interior.Desk)check(!ParlorDesk.occupied(w,pos),"有人正在使用书桌");
             var area=aboard?DeckMount.footprint(ship,pos,0,1):new AABB(pos).deflate(.002);
@@ -58,7 +58,7 @@ final class Shipwright {
                 if(adjacent.isAir())continue;
                 check(plan.blocks().containsKey(n),"请与周围建筑断开连接");
                 // A removal must not pop a torch, sign, door or other attached block.
-                if(next==Loft.EMPTY||next.getBlock() instanceof Interior.Desk||next.getBlock() instanceof Interior.Lamp)check(Loft.code(adjacent)>0||adjacent.isCollisionShapeFullBlock(w,n)
+                if(old!=Loft.EMPTY&&(next==Loft.EMPTY||!next.isCollisionShapeFullBlock(w,pos)))check(Loft.code(adjacent)>0||adjacent.isCollisionShapeFullBlock(w,n)
                     && !(adjacent.getBlock() instanceof FallingBlock),"请先移开旁边的附着物");
             }
             before.put(pos,old);after.put(pos,next);

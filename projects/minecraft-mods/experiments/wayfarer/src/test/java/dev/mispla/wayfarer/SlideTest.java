@@ -52,6 +52,13 @@ final class SlideTest {
             var restart=new Slide();restart.read(live,false);
             require(restart.cargo().equals(motion.cargo())&&restart.plan.equals(p)&&restart.open,"recovery data");
             require(motion.leaf(0)==0&&motion.leaf(p.duration())==0&&motion.leaf(p.duration()*.5)==40,"leaf stops");
+            for(double t=0;t<=p.duration();t+=.125){
+                float fold=CabinMotion.fold(t,p.duration());
+                float step=CabinMotion.travel(t,p.duration());
+                require(step==0||step==1||fold==1,"translate only after securing");
+                var jack=CabinMotion.jack(40*fold);
+                require(jack.length()>10&&jack.length()<14&&jack.endY()<15,"piston stroke");
+            }
             for(int t=0;t<=p.duration();t++)
                 require(Math.abs(motion.leaf(t)-motion.leaf(p.duration()-t))<.001,"symmetric lift");
             for(int id=Loft.DESK;id<=Loft.LAST;id++){
@@ -59,7 +66,7 @@ final class SlideTest {
                 restart.read(live,false);
                 require(restart.moving()&&restart.cargo().containsValue(id),"furniture state");
             }
-            live.putByteArray("RailStock",new byte[]{(byte)rail.getX(),1,(byte)rail.getZ(),40});
+            live.putByteArray("RailStock",new byte[]{(byte)rail.getX(),1,(byte)rail.getZ(),104});
             restart.read(live,true);
             require(!restart.moving(),"invalid stock");
         }

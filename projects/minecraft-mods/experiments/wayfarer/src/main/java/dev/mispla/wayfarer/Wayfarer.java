@@ -34,6 +34,9 @@ public final class Wayfarer implements ModInitializer {
     static final SoundEvent SERVO=SoundEvent.createVariableRangeEvent(id("servo"));
     static final SoundEvent BRAKE=SoundEvent.createVariableRangeEvent(id("brake"));
     static final Block DESK=new Interior.Desk(), LAMP=new Interior.Lamp();
+    static final Block[] FITTINGS=java.util.Arrays.stream(Furnishing.ALL).map(Furniture::create).toArray(Block[]::new);
+    static final Block CABINET=new CabinStorage();
+    static BlockEntityType<Furniture.Pivot> PIVOT_TYPE;
     static final Block RAIL=new SlideRail(), SHOE=new SlideRail.Shoe();
     static final ResourceLocation ROAD=id("road");
     static final ResourceLocation SLIDE=id("slide");
@@ -96,6 +99,12 @@ public final class Wayfarer implements ModInitializer {
         part("spindle",SPINDLE);
         part("rail",RAIL);
         part("writing_desk",DESK);part("reading_lamp",LAMP);
+        for(var k:Furnishing.ALL)part(k.name,k.block());
+        part("fitted_locker",CABINET);
+        PIVOT_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("fitting_pivot"),
+            FabricBlockEntityTypeBuilder.create(Furniture.Pivot::new,Furnishing.TABLE.block(),
+                Furnishing.CLOCK.block(),Furnishing.BLIND.block()).build());
+        CabinRest.init();
         Registry.register(BuiltInRegistries.BLOCK,id("slide_shoe"),SHOE);
         Registry.register(BuiltInRegistries.BLOCK,id("wing"),WING);
         Registry.register(BuiltInRegistries.BLOCK,id("parlor_panel"),PANE);
@@ -105,10 +114,10 @@ public final class Wayfarer implements ModInitializer {
             FabricBlockEntityTypeBuilder.create(Helm.Station::new,HELM).build());
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents.CHUNK_LOAD.register(Helm::restore);
         LOCKER_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("parlor"),
-            FabricBlockEntityTypeBuilder.create(ParlorDesk.Locker::new,PARLOR).build());
+            FabricBlockEntityTypeBuilder.create(ParlorDesk.Locker::new,PARLOR,CABINET).build());
         GALLEY_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("galley"),
             FabricBlockEntityTypeBuilder.create(Galley.Oven::new,GALLEY).build());
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(RECORDER);e.accept(MOTOR);e.accept(STEAM);e.accept(SOLAR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(PARLOR);e.accept(SPINDLE);e.accept(RAIL);e.accept(DESK);e.accept(LAMP);});
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(RECORDER);e.accept(MOTOR);e.accept(STEAM);e.accept(SOLAR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(PARLOR);e.accept(SPINDLE);e.accept(RAIL);e.accept(DESK);e.accept(LAMP);for(var b:FITTINGS)e.accept(b);e.accept(CABINET);});
         ServerPlayNetworking.registerGlobalReceiver(WING_SAVE,(server,player,handler,buf,sender)->{
             if(buf.readableBytes()!=16+WingPlan.BYTES)return;
             var keel=buf.readBlockPos();

@@ -72,13 +72,14 @@ final class Assembly {
                     && !s.is(Blocks.NETHER_PORTAL) && !s.is(Blocks.MOVING_PISTON) && !s.is(Blocks.FIRE)
                     && !(s.getBlock() instanceof BedBlock) && !(s.getBlock() instanceof PistonBaseBlock)
                     && !(s.getBlock() instanceof PistonHeadBlock),"请移走流体、床、活塞或受保护方块");
+                require(!CabinRest.busy(w,pos)&&!CabinStorage.busy(w,pos),"请先结束对舱内家具的使用");
                 if(s.hasBlockEntity()){
                     var be=w.getBlockEntity(pos);
                     if(be instanceof Galley.Oven oven)
                         require(oven.isEmpty() && !s.getValue(Galley.LIT),"请先取出舷灯灶内的全部物品并等火熄灭，再装配");
                     if (be instanceof ParlorDesk.Locker locker)
-                        require(locker.contents.isEmpty(),"请先取空花厅储物柜，再装配");
-                    require(be instanceof Recorder.Unit || be instanceof Helm.Station || be instanceof ParlorDesk.Locker || be instanceof BarrelBlockEntity || be instanceof ChestBlockEntity || be instanceof AbstractFurnaceBlockEntity
+                        require(locker.contents.isEmpty(),"请先取空舱内储物柜，再装配");
+                    require(be instanceof Furniture.Pivot && Furniture.ready(w,pos) || be instanceof Recorder.Unit || be instanceof Helm.Station || be instanceof ParlorDesk.Locker || be instanceof BarrelBlockEntity || be instanceof ChestBlockEntity || be instanceof AbstractFurnaceBlockEntity
                         || be instanceof SignBlockEntity,"暂不支持这种方块实体 · "+pos.toShortString());
                 }
             }

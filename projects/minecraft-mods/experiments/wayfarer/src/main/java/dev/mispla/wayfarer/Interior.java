@@ -25,18 +25,31 @@ final class Interior {
     static final IntegerProperty LIGHT=IntegerProperty.create("light",0,2);
     static int emission(int step){return step==2?14:step==1?6:0;}
 
+    static boolean inReach(ServerPlayer p,BlockPos at){
+        var world=p.serverLevel();
+        if(!p.isAlive()||p.isSpectator()||!world.hasChunkAt(at))return false;
+        var center=new Vector3d(at.getX()+.5,at.getY()+.5,at.getZ()+.5);
+        if(VSGameUtilsKt.isBlockInShipyard(world,at)){
+            var ship=VSGameUtilsKt.getLoadedShipManagingPos(world,at);
+            var drive=Drive.aboard(p);
+            if(ship==null||drive==null||ship!=VSGameUtilsKt.getLoadedShipManagingPos(world,drive.getBlockPos()))return false;
+            ship.getShipToWorld().transformPosition(center);
+        }
+        return p.distanceToSqr(center.x,center.y,center.z)<=64;
+    }
+    static InteractionResult dim(BlockState s,Level w,BlockPos pos,Player p){
+        if(!p.mayBuild()||p.isSpectator()||!w.mayInteract(p,pos))return InteractionResult.FAIL;
+        if(!w.isClientSide){
+            int next=(s.getValue(LIGHT)+2)%3;
+            if(w.setBlock(pos,s.setValue(LIGHT,next),Block.UPDATE_ALL))
+                w.playSound(null,pos,SoundEvents.LEVER_CLICK,SoundSource.BLOCKS,.08f,.72f+next*.12f);
+        }
+        return InteractionResult.sidedSuccess(w.isClientSide);
+    }
     private record Place(ServerLevel world,BlockPos at) implements ParlorDesk.Workplace {
         public boolean valid(Player user){
-            if(!(user instanceof ServerPlayer p)||p.serverLevel()!=world||!p.isAlive()||p.isSpectator()
-                ||!world.hasChunkAt(at)||!world.getBlockState(at).is(Wayfarer.DESK))return false;
-            var center=new Vector3d(at.getX()+.5,at.getY()+.5,at.getZ()+.5);
-            if(VSGameUtilsKt.isBlockInShipyard(world,at)){
-                var ship=VSGameUtilsKt.getLoadedShipManagingPos(world,at);
-                var drive=Drive.aboard(p);
-                if(ship==null||drive==null||ship!=VSGameUtilsKt.getLoadedShipManagingPos(world,drive.getBlockPos()))return false;
-                ship.getShipToWorld().transformPosition(center);
-            }
-            return p.distanceToSqr(center.x,center.y,center.z)<=64;
+            return user instanceof ServerPlayer p&&p.serverLevel()==world&&inReach(p,at)
+                &&world.getBlockState(at).is(Wayfarer.DESK);
         }
     }
 
@@ -91,13 +104,7 @@ final class Interior {
         }
         public InteractionResult use(BlockState s,Level w,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit){
             if(hand!=InteractionHand.MAIN_HAND||!p.getMainHandItem().isEmpty())return InteractionResult.PASS;
-            if(!p.mayBuild()||p.isSpectator()||!w.mayInteract(p,pos))return InteractionResult.FAIL;
-            if(!w.isClientSide){
-                int next=(s.getValue(LIGHT)+2)%3;
-                if(w.setBlock(pos,s.setValue(LIGHT,next),Block.UPDATE_ALL))
-                    w.playSound(null,pos,SoundEvents.LEVER_CLICK,SoundSource.BLOCKS,.08f,.72f+next*.12f);
-            }
-            return InteractionResult.sidedSuccess(w.isClientSide);
+            return dim(s,w,pos,p);
         }
     }
 }

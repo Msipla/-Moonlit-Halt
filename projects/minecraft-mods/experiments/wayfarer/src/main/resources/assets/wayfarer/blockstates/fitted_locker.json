@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "wayfarer:block/fitted_locker"
+    },
+    "facing=west": {
+      "model": "wayfarer:block/fitted_locker",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "wayfarer:block/fitted_locker",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "wayfarer:block/fitted_locker",
+      "y": 270
+    }
+  }
+}

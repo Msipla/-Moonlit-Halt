@@ -21,7 +21,7 @@ import static dev.mispla.wayfarer.Instruments.*;
 final class LoftDesk extends Screen {
     private static final String[] TOOLS={"添建","换材","拆除","取样","框选","粘贴"};
     private static final int[] ICONS={1,2,3,4,8,9};
-    private static final String[] GROUP={"木作","窗灯","石材","内饰"};
+    private static final String[] GROUP={"木作","窗灯","石材","书房","起居","陈设"};
     SlidePlan saved;
     private SlideBench rail;
     private final Shipyard yard;
@@ -43,18 +43,38 @@ final class LoftDesk extends Screen {
     private Matrix4f frame;
     Hull.Blueprint bounds;
     private int[] bill;
-    private Direction front=Direction.SOUTH;
-    private int light=2,repeat=-1;
-    private BlockState selectedState(){
-        if(material==24)return Loft.sample(material).defaultBlockState().setValue(Interior.FRONT,front);
-        if(material==25)return Loft.sample(material).defaultBlockState().setValue(Interior.LIGHT,light);
-        return Loft.sample(material).defaultBlockState();
-    }
+    private int repeat=-1;
+    private final BlockState[] samples=java.util.stream.IntStream.range(0,Loft.SLOTS)
+        .mapToObj(i->Loft.sample(i).defaultBlockState()).toArray(BlockState[]::new);
+    private BlockState selectedState(){return samples[material];}
     private String swatchName(int index){
         String label=swatches[index].getHoverName().getString();
-        if(index==24)return label+" · 朝"+switch(front){case EAST->"东";case WEST->"西";case NORTH->"北";default->"南";};
-        if(index==25)return label+(light==2?" · 阅读":light==1?" · 夜灯":" · 熄灯");
+        var state=samples[index];
+        if(state.hasProperty(Interior.FRONT))
+            label+=" · 朝"+switch(state.getValue(Interior.FRONT)){case EAST->"东";case WEST->"西";case NORTH->"北";default->"南";};
+        if(state.hasProperty(Interior.LIGHT))
+            label+=switch(state.getValue(Interior.LIGHT)){case 2->" · 阅读";case 1->" · 夜灯";default->" · 熄灯";};
+        if(state.hasProperty(Furniture.FOLDED))label+=state.getValue(Furniture.FOLDED)?" · 收起":" · 展开";
         return label;
+    }
+    private String gestures(int index){
+        var s=samples[index];
+        String hint=s.hasProperty(Interior.FRONT)?"  再点转向":"";
+        if(s.hasProperty(Interior.LIGHT))hint+=hint.isEmpty()?"  再点调光":"  右键调光";
+        if(s.hasProperty(Furniture.FOLDED))hint+="  右键开合";
+        return hint;
+    }
+    private void choose(int n,boolean secondary){
+        var s=samples[n];
+        if(n==repeat||secondary){
+            if(secondary&&s.hasProperty(Furniture.FOLDED))s=s.cycle(Furniture.FOLDED);
+            else if(s.hasProperty(Interior.LIGHT)&&(secondary||!s.hasProperty(Interior.FRONT)))
+                s=s.setValue(Interior.LIGHT,(s.getValue(Interior.LIGHT)+2)%3);
+            else if(s.hasProperty(Interior.FRONT))s=s.setValue(Interior.FRONT,s.getValue(Interior.FRONT).getClockWise());
+        }
+        samples[n]=s;
+        material=repeat=n;
+        if(tool>1)select(1);
     }
     private Loft.Quote quote;
 
@@ -109,8 +129,8 @@ final class LoftDesk extends Screen {
         ClientPlayNetworking.send(Wayfarer.BUILD,buf);
         minecraft.setScreen(null);
     }
-    private int sheetWidth(){return Math.min(w-24,332);}
-    private int sheetHeight(){return Math.min(h-14,216);}
+    private int sheetWidth(){return Math.min(w-24,java.util.Arrays.stream(bill).filter(n->n!=0).count()>24?480:332);}
+    private int sheetHeight(){return Math.min(h-14,java.util.Arrays.stream(bill).filter(n->n!=0).count()>24?256:216);}
     protected void init(){
         w=Math.min(650,width-12);h=Math.min(420,height-12);
         x=(width-w)/2;y=(height-h)/2;
@@ -142,7 +162,15 @@ final class LoftDesk extends Screen {
             int k=i;
             tools[i]=stamp(x+9,t+2+i*step,ICONS[i],TOOLS[i],()->select(k));
         }
-        key(x+10,paletteY+2,42,19,GROUP[material/8]+" ›",()->{
+        if(paletteX-x>=106){
+            for(int i=0;i<GROUP.length;i++){
+                int page=i;
+                var tab=key(x+9+i%3*31,paletteY-2+i/3*14,30,13,GROUP[i],()->{
+                    material=page*8;repeat=-1;rebuildWidgets();
+                });
+                if(page==material/8){tab.accent=GOLD;tab.selected=true;}
+            }
+        }else key(x+10,paletteY+2,42,19,GROUP[material/8]+" ›",()->{
             material=((material/8+1)%GROUP.length)*8;repeat=-1;rebuildWidgets();
         });
         key(end-43,paletteY+2,40,19,"清稿",()->{
@@ -196,8 +224,7 @@ final class LoftDesk extends Screen {
             int n=Loft.code(draft.model.get(at));
             if(n<1){warn("这类部件需要手动安装");return;}
             material=Loft.slot(n);repeat=material;
-            if(material==24)front=draft.model.get(at).getValue(Interior.FRONT);
-            if(material==25)light=draft.model.get(at).getValue(Interior.LIGHT);
+            samples[material]=draft.model.get(at);
             select(1);rebuildWidgets();return;
         }
         if(action==4){copy(at);return;}
@@ -225,13 +252,7 @@ final class LoftDesk extends Screen {
         if(review)return super.mouseClicked(u,v,btn);
         if(rail!=null&&btn==0&&rail.press(u,v))return true;
         int n=rail==null?swatch(u,v):-1;
-        if(n>=0){
-            if(n==repeat||btn==1){
-                if(n==24)front=front.getClockWise();
-                if(n==25)light=(light+2)%3;
-            }
-            material=repeat=n;if(tool>1)select(1);return true;
-        }
+        if(n>=0){choose(n,btn==1);return true;}
         if(inside(u,v)){
             if(btn==1||btn==0&&hasShiftDown())drag=btn;
             else if(rail!=null)rail.click(pick(u,v));
@@ -314,7 +335,6 @@ final class LoftDesk extends Screen {
         matrix.m02(matrix.m02()*.12f).m12(matrix.m12()*.12f).m22(matrix.m22()*.12f).m32(165+(matrix.m32()-165)*.12f);
         frame=new Matrix4f(matrix);
         Lighting.setupFor3DItems();
-        var renderer=minecraft.getBlockRenderer();
         for(var e:draft.model.entrySet()){
             var pos=e.getKey();if(pos.getY()>cut)continue;
             pose.pushPose();pose.translate(pos.getX(),pos.getY(),pos.getZ());
@@ -322,7 +342,7 @@ final class LoftDesk extends Screen {
                 float amount=rail.offset(pos);
                 pose.translate(amount*rail.dx(),0,amount*rail.dz());
             }
-            renderer.renderSingleBlock(e.getValue(),pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
+            FurnitureRenderer.display(e.getValue(),rail==null?0:rail.folded(pos),pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
             pose.popPose();
         }
         g.flush();pose.popPose();
@@ -427,7 +447,7 @@ final class LoftDesk extends Screen {
             g.fill(a,paletteY,a+slot-2,paletteY+slot-2,0xff102023);
             Brass.border(g,a,paletteY,slot-2,slot-2,material==i?GOLD:i==over?FOAM:EDGE);
             g.renderItem(swatches[i],a+(slot-18)/2,paletteY+(slot-18)/2);
-            if(i==over)hover=swatchName(i)+(i==24?"  ·  再点转向":i==25?"  ·  再点调光":"");
+            if(i==over)hover=swatchName(i)+gestures(i);
         }
         String hint=hover!=null?hover:corner!=null?"点另一角复制  ·  Esc 取消":problem!=null?problem:
             TOOLS[tool]+"  "+(tool<2?swatchName(material):tool==5?clip.size()+" 格":"")+

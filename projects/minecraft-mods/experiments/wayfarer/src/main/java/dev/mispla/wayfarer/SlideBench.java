@@ -24,7 +24,7 @@ final class SlideBench {
     private SlidePlan plan;
     private SlidePlan.Survey survey;
     private Hull.Blueprint frame;
-    private float stop,progress;
+    private float stop,progress,fold;
     private long play;
     private int x,y,w,h,left,right,bar;
     private boolean dragging;
@@ -104,13 +104,20 @@ final class SlideBench {
     boolean picking(){return plan==null;}
     Hull.Blueprint view(){
         progress=stop;
-        if(play!=0){
-            double time=(Util.getMillis()-play)/50d/plan.duration();
-            progress=SlidePlan.ease(time<1?time:2.45-time);
-            if(time>=2.45)play=0;
+        fold=0;
+        if(plan!=null){
+            double cursor=stop;
+            if(play!=0){
+                double time=(Util.getMillis()-play)/50d/plan.duration();
+                cursor=Math.max(0,Math.min(time,Math.min(1,2.45-time)));
+                if(time>=2.45){play=0;stop=0;}
+            }
+            progress=CabinMotion.travel(cursor*plan.duration(),plan.duration());
+            fold=CabinMotion.fold(cursor*plan.duration(),plan.duration());
         }
         return frame;
     }
+    float folded(BlockPos cell){return ready()&&plan.contains(cell)?fold:0;}
     float offset(BlockPos cell){return ready()&&plan.contains(cell)?travel*progress:0;}
     int dx(){return direction.getStepX();}
     int dz(){return direction.getStepZ();}
@@ -153,7 +160,7 @@ final class SlideBench {
         desk.text(g,travel+" 格",x+34,bar-4,26,IVORY);
         Brass.patch(g,left-5,bar-8,right-left+10,17,0,320,192,32);
         g.fill(left,bar,right,bar+2,Brass.BROWN);
-        int head=left+Math.round(progress*(right-left));
+        int head=left+Math.round((play==0?stop:progress)*(right-left));
         g.fill(left,bar,head,bar+2,0xff1c6b69);
         for(int i=0;i<=travel*4;i++){
             int at=left+(right-left)*i/(travel*4);

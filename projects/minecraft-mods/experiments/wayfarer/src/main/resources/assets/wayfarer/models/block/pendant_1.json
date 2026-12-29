@@ -1,0 +1,6 @@
+{
+  "parent": "wayfarer:block/pendant",
+  "textures": {
+    "silk": "wayfarer:block/nook_amber"
+  }
+}

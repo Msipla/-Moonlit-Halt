@@ -386,6 +386,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         ServerLevel w=p.serverLevel();
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,worldPosition);
         if(ship==null) return;
+        if(a!=0&&CabinRest.asleep(this)){say(p,"还有人在卧铺休息");return;}
         if(shift!=null){
             if(a==0&&!shift.returning()){
                 shift=shift.reverse(w.getGameTime());

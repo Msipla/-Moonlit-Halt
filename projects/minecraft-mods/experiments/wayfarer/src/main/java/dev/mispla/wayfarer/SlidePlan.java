@@ -36,7 +36,7 @@ record SlidePlan(BlockPos low,BlockPos high,Direction face,int travel) {
         return BlockPos.betweenClosed(face.getAxisDirection()==Direction.AxisDirection.POSITIVE?low:at(low,true),
             face.getAxisDirection()==Direction.AxisDirection.POSITIVE?at(high,true):high);
     }
-    int duration(){return 18+travel*8;}
+    int duration(){return CabinMotion.duration(travel);}
     static float ease(double t){
         t=Math.max(0,Math.min(1,t));
         return (float)(t*t*t*(10+t*(-15+6*t)));
@@ -72,7 +72,7 @@ record SlidePlan(BlockPos low,BlockPos high,Direction face,int travel) {
             var home=open?p.relative(face,-travel):p.immutable();
             if(!contains(home))return Survey.fail("滑道受阻",p.immutable());
             int id=code(state);
-            if(id<1||state.hasBlockEntity())return Survey.fail("请移出"+state.getBlock().getName().getString(),p.immutable());
+            if(id<1||state.hasBlockEntity()&&!(state.getBlock() instanceof Furniture))return Survey.fail("请移出"+state.getBlock().getName().getString(),p.immutable());
             cargo.put(home,id);
             fixed.remove(p);
         }

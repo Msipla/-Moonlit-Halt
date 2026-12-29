@@ -40,7 +40,7 @@ final class SlideRail extends Block {
     static final class Shoe extends Block {
         static final IntegerProperty ID=IntegerProperty.create("stock",1,Loft.LAST);
         Shoe(){super(Properties.of().strength(-1,3600000).noOcclusion()
-            .lightLevel(s->s.getValue(ID)>=Loft.LAMP?Interior.emission(s.getValue(ID)-Loft.LAMP):0)
+            .lightLevel(s->SlidePlan.material(s.getValue(ID)).getLightEmission())
             .noLootTable().pushReaction(PushReaction.BLOCK));}
         protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(ID);}
         public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext ctx){return Shapes.empty();}

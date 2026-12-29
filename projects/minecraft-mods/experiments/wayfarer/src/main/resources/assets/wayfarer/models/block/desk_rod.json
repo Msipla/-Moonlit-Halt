@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "teak": "wayfarer:block/nook_teak",
+    "jade": "wayfarer:block/nook_jade",
+    "brass": "wayfarer:block/nook_brass",
+    "chart": "wayfarer:block/nook_chart",
+    "silk": "wayfarer:block/nook_silk",
+    "walnut": "minecraft:block/stripped_dark_oak_log",
+    "iron": "minecraft:block/polished_deepslate",
+    "ivory": "minecraft:block/sandstone_top",
+    "red": "minecraft:block/red_terracotta",
+    "ink": "minecraft:block/black_concrete",
+    "particle": "#teak"
+  },
+  "elements": [
+    {"from":[12.97,1.1,5],"to":[13.27,1.4,11.75],"faces":{"north":{"texture":"#brass","uv":[0,0,16,16]},"south":{"texture":"#brass","uv":[0,0,16,16]},"west":{"texture":"#brass","uv":[0,0,16,16]},"east":{"texture":"#brass","uv":[0,0,16,16]},"up":{"texture":"#brass","uv":[0,0,16,16]},"down":{"texture":"#brass","uv":[0,0,16,16]}}}
+  ]
+}

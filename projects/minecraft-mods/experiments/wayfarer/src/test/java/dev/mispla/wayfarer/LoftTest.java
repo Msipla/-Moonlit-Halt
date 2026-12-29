@@ -66,6 +66,7 @@ final class LoftTest {
             int slot=Loft.slot(id);
             check(slot>=0&&slot<Loft.SLOTS,"invoice slot");
             if(id<31)check(Loft.code(Loft.material(id))==id,"furniture catalog");
+            else if(id>=40)check(slot==32+Furnishing.of(id).ordinal(),"salon invoice");
             else check(slot==(id<37?24:25),"orientation and light must cost one type of item");
         }
         for(int i=0;i<=Loft.STOCK.size();i++)check(Loft.code(Loft.material(i))==i,"catalog");

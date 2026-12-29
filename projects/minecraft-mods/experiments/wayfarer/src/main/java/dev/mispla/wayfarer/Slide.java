@@ -26,18 +26,17 @@ final class Slide {
     boolean out(){return open||moving();}
     Map<BlockPos,Integer> cargo(){return cargo;}
     float position(double now){
-        float f=SlidePlan.ease((now-start)/plan.duration());
+        float f=CabinMotion.travel(now-start,plan.duration());
         return (open?1-f:f)*plan.travel();
     }
     // Lift before the main stroke, and lower onto the stops on approach.
     float leaf(double now){
-        double t=(now-start)/plan.duration();
-        return 40*SlidePlan.ease(Math.min(t,1-t)/.29);
+        return 40*CabinMotion.fold(now-start,plan.duration());
     }
     static boolean busy(ServerLevel level,BlockPos pos){
         for(var d:running){
             var s=d.slide;
-            if(d.isRemoved()||d.getLevel()!=level||!s.moving()||level.getGameTime()-s.start>80)continue;
+            if(d.isRemoved()||d.getLevel()!=level||!s.moving()||level.getGameTime()-s.start>s.plan.duration()+12)continue;
             var rel=pos.subtract(d.getBlockPos());
             if(s.cargo.containsKey(s.open?rel.relative(s.plan.face(),-s.plan.travel()):rel))return true;
         }
@@ -85,7 +84,8 @@ final class Slide {
                 !w.mayInteract(p,pos))return "滑道越过基地边界";
             var id=cargo.get(home(cell));
             var expected=id==null?Loft.EMPTY:underway?shoe(id):SlidePlan.material(id);
-            if(w.getBlockState(pos)!=expected||w.getBlockEntity(pos)!=null)return "滑道有变化 · "+cell.toShortString();
+            if(CabinRest.busy(w,pos)||CabinStorage.busy(w,pos))return "请先离开座椅、卧铺或关闭储物柜";
+            if(w.getBlockState(pos)!=expected||!Furniture.ready(w,pos))return "滑道有变化 · "+cell.toShortString();
             if(!underway&&expected.getBlock() instanceof Interior.Desk&&ParlorDesk.occupied(w,pos))
                 return "有人正在使用书桌，请先收好手边的物品";
             if(full&&id!=null){
@@ -171,7 +171,7 @@ final class Slide {
         if(!moving())return;
         long elapsed=w.getGameTime()-start;
         boolean end=elapsed>=plan.duration();
-        if(interrupted||pilot==null||!pilot.mayBuild()||!d.docked()||elapsed<0||elapsed>80){
+        if(interrupted||pilot==null||!pilot.mayBuild()||!d.docked()||elapsed<0||elapsed>plan.duration()+12){
             cancel(d,w);return;
         }
         if(!end&&elapsed%3!=0)return;

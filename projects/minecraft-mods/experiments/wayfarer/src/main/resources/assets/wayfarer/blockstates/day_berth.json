@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "wayfarer:block/day_berth"
+    },
+    "facing=west": {
+      "model": "wayfarer:block/day_berth",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "wayfarer:block/day_berth",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "wayfarer:block/day_berth",
+      "y": 270
+    }
+  }
+}

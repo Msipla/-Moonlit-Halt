@@ -1,0 +1,22 @@
+{
+  "parent": "wayfarer:block/salon_chair",
+  "display": {
+    "gui": {
+      "rotation": [
+        29,
+        32,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.668,
+        0.668,
+        0.668
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "flax": "wayfarer:block/nook_flax",
+    "teak": "wayfarer:block/nook_teak",
+    "particle": "#flax"
+  },
+  "elements": [
+    {"from":[0.06,7.87,0.7],"to":[15.94,8.13,2.42],"faces":{"north":{"texture":"#teak"},"south":{"texture":"#teak"},"west":{"texture":"#teak"},"east":{"texture":"#teak"},"up":{"texture":"#teak"},"down":{"texture":"#teak"}}},
+    {"from":[0.18,7.81,2.36],"to":[15.82,8.16,2.54],"faces":{"north":{"texture":"#flax","uv":[0,0,16,16]},"south":{"texture":"#flax","uv":[0,0,16,16]},"west":{"texture":"#flax","uv":[0,0,16,16]},"east":{"texture":"#flax","uv":[0,0,16,16]},"up":{"texture":"#flax","uv":[0,0,16,16]},"down":{"texture":"#flax","uv":[0,0,16,16]}}}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "wayfarer:block/log_shelf"
+    },
+    "facing=west": {
+      "model": "wayfarer:block/log_shelf",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "wayfarer:block/log_shelf",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "wayfarer:block/log_shelf",
+      "y": 270
+    }
+  }
+}

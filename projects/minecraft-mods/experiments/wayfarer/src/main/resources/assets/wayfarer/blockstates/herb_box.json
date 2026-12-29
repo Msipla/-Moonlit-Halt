@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "wayfarer:block/herb_box"
+    },
+    "facing=west": {
+      "model": "wayfarer:block/herb_box",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "wayfarer:block/herb_box",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "wayfarer:block/herb_box",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "wayfarer:block/pantry_hatch"
+    },
+    "facing=west": {
+      "model": "wayfarer:block/pantry_hatch",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "wayfarer:block/pantry_hatch",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "wayfarer:block/pantry_hatch",
+      "y": 270
+    }
+  }
+}

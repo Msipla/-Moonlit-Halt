@@ -1,0 +1,6 @@
+{
+  "parent": "wayfarer:block/cabin_sconce",
+  "textures": {
+    "silk": "wayfarer:block/nook_linen"
+  }
+}

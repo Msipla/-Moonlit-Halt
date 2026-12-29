@@ -85,7 +85,9 @@ public final class Cockpit implements ClientModInitializer {
 
     public void onInitializeClient() {
         net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin.register(ctx->
-            ctx.addModels(RotorRenderer.BODY,RotorRenderer.LEAF));
+            ctx.addModels(RotorRenderer.BODY,RotorRenderer.LEAF,RotorRenderer.SLEEVE,RotorRenderer.ROD));
+        net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin.register(ctx->ctx.addModels(FurnitureRenderer.PARTS));
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(Wayfarer.PIVOT_TYPE,ctx->new FurnitureRenderer());
         net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(
             Wayfarer.PANE,net.minecraft.client.renderer.RenderType.cutout());
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(Wayfarer.RECORDER_TYPE,ctx->new RecorderRenderer());

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "wayfarer:block/tide_clock"
+    },
+    "facing=west": {
+      "model": "wayfarer:block/tide_clock",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "wayfarer:block/tide_clock",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "wayfarer:block/tide_clock",
+      "y": 270
+    }
+  }
+}

@@ -157,6 +157,7 @@ final class Shipyard extends Screen {
         return switch(inspectMode) {
             case 1 -> entry.getKey().getY()<=deck;
             case 2 -> entry.getKey().equals(BlockPos.ZERO) || Engine.motor(state)
+                || state.getBlock() instanceof Furniture || state.is(Wayfarer.CABINET)
                 || state.getBlock() instanceof Interior.Desk || state.getBlock() instanceof Interior.Lamp
                 || state.is(Wayfarer.RECORDER) || state.is(Wayfarer.HELM) || state.is(Wayfarer.BEACON) || state.is(Wayfarer.GALLEY) || state.is(Wayfarer.SPINDLE) || state.getBlock() instanceof DeckMount;
             default -> true;
@@ -311,7 +312,7 @@ final class Shipyard extends Screen {
             if(faultOnDeck() && pos.equals(fault.offset()))continue;
             pose.pushPose();
             pose.translate(pos.getX(),pos.getY(),pos.getZ());
-            renderer.renderSingleBlock(entry.getValue(),pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
+            FurnitureRenderer.display(entry.getValue(),0,pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
             pose.popPose();
         }
         if (inspectMode==TRIAL) {

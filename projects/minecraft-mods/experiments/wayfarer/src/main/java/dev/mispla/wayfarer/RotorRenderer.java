@@ -17,8 +17,10 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 // Each shaft turns independently of the physics step. Mirrored pitch cancels the visual roll.
 final class RotorRenderer implements BlockEntityRenderer<Drive> {
     static final ResourceLocation BODY=new ResourceLocation("wayfarer","block/desk_body"),
-        LEAF=new ResourceLocation("wayfarer","block/desk_leaf");
-    private static void desk(net.minecraft.world.level.block.state.BlockState state,float lift,
+        LEAF=new ResourceLocation("wayfarer","block/desk_leaf"),
+        SLEEVE=new ResourceLocation("wayfarer","block/desk_sleeve"),
+        ROD=new ResourceLocation("wayfarer","block/desk_rod");
+    static void desk(net.minecraft.world.level.block.state.BlockState state,float lift,
                              PoseStack pose,MultiBufferSource buffers,int light,int overlay){
         var mc=Minecraft.getInstance();
         var renderer=mc.getBlockRenderer().getModelRenderer();
@@ -27,6 +29,15 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         pose.mulPose(Axis.YP.rotationDegrees(-state.getValue(Interior.FRONT).toYRot()));
         pose.translate(-.5,0,-.5);
         renderer.renderModel(pose.last(),out,state,mc.getModelManager().getModel(BODY),1,1,1,light,overlay);
+        var jack=CabinMotion.jack(lift);
+        pose.pushPose();
+        pose.translate(0,1.25/16,5/16.0);
+        pose.mulPose(Axis.XP.rotationDegrees(-jack.angle()));
+        pose.translate(0,-1.25/16,-5/16.0);
+        renderer.renderModel(pose.last(),out,state,mc.getModelManager().getModel(SLEEVE),1,1,1,light,overlay);
+        pose.translate(0,0,(jack.length()-6.75)/16);
+        renderer.renderModel(pose.last(),out,state,mc.getModelManager().getModel(ROD),1,1,1,light,overlay);
+        pose.popPose();
         pose.translate(0,9.5/16,6/16.0);
         pose.mulPose(Axis.XP.rotationDegrees(-lift));
         pose.translate(0,-9.5/16,-6/16.0);
@@ -34,6 +45,7 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
     }
 
     private static final class Motion {
+        final RailView rail=new RailView();
         final Shaft prop=new Shaft();
         final EngineRenderer plant=new EngineRenderer();
         final ShiftClock clock=new ShiftClock();
@@ -66,28 +78,8 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         var world=drive.getLevel();
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(world,drive.getBlockPos());
         if(ship==null)return;
-        var slide=drive.slide;
-        if(slide.moving()){
-            var face=slide.plan.face();
-            float step=slide.position(world.getGameTime()+(double)partial);
-            pose.pushPose();
-            pose.translate(face.getStepX()*step,0,face.getStepZ()*step);
-            var renderer=Minecraft.getInstance().getBlockRenderer();
-            int sky=world.getBrightness(net.minecraft.world.level.LightLayer.SKY,
-                drive.getBlockPos().offset(slide.plan.high()).above());
-            for(var cell:slide.cargo().entrySet()){
-                pose.pushPose();
-                var pos=cell.getKey();
-                pose.translate(pos.getX(),pos.getY(),pos.getZ());
-                var state=SlidePlan.material(cell.getValue());
-                // Sample daylight above the roof. The keel is usually below an opaque deck.
-                int lit=LightTexture.pack(Math.max(state.getLightEmission(),LightTexture.block(light)),sky);
-                if(state.is(Wayfarer.DESK))desk(state,slide.leaf(world.getGameTime()+(double)partial),pose,buffers,lit,overlay);
-                else renderer.renderSingleBlock(state,pose,buffers,lit,overlay);
-                pose.popPose();
-            }
-            pose.popPose();
-        }
+        var spin=shafts.computeIfAbsent(drive,k->new Motion());
+        spin.rail.draw(drive,world.getGameTime()+(double)partial,pose,buffers,overlay);
         var stroke=drive.wings.animation();
         if(stroke!=null) {
             var wing=stroke.mount();
@@ -102,7 +94,6 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         }
         if (drive.bridge.moving()) renderTread(drive.bridge,world.getGameTime()+(double)partial,pose,buffers,light,overlay);
         boolean sub=drive.plan()==Design.BELUGA;
-        var spin = shafts.computeIfAbsent(drive, k -> new Motion());
         var forward = ship.getShipToWorld().transformDirection(new Vector3d(0, 0, -1));
         double velocity = forward.dot(ship.getVelocity());
         if (!sub && drive.plan() == Design.AURORA && Math.abs(velocity) < .2)

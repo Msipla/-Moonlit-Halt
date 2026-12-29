@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "brass": "wayfarer:block/nook_brass",
+    "gilt": "wayfarer:block/nook_gilt",
+    "jade": "wayfarer:block/nook_jade",
+    "particle": "#brass"
+  },
+  "elements": [
+    {"from":[0,14,0],"to":[16,16,2.97],"faces":{"north":{"texture":"#jade","uv":[0,0,16,16]},"south":{"texture":"#gilt","uv":[0,0,16,16]},"west":{"texture":"#jade","uv":[0,0,16,16]},"east":{"texture":"#jade","uv":[0,0,16,16]},"up":{"texture":"#jade","uv":[0,0,16,16]},"down":{"texture":"#jade","uv":[0,0,16,16]}}},
+    {"from":[0,13.61,0.06],"to":[1.02,15.95,3.26],"faces":{"north":{"texture":"#brass","uv":[0,0,16,16]},"south":{"texture":"#brass","uv":[0,0,16,16]},"west":{"texture":"#brass","uv":[0,0,16,16]},"east":{"texture":"#brass","uv":[0,0,16,16]},"up":{"texture":"#brass","uv":[0,0,16,16]},"down":{"texture":"#brass","uv":[0,0,16,16]}}},
+    {"from":[14.98,13.61,0.06],"to":[16.0,15.95,3.26],"faces":{"north":{"texture":"#brass","uv":[0,0,16,16]},"south":{"texture":"#brass","uv":[0,0,16,16]},"west":{"texture":"#brass","uv":[0,0,16,16]},"east":{"texture":"#brass","uv":[0,0,16,16]},"up":{"texture":"#brass","uv":[0,0,16,16]},"down":{"texture":"#brass","uv":[0,0,16,16]}}}
+  ]
+}
