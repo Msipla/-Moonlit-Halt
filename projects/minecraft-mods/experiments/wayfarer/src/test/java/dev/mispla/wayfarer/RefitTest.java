@@ -7,6 +7,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import org.joml.Vector3f;
+import org.joml.Vector3d;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.Blocks;
 
 /** Wire compatibility, interrupted saves and the actual client matrices of each tread. */
 final class RefitTest {
@@ -40,6 +43,17 @@ final class RefitTest {
         var feet=new net.minecraft.world.phys.Vec3(-.5,73,3.5);
         require(Boarding.dropped(feet,feet.add(-.2,-2,0)),"late deck collision");
         require(!Boarding.dropped(feet,feet.add(-1,-2,0))&&!Boarding.dropped(feet,feet.add(0,-.5,0)), "walk off or settle");
+        require(Boarding.dropped(feet,feet.add(0,-17.14,0))&&!Boarding.dropped(feet,feet.add(0,-33,0)),"missed crew bounds");
+        var slab=Blocks.SPRUCE_SLAB.defaultBlockState();
+        var empty=EmptyBlockGetter.INSTANCE;
+        var low=new Vector3d(.5,.5,.5);
+        var high=new Vector3d(.5,1.04,.5);
+        require(Boarding.supported(slab,empty,BlockPos.ZERO,low)&&!Boarding.supported(slab,empty,BlockPos.ZERO,high),"landing plane");
+        require(!Boarding.supported(Blocks.AIR.defaultBlockState(),empty,BlockPos.ZERO,high)
+            &&Boarding.supported(Blocks.SPRUCE_PLANKS.defaultBlockState(),empty,BlockPos.ZERO,high),"actual floor only");
+        var stair=Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING,Direction.NORTH);
+        require(Boarding.supported(stair,empty,BlockPos.ZERO,new Vector3d(.5,.5,.75))
+            &&!Boarding.supported(stair,empty,BlockPos.ZERO,new Vector3d(.5,.5,.25)),"stair footprint");
         var road = new FriendlyByteBuf(Unpooled.buffer());
         try {
             var hit=new Road.Hit(keel.north(),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),5,true);

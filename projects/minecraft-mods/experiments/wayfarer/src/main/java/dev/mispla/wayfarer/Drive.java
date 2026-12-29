@@ -533,9 +533,9 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             }
         }
         var power=power(ship);
+        Boarding.check(this,ship,w,owner);
         ServerPlayer pilot=null;
         for(ServerPlayer p:w.getEntitiesOfClass(ServerPlayer.class,new AABB(c.x-31,c.y-8,c.z-31,c.x+31,c.y+24,c.z+31))) {
-            Boarding.check(this,ship,p);
             if(!contains(ship,p))continue;
             CREW.put(p,worldPosition);
             if(owner==null && !p.isSpectator())claim(p);
