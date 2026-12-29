@@ -138,6 +138,11 @@ final class Instruments {
             super(x, y, w, h, Component.literal(name), b -> press.run(), narration -> narration.get());
         }
 
+        @Override public void playDownSound(net.minecraft.client.sounds.SoundManager sounds) {
+            sounds.play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(),.9f,.16f));
+        }
+
         @Override public void renderWidget(GuiGraphics g, int mx, int my, float dt) {
             Font f = Minecraft.getInstance().font;
             int x = getX(), y = getY(), w = getWidth(), h = getHeight();

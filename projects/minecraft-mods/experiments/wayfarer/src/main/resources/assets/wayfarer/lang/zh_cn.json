@@ -75,5 +75,9 @@
   "block.wayfarer.rail": "滑轨座",
   "tooltip.wayfarer.rail.place": "嵌入活动地板下方的固定甲板。",
   "tooltip.wayfarer.rail.use": "基地蓝图中选「滑轨」定程，空手右击收放。",
-  "block.wayfarer.slide_shoe": "滑舱传动中"
+  "block.wayfarer.slide_shoe": "滑舱传动中",
+  "block.wayfarer.writing_desk": "折页书桌",
+  "block.wayfarer.reading_lamp": "穗光台灯",
+  "tooltip.wayfarer.writing_desk": "右击合成，拿纸或地图制图。滑舱移动时自动收桌板。",
+  "tooltip.wayfarer.reading_lamp": "空手轻点切换阅读、夜灯与熄灯。"
 }

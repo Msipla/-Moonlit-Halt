@@ -84,6 +84,8 @@ public final class Cockpit implements ClientModInitializer {
     }
 
     public void onInitializeClient() {
+        net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin.register(ctx->
+            ctx.addModels(RotorRenderer.BODY,RotorRenderer.LEAF));
         net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(
             Wayfarer.PANE,net.minecraft.client.renderer.RenderType.cutout());
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(Wayfarer.RECORDER_TYPE,ctx->new RecorderRenderer());
@@ -203,7 +205,7 @@ public final class Cockpit implements ClientModInitializer {
                 breach = fault;
                 rudder=input;along=signed;request=commanded;heave=upSpeed;
                 if(sameShip && active && running && g!=gear && g!=0 && client.player!=null && nav.target()==null)
-                    client.player.playSound(Wayfarer.CLUTCH,.21f,g<0?1.32f:1.42f+.07f*g);
+                    Machinery.latch(client,false,.19f,g<0?1.1f:1.18f+.05f*g);
                 if (!sameShip) {
                     instruments.reset();log.reset();
                     if(!pos.equals(keel))obstruction=null;
@@ -281,7 +283,9 @@ public final class Cockpit implements ClientModInitializer {
         private int x,y;
         private final Key[] modes=new Key[4], gears=new Key[7];
         private final java.util.List<Key> vertical=new java.util.ArrayList<>();
-        private final Key[] turns=new Key[4];
+        private final java.util.List<Key> turns=new java.util.ArrayList<>();
+        private static boolean precise;
+        private Key layout;
         private Key brake, view, stowBridge, stowPatio, rail, leave, map, survey, plant;
         private long releaseUntil;
         private boolean inspect,enginesOpen;
@@ -338,14 +342,19 @@ public final class Cockpit implements ClientModInitializer {
 
         protected void init() {
             x=(width-308)/2;y=(height-226)/2;
-            vertical.clear();desk.cancel();
-            view = addRenderableWidget(new Brass.Key(x+134, y+5, 65, 16, scenic ? "观景模式" : "显示仪表", () -> {
+            vertical.clear();turns.clear();desk.cancel();
+            java.util.Arrays.fill(gears,null);
+            layout=addRenderableWidget(new Key(x+166,y+5,33,16,precise?"简洁":"精调",()->{
+                precise=!precise;
+                rebuildWidgets();
+            }));
+            view = addRenderableWidget(new Brass.Key(x+100, y+5, 33, 16, scenic ? "仪表" : "观景", () -> {
                 scenic = !scenic;
-                view.setMessage(Component.literal(scenic ? "观景模式" : "显示仪表"));
+                view.setMessage(Component.literal(scenic ? "仪表" : "观景"));
                 notice = scenic ? "隐藏航行仪表，保留失密与抵达等提醒" : "已恢复航行仪表";
                 noticeTicks = 45;
             }));
-            survey=addRenderableWidget(new Brass.Key(x+165,y+5,33,16,"勘路",()->{
+            survey=addRenderableWidget(new Brass.Key(x+134,y+5,29,16,"勘路",()->{
                 if(station!=null&&station.equals(keel)&&ticks>0)send(16);
             }));
             for(var m:Hull.Mode.values()){
@@ -359,15 +368,25 @@ public final class Cockpit implements ClientModInitializer {
                     send(10+i);
                 }));
             }
-            for(int i=-2;i<=4;i++)
-                gears[i+2]=keycap(131+24*(i+2),104,21,i==0?"N":i<0?""+i:"+"+i,32+i);
-            int[] codes={24,22,23,25};
-            String[] labels={"45°","15°","15°","45°"};
-            String[] rise={"降 10","降 3","升 3","升 10"};
-            int[] climb={27,21,20,26};
-            for(int j=0;j<4;j++) {
-                turns[j]=keycap(j<2?12:94,j==0||j==3?136:113,27,labels[j],codes[j]);
-                keycap(129+42*j,146,40,rise[j],climb[j]);
+            if(precise){
+                for(int i=-2;i<=4;i++)
+                    gears[i+2]=keycap(131+24*(i+2),104,21,i==0?"N":i<0?""+i:"+"+i,32+i);
+                int[] codes={24,22,23,25};
+                String[] labels={"45°","15°","15°","45°"};
+                String[] rise={"降 10","降 3","升 3","升 10"};
+                int[] climb={27,21,20,26};
+                for(int j=0;j<4;j++) {
+                    turns.add(keycap(j<2?12:94,j==0||j==3?136:113,27,labels[j],codes[j]));
+                    keycap(129+42*j,146,40,rise[j],climb[j]);
+                }
+            }else{
+                gears[1]=keycap(130,104,52,"倒车",31);
+                gears[4]=keycap(187,104,52,"缓行",34);
+                gears[6]=keycap(244,104,52,"全速",36);
+                turns.add(keycap(12,124,27,"左转",22));
+                turns.add(keycap(94,124,27,"右转",23));
+                keycap(129,146,82,"下降",21);
+                keycap(214,146,82,"上升",20);
             }
             brake=addRenderableWidget(new Key(x+10,y+198,90,18,"制动驻停",()->{
                 if (station==null || !station.equals(keel) || ticks<=0) { onClose();return; }
@@ -408,13 +427,15 @@ public final class Cockpit implements ClientModInitializer {
                 modes[i].active=shift==null&&!running&&!deckOut()&&(mode==i?design!=Design.AURORA:pilot)&&design.modes.contains(Hull.Mode.values()[i]);
             }
             for(int i=0;i<gears.length;i++){
-                gears[i].selected=gear==i-2;
+                if(gears[i]==null)continue;
+                gears[i].selected=running&&gear==i-2;
                 gears[i].accent=gears[i].selected?GOLD:FOAM;
                 gears[i].visible=!model;
                 gears[i].active=!model && pilot && !deckOut();
             }
             survey.visible=!model&&pilot&&mode==0&&!running&&!deckOut();
-            view.setX(x+(survey.visible?113:134));view.setWidth(survey.visible?48:65);
+            layout.visible=layout.active=!model;
+            view.setX(x+(survey.visible?102:128));view.setWidth(survey.visible?29:35);
             view.selected=scenic;
             boolean railSlot=shift==null&&!inspect&&pilot&&!running&&mode!=3&&(patio==7||railReady&&!deckOut());
             rail.visible=railSlot&&!enginesOpen;
@@ -499,8 +520,10 @@ public final class Cockpit implements ClientModInitializer {
                     };
             }
             if(survey.visible&&survey.isMouseOver(mx,my))tip="查看正前方五格  ·  基地可直接清理岩土";
+            if(layout.isMouseOver(mx,my))tip=precise?"回到日常驾驶，保留当前挡位":"展开七挡、大角度转舵与升降微调";
+            if(view.isMouseOver(mx,my))tip=scenic?"恢复仪表":"观景时只保留重要提醒";
             String progress = fix.progress(gear, heading, course);
-            String aim=pilot&&!deckOut()?desk.hint(mx-x,my-y):null;
+            String aim=pilot&&!deckOut()?desk.hint(mx-x,my-y,precise):null;
             if(aim!=null&&fix.target()!=null)aim="接管航线  ·  "+aim;
             String msg=confirm?"解除定程，舱体留在当前位置。再次确认或等待取消。":leaking()?alarm():
                 noticeTicks>0?notice:deckOut()?tip:aim!=null?aim:!progress.isEmpty()?progress:tip;

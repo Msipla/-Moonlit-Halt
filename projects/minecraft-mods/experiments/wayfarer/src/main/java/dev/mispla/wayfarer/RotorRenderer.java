@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 import java.util.WeakHashMap;
 import org.joml.Vector3d;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -15,6 +16,23 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 
 // Each shaft turns independently of the physics step. Mirrored pitch cancels the visual roll.
 final class RotorRenderer implements BlockEntityRenderer<Drive> {
+    static final ResourceLocation BODY=new ResourceLocation("wayfarer","block/desk_body"),
+        LEAF=new ResourceLocation("wayfarer","block/desk_leaf");
+    private static void desk(net.minecraft.world.level.block.state.BlockState state,float lift,
+                             PoseStack pose,MultiBufferSource buffers,int light,int overlay){
+        var mc=Minecraft.getInstance();
+        var renderer=mc.getBlockRenderer().getModelRenderer();
+        var out=buffers.getBuffer(net.minecraft.client.renderer.RenderType.solid());
+        pose.translate(.5,0,.5);
+        pose.mulPose(Axis.YP.rotationDegrees(-state.getValue(Interior.FRONT).toYRot()));
+        pose.translate(-.5,0,-.5);
+        renderer.renderModel(pose.last(),out,state,mc.getModelManager().getModel(BODY),1,1,1,light,overlay);
+        pose.translate(0,9.5/16,6/16.0);
+        pose.mulPose(Axis.XP.rotationDegrees(-lift));
+        pose.translate(0,-9.5/16,-6/16.0);
+        renderer.renderModel(pose.last(),out,state,mc.getModelManager().getModel(LEAF),1,1,1,light,overlay);
+    }
+
     private static final class Motion {
         final Shaft prop=new Shaft();
         final EngineRenderer plant=new EngineRenderer();
@@ -64,7 +82,8 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
                 var state=SlidePlan.material(cell.getValue());
                 // Sample daylight above the roof. The keel is usually below an opaque deck.
                 int lit=LightTexture.pack(Math.max(state.getLightEmission(),LightTexture.block(light)),sky);
-                renderer.renderSingleBlock(state,pose,buffers,lit,overlay);
+                if(state.is(Wayfarer.DESK))desk(state,slide.leaf(world.getGameTime()+(double)partial),pose,buffers,lit,overlay);
+                else renderer.renderSingleBlock(state,pose,buffers,lit,overlay);
                 pose.popPose();
             }
             pose.popPose();

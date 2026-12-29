@@ -75,5 +75,9 @@
   "block.wayfarer.rail": "Slide Rail",
   "tooltip.wayfarer.rail.place": "Set into the fixed deck under a moving floor.",
   "tooltip.wayfarer.rail.use": "Set travel in the docked blueprint. Use empty-handed to move.",
-  "block.wayfarer.slide_shoe": "Sliding Room in Transit"
+  "block.wayfarer.slide_shoe": "Sliding Room in Transit",
+  "block.wayfarer.writing_desk": "Folding Chart Desk",
+  "block.wayfarer.reading_lamp": "Tassel Lamp",
+  "tooltip.wayfarer.writing_desk": "Use to craft. Hold paper or a map for cartography. Folds in transit.",
+  "tooltip.wayfarer.reading_lamp": "Use with an empty hand to cycle reading, night and off."
 }

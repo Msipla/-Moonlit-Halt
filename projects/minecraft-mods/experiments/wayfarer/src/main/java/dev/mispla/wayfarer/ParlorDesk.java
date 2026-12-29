@@ -49,8 +49,12 @@ final class ParlorDesk {
         }
     }
 
-    private record Session(Drive drive, Locker cabinet, BlockPos at, Parlor.Part part) {
-        boolean valid(Player user) {
+    interface Workplace {
+        BlockPos at();
+        boolean valid(Player player);
+    }
+    private record Session(Drive drive, Locker cabinet, BlockPos at, Parlor.Part part) implements Workplace {
+        public boolean valid(Player user) {
             if (!(user instanceof ServerPlayer p) || !p.isAlive() || p.isSpectator()
                 || cabinet.isRemoved() || drive.isRemoved() || Drive.aboard(p)!=drive) return false;
             var w=p.serverLevel();
@@ -77,31 +81,41 @@ final class ParlorDesk {
         if (!p.serverLevel().hasChunkAt(root) || !(p.serverLevel().getBlockEntity(root) instanceof Locker cabinet)) return;
         var session=new Session(drive,cabinet,at,part);
         if (!session.valid(p)) return;
-        String key=part==Parlor.Part.ATLAS ? "atlas" : part==Parlor.Part.BENCH ? "bench" : "locker";
-        p.openMenu(new SimpleMenuProvider((id,inv,user)->{
-            if (part==Parlor.Part.ATLAS) return new MapDesk(id,inv,session);
-            if (part==Parlor.Part.BENCH) return new Table(id,inv,session);
-            return new Drawers(id,inv,session);
-        },Component.translatable("container.wayfarer."+key)));
+        if(part==null)p.openMenu(new SimpleMenuProvider((id,inv,user)->new Drawers(id,inv,session),
+            Component.translatable("container.wayfarer.locker")));
+        else work(p,session,part==Parlor.Part.ATLAS);
     }
 
+    static void work(ServerPlayer p,Workplace place,boolean atlas){
+        p.openMenu(new SimpleMenuProvider((id,inv,user)->atlas?new MapDesk(id,inv,place):new Table(id,inv,place),
+            Component.translatable(atlas?"container.wayfarer.atlas":"container.wayfarer.bench")));
+    }
+    private static Workplace place(AbstractContainerMenu menu){
+        return menu instanceof Table bench?bench.session:menu instanceof MapDesk map?map.session:null;
+    }
+    static boolean occupied(Level world,BlockPos at){
+        for(var user:world.players()){
+            var place=place(user.containerMenu);
+            if(place!=null&&at.equals(place.at()))return true;
+        }
+        return false;
+    }
     static boolean inUse(AbstractContainerMenu menu,Drive d) {
-        return menu instanceof Table bench && bench.session.drive==d
-            || menu instanceof MapDesk map && map.session.drive==d
+        return place(menu) instanceof Session session && session.drive==d
             || menu instanceof Drawers drawers && drawers.session.drive==d && drawers.session.part!=null;
     }
     private static final class Table extends CraftingMenu {
-        final Session session;
-        Table(int id,Inventory inv,Session s) {
-            super(id,inv,ContainerLevelAccess.create(inv.player.level(),s.at));
+        final Workplace session;
+        Table(int id,Inventory inv,Workplace s) {
+            super(id,inv,ContainerLevelAccess.create(inv.player.level(),s.at()));
             session=s;
         }
         public boolean stillValid(Player player) {return session.valid(player);}
     }
     private static final class MapDesk extends CartographyTableMenu {
-        final Session session;
-        MapDesk(int id,Inventory inv,Session s) {
-            super(id,inv,ContainerLevelAccess.create(inv.player.level(),s.at));
+        final Workplace session;
+        MapDesk(int id,Inventory inv,Workplace s) {
+            super(id,inv,ContainerLevelAccess.create(inv.player.level(),s.at()));
             session=s;
         }
         public boolean stillValid(Player player) {return session.valid(player);}

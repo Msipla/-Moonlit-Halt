@@ -19,6 +19,18 @@ final class Machinery extends AbstractTickableSoundInstance {
     private final boolean contact;
     private static boolean engaged,hover;
     private static int shiftStage;
+    private static long lastLatch=Long.MIN_VALUE;
+
+    // Gear packets, the coupling and the mode latch can arrive together.
+    static void latch(Minecraft mc,boolean brake,float gain,float pitch){
+        if(mc.level==null)return;
+        long now=mc.level.getGameTime();
+        if(lastLatch!=Long.MIN_VALUE&&now>=lastLatch&&now-lastLatch<5)return;
+        lastLatch=now;
+        var event=brake?Wayfarer.BRAKE:Wayfarer.CLUTCH;
+        mc.getSoundManager().play(new SimpleSoundInstance(event.getLocation(),SoundSource.BLOCKS,
+            gain,pitch,RandomSource.create(),false,0,Attenuation.NONE,0,0,0,true));
+    }
 
     /** One continuous loop for the occupant. A mid-stroke brake reverses the
      * mechanism without leaving a second, uncancellable sample playing. */
@@ -112,7 +124,7 @@ final class Machinery extends AbstractTickableSoundInstance {
     private static void disconnect(){
         driveSound.clear();
         contactSound.clear();
-        shiftStage=0;engaged=hover=false;lastMode=-1;vessel=null;
+        lastLatch=Long.MIN_VALUE;shiftStage=0;engaged=hover=false;lastMode=-1;vessel=null;
     }
     static void update(Minecraft mc){
         if(mc.level==null||mc.player==null){disconnect();return;}
@@ -129,16 +141,16 @@ final class Machinery extends AbstractTickableSoundInstance {
             int step=shift==null?0:shift.returning()?2:1;
             if(step!=shiftStage){
                 if(shiftStage==0)sounds.play(new Servo(drive));
-                if(step==1)mc.player.playSound(Wayfarer.CLUTCH,.34f,.77f);
-                else if(step==2)mc.player.playSound(Wayfarer.BRAKE,.25f,1.22f);
-                else if(shiftStage==2)mc.player.playSound(Wayfarer.CLUTCH,.36f,1.06f);
+                if(step==1)latch(mc,false,.28f,.77f);
+                else if(step==2)latch(mc,true,.22f,1.12f);
+                else if(shiftStage==2)latch(mc,false,.27f,1.06f);
             }
             shiftStage=step;
             if (Instruments.rangBell) {
                 mc.player.playSound(net.minecraft.sounds.SoundEvents.BELL_BLOCK, .23f, 1.32f);
             } else if(lastMode!=-1 && (engaged!=Cockpit.running || lastMode!=Cockpit.mode)){
                 boolean start=Cockpit.running || lastMode!=Cockpit.mode;
-                mc.player.playSound(start?Wayfarer.CLUTCH:Wayfarer.BRAKE,.52f,1f);
+                latch(mc,!start,start?.29f:.26f,1f);
             }
             boolean audible = mc.options.getSoundSourceVolume(SoundSource.MASTER) > 0
                 && mc.options.getSoundSourceVolume(SoundSource.BLOCKS) > 0;
@@ -152,7 +164,7 @@ final class Machinery extends AbstractTickableSoundInstance {
             contactSound.follow(mc,audible,true);
             if(audible&&Cockpit.log.strike()&&engaged&&Cockpit.mode!=Hull.Mode.DIVE.ordinal())
                 sounds.play(new SimpleSoundInstance(Wayfarer.RELEASE.getLocation(),SoundSource.BLOCKS,
-                    .33f,Cockpit.mode==Hull.Mode.LAND.ordinal()?1.14f:.83f,RandomSource.create(),false,0,
+                    .17f,Cockpit.mode==Hull.Mode.LAND.ordinal()?1.14f:.83f,RandomSource.create(),false,0,
                     Attenuation.NONE,0,0,0,true));
             engaged=Cockpit.running;
             lastMode=Cockpit.mode;

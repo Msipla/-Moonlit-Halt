@@ -21,7 +21,7 @@ import static dev.mispla.wayfarer.Instruments.*;
 final class LoftDesk extends Screen {
     private static final String[] TOOLS={"添建","换材","拆除","取样","框选","粘贴"};
     private static final int[] ICONS={1,2,3,4,8,9};
-    private static final String[] GROUP={"木作","窗灯","石材"};
+    private static final String[] GROUP={"木作","窗灯","石材","内饰"};
     SlidePlan saved;
     private SlideBench rail;
     private final Shipyard yard;
@@ -29,7 +29,7 @@ final class LoftDesk extends Screen {
     private final long ticket;
     private final boolean aboard;
     private final DockView camera=new DockView();
-    private final ItemStack[] swatches=Loft.STOCK.stream().map(ItemStack::new).toArray(ItemStack[]::new);
+    private final ItemStack[] swatches=java.util.stream.IntStream.range(0,Loft.SLOTS).mapToObj(i->new ItemStack(Loft.sample(i))).toArray(ItemStack[]::new);
     private final Brass.Key[] tools=new Brass.Key[TOOLS.length];
     private Brass.Key undo,redo,mirror,commit,up,down;
     private final Map<BlockPos,BlockState> clip=new LinkedHashMap<>();
@@ -43,6 +43,19 @@ final class LoftDesk extends Screen {
     private Matrix4f frame;
     Hull.Blueprint bounds;
     private int[] bill;
+    private Direction front=Direction.SOUTH;
+    private int light=2,repeat=-1;
+    private BlockState selectedState(){
+        if(material==24)return Loft.sample(material).defaultBlockState().setValue(Interior.FRONT,front);
+        if(material==25)return Loft.sample(material).defaultBlockState().setValue(Interior.LIGHT,light);
+        return Loft.sample(material).defaultBlockState();
+    }
+    private String swatchName(int index){
+        String label=swatches[index].getHoverName().getString();
+        if(index==24)return label+" · 朝"+switch(front){case EAST->"东";case WEST->"西";case NORTH->"北";default->"南";};
+        if(index==25)return label+(light==2?" · 阅读":light==1?" · 夜灯":" · 熄灯");
+        return label;
+    }
     private Loft.Quote quote;
 
     LoftDesk(Shipyard yard,Hull.Blueprint hull,boolean aboard,long ticket) {
@@ -130,7 +143,7 @@ final class LoftDesk extends Screen {
             tools[i]=stamp(x+9,t+2+i*step,ICONS[i],TOOLS[i],()->select(k));
         }
         key(x+10,paletteY+2,42,19,GROUP[material/8]+" ›",()->{
-            material=(material+8)%24;rebuildWidgets();
+            material=((material/8+1)%GROUP.length)*8;repeat=-1;rebuildWidgets();
         });
         key(end-43,paletteY+2,40,19,"清稿",()->{
             if(draft.changes().isEmpty())return;
@@ -182,7 +195,10 @@ final class LoftDesk extends Screen {
         if(action==3){
             int n=Loft.code(draft.model.get(at));
             if(n<1){warn("这类部件需要手动安装");return;}
-            material=n-1;select(1);rebuildWidgets();return;
+            material=Loft.slot(n);repeat=material;
+            if(material==24)front=draft.model.get(at).getValue(Interior.FRONT);
+            if(material==25)light=draft.model.get(at).getValue(Interior.LIGHT);
+            select(1);rebuildWidgets();return;
         }
         if(action==4){copy(at);return;}
         var target=action==0||action==5?at.relative(hit.side()):at;
@@ -190,12 +206,14 @@ final class LoftDesk extends Screen {
         if(action==5){
             if(clip.isEmpty())return;
             clip.forEach((offset,state)->edits.put(target.offset(offset),state));
-        }else edits.put(target,action==2?Loft.EMPTY:Loft.material(material+1));
+        }else edits.put(target,action==2?Loft.EMPTY:selectedState());
         if(mirrored)for(var e:new ArrayList<>(edits.entrySet())){
             var a=e.getKey();
             var opposite=new BlockPos(-a.getX(),a.getY(),a.getZ());
-            var prev=edits.putIfAbsent(opposite,e.getValue());
-            if(prev!=null&&prev!=e.getValue()){warn("镜像在中线重叠");return;}
+            if(opposite.equals(a))continue;
+            var reflected=e.getValue().mirror(net.minecraft.world.level.block.Mirror.FRONT_BACK);
+            var prev=edits.putIfAbsent(opposite,reflected);
+            if(prev!=null&&prev!=reflected){warn("镜像在中线重叠");return;}
         }
         if((action==0||action==5)&&edits.keySet().stream().anyMatch(draft.model::containsKey)){
             warn("这里已有方块，换材请用铅笔");return;
@@ -207,7 +225,13 @@ final class LoftDesk extends Screen {
         if(review)return super.mouseClicked(u,v,btn);
         if(rail!=null&&btn==0&&rail.press(u,v))return true;
         int n=rail==null?swatch(u,v):-1;
-        if(n>=0){material=n;if(tool>1)select(1);return true;}
+        if(n>=0){
+            if(n==repeat||btn==1){
+                if(n==24)front=front.getClockWise();
+                if(n==25)light=(light+2)%3;
+            }
+            material=repeat=n;if(tool>1)select(1);return true;
+        }
         if(inside(u,v)){
             if(btn==1||btn==0&&hasShiftDown())drag=btn;
             else if(rail!=null)rail.click(pick(u,v));
@@ -322,8 +346,8 @@ final class LoftDesk extends Screen {
             trace(g,hit);
             String name=draft.model.get(at).getBlock().getName().getString();
             hover=switch(tool){
-                case 0 -> "添建  "+swatches[material].getHoverName().getString()+"  ·  "+at.relative(side).toShortString();
-                case 1 -> name+"  →  "+swatches[material].getHoverName().getString();
+                case 0 -> "添建  "+swatchName(material)+"  ·  "+at.relative(side).toShortString();
+                case 1 -> name+"  →  "+swatchName(material);
                 case 4 -> corner==null?"框选起点  ·  "+at.toShortString():"复制到此  ·  "+at.toShortString();
                 default -> TOOLS[tool]+"  ·  "+name+"    "+at.toShortString();
             };
@@ -340,10 +364,11 @@ final class LoftDesk extends Screen {
         Brass.patch(g,a+9,z+29,sw-18,sh-79,0,320,192,96);
         int count=0;
         for(int n:bill)if(n!=0)count++;
-        int row=0,columns=count<=12?1:2,span=(sw-26)/columns;
-        int stride=Math.min(20,(sh-87)/Math.max(1,Math.min(count,12)));
+        int rows=Math.max(1,(sh-87)/10),columns=Math.max(1,(count+rows-1)/rows);
+        int row=0,span=(sw-26)/columns;
+        int stride=Math.min(20,(sh-87)/Math.max(1,Math.min(count,rows)));
         for(int i=0;i<bill.length;i++)if(bill[i]!=0){
-            int left=a+14+span*(row/12),top=z+35+stride*(row%12);
+            int left=a+14+span*(row/rows),top=z+35+stride*(row%rows);
             int color=bill[i]>0?Brass.BROWN:0xff155555;
             String amount="× "+Math.abs(bill[i]);
             int label=left;
@@ -402,10 +427,10 @@ final class LoftDesk extends Screen {
             g.fill(a,paletteY,a+slot-2,paletteY+slot-2,0xff102023);
             Brass.border(g,a,paletteY,slot-2,slot-2,material==i?GOLD:i==over?FOAM:EDGE);
             g.renderItem(swatches[i],a+(slot-18)/2,paletteY+(slot-18)/2);
-            if(i==over)hover=swatches[i].getHoverName().getString();
+            if(i==over)hover=swatchName(i)+(i==24?"  ·  再点转向":i==25?"  ·  再点调光":"");
         }
         String hint=hover!=null?hover:corner!=null?"点另一角复制  ·  Esc 取消":problem!=null?problem:
-            TOOLS[tool]+"  "+(tool<2?swatches[material].getHoverName().getString():tool==5?clip.size()+" 格":"")+
+            TOOLS[tool]+"  "+(tool<2?swatchName(material):tool==5?clip.size()+" 格":"")+
             "    右拖旋转  ·  滚轮缩放  ·  Shift 拖动平移";
         boolean alert=until>Util.getMillis();
         text(g,alert?message:hint,x+11,y+h-21,w-96,alert||problem!=null?ALERT:FOAM);

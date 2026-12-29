@@ -29,6 +29,11 @@ final class Slide {
         float f=SlidePlan.ease((now-start)/plan.duration());
         return (open?1-f:f)*plan.travel();
     }
+    // Lift before the main stroke, and lower onto the stops on approach.
+    float leaf(double now){
+        double t=(now-start)/plan.duration();
+        return 40*SlidePlan.ease(Math.min(t,1-t)/.29);
+    }
     static boolean busy(ServerLevel level,BlockPos pos){
         for(var d:running){
             var s=d.slide;
@@ -62,7 +67,7 @@ final class Slide {
         for(int i=0;i<stock.length;i+=4){
             var p=new BlockPos(stock[i],stock[i+1],stock[i+2]);
             int id=stock[i+3];
-            if(!plan.contains(p)||id<1||id>32||saved.put(p,id)!=null)return;
+            if(!plan.contains(p)||id<1||id>Loft.LAST||saved.put(p,id)!=null)return;
         }
         start=tag.getLong("RailStart");cargo=saved;
         // After a server restart restore only surviving shoes. Never spawn cargo from a tag.
@@ -81,6 +86,8 @@ final class Slide {
             var id=cargo.get(home(cell));
             var expected=id==null?Loft.EMPTY:underway?shoe(id):SlidePlan.material(id);
             if(w.getBlockState(pos)!=expected||w.getBlockEntity(pos)!=null)return "滑道有变化 · "+cell.toShortString();
+            if(!underway&&expected.getBlock() instanceof Interior.Desk&&ParlorDesk.occupied(w,pos))
+                return "有人正在使用书桌，请先收好手边的物品";
             if(full&&id!=null){
                 for(var dir:Direction.values()){
                     var n=pos.relative(dir);
@@ -192,6 +199,6 @@ final class Slide {
     private void sound(Drive d,LoadedServerShip ship,SoundEvent sound,float pitch){
         var pos=d.getBlockPos().offset(plan.low());
         var v=ship.getShipToWorld().transformPosition(new Vector3d(pos.getX()+.5,pos.getY(),pos.getZ()+.5));
-        d.getLevel().playSound(null,v.x,v.y,v.z,sound,SoundSource.BLOCKS,.5f,pitch);
+        d.getLevel().playSound(null,v.x,v.y,v.z,sound,SoundSource.BLOCKS,sound==Wayfarer.CLUTCH?.25f:.17f,pitch);
     }
 }

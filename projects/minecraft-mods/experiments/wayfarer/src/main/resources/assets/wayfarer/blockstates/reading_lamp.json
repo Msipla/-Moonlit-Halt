@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "light=0": {
+      "model": "wayfarer:block/reading_lamp_0"
+    },
+    "light=1": {
+      "model": "wayfarer:block/reading_lamp_1"
+    },
+    "light=2": {
+      "model": "wayfarer:block/reading_lamp"
+    }
+  }
+}

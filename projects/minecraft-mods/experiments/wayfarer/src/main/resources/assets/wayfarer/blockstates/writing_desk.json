@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "wayfarer:block/writing_desk",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "wayfarer:block/writing_desk",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "wayfarer:block/writing_desk",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "wayfarer:block/writing_desk",
+      "y": 270
+    }
+  }
+}

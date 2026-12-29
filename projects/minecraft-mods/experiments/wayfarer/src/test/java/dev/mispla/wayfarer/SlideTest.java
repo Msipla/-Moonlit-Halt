@@ -51,7 +51,15 @@ final class SlideTest {
             var live=new CompoundTag();motion.write(live);
             var restart=new Slide();restart.read(live,false);
             require(restart.cargo().equals(motion.cargo())&&restart.plan.equals(p)&&restart.open,"recovery data");
-            live.putByteArray("RailStock",new byte[]{0,1,0,127});
+            require(motion.leaf(0)==0&&motion.leaf(p.duration())==0&&motion.leaf(p.duration()*.5)==40,"leaf stops");
+            for(int t=0;t<=p.duration();t++)
+                require(Math.abs(motion.leaf(t)-motion.leaf(p.duration()-t))<.001,"symmetric lift");
+            for(int id=Loft.DESK;id<=Loft.LAST;id++){
+                live.putByteArray("RailStock",new byte[]{(byte)rail.getX(),1,(byte)rail.getZ(),(byte)id});
+                restart.read(live,false);
+                require(restart.moving()&&restart.cargo().containsValue(id),"furniture state");
+            }
+            live.putByteArray("RailStock",new byte[]{(byte)rail.getX(),1,(byte)rail.getZ(),40});
             restart.read(live,true);
             require(!restart.moving(),"invalid stock");
         }

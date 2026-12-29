@@ -157,6 +157,7 @@ final class Shipyard extends Screen {
         return switch(inspectMode) {
             case 1 -> entry.getKey().getY()<=deck;
             case 2 -> entry.getKey().equals(BlockPos.ZERO) || Engine.motor(state)
+                || state.getBlock() instanceof Interior.Desk || state.getBlock() instanceof Interior.Lamp
                 || state.is(Wayfarer.RECORDER) || state.is(Wayfarer.HELM) || state.is(Wayfarer.BEACON) || state.is(Wayfarer.GALLEY) || state.is(Wayfarer.SPINDLE) || state.getBlock() instanceof DeckMount;
             default -> true;
         };

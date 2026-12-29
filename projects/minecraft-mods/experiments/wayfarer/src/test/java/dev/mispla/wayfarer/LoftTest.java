@@ -61,6 +61,13 @@ final class LoftTest {
         var large=new LinkedHashMap<BlockPos,BlockState>();
         for(int i=0;i<=128;i++)large.put(new BlockPos(i%15,1+i/15,7),next);
         check(d.stage(large)!=null&&d.changes().size()==2,"batch limit");
+        for(int id=1;id<=Loft.LAST;id++){
+            if(id==31||id==32)continue;
+            int slot=Loft.slot(id);
+            check(slot>=0&&slot<Loft.SLOTS,"invoice slot");
+            if(id<31)check(Loft.code(Loft.material(id))==id,"furniture catalog");
+            else check(slot==(id<37?24:25),"orientation and light must cost one type of item");
+        }
         for(int i=0;i<=Loft.STOCK.size();i++)check(Loft.code(Loft.material(i))==i,"catalog");
         for(var side:Direction.values()){
             var m=new Matrix4f().translation(201,121,165).scale(17,-17,2);

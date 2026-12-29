@@ -38,11 +38,16 @@ final class SlideRail extends Block {
     /** Retain a solid source, its exact material and no item drop while the renderer moves.
      * Even if the controller is broken or unloaded, the block itself can recover. */
     static final class Shoe extends Block {
-        static final IntegerProperty ID=IntegerProperty.create("stock",1,32);
-        Shoe(){super(Properties.of().strength(-1,3600000).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK));}
+        static final IntegerProperty ID=IntegerProperty.create("stock",1,Loft.LAST);
+        Shoe(){super(Properties.of().strength(-1,3600000).noOcclusion()
+            .lightLevel(s->s.getValue(ID)>=Loft.LAMP?Interior.emission(s.getValue(ID)-Loft.LAMP):0)
+            .noLootTable().pushReaction(PushReaction.BLOCK));}
         protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(ID);}
         public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext ctx){return Shapes.empty();}
-        public VoxelShape getCollisionShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext ctx){return Shapes.block();}
+        public VoxelShape getCollisionShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext ctx){
+            int id=s.getValue(ID);
+            return id>=Loft.DESK?SlidePlan.material(id).getCollisionShape(w,p,ctx):Shapes.block();
+        }
         public RenderShape getRenderShape(BlockState state){return RenderShape.INVISIBLE;}
         public void onPlace(BlockState state,Level w,BlockPos pos,BlockState old,boolean moving){
             if(!w.isClientSide)w.scheduleTick(pos,this,100);

@@ -41,17 +41,17 @@ record SlidePlan(BlockPos low,BlockPos high,Direction face,int travel) {
         t=Math.max(0,Math.min(1,t));
         return (float)(t*t*t*(10+t*(-15+6*t)));
     }
-    // Stable save IDs. Keep Loft IDs 1..24 unchanged.
-    private static final List<Block> FURNITURE=List.of(Blocks.CRAFTING_TABLE,Blocks.BOOKSHELF,Blocks.CARTOGRAPHY_TABLE,
-        Blocks.SMITHING_TABLE,Blocks.WHITE_WOOL,Blocks.RED_WOOL,Blocks.CYAN_WOOL,Blocks.GRAY_WOOL);
+    // Two legacy slide-only colours are not in the blueprint palette.
     static int code(BlockState state){
+        if(state==Blocks.CYAN_WOOL.defaultBlockState())return 31;
+        if(state==Blocks.GRAY_WOOL.defaultBlockState())return 32;
         int id=Loft.code(state);
-        if(id>0)return id;
-        int at=FURNITURE.indexOf(state.getBlock());
-        return at>=0&&state==FURNITURE.get(at).defaultBlockState()?25+at:-1;
+        return id>0?id:-1;
     }
     static BlockState material(int code){
-        return code<=24?Loft.material(code):FURNITURE.get(code-25).defaultBlockState();
+        if(code==31)return Blocks.CYAN_WOOL.defaultBlockState();
+        if(code==32)return Blocks.GRAY_WOOL.defaultBlockState();
+        return Loft.material(code);
     }
     record Survey(Map<BlockPos,Integer> cargo,BlockPos rail,String error,BlockPos fault){
         static Survey fail(String reason,BlockPos p){

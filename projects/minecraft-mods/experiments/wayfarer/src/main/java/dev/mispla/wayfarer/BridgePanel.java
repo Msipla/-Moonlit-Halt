@@ -34,10 +34,19 @@ final class BridgePanel {
         return result;
     }
     private static String name(int n){return n==0?"空挡":(n>0?"前进 ":"倒退 ")+Math.abs(n)+" 挡";}
-    String hint(int x,int y){
+    String hint(int x,int y,boolean precise){
         if(grab==null){
             if(rim(x,y))return "按住舵轮左右拖动  ·  松开转向，回到起点取消";
             if(rail(x,y))return "沿挡槽拖动  ·  松开换挡，移出取消";
+            if(!precise){
+                if(x>=130&&x<296&&(x-130)%57<52&&y>=104&&y<122)
+                    return name(x<182?-1:x<239?2:4)+"  ·  拖动下方挡杆可细调";
+                if(x>=12&&x<121&&(x<39||x>=94)&&y>=124&&y<142)
+                    return "向"+(x<39?"左":"右")+"转 15°  ·  自动回舵";
+                if(Cockpit.mode>=2&&x>=129&&x<296&&(x<211||x>=214)&&y>=146&&y<164)
+                    return (x<211?"下降":"上升")+" 3 格  ·  到位后保持高度";
+                return null;
+            }
             if(x>=129&&x<297&&(x-129)%24>=2&&(x-129)%24<23&&y>=104&&y<122)return name(Telegraph.slot(x)-2)+"  ·  点选换挡";
             if(x>=12&&x<121&&(x<39||x>=94)&&((y>=113&&y<131)||(y>=136&&y<154)))
                 return "向"+(x<39?"左":"右")+"转 "+(y<131?"15°":"45°")+"  ·  自动回舵";

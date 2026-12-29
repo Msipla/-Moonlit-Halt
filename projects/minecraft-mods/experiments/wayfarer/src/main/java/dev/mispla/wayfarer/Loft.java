@@ -16,13 +16,29 @@ final class Loft {
         SPRUCE_PLANKS, DARK_OAK_PLANKS, OAK_PLANKS, BIRCH_PLANKS, MANGROVE_PLANKS, WARPED_PLANKS, CHERRY_PLANKS, BAMBOO_PLANKS,
         GLASS, LIGHT_BLUE_STAINED_GLASS, CYAN_STAINED_GLASS, WHITE_STAINED_GLASS, BLACK_STAINED_GLASS, SEA_LANTERN, SHROOMLIGHT, OCHRE_FROGLIGHT,
         SMOOTH_QUARTZ, WHITE_CONCRETE, CYAN_TERRACOTTA, BRICKS, STONE_BRICKS, POLISHED_DEEPSLATE, CUT_COPPER, OXIDIZED_CUT_COPPER);
+    // Slots 24 and 25 are the desk and lamp. Save IDs 25..32 predate the interior palette.
+    private static final List<Block> HOME=List.of(CRAFTING_TABLE,BOOKSHELF,CARTOGRAPHY_TABLE,SMITHING_TABLE,WHITE_WOOL,RED_WOOL);
+    static final int SLOTS=32, DESK=33, LAMP=37, LAST=LAMP+2;
+    static int slot(int id){return id>=LAMP?25:id>=DESK?24:id>=25?id+1:id-1;}
+    static Block sample(int slot){
+        return slot<24?STOCK.get(slot):slot==24?Wayfarer.DESK:slot==25?Wayfarer.LAMP:HOME.get(slot-26);
+    }
     static final BlockState EMPTY=AIR.defaultBlockState();
     static int code(BlockState s) {
         if(s==EMPTY)return 0;
+        if(s.getBlock() instanceof Interior.Desk)return DESK+s.getValue(Interior.FRONT).get2DDataValue();
+        if(s.getBlock() instanceof Interior.Lamp)return LAMP+s.getValue(Interior.LIGHT);
+        int i=HOME.indexOf(s.getBlock());
+        if(i>=0&&s==HOME.get(i).defaultBlockState())return 25+i;
         int id=STOCK.indexOf(s.getBlock());
         return id<0 || STOCK.get(id).defaultBlockState()!=s ? -1:id+1;
     }
-    static BlockState material(int code){return code==0?EMPTY:STOCK.get(code-1).defaultBlockState();}
+    static BlockState material(int id){
+        if(id==0)return EMPTY;
+        if(id>=LAMP)return Wayfarer.LAMP.defaultBlockState().setValue(Interior.LIGHT,id-LAMP);
+        if(id>=DESK)return Wayfarer.DESK.defaultBlockState().setValue(Interior.FRONT,Direction.from2DDataValue(id-DESK));
+        return sample(slot(id)).defaultBlockState();
+    }
     static boolean fits(BlockPos pos){
         return Math.abs(pos.getX())<=15 && Math.abs(pos.getZ())<=15 && pos.getY()>=0 && pos.getY()<=15;
     }
@@ -38,7 +54,7 @@ final class Loft {
         for(int i=0;i<count;i++){
             var pos=new BlockPos(buf.readByte(),buf.readByte(),buf.readByte());
             int id=buf.readUnsignedByte();
-            if(!fits(pos)||pos.equals(BlockPos.ZERO)||id>STOCK.size()||edit.put(pos,material(id))!=null)return null;
+            if(!fits(pos)||pos.equals(BlockPos.ZERO)||id>LAST||id==31||id==32||edit.put(pos,material(id))!=null)return null;
         }
         return edit;
     }
@@ -102,11 +118,11 @@ final class Loft {
 
     /** Net costs. A dismantled panel can move across the ship in the same operation. */
     int[] bill(){
-        var due=new int[STOCK.size()];
+        var due=new int[SLOTS];
         delta.forEach((pos,to)->{
             int old=code(original(pos)),next=code(to);
-            if(old>0)due[old-1]--;
-            if(next>0)due[next-1]++;
+            if(old>0)due[slot(old)]--;
+            if(next>0)due[slot(next)]++;
         });
         return due;
     }
@@ -116,7 +132,7 @@ final class Loft {
         for(var stack:items)slots.add(stack.copy());
         var due=bill();
         for(int i=0;i<due.length;i++)if(due[i]>0){
-            var block=STOCK.get(i);
+            var block=sample(i);
             for(var stack:slots){
                 if(due[i]==0)break;
                 if(!stack.is(block.asItem())||stack.hasTag())continue;
@@ -126,7 +142,7 @@ final class Loft {
             if(due[i]>0)return new Quote(List.of(),"还缺 "+block.getName().getString()+" × "+due[i]);
         }
         for(int i=0;i<due.length;i++)if(due[i]<0){
-            var item=STOCK.get(i).asItem();
+            var item=sample(i).asItem();
             for(var stack:slots)if(stack.is(item)&&!stack.hasTag()){
                 int n=Math.min(-due[i],Math.max(0,stack.getMaxStackSize()-stack.getCount()));
                 stack.grow(n);due[i]+=n;

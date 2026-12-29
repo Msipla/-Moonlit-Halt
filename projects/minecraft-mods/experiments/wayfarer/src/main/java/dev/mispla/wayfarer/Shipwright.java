@@ -37,6 +37,7 @@ final class Shipwright {
             check(!w.isOutsideBuildHeight(pos)&&w.hasChunkAt(pos)&&w.getBlockState(pos)==old
                     && w.getBlockEntity(pos)==null,"施工处已经变化，请重读蓝图");
             check(old==Loft.EMPTY||old.getDestroySpeed(w,pos)>=0,"方块受保护");
+            if(old.getBlock() instanceof Interior.Desk)check(!ParlorDesk.occupied(w,pos),"有人正在使用书桌");
             var area=aboard?DeckMount.footprint(ship,pos,0,1):new AABB(pos).deflate(.002);
             if(aboard){
                 check(VSGameUtilsKt.getLoadedShipManagingPos(w,pos)==ship,"超出本船已加载范围");
@@ -57,7 +58,7 @@ final class Shipwright {
                 if(adjacent.isAir())continue;
                 check(plan.blocks().containsKey(n),"请与周围建筑断开连接");
                 // A removal must not pop a torch, sign, door or other attached block.
-                if(next==Loft.EMPTY)check(Loft.code(adjacent)>0||adjacent.isCollisionShapeFullBlock(w,n)
+                if(next==Loft.EMPTY||next.getBlock() instanceof Interior.Desk||next.getBlock() instanceof Interior.Lamp)check(Loft.code(adjacent)>0||adjacent.isCollisionShapeFullBlock(w,n)
                     && !(adjacent.getBlock() instanceof FallingBlock),"请先移开旁边的附着物");
             }
             before.put(pos,old);after.put(pos,next);

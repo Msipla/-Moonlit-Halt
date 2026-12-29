@@ -1,0 +1,6 @@
+{
+  "parent": "wayfarer:block/reading_lamp",
+  "textures": {
+    "silk": "wayfarer:block/nook_linen"
+  }
+}
