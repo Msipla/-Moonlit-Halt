@@ -59,11 +59,18 @@ final class ClearanceView {
             g.fill(cx+u,cy-40,cx+u+1,cy+41,0x503d6668);
             g.fill(cx-40,cy+u,cx+41,cy+u+1,0x503d6668);
         }
-        int scale=design==Design.BELUGA?4:5;
+        int scale=design==Design.CUSTOM?2:design==Design.BELUGA?4:5;
         int w=design.width*scale+2,h=design.length*scale+1;
+        if(design==Design.CUSTOM){
+            var drive=ShiftDisplay.currentDrive();
+            if(drive!=null)for(var mount:drive.rig.mounts()){
+                int a=cx+mount.root().getX()*scale,b=cy+mount.root().getZ()*scale;
+                g.fill(a-1,b-1,a+2,b+2,FOAM);
+            }
+        }
         g.fill(cx-w,cy-h,cx+w+1,cy+h+1,0xff254346);
         Brass.border(g,cx-w,cy-h,2*w+1,2*h+1,0xff639d98);
-        g.fill(cx-w+2,cy-h+4,cx+w-1,cy-h+7,FOAM);
+        if(design!=Design.CUSTOM)g.fill(cx-w+2,cy-h+4,cx+w-1,cy-h+7,FOAM);
         g.fill(cx,cy-h+10,cx+1,cy+h-2,EDGE);
         for(int i=0;i<4;i++)g.fill(cx-i,cy-h-6+i,cx+i+1,cy-h-5+i,GOLD);
         for(var b:outline){
@@ -77,7 +84,7 @@ final class ClearanceView {
         g.fill(u-2,v-2,u+3,v+3,INK);
         g.fill(u-1,v-1,u+2,v+2,c);
         int l=x+117;
-        g.drawString(f,title()+"  /  "+hit.station(),l,y+103,IVORY,false);
+        g.drawString(f,title()+"  /  "+(design==Design.CUSTOM?hit.side()+"机座":hit.station()),l,y+103,IVORY,false);
         right(g,f,vacated?"待复查":"受阻",x+289,y+103,c);
         g.fill(l,y+116,x+289,y+117,EDGE);
         var p=hit.contact();

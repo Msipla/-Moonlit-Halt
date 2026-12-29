@@ -16,6 +16,9 @@ final class Shipyard extends Screen {
     private static final String[] FIT={"精装    含舷灯灶","空舱    自行布置","骨架    自建外壁"};
     private int type,color,fit;
     private int motors;
+    private boolean guideOpen;
+    private int lesson;
+    private RigPreview rigs=new RigPreview(false);
     private boolean marked, surveyed;
     private Room.Fault fault;
     private Assembly.Revision revision;
@@ -32,6 +35,8 @@ final class Shipyard extends Screen {
         this(0);
         this.revision=revision;
         this.preview=shape;
+        rigs=new RigPreview(revision!=null);
+        rigs.refresh(shape.blocks());
         spindles=shape.blocks().values().stream().anyMatch(s->s.is(Wayfarer.SPINDLE));
         mounts=shape.blocks().entrySet().stream().filter(e->e.getValue().getBlock() instanceof DeckMount)
             .map(Map.Entry::getKey).sorted().toList();
@@ -46,6 +51,7 @@ final class Shipyard extends Screen {
         if(ticket==null)return this;
         editor=new LoftDesk(this,preview,revision!=null,ticket);
         editor.saved=rail;
+        editor.rigs.rail(rail);
         return editor;
     }
     private void confirm() {
@@ -156,7 +162,7 @@ final class Shipyard extends Screen {
         var state=entry.getValue();
         return switch(inspectMode) {
             case 1 -> entry.getKey().getY()<=deck;
-            case 2 -> entry.getKey().equals(BlockPos.ZERO) || Engine.motor(state)
+            case 2 -> entry.getKey().equals(BlockPos.ZERO) || Engine.motor(state) || state.getBlock() instanceof RigSocket
                 || state.getBlock() instanceof Furniture || state.is(Wayfarer.CABINET)
                 || state.getBlock() instanceof Interior.Desk || state.getBlock() instanceof Interior.Lamp
                 || state.is(Wayfarer.RECORDER) || state.is(Wayfarer.HELM) || state.is(Wayfarer.BEACON) || state.is(Wayfarer.GALLEY) || state.is(Wayfarer.SPINDLE) || state.getBlock() instanceof DeckMount;
@@ -170,7 +176,7 @@ final class Shipyard extends Screen {
     protected void init() {
         w=Math.min(558,width-12);h=Math.min(308,height-12);
         left=(width-w)/2;top=(height-h)/2;split=left+w-130;
-        if(motors==0)preview=Hull.build(settings());
+        if(motors==0)preview=guideOpen?lesson():Hull.build(settings());
         surface=new ArrayList<>(preview.blocks().entrySet());
         var row=split+9;
         if(motors!=0) {
@@ -221,8 +227,22 @@ final class Shipyard extends Screen {
             else option(row,top+h-53,112,"取消",this::onClose);
             String action=revision==null?"确认装配":fault!=null?"需先修补":!marked&&revision.hadRoom()?"改为开放甲板":"确认整备";
             var apply=option(row,top+h-29,112,action,this::confirm);
-            apply.active=revision==null || fault==null;
+            if(rigs.installation!=null)apply.setMessage(Component.literal("请调整机械"));
+            apply.active=rigs.installation==null&&(revision==null || fault==null);
             apply.accent=revision!=null && !marked && revision.hadRoom()?Instruments.ALERT:Instruments.GOLD;
+            return;
+        }
+        option(left+Math.min(133,split-left-72),top+4,68,guideOpen?"返回预设":"从零自建",()->{
+            guideOpen=!guideOpen;open=false;resetView();rebuildWidgets();
+        }).accent=Instruments.GOLD;
+        if(guideOpen){
+            for(int i=0;i<4;i++){
+                int step=i;
+                option(row,top+34+22*i,112,LESSONS[i],()->{lesson=step;rebuildWidgets();}).selected=i==lesson;
+            }
+            option(row,top+h-29,112,lesson<3?"下一步":"收起图纸",()->{
+                if(lesson==3)onClose();else{lesson++;rebuildWidgets();}
+            }).accent=Instruments.GOLD;
             return;
         }
         for(int i=0;i<3;i++) {
@@ -239,6 +259,30 @@ final class Shipyard extends Screen {
         });
         option(row,top+h-29,112,"装入展开器",()->{Cockpit.send(50+settings());onClose();}).accent=Instruments.GOLD;
     }
+    private static final String[] LESSONS={"01   悬空起台","02   铁块与舵台","03   接入机组","04   亲手改装"};
+    private static final String[][] TIPS={
+        {"保持底部、四周悬空","拆掉支架，朝北为前","大小和轮廓由你定"},
+        {"底层嵌入铁块","上方放航行控制台","靠外沿，船外够得着"},
+        {"连入 1 至 16 台机组","站在外面，用展开器","右击控制台再装配","登船右击舵台驾驶"},
+        {"蓝图里选「机械」","首座接管自动布局","再点机座可以换向","停稳后可在舵台整备"}
+    };
+    private Hull.Blueprint lesson(){
+        var map=new LinkedHashMap<BlockPos,BlockState>();
+        for(int a=-2;a<=2;a++)for(int b=-4;b<=0;b++)
+            if(b!=-4||Math.abs(a)<2)map.put(new BlockPos(a,0,b),net.minecraft.world.level.block.Blocks.SPRUCE_PLANKS.defaultBlockState());
+        if(lesson>=1){
+            map.put(BlockPos.ZERO,net.minecraft.world.level.block.Blocks.IRON_BLOCK.defaultBlockState());
+            map.put(BlockPos.ZERO.above(),Wayfarer.HELM.defaultBlockState());
+        }
+        if(lesson>=2)map.put(BlockPos.ZERO.west(),Wayfarer.MOTOR.defaultBlockState());
+        if(lesson>=3){
+            map.put(new BlockPos(2,0,-2),Loft.material(106));
+            map.put(new BlockPos(-2,0,-2),Loft.material(107));
+            map.put(new BlockPos(1,0,0),Loft.material(108));
+        }
+        rigs.refresh(map);
+        return new Hull.Blueprint(map,new BlockPos(-2,0,-4),new BlockPos(2,1,0));
+    }
     public boolean mouseDragged(double x,double y,int button,double dx,double dy) {
         if(button==0 && viewport(x,y)) {
             view.drag(dx,dy);
@@ -253,9 +297,9 @@ final class Shipyard extends Screen {
         Brass.base(g,left,top,w,h);
         Brass.chart(g,left+7,viewTop(),split-left-8,bottom-36-viewTop());
         g.drawString(font,"远行屋    /    工坊",left+30,top+10,Instruments.IVORY,false);
-        g.drawString(font,revision!=null?"自建基地   /   整备":motors>0?"自建基地   /   预览":"0"+(type+1)+"   "+Design.from(type).title,split+11,top+10,0xffffd794);
+        g.drawString(font,guideOpen?"自建  /  "+(lesson+1)+"  ·  4":revision!=null?"自建基地   /   整备":motors>0?"自建基地   /   预览":"0"+(type+1)+"   "+Design.from(type).title,split+11,top+10,0xffffd794);
         float roomTravel=net.minecraft.util.Mth.clamp((now-started-300)/(Parlor.TICKS*50f),0,1);
-        String guide = inspectMode==TRIAL ?
+        String guide = guideOpen?"示例可旋转 · 不消耗展开器":inspectMode==TRIAL ?
             parlor ? obstruction!=null?"橙框标出受阻位置":interior?"合成  /  制图  /  储物":
                 roomTravel<.36f?"01   伸出甲板":roomTravel<.63f?"02   升起花窗":roomTravel<1?"03   闭合天窗":"展开完成  ·  可掀顶查看内装" :
             balcony ? obstruction==null ? "外排九宫格 · 空手合成" : "橙框处需留出空间" :
@@ -272,11 +316,16 @@ final class Shipyard extends Screen {
             g.fill(start,bottom-37,start+Math.round((end-start)*roomTravel),bottom-36,Instruments.GOLD);
         }
         g.drawString(font,inside?"花厅  /  35 格甲板": "宽 × 长 × 高    "+(inspectMode==TRIAL && parlor ? extended : preview).size(),left+13,bottom-17,0xffe3faf6);
-        if(motors>0){
+        if(guideOpen){
+            String[] lines=TIPS[lesson];
+            for(int i=0;i<lines.length;i++)
+                g.drawString(font,lines[i],split+12,top+129+i*15,i==0?Instruments.GOLD:Instruments.FOAM,false);
+        }else if(motors>0){
             String cabin = !marked ? "开放式甲板" : !surveyed ? "已设定舱室边界"
                 : fault == null ? "舱室密封通过" : fault.cause();
             String[] lines=revision!=null ? new String[]{"相连主体  "+surface.size()+" 格",cabin,
                 "机组  "+revision.previousMotors()+" → "+motors, "保留物资与航线"} : new String[]{"主体 "+surface.size()+" 格  ·  机组 "+motors,cabin,"前方朝北 · 桨向南","装配后不可还原"};
+            if(rigs.plan.manual())lines[2]="机组 "+motors+"  /  手装 "+rigs.plan.mounts().size()+" 座";
             for(int i=0;i<lines.length;i++)g.drawString(font,Instruments.fit(font,lines[i],109),split+11,top+35+i*15,
                 i==1&&fault!=null?Instruments.ALERT:i<3?Instruments.FOAM:Instruments.GOLD);
             String subtitle=switch(inspectMode) {
@@ -287,7 +336,9 @@ final class Shipyard extends Screen {
                     (parlor ? obstruction==null?"7 × 5 格":"展开受阻":balcony ? obstruction==null?"3 × 2 格":"展开受阻":demo.length==0?"主体遮挡":"可伸出 "+demo.length+" 格");
                 default -> "完整主体  /  "+Math.round(zoom*100)+"%";
             };
-            g.drawString(font,Instruments.fit(font,subtitle,split-left-19),left+13,top+27,0xffa7cfce);
+            if(rigs.installation!=null)subtitle=rigs.installation.message();
+            g.drawString(font,Instruments.fit(font,subtitle,split-left-19),left+13,top+27,
+                rigs.installation==null?0xffa7cfce:Instruments.ALERT);
         } else {
             if(h>=252)g.drawString(font,switch(type){case 1 ->"浮航  /  潜航";case 2 ->"飞行  /  观景甲板";default ->"陆  /  海  /  空  /  潜";},split+12,top+188,0xffaaf2dc);
             g.drawString(font,fit==2?"未封舱 · 无法隔水":type==1?"从码头北缘下水":"面向北方预留净空",split+12,top+(h>=252?202:183),0xffb7c5c7);
@@ -300,7 +351,9 @@ final class Shipyard extends Screen {
         view.update(now);
         pose.translate((left+split)*.5, (viewTop()+bottom-36)*.5, 170);
         if (inspectMode==TRIAL && parlor)cut=inside ? cabin.low().getY()+3:extended.high().getY();
-        view.apply(pose, inside?cabin:inspectMode==TRIAL?extended:preview, cut,
+        boolean showRig=rigs.plan.manual()&&(guideOpen||motors>0&&(inspectMode==0||inspectMode==2));
+        var span=showRig?rigs.view(preview):preview;
+        view.apply(pose, inside?cabin:inspectMode==TRIAL?extended:span, showRig?span.high().getY():cut,
             inside?null:inspectMode==TRIAL?demo.root:faultOnDeck() ? fault.offset() : null,
             split-left, bottom-36-viewTop(), (float) zoom);
         var frame=inspectMode==TRIAL ? new org.joml.Matrix4f(pose.last().pose()) : null;
@@ -315,6 +368,7 @@ final class Shipyard extends Screen {
             FurnitureRenderer.display(entry.getValue(),0,pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
             pose.popPose();
         }
+        if(showRig)rigs.draw(g,cut,true);
         if (inspectMode==TRIAL) {
             if (parlor && obstruction==null)
                 ParlorRenderer.render(demo.root,demo.facing,inside?1:roomTravel,inside,

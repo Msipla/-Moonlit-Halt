@@ -89,6 +89,29 @@ final class ShiftDisplay {
                         i==2?Wayfarer.JET:Wayfarer.PANEL,0,i+.5f,j,1,1,1);
                 p.popPose();
             }
+        }else if(drive!=null&&drive.rig.manual()){
+            // The small binnacle shows one working example of each installed kind.
+            var shown=new java.util.LinkedHashMap<RigPlan.Kind,RigPlan.Mount>();
+            for(var m:drive.rig.mounts())shown.putIfAbsent(m.kind(),m);
+            var actual=RigMotion.sample(mode,change,t);
+            int i=0;
+            for(var kind:shown.keySet()){
+                p.pushPose();
+                p.mulPose(Axis.YP.rotationDegrees(19));
+                p.translate((i++-(shown.size()-1)*.5)*5.1,-.38,0);
+                float scale=kind==RigPlan.Kind.BELT?1.12f:.89f;
+                p.scale(scale,scale,scale);
+                p.translate(kind==RigPlan.Kind.FAN?-2.7:-2,kind==RigPlan.Kind.FAN?-1.02:0,-.5);
+                p.mulPose(Axis.YP.rotationDegrees(-21));
+                var root=net.minecraft.core.BlockPos.ZERO;
+                var face=net.minecraft.core.Direction.EAST;
+                var state=Loft.material(kind.code(face));
+                FurnitureRenderer.display(state,0,p,out,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
+                // Block rendering can switch buffer layers.
+                new RigRenderer(p,out,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,true)
+                    .draw(new RigPlan.Mount(root,kind,face),actual,0,0,0,0);
+                p.popPose();
+            }
         }else{
             var unit=new Outrigger(p,out,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,true);
             RotorRenderer.diagram(drive,unit,rig);

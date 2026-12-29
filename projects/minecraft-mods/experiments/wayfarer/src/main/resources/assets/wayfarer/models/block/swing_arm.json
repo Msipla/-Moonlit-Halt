@@ -1,4 +1,5 @@
 {
+  "parent": "minecraft:block/block",
   "textures": {
     "particle": "minecraft:block/dark_prismarine",
     "frame": "minecraft:block/polished_deepslate",
@@ -6,7 +7,7 @@
     "plate": "minecraft:block/oxidized_cut_copper",
     "bolt": "minecraft:block/iron_block",
     "light": "minecraft:block/sea_lantern",
-    "cap": "minecraft:block/smooth_quartz"
+    "cap": "minecraft:block/quartz_block_bottom"
   },
   "elements": [
     {"from":[0,0,0],"to":[16,16,16],"faces":{"up":{"texture":"#frame"},"down":{"texture":"#frame"},"north":{"texture":"#frame"},"south":{"texture":"#frame"},"east":{"texture":"#frame"},"west":{"texture":"#frame"}}},

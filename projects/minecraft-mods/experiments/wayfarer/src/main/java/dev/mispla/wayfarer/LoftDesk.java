@@ -24,6 +24,8 @@ final class LoftDesk extends Screen {
     private static final String[] GROUP={"木作","窗灯","石材","书房","起居","陈设"};
     SlidePlan saved;
     private SlideBench rail;
+    final RigPreview rigs;
+    private boolean mechanical(){return material>=Loft.RIG;}
     private final Shipyard yard;
     final Loft draft;
     private final long ticket;
@@ -33,7 +35,9 @@ final class LoftDesk extends Screen {
     private final Brass.Key[] tools=new Brass.Key[TOOLS.length];
     private Brass.Key undo,redo,mirror,commit,up,down;
     private final Map<BlockPos,BlockState> clip=new LinkedHashMap<>();
-    private BlockPos corner;
+    private BlockPos corner,moveFrom;
+    private Brass.Key move;
+    private boolean relocating;
     private int x,y,w,h,l,r,t,b,paletteX,paletteY,slot,tool,material=9,cut;
     private float panX,panY,zoom=1;
     private int drag=-1;
@@ -61,13 +65,17 @@ final class LoftDesk extends Screen {
         var s=samples[index];
         String hint=s.hasProperty(Interior.FRONT)?"  再点转向":"";
         if(s.hasProperty(Interior.LIGHT))hint+=hint.isEmpty()?"  再点调光":"  右键调光";
+        if(s.getBlock() instanceof RigSocket socket)
+            return hint+(socket.kind==RigPlan.Kind.FAN?"  ·  任意层向外展开":"  ·  龙骨层朝左或右");
         if(s.hasProperty(Furniture.FOLDED))hint+="  右键开合";
         return hint;
     }
     private void choose(int n,boolean secondary){
+        cancelMove();
         var s=samples[n];
         if(n==repeat||secondary){
-            if(secondary&&s.hasProperty(Furniture.FOLDED))s=s.cycle(Furniture.FOLDED);
+            if(s.getBlock() instanceof RigSocket)s=RigSocket.turn(s);
+            else if(secondary&&s.hasProperty(Furniture.FOLDED))s=s.cycle(Furniture.FOLDED);
             else if(s.hasProperty(Interior.LIGHT)&&(secondary||!s.hasProperty(Interior.FRONT)))
                 s=s.setValue(Interior.LIGHT,(s.getValue(Interior.LIGHT)+2)%3);
             else if(s.hasProperty(Interior.FRONT))s=s.setValue(Interior.FRONT,s.getValue(Interior.FRONT).getClockWise());
@@ -82,6 +90,9 @@ final class LoftDesk extends Screen {
         super(Component.literal("基地蓝图"));
         this.yard=yard;this.aboard=aboard;this.ticket=ticket;
         draft=new Loft(hull.blocks());
+        rigs=new RigPreview(aboard);
+        rigs.refresh(draft.model);
+        if(rigs.installation!=null)problem=rigs.installation.message();
         bounds=hull;cut=hull.high().getY();
         camera.turn(33,27,0);camera.update(500);
         bill=draft.bill();
@@ -109,9 +120,13 @@ final class LoftDesk extends Screen {
     void leaveRail(){rail=null;rebuild();}
     private void openRail(){
         if(!draft.changes().isEmpty()){warn("请先施工或撤销改动，再为实船设定滑轨");return;}
-        corner=null;rail=new SlideBench(this,ticket);rebuild();
+        cancelMove();corner=null;rail=new SlideBench(this,ticket);rebuild();
     }
-    private void select(int i){tool=i;corner=null;until=0;controls();}
+    private void cancelMove(){
+        relocating=false;moveFrom=null;
+        if(move!=null)move.selected=false;
+    }
+    private void select(int i){cancelMove();tool=i;corner=null;until=0;controls();}
     private void change(int delta){
         cut=Mth.clamp(cut+delta,bounds.low().getY(),bounds.high().getY());
         controls();
@@ -150,9 +165,31 @@ final class LoftDesk extends Screen {
         if(rail!=null){rail.init(x,y,w,h);controls();return;}
         int end=x+w-9;
         if(aboard)key(end-195,y+5,40,17,"滑轨",this::openRail).accent=GOLD;
+        var gear=key(end-(aboard?238:195),y+5,40,17,mechanical()?"建材":"机械",()->{
+            material=mechanical()?0:Loft.RIG;repeat=-1;
+            if(mechanical()||tool>1)select(1);
+            rebuildWidgets();
+        });
+        gear.accent=mechanical()?FOAM:GOLD;
+        if(!mechanical())cancelMove();
+        if(mechanical()){
+            move=key(r+2,(t+b)/2-3,29,16,"挪位",()->{
+                if(relocating)cancelMove();
+                else {select(1);relocating=true;move.selected=true;}
+            });
+            move.selected=relocating;
+            int a=paletteX+3*slot+2,step=(5*slot-2)/4;
+            for(var mode:Hull.Mode.values()){
+                var k=key(a+step*mode.ordinal(),paletteY+2,step-1,19,mode.title,()->{
+                    rigs.target(mode,draft.model);rebuildWidgets();
+                });
+                k.selected=rigs.form==mode;
+                k.accent=k.selected?GOLD:FOAM;
+            }
+        }
         undo=stamp(end-152,y+4,5,"撤销",()->history(false));
         redo=stamp(end-130,y+4,6,"重做",()->history(true));
-        mirror=stamp(end-108,y+4,7,"左右镜像",()->{mirrored=!mirrored;controls();});
+        mirror=stamp(end-108,y+4,7,"左右镜像",()->{cancelMove();mirrored=!mirrored;controls();});
         key(end-83,y+5,80,17,"检查与"+(aboard?"整备":"装配"),()->{
             if(draft.changes().isEmpty())minecraft.setScreen(yard);
             else warn("请先施工，或撤销改动再返回");
@@ -170,8 +207,8 @@ final class LoftDesk extends Screen {
                 });
                 if(page==material/8){tab.accent=GOLD;tab.selected=true;}
             }
-        }else key(x+10,paletteY+2,42,19,GROUP[material/8]+" ›",()->{
-            material=((material/8+1)%GROUP.length)*8;repeat=-1;rebuildWidgets();
+        }else key(x+10,paletteY+2,42,19,mechanical()?"木作":GROUP[material/8]+" ›",()->{
+            material=mechanical()?0:((material/8+1)%GROUP.length)*8;repeat=-1;rebuildWidgets();
         });
         key(end-43,paletteY+2,40,19,"清稿",()->{
             if(draft.changes().isEmpty())return;
@@ -182,9 +219,12 @@ final class LoftDesk extends Screen {
         commit=key(end-70,y+h-26,68,18,"核对用料",()->review(true));commit.accent=GOLD;controls();
     }
     private void warn(String msg){message=msg;until=Util.getMillis()+2700;}
-    private void history(boolean forward){draft.history(forward);refresh();}
+    private void history(boolean forward){cancelMove();draft.history(forward);refresh();}
     private void refresh(){
-        problem=draft.problem();bill=draft.bill();until=discardUntil=0;
+        rigs.refresh(draft.model);
+        problem=draft.problem();
+        if(problem==null&&rigs.installation!=null)problem=rigs.installation.message();
+        bill=draft.bill();until=discardUntil=0;
         int old=bounds.high().getY();
         var box=net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(BlockPos.ZERO,BlockPos.ZERO);
         draft.model.keySet().forEach(box::encapsulate);
@@ -194,6 +234,7 @@ final class LoftDesk extends Screen {
         controls();
     }
     private void stage(Map<BlockPos,BlockState> change){
+        cancelMove();
         String issue=draft.stage(change);
         if(issue!=null)warn(issue);else refresh();
     }
@@ -202,7 +243,7 @@ final class LoftDesk extends Screen {
         return frame==null||!inside(u,v)?null:BlockPick.find(frame,draft.model.keySet(),cut,u,v);
     }
     private int swatch(double u,double v){
-        if(u<paletteX||u>=paletteX+slot*8||v<paletteY||v>=paletteY+slot)return -1;
+        if(u<paletteX||u>=paletteX+slot*(mechanical()?3:8)||v<paletteY||v>=paletteY+slot)return -1;
         return material/8*8+(int)(u-paletteX)/slot;
     }
     private void copy(BlockPos at){
@@ -230,7 +271,23 @@ final class LoftDesk extends Screen {
         if(action==4){copy(at);return;}
         var target=action==0||action==5?at.relative(hit.side()):at;
         var edits=new LinkedHashMap<BlockPos,BlockState>();
-        if(action==5){
+        if(relocating){
+            var current=draft.model.get(at);
+            if(moveFrom==null){
+                if(!(current.getBlock() instanceof RigSocket)){warn("先点一座机械，再点要与它对调的方块");return;}
+                moveFrom=at;until=0;return;
+            }
+            if(moveFrom.equals(at)){cancelMove();return;}
+            var socket=draft.model.get(moveFrom);
+            if(Loft.code(current)<1){warn("请选能用蓝图拆换的材料");return;}
+            if(Integer.signum(moveFrom.getX())*Integer.signum(at.getX())<0){
+                var across=net.minecraft.world.level.block.Mirror.FRONT_BACK;
+                socket=socket.mirror(across);
+                if(current.getBlock() instanceof RigSocket)current=current.mirror(across);
+            }
+            edits.put(moveFrom,current);edits.put(at,socket);
+            cancelMove();
+        }else if(action==5){
             if(clip.isEmpty())return;
             clip.forEach((offset,state)->edits.put(target.offset(offset),state));
         }else edits.put(target,action==2?Loft.EMPTY:selectedState());
@@ -287,6 +344,7 @@ final class LoftDesk extends Screen {
         if(rail!=null){if(k==256){leaveRail();return true;}return super.keyPressed(k,sc,mod);}
         if(!review&&hasControlDown()&&(k==90||k==89)){history(k==89||hasShiftDown());return true;}
         if(k==256&&review){review(false);return true;}
+        if(k==256&&relocating){cancelMove();return true;}
         if(k==256&&corner!=null){corner=null;return true;}
         if(k==256&&!draft.changes().isEmpty()&&Util.getMillis()>discardUntil){
             discardUntil=Util.getMillis()+2600;
@@ -329,7 +387,10 @@ final class LoftDesk extends Screen {
         var pose=g.pose();pose.pushPose();
         pose.translate((l+r)*.5+panX,(t+b)*.5+panY,165);
         camera.update(Util.getMillis());
-        camera.apply(pose,rail==null?bounds:rail.view(),cut,null,r-l,b-t,zoom);
+        boolean show=rail!=null||mechanical()||review;
+        var view=rail==null?bounds:rail.view();
+        if(show)view=rigs.view(view);
+        camera.apply(pose,view,show&&cut==bounds.high().getY()?view.high().getY():cut,null,r-l,b-t,zoom);
         // Compress depth only. Very close zoom must not clip the bow or cover controls.
         var matrix=pose.last().pose();
         matrix.m02(matrix.m02()*.12f).m12(matrix.m12()*.12f).m22(matrix.m22()*.12f).m32(165+(matrix.m32()-165)*.12f);
@@ -345,8 +406,10 @@ final class LoftDesk extends Screen {
             FurnitureRenderer.display(e.getValue(),rail==null?0:rail.folded(pos),pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
             pose.popPose();
         }
+        if(show)rigs.draw(g,cut,rail!=null);
         g.flush();pose.popPose();
         pose.pushPose();pose.translate(0,0,384);
+        if(mechanical()&&rail==null)rigs.mark(g,frame,cut);
         for(var e:draft.changes().entrySet()){
             var pos=e.getKey();if(pos.getY()>cut)continue;
             var dot=frame.transformPosition(pos.getX()+.5f,pos.getY()+.7f,pos.getZ()+.5f,new Vector3f());
@@ -358,12 +421,14 @@ final class LoftDesk extends Screen {
             rail.overlay(g,frame,rail.picking()?pick(mx,my):null,cut);
             g.flush();pose.popPose();g.disableScissor();return;
         }
+        if(moveFrom!=null)DockView.mark(g,frame,moveFrom,GOLD);
         if(corner!=null)DockView.mark(g,frame,corner,GOLD);
         var hit=review?null:pick(mx,my);
         if(hit!=null){
             var at=hit.at();
             var side=hit.side();
             trace(g,hit);
+            if(mechanical())rigs.outline(g,frame,at);
             String name=draft.model.get(at).getBlock().getName().getString();
             hover=switch(tool){
                 case 0 -> "添建  "+swatchName(material)+"  ·  "+at.relative(side).toShortString();
@@ -406,6 +471,9 @@ final class LoftDesk extends Screen {
         String note=quote==null?"创造模式  ·  不消耗材料":quote.fault()!=null?quote.fault():"背包材料齐全  ·  余料放回背包";
         text(g,note,a+11,z+sh-43,sw-22,quote!=null&&quote.fault()!=null?ALERT:FOAM);
     }
+    private boolean overMode(int mx,int my){
+        return mx>paletteX+3*slot&&mx<paletteX+8*slot&&my>paletteY&&my<paletteY+22;
+    }
     public void render(GuiGraphics g,int mx,int my,float dt) {
         hover=null;
         g.fill(0,0,width,height,0xb0081116);
@@ -418,7 +486,7 @@ final class LoftDesk extends Screen {
             super.render(g,mx,my,dt);return;
         }
         text(g,"建造台",x+30,y+10,40,IVORY);
-        text(g,(aboard?"停驻":"工坊")+"  /  "+draft.model.size()+" 格",x+71,y+10,w-(aboard?278:234),GOLD);
+        text(g,(aboard?"停驻":"工坊")+"  /  "+draft.model.size()+" 格",x+71,y+10,w-(aboard?323:280),GOLD);
         scene(g,mx,my);
         if(!review){
             int amount=draft.changes().size();
@@ -427,6 +495,20 @@ final class LoftDesk extends Screen {
                 g.drawString(font,"已改 "+amount+" 格",l+6,b-14,GOLD,true);
                 g.pose().popPose();
             }
+            if(mechanical()){
+                g.pose().pushPose();g.pose().translate(0,0,390);
+                var issue=rigs.fault==null?rigs.passage:rigs.fault;
+                boolean clash=issue!=null;
+                String line=clash?issue.message():rigs.plan.manual()?
+                    "手装 "+rigs.plan.mounts().size()+" / 12  ·  "+rigs.form.title+"预演  ·  青框为支点":
+                    "自动配装  ·  装上首座后手动接管，拆完恢复自动";
+                g.fill(l+2,t+5,r-2,t+21,0xd509181b);
+                text(g,line,l+6,t+9,r-l-12,clash?ALERT:FOAM);
+                g.pose().popPose();
+                if(!clash&&overMode(mx,my))hover="点击试变形  ·  仅检查本船，驾驶前复查周围空间";
+            }
+            if(relocating)hover=moveFrom==null?"挪位  ·  先点机座，再点交换位置，Esc 取消":
+                "已选 "+moveFrom.toShortString()+"  ·  点另一格对调  ·  跨舷自动换向";
             if(up.isMouseOver(mx,my)||down.isMouseOver(mx,my))hover="逐层查看  ·  Shift + 滚轮";
         }
         text(g,"层",r+11,t+20,15,MUTED);
@@ -435,6 +517,7 @@ final class LoftDesk extends Screen {
             for(int i=0;i<tools.length;i++){
                 if(tools[i].isMouseOver(mx,my))hover=TOOLS[i]+(i==4?"  ·  依次点两个对角，第一点为粘贴锚点":"");
             }
+            if(mechanical()&&move.isMouseOver(mx,my))hover="机座挪位  ·  与另一块材料对调，支持撤销";
             if(inside(mx,my)&&hover==null&&corner==null&&problem==null&&tool<2)
                 hover="右拖旋转  ·  滚轮缩放  ·  Shift 拖动平移";
             if(mirror.isMouseOver(mx,my))hover="沿龙骨左右镜像  ·  同时修改两舷";
@@ -442,11 +525,15 @@ final class LoftDesk extends Screen {
             if(redo.isMouseOver(mx,my))hover="重做  Ctrl + Y";
         }
         int over=swatch(mx,my);
-        for(int j=0;j<8;j++){
+        for(int j=0;j<(mechanical()?3:8);j++){
             int i=material/8*8+j,a=paletteX+slot*j;
             g.fill(a,paletteY,a+slot-2,paletteY+slot-2,0xff102023);
             Brass.border(g,a,paletteY,slot-2,slot-2,material==i?GOLD:i==over?FOAM:EDGE);
             g.renderItem(swatches[i],a+(slot-18)/2,paletteY+(slot-18)/2);
+            if(mechanical()){
+                int color=i==Loft.RIG?GOLD:i==Loft.RIG+1?FOAM:IVORY;
+                g.fill(a+3,paletteY+slot-5,a+slot-5,paletteY+slot-4,color);
+            }
             if(i==over)hover=swatchName(i)+gestures(i);
         }
         String hint=hover!=null?hover:corner!=null?"点另一角复制  ·  Esc 取消":problem!=null?problem:

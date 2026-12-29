@@ -41,6 +41,10 @@ final class SlideBench {
     }
     private void update(){
         survey=plan==null?null:plan.survey(desk.draft.model,false);
+        if(ready()){
+            String clash=desk.rigs.conflict(plan);
+            if(clash!=null)survey=SlidePlan.Survey.fail(clash,null);
+        }
         play=0;progress=stop=0;dragging=false;
         frame=desk.bounds;
         if(ready()){
