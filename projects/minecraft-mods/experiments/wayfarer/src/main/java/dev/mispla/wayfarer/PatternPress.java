@@ -266,8 +266,15 @@ final class PatternPress extends BaseEntityBlock {
         float fork(double now){return (1-remaining(now))*SlidePlan.ease((11-lift.elapsed(now))/4);}
         Direction source(){return source;}
         float progress(int slot,double now){return slot==incoming?Math.min(1,(float)supply.elapsed(now)/10):1;}
+        // Only a slide can use the top port through Linkage. A hopper fills the
+        // container directly and never opens a tray or invents a second payload.
+        float aperture(double partial){
+            if(source!=Direction.UP||incoming<0||incoming>=9||stock.get(incoming).isEmpty())return 0;
+            float q=progress(incoming,partial);
+            return .211f*SlidePlan.ease(q/.18f)*SlidePlan.ease((.78f-q)/.26f);
+        }
         void delivered(int slot,Direction side,ItemStack stack){
-            if(level!=null&&side.getAxis().isHorizontal()&&wheel(side)!=null){
+            if(level!=null&&(side==Direction.UP||side.getAxis().isHorizontal()&&wheel(side)!=null)){
                 incoming=slot;source=side;arrival=level.getGameTime();
             }
             setItem(slot,stack);
@@ -280,7 +287,7 @@ final class PatternPress extends BaseEntityBlock {
         }
         @Override public int[] getSlotsForFace(Direction dir){return dir==Direction.DOWN?OUTPUT:INPUT;}
         @Override public boolean canPlaceItemThroughFace(int i,ItemStack item,Direction side){
-            return side!=Direction.DOWN&&canPlaceItem(i,item);
+            return side!=Direction.DOWN&&(arrival<0||level.getGameTime()-arrival>=10)&&canPlaceItem(i,item);
         }
         @Override public boolean canPlaceItem(int i,ItemStack item){
             return taught()&&!parked&&stowed()&&output()<0&&i>=0&&i<9&&stock.get(i).isEmpty()

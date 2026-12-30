@@ -49,6 +49,25 @@ final class PatternPressTest {
             check(Math.abs(clamp.closed(666.75)-SlidePlan.ease((16-i-.75)/13))<1e-5,"release after strike");
             clamp.animate();
         }
+        var receiver=bed();
+        receiver.setItem(2,new ItemStack(Items.OAK_PLANKS));
+        var drop=receiver.getUpdateTag();
+        drop.putLong("Arrival",882);drop.putLong("Time",882);
+        drop.putInt("From",Direction.UP.get3DDataValue());drop.putInt("Slot",2);
+        receiver.load(drop);
+        for(int i=0;i<=10;i++){
+            if(i==4)receiver.load(drop);
+            float gap=receiver.aperture(.1);
+            check(gap>=0&&gap<=.212&&receiver.countItem(Items.OAK_PLANKS)==1,"single plank");
+            if(i>=2&&i<=5)check(gap>.20f,"clear of the tray");
+            if(i>=8)check(gap==0,"tray closed");
+            check(receiver.progress(1,9.1)==1,"wrong pocket");
+            receiver.animate();
+        }
+        var afterDrop=receiver.saveWithoutMetadata();
+        check(!afterDrop.contains("Arrival")&&!afterDrop.contains("Slot"),"no ghost drop after reload");
+        receiver.load(afterDrop);
+        check(receiver.progress(2,4)==1&&receiver.aperture(4)==0,"settled after save");
         var original=bed();
         var journal=new ItemStack(Items.WRITTEN_BOOK).setHoverName(Component.literal("Instructions"));
         var pages=new ListTag();pages.add(StringTag.valueOf("unshared"));

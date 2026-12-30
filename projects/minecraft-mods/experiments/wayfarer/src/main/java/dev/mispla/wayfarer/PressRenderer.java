@@ -3,6 +3,7 @@ package dev.mispla.wayfarer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.Direction;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.world.item.*;
@@ -70,7 +71,7 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
             m.popPose();
             mesh.box(m.last(),DARK_PRISMARINE,light,0,.277f+dy,.04f+dz,.235f,.038f,.16f);
         }
-        if(out>=0)draw(bed.getItem(out),m,buf,light,overlay,0,.41f,.04f,.42f*(1-t),false);
+        if(out>=0)draw(bed.getItem(out),m,buf,light,overlay,0,.41f,.04f,.42f*(1-t),19,0);
         else for(int i=0;i<9;i++){
             var s=bed.getItem(i);
             boolean sample=s.isEmpty();
@@ -79,27 +80,41 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
             if(s.isEmpty())continue;
             float x=(i%3-1)*.283f,y=.306f,z=.03f+(i/3-1)*.283f;
             float q=sample?1:bed.progress(i,now);
+            float size=sample?.135f:.247f+.055f*(1-q),yaw=0,pitch=-90;
             if(q<1){
                 var front=bed.getBlockState().getValue(PatternPress.FRONT);
-                boolean rear=bed.source()==front.getOpposite();
-                float side=rear?0:bed.source()==front.getCounterClockWise()?1:-1;
-                // Lift first, pass over the rim, then lower into the actual empty cell.
-                float from=1-SlidePlan.ease(rear?(q-.21f)/.55f:q/.84f);
-                x+=(.551f*side-x)*from;
-                z+=((rear?-.551f:0)-z)*from;
-                float lift=rear?.586f:.088f;
-                y+=.27f+lift*SlidePlan.ease(q/.32f)-(.27f+lift)*SlidePlan.ease((q-.66f)/.34f);
-                float end=SlidePlan.ease((1-q)/.24f);
-                float hub=rear?(x>0?.446f:-.446f):side*.446f;
+                boolean drop=bed.source()==Direction.UP,rear=bed.source()==front.getOpposite();
+                float side=bed.source()==front.getCounterClockWise()?1:-1;
+                if(drop){
+                    // The same stack falls through the slot, lands on the spoon,
+                    // then slides over the grid. No projected sample during flight.
+                    var above=bed.getLevel().getBlockState(bed.getBlockPos().above());
+                    float axis=above.is(Shuttle.STROKE)?above.getValue(Shuttle.FACE).toYRot():front.toYRot();
+                    yaw=net.minecraft.util.Mth.wrapDegrees(24+front.toYRot()-axis)*(1-SlidePlan.ease(q/.35f));
+                    pitch*=SlidePlan.ease((q-.12f)/.34f);
+                    size=.51f-.263f*SlidePlan.ease(q/.22f);
+                    float move=SlidePlan.ease((q-.57f)/.32f);
+                    x*=move;z*=move;
+                    y+=1.469f-1.155f*SlidePlan.ease((q-.15f)/.45f)-.314f*SlidePlan.ease((q-.79f)/.21f);
+                }else{
+                    // Lift first, pass over the rim, then lower into the actual empty cell.
+                    float from=1-SlidePlan.ease(rear?(q-.21f)/.55f:q/.84f);
+                    x+=((rear?0:.551f*side)-x)*from;
+                    z+=((rear?-.551f:0)-z)*from;
+                    float lift=rear?.586f:.088f;
+                    y+=.27f+lift*SlidePlan.ease(q/.32f)-(.27f+lift)*SlidePlan.ease((q-.66f)/.34f);
+                }
+                float end=SlidePlan.ease((1-q)/.24f)*(drop?SlidePlan.ease(q/.33f):1);
+                float hub=rear||drop?(i%3==2?.446f:-.446f):side*.446f;
                 float arm=hub+(x-hub)*end;
                 float shelf=z*end-.35f*(1-end);
-                float height=.265f+(y-.306f)*end;
+                float height=.265f+((drop?Math.min(y,.62f):y)-.306f)*end;
                 mesh.box(m.last(),IRON_BLOCK,light,hub,(height+.265f)*.5f,-.35f,.034f,height-.24f,.034f);
                 mesh.box(m.last(),CUT_COPPER,light,hub,height,(shelf-.35f)*.5f,.042f,.037f,Math.abs(shelf+.35f)+.034f);
                 mesh.box(m.last(),IRON_BLOCK,light,(hub+arm)*.5f,height,shelf,Math.abs(hub-arm)+.036f,.021f,.031f);
                 mesh.box(m.last(),DARK_PRISMARINE,light,arm,height,shelf,.19f*end,.024f,.126f*end);
             }
-            draw(s,m,buf,light,overlay,x,y,z,(sample?.135f:.247f+.055f*(1-q))*(1-t),true);
+            draw(s,m,buf,light,overlay,x,y,z,size*(1-t),yaw,pitch);
         }
         m.popPose();
     }
@@ -119,12 +134,12 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
         return true;
     }
     private static void draw(ItemStack item,PoseStack m,MultiBufferSource buf,int light,int overlay,
-                             float x,float y,float z,float scale,boolean flat){
+                             float x,float y,float z,float scale,float yaw,float pitch){
         if(scale<.01f)return;
         m.pushPose();
         m.translate(x,y,z);
-        if(flat)m.mulPose(Axis.XP.rotationDegrees(-90));
-        else m.mulPose(Axis.YP.rotationDegrees(19));
+        if(yaw!=0)m.mulPose(Axis.YP.rotationDegrees(yaw));
+        if(pitch!=0)m.mulPose(Axis.XP.rotationDegrees(pitch));
         m.scale(scale,scale,scale);
         var mc=Minecraft.getInstance();
         mc.getItemRenderer().renderStatic(item,ItemDisplayContext.FIXED,light,overlay,m,buf,mc.level,0);

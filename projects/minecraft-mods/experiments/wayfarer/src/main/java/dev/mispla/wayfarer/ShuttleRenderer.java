@@ -113,8 +113,22 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
                 mesh.box(ink,CUT_COPPER,light,0,.005f,0,.91f,.14f,.85f);
                 mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,0,.074f,0,.82f,.021f,.766f);
             }else{
-                mesh.box(ink,DARK_PRISMARINE,light,0,-.017f,0,.91f,.1f,.85f);
-                mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,0,.049f,0,.827f,.054f,.765f);
+                float gap=0;
+                if(u.empty()&&travel>u.reach()-.7f){
+                    var below=u.getBlockPos().relative(d,u.reach()).below();
+                    var w=u.getLevel();
+                    if(w.hasChunkAt(below)&&w.getBlockEntity(below) instanceof PatternPress.Bed bed)
+                        gap=bed.aperture(partial);
+                }
+                if(gap==0){
+                    mesh.box(ink,DARK_PRISMARINE,light,0,-.017f,0,.91f,.1f,.85f);
+                    mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,0,.049f,0,.827f,.054f,.765f);
+                }else for(int side:new int[]{-1,1}){
+                    // Two leaves telescope into the rim. The two rails stay put.
+                    mesh.box(ink,DARK_PRISMARINE,light,side*(.455f+gap)*.5f,-.017f,0,.455f-gap,.1f,.85f);
+                    mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,side*(.413f+gap)*.5f,.049f,0,.413f-gap,.054f,.765f);
+                    mesh.box(ink,IRON_BLOCK,light,side*(gap+.012f),.055f,0,.024f,.062f,.756f);
+                }
             }
             if(near)for(int side:new int[]{-1,1}){
                 mesh.box(ink,CUT_COPPER,light,side*.424f,.075f,0,.063f,.12f,.873f);
