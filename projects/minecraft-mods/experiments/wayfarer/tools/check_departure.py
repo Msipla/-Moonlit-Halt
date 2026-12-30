@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 import subprocess
 
@@ -138,6 +139,49 @@ def redeploy():
             "final collection", r)
 
 
+def interrupted():
+    # Keep the earlier failed observation in the corpus. Its owner flag combined
+    # two predicates, so it does not show whether support or ownership was lost.
+    rows = samples("interrupted.csv", 1)
+    require(quay.changes(rows, "owner") == ["true", "false"]
+            and rows[-2]["owner"] == "true" and int(rows[-1]["world_tick"]) == 3523,
+            "missing or changed final failed sample")
+    require(all(r["dinner"] == "true" and totals(r, "bread", "wheat", "books") == (1, 12, 1)
+                for r in rows), "lost supplies during interruption")
+    print("earlier run interrupted at", rows[-1]["world_tick"])
+
+
+def return_trip():
+    rows = samples("return.csv", 1)
+    pos = samples("position.csv", 1)
+    require(len(rows) == len(pos), "missing position log")
+    for a, b in zip(rows, pos):
+        require(a["world_tick"] == b["world_tick"] and a["ground"] == b["ground"]
+                and a["feet_y"] == b["feet_y"], "detached player sample", b)
+        require(b["removed"] == "false" and float(b["health"]) == 20
+                and all(b[k] == "true" for k in ("aboard", "same_core", "aboard_is_current",
+                         "owner_at_start_core", "contains", "owner_at_current")), "on-deck recognition", b)
+    old = samples("flight.csv", 1)[-1]
+    require(int(rows[0]["world_tick"]) > int(old["world_tick"]), "same session")
+    require(abs(float(rows[0]["keel_y"]) - float(old["keel_y"])) < .02, "altitude changed on reload")
+    require(quay.changes(rows, "moving") == ["false", "true", "false"]
+            and quay.changes(rows, "phase") == ["11", "12", "13", "14"], "expected manual restart")
+    rest = next(i for i, q in enumerate(rows) if q["moving"] == "true")
+    x, z = float(rows[0]["keel_x"]), float(rows[0]["keel_z"])
+    for i, r in enumerate(rows):
+        require(r["dinner"] == r["owner"] == "true" and totals(r, "bread", "wheat", "books") == (1, 12, 1),
+                "ship or supplies lost on return", r)
+        require(float(r["gangway"]) == 0 and r["signal"] == "0", "false berth", r)
+        distance = math.hypot(float(r["keel_x"]) - x, float(r["keel_z"]) - z)
+        require(abs(distance - float(r["travel"])) < 1e-6, "travel", r)
+        if i < rest:
+            require(distance < 1e-5, "drift before departure", r)
+    require(rest >= 50 and rows[rest]["phase"] == "12" and float(rows[rest]["speed"]) == 0
+            and distance > 1, "did not resume from rest")
+    require(len({(q["keel_x"], q["keel_y"], q["keel_z"]) for q in rows[-30:]}) == 1, "brake drift")
+    print("return from save", rest, "stationary ticks before wake, second trip", round(distance, 5))
+
+
 def timeline(movie):
     with (ROOT / "reel.csv").open(newline="", encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream))
@@ -170,6 +214,8 @@ if __name__ == "__main__":
     redeploy()
     flight("first-")
     flight("")
-    for name in ("mooring", "steps"):
+    interrupted()
+    return_trip()
+    for name in ("mooring", "steps", "interrupted-play", "wake"):
         quay.clip(name)
     timeline(args.film)
