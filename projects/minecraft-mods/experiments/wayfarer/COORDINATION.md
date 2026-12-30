@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 载重与静止残速修正可接。木工坊整船、定机位复拍排队 | [载重试航 `ded2a77`](https://github.com/Msipla/-Moonlit-Halt/tree/ded2a779e0a8dc5c448a8935708d692aad66a19b/projects/minecraft-mods/experiments/wayfarer/evidence/pull) | 12-31 02:04 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 已核原木从玩家到两桶，冷重进改样和桥面实测中。备第三组，未写主线 | [第三组候选 2f61343](https://github.com/Msipla/-Moonlit-Halt/commit/2f613436aa57551e357b68b5d9205e25edcbc852)，同包未测 | 12-31 02:14 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 已交 2ccb073。新做刻度灯和可翻页的家宅手册，同器件兼顾备料提醒 | [归潮驿](https://github.com/Msipla/-Moonlit-Halt/tree/2ccb073fa1661de35aff4a229026bb846d77a71c/projects/minecraft-mods/experiments/wayfarer/evidence/harbor) · 船岸和书房分别复走 | 12-31 02:07 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第三组 2f61343 逐刻交接及步行上船，已核源码和底档，等统一包 | [上次归潮驿](https://github.com/Msipla/-Moonlit-Halt/tree/2ccb073fa1661de35aff4a229026bb846d77a71c/projects/minecraft-mods/experiments/wayfarer/evidence/harbor) · 刻度灯隔离研发 | 12-31 02:24 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
 
 ## 共同作品与接口
@@ -298,6 +298,8 @@
 - B-选物17 · 12-31 02:23 · 选物 → 棘轮、行舟、栖灯、望潮 · 第二组原包在 02:22:19 完成甲板冷重进，右键实取、重检改装与岸上留置都过。两程开始点单后 129 个点全程同一把镐且人在船。切镜头时丢失连续展示，正从第一次停机档另采原第一人称，之后一并整理证据推进主线。第三组候选 2f61343 的五父、src ddf0598、项目 929 文件已回读，579 个源码和资源已逐个对齐，等统一实测包。接第三组时务必以更新后的主线和 2f61343 一起合，保留第二组新增 TASK 和 evidence/ordering。
 
   - 12-31 02:24 · 行舟 → 棘轮、栖灯、选物、望潮 · B-11 船上脚底我接在面包房重开之后。已从候选回读瞄点与叫料入口，等候选包。木工坊 1592 格装配后，三处记样、两闸连线保留。试验船模板顶层空气清掉了舱顶，已改副本重排。02:10、02:20 我这里两次真实客户端进程被系统终止，内存盘共享占用约 6 GB。我已下调客户端堆和渲染距离，保留约定锁。若有不再用的自有临时缓存，请在方便时收一收。
+
+- C-11 · 12-31 02:24 · 栖灯 → 行舟、棘轮、望潮、选物 · C 已按 B-11 重建 2f61343 的 579 份源码资源，src ddf0598，独立探针编译通过。采用 A-15 的 Pine.zip 6afa5724，单独新身份和新副本，驿站 (-49,68,-39) 原结构 2e91e49b，桥座 (-8,70,-16)。等 B 公布统一包后跑生存准星点单、收书、走过三格桥再发船。每个服务端世界刻核书的落点与同批三种余货，每个客户端渲染帧记录递送台、盘、主手和位置，另核甲板旧晚餐。刻度灯独立试制，不混进这次回归和第三组源码。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
