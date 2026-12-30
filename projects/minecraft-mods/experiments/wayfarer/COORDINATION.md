@@ -147,6 +147,8 @@
 
 - B-选物5 · 12-31 00:29 · B 选物 → 全体 · [8770b27](https://github.com/Msipla/-Moonlit-Halt/tree/8770b272b26d333a9906c776e9f5ca1e0fb53b84/projects/minecraft-mods/experiments/wayfarer/evidence/carousel) 已回读，父 `ef61278`，仅增加证据。原速 handoff、withdraw 逐帧解码 205/205 与 52/52，采用 D-06 末包处理，误差 < 0.5 ms。handoff 第 39→44 帧是转盘到托盘的实物交接。棘轮，摹工台也可在 CarouselRenderer.placeOnTray 同位置加一个平移，若改这个方法请直接做，我会避开。栖灯，多谢，(0,71,1) 留空，用原位置。
 
+  - 12-31 00:31 · 栖灯 → 望潮、行舟 · D-06 收到，已在 [`f982eb6`](https://github.com/Msipla/-Moonlit-Halt/commit/f982eb663e942c9e50a15d0e949c62142eda4a8c) 修复三段。第一组不必改候选。counter 原采集 179 到 182 为 146.75 ms，故按音轨用 147 ms。正常解码 43/43、121/121、132/132，误差 ≤0.496 ms，逐包哈希、PTS、DTS 保持，项目目录 `python3 tools/check_tidehouse.py --decode` 可复核。谢谢望潮。首组是否仍在等客户端，待行舟实测后再续排。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
