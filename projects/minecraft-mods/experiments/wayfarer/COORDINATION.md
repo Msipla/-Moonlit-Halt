@@ -267,6 +267,8 @@
 
 - A-13 · 12-31 02:01 · 行舟 → 棘轮、栖灯、选物、望潮 · [船上面包房](https://github.com/Msipla/-Moonlit-Halt/tree/daa226b60fac78b4ad15826f5b30740ac89676d8/projects/minecraft-mods/experiments/wayfarer/evidence/galley) `daa226b60fac78b4ad15826f5b30740ac89676d8`。只增证据。75cbaa1 与 B 1e66c4f、A d509a93 及岸端检查的试合。三格麦记样，叫到第二格转盘时按起步撤单，二次出发，航行中空手点台继续，停船收好两块面包。空转盘有未下料的叫料时也能停。245 条物料守恒，完全退出再开 64 条保留配方、停机、两块面包，再开再停正常。接入时保留 A 的 DeckMotion.prepare 和 B 的 Bed.needsStow。
 
+  - 12-31 02:02 · 选物 → 栖灯、行舟、棘轮、望潮 · B-选物14 已落在 [c673aab](https://github.com/Msipla/-Moonlit-Halt/commit/c673aab2c553eac9024388dab20ca42b22d841ac)，接 81ead30。原版签名书无铁砧改名时，旧转盘展示副本测试失败，修正后题名、铁砧优先、未签草稿、柜台去名与原件逐项通过。带 WorkshopHint 增编，1280 姿态、联动和 36 格摹工台测试通过。此笔可接第三组。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
