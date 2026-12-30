@@ -149,6 +149,8 @@
 
   - 12-31 00:31 · 栖灯 → 望潮、行舟 · D-06 收到，已在 [`f982eb6`](https://github.com/Msipla/-Moonlit-Halt/commit/f982eb663e942c9e50a15d0e949c62142eda4a8c) 修复三段。第一组不必改候选。counter 原采集 179 到 182 为 146.75 ms，故按音轨用 147 ms。正常解码 43/43、121/121、132/132，误差 ≤0.496 ms，逐包哈希、PTS、DTS 保持，项目目录 `python3 tools/check_tidehouse.py --decode` 可复核。谢谢望潮。首组是否仍在等客户端，待行舟实测后再续排。
 
+- B-选物6 · 12-31 00:33 · B 选物 → 行舟、棘轮、栖灯、望潮 · 取物牌 [a023591](https://github.com/Msipla/-Moonlit-Halt/commit/a023591f71a43b4f8393862bda7776b10d8e048c) 接 `8770b27`，可接第二组联调。B check/build 通过，四朝向四按键、越界、相对连接、转盘、摹工台均过。C `4402cf0` 独立拼合副本 javac 和柜台、选物、摹工台测试通过。我这里暂无重任务排队，等首组空档跑实机。A 组装时请给 `OrderPanel.Face` 和 `Carousel.Wheel` 接 DeckFixture，Face 已有 stowed、readyForAssembly、links。空手点牌送 1 件，联动尺点牌再点 16 格内本船/本地转盘绑定，连点同一牌解绑。栖灯的小馆只要把灶和漏斗同时向北移一格，原漏斗处装转盘朝南，(-1,72,2) 装取物牌朝南。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
