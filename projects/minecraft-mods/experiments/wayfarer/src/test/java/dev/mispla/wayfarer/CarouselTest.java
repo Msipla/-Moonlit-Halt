@@ -30,7 +30,13 @@ final class CarouselTest {
         };
         for(int i=0;i<4;i++){
             var point=center.relative(right,(i%2==0?-.21875:.21875)).add(0,i<2?.21875:-.21875,0);
-            require(panel.key(new BlockHitResult(point,face,origin,false))==i,"panel aim "+face+" "+i);
+            var local=new BlockHitResult(point,face,origin,false);
+            var display=new BlockHitResult(point.add(28669954,-54,-12290046),face,origin,false);
+            require(panel.key(local)==i,"panel aim "+face+" "+i);
+            require(panel.key(display)==-1&&panel.key(Instruments.blockContact(display,local))==i,"ship-local key");
+            require(Instruments.blockContact(local,null)==local,"shore key");
+            require(Instruments.blockContact(display,local.withPosition(origin.above()))==display,"other block");
+            require(Instruments.blockContact(display,BlockHitResult.miss(point,face,origin))==display,"stale target");
             require(panel.key(new BlockHitResult(point,face.getOpposite(),origin,false))==-1,"back of panel");
             require(panel.key(new BlockHitResult(point,face,origin.above(),false))==-1,"other block");
         }
@@ -38,6 +44,13 @@ final class CarouselTest {
         require(panel.key(new BlockHitResult(center.relative(right,.49).add(0,.27,0),face,origin,false))==-1,"panel edge");
         require(panel.readyForAssembly()&&panel.links().isEmpty(),"unwired");
         var n=panel.saveWithoutMetadata();
+        require(panel.bearing()==null,"unwired heading");
+        for(int sign:new int[]{-1,1}){
+            var offset=BlockPos.ZERO.relative(right,sign*3).above(sign*2).relative(face,-sign*4);
+            n.putLong("Source",offset.asLong());
+            panel.load(n);
+            require(panel.bearing().equals(new BlockPos(sign*3,sign*2,sign*4)),"relative bearing "+face+" "+sign);
+        }
         n.putLong("Source",BlockPos.ZERO.relative(face,16).asLong());
         panel.load(n);
         require(!panel.readyForAssembly()&&panel.links().equals(java.util.List.of(origin.relative(face,16))),"unloaded source");
@@ -48,6 +61,133 @@ final class CarouselTest {
         relocated.load(n);
         require(relocated.links().isEmpty()&&relocated.getUpdateTag().isEmpty(),"out of range");
     }
+    private static void blockedOutlet(Direction face){
+        var port=BlockPos.ZERO.relative(face);
+        require(PocketHint.outletHint(face,null).equals("no_bin"),"no receiver");
+        require(PocketHint.outletHint(face,wheel(face)).equals("check_bin"),"do not guess free slots");
+        for(var heading:Direction.values())
+            require(PocketHint.trayHint(face,heading,false,true).equals(heading==face?"check_bin":"reverse"),"tray alignment "+heading);
+        require(PocketHint.trayHint(face,face,true,true).equals("resume_tray"),"parked tray");
+        require(PocketHint.trayHint(face,face,false,false).equals("previous"),"tray returning");
+        var bed=new PatternPress.Bed(port,Blocks.FURNACE.defaultBlockState().setValue(PatternPress.FRONT,face));
+        require(PocketHint.outletHint(face,bed).equals("teach"),"untaught bed");
+    }
+    private static void pressOrders(Direction face) {
+        var wheel=wheel(face);
+        var pos=wheel.getBlockPos().relative(face);
+        var state=Blocks.FURNACE.defaultBlockState().setValue(PatternPress.FRONT,face);
+        var bed=new PatternPress.Bed(pos,state);
+        wheel.setItem(0,new ItemStack(Items.SUGAR,3));
+        wheel.setItem(2,new ItemStack(Items.WHEAT));
+        wheel.setItem(3,new ItemStack(Items.EGG,2));
+        require(wheel.clip(2)&&wheel.selectFor(bed)==-1,"never feed an untaught bed");
+        var pattern=new net.minecraft.nbt.ListTag();
+        for(var item:java.util.List.of("wheat","egg","sugar","air","air","air","air","air","air"))
+            pattern.add(net.minecraft.nbt.StringTag.valueOf("minecraft:"+item));
+        var data=bed.saveWithoutMetadata();
+        data.putString("Recipe","test:pastry");
+        data.put("Pattern",pattern);
+        bed.load(data);
+        require(wheel.selectFor(bed)==-1,"a remembered recipe is not permission to order");
+        data.putBoolean("Call",true);
+        bed.load(data);
+        require(wheel.selectFor(bed)==3,"first usable ingredient skips the sample");
+        require(Linkage.deposit(wheel,new ItemStack(Items.WHEAT),Direction.UP)&&wheel.selectFor(bed)==2,
+                "judge in pattern order, not carousel order");
+        for(var front:Direction.Plane.HORIZONTAL){
+            var side=new PatternPress.Bed(pos,state.setValue(PatternPress.FRONT,front));
+            side.load(data);
+            require(wheel.selectFor(side)==(front==face.getOpposite()?-1:2),"no intake at output "+front);
+        }
+        require(Linkage.deposit(bed,new ItemStack(Items.WHEAT),Direction.UP)&&wheel.selectFor(bed)==3,"someone else supplied wheat");
+        require(Linkage.deposit(bed,new ItemStack(Items.EGG),Direction.UP)&&wheel.selectFor(bed)==0,"sugar last");
+        require(Linkage.deposit(bed,new ItemStack(Items.SUGAR),Direction.UP)&&wheel.selectFor(bed)==-1,"no empty target");
+        data.putBoolean("Parked",true);bed.load(data);
+        require(wheel.selectFor(bed)==-1&&PocketHint.outletHint(face,bed).equals("resume_press"),"parked press");
+        data.putBoolean("Parked",false);bed.load(data);
+        bed.setItem(9,new ItemStack(Items.BREAD));
+        require(PocketHint.outletHint(face,bed).equals("take"),"await collection");
+        bed.load(data);
+        require(PocketHint.outletHint(face,bed).equals("check_bin"),"avoid guesses about missing stock");
+        var order=wheel.saveWithoutMetadata();
+        order.putInt("Selection",2);order.putBoolean("ForPress",true);order.putInt("Ticks",6);
+        wheel.load(order);
+        require(wheel.selectFor(bed)==-1&&wheel.saveWithoutMetadata().getBoolean("ForPress")
+                &&wheel.available(2)==1,"only one pending feed across restart");
+        require(!wheel.withdraw(2),"panel cannot cancel automatic supply");
+        order.putInt("Selection",-1);wheel.load(order);
+        require(!wheel.saveWithoutMetadata().getBoolean("ForPress"),"idle clears obsolete order");
+        require(!wheel.withdraw(2)&&!wheel.withdraw(-1)&&wheel.stowed(),"never reorder on a late cancellation");
+        order.putInt("Selection",2);order.putBoolean("ForPress",false);
+        order.putInt("Ticks",28);order.putBoolean("Waiting",true);wheel.load(order);
+        require(wheel.waiting()&&!wheel.withdraw(0)&&wheel.waiting(),"wrong button leaves blocked order alone");
+        require(wheel.withdraw(2)&&!wheel.waiting()&&!wheel.withdraw(2)&&wheel.available(2)==1,"recall only once");
+        var cold=wheel(face);cold.load(wheel.saveWithoutMetadata());
+        for(int tick=0;tick<40;tick++)cold.animate();
+        require(cold.push(0)==0&&!cold.waiting()&&cold.clipped(2)&&cold.countItem(Items.WHEAT)==2,
+                "retract without dispensing after restart");
+    }
+    private static void adjustedClock(Direction face) {
+        var w=wheel(face);
+        w.setItem(1,new ItemStack(Items.BREAD,4));
+        var job=w.saveWithoutMetadata();
+        job.putInt("Selection",1);
+        job.putLong("Clock",673);
+        w.load(job);
+        for(int t=0;t<10;t++)w.animate();
+        float before=w.index(.08);
+        // Consecutive frames in the cafe had world times 683.08 and 673.36.
+        job.putLong("Clock",671);
+        job.putBoolean("Powered",true);
+        job.putInt("Ticks",8);
+        w.load(job);
+        w.animate();
+        float after=w.index(.36);
+        require(before>.95&&after>=before&&after<=1&&w.push(.36)==0,"server clock cannot rewind turn");
+        for(int t=0;t<4;t++)w.animate();
+        float pushed=w.push(.5);
+        require(pushed>.49&&pushed<.51,"halfway to outlet");
+        job.putBoolean("Stopping",true);
+        job.putInt("Ticks",14);
+        w.load(job);
+        for(int t=0;t<6;t++)w.animate();
+        require(w.push(.5)==0&&w.index(.5)==1&&w.getItem(1).getCount()==4,"reverse from displayed pose");
+        require(w.saveWithoutMetadata().getInt("Ticks")==14,"display never advances authoritative time");
+    }
+    private static void clips(Direction face) {
+        var wheel=wheel(face);
+        var food=new ItemStack(Items.COOKED_SALMON);
+        wheel.setItem(2,food.copy());
+        wheel.setItem(3,new ItemStack(Items.IRON_PICKAXE));
+        require(!wheel.clip(0)&&!wheel.clip(3)&&wheel.clip(2),"only stackable stock");
+        require(wheel.available(2)==0&&wheel.next()==3&&!wheel.readyForAssembly(),"reserve last real fish");
+        wheel.removeItemNoUpdate(3);
+        require(wheel.next()==-1&&wheel.countItem(Items.COOKED_SALMON)==1,"redstone skips last sample");
+        require(Linkage.deposit(wheel,food,Direction.UP)&&wheel.getItem(0).isEmpty()&&wheel.available(2)==1,"fill pinned even with earlier openings");
+        var display=wheel(face);display.load(wheel.getUpdateTag());
+        require(display.clipped(2)&&display.available(2)==1&&display.next()==2,"menu discounts held item");
+        var cold=wheel(face);cold.load(wheel.saveWithoutMetadata());
+        require(cold.available(2)==1&&cold.getItem(2).getCount()==2&&cold.clipped(2),"reload sample");
+        cold.removeItem(2,1);
+        require(cold.next()==-1&&cold.available(2)==0,"sample survives partial withdrawal");
+        cold.setItem(2,new ItemStack(Items.COOKED_SALMON,64));
+        require(!Linkage.deposit(cold,food,Direction.UP)&&cold.countItem(Items.COOKED_SALMON)==64,
+            "full reserved stock must not take a new key");
+        var named=food.copy().setHoverName(Component.literal("Salt-smoked"));
+        require(Linkage.deposit(cold,named,Direction.UP)&&cold.getItem(0).hasCustomHoverName(),"named variant separate");
+        require(cold.clip(2)&&!cold.clipped(2)&&cold.available(2)==64,"let last one go");
+        require(Linkage.deposit(cold,food,Direction.UP)&&cold.getItem(1).is(Items.COOKED_SALMON),"unclipped overflow restored");
+        require(cold.clip(2)&&cold.removeItem(2,64).getCount()==64&&!cold.clipped(2),"withdraw all and release clip");
+        require(cold.clip(1),"reserve again");
+        cold.setItem(1,new ItemStack(Items.BREAD));
+        require(!cold.clipped(1),"other stack clears reservation");
+        var n=cold.saveWithoutMetadata();
+        n.putByte("Clips",(byte)255);
+        cold.load(n);
+        require(!cold.clipped(2)&&!cold.clipped(3)&&cold.available(2)==0,"empty pocket ignores invalid bits");
+        cold.clearContent();
+        require(!cold.getUpdateTag().contains("Clips")&&cold.readyForAssembly(),"no hidden sample");
+    }
     static void check(){
         var sample=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("West-Pit"));
         sample.setDamageValue(17);
@@ -57,22 +197,44 @@ final class CarouselTest {
         var pages=new net.minecraft.nbt.ListTag();
         pages.add(net.minecraft.nbt.StringTag.valueOf("private-page"));
         book.getOrCreateTag().put("pages",pages);
+        book.getOrCreateTag().putString("title","Before renaming");
+        book.getOrCreateTag().putString("author","private-author");
+        var signed=book.copy();
+        signed.resetHoverName();
+        signed.getOrCreateTag().putString("title","船坞小记");
+        var signedOriginal=signed.copy();
+        require(!signed.hasCustomHoverName()&&signed.getHoverName().getString().equals("船坞小记"),"vanilla signed title");
         var box=new ItemStack(Items.BLUE_SHULKER_BOX);
         box.getOrCreateTagElement("BlockEntityTag").putString("CustomName","private-box");
         vault.setItem(0,book);
         vault.setItem(1,box);
         vault.setItem(2,sample.copy());
+        vault.setItem(3,signed);
         var shown=wheel(Direction.NORTH);
         shown.load(vault.getUpdateTag());
         require(!shown.getItem(0).getTag().contains("pages")&&shown.getItem(0).getHoverName().getString().equals("Log 14")
                 &&shown.getItem(1).getTagElement("BlockEntityTag")==null&&shown.getItem(2).getDamageValue()==17,"icon fields");
+        var title=shown.getItem(3);
+        require(title.getHoverName().getString().equals("船坞小记"),"show signed title without anvil");
+        require(title.hasCustomHoverName()&&title.getTag().getAllKeys().equals(java.util.Set.of("display"))
+                &&!shown.getItem(0).getTag().contains("author"),"title only, no author or pages");
+        title.resetHoverName();
+        require(!title.getHoverName().getString().equals("船坞小记"),"counter can still suppress titles");
+        var unsigned=new ItemStack(Items.WRITABLE_BOOK);
+        unsigned.getOrCreateTag().putString("title","private-draft");
+        require(!DisplayStack.of(unsigned).hasCustomHoverName(),"do not label drafts");
         var disk=wheel(Direction.NORTH);
         disk.load(vault.saveWithoutMetadata());
+        require(ItemStack.isSameItemSameTags(signedOriginal,disk.getItem(3)),"original signed book intact");
         require(ItemStack.isSameItemSameTags(book,disk.getItem(0))&&ItemStack.isSameItemSameTags(box,disk.getItem(1))
                 &&disk.getItem(0).getTag().contains("pages")&&disk.getItem(1).getTagElement("BlockEntityTag")!=null,"full disk payload");
         int cases=0;
         for(var face:Direction.Plane.HORIZONTAL){
             checkPanel(face);
+            blockedOutlet(face);
+            clips(face);
+            pressOrders(face);
+            adjustedClock(face);
             var a=wheel(face);
             var pos=Vec3.atCenterOf(a.getBlockPos());
             require(a.readyForAssembly()&&a.next()==-1&&a.at(pos)==-1,"empty");
@@ -119,7 +281,13 @@ final class CarouselTest {
                         var stop=c.saveWithoutMetadata();
                         stop.putBoolean("Stopping",true);
                         c.load(stop);
-                        require(!c.waiting()&&c.push(40)==0&&c.index(40)==front+diff,"stop at detent without pushing");
+                        float pushed=c.push(0);
+                        for(int tick=0;tick<=duration;tick++){
+                            c.animate();
+                            require(c.push(0)<=pushed,"no outward stroke during withdrawal");
+                            pushed=c.push(0);
+                        }
+                        require(!c.waiting()&&c.push(0)==0&&c.index(0)==front+diff,"stop at detent without pushing");
                         cases++;
                     }
                 }

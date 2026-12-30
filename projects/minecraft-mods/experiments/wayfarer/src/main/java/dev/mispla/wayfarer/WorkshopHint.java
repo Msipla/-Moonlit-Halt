@@ -1,0 +1,83 @@
+package dev.mispla.wayfarer;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+
+import static dev.mispla.wayfarer.Instruments.*;
+
+/** One line under the crosshair. Read the same grid and travel as the machine. */
+final class WorkshopHint {
+    private static String text(String key,Object... args){
+        return I18n.get("hint.wayfarer.workshop."+key,args);
+    }
+    static void draw(GuiGraphics g,Minecraft mc,BlockHitResult hit,BlockState state){
+        var pos=hit.getBlockPos();
+        if(state.is(PatternPress.BLOCK)){
+            if(mc.level.getBlockEntity(pos) instanceof PatternPress.Bed bed&&bed.stowed())
+                bed(g,mc,bed,PatternPress.slot(state.getValue(PatternPress.FRONT),hit));
+            return;
+        }
+        if(state.is(Shuttle.STROKE)){
+            var unit=Shuttle.Stroke.unit(state,mc.level,pos);
+            if(unit!=null)slide(g,mc,unit,state.getValue(Shuttle.Stroke.INDEX)==unit.reach());
+        }else if((state.is(Shuttle.TRAY)||state.is(Shuttle.GATE))&&mc.level.getBlockEntity(pos) instanceof Shuttle.Unit unit)
+            slide(g,mc,unit,false);
+    }
+
+    private static void bed(GuiGraphics g,Minecraft mc,PatternPress.Bed bed,int aim){
+        var held=mc.player.getMainHandItem();
+        String title;
+        var missing=bed.shortage(aim);
+        int tint=FOAM;
+        if(held.is(Shuttle.RULE)&&bed.taught())title=text(bed.callsForParts()?"cancel":"request");
+        else if(bed.paused()){title=text("restore");tint=GOLD;}
+        else if(held.isEmpty()&&mc.player.isShiftKeyDown()&&bed.taught())title=text("wipe");
+        else if(bed.output()>=0)title=text("take",bed.getItem(bed.output()).getHoverName().getString());
+        else if(!bed.taught())title=text(bed.isEmpty()?"fill":"start");
+        else if(missing!=Items.AIR){
+            tint=GOLD;
+            title=text(bed.ordering()?"calling":"need",missing.getDescription().getString(),bed.missing(missing));
+        }else return;
+        int x=PocketHint.card(g,mc,tint,title),y=g.guiHeight()/2+21;
+        for(int i=0;i<9;i++){
+            int u=x+(i%3)*4,v=y+(i/3)*4;
+            int colour=!bed.getItem(i).isEmpty()?FOAM:bed.wants(i)!=Items.AIR?GOLD:EDGE;
+            if(i==aim)g.fill(u-1,v-1,u+4,v+4,IVORY);
+            g.fill(u,v,u+3,v+3,colour);
+        }
+    }
+
+    private static void slide(GuiGraphics g,Minecraft mc,Shuttle.Unit unit,boolean tip){
+        var held=mc.player.getMainHandItem();
+        boolean shift=mc.player.isShiftKeyDown();
+        String title;
+        int tint=FOAM;
+        if(unit.blockedAt()!=null){
+            tint=ALERT;
+            int n=unit.blockedAt().distManhattan(unit.getBlockPos());
+            if(n==0)title=text("base");
+            else title=unit.awaitingBin()?text("bin"):n>unit.length()?text("full"):text("wait",n);
+        }else if(unit.moving())return;
+        else if(held.is(Shuttle.RULE)){
+            tint=GOLD;
+            if(tip&&unit.extended()&&unit.empty())
+                title=text(unit.gate()?"signal":unit.distributing()?"direct":"loop");
+            else title=text(shift?"hold":"link");
+        }else if(!held.isEmpty())return;
+        else if(unit.parked){title=text("restore");tint=GOLD;}
+        else if(!unit.empty()){
+            if(shift||!tip&&unit.extended())return;
+            title=text(tip?"take":"deliver",unit.getItem(0).getHoverName().getString());
+        }else if(unit.extended()){
+            if(shift)return;
+            title=text("back",unit.reach());
+        }else if(unit.stowed())title=text(shift?"adjust":"out",unit.length());
+        else return;
+        int x=PocketHint.card(g,mc,tint,title),y=g.guiHeight()/2+27;
+        for(int i=0;i<6;i++)g.fill(x+2*i,y-(i<unit.reach()?4:1),x+2*i+1,y+4,i<unit.reach()?tint:EDGE);
+    }
+}

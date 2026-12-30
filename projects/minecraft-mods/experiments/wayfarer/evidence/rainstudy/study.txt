@@ -1,0 +1,31 @@
+OK built-in rainstudy stamp
+OK star table
+use Block{wayfarer:tide_clock}[facing=south] CONSUME
+bright day=9638 raining=false Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=true,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=true,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=0]
+OK bright blinds, tables, light, output
+dusk day=12094 raining=false Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=true,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=true,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=1]
+OK dusk blinds, tables, light, output
+morning day=24096 raining=false Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=true,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=true,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=0]
+OK morning blinds, tables, light, output
+rain day=6797 raining=true Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=true,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=true,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=1]
+OK rain blinds, tables, light, output
+clear day=6932 raining=false Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=true,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=true,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=0] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=0]
+OK clear blinds, tables, light, output
+OK held after sunset
+after clearance day=13463 raining=false Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=true,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=true,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=1] Block{wayfarer:valance}[facing=south,latched=false,reverse=false,stage=1]
+OK after clearance blinds, tables, light, output
+before game=1273 lectern=false folded=true lamp=0 output=0 inventory=1
+OK before
+click 921 4, 68, 6 north held=1 written_book SUCCESS
+reading game=1363 lectern=true folded=false lamp=2 output=15 inventory=0
+OK reading
+click 1016 4, 68, 6 north held=0 air SUCCESS
+OK open lectern screen
+returned game=1501 lectern=false folded=true lamp=0 output=0 inventory=1
+OK returned
+OK two door halves
+FAIL empty locker
+use Block{minecraft:dark_oak_door}[facing=north,half=lower,hinge=left,open=false,powered=false] CONSUME
+OK walkthrough open
+click 1213 2, 68, 6 north held=1 written_book SUCCESS
+OK paper opens cartography at writing desk

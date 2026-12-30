@@ -1,20 +1,54 @@
 package dev.mispla.wayfarer;
 
+import java.lang.ref.WeakReference;
 import java.util.*;
+import java.util.function.IntPredicate;
 import net.minecraft.core.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import static dev.mispla.wayfarer.Shuttle.Unit;
 
 /** Teach the idle pose by example, then play outward in order and home in reverse.
  * One root issues orders. A missing reciprocal link pauses rather than skipping a step. */
 final class Linkage {
     enum Job { IDLE, OUT, SERVE, BACK, PARK }
-    private record Pick(Level level,BlockPos pos,long tick){}
+    enum Signal {
+        PULSE, RETRACT, EXTEND;
+        Signal next(){return switch(this){case PULSE->RETRACT;case RETRACT->EXTEND;case EXTEND->PULSE;};}
+        String hint(){
+            return switch(this){
+                case PULSE->"按钮模式 · 每次通电切换开合";
+                case RETRACT->"下次通电收回，断电伸出 · 再点可反向";
+                case EXTEND->"下次通电伸出，断电收回 · 再点恢复按钮";
+            };
+        }
+        Job target(boolean power,boolean rest,Job current,boolean paused,boolean loaded){
+            if(this==PULSE||current==Job.PARK||paused||loaded||current==Job.SERVE)return current;
+            boolean extended=(this==EXTEND)==power;
+            return extended==rest?Job.BACK:Job.OUT;
+        }
+    }
+    // The ruler has just one starting point, even when changing tools mid-link.
+    // A replacement block at the same coordinates is never the original endpoint.
+    private record Pick(WeakReference<BlockEntity> source,long tick) {}
     private static final Map<ServerPlayer,Pick> picks=new WeakHashMap<>();
+
+    static void start(ServerPlayer p,BlockEntity from){
+        picks.put(p,new Pick(new WeakReference<>(from),p.serverLevel().getGameTime()));
+    }
+    static BlockEntity take(ServerPlayer p){
+        var pick=picks.remove(p);
+        if(pick==null)return null;
+        var w=p.serverLevel();
+        var start=pick.source.get();
+        long age=w.getGameTime()-pick.tick;
+        if(age<0||age>=1200||start==null||start.isRemoved()||start.getLevel()!=w)return null;
+        var pos=start.getBlockPos();
+        return w.hasChunkAt(pos)&&w.getBlockEntity(pos)==start?start:null;
+    }
 
     private static Unit neighbor(Unit u,boolean forward){
         var delta=forward?u.after:u.before;
@@ -51,17 +85,17 @@ final class Linkage {
         job(all.get(0),Job.PARK);
         return true;
     }
-    static void select(ServerPlayer p,Unit u){
+    static void select(ServerPlayer p,Unit u,BlockEntity origin){
         var w=u.getLevel();var pos=u.getBlockPos();
-        var a=picks.remove(p);
         if(p.isShiftKeyDown()){
             u.hint(p,u.requestStow(p)?"全组收妥后暂停进料 · 空手轻点恢复":"连接中断或受保护 · 请检查联动");return;
         }
-        if(a==null||a.level!=w||w.getGameTime()-a.tick>1200){
-            picks.put(p,new Pick(w,pos,w.getGameTime()));
+        if(!(origin instanceof Unit first)){
+            start(p,u);
             u.hint(p,"先动这一座 · 再点下一座，重复点这里解除连接");return;
         }
-        if(pos.equals(a.pos)){
+        var from=first.getBlockPos();
+        if(first==u){
             if(u.moving()){u.hint(p,"等机构停下再拆联动");return;}
             for(boolean forward:new boolean[]{true,false}){
                 var v=neighbor(u,forward);
@@ -74,8 +108,7 @@ final class Linkage {
             u.before=null;u.after=null;u.job=Job.IDLE;u.rest=false;u.block(null);u.latch(false);
             u.hint(p,"已解除这座的前后联动");return;
         }
-        if(pos.distSqr(a.pos)>16*16||!ShuttleSpace.local(w,pos,a.pos)||!w.mayInteract(p,a.pos)
-                ||!(w.getBlockEntity(a.pos) instanceof Unit first)){
+        if(pos.distSqr(from)>16*16||!ShuttleSpace.local(w,pos,from)||!w.mayInteract(p,from)){
             u.hint(p,"两座需在同一空间，相距不超过 16 格");return;
         }
         var left=chain(first);var right=chain(u);
@@ -86,7 +119,7 @@ final class Linkage {
         if(all.stream().anyMatch(v->!w.mayInteract(p,v.getBlockPos())||!v.gate()&&v.extended())){
             u.hint(p,"请先收回托盘，确认每座都能操作");return;
         }
-        first.after=pos.subtract(a.pos);u.before=a.pos.subtract(pos);
+        first.after=pos.subtract(from);u.before=from.subtract(pos);
         for(var v:all){v.rest=v.extended();v.latch(false);}
         u.hint(p,"已记住现在的位置 · 空手点任一座，依次动作、倒序复位");
     }
@@ -104,6 +137,7 @@ final class Linkage {
         if(group.isEmpty())return "连接中断 · 等待加载，或用联动尺连点同座解除";
         var root=group.get(0);
         for(var v:group)if(v.blockedAt()!=null){
+            if(v.awaitingBin())return "托盘下方暂无合适空位 · 放容器或腾出一格，潜行空手退回";
             return "等候 "+v.location(v.blockedAt())+" · 清障后续行，潜行空手退回";
         }
         if(root.job!=Job.IDLE||group.stream().anyMatch(Unit::moving))return "运行中 · 潜行空手可退回";
@@ -117,6 +151,16 @@ final class Linkage {
         if(!returning)for(var v:group)v.latch(false);
         job(root,returning?Job.BACK:Job.OUT);
         return returning?"倒序收回":"依次动作 · 潜行空手可取回或调行程";
+    }
+    // Follow power transitions. Neither active transfers nor a parking command may be preempted.
+    static boolean follow(Unit gate,Signal mode,boolean power){
+        var group=chain(gate);
+        if(group.isEmpty())return false;
+        var root=group.get(0);
+        var next=mode.target(power,gate.rest,root.job,group.stream().anyMatch(v->v.parked),
+                group.stream().anyMatch(v->!v.empty()));
+        if(root.job!=next)job(root,next);
+        return true;
     }
     static void startFeed(Unit u){
         if(idle(u))order(u,false);
@@ -146,9 +190,17 @@ final class Linkage {
         job(root,cargo?Job.SERVE:Job.IDLE);
     }
 
-    /** Same server tick, no loose items, no retries after acceptance. */
-    static boolean deposit(Container box,ItemStack item,Direction side){
-        if(item.isEmpty()||item.getCount()!=1)return false;
+    /** 1-based ports. Advance the cursor only on a successful handoff. */
+    static int nextStop(int length,int last,IntPredicate available){
+        for(int i=0;i<length;i++){
+            int n=1+(last+i)%length;
+            if(available.test(n))return n;
+        }
+        return 0;
+    }
+
+    static int receiver(Container box,ItemStack item,Direction side){
+        if(item.isEmpty()||item.getCount()!=1)return -1;
         WorldlyContainer sided=box instanceof WorldlyContainer wc?wc:null;
         int[] slots=sided==null?null:sided.getSlotsForFace(side);
         for(int n=0;n<(slots==null?box.getContainerSize():slots.length);n++){
@@ -158,10 +210,18 @@ final class Linkage {
             var existing=box.getItem(i);
             if(!existing.isEmpty()&&!ItemStack.isSameItemSameTags(existing,item))continue;
             if(existing.getCount()>=Math.min(box.getMaxStackSize(),item.getMaxStackSize()))continue;
-            box.setItem(i,item.copyWithCount(existing.getCount()+1));
-            box.setChanged();
-            return true;
+            return i;
         }
-        return false;
+        return -1;
+    }
+    /** Recheck the actual destination at arrival. A preview never reserves an inventory slot. */
+    static boolean deposit(Container box,ItemStack item,Direction side){
+        int i=receiver(box,item,side);
+        if(i<0)return false;
+        var result=item.copyWithCount(box.getItem(i).getCount()+1);
+        if(box instanceof PatternPress.Bed bed)bed.delivered(i,side,result);
+        else box.setItem(i,result);
+        box.setChanged();
+        return true;
     }
 }

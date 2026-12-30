@@ -26,12 +26,74 @@ final class LinkageTest {
         }
         require(Linkage.relative(Direction.DOWN,BlockPos.ZERO.below(2)).equals("机座下方 2 格"),"shutter");
         require(Linkage.relative(Direction.UP,BlockPos.ZERO).equals("机座"),"local interlock");
+        for(var mode:Linkage.Signal.values()){
+            require(mode.next().next().next()==mode,"mode cycle");
+            for(var job:Linkage.Job.values())for(int bits=0;bits<16;bits++){
+                boolean power=(bits&1)!=0,rest=(bits&2)!=0,paused=(bits&4)!=0,loaded=(bits&8)!=0;
+                var next=mode.target(power,rest,job,paused,loaded);
+                if(paused||loaded||job==Linkage.Job.PARK||job==Linkage.Job.SERVE||mode==Linkage.Signal.PULSE)
+                    require(next==job,"power interrupts custody or park");
+                else{
+                    boolean endPose=next==Linkage.Job.OUT?!rest:rest;
+                    require(endPose==(mode==Linkage.Signal.RETRACT?!power:power),"signal polarity");
+                }
+            }
+        }
+        for(int length=1;length<=6;length++)for(int mask=0;mask<(1<<length);mask++){
+            final int open=mask;
+            int last=0;
+            int[] visits=new int[length+1];
+            for(int round=0;round<2*Math.max(1,Integer.bitCount(mask));round++){
+                int port=Linkage.nextStop(length,last,n->(open&(1<<(n-1)))!=0);
+                require((port==0)==(mask==0),"all bins unavailable");
+                if(port!=0)visits[port]++;
+                last=port;
+            }
+            for(int port=1;port<=length;port++)
+                require(visits[port]==((mask&(1<<(port-1)))==0?0:2),"skipped or starved port "+port);
+        }
+        var cursor=new Shuttle.StrokeClock();
+        for(int span=1;span<=6;span++)for(int direction:new int[]{1,-1}){
+            int duration=10+9*span,initial=direction>0?0:duration;
+            cursor.read(initial,0);
+            for(int i=0;i<duration;i++){
+                if(i==8)cursor.read(initial,direction);
+                double position=initial+direction*(i+.375);
+                require(cursor.at(direction,i%2==0?676.375:688.375)==position,"slide jumped at clock correction");
+                cursor.tick(direction,duration);
+            }
+            cursor.read(7,0);
+            require(cursor.at(0,300.9)==7,"visual crossed an obstruction");
+        }
+        for(var face:Direction.values())for(int sixteenths=0;sixteenths<=96;sixteenths++){
+            float distance=sixteenths/16f;
+            var axis=face.getAxis();
+            double total=0;
+            for(int i=1;i<=6;i++){
+                var gate=Shuttle.Stroke.section(face,true,i,distance);
+                require(gate.isEmpty()==(i-1>=distance),"invisible gate collision");
+                if(gate.isEmpty())continue;
+                var b=gate.bounds();
+                total+=b.max(axis)-b.min(axis);
+                require(face.getAxisDirection()==Direction.AxisDirection.POSITIVE?b.min(axis)==0:b.max(axis)==1,"gap");
+                if(axis.isHorizontal()){
+                    var tray=Shuttle.Stroke.section(face,false,i,distance).bounds();
+                    require(tray.max(axis)==b.max(axis)&&tray.min(axis)==b.min(axis),"rail exceeds stroke");
+                    require(tray.maxY==(distance-i<1?.625:.5),"tray and rail heights");
+                }
+            }
+            require(total==distance,"wrong total support");
+        }
         var shelf=new Shelf();
         var book=new ItemStack(Items.BOOK).setHoverName(Component.literal("Night watch"));
         for(var side:Direction.values())if(side!=Direction.NORTH)
             require(!Linkage.deposit(shelf,book,side),"wrong face");
         shelf.locked=true;
         require(!Linkage.deposit(shelf,book,Direction.NORTH)&&shelf.isEmpty(),"locked");
+        shelf.locked=false;
+        require(Linkage.receiver(shelf,book,Direction.NORTH)==1&&shelf.isEmpty(),"preview does not insert");
+        shelf.locked=true;
+        require(!Linkage.deposit(shelf,book,Direction.NORTH)&&shelf.isEmpty(),"lost slot while moving");
         shelf.locked=false;
         require(Linkage.deposit(shelf,book,Direction.NORTH),"first insertion");
         require(!Linkage.deposit(shelf,book,Direction.NORTH)&&shelf.getItem(0).isEmpty(),"full");

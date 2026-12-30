@@ -35,6 +35,21 @@ record Power(int count,int flags) {
     float takeoff(int gear){
         return steam() && Math.abs(gear)<=2 && gear!=0?1.38f:1;
     }
+    // Tune in VS mass units. A pair of ordinary engines carries the
+    // 346-block trial hull at the existing 10 blocks/s² acceleration.
+    // Keep an unassisted crawl for very large single-engine builds.
+    double pullLimit(double mass,int gear){
+        if(count<=0)return 0;
+        if(!(mass>0)||!Double.isFinite(mass)||(flags&BUILTIN)!=0)return 10;
+        return Math.max(2.25,Math.min(10,2_400_000.0*count*takeoff(gear)/mass));
+    }
+    // Only shorten the forward velocity error. Reversing, coast-down,
+    // braking and sideways corrections keep the original response.
+    static double demand(double target,double speed,double gain,double limit){
+        if(speed*target<0||Math.abs(speed)>=Math.abs(target)||limit>=10)return target;
+        if(Math.abs(target-speed)*gain<=limit)return target;
+        return speed+Math.copySign(limit/gain,target);
+    }
     String display(Hull.Mode mode){
         String drive=steam()?(solar()?"混动":"蒸汽"):(solar()?"日光":"常规");
         String source=!solar()?"":lit()?" · 采光":" · 备用";

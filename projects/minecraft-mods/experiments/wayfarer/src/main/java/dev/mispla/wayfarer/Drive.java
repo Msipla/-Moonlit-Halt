@@ -112,8 +112,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     private double height;
     private volatile String dimension = "";
     // A single immutable sample crosses from Minecraft to the physics thread.
-    private record Order(double speed, double turn, double height,Mode form,float pull) {
-        Order(double speed,double turn,double height,Mode form){this(speed,turn,height,form,1);}
+    private record Order(double speed, double turn, double height,Mode form,float pull,double limit) {
+        Order(double speed,double turn,double height,Mode form){this(speed,turn,height,form,1,10);}
     }
     private volatile Order order;
 
@@ -459,9 +459,24 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         trip.warningTime=0;
         approach=leg;active=true;altitude=leg.goal();height=y;
         order=new Order(0,0,y,mode);
-        ship.setStatic(false);
+        release(w,ship);
         syncHull();
         return null;
+    }
+
+    // A blocked physics region can go static with a full-speed sample.
+    // VS retains that velocity through setStatic. Discard it on release,
+    // preserving the exact pose and centre of mass, never moving a rider.
+    private static void release(ServerLevel w,LoadedServerShip ship){
+        if(!ship.isStatic())return;
+        if(ship.getVelocity().lengthSquared()>.04||ship.getAngularVelocity().lengthSquared()>.01){
+            var pose=ship.getTransform();
+            var rest=new org.valkyrienskies.core.impl.game.ShipTeleportDataImpl(
+                pose.getPositionInWorld(),pose.getShipToWorldRotation(),
+                new Vector3d(),new Vector3d(),null,null,null);
+            VSGameUtilsKt.getShipObjectWorld(w).teleportShip(ship,rest);
+        }
+        ship.setStatic(false);
     }
 
     private void hold(LoadedServerShip ship){
@@ -536,7 +551,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         }
         if(order!=null||Math.abs(target-c.y)>.001){
             order=new Order(0,0,target,mode);
-            if(ship.isStatic())ship.setStatic(false);
+            if(ship.isStatic())release(w,ship);
         }
         if(transfer.waitForHull(shift,air,c.y,ship.getVelocity().y())){
             if(!shift.paused()){
@@ -688,7 +703,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             height=center.y;
             order=new Order(0,0,height,mode);
             active=true;
-            ship.setStatic(false);
+            release(w,ship);
         }
         idle=0;
         if(a>=30){gear=a-32;return;}
@@ -972,7 +987,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 ship.setStatic(true); active=false; order=null; return;
             }
         } else idle=0;
-        order=new Order(Mth.clamp(power.thrust(gear,mode), -cruiseLimit, cruiseLimit),turn,height,mode,power.takeoff(gear));
+        order=new Order(Mth.clamp(power.thrust(gear,mode), -cruiseLimit, cruiseLimit),turn,height,mode,power.takeoff(gear),
+            plan==Design.CUSTOM?power.pullLimit(ship.getInertiaData().getShipMass(),gear):10);
     }
 
     public void physTick(PhysShip ship, PhysLevel space) {
@@ -985,7 +1001,6 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         forward.y=0;
         if(forward.lengthSquared()>.001) forward.normalize();
         double error=target.height-at(ship,0,0).y;
-        var accel=forward.mul(target.speed);
         var velocity = ship.getVelocity();
         // Preserve braking distances used by the navigator. Ease into thrust when starting.
         double response=switch(target.form){
@@ -994,8 +1009,11 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             case AIR -> 3.3;
             case DIVE -> 1.85;
         };
-        double along=velocity.dot(accel);
-        accel.sub(velocity).mul(along>=0 && along<target.speed*target.speed?response*target.pull:3.3);
+        double surge=velocity.dot(forward);
+        double along=surge*target.speed;
+        double gain=along>=0 && along<target.speed*target.speed?response*target.pull:3.3;
+        double demand=Power.demand(target.speed,surge,gain,target.limit);
+        var accel=forward.mul(demand).sub(velocity).mul(gain);
         // Dampen heave independently of horizontal throttle. Ease into the
         // surface instead of passing below it and springing back up.
         double climb = Mth.clamp(error * HEAVE, -4.5, 4.5);

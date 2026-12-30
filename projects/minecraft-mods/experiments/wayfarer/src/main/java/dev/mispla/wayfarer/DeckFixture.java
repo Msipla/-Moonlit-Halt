@@ -12,7 +12,9 @@ interface DeckFixture {
     // Once aboard, the payload can travel, but moving parts must be secured.
     boolean stowed();
 
-    // Called only on a busy fixture. Furniture can simply finish its current stroke.
+    // An idle automatic machine can still start the next job. Pause it on
+    // departure without treating it as a moving part during assembly.
+    default boolean needsStow(){return !stowed();}
     default boolean requestStow(ServerPlayer pilot){return true;}
     default BlockPos blockedAt(){return null;}
 

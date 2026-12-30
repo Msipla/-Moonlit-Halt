@@ -13,8 +13,7 @@ final class CarouselRenderer implements BlockEntityRenderer<Carousel.Wheel> {
     @Override public void render(Carousel.Wheel wheel,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
         var level=wheel.getLevel();
         if(level==null)return;
-        double clock=level.getGameTime()+(double)partial;
-        float index=wheel.index(clock), push=wheel.push(clock);
+        float index=wheel.index(partial), push=wheel.push(partial);
         var mesh=new RigMesh(buffers,overlay);
         pose.pushPose();
         pose.translate(.5,0,.5);
@@ -41,7 +40,11 @@ final class CarouselRenderer implements BlockEntityRenderer<Carousel.Wheel> {
             mesh.box(head,BIRCH_PLANKS,light,0,.506f,.321f,.28f,.022f,.269f);
             for(int side:new int[]{-1,1})
                 mesh.box(head,CUT_COPPER,light,side*.151f,.515f,.321f,.022f,.04f,.242f);
-            float slide=i==wheel.target()?push:i==wheel.front()?wheel.handoff(clock):0;
+            if(wheel.clipped(i)){
+                mesh.box(head,CUT_COPPER,light,.144f,.56f,.317f,.029f,.075f,.089f);
+                mesh.box(head,GOLD_BLOCK,light,.107f,.596f,.317f,.099f,.023f,.062f);
+            }
+            float slide=i==wheel.target()?push:i==wheel.front()?wheel.handoff(partial):0;
             mesh.box(head,STRIPPED_DARK_OAK_WOOD,light,0,.54f,.195f+.121f*slide,.181f,.055f,.046f);
             pose.popPose();
         }
@@ -70,7 +73,7 @@ final class CarouselRenderer implements BlockEntityRenderer<Carousel.Wheel> {
         var rear=tray.getBlockPos().relative(tray.face().getOpposite());
         float from=0;
         if(level.hasChunkAt(rear)&&level.getBlockEntity(rear) instanceof Carousel.Wheel wheel&&wheel.outlet()==tray.face())
-            from=wheel.handoff(level.getGameTime()+(double)partial);
+            from=wheel.handoff(partial);
         boolean solid=from>0&&Minecraft.getInstance().getItemRenderer().getModel(tray.getItem(0),level,null,0).isGui3d();
         float height=.275f-(solid?.151f:.199f)*from+.58f*from*(1-from);
         pose.translate(0,height,-.551f*from);

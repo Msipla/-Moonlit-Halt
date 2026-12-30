@@ -1,0 +1,47 @@
+OK joint structure placed
+OK panel linked to empty four-place wheel
+OK empty pass
+single issued book loaded
+stock at=(0.5, 71.0, 4.5) wheel=1 shuttle=0 pass=0 inventory=0 stand=false lamp=0 folded=true total=1
+OK one book and other slots unchanged stock
+prefill 265 ticks 283 frames
+click 191 -1, 72, 2 south held=0 air SUCCESS
+moving at=(0.5, 71.0, 4.5) wheel=0 shuttle=1 pass=0 inventory=0 stand=false lamp=0 folded=true total=1
+OK one book and other slots unchanged moving
+arrived at=(0.5, 71.0, 4.5) wheel=0 shuttle=0 pass=1 inventory=0 stand=false lamp=0 folded=true total=1
+OK one book and other slots unchanged arrived
+click 303 0, 71, 2 up held=0 air SUCCESS
+OK actual book at window
+hand at=(0.5, 71.0, 4.5) wheel=0 shuttle=0 pass=0 inventory=1 stand=false lamp=0 folded=true total=1
+OK one book and other slots unchanged hand
+walk 330 took=14 at=(0.5, 71.046875, 7.046665885704878) left=0.4033341142951219
+OK walk 330
+walk 341 took=103 at=(-21.255792999480445, 71.046875, 7.428990559747383) left=0.24510906895193899
+OK walk 341
+click 361 -22, 72, 4 south held=1 written_book SUCCESS
+OK entry open
+walk 381 took=32 at=(-21.50325729444559, 71.046875, 1.0000865980523592) left=0.42009922617199585
+OK walk 381
+walk 391 took=14 at=(-18.991784532455448, 71.046875, 1.1659176873029673) left=0.3262976890421224
+OK walk 391
+click 416 -18, 71, 3 north held=1 written_book SUCCESS
+reading at=(-18.739572437449333, 71.046875, 1.2050762691814552) wheel=0 shuttle=0 pass=0 inventory=0 stand=true lamp=2 folded=false total=1
+OK one book and other slots unchanged reading
+OK lectern drives second row
+click 489 -18, 71, 3 north held=0 air SUCCESS
+OK book GUI
+home at=(-18.739572437449333, 71.046875, 1.2050762691814552) wheel=0 shuttle=0 pass=0 inventory=1 stand=false lamp=0 folded=true total=1
+OK one book and other slots unchanged home
+OK return and close
+OK empty 27-slot locker
+walk 607 took=5 at=(-19.223872441887707, 71.046875, 0.8069995010274535) left=0.3574565733285243
+OK walk 607
+OK paper in local hand
+click 641 -20, 71, 3 up held=1 paper SUCCESS
+OK paper opens cartography
+walk 678 took=24 at=(-24.105343016610043, 71.046875, 0.6034543100445627) left=0.2856216078176461
+OK walk 678
+click 718 -26, 71, 3 north held=1 paper SUCCESS
+OK locker opens
+desk at=(-24.360871216610054, 71.0, 0.6003421475779185) wheel=0 shuttle=0 pass=0 inventory=1 stand=false lamp=0 folded=true total=1
+OK one book and other slots unchanged desk

@@ -8,6 +8,8 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 
 /** Shared scale, keycaps and moving compass card for the helm and chart table. */
 final class Instruments {
@@ -286,6 +288,19 @@ final class Instruments {
             left, y + 4, IVORY, false);
     }
 
+    // VS keeps a world hit point for display, but addresses the block in shipyard
+    // space. Pick sub-block controls with the same local ray as the Use action.
+    static BlockHitResult localHit(Minecraft mc, BlockHitResult display) {
+        return mc instanceof org.valkyrienskies.mod.mixinducks.client.MinecraftDuck vs
+                ? blockContact(display, vs.vs$getOriginalCrosshairTarget()) : display;
+    }
+
+    static BlockHitResult blockContact(BlockHitResult display, HitResult original) {
+        return original instanceof BlockHitResult local && local.getType() == HitResult.Type.BLOCK
+                && display.getType() == HitResult.Type.BLOCK && local.getBlockPos().equals(display.getBlockPos())
+                ? local : display;
+    }
+
     private static void benchHint(GuiGraphics g, Minecraft mc) {
         if (Cockpit.patio != 1 && Cockpit.patio != 3 || mc.player == null || mc.level == null || mc.player.isSpectator()
             || mc.player.isShiftKeyDown() || !mc.player.getMainHandItem().isEmpty()
@@ -310,7 +325,10 @@ final class Instruments {
         if (mc.options.hideGui || mc.screen != null || mc.options.renderDebug) return;
         if (Cockpit.ticks <= 0) {
             if(Cockpit.obstruction!=null && Cockpit.obstruction.hud(g,mc))return;
-            if(!LaunchPreview.hint(g,mc.font))ashore(g,mc);
+            if(!LaunchPreview.hint(g,mc.font)){
+                ashore(g,mc);
+                PocketHint.draw(g,mc);
+            }
             return;
         }
         Chart.Fix nav = Cockpit.fix;
@@ -341,7 +359,10 @@ final class Instruments {
         String progress = nav.progress(Cockpit.gear, Cockpit.heading, Cockpit.course);
         boolean quiet=!leak && !paper && nav.warning().isEmpty();
         boolean atHelm=quiet && HelmRenderer.hint(g,mc);
-        if (quiet && !atHelm && !RecorderRenderer.reading(g,mc)) benchHint(g, mc);
+        if (quiet && !atHelm && !RecorderRenderer.reading(g,mc)) {
+            benchHint(g, mc);
+            PocketHint.draw(g,mc);
+        }
         // A parked home should stay quiet once the boarding hint has passed.
         if (parked > 100 && progress.isEmpty() && !leak && Cockpit.mode != 3) return;
         Font f = mc.font;

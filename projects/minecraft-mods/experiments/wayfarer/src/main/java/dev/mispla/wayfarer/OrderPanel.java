@@ -1,6 +1,6 @@
 package dev.mispla.wayfarer;
 
-import java.util.*;
+import java.util.List;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.ChatFormatting;
@@ -9,7 +9,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.world.*;
@@ -33,10 +32,6 @@ final class OrderPanel extends BaseEntityBlock {
     private static final VoxelShape[] SHAPE={
         box(0,0,0,16,16,4),box(12,0,0,16,16,16),box(0,0,12,16,16,16),box(0,0,0,4,16,16)
     };
-    private record Mark(ResourceKey<Level> world,BlockPos panel,long time) {
-        boolean valid(Level w){return world.equals(w.dimension())&&w.getGameTime()>=time&&w.getGameTime()-time<1200;}
-    }
-    private static final Map<ServerPlayer,Mark> marks=new WeakHashMap<>();
 
     private OrderPanel(){
         super(Properties.of().noOcclusion().strength(1.5f).sound(SoundType.WOOD).pushReaction(PushReaction.BLOCK));
@@ -71,20 +66,20 @@ final class OrderPanel extends BaseEntityBlock {
     private static void hint(ServerPlayer p,String key){
         p.displayClientMessage(Component.translatable("message.wayfarer.order_panel."+key),true);
     }
-    static void bind(ServerPlayer p,Carousel.Wheel wheel){
+    static boolean tryBind(ServerPlayer p,Carousel.Wheel wheel){
         var w=p.serverLevel();
-        var start=marks.remove(p);
-        if(start==null||!start.valid(w)){hint(p,"setup");return;}
-        var pos=start.panel();
+        if(!(Linkage.take(p) instanceof Face panel))return false;
+        var pos=panel.getBlockPos();
         var source=wheel.getBlockPos();
         if(!p.mayBuild()||wheel.getLevel()!=w||!Interior.inReach(p,source)||!w.mayInteract(p,source)
                 ||!Face.reachable(source.subtract(pos))||!ShuttleSpace.local(w,source,pos)
-                ||!w.mayInteract(p,pos)||!(w.getBlockEntity(pos) instanceof Face panel)){
-            hint(p,"missing");return;
+                ||!w.mayInteract(p,pos)){
+            hint(p,"missing");return true;
         }
         panel.point(source.subtract(pos));
         hint(p,"paired");
         w.playSound(null,source,Wayfarer.PAWL,SoundSource.BLOCKS,.32f,1.31f);
+        return true;
     }
     @Override public InteractionResult use(BlockState state,Level w,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
         var held=player.getMainHandItem();
@@ -112,6 +107,14 @@ final class OrderPanel extends BaseEntityBlock {
             level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
         }
         Direction facing(){return getBlockState().getValue(FRONT);}
+        // Player faces the panel. Positive axes are right, up and into the wall.
+        BlockPos bearing(){
+            if(offset==null)return null;
+            var right=facing().getCounterClockWise();
+            var inward=facing().getOpposite();
+            return new BlockPos(offset.getX()*right.getStepX()+offset.getZ()*right.getStepZ(),offset.getY(),
+                    offset.getX()*inward.getStepX()+offset.getZ()*inward.getStepZ());
+        }
         int key(BlockHitResult hit){
             if(hit.getDirection()!=facing()||!hit.getBlockPos().equals(worldPosition))return -1;
             var delta=hit.getLocation().subtract(Vec3.atCenterOf(worldPosition));
@@ -122,11 +125,10 @@ final class OrderPanel extends BaseEntityBlock {
         }
         private void tap(ServerPlayer p,BlockHitResult hit){
             if(p.getMainHandItem().is(Shuttle.RULE)){
-                Mark old=marks.remove(p);
-                if(old!=null&&old.valid(level)&&old.panel().equals(worldPosition)){
+                if(Linkage.take(p)==this){
                     point(null);hint(p,"reset");
                 }else{
-                    marks.put(p,new Mark(level.dimension(),worldPosition,level.getGameTime()));
+                    Linkage.start(p,this);
                     hint(p,"pick");
                 }
                 return;
@@ -135,6 +137,8 @@ final class OrderPanel extends BaseEntityBlock {
             if(wheel==null){hint(p,offset==null?"setup":"missing");return;}
             int slot=key(hit);
             if(slot<0){hint(p,"aim");return;}
+            // A late withdrawal must never turn into a second order.
+            if(p.isShiftKeyDown()){wheel.recall(p,slot);return;}
             if(wheel.getItem(slot).isEmpty()){hint(p,"empty");return;}
             if(wheel.sendOne(p,slot))level.playSound(null,worldPosition,Wayfarer.PAWL,SoundSource.BLOCKS,.36f,1.18f+slot*.11f);
         }
