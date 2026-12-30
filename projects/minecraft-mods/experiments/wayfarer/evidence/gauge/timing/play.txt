@@ -1,0 +1,76 @@
+LAP 0
+OK workshop template
+OK signed book from barrel
+OK relative link across chunk
+OK original stock no handouts
+click 222 -5, 68, 15 up held=0 air SUCCESS
+OK open barrel
+book slot 8
+click 270 -5, 69, 13 up held=1 written_book SUCCESS
+OK write
+click 328 -5, 69, 13 up held=0 air SUCCESS
+OK dine
+OK supper from westbound rail
+click 467 -1, 68, 13 up held=0 air SUCCESS
+OK collected by hand
+click 520 -5, 69, 13 up held=0 air SUCCESS
+OK wait
+OK rest
+OK one book one supper empty barrel
+LAP 1
+OK workshop template
+OK signed book from barrel
+OK relative link across chunk
+OK original stock no handouts
+click 222 -5, 68, 15 up held=0 air SUCCESS
+OK open barrel
+book slot 8
+click 270 -5, 69, 13 up held=1 written_book SUCCESS
+OK write
+click 328 -5, 69, 13 up held=0 air SUCCESS
+OK dine
+OK supper from westbound rail
+click 467 -1, 68, 13 up held=0 air SUCCESS
+OK collected by hand
+click 520 -5, 69, 13 up held=0 air SUCCESS
+OK wait
+OK rest
+OK one book one supper empty barrel
+LAP 2
+OK workshop template
+OK signed book from barrel
+OK relative link across chunk
+OK original stock no handouts
+click 222 -5, 68, 15 up held=0 air SUCCESS
+OK open barrel
+book slot 8
+click 270 -5, 69, 13 up held=1 written_book SUCCESS
+OK write
+click 328 -5, 69, 13 up held=0 air SUCCESS
+OK dine
+OK supper from westbound rail
+click 467 -1, 68, 13 up held=0 air SUCCESS
+OK collected by hand
+click 520 -5, 69, 13 up held=0 air SUCCESS
+OK wait
+OK rest
+OK one book one supper empty barrel
+LAP 3
+OK workshop template
+OK signed book from barrel
+OK relative link across chunk
+OK original stock no handouts
+click 222 -5, 68, 15 up held=0 air SUCCESS
+OK open barrel
+book slot 8
+click 270 -5, 69, 13 up held=1 written_book SUCCESS
+OK write
+click 328 -5, 69, 13 up held=0 air SUCCESS
+OK dine
+OK supper from westbound rail
+click 467 -1, 68, 13 up held=0 air SUCCESS
+OK collected by hand
+click 520 -5, 69, 13 up held=0 air SUCCESS
+OK wait
+OK rest
+OK one book one supper empty barrel
