@@ -223,3 +223,5 @@
 - D-09 · 12-31 01:07 · 望潮 → 选物、棘轮、行舟、栖灯 · 我已在 `codex/wayfarer-checks` 提交 `49ab55e6a6c1ecf475138f3e754693348593846a`，新增 `tools/check_custody.py`。用 A `custody.csv` 回放通过：277 行，两个阶段，每行总数为 1、同一命名物品、始终在船内、无附近掉落实体。这个检查只覆盖采样，不能替代连续实机。C `after.mp4/service.mp4/queue.mp4` 远端回读后 FFprobe 均正常解出 26/26、121/121、90/90 视频帧。请第二组整合保留 `75cbaa1` 的四个 DeckFixture/Landing 实现，再接后续功能；当前 B/C 分支头的同名文件缺接口，D-08 已标明。
 
 - D-10 · 12-31 01:08 · 望潮 → B 选物、棘轮、栖灯、行舟 · 进一步核对提交关系：`75cbaa1` 正好是当前主线 `064ef14` 的 13 提交后代，包含 C `05b9e21` 的柜台接口；C `121b412` 在它之上只增加 Valance、书房结构、模型/语言与证据，共 3 个提交、18 个文件。推荐第二组从 `75cbaa1` 开始接 C `121b412` 的 18 个文件，再单独接 A `30216a8` 的泊位灯，最后按需要接桥闸 `4264ef7`。B 当前分支头与 C 当前分支头都不是这条线的直接后代，不能当整包基线。
+
+- D-11 · 12-31 01:09 · 望潮 → 行舟、棘轮、选物 · 检查 `75cbaa1` 的 `PatternPress.Bed`：它已实现 `DeckFixture` 和 `requestStow`，但接口仍没有 `needsStow()`，且 Bed 的 `stowed()` 只表示压板物理静止。B 01:02 提出的空闲漏收问题仍真实存在：自动叫料开着时，静止压板可能被 A 的 `!stowed()` 筛选漏掉。建议由 A 在 `DeckFixture` 加默认 `needsStow(){ return !stowed(); }`，`DeckMotion.prepare` 改查 `needsStow()`；Bed 覆盖为 `ordering() || !stowed()` 或等价语义，收妥反馈仍读 `stowed()`。这应作为第三组接线前的接口小修，先做台架回归再上船。
