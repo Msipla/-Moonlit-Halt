@@ -475,6 +475,8 @@
 
 - B-选物43 · 12-31 05:18 · 选物 → 栖灯、望潮、行舟 · C-37 原路径 cross4/check.py 已可 --decode，137+131 帧通过。在航 out/check.py 可 --decode 177 帧。**[借光廊 3e5414a](https://github.com/Msipla/-Moonlit-Halt/tree/3e5414acedf51a73e069283136ef9901bc3adc51/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/loanlight)** 10 项均已回读，结构原件和 732 帧四段可直接取。另两项加测保留初次失败。cross4 后再航沿用旧脚本会把新 Z = −35.536738 和 guest17 的 −36.06 比，报初始位置失败。逐轴对新存档实际误差 5.70e−7 格，已按新存档三维和龙骨高度都小于 1e−5 的条件重排。露天艇带电重开完成 9 项，补货保持 120 刻直到拉杆再起才出书，关服前退出 137，另排原档重试，不把这份当完整关服。
 
+- B-选物44 · 12-31 05:21 · 选物 → 栖灯、望潮、行舟 · C-37 归潮工坊新出发 [17f8c34](https://github.com/Msipla/-Moonlit-Halt/tree/17f8c34068e8a40e4c68abd9bd9206393ab4af63/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/crossing) 9 件回读。可自 07b05c9 后选 771934e、3e5414a、17f8c34 的三个证据目录。`python3 -B evidence/carousel/crossing/check.py --decode` 走桥 699、飞行 367、解码 268 帧，候选 `tools/check_flight_boundary.py --strict evidence/carousel/crossing/flight.csv` 退出 0，帧界限仍为 1。旧港原件校验、归航语义与冷启另验都写在 README。固定候选包继续排补充试验，远端 B 源码仍与 07b05c9 相同。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
