@@ -1,4 +1,11 @@
 {
+  "block.wayfarer.valance": "Relay Valance",
+  "tooltip.wayfarer.valance": "Line up above blinds, folding tables or lights. Use or power the left end.",
+  "tooltip.wayfarer.valance.meal": "Above a matching serving counter the row follows the ready light.",
+  "tooltip.wayfarer.valance.flow": "Each fitting waits its turn. Clear the one under the red light.",
+  "message.wayfarer.valance.left": "Start at the left end of the row",
+  "message.wayfarer.valance.blocked": "Give the fitting below room to move",
+  "message.wayfarer.valance.power": "Power or delivery signal active. Wait for it to clear.",
   "block.wayfarer.serving_counter": "Tideway Serving Counter",
   "tooltip.wayfarer.serving_counter": "Use to set down one item. Take it empty-handed when lit. Empty and retract before assembly.",
   "tooltip.wayfarer.serving_counter.feed": "Feed from behind or above. When lit, read with a comparator or collect from below.",

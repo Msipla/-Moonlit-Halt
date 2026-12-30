@@ -55,8 +55,8 @@ final class CounterRenderer implements BlockEntityRenderer<ServingCounter.Tray> 
             var renderer=Minecraft.getInstance().getItemRenderer();
             var model=renderer.getModel(cargo,t.getLevel(),null,0);
             boolean solid=model.isGui3d();
-            float scale=solid?.24f:.46f;
-            pose.translate(.5,(solid?10.83:9.28)/16,.5);
+            float scale=solid?.21f:.46f;
+            pose.translate(.5,(solid?10.68:9.28)/16,.5);
             if(!solid)pose.mulPose(Axis.XP.rotationDegrees(-90));
             pose.mulPose(Axis.YP.rotationDegrees(180));
             pose.scale(scale,scale,scale);

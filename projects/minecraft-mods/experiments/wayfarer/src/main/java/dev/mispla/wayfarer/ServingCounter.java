@@ -125,9 +125,26 @@ final class ServingCounter extends HorizontalDirectionalBlock implements EntityB
         @Override public void load(CompoundTag tag){
             super.load(tag);
             step=Math.min(TRAVEL,Math.max(0,tag.getInt("Step")));
-            cargo=ItemStack.of(tag.getCompound("Serving"));
+            cargo=tag.contains("Serving")?ItemStack.of(tag.getCompound("Serving")):ItemStack.EMPTY;
         }
-        @Override public CompoundTag getUpdateTag(){return saveWithoutMetadata();}
+        @Override public CompoundTag getUpdateTag(){
+            // Only sync the display, not the pages of a book or a box's nested inventory.
+            var tag=new CompoundTag();
+            tag.putInt("Step",step);
+            if(!isEmpty()){
+                var show=new ItemStack(cargo.getItem());
+                var data=cargo.getTag();
+                if(data!=null){
+                    for(String key:List.of("Damage","Potion","CustomPotionColor","CustomModelData","Trim"))
+                        if(data.contains(key))show.getOrCreateTag().put(key,data.get(key).copy());
+                    var display=data.getCompound("display");
+                    if(display.contains("color"))show.getOrCreateTagElement("display").putInt("color",display.getInt("color"));
+                    if(cargo.isEnchanted())show.getOrCreateTag().put("Enchantments",cargo.getEnchantmentTags().copy());
+                }
+                tag.put("Serving",show.save(new CompoundTag()));
+            }
+            return tag;
+        }
         @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 
         @Override public int getContainerSize(){return 1;}

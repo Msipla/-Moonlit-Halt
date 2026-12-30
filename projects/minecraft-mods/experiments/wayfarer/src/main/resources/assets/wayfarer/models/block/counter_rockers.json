@@ -9,8 +9,8 @@
     {"from":[3.36,8,7.6],"to":[4.24,11.6,8.4],"faces":{"north":{"texture":"#brass"},"south":{"texture":"#brass"},"east":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
     {"from":[3.25,7.53,7.53],"to":[4.35,8.47,8.47],"faces":{"north":{"texture":"#hull"},"south":{"texture":"#hull"},"east":{"texture":"#hull"},"west":{"texture":"#hull"},"up":{"texture":"#hull"},"down":{"texture":"#hull"}}},
     {"from":[3.26,11.1,7.5],"to":[4.34,12.1,8.5],"faces":{"north":{"texture":"#brass"},"south":{"texture":"#brass"},"east":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
-    {"from":[11.76,8,7.6],"to":[12.639999999999999,11.6,8.4],"faces":{"north":{"texture":"#brass"},"south":{"texture":"#brass"},"east":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
-    {"from":[11.649999999999999,7.53,7.53],"to":[12.75,8.47,8.47],"faces":{"north":{"texture":"#hull"},"south":{"texture":"#hull"},"east":{"texture":"#hull"},"west":{"texture":"#hull"},"up":{"texture":"#hull"},"down":{"texture":"#hull"}}},
-    {"from":[11.66,11.1,7.5],"to":[12.739999999999998,12.1,8.5],"faces":{"north":{"texture":"#brass"},"south":{"texture":"#brass"},"east":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}}
+    {"from":[11.76,8,7.6],"to":[12.64,11.6,8.4],"faces":{"north":{"texture":"#brass"},"south":{"texture":"#brass"},"east":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"from":[11.65,7.53,7.53],"to":[12.75,8.47,8.47],"faces":{"north":{"texture":"#hull"},"south":{"texture":"#hull"},"east":{"texture":"#hull"},"west":{"texture":"#hull"},"up":{"texture":"#hull"},"down":{"texture":"#hull"}}},
+    {"from":[11.66,11.1,7.5],"to":[12.74,12.1,8.5],"faces":{"north":{"texture":"#brass"},"south":{"texture":"#brass"},"east":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}}
   ]
 }
