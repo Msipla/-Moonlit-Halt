@@ -72,6 +72,10 @@ final class ServingCounter extends HorizontalDirectionalBlock implements EntityB
             var held=sp.getMainHandItem();
             if(held.isEmpty()&&t.presented()){
                 sp.setItemInHand(hand,t.removeItem(0,1));
+                // The player can receive the slot change before the tray's next tick.
+                // Only a hand take is final here. Hopper extractions can roll back.
+                sp.connection.send(t.getUpdatePacket());
+                sp.containerMenu.broadcastChanges();
                 w.playSound(null,p,SoundEvents.ITEM_FRAME_REMOVE_ITEM,SoundSource.BLOCKS,.22f,1.12f);
             }else if(t.canPlaceItem(0,held)){
                 t.setItem(0,held.split(1));
