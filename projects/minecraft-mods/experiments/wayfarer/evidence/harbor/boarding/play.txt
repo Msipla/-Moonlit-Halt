@@ -1,0 +1,38 @@
+READY (-0.5000034868717194, 71.00108862929058, -15.78532619588077)
+OK loaded stopped ship
+OK original pier position
+OK harbor placed from nbt
+OK order panel linked to empty wheel
+OK counter stowed
+OK no book before test
+origin class_2338{x=-49, y=68, z=-39} edge (-3.500E+0  7.050E+1 -1.579E+1) shelf class_2338{x=-20, y=71, z=-28} sign class_2338{x=-21, y=72, z=-28}
+OK first three cells clear, fourth hits real hull
+use Block{wayfarer:shutter}[facing=east] CONSUME
+use Block{wayfarer:shutter}[facing=east] CONSUME
+OK three-block stroke
+use Block{wayfarer:shutter}[facing=east] CONSUME
+OK first extension
+use Block{wayfarer:slide_stroke}[facing=east,reach=3] CONSUME
+use Block{wayfarer:slide_stroke}[facing=east,reach=3] CONSUME
+OK power follows berth
+use Block{wayfarer:shutter}[facing=east] CONSUME
+OK initial retract
+OK hand initially free
+OK moored and bridge open
+click 230 -21, 72, -28 south held=0 air SUCCESS
+OK presented at window
+click 338 -20, 71, -28 up held=0 air SUCCESS
+OK client hand received
+OK signed pages intact
+walk 371 took=45 at=(-19.5, 71.0, -15.911802491151134) left=0.36180249115113305
+OK walk 371
+walk 388 took=78 at=(-3.1408094227488546, 71.00108851791548, -15.541389544606702) left=0.22184299356338594
+OK walk 388
+OK walked aboard
+OK deck still moored
+OK on board before departure
+OK departure and retract
+OK docked after travel
+OK shore disconnected
+OK still holding original
+OK earlier supper aboard

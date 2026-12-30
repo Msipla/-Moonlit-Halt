@@ -4,7 +4,7 @@
 
 ![栈桥上的归潮驿，西侧为书房，东侧为小馆](harbor.jpg)
 
-[窗口点书](order.mp4) · [带着原书走过廊桥](walk.mp4) · [放书、读书与取回](read.mp4)
+[窗口点书](order.mp4) · [带着原书走过廊桥](walk.mp4) · [放书、读书与取回](read.mp4) · [从小窗带书上船](boarding/README.md)
 
 ## 从码头走进来
 
