@@ -264,7 +264,7 @@
 
 ## 机械与生活
 
-**2026-12-30 · 待开发**　承接 `Msipla/-Moonlit-Halt` 的 `codex/wayfarer` 分支，目录 `projects/minecraft-mods/experiments/wayfarer/`。讨论基线为 [476f987](https://github.com/Msipla/-Moonlit-Halt/commit/476f9876a2457814c9cf8962ec0886e2875f8c4c) 的 [0.6.0-rig.1](README.md#rig-1) 和[上轮实测](evidence/rig-1/checks.txt)。按篇首协作约定核对最新分支、适用规范和已有进展，从实际状态接续。
+**2026-12-30 · 开发版 0.6.0-tide.1 已完成，待玩家验收**　承接 `Msipla/-Moonlit-Halt` 的 `codex/wayfarer` 分支，目录 `projects/minecraft-mods/experiments/wayfarer/`。讨论基线为 [476f987](https://github.com/Msipla/-Moonlit-Halt/commit/476f9876a2457814c9cf8962ec0886e2875f8c4c) 的 [0.6.0-rig.1](README.md#rig-1) 和[上轮实测](evidence/rig-1/checks.txt)。按篇首协作约定核对最新分支、适用规范和已有进展，从实际状态接续。
 
 ### 这次想让玩家感受到什么
 
@@ -298,3 +298,23 @@
 
 - **给玩家**　沿用私下试玩方式，阶段完成后统一交付可安装的开发版 JAR、配套试玩存档、简短上手说明和实机演示。让玩家能亲手复现。录像兼顾舱内和外景，保留关键动作的连续过程，能看清玩家改了什么、屋里屋外发生了什么。
 - **给项目**　在原分支按可独立验证的节点增量提交实现、资源、必要测试、玩法说明与实测记录。使用独立世界或副本，检查连续画面中的停顿、跳变、穿插与滑移，修正后复看。记录构建和复现条件、实测边界与遗留问题，区分脚本辅助、人工试玩和玩家验收。阶段进展和交接续写在本节。
+
+### 本轮接续 · 松汀湾的晚灯
+
+[安装与第一次出航](README.md#tide-1) · [实机记录、复测方法和校验值](evidence/tide-1/checks.txt) · [收桨后](evidence/tide-1/lantern.jpg) · [接水时](evidence/tide-1/touch.jpg) · [改装冲突](evidence/tide-1/fit.jpg)
+
+本轮从 a6e028a 接续。编译产物、独立试玩世界及带原声与操作说明的录像按约定私下交付。分支只新增本阶段源码、素材、测试、玩法说明和必要证据，旧安装包与上轮交付保留。
+
+| 提交 | 设计和实测结论 |
+| --- | --- |
+| [95cc654](https://github.com/Msipla/-Moonlit-Halt/commit/95cc65401873e882b812920c6ea48cb15ba4347f) | 用实际高度和垂直速度交接形态。飞行托降、接水后收桨。水面起飞先展开，再抬高三格。保留随时制动、行程反转与受阻驻停。 |
+| [7bdffa9](https://github.com/Msipla/-Moonlit-Halt/commit/7bdffa9f23c3f6c5508571e193db68eeb066bafa) | 折冠的两段桨叶合成一盏廊灯。灯座参与方块照明，灯片跟随机构。机座背后的吊灯、台灯、壁灯和另一座折冠可以借用同一条直线。玻璃隔风，帘子还能隔开灯组。 |
+| [93a2ad4](https://github.com/Msipla/-Moonlit-Halt/commit/93a2ad4bb27ea54f5cadf2d78f2e2a96d70712db) | 简化首次出航，单轨可以试框房间。预演标出滑道与桨盘的交点，区分整机受阻和仅限制悬停推舱。可以保留布局，也能试转并撤销。确认施工前不会替玩家挪机件。 |
+| [5bff2bf](https://github.com/Msipla/-Moonlit-Halt/commit/5bff2bfc37eed4b5cb7617644466cbf7c27ee30b) | 深水拒绝落轮。吊灯可手试风路。修订跨区块时乘员判定和 VS 的客户端实体更新顺序，补资源解析检查与操作提示。 |
+| [82d5855](https://github.com/Msipla/-Moonlit-Halt/commit/82d585515f342ca97e89abb505a3a9245e60d3d0) | 接水时沿船底铺开会消退的短波，只在实际水面上绘制。实测栈桥靠近落点时 16 块木板保留。 |
+| [0677e0f](https://github.com/Msipla/-Moonlit-Halt/commit/0677e0f93ec96aae71f963a582a6872c50da979b) | 旧高空存档里脚底可能比甲板高约 0.16 格，原保护漏查。补脚下支撑判断和回归。模拟连续两次跌穿可回船，横向离开不会被拉回。 |
+| [02366f7](https://github.com/Msipla/-Moonlit-Halt/commit/02366f7da25f9e474d82273c8582eb039af37615) | 原试铃在持续桨声中太轻。为铜片做了独立短音效和字幕。开帘、受阻、启桨和接水分别调整强弱，不逐叶播声。 |
+
+**取舍与交接**　保留自由布置，未要求四向配平、接线或强制日常维护。先把一组机械从造型、风路、灯光做到能实际使用。没有给每种活动件都赋予新用途。折冠仍与整船控制器及 VS2 配合，未按每片桨计算推力。风路限三层直线，水波、沥水只做局部表现。动态外观不提供可站立的碰撞面。
+
+开发版用 Minecraft Java 1.20.1、Java 17、Fabric Loader 0.17.2、Fabric API 0.92.6+1.20.1、VS 2.4.11 Fabric。构建、真实客户端脚本辅助生存、跨区块、读档对照及连续画面复查见实测记录。尚未经过玩家验收、Windows 独显、光影、多人与长期整合包验证。建议先听试玩反馈，尤其是驾驶面板第一眼能否找对按键、折冠光色是否适合常住、换形时能否感觉到船体受力。升级 VS 前先复查两个移动包回调，慢加载、多人高空重进与岸线复杂的基地仍值得专项复测。
