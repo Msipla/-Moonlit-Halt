@@ -76,12 +76,14 @@ if __name__ == "__main__":
     data = (root / "service.txt").read_text(encoding="utf8").splitlines()
     kitchen, valance = check(data)
     print(f"OK: {kitchen} kitchen, {valance} valance samples")
-    with (root / "service-frames.csv").open(encoding="utf8") as f:
-        rows = list(csv.DictReader(f))
+    rows = []
+    for name in ("service", "pass"):
+        with (root / (name + "-frames.csv")).open(encoding="utf8") as f:
+            rows.extend(csv.DictReader(f))
     if "--decode" in sys.argv:
         with (root / "counter-frames.csv").open(encoding="utf8") as f:
             decode(root, "counter", [float(r["elapsed_ms"]) for r in csv.DictReader(f)])
-    for clip in ("service", "valance"):
+    for clip in ("service", "valance", "fitout", "delivery", "queue"):
         times = [float(r["elapsed_ms"]) for r in rows if r["clip"] == clip]
         gaps = [b - a for a, b in zip(times, times[1:])]
         require(len(times) > 1 and times[0] == 0 and min(gaps) > 0, clip)
