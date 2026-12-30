@@ -118,6 +118,7 @@ final class Shuttle extends BaseEntityBlock {
         Unit(BlockPos pos,BlockState state){super(TYPE,pos,state);length=gate()?1:2;}
         boolean gate(){return getBlockState().is(GATE);}
         Direction face(){return getBlockState().getValue(FACE);}
+        public boolean requestStow(ServerPlayer player){return Linkage.stow(player,this);}
         public boolean readyForAssembly(){return stowed()&&empty()&&Linkage.idle(this);}
         public List<BlockPos> links(){
             var out=new ArrayList<BlockPos>(2);

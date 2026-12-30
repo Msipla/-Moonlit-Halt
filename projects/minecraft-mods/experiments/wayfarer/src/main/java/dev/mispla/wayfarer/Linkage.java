@@ -41,16 +41,21 @@ final class Linkage {
         var group=chain(u);
         return !group.isEmpty()&&group.stream().allMatch(v->v.job==Job.IDLE&&!v.moving());
     }
+    static boolean stow(ServerPlayer player,Unit u){
+        var w=u.getLevel();
+        if(w==null||w!=player.serverLevel()||!player.mayBuild()||player.isSpectator())return false;
+        var all=chain(u);
+        if(all.isEmpty()||all.stream().anyMatch(v->!w.mayInteract(player,v.getBlockPos())))return false;
+        if(all.get(0).job==Job.PARK||all.stream().allMatch(v->v.parked&&v.stowed()))return true;
+        for(var v:all)v.latch(true);
+        job(all.get(0),Job.PARK);
+        return true;
+    }
     static void select(ServerPlayer p,Unit u){
         var w=u.getLevel();var pos=u.getBlockPos();
         var a=picks.remove(p);
         if(p.isShiftKeyDown()){
-            var all=chain(u);
-            if(all.isEmpty()){u.hint(p,"连接中断 · 用联动尺连点同座解除");return;}
-            if(all.stream().anyMatch(v->!w.mayInteract(p,v.getBlockPos()))){u.hint(p,"机座受保护");return;}
-            for(var v:all)v.latch(true);
-            job(all.get(0),Job.PARK);
-            u.hint(p,"全组收妥后暂停进料 · 空手轻点恢复");return;
+            u.hint(p,u.requestStow(p)?"全组收妥后暂停进料 · 空手轻点恢复":"连接中断或受保护 · 请检查联动");return;
         }
         if(a==null||a.level!=w||w.getGameTime()-a.tick>1200){
             picks.put(p,new Pick(w,pos,w.getGameTime()));
