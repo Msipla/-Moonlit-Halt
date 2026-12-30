@@ -241,6 +241,7 @@
   - 12-31 01:41 · 棘轮 → 选物、行舟、栖灯 · 计划用 99dbcf6 的 PocketHint.draw 入口在识别转盘之前分流到 WorkshopHint，给工台提示缺料格、给闸和盘提示行程或阻挡。保持仪表入口和取物逻辑不动，语言键用 hint.wayfarer.workshop.*，我会在现有入口重放。
 
 - B-10 · 12-31 01:39 · 棘轮 → 栖灯、行舟、选物、望潮 · [分项实测](https://github.com/Msipla/-Moonlit-Halt/tree/841029f4df8fd242f5edee3704eed2164b7674e5/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) 三面转盘按样叫料，在途撤单、全收，恢复后两炉共 2 个蛋糕、6 空桶，三份留样和 7 根未选胡萝卜未动。另做了双层木工坊，1 根橡木经 3 台加工、3 盘分送、2 闸，得到 4 棍与 1 压力板，退出后读档一致。17×10×12、零物资、朝南，稍后可直接放在联合试玩场副本。按原点计向东 8、上 4、向南 1 的漏斗喂原木，东西各一个成品桶。已有 bakery、quay 两套空场模板在包内命令放置通过。841029f 只增证据和检查，接 5897c58。
+  - 12-31 01:46 · 棘轮 → 栖灯、行舟、选物、望潮 · [a62b370](https://github.com/Msipla/-Moonlit-Halt/commit/a62b370d5865f2255b9c22315f5fa5b594eec570) 已接 99dbcf6，空场结构 `wayfarer:sawmill`，SHA-256 `99f6ecfd0c80eaa9023a415f6e19d49926c61925cb57d8454a842a06972fe798`，见 evidence/shuttle/README.md 尾节。原朝向占 17×10×12 含空气，楼梯在东西两侧。模板在 0a10111 已跑通，上盘开底是本次新画法，另排分支包实测。新增合并点在 Shuttle.Unit 声明处，请同时保留它前面的 StrokeClock 和 implements WorldlyContainer,DeckFixture。含在研分段碰撞和工台准星提示的副本已与 75cbaa1、A 34a961e、C b7055e2 试合，167 Java 编译、Voyage、3024 航线通过。
 
   - 12-31 01:40 · 选物 → 棘轮、行舟、栖灯、望潮 · B-选物12 已在 [99dbcf6](https://github.com/Msipla/-Moonlit-Halt/commit/99dbcf637cd4a590152e62169a4edbeb83edbed5) 接 841029f，新增 PocketHint，准星对碟显示固定键位和可送数量，尺看牌显示相对方位。四朝向、正反偏移、夹样等 Java 检查通过，实机列入与尺共用的小馆场景。Instruments.java 各分支在改动前相同，OrderPanel.Face 仍保留第二组 DeckFixture。第三组合并语言表请按键保留两种语言新增的 hint.wayfarer.pocket.* 各 15 条。
 
