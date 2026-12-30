@@ -39,6 +39,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     private Mode mode = Mode.LAND;
     Mode form(){return mode;}
     Shift shift;
+    Approach approach;
+    private int blockedLift;
     private Design plan = Design.ROVER;
     Design plan() { return plan; }
     boolean isSealed() { return sealed; }
@@ -86,6 +88,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(exposure!=0)tag.putLong("CollectorLight",exposure);
         tag.putString("Form",mode.name());
         if(shift!=null)shift.write(tag);
+        if(approach!=null)approach.write(tag);
         bridge.write(tag,true);
         patio.write(tag,true);
         wings.write(tag,true);
@@ -151,6 +154,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         mode = plan.start;
         for(var m:Mode.values()) if(m.name().equals(tag.getString("Form"))) mode=m;
         shift=Shift.read(tag,mode,plan);
+        approach=level!=null&&level.isClientSide?Approach.read(tag):null;
+        blockedLift=0;
     }
     static Drive aboard(ServerPlayer p) {
         var pos=CREW.get(p);
@@ -342,7 +347,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         ServerPlayNetworking.send(p,Wayfarer.NOTICE,packet);
     }
 
-    // Confirm again at the end. No provisional blocks, no respawning the base, no automatic takeoff.
+    // Both latches are checked at the real height. For presets Hull.change
+    // also hides the moving frame, so never call it to preview a descent.
     private boolean clear(ServerPlayer p,ServerShip ship,Mode next,boolean apply){
         var w=p.serverLevel();
         if(!plan.modes.contains(next)||next==mode||!ship.isStatic()||active||bridge.out()||
@@ -370,8 +376,113 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         }
         return false;
     }
-    private void tickShift(ServerLevel w,ServerShip ship,ServerPlayer p){
+    private void beginShift(ServerPlayer p,ServerShip ship,Mode next){
+        if(!clear(p,ship,next,false))return;
+        shift=new Shift(mode,next,level.getGameTime(),false);
+        if(plan!=Design.CUSTOM)FramePlate.begin(this);
+        syncHull();
+    }
+
+    private void change(ServerPlayer p,LoadedServerShip ship,Mode next){
+        if(!plan.modes.contains(next)||next==mode||!ownedBy(p)||!p.isAlive()||aboard(p)!=this)return;
+        var w=p.serverLevel();
+        var c=at(ship,0,0);
+        boolean touchdown=mode==Mode.AIR&&next==Mode.LAND;
+        boolean waterEntry=(mode==Mode.AIR||mode==Mode.LAND)&&(next==Mode.SEA||next==Mode.DIVE);
+        boolean surface=mode==Mode.DIVE&&(next==Mode.SEA||next==Mode.AIR);
+        if(touchdown||waterEntry||surface){
+            if(power(ship).count()==0){say(p,"动力缺失，请先整备");return;}
+            if(next==Mode.DIVE&&!readyToDive(p))return;
+            double target;
+            if(touchdown){
+                var ground=ground(w,ship);
+                if(!Double.isFinite(ground)){say(p,"先降至地面上方 8 格以内");return;}
+                if(flooded(ground,water(w,c))){say(p,"下方是深水，请选浮航");return;}
+                target=ground+Approach.GROUND;
+                if(target>c.y+.3){say(p,"附近有高地，请升高后移至平地");return;}
+            }else{
+                double sea=water(w,c,Approach.RANGE);
+                if(!Double.isFinite(sea)||Math.abs(sea-c.y)>Approach.RANGE){
+                    say(p,"请移到开阔水面上方 32 格以内");return;
+                }
+                if(!surface&&!Approach.deep(w,c.x,c.z,sea)){
+                    say(p,"浅滩不够深，请找至少两格深的水面");return;
+                }
+                target=sea+Approach.FLOAT;
+            }
+            if(Math.abs(c.y-target)>.045){
+                if(plan==Design.CUSTOM&&!report(p,rig.check(w,ship,worldPosition,mode,next)))return;
+                startLeg(p,ship,new Approach(next,target,w.getGameTime()));
+                return;
+            }
+        }
+        beginShift(p,ship,next);
+    }
+
+    private void startLeg(ServerPlayer p,LoadedServerShip ship,Approach leg){
+        double y=at(ship,0,0).y;
+        if(!report(p,leg.blocked(this,p.serverLevel(),ship,y,true)))return;
+        gear=steer=lift=idle=steeringTicks=liftTicks=blockedLift=0;
+        course=Double.NaN;
+        trip.warningTime=0;
+        approach=leg;active=true;altitude=leg.goal();height=y;
+        order=new Order(0,0,y,mode);
+        ship.setStatic(false);
+        syncHull();
+    }
+
+    private void park(LoadedServerShip ship){
+        order=null;
+        ship.setStatic(true);
+        active=false;
+        altitude=Double.NaN;
+        approach=null;
+        syncHull();
+    }
+
+    private void guide(ServerLevel w,LoadedServerShip ship,ServerPlayer pilot,Vector3d c,Power power){
+        var leg=approach;
+        long elapsed=w.getGameTime()-leg.start();
+        double speed=ship.getVelocity().length();
+        if(pilot==null||power.count()==0||ship.isStatic()||elapsed<0||elapsed>560||
+            leg.target()==Mode.DIVE&&!sealed){
+            park(ship);
+            if(pilot!=null)say(pilot,"交接中止，保持当前形态 · 请检查动力与舱室");
+            return;
+        }
+        boolean done=leg.settled(c.y,speed);
+        if(done||elapsed%3==0){
+            var hit=leg.blocked(this,w,ship,c.y,false);
+            if(hit!=null){
+                park(ship);say(pilot,"路径被占用，已驻停 · "+hit.object().getString()+" "+hit.contact().toShortString());return;
+            }
+            if(leg.land()){
+                double floor=ground(w,ship);
+                if(!Double.isFinite(floor)||Math.abs(floor+Approach.GROUND-leg.goal())>.1){
+                    park(ship);say(pilot,"落点有变，已悬停");return;
+                }
+            }else if(!leg.lift(mode)){
+                double sea=water(w,c,Approach.RANGE);
+                if(!Double.isFinite(sea)||Math.abs(sea+Approach.FLOAT-leg.goal())>.1||
+                    mode!=Mode.DIVE&&!Approach.deep(w,c.x,c.z,sea)){
+                    park(ship);say(pilot,"水面有变，已驻停");return;
+                }
+            }
+        }
+        if(done){
+            park(ship);
+            if(!leg.lift(mode))beginShift(pilot,ship,leg.target());
+            return;
+        }
+        blockedLift=elapsed>20&&speed<.045&&Math.abs(leg.goal()-c.y)>.12?blockedLift+1:0;
+        if(blockedLift>24){park(ship);say(pilot,"升降受阻，保持当前形态");return;}
+        height=leg.command(c.y);
+        order=new Order(0,0,height,mode);
+    }
+
+    private void tickShift(ServerLevel w,LoadedServerShip ship,ServerPlayer p){
         long now=w.getGameTime();
+        var before=mode;
         if(p==null || !ship.isStatic() || now<shift.start()){
             shift=null;
         }else if(!shift.finished(now)){
@@ -386,12 +497,22 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         }else shift=shift.reverse(now);
         if(shift==null)FramePlate.release(this,w);
         syncHull();
+        if(mode==Mode.AIR&&(before==Mode.SEA||before==Mode.DIVE)){
+            double surface=water(w,at(ship,0,0));
+            double y=at(ship,0,0).y;
+            if(Double.isFinite(surface)&&Math.abs(surface+Approach.FLOAT-y)<.15)
+                startLeg(p,ship,new Approach(Mode.AIR,y+Approach.RISE,now));
+        }
     }
     void input(ServerPlayer p,int a) {
         if(!p.getUUID().equals(owner) || p.isSpectator()) { say(p,"仅部署者可以驾驶");return; }
         ServerLevel w=p.serverLevel();
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,worldPosition);
         if(ship==null) return;
+        if(approach!=null){
+            if(a==0){park(ship);say(p,"已驻停  ·  保持"+mode.title);}
+            return;
+        }
         if(a!=0&&CabinRest.asleep(this)){say(p,"还有人在卧铺休息");return;}
         if(shift!=null){
             if(a==0&&!shift.returning()){
@@ -429,11 +550,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(a>=10 && a<=13) {
             var next=Mode.values()[a-10];
             if(active || !ship.isStatic()){say(p,"请先制动并停稳");return;}
-            if(clear(p,ship,next,false)){
-                shift=new Shift(mode,next,w.getGameTime(),false);
-                if(plan!=Design.CUSTOM)FramePlate.begin(this);
-                syncHull();
-            }
+            change(p,ship,next);
             return;
         }
         var center=at(ship,0,0);
@@ -481,10 +598,11 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         else { altitude=Double.NaN;lift=a==5 ? 1:-1; liftTicks=4; }
     }
 
-    private double water(ServerLevel w,Vector3d c) {
+    private double water(ServerLevel w,Vector3d c) {return water(w,c,11);}
+    private double water(ServerLevel w,Vector3d c,int range) {
         int start=Mth.floor(c.y);
         BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
-        for(int y=start+3;y>=start-11;y--) {
+        for(int y=start+3;y>=start-range;y--) {
             pos.set(Mth.floor(c.x),y,Mth.floor(c.z));
             if(w.getFluidState(pos).is(FluidTags.WATER)) {
                 while(y<w.getMaxBuildHeight() && w.getFluidState(pos.setY(y+1)).is(FluidTags.WATER)) y++;
@@ -568,6 +686,10 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 ServerPlayNetworking.send(p,Wayfarer.STATUS,data);
             }
         }
+        if(approach!=null){
+            guide(w,ship,pilot,c,power);
+            return;
+        }
         if(shift!=null){
             tickShift(w,ship,pilot);
             return;
@@ -623,7 +745,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 // direction. Do not command a descent while coasting to rest.
                 int lead=-3*Integer.signum(gear);
                 double surface=water(w,c);
-                if(!flooded(ground,surface))desired=ground+1.64;
+                if(!flooded(ground,surface))desired=ground+Approach.GROUND;
                 if(lead!=0){
                     double ahead=water(w,at(ship,0,lead));
                     if(Double.isFinite(ahead)&&flooded(ground(w,ship,lead),ahead)){
@@ -635,10 +757,10 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         else {
             double water=water(w,c);
             if(!Double.isFinite(water)) { stop("水域中断  ·  已制动"); turn = vertical = 0; }
-            else if(mode==Mode.SEA)desired=water+.42;
+            else if(mode==Mode.SEA)desired=water+Approach.FLOAT;
             else {
-                if(altitude>water+.42)altitude=water+.42;
-                desired=Math.min(water+.42,desired+vertical*.12);
+                if(altitude>water+Approach.FLOAT)altitude=water+Approach.FLOAT;
+                desired=Math.min(water+Approach.FLOAT,desired+vertical*.12);
             }
         }
         // Do not accumulate a huge height command while pressing against rock.

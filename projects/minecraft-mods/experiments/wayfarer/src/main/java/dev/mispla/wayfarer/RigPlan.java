@@ -155,7 +155,17 @@ record RigPlan(List<Mount> mounts) {
         }
         return null;
     }
+    Clearance sweep(ServerLevel w,ServerShip ship,BlockPos base,Mode from,Mode to,double dy){
+        for(var m:mounts){
+            var hit=outside(w,ship,base,m.space(from,to),to,dy);
+            if(hit!=null)return hit;
+        }
+        return null;
+    }
     private static Clearance outside(ServerLevel w,ServerShip ship,BlockPos base,Zone zone,Mode to){
+        return outside(w,ship,base,zone,to,0);
+    }
+    private static Clearance outside(ServerLevel w,ServerShip ship,BlockPos base,Zone zone,Mode to,double dy){
         var tr=ship==null?null:ship.getShipToWorld();
         var low=base.offset(zone.low);
         var high=base.offset(zone.high);
@@ -166,7 +176,7 @@ record RigPlan(List<Mount> mounts) {
             var bounds=new AABBd(low.getX()+.02,low.getY()-down,low.getZ()+.02,
                 high.getX()+.98,high.getY()+.98,high.getZ()+.98);
             if(tr!=null)bounds.transform(tr);
-            var sweep=new AABB(bounds.minX,bounds.minY,bounds.minZ,bounds.maxX,bounds.maxY,bounds.maxZ);
+            var sweep=new AABB(bounds.minX,bounds.minY,bounds.minZ,bounds.maxX,bounds.maxY,bounds.maxZ).expandTowards(0,dy,0);
             if(Hull.obstacle(w,ship,sweep,to,zone.low,low)==null)return null;
         }
         for(var cell:zone.cells()){
@@ -177,7 +187,7 @@ record RigPlan(List<Mount> mounts) {
             var box=new AABBd(at.getX()+.02,at.getY()-bottom,at.getZ()+.02,
                 at.getX()+.98,at.getY()+.98,at.getZ()+.98);
             if(tr!=null)box.transform(tr);
-            var area=new AABB(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ);
+            var area=new AABB(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ).expandTowards(0,dy,0);
             var hit=Hull.obstacle(w,ship,area,to,cell,world);
             if(hit!=null)return hit;
         }

@@ -21,6 +21,10 @@ final class ShiftDisplay {
         var drive=currentDrive();
         return drive==null?null:drive.shift;
     }
+    static Approach approach(){
+        var drive=currentDrive();
+        return drive==null?null:drive.approach;
+    }
     private static String title(Mode m){
         var d=currentDrive();
         return m==Mode.LAND&&d!=null&&d.plan()==Design.ROVER?"房车":m.title;

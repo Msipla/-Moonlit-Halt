@@ -265,7 +265,7 @@ public final class Cockpit implements ClientModInitializer {
                 else if(held.is(Wayfarer.KIT))mc.setScreen(new Shipyard(Design.settings(held)));
             }
             // Braking takes priority even if a turn or lift key remains held.
-            if(ShiftDisplay.current()!=null){waitForRelease=true;return;}
+            if(ShiftDisplay.current()!=null||ShiftDisplay.approach()!=null){waitForRelease=true;return;}
             if (!ready || !pilot || deckOut() || mc.screen != null || brake.isDown()) return;
             if (waitForRelease) {
                 waitForRelease = faster.isDown() || slower.isDown() || left.isDown() || right.isDown()
@@ -305,7 +305,7 @@ public final class Cockpit implements ClientModInitializer {
         private final EnginePanel room=new EnginePanel();
         private final BridgePanel desk=new BridgePanel();
         private boolean canDrive(){
-            return station!=null&&station.equals(keel)&&ticks>0&&pilot&&!inspect&&!enginesOpen&&!deckOut()&&ShiftDisplay.current()==null;
+            return station!=null&&station.equals(keel)&&ticks>0&&pilot&&!inspect&&!enginesOpen&&!deckOut()&&ShiftDisplay.current()==null&&ShiftDisplay.approach()==null;
         }
         @Override public boolean mouseClicked(double mx,double my,int button){
             if(button==0 && canDrive() && desk.begin(mx-x,my-y))return true;
@@ -331,7 +331,7 @@ public final class Cockpit implements ClientModInitializer {
         }
         private int shownAction=-1;
         private int dockAction() {
-            if(ShiftDisplay.current()!=null)return 0;
+            if(ShiftDisplay.current()!=null||ShiftDisplay.approach()!=null)return 0;
             if (running) return 0;
             if (deckOut()) return deckBusy() || bridge!=0 && patio!=0 ? -1 : stowAction();
             return design==Design.CUSTOM && mode!=3 ? 37 : -1;
@@ -431,28 +431,30 @@ public final class Cockpit implements ClientModInitializer {
 
         public void render(GuiGraphics g,int mx,int my,float dt) {
             var shift=ShiftDisplay.current();
-            if(running||deckOut()||shift!=null)inspect=false;
+            var leg=ShiftDisplay.approach();
+            boolean free=leg==null;
+            if(running||deckOut()||shift!=null||!free)inspect=false;
             else if(obstruction!=null)inspect=true;
-            if(shift!=null||inspect||leaking())enginesOpen=false;
+            if(!free||shift!=null||inspect||leaking())enginesOpen=false;
             boolean model=shift!=null||inspect||enginesOpen;
             for(int i=0;i<4;i++){
                 modes[i].selected=shift!=null&&!shift.returning()?shift.to().ordinal()==i:mode==i;
-                modes[i].active=shift==null&&!running&&!deckOut()&&(mode==i?design!=Design.AURORA:pilot)&&design.modes.contains(Hull.Mode.values()[i]);
+                modes[i].active=free&&shift==null&&!running&&!deckOut()&&(mode==i?design!=Design.AURORA:pilot)&&design.modes.contains(Hull.Mode.values()[i]);
             }
             for(int i=0;i<gears.length;i++){
                 if(gears[i]==null)continue;
                 gears[i].selected=running&&gear==i-2;
                 gears[i].accent=gears[i].selected?GOLD:FOAM;
                 gears[i].visible=!model;
-                gears[i].active=!model && pilot && !deckOut();
+                gears[i].active=free && !model && pilot && !deckOut();
             }
             survey.visible=!model&&pilot&&mode==0&&!running&&!deckOut();
             layout.visible=layout.active=!model;
             view.setX(x+(survey.visible?102:128));view.setWidth(survey.visible?29:35);
             view.selected=scenic;
-            boolean railSlot=shift==null&&!inspect&&pilot&&!running&&mode!=3&&(patio==7||railReady&&!deckOut());
+            boolean railSlot=free&&shift==null&&!inspect&&pilot&&!running&&mode!=3&&(patio==7||railReady&&!deckOut());
             rail.visible=railSlot&&!enginesOpen;
-            plant.visible=shift==null&&!inspect&&!leaking();
+            plant.visible=free&&shift==null&&!inspect&&!leaking();
             plant.selected=enginesOpen;
             String plantLabel=enginesOpen?(railSlot?"返回":"返回驾驶"):"动力舱";
             if(!plant.getMessage().getString().equals(plantLabel))plant.setMessage(Component.literal(plantLabel));
@@ -470,18 +472,18 @@ public final class Cockpit implements ClientModInitializer {
             stowBridge.visible=stowPatio.visible=pair;
             stowBridge.active=stowPatio.active=pair && pilot && !deckBusy();
             brake.visible=!pair;
-            String action=shift!=null?shift.returning()?"正在复位":"取消变形":inspect?"返回驾驶":running?"制动驻停":patio==8?"滑动中":folding()?"折叠中":patio!=0?"收起"+annex():bridge==4?"伸缩中":
+            String action=!free?"中止升降":shift!=null?shift.returning()?"正在复位":"取消变形":inspect?"返回驾驶":running?"制动驻停":patio==8?"滑动中":folding()?"折叠中":patio!=0?"收起"+annex():bridge==4?"伸缩中":
                 bridge>0?"收回舷桥":design==Design.CUSTOM?"基地整备":"制动驻停";
             if (!brake.getMessage().getString().equals(action)) brake.setMessage(Component.literal(action));
-            brake.accent=running ? ALERT : GOLD;
+            brake.accent=running||!free ? ALERT : GOLD;
             shownAction=dockAction();
             brake.active=inspect||!pair && pilot && shownAction>=0 && (shift==null||!shift.returning());
             map.visible=!model;
             for(var b:turns)b.visible=!model;
             for(var b:vertical)b.visible=!model&&mode>=2;
             if(!canDrive())desk.cancel();
-            for(var b:turns)b.active=!model&&pilot&&!deckOut();
-            for(var b:vertical)b.active=!model&&pilot&&!deckOut()&&(mode==2||mode==3);
+            for(var b:turns)b.active=free&&!model&&pilot&&!deckOut();
+            for(var b:vertical)b.active=free&&!model&&pilot&&!deckOut()&&(mode==2||mode==3);
             Brass.base(g,x,y,308,226);
             label(g,design==Design.CUSTOM?"基地驾驶台":design.title+"驾驶台",29,10,IVORY);
             right(g,font,(running?mode==0?"行驶中":mode==2?"飞行中":"航行中":"驻停")+"    "+(sealed?"舱室密封":"舱室通风"),x+297,y+10,
@@ -517,6 +519,8 @@ public final class Cockpit implements ClientModInitializer {
                 !pilot?"仅部署者可以驾驶":
                 design==Design.CUSTOM && mode==3 && !running?"切出潜航后可整备主体与操作舷桥":
                 engines==0?"动力缺失，请补装机组并在基地整备":
+                !running && design!=Design.CUSTOM && fix.track().isEmpty() && fix.unfinished().isEmpty()?
+                    (mode==2?"先上升，再缓行":"点缓行出发")+"  ·  离开可走动，制动后停稳":
                 !running && !fix.unfinished().isEmpty()?"航图保留了未走完的航点，载入后可重新规划":
                 !running && !fix.track().isEmpty()?"手持普通书打开航图，可誊写本次航行手记":
                 power.flags()!=0||design==Design.CUSTOM?power.display(Hull.Mode.values()[mode])+
@@ -526,10 +530,10 @@ public final class Cockpit implements ClientModInitializer {
                 var form=Hull.Mode.values()[n];
                 tip=!design.modes.contains(form)?"当前预设不支持这种形态":running?"请先制动停稳":
                     deckOut()?"请先收起停驻部件":n==mode&&design!=Design.AURORA?"查看变形机构 · 再点一次返回驾驶":switch(form){
-                        case LAND -> "房车  ·  接近地面后切换，行驶中跟随地势";
-                        case SEA -> "浮航  ·  接近水面后切换，随水面调整高度";
-                        case AIR -> "飞行  ·  用升降控制离地高度，停车可悬停";
-                        case DIVE -> "潜航  ·  需在水域上方并保持密封，出水再扩建";
+                        case LAND -> mode==2?"平地上方 8 格内慢降，停稳后落轮":"陆巡  ·  靠近地面后切换，行驶中跟随地势";
+                        case SEA -> mode==3?"先上浮，接近水面再切浮航":"水面上方 32 格内减速入水  ·  接水后换形";
+                        case AIR -> mode==1||mode==3?"水面展桨后自动升 3 格  ·  制动可中止":"先展桨，再点上升  ·  制动可悬停";
+                        case DIVE -> "密封后在深水上方切换  ·  接水后按下降潜入";
                     };
             }
             if(survey.visible&&survey.isMouseOver(mx,my))tip="查看正前方五格  ·  基地可直接清理岩土";
@@ -539,6 +543,8 @@ public final class Cockpit implements ClientModInitializer {
             String aim=pilot&&!deckOut()?desk.hint(mx-x,my-y,precise):null;
             if(aim!=null&&fix.target()!=null)aim="接管航线  ·  "+aim;
             String msg=confirm?"解除定程，舱体留在当前位置。再次确认或等待取消。":leaking()?alarm():
+                leg!=null?leg.label(Hull.Mode.values()[mode],Cockpit.height)+"  ·  "+(leg.lift(Hull.Mode.values()[mode])?
+                    "升高后悬停":"到位转"+leg.target().title)+"，可中止":
                 noticeTicks>0?notice:deckOut()?tip:aim!=null?aim:!progress.isEmpty()?progress:tip;
             g.fill(x+10,y+172,x+298,y+191,INK);
             label(g,fit(font,msg,274),16,178,mode==3&&!sealed?ALERT:GOLD);

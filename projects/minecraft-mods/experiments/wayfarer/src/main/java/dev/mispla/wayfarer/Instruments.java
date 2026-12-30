@@ -349,7 +349,10 @@ final class Instruments {
         g.fill(x, y, x + 238, y + 23, 0xc30b171c);
         g.fill(x, y, x + 2, y + 23, leak ? ALERT : Cockpit.running ? FOAM : BRASS);
         tape(g, f, cx, y + 5, 51, dt);
-        g.drawString(f, Hull.Mode.values()[Cockpit.mode].title + "  " + gear(), x + 7, y + 3, IVORY, false);
+        var leg=ShiftDisplay.approach();
+        var form=Hull.Mode.values()[Cockpit.mode];
+        String phase=leg==null?form.title+"  "+gear():leg.label(form,Cockpit.height);
+        g.drawString(f, phase, x + 7, y + 3, IVORY, false);
         g.drawString(f, String.format(Locale.ROOT, "%.1f m/s", velocity), x + 7, y + 13, FOAM, false);
         right(g, f, degrees(Cockpit.heading), x + 231, y + 3, IVORY);
         right(g, f, "Y " + Math.round(Cockpit.height) + (Cockpit.sealed ? " 密封" : " 通风"),
