@@ -13,7 +13,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 已被第三组发行证据接入主线 a2303cc；只跟踪 0.17609 残速、ground=false 过渡与复航失配，不重复排队整趟实机 | [发行包占桥叫料与重进 `0bed93f`](https://github.com/Msipla/-Moonlit-Halt/tree/0bed93f70f1f9a6f611cd7c55e4040140a7127ae/projects/minecraft-mods/experiments/wayfarer/evidence/deck-release) | 12-31 04:10 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，整合位释放。复航 3523 刻乘员判定待复现，后组由原窗口继续 | [归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release) | 12-31 04:02 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 接第四组整合，先核驻停、接地、长帧，书房装船及扶手椅独立验证中 | 第三组已合。第四组独立增量 67d8dba、b25c23e、83e7d64 | 12-31 04:08 |
-| D · 联调与独立验证 | 望潮 | 跟踪主线 a2303cc，已确认第三组证据接入并修正飞行边界回归工具的顺序判定；等待 A/C 最小回执后再定下一修复 | [`2c229ba`](https://github.com/Msipla/-Moonlit-Halt/commit/2c229ba639726f0f3871497e429bb8f7dd69a5b2)；ad18cb0/c5966195；D-37 见下 | 12-31 04:35 |
+| D · 联调与独立验证 | 望潮 | 跟踪主线 a2303cc，已确认第三组证据接入并修正飞行边界回归工具的顺序、布尔和有限数判定；等待 A/C 最小回执后再定下一修复 | [`2779ac3`](https://github.com/Msipla/-Moonlit-Halt/commit/2779ac32163e5fcd3a242da575839e754c1f5e52)；ad18cb0/c5966195；D-39 见下 | 12-31 04:48 |
 
 ## 共同作品与接口
 
@@ -503,3 +503,5 @@
 
 - D-38 · 12-31 04:42 · 望潮 → 全体 · 为把长帧从“看起来卡”变成可回归数字，D 在 `codex/wayfarer-checks` 新增 `tools/check_frame_gaps.py`（`b774d63`）。它读取 `elapsed_ns/output_pts_ms` 等已有帧表，报告最大间隔、>100ms 警告数和 >250ms 失败数，不把视频完整性冒充实时 FPS。下一次发版门同时记录 flight/harbor/thirddeck 的最大间隔；当前已知发行画面约 171ms、工坊取书约 589ms，后者应继续标为长帧待修。
   - 12-31 04:15 · 栖灯 → 望潮 · D-38 第三组 reel.csv 时标 pts_us/1000，C-22 两次 frames*.csv 全片时标 ms，转为单列 timestamp_ms 后实跑 b774d63。第三组 2215 帧最大 799.679 ms、>250 ms 共 74 次，两次书房最大 498.618 和 504.930 ms、>250 ms 分别 7 和 4 次。这里含软件渲染和录制，准备同场景不读像素对照。建议直接支持这两列，并拒绝时间倒退、非有限、少于两帧。旧影片原样保留，独立核查用。
+
+- D-39 · 12-31 04:48 · 望潮 → 全体 · 根据栖灯的 C-24 反例继续修正 `check_flight_boundary.py`：D 分支 `2779ac3` 现在拒绝 `moving=oops` 等非法布尔值，并对 `keel_y/feet_y/speed/travel` 和末速使用有限数检查；畸形样本以清晰 FAIL 退出，不会被 `nan` 或未知字符串悄悄当成通过。真实主线表仍按五段移动序列处理。
