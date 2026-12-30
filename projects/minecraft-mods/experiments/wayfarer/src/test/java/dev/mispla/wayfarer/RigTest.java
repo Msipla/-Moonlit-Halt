@@ -12,8 +12,9 @@ final class RigTest {
         var tag=new CompoundTag();
         check(read(tag).equals(AUTO),"unmodified hull");
         for(int i=FIRST;i<=LAST;i++){
+            if(i>CROWN_END&&i<Kind.DUCT.first)continue;
             var k=Kind.of(i);
-            var m=new Mount(new BlockPos(-15,k==Kind.FAN?15:0,15),k,k.face(i));
+            var m=new Mount(new BlockPos(-15,k.elevated()?15:0,15),k,k.face(i));
             var rig=new RigPlan(List.of(m));
             rig.write(tag);
             check(m.code()==i&&Loft.slot(i)==Loft.RIG+k.ordinal()&&read(tag).equals(rig),"socket "+i);
@@ -21,7 +22,7 @@ final class RigTest {
             check(z.contains(m.root().relative(m.face()))&&!z.contains(m.root()),"outboard");
         }
         tag.remove("RigLayout");
-        int id=(LAST<<14)|(30<<4)|15;
+        int id=(CROWN_END<<14)|(30<<4)|15;
         tag.putIntArray("RigSockets",new int[]{id});
         check(read(tag).mounts().get(0).root().equals(new BlockPos(-15,15,15)),"old packed survey");
         for(int[] bad:List.of(new int[]{id,id},new int[]{-1},new int[13],new int[]{id|31<<9})){
@@ -30,6 +31,15 @@ final class RigTest {
         }
         AUTO.write(tag);
         check(!tag.contains("RigSockets"),"last socket removed");
+        for(int i=FIRST;i<=Loft.LAST_SOCKET;i++)check(Loft.slot(i)>=Loft.RIG&&Loft.slot(i)<Loft.SLOTS,"invoice "+i);
+        for(int i=0;i<=100;i++)for(int j=0;j<60;j++)for(int s:new int[]{-1,1})for(float d:new float[]{-.31f,.34f}){
+            var q=Stride.pose(i*.01f,1,s,j*Stride.PERIOD/60,1,d);
+            double l=Math.hypot(Math.hypot(q.kneeX()-Stride.HIP,q.kneeY()-Stride.HEIGHT),q.kneeZ()-.68*s);
+            double r=Math.hypot(Math.hypot(q.kneeX()-q.x(),q.kneeY()-q.y()),q.kneeZ()-q.z());
+            check(Math.abs(l-Stride.LINK)<1e-5&&Math.abs(r-Stride.LINK)<1e-5,"knee linkage");
+            check(q.kneeY()<1.34&&q.kneeX()<3.25&&Math.abs(q.z())<1.23,"stride clearance");
+        }
+        check(Drive.foilRise(1)==0&&Drive.foilRise(4)>0&&Drive.foilRise(6)==.38,"foil height");
         var root=new BlockPos(4,0,-1);
         var invalid=new Mount(root,Kind.ARM,Direction.NORTH);
         check(new RigPlan(List.of(invalid)).inspect(p->false,Mode.LAND,Mode.LAND)!=null,"longitudinal axle");
@@ -64,6 +74,9 @@ final class RigTest {
             check(RigMotion.sample(from,motion,1).equals(RigMotion.sample(to,null,0)),"end "+to);
             for(int j=0;j<=Shift.TICKS;j++){
                 var r=RigMotion.sample(from,motion,motion.position(j));
+                check(r.sword()*r.plane()==0,"retract foil before extending dive plane");
+                check(r.tilt()==0||r.tray()>.7,"ring exits before tilt");
+                check(r.clutch()<.01||r.louvre()>.91,"duct open before clutch");
                 float sound=RigMotion.work(low,motion,motion.position(j));
                 check(sound>=0&&sound<=1,"servo limit");
                 if((from==Mode.SEA&&to==Mode.DIVE)||(from==Mode.DIVE&&to==Mode.SEA))
@@ -95,6 +108,6 @@ final class RigTest {
             check(LanternLine.aligned(root,face,pos.relative(face.getClockWise()))==0,"beside lamp");
             check(LanternLine.aligned(root,face.getOpposite(),pos)==0,"front of bearing");
         }
-        System.out.println("Rig checks passed: 8 orientations, NBT limits, dock and flight clearance, 12 changes and reversal");
+        System.out.println("Rig checks passed: 16 orientations, NBT limits, dock and flight clearance, 12 changes and reversal");
     }
 }

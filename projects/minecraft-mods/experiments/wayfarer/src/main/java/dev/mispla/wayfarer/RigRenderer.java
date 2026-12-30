@@ -16,6 +16,7 @@ final class RigRenderer {
     private final Outrigger arm;
     private final boolean detail;
     private final int lit;
+    float walking=1;
     RigRenderer(PoseStack p,MultiBufferSource out,int light,int overlay,boolean detail){
         this.p=p;
         this.detail=detail;
@@ -41,6 +42,7 @@ final class RigRenderer {
             }
             float rotation=fan.advance(now,r.clutch()*(2.35+Math.abs(load)*.38));
             var renderer=new RigRenderer(pose,out,lit,overlay,near);
+            renderer.walking=Math.min(1,(float)(Math.abs(speed)*2+Math.abs(ship.getAngularVelocity().y())*3));
             for(int i=0;i<fitted.mounts().size();i++){
                 var m=fitted.mounts().get(i);
                 var pos=d.getBlockPos().offset(m.root());
@@ -49,7 +51,8 @@ final class RigRenderer {
                 boolean wheel=m.kind()==RigPlan.Kind.ARM;
                 double x=m.root().getX()+(wheel?2.56:1.26)*m.side();
                 float drop=0;
-                if(m.kind()!=RigPlan.Kind.FAN&&r.stowed()<1){
+                if(m.kind()==RigPlan.Kind.WALK)x=m.root().getX()+1.76*m.side();
+                if(!m.kind().elevated()&&m.kind()!=RigPlan.Kind.FOIL&&r.stowed()<1){
                     drop=RunningGear.strut(springs,i,d.getLevel(),ship,d.getBlockPos(),x,m.root().getZ(),settle);
                     if(!wheel)drop=Math.min(.34f,drop); // respect both .8-block links
                 }
@@ -71,6 +74,15 @@ final class RigRenderer {
         switch(mount.kind()){
             case ARM -> arm.side(mount.side(),Track.foot(r.arm(),drop*(1-r.stowed())),spin,roll);
             case BELT -> track(mount.side(),r,distance,drop);
+            case DUCT,FOIL,WALK -> {
+                p.mulPose(Axis.YP.rotationDegrees(270-mount.face().toYRot()));
+                var tools=new CoastalGear(p,mesh,lit,detail);
+                switch(mount.kind()){
+                    case DUCT -> tools.duct(r,fan*mount.side());
+                    case FOIL -> tools.foil(r);
+                    case WALK -> tools.stride(r,mount.side(),distance,drop,walking);
+                }
+            }
             case FAN -> {
                 p.mulPose(Axis.YP.rotationDegrees(270-mount.face().toYRot()));
                 crown(r,fan*mount.side(),light,mount.telescopic());

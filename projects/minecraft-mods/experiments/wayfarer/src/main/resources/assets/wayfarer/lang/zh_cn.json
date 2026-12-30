@@ -122,5 +122,11 @@
   "block.wayfarer.belt_unit": "贴舷履带",
   "block.wayfarer.belt_unit.hint": "龙骨层朝左或右 · 舱底收放，留出上层滑道",
   "block.wayfarer.crown_rotor": "折冠旋翼",
-  "block.wayfarer.crown_rotor.hint": "收桨后空手调光 · 背后六格，上下各一层。放下卷帘隔开灯组"
+  "block.wayfarer.crown_rotor.hint": "收桨后空手调光 · 背后六格，上下各一层。放下卷帘隔开灯组",
+  "block.wayfarer.iris_duct": "百叶涵道",
+  "block.wayfarer.iris_duct.hint": "机座朝外，飞行时风箱转平开百叶 · 只需两层净空",
+  "block.wayfarer.outrigger_foil": "浮梭水翼",
+  "block.wayfarer.outrigger_foil.hint": "左右舷各装一座，快航时抬船 · 潜航时收翼放舵",
+  "block.wayfarer.heron_leg": "鹭足行架",
+  "block.wayfarer.heron_leg.hint": "龙骨层外侧 · 双足轮流着地，离地后收成护舷"
 }

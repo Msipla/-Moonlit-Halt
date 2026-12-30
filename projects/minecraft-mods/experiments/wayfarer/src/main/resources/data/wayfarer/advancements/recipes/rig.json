@@ -5,7 +5,13 @@
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
-          { "items": ["minecraft:copper_ingot", "wayfarer:kit", "wayfarer:helm"] }
+          {
+            "items": [
+              "minecraft:copper_ingot",
+              "wayfarer:kit",
+              "wayfarer:helm"
+            ]
+          }
         ]
       }
     }
@@ -14,7 +20,10 @@
     "recipes": [
       "wayfarer:swing_arm",
       "wayfarer:belt_unit",
-      "wayfarer:crown_rotor"
+      "wayfarer:crown_rotor",
+      "wayfarer:iris_duct",
+      "wayfarer:outrigger_foil",
+      "wayfarer:heron_leg"
     ]
   }
 }

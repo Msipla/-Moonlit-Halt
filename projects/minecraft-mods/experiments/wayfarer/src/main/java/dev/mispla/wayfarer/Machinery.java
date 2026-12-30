@@ -155,6 +155,12 @@ final class Machinery extends AbstractTickableSoundInstance {
                 case DIVE -> .28f*flow+.11f*work;
             };
             frequency=form==Hull.Mode.AIR?.7f+.5f*work:.64f+.62f*flow;
+            var d=ShiftDisplay.currentDrive();
+            if(d!=null){
+                if(form==Hull.Mode.AIR&&d.rig.has(RigPlan.Kind.DUCT)){frequency*=1.32f;gain*=.70f;}
+                if(form==Hull.Mode.LAND&&d.rig.has(RigPlan.Kind.WALK))gain*=.54f;
+                if(form==Hull.Mode.SEA&&d.rig.has(RigPlan.Kind.FOIL))frequency+=.18f*flow;
+            }
         }else{
             gain=.074f+.13f*work+.053f*flow;
             frequency=.65f+.035f*log.rpm()+(form==Hull.Mode.AIR?.12f:form==Hull.Mode.DIVE?-.07f:0);

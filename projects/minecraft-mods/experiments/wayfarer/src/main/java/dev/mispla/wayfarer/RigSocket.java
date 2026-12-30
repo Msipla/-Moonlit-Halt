@@ -31,7 +31,7 @@ class RigSocket extends Block {
     public BlockState getStateForPlacement(BlockPlaceContext c){
         var side=c.getClickedFace();
         if(!side.getAxis().isHorizontal())side=c.getHorizontalDirection().getOpposite();
-        if(kind!=RigPlan.Kind.FAN&&side.getAxis()!=Direction.Axis.X)
+        if(!kind.elevated()&&side.getAxis()!=Direction.Axis.X)
             side=c.getClickLocation().x-c.getClickedPos().getX()<.5?Direction.WEST:Direction.EAST;
         return defaultBlockState().setValue(Interior.FRONT,side);
     }
@@ -40,7 +40,7 @@ class RigSocket extends Block {
     }
     static BlockState turn(BlockState s){
         var side=s.getValue(Interior.FRONT);
-        return s.setValue(Interior.FRONT,((RigSocket)s.getBlock()).kind==RigPlan.Kind.FAN?side.getClockWise():side.getOpposite());
+        return s.setValue(Interior.FRONT,((RigSocket)s.getBlock()).kind.elevated()?side.getClockWise():side.getOpposite());
     }
     public void appendHoverText(ItemStack stack,BlockGetter w,List<Component> lines,TooltipFlag flag){
         lines.add(Component.translatable(getDescriptionId()+".hint").withStyle(ChatFormatting.AQUA));

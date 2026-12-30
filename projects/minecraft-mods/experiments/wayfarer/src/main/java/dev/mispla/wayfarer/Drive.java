@@ -641,6 +641,20 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     static boolean flooded(double floor,double surface) {
         return Double.isFinite(surface) && surface-floor>1;
     }
+    // Pair the two sides, independent of the number of installed floats.
+    // A damaged pair settles back onto the hull. No horizontal speed bonus.
+    static double foilRise(double speed){
+        return .38*Shift.cam((float)speed,2.3f,5.6f);
+    }
+    private boolean foils(ServerLevel w){
+        int sides=0;
+        for(var m:rig.mounts())if(m.kind()==RigPlan.Kind.FOIL){
+            var anchor=worldPosition.offset(m.root());
+            if(w.hasChunkAt(anchor)&&m.matches(w.getBlockState(anchor)))sides|=m.side()>0?1:2;
+            if(sides==3)return true;
+        }
+        return false;
+    }
     private double ceiling(ServerLevel w,Ship ship){
         var box=ship.getShipAABB();
         if(plan!=Design.CUSTOM||box==null)return w.getMaxBuildHeight()-plan.ceiling;
@@ -816,7 +830,11 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         else {
             double water=water(w,c);
             if(!Double.isFinite(water)) { stop("水域中断  ·  已制动"); turn = vertical = 0; }
-            else if(mode==Mode.SEA)desired=water+Approach.FLOAT;
+            else if(mode==Mode.SEA){
+                desired=water+Approach.FLOAT;
+                double rise=foilRise(Math.hypot(ship.getVelocity().x(),ship.getVelocity().z()));
+                if(rise>0&&foils(w))desired+=rise;
+            }
             else {
                 if(altitude>water+Approach.FLOAT)altitude=water+Approach.FLOAT;
                 desired=Math.min(water+Approach.FLOAT,desired+vertical*.12);

@@ -72,7 +72,7 @@ final class RigPreview {
     // for a locked landing gear or a blocked room in a different mode.
     private BlockState turn(){
         var issue=issue();
-        if(issue==null||issue.mount().kind()!=RigPlan.Kind.FAN)return null;
+        if(issue==null||!issue.mount().kind().elevated())return null;
         var mount=issue.mount();
         var candidate=layout.get(mount.root());
         var list=new java.util.ArrayList<>(plan.mounts());
@@ -117,7 +117,7 @@ final class RigPreview {
             int lamp=s!=null&&s.hasProperty(Interior.LIGHT)?s.getValue(Interior.LIGHT):0;
             g.pose().pushPose();
             if(launching!=null)Shipyard.seat(g.pose(),launching,m.root(),stroke);
-            if(play==null||play.mount(g.pose(),m.root()))painter.draw(m,pose,angle,0,angle,0,0,lamp);
+            if(play==null||play.mount(g.pose(),m.root()))painter.draw(m,pose,angle,0,angle,m.kind()==RigPlan.Kind.WALK?tick*.046:0,0,lamp);
             g.pose().popPose();
         }
     }

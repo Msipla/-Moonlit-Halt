@@ -71,9 +71,15 @@ final class ShiftDisplay {
         String phase=change==null?"已锁定":stage(change,t,sub);
         if(change!=null&&drive!=null&&drive.rig.manual()&&!change.returning()&&t>.11&&t<.89){
             boolean lifting=change.to()==Mode.AIR;
-            if((lifting||change.from()==Mode.AIR)&&drive.rig.mounts().stream().anyMatch(m->m.kind()==RigPlan.Kind.FAN))
+            if((lifting||change.from()==Mode.AIR)&&drive.rig.has(RigPlan.Kind.DUCT))
+                phase=lifting?(t<.35?"推出风箱":t<.66?"涵道转平":"开启百叶"):(t<.39?"合拢百叶":"收回风箱");
+            else if(drive.rig.has(RigPlan.Kind.FOIL)&&(change.to()==Mode.SEA||change.to()==Mode.DIVE))
+                phase=t<.48?"转移支承":change.to()==Mode.DIVE?"展开潜舵":"放下水翼";
+            else if(drive.rig.has(RigPlan.Kind.WALK)&&(change.to()==Mode.LAND||change.from()==Mode.LAND))
+                phase=change.to()==Mode.LAND?"落足支承":"并足收膝";
+            else if((lifting||change.from()==Mode.AIR)&&drive.rig.has(RigPlan.Kind.FAN))
                 phase=lifting?(t<.46?"伸出桨座":t<.81?"张开桨叶":"接合旋翼"):(t<.53?"收拢桨叶":"收回桨座");
-            else if(drive.rig.mounts().stream().noneMatch(m->m.kind()==RigPlan.Kind.ARM))
+            else if(drive.rig.has(RigPlan.Kind.BELT)&&!drive.rig.has(RigPlan.Kind.ARM))
                 phase=change.from()==Mode.LAND?"提起履带":change.to()==Mode.LAND?"放下履带":"切换传动";
         }
         Brass.chart(g,x+10,y+93,288,98);
@@ -88,6 +94,10 @@ final class ShiftDisplay {
         // Keep one continuous camera scale across both end stops.
         p.translate(x+154,y+143,170);
         float zoom=sub?12:17;
+        if(drive!=null&&drive.rig.manual()){
+            long count=drive.rig.mounts().stream().map(RigPlan.Mount::kind).distinct().count();
+            zoom=Math.min(zoom,51f/count);
+        }
         p.scale(zoom,-zoom,zoom);
         p.mulPose(Axis.XP.rotationDegrees(24));
         p.mulPose(Axis.YP.rotationDegrees(-19));

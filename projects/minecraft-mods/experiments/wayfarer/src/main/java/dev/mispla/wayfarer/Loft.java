@@ -20,14 +20,16 @@ final class Loft {
     private static final List<Block> HOME=List.of(CRAFTING_TABLE,BOOKSHELF,CARTOGRAPHY_TABLE,SMITHING_TABLE,WHITE_WOOL,RED_WOOL);
     // The old four crown IDs remain bright. Append dim and dark variants
     // only to construction packets. Rig and rail saves keep their old bounds.
-    static final int LAST_SOCKET=RigPlan.LAST+8;
-    static final int RIG=32+Furnishing.ALL.length, SLOTS=RIG+3, DESK=33, LAMP=37, LAST=Furnishing.LAST;
+    static final int LAST_SOCKET=RigPlan.LAST;
+    static final int RIG=32+Furnishing.ALL.length, SLOTS=RIG+RigPlan.Kind.values().length, DESK=33, LAMP=37, LAST=Furnishing.LAST;
     static int slot(int id){
         if(id>=RigPlan.FIRST)return RIG+RigPlan.Kind.of(id).ordinal();
         if(id>=Furnishing.FIRST)return 32+Furnishing.of(id).ordinal();
         return id>=LAMP?25:id>=DESK?24:id>=25?id+1:id-1;}
     static Block sample(int slot){
-        if(slot>=RIG)return switch(slot-RIG){case 0->Wayfarer.ARM;case 1->Wayfarer.BELT;default->Wayfarer.FAN;};
+        if(slot>=RIG)return switch(slot-RIG){case 0->Wayfarer.ARM;case 1->Wayfarer.BELT;
+            case 2->Wayfarer.FAN;case 3->Wayfarer.DUCT;case 4->Wayfarer.FOIL;case 5->Wayfarer.WALK;
+            default->throw new IllegalArgumentException("unknown workshop slot");};
         if(slot>=32)return Furnishing.ALL[slot-32].block();
         return slot<24?STOCK.get(slot):slot==24?Wayfarer.DESK:slot==25?Wayfarer.LAMP:HOME.get(slot-26);
     }

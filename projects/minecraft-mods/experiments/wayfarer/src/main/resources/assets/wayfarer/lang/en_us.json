@@ -122,5 +122,11 @@
   "block.wayfarer.belt_unit": "Low Profile Track",
   "block.wayfarer.belt_unit.hint": "Keel level, port or starboard. Leaves the room above clear.",
   "block.wayfarer.crown_rotor": "Crown Rotor",
-  "block.wayfarer.crown_rotor.hint": "Use when folded to dim lamps up to six blocks behind it, one level up or down. Lower a blind to split the line."
+  "block.wayfarer.crown_rotor.hint": "Use when folded to dim lamps up to six blocks behind it, one level up or down. Lower a blind to split the line.",
+  "block.wayfarer.iris_duct": "Louvred Duct",
+  "block.wayfarer.iris_duct.hint": "Mount on a wall. The shutters open for flight in just two levels.",
+  "block.wayfarer.outrigger_foil": "Outrigger Foil",
+  "block.wayfarer.outrigger_foil.hint": "Fit to both sides at keel level for lift at speed. Becomes a dive plane.",
+  "block.wayfarer.heron_leg": "Heron Strider",
+  "block.wayfarer.heron_leg.hint": "Fit at keel level. Alternating feet fold into side guards."
 }

@@ -15,17 +15,20 @@ import static dev.mispla.wayfarer.Hull.Mode;
 /** The sockets are real building materials. Only the moving parts outside their
  * faces are virtual. Their working space is shared by the drawing board and ship. */
 record RigPlan(List<Mount> mounts) {
-    static final int FIRST=104, LAST=111;
+    static final int FIRST=104, CROWN_END=111, LAST=127;
     static final RigPlan AUTO=new RigPlan(List.of());
     enum Kind {
-        ARM("轮桨摇臂",104), BELT("贴舷履带",106), FAN("折冠旋翼",108);
+        ARM("轮桨摇臂",104), BELT("贴舷履带",106), FAN("折冠旋翼",108),
+        DUCT("百叶涵道",120), FOIL("浮梭水翼",124), WALK("鹭足行架",126);
         final String title;
         final int first;
         Kind(String title,int first){this.title=title;this.first=first;}
-        static Kind of(int id){return id<106?ARM:id<108?BELT:FAN;}
-        int code(Direction face){return first+(this==FAN?face.get2DDataValue():face==Direction.WEST?1:0);}
+        // 112..119 are the two dimmed crown palettes, never an installed rig ID.
+        static Kind of(int id){return id<106?ARM:id<108?BELT:id<120?FAN:id<124?DUCT:id<126?FOIL:WALK;}
+        boolean elevated(){return this==FAN||this==DUCT;}
+        int code(Direction face){return first+(elevated()?face.get2DDataValue():face==Direction.WEST?1:0);}
         Direction face(int id){
-            return this==FAN?Direction.from2DDataValue(id-first):id==first?Direction.EAST:Direction.WEST;
+            return elevated()?Direction.from2DDataValue(id-first):id==first?Direction.EAST:Direction.WEST;
         }
     }
     private static final int TELESCOPIC=1<<21;
@@ -51,13 +54,22 @@ record RigPlan(List<Mount> mounts) {
             switch(kind){
                 case FAN -> {reach=lifting?(telescopic?8:4):1;half=lifting?(telescopic?4:2):0;up=lifting?3:2;}
                 case BELT -> {reach=2;half=1;up=0;}
+                case DUCT -> {reach=lifting?3:1;half=1;up=1;}
+                case FOIL -> {reach=from==Mode.DIVE||to==Mode.DIVE?4:from==Mode.SEA||to==Mode.SEA?3:1;half=2;up=0;}
+                case WALK -> {reach=land?3:2;half=1;up=1;}
                 default -> {reach=lifting?5:changing?4:land?3:4;half=1;up=lifting||changing?2:1;}
             }
             var a=root.relative(face).relative(face.getClockWise(),half);
             var b=root.relative(face,reach).relative(face.getCounterClockWise(),half).above(up);
             return new Zone(new BlockPos(Math.min(a.getX(),b.getX()),a.getY(),Math.min(a.getZ(),b.getZ())),
                 new BlockPos(Math.max(a.getX(),b.getX()),b.getY(),Math.max(a.getZ(),b.getZ())),
-                kind==Kind.FAN?0:land?1.0:kind==Kind.BELT?.18:.86);
+                switch(kind){
+                    case FAN, DUCT -> 0;
+                    case BELT -> land?1:.18;
+                    case WALK -> land?1:0;
+                    case FOIL -> from==Mode.SEA||to==Mode.SEA?1:0;
+                    case ARM -> land?1:.86;
+                });
         }
     }
     record Zone(BlockPos low,BlockPos high,double below){
@@ -69,6 +81,10 @@ record RigPlan(List<Mount> mounts) {
     }
     record Fault(Mount mount,BlockPos cell,String reason){
         String message(){return mount.kind.title+" "+mount.root.toShortString()+" · "+reason+" "+cell.toShortString();}
+    }
+    boolean has(Kind kind){
+        for(var m:mounts)if(m.kind==kind)return true;
+        return false;
     }
     boolean manual(){return !mounts.isEmpty();}
     static RigPlan survey(Map<BlockPos,BlockState> model){
@@ -83,8 +99,8 @@ record RigPlan(List<Mount> mounts) {
     Fault inspect(Predicate<BlockPos> occupied,Mode from,Mode to){
         var taken=new HashMap<BlockPos,Mount>();
         for(var m:mounts){
-            if(m.kind!=Kind.FAN&&m.face.getAxis()!=Direction.Axis.X)return new Fault(m,m.root,"请转向左右舷");
-            if(m.kind!=Kind.FAN&&m.root.getY()!=0)return new Fault(m,m.root,"请移至龙骨层");
+            if(!m.kind.elevated()&&m.face.getAxis()!=Direction.Axis.X)return new Fault(m,m.root,"请转向左右舷");
+            if(!m.kind.elevated()&&m.root.getY()!=0)return new Fault(m,m.root,"请移至龙骨层");
             for(var c:m.space(from,to).cells()){
                 if(occupied.test(c))return new Fault(m,c.immutable(),"移开挡块");
                 var previous=taken.put(c.immutable(),m);
@@ -134,8 +150,9 @@ record RigPlan(List<Mount> mounts) {
                 id=code&127;
             }
             var kind=Kind.of(id);
-            if(id<FIRST||id>LAST||!Loft.fits(pos)||pos.equals(BlockPos.ZERO)||!seen.add(pos)
-                ||kind!=Kind.FAN&&(pos.getY()!=0||longArm))return AUTO;
+            if(id<FIRST||id>LAST||id>CROWN_END&&(legacy||id<Kind.DUCT.first)
+                ||!Loft.fits(pos)||pos.equals(BlockPos.ZERO)||!seen.add(pos)
+                ||!kind.elevated()&&pos.getY()!=0||kind!=Kind.FAN&&longArm)return AUTO;
             list.add(new Mount(pos,kind,kind.face(id),longArm));
         }
         return new RigPlan(List.copyOf(list));

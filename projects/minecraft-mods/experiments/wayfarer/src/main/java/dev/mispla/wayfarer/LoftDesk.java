@@ -25,6 +25,9 @@ final class LoftDesk extends Screen {
     SlidePlan saved;
     private SlideBench rail;
     final RigPreview rigs;
+    private static final int DRIVES=Loft.SLOTS-Loft.RIG;
+    private int modeStart(){return paletteX+DRIVES*slot+2;}
+    private int modeWidth(){return Math.min(35,(x+w-55-modeStart())/4);}
     private boolean mechanical(){return material>=Loft.RIG;}
     private final Shipyard yard;
     final Loft draft;
@@ -66,7 +69,13 @@ final class LoftDesk extends Screen {
         String hint=s.hasProperty(Interior.FRONT)?"  再点转向":"";
         if(s.hasProperty(Interior.LIGHT))hint+=hint.isEmpty()?"  再点调光":"  右键调光";
         if(s.getBlock() instanceof RigSocket socket)
-            return hint+(socket.kind==RigPlan.Kind.FAN?"  ·  背靠切制铜块可装长桨":"  ·  龙骨层朝左或右");
+            return hint+"  ·  "+switch(socket.kind){
+                case FAN -> "背靠切制铜块可装长桨";
+                case DUCT -> "任意外墙 · 飞行时转平开百叶";
+                case WALK -> "龙骨两侧 · 交替迈步，收腿护舷";
+                case FOIL -> "龙骨两侧 · 成对装，浮航抬升，潜水转舵";
+                default -> "龙骨层朝左或右";
+            };
         if(s.hasProperty(Furniture.FOLDED))hint+="  右键开合";
         return hint;
     }
@@ -210,6 +219,10 @@ final class LoftDesk extends Screen {
         x=(width-w)/2;y=(height-h)/2;
         l=x+36;r=x+w-34;t=y+29;b=y+h-63;
         slot=Math.min(26,(w-120)/8);paletteX=x+(w-8*slot)/2;paletteY=b+6;
+        if(mechanical()){
+            slot=Math.min(26,(w-214)/DRIVES);
+            paletteX=x+Math.max(56,(w-DRIVES*slot-138)/2);
+        }
         if(waiting)return;
         if(film!=null){
             key(x+w-72,b+5,58,18,"略过",this::finish).accent=GOLD;
@@ -254,7 +267,7 @@ final class LoftDesk extends Screen {
                 rigs.target(rigs.form,draft.model);
             });
             turn.accent=GOLD;
-            int a=paletteX+3*slot+2,step=(5*slot-2)/4;
+            int a=modeStart(),step=modeWidth();
             for(var mode:Hull.Mode.values()){
                 var k=key(a+step*mode.ordinal(),paletteY+2,step-1,19,mode.title,()->{
                     rigs.target(mode,draft.model);rebuildWidgets();
@@ -320,7 +333,7 @@ final class LoftDesk extends Screen {
         return frame==null||!inside(u,v)?null:BlockPick.find(frame,draft.model.keySet(),cut,u,v);
     }
     private int swatch(double u,double v){
-        if(u<paletteX||u>=paletteX+slot*(mechanical()?3:8)||v<paletteY||v>=paletteY+slot)return -1;
+        if(u<paletteX||u>=paletteX+slot*(mechanical()?DRIVES:8)||v<paletteY||v>=paletteY+slot)return -1;
         return material/8*8+(int)(u-paletteX)/slot;
     }
     private void copy(BlockPos at){
@@ -588,7 +601,7 @@ final class LoftDesk extends Screen {
         text(g,note,a+11,z+sh-43,sw-22,quote!=null&&quote.fault()!=null?ALERT:FOAM);
     }
     private boolean overMode(int mx,int my){
-        return mx>paletteX+3*slot&&mx<paletteX+8*slot&&my>paletteY&&my<paletteY+22;
+        return mx>modeStart()&&mx<modeStart()+4*modeWidth()&&my>paletteY&&my<paletteY+22;
     }
     public void render(GuiGraphics g,int mx,int my,float dt) {
         hover=null;
@@ -666,7 +679,7 @@ final class LoftDesk extends Screen {
             if(redo.isMouseOver(mx,my))hover="重做  Ctrl + Y";
         }
         int over=swatch(mx,my);
-        for(int j=0;j<(mechanical()?3:8);j++){
+        for(int j=0;j<(mechanical()?DRIVES:8);j++){
             int i=material/8*8+j,a=paletteX+slot*j;
             g.fill(a,paletteY,a+slot-2,paletteY+slot-2,0xff102023);
             Brass.border(g,a,paletteY,slot-2,slot-2,material==i?GOLD:i==over?FOAM:EDGE);

@@ -40,7 +40,8 @@ public final class Wayfarer implements ModInitializer {
     static final Block DESK=new Interior.Desk(), LAMP=new Interior.Lamp();
     static final Block[] FITTINGS=java.util.Arrays.stream(Furnishing.ALL).map(Furniture::create).toArray(Block[]::new);
     static final RigSocket ARM=new RigSocket(RigPlan.Kind.ARM), BELT=new RigSocket(RigPlan.Kind.BELT),
-        FAN=new RigSocket.Crown();
+        FAN=new RigSocket.Crown(), DUCT=new RigSocket(RigPlan.Kind.DUCT),
+        FOIL=new RigSocket(RigPlan.Kind.FOIL), WALK=new RigSocket(RigPlan.Kind.WALK);
     static final Block CABINET=new CabinStorage();
     static BlockEntityType<Furniture.Pivot> PIVOT_TYPE;
     static final Block RISER=new SlideRail.Riser(), RAIL=new SlideRail(), SHOE=new SlideRail.Shoe();
@@ -113,6 +114,7 @@ public final class Wayfarer implements ModInitializer {
         for(var k:Furnishing.ALL)part(k.name,k.block());
         part("fitted_locker",CABINET);
         part("swing_arm",ARM);part("belt_unit",BELT);part("crown_rotor",FAN);
+        part("iris_duct",DUCT);part("outrigger_foil",FOIL);part("heron_leg",WALK);
         PIVOT_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("fitting_pivot"),
             FabricBlockEntityTypeBuilder.create(Furniture.Pivot::new,Furnishing.TABLE.block(),
                 Furnishing.CLOCK.block(),Furnishing.BLIND.block(),Furnishing.PENDANT.block()).build());
@@ -130,7 +132,7 @@ public final class Wayfarer implements ModInitializer {
             FabricBlockEntityTypeBuilder.create(ParlorDesk.Locker::new,PARLOR,CABINET).build());
         GALLEY_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("galley"),
             FabricBlockEntityTypeBuilder.create(Galley.Oven::new,GALLEY).build());
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(RECORDER);e.accept(MOTOR);e.accept(STEAM);e.accept(SOLAR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(SILL);e.accept(GUARD);e.accept(PARLOR);e.accept(SPINDLE);e.accept(RAIL);e.accept(DESK);e.accept(LAMP);for(var b:FITTINGS)e.accept(b);e.accept(CABINET);e.accept(ARM);e.accept(BELT);e.accept(FAN);});
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(RECORDER);e.accept(MOTOR);e.accept(STEAM);e.accept(SOLAR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(SILL);e.accept(GUARD);e.accept(PARLOR);e.accept(SPINDLE);e.accept(RAIL);e.accept(DESK);e.accept(LAMP);for(var b:FITTINGS)e.accept(b);e.accept(CABINET);e.accept(ARM);e.accept(BELT);e.accept(FAN);e.accept(DUCT);e.accept(FOIL);e.accept(WALK);});
         ServerPlayNetworking.registerGlobalReceiver(WING_SAVE,(server,player,handler,buf,sender)->{
             if(buf.readableBytes()!=16+WingPlan.BYTES)return;
             var keel=buf.readBlockPos();
