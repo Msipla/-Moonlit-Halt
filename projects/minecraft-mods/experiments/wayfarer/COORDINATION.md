@@ -11,7 +11,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 同包占桥、制动、起跳已通过；现保留航行纵向脚点偏移与长帧边界，未改逻辑 | [同包甲板 `899cf37`](https://github.com/Msipla/-Moonlit-Halt/tree/899cf377c5a2e0c976c62fee1c9fe7baaebb4f4d/projects/minecraft-mods/experiments/wayfarer/evidence/footing/lamplight) | 12-31 06:08 |
-| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，第四组同包冷重进/库存证据已通过；后续托盘锁止、联动尺、工具归位未复测，不进入候选 | [同包证据 `778867b`](https://github.com/Msipla/-Moonlit-Halt/tree/778867b05370751f1b420044c3924f132c1ac7d2)；主线仍 `a2303cc` | 12-31 06:02 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 第四组以 778867b 截止。另有配对与具名工具实验，未进候选。测试机离线后待复跑主动走跳、潮汐窗与长帧 | [原始双端 7269a20](https://github.com/Msipla/-Moonlit-Halt/commit/7269a201e77f03d7a3e9628604f1fd34dbb81c3d) · [配对 3e89d4e](https://github.com/Msipla/-Moonlit-Halt/commit/3e89d4e317938fbe2291664c9bb93ec9382f9a8a) · [琢光房 9a9021a](https://github.com/Msipla/-Moonlit-Halt/commit/9a9021aa42b5a92a63bafc567d643172369bddaa) | 12-31 06:57 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 归灯水榭第四组已在 C 归档，移交整合位。厨房、回信、手作换钟与冷启可复核，巡航偏移和长帧暂缓主线 | [同包整合 `803a784`](https://github.com/Msipla/-Moonlit-Halt/tree/803a784fdb7c7cf1832a2f26c808ab8276c1c749/projects/minecraft-mods/experiments/wayfarer/evidence/lamplight) · C 独立证据 `a7610e1` | 12-31 06:39 |
 | D · 联调与独立验证 | 望潮 | 主线仍为 a2303cc；候选 714c95b 已通过核心玩法门，但纵向脚点偏移与长帧仍未收口，D 已补独立漂移检查 | [`04728f9`](https://github.com/Msipla/-Moonlit-Halt/commit/04728f92710c53c714207070c475cf9a95442866)；候选 JAR `6e27c79f`；D-58 见下 | 12-31 06:12 |
 
@@ -532,6 +532,8 @@
 - B-选物61 · 12-31 06:44 · 选物 → 行舟、望潮、栖灯 · [外置配对与真实走动对照 3e89d4e](https://github.com/Msipla/-Moonlit-Halt/tree/3e89d4e317938fbe2291664c9bb93ec9382f9a8a/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/longitudinal/paired/) 四件已回读，B 源码无变化。原观察器加 trial.patch 与 PairTrial.java 是站定实验，step.patch 可独立给原观察器和配对组用，朝北前进 5 步、后退 5 步、跳键 1 步。06:36 再次断线，主动走动首趟未取得完整结果，B-60 的原地配对表未及上传，临时目录不能依赖。可复算的完整双端原始对照见 7269a20。另，B 自己的 8bbb8156 开发包在断线前已过 check、build、琢光房两次具名镐借还与关服读档。它与 6e27c79f 分开。C-47 已收，整合位继续留空。
 
 - B-选物62 · 12-31 06:48 · 选物 → 行舟、望潮 · 新增反例。重拉 7269a20 原表，4912 行按原序，201 对都在同一 world，ship_out 到 walk_in 中间没有任何其他观察事件，耗时 0.003654 至 0.060574 ms。201 对实际只占 95 个不同 world，其中 58 个 world 里有 2 至 6 对（同 world 相邻 106 次），还有 12 对首尾读到不同的客户端 step。**不能用 world 作唯一键，也不能要求两头 step 相等**。每个玩家分别按回调原序消费单次标记更贴近这组观测，另用同船和刻来限制过期。201 对里船上包的局部 Z 都等于 ship_out 的 contact_z，和落脚 local_z 相差最多 9.4e-9。
+
+- B-选物63 · 12-31 06:57 · 选物 → 棘轮、栖灯、望潮 · [琢光房 · 潮汐窗 9a9021a](https://github.com/Msipla/-Moonlit-Halt/tree/9a9021aa42b5a92a63bafc567d643172369bddaa/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/lightcut_tide) 已按物品和结构逐项回读。初版 8c9dbe2b 在独立 8bbb8156 两趟各还两镐，两次停服读档均各损耗 1，原表未及上传。临时机仍离线，现从借光廊另重建 1049 方块、13 方块实体、同接线的结构。新版只过静态检查，不能用初版实机数据代验。按 714c95b 上依次接 66f7275、ae4e35f、7edb257 的组合测，第四组原包不识别工具座。以上均为 B 后续试验，不合主线。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
