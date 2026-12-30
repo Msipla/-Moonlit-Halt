@@ -1,4 +1,10 @@
 {
+  "block.wayfarer.serving_counter": "回澜递物台",
+  "tooltip.wayfarer.serving_counter": "右击放一件，灯亮后空手取走。装船前取空并等盘归位。",
+  "tooltip.wayfarer.serving_counter.feed": "背面或上方进货，盘到位时比较器亮起，底部可接漏斗。",
+  "message.wayfarer.counter.empty": "手持一件物品右击，也可以接入漏斗",
+  "message.wayfarer.counter.take": "空手取走  ·  %s",
+  "message.wayfarer.counter.wait": "托盘正在移动，请稍候",
   "block.wayfarer.promenade_rail": "舷边扶栏",
   "block.wayfarer.landing_sill": "翻舷座",
   "tooltip.wayfarer.landing_sill.place": "面朝舷外嵌入地板，外一格立五宽四高的木墙或玻璃窗。",
@@ -128,5 +134,13 @@
   "block.wayfarer.outrigger_foil": "浮梭水翼",
   "block.wayfarer.outrigger_foil.hint": "左右舷各装一座，快航时抬船 · 潜航时收翼放舵",
   "block.wayfarer.heron_leg": "鹭足行架",
-  "block.wayfarer.heron_leg.hint": "龙骨层外侧 · 双足轮流着地，离地后收成护舷"
+  "block.wayfarer.heron_leg.hint": "龙骨层外侧 · 双足轮流着地，离地后收成护舷",
+  "block.wayfarer.shuttle": "递送台",
+  "block.wayfarer.shutter": "伸缩闸",
+  "item.wayfarer.link_rule": "联动尺",
+  "tooltip.wayfarer.shuttle": "托盘朝你伸出两格 · 放一件，空手点一下送出",
+  "tooltip.wayfarer.shutter": "依附着面伸出一格 · 空手开合，可封窗、铺桥",
+  "tooltip.wayfarer.stroke": "收回后潜行空手调行程 · 用联动尺连接",
+  "tooltip.wayfarer.link_rule": "依次点两座，连点同座拆开 · 潜行点机座全收",
+  "block.wayfarer.slide_stroke": "滑台行程"
 }

@@ -17,7 +17,25 @@ final class RefitTest {
         if (!valid) throw new AssertionError(name);
     }
 
+    private static void movingDeck(){
+        var keel=new BlockPos(-28_669_952,126,12_290_056);
+        var room=new Room(new BlockPos(-3,0,-14),new BlockPos(3,4,-4));
+        for(int x=-4;x<=4;x++)for(int y=-1;y<=5;y++)for(int z=-15;z<=-3;z++)
+            require(DeckMotion.inside(room,keel,keel.offset(x,y,z))==
+                (Math.abs(x)<3&&y>0&&y<4&&z> -14&&z< -4),"working space excludes all six walls");
+        require(!DeckMotion.inside(Room.OPEN,keel,keel),"unmarked deck");
+        var inverse=new org.joml.Matrix4d().translation(keel.getX()+.5,keel.getY(),keel.getZ()+.5)
+            .rotateY(Math.PI/4);
+        var body=new net.minecraft.world.phys.AABB(-.3,0,-.3,.3,1.8,.3);
+        require(DeckMotion.touches(inverse,keel,body,0),"diagonal track occupied");
+        require(!DeckMotion.touches(inverse,keel,body.move(.9,0,.9),0),"empty corner of rotated track");
+        require(DeckMotion.touches(inverse,keel,body.move(.6,0,.6),0),"shoulder on track");
+        require(!DeckMotion.touches(inverse,keel,body.move(0,1,0),0)
+            &&DeckMotion.touches(inverse,keel,body.move(0,1,0),.06),"standing on retractable shutter");
+    }
+
     static void check() {
+        movingDeck();
         var keel = new BlockPos(1444,64,453);
         require(Wayfarer.Control.current(0,0,1,true),"bound emergency stop");
         require(!Wayfarer.Control.current(0,0,0,true)&&!Wayfarer.Control.current(0,0,40,false),"stale or unbound brake");

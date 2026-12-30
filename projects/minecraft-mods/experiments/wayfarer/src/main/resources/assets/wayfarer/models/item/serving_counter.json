@@ -1,0 +1,22 @@
+{
+  "parent": "wayfarer:block/counter_show",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        32,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.64,
+        0.64,
+        0.64
+      ]
+    }
+  }
+}

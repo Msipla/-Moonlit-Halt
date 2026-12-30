@@ -1,0 +1,6 @@
+{
+  "parent": "wayfarer:block/serving_counter",
+  "textures": {
+    "lamp": "wayfarer:block/nook_amber"
+  }
+}

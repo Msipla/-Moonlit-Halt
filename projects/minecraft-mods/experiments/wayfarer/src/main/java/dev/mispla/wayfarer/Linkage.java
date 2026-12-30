@@ -1,0 +1,167 @@
+package dev.mispla.wayfarer;
+
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import static dev.mispla.wayfarer.Shuttle.Unit;
+
+/** Teach the idle pose by example, then play outward in order and home in reverse.
+ * One root issues orders. A missing reciprocal link pauses rather than skipping a step. */
+final class Linkage {
+    enum Job { IDLE, OUT, SERVE, BACK, PARK }
+    private record Pick(Level level,BlockPos pos,long tick){}
+    private static final Map<ServerPlayer,Pick> picks=new WeakHashMap<>();
+
+    private static Unit neighbor(Unit u,boolean forward){
+        var delta=forward?u.after:u.before;
+        if(delta==null||delta.distSqr(BlockPos.ZERO)>16*16)return null;
+        var pos=u.getBlockPos().offset(delta);
+        var w=u.getLevel();
+        if(!ShuttleSpace.local(w,u.getBlockPos(),pos)||!(w.getBlockEntity(pos) instanceof Unit v))return null;
+        return delta.multiply(-1).equals(forward?v.before:v.after)?v:null;
+    }
+    private static List<Unit> chain(Unit u){
+        var found=new HashSet<Unit>();
+        while(u!=null&&u.before!=null&&found.add(u))u=neighbor(u,false);
+        if(u==null||u.before!=null)return List.of();
+        found.clear();
+        var steps=new ArrayList<Unit>();
+        while(u!=null&&found.add(u)){
+            steps.add(u);
+            if(u.after==null)return steps;
+            u=neighbor(u,true);
+        }
+        return List.of();
+    }
+    static boolean idle(Unit u){
+        var group=chain(u);
+        return !group.isEmpty()&&group.stream().allMatch(v->v.job==Job.IDLE&&!v.moving());
+    }
+    static boolean stow(ServerPlayer player,Unit u){
+        var w=u.getLevel();
+        if(w==null||w!=player.serverLevel()||!player.mayBuild()||player.isSpectator())return false;
+        var all=chain(u);
+        if(all.isEmpty()||all.stream().anyMatch(v->!w.mayInteract(player,v.getBlockPos())))return false;
+        if(all.get(0).job==Job.PARK||all.stream().allMatch(v->v.parked&&v.stowed()))return true;
+        for(var v:all)v.latch(true);
+        job(all.get(0),Job.PARK);
+        return true;
+    }
+    static void select(ServerPlayer p,Unit u){
+        var w=u.getLevel();var pos=u.getBlockPos();
+        var a=picks.remove(p);
+        if(p.isShiftKeyDown()){
+            u.hint(p,u.requestStow(p)?"全组收妥后暂停进料 · 空手轻点恢复":"连接中断或受保护 · 请检查联动");return;
+        }
+        if(a==null||a.level!=w||w.getGameTime()-a.tick>1200){
+            picks.put(p,new Pick(w,pos,w.getGameTime()));
+            u.hint(p,"先动这一座 · 再点下一座，重复点这里解除连接");return;
+        }
+        if(pos.equals(a.pos)){
+            if(u.moving()){u.hint(p,"等机构停下再拆联动");return;}
+            for(boolean forward:new boolean[]{true,false}){
+                var v=neighbor(u,forward);
+                if(v==null)continue;
+                if(!w.mayInteract(p,v.getBlockPos())||v.moving()){u.hint(p,"相邻机座正忙或受保护");return;}
+            }
+            var left=neighbor(u,false);var right=neighbor(u,true);
+            if(left!=null){left.after=null;left.latch(false);}
+            if(right!=null){right.before=null;right.latch(false);}
+            u.before=null;u.after=null;u.job=Job.IDLE;u.rest=false;u.block(null);u.latch(false);
+            u.hint(p,"已解除这座的前后联动");return;
+        }
+        if(pos.distSqr(a.pos)>16*16||!ShuttleSpace.local(w,pos,a.pos)||!w.mayInteract(p,a.pos)
+                ||!(w.getBlockEntity(a.pos) instanceof Unit first)){
+            u.hint(p,"两座需在同一空间，相距不超过 16 格");return;
+        }
+        var left=chain(first);var right=chain(u);
+        if(first.after!=null||u.before!=null||left.contains(u)||!idle(first)||!idle(u)){
+            u.hint(p,"请从末座连到另一组首座 · 连点同座可拆开");return;
+        }
+        var all=new ArrayList<>(left);all.addAll(right);
+        if(all.stream().anyMatch(v->!w.mayInteract(p,v.getBlockPos())||!v.gate()&&v.extended())){
+            u.hint(p,"请先收回托盘，确认每座都能操作");return;
+        }
+        first.after=pos.subtract(a.pos);u.before=a.pos.subtract(pos);
+        for(var v:all){v.rest=v.extended();v.latch(false);}
+        u.hint(p,"已记住现在的位置 · 空手点任一座，依次动作、倒序复位");
+    }
+    private static void job(Unit root,Job next){root.job=next;root.setChanged();}
+    static String relative(Direction face,BlockPos delta){
+        int along=delta.getX()*face.getStepX()+delta.getZ()*face.getStepZ();
+        int dy=delta.getY();
+        String where="机座";
+        if(along!=0)where+=(along>0?"前方 ":"后方 ")+Math.abs(along)+" 格";
+        if(dy!=0)where+=(dy>0?"上方 ":"下方 ")+Math.abs(dy)+" 格";
+        return where;
+    }
+    static String order(Unit u,boolean manual){
+        var group=chain(u);
+        if(group.isEmpty())return "连接中断 · 等待加载，或用联动尺连点同座解除";
+        var root=group.get(0);
+        for(var v:group)if(v.blockedAt()!=null){
+            return "等候 "+v.location(v.blockedAt())+" · 清障后续行，潜行空手退回";
+        }
+        if(root.job!=Job.IDLE||group.stream().anyMatch(Unit::moving))return "运行中 · 潜行空手可退回";
+        if(root.parked){
+            if(!manual)return "已暂停进料";
+            for(var v:group)v.latch(false);
+            job(root,Job.BACK);
+            return "恢复初始姿势和自动进料";
+        }
+        boolean returning=group.stream().allMatch(v->v.extended()!=v.rest);
+        if(!returning)for(var v:group)v.latch(false);
+        job(root,returning?Job.BACK:Job.OUT);
+        return returning?"倒序收回":"依次动作 · 潜行空手可取回或调行程";
+    }
+    static void startFeed(Unit u){
+        if(idle(u))order(u,false);
+    }
+    static String returnHome(Unit u){
+        var group=chain(u);
+        if(group.isEmpty())return "连接中断 · 等待加载，或用联动尺连点同座解除";
+        var root=group.get(0);
+        if(root.job!=Job.PARK)job(root,Job.BACK);
+        return "正在退回 · 遇阻先清路";
+    }
+    static void advance(Unit root){
+        var group=chain(root);
+        if(group.isEmpty())return;
+        if(root.job==Job.SERVE){
+            if(root.getLevel().getGameTime()%4!=0)return;
+            for(var u:group)if(!u.unload())return;
+            job(root,Job.BACK);
+            return;
+        }
+        boolean back=root.job==Job.BACK||root.job==Job.PARK;
+        for(int n=0;n<group.size();n++){
+            Unit u=group.get(back?group.size()-1-n:n);
+            if(!u.drive(root.job!=Job.PARK&&back==u.rest))return;
+        }
+        boolean cargo=!back&&group.stream().anyMatch(u->!u.gate()&&!u.empty());
+        job(root,cargo?Job.SERVE:Job.IDLE);
+    }
+
+    /** Same server tick, no loose items, no retries after acceptance. */
+    static boolean deposit(Container box,ItemStack item,Direction side){
+        if(item.isEmpty()||item.getCount()!=1)return false;
+        WorldlyContainer sided=box instanceof WorldlyContainer wc?wc:null;
+        int[] slots=sided==null?null:sided.getSlotsForFace(side);
+        for(int n=0;n<(slots==null?box.getContainerSize():slots.length);n++){
+            int i=slots==null?n:slots[n];
+            if(i<0||i>=box.getContainerSize()||!box.canPlaceItem(i,item)
+                    ||sided!=null&&!sided.canPlaceItemThroughFace(i,item,side))continue;
+            var existing=box.getItem(i);
+            if(!existing.isEmpty()&&!ItemStack.isSameItemSameTags(existing,item))continue;
+            if(existing.getCount()>=Math.min(box.getMaxStackSize(),item.getMaxStackSize()))continue;
+            box.setItem(i,item.copyWithCount(existing.getCount()+1));
+            box.setChanged();
+            return true;
+        }
+        return false;
+    }
+}
