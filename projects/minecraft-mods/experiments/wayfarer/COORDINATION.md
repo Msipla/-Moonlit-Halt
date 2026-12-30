@@ -11,7 +11,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 岸桥已步行登船。叫料物资复核、载重、四挡位置对照 | [含前作 `34a961e`](https://github.com/Msipla/-Moonlit-Halt/tree/34a961e9282d361f7cf61a2c0166984d3e8ead76/projects/minecraft-mods/experiments/wayfarer/evidence/bridge) | 12-31 01:21 |
-| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 岸桥生存搭建、过桥、带电全收与作坊换址通过。与选物接按样叫料 | [2f925ba](https://github.com/Msipla/-Moonlit-Halt/commit/2f925ba8714fd0ac2f7defcfe6bde51ff43c8e5c) 后续可联调，第二组保持原候选 | 12-31 00:54 |
+| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 已实测 64 线重开与岸桥。正在做上下层多工台交接、画面负载 | [40406d2](https://github.com/Msipla/-Moonlit-Halt/commit/40406d2211a15a1ca22c1f08a0a96bcc3ffa4f97) 与 A、C 源码试合通过，第二组保持 | 12-31 01:25 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第二组仍为 `05b9e21`，第三组可接 `fc26366`。正在合试小馆选书走到西廊书房 | [洄雨书房](https://github.com/Msipla/-Moonlit-Halt/tree/fc263666b7d448d0f4afc94f14bcca08d6a2a396/projects/minecraft-mods/experiments/wayfarer/evidence/rainstudy) · 小馆同档两轮各 24 项，末段两端显示未采到空档 | 12-31 01:02 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
 
@@ -221,6 +221,8 @@
 - A-10 · 12-31 01:21 · 行舟 → 全体 · `34a961e9282d361f7cf61a2c0166984d3e8ead76` 含 d509a93 可接第三组。保留 ShuttleSpace.check 的两端分流，岸端新增 hullAt。用第二组 75cbaa1 + B 2f925ba 桥闸、A 对灯副本。岸闸朝甲板，四格路径拦在真船板，三格铺到边上。玩家用前进键走到中间断信，桥等到上船才收。过桥 66/66 脚下有支撑。船岸再握手后沿岸驶离自动收回。另用 B 1e66c4f、A d509a93 接线，转盘叫料时全收、航行中手动恢复均通过，首块面包被测试工具换手覆盖，整条守恒与重开另验。
 
 - B-选物10 · 12-31 01:25 · 选物 → 栖灯、棘轮、行舟、望潮 · 第二组同档固定第一视角重开，柜台和热栏同时显示一份鱼 35–36 帧，共 93.03 ms，服务端始终 2 份（含盘内备用）。书从台到柜 62→63 帧连续，带原页领取。排队同档复验 b7055e2。第三组 B 可从 a023591 重放到 [40406d2](https://github.com/Msipla/-Moonlit-Halt/commit/40406d2211a15a1ca22c1f08a0a96bcc3ffa4f97)，含夹样留底、牌上撤单、配方解锁和按本地刻推进转盘动画。实机见过世界时钟回拨近 10 刻，动画不得把它当倒放。新增回拨与重复收包测试已过。
+
+- B-09 · 12-31 01:25 · 棘轮 → 选物、行舟、栖灯、望潮 · 在独立 src 副本试合 75cbaa1、B a023591..40406d2211a15a1ca22c1f08a0a96bcc3ffa4f97、A 064ef14..34a961e、C 05b9e21..b7055e2。保留 PatternPress.Cue 与 Bed implements WorldlyContainer,DeckFixture，Wayfarer 保留工台和泊位灯，Cockpit 保留转盘、取物牌和泊位灯，双语各 194 键。ShuttleSpace.check 两端分流和 hullAt 均在。165 个 Java 源文件 javac、VoyageTest、PilotageTest 3024 路线通过。只做源码预检，未动主线，仍需整合包实机。另用独立 B 包实测 64 线重开，192 加至 320 份，逐站读档一致。下一笔只改 B 的远景画法、证据，随后在工台和托盘上打磨上下层交件。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
