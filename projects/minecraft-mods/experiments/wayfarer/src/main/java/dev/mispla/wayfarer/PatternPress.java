@@ -47,6 +47,7 @@ final class PatternPress extends BaseEntityBlock {
     @Override public void appendHoverText(ItemStack stack,BlockGetter w,List<Component> lines,TooltipFlag flags){
         lines.add(Component.translatable("tooltip.wayfarer.pattern_press").withStyle(ChatFormatting.AQUA));
         lines.add(Component.translatable("tooltip.wayfarer.pattern_feed").withStyle(ChatFormatting.GOLD));
+        lines.add(Component.translatable("tooltip.wayfarer.pattern_call").withStyle(ChatFormatting.GRAY));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FRONT);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext c){
@@ -64,7 +65,8 @@ final class PatternPress extends BaseEntityBlock {
     }
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState s){return new Bed(pos,s);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level w,BlockState s,BlockEntityType<T> t){
-        return w.isClientSide?null:createTickerHelper(t,TYPE,(world,pos,state,u)->u.tick());
+        return w.isClientSide?createTickerHelper(t,TYPE,(world,pos,state,u)->u.animate())
+                :createTickerHelper(t,TYPE,(world,pos,state,u)->u.tick());
     }
     @Override public void onRemove(BlockState s,Level w,BlockPos pos,BlockState next,boolean moving){
         if(!next.is(this)&&!w.isClientSide&&w.getBlockEntity(pos) instanceof Bed bed)Containers.dropContents(w,pos,bed);
@@ -73,6 +75,10 @@ final class PatternPress extends BaseEntityBlock {
     @Override public boolean hasAnalogOutputSignal(BlockState s){return true;}
     @Override public int getAnalogOutputSignal(BlockState s,Level w,BlockPos pos){
         return w.getBlockEntity(pos) instanceof Bed bed&&bed.output()>=0?15:0;
+    }
+    static int slot(Direction front,BlockHitResult hit){
+        var local=hit.getLocation().subtract(Vec3.atCenterOf(hit.getBlockPos()));
+        return hit.getDirection()==Direction.UP&&local.y<0?slot(front,local):-1;
     }
     static int slot(Direction front,Vec3 delta){
         Direction right=front.getCounterClockWise();
@@ -84,11 +90,23 @@ final class PatternPress extends BaseEntityBlock {
         if(hand!=InteractionHand.MAIN_HAND)return InteractionResult.PASS;
         if(p instanceof ServerPlayer sp&&p.mayBuild()&&Interior.inReach(sp,pos)&&w.mayInteract(p,pos)
                 &&w.getBlockEntity(pos) instanceof Bed bed){
-            var local=hit.getLocation().subtract(Vec3.atCenterOf(pos));
-            int i=hit.getDirection()==Direction.UP&&local.y<0?slot(s.getValue(FRONT),local):-1;
-            bed.touch(sp,i);
+            bed.touch(sp,slot(s.getValue(FRONT),hit));
         }
         return InteractionResult.sidedSuccess(w.isClientSide);
+    }
+
+    // Short client animations count local ticks. A time-of-day sync can move world time
+    // by several ticks between two frames. Packets for the same handoff never restart it.
+    static final class Cue {
+        private long stamp=-1;
+        private int age=11;
+        void read(long event,long serverTick){
+            if(stamp==event)return;
+            stamp=event;
+            age=event<0?11:(int)Math.min(11,Math.max(0,serverTick-event));
+        }
+        void tick(){if(age<11)age++;}
+        double elapsed(double now){return age+now-Math.floor(now);}
     }
 
     static final class Bed extends BlockEntity implements WorldlyContainer,DeckFixture {
@@ -98,12 +116,34 @@ final class PatternPress extends BaseEntityBlock {
         private final NonNullList<ItemStack> stock=NonNullList.withSize(19,ItemStack.EMPTY);
         private final NonNullList<Item> pattern=NonNullList.withSize(9,Items.AIR);
         private ResourceLocation recipe;
-        private int step;
-        private boolean parked;
-        private long time;
+        private int step,visual;
+        private boolean parked,call;
+        // Visual event only, never written into the saved inventory.
+        private long handoff=-1,arrival=-1;
+        private int incoming=-1;
+        private Direction source=Direction.UP;
+        private final Cue lift=new Cue(),supply=new Cue();
+        void animate(){
+            lift.tick();supply.tick();
+            if(step>0&&visual<(step<PRESS?PRESS:END))visual++;
+        }
         Bed(BlockPos pos,BlockState s){super(TYPE,pos,s);}
         boolean taught(){return recipe!=null;}
+        boolean paused(){return parked;}
+        boolean callsForParts(){return call&&taught();}
+        boolean ordering(){return callsForParts()&&!parked&&stowed()&&output()<0;}
         Item wants(int i){return pattern.get(i);}
+        // Incomplete cells only. Looking at one explicitly takes priority.
+        Item shortage(int aim){
+            if(aim>=0&&aim<9&&stock.get(aim).isEmpty()&&wants(aim)!=Items.AIR)return wants(aim);
+            for(int i:INPUT)if(stock.get(i).isEmpty()&&wants(i)!=Items.AIR)return wants(i);
+            return Items.AIR;
+        }
+        int missing(Item item){
+            int n=0;
+            for(int i:INPUT)if(wants(i)==item&&stock.get(i).isEmpty())n++;
+            return n;
+        }
         int output(){
             for(int i:OUTPUT)if(!stock.get(i).isEmpty())return i;
             return -1;
@@ -115,6 +155,8 @@ final class PatternPress extends BaseEntityBlock {
         }
         public boolean readyForAssembly(){return stowed()&&isEmpty();}
         public boolean stowed(){return step==0;}
+        // An idle bed can wake a wheel again before the pilot's second input.
+        public boolean needsStow(){return !stowed()||callsForParts()&&!parked;}
         private void sync(){
             setChanged();if(level==null||level.isClientSide)return;
             level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
@@ -129,11 +171,18 @@ final class PatternPress extends BaseEntityBlock {
         }
         private void tip(Player p,String s){p.displayClientMessage(Component.literal(s),true);}
         void touch(ServerPlayer p,int i){
-            if(!stowed()){tip(p,"压板正在动作");return;}
             ItemStack hand=p.getMainHandItem();
+            if(hand.is(Shuttle.RULE))Linkage.take(p);
+            if(!stowed()){tip(p,"压板正在动作");return;}
+            if(hand.is(Shuttle.RULE)){
+                if(!taught()){tip(p,"先照配方摆好，空手点竖板记样");return;}
+                call=!call;sync();sound(Wayfarer.PAWL,call?1.36f:.88f);
+                tip(p,!call?"已停叫料 · 仍可手放或接漏斗":parked?"已开叫料 · 空手点台恢复加工":"按样叫料 · 转盘出口对着工台侧面或背面，再点关闭");
+                return;
+            }
             if(parked){parked=false;sync();tip(p,"已恢复加工");return;}
             if(p.isShiftKeyDown()&&hand.isEmpty()){
-                recipe=null;pattern.clear();sync();tip(p,"已擦去样式 · 物料留在台上");return;
+                call=false;recipe=null;pattern.clear();sync();tip(p,"已擦去样式 · 物料留在台上");return;
             }
             if(output()>=0){
                 if(hand.isEmpty())give(p,output());else tip(p,"空手取走成品或余料");
@@ -150,6 +199,7 @@ final class PatternPress extends BaseEntityBlock {
             var pick=match();
             if(pick==null){tip(p,taught()?"按小样补齐材料 · 潜行空手可改样":"照工作台摆好材料 · 空手点竖板开工");return;}
             if(i<0&&hand.isEmpty()){
+                if(arrival>=0&&level.getGameTime()-arrival<10){tip(p,"等托片落稳再开工");return;}
                 recipe=pick.getId();
                 for(int n:INPUT)pattern.set(n,stock.get(n).getItem());
                 start();tip(p,"已记住 · 从上方或侧面补料即可复做");
@@ -195,22 +245,63 @@ final class PatternPress extends BaseEntityBlock {
                 return;
             }
             if(parked||(level.getGameTime()+worldPosition.asLong())%8!=0)return;
+            if(arrival>=0&&level.getGameTime()-arrival<10)return;
             int i=output();
             if(i>=0){
                 var face=getBlockState().getValue(FRONT);
                 var dest=worldPosition.relative(face);
                 if(ShuttleSpace.local(level,worldPosition,dest)&&level.getBlockEntity(dest) instanceof Container box
-                        &&Linkage.deposit(box,stock.get(i).copyWithCount(1),face.getOpposite()))removeItem(i,1);
-            }else if(taught()&&match()!=null)start();
+                        &&Linkage.deposit(box,stock.get(i).copyWithCount(1),face.getOpposite())){
+                    if(box instanceof Shuttle.Unit)handoff=level.getGameTime();
+                    removeItem(i,1);
+                }
+            }else if(taught()){
+                if(match()!=null)start();
+                else if(ordering())callOne();
+            }
+        }
+        private Carousel.Wheel wheel(Direction side){
+            var p=worldPosition.relative(side);
+            return ShuttleSpace.local(level,worldPosition,p)&&level.getBlockEntity(p) instanceof Carousel.Wheel wheel
+                    &&wheel.outlet()==side.getOpposite()?wheel:null;
+        }
+        // No pending list. The physical wheel owns the sole part until it actually arrives.
+        private void callOne(){
+            var face=getBlockState().getValue(FRONT);
+            var left=wheel(face.getClockWise());
+            var right=wheel(face.getCounterClockWise());
+            var rear=wheel(face.getOpposite());
+            if(left!=null&&!left.stowed()||right!=null&&!right.stowed()||rear!=null&&!rear.stowed())return;
+            if(left!=null&&left.offerTo(this))return;
+            if(right!=null&&right.offerTo(this))return;
+            if(rear!=null)rear.offerTo(this);
+        }
+        float remaining(double now){return 1-SlidePlan.ease(lift.elapsed(now)/7);}
+        float fork(double now){return (1-remaining(now))*SlidePlan.ease((11-lift.elapsed(now))/4);}
+        Direction source(){return source;}
+        float progress(int slot,double now){return slot==incoming?Math.min(1,(float)supply.elapsed(now)/10):1;}
+        // Only a slide can use the top port through Linkage. A hopper fills the
+        // container directly and never opens a tray or invents a second payload.
+        float aperture(double partial){
+            if(source!=Direction.UP||incoming<0||incoming>=9||stock.get(incoming).isEmpty())return 0;
+            float q=progress(incoming,partial);
+            return .211f*SlidePlan.ease(q/.18f)*SlidePlan.ease((.78f-q)/.26f);
+        }
+        void delivered(int slot,Direction side,ItemStack stack){
+            if(level!=null&&(side==Direction.UP||side.getAxis().isHorizontal()&&wheel(side)!=null)){
+                incoming=slot;source=side;arrival=level.getGameTime();
+            }
+            setItem(slot,stack);
         }
         float closed(double now){
             if(step==0)return 0;
-            double at=step+Math.max(0,now-time);
+            // Wait at the bottom for the actual recipe result, even on a slow server.
+            double at=Math.min(step<PRESS?PRESS:END,visual+(now-Math.floor(now)));
             return SlidePlan.ease((at-1)/13)*SlidePlan.ease((END-at)/13);
         }
         @Override public int[] getSlotsForFace(Direction dir){return dir==Direction.DOWN?OUTPUT:INPUT;}
         @Override public boolean canPlaceItemThroughFace(int i,ItemStack item,Direction side){
-            return side!=Direction.DOWN&&canPlaceItem(i,item);
+            return side!=Direction.DOWN&&(arrival<0||level.getGameTime()-arrival>=10)&&canPlaceItem(i,item);
         }
         @Override public boolean canPlaceItem(int i,ItemStack item){
             return taught()&&!parked&&stowed()&&output()<0&&i>=0&&i<9&&stock.get(i).isEmpty()
@@ -236,8 +327,13 @@ final class PatternPress extends BaseEntityBlock {
         }
         private void writeState(CompoundTag n,boolean display){
             ContainerHelper.saveAllItems(n,display?DisplayStack.of(stock):stock);
+            if(display&&handoff>=0&&level!=null&&level.getGameTime()-handoff<11)n.putLong("Handoff",handoff);
+            if(display&&arrival>=0&&incoming>=0&&level!=null&&level.getGameTime()-arrival<10&&!stock.get(incoming).isEmpty()){
+                n.putLong("Arrival",arrival);n.putInt("Slot",incoming);n.putInt("From",source.get3DDataValue());
+            }
             n.putBoolean("Parked",parked);n.putInt("Step",step);n.putLong("Time",level==null?0:level.getGameTime());
             if(!taught())return;
+            if(call)n.putBoolean("Call",true);
             n.putString("Recipe",recipe.toString());
             var card=new ListTag();
             for(var item:pattern)card.add(StringTag.valueOf(BuiltInRegistries.ITEM.getKey(item).toString()));
@@ -246,7 +342,16 @@ final class PatternPress extends BaseEntityBlock {
         @Override public void load(CompoundTag n){
             super.load(n);
             stock.clear();ContainerHelper.loadAllItems(n,stock);
-            parked=n.getBoolean("Parked");step=Math.max(0,Math.min(END-1,n.getInt("Step")));time=n.getLong("Time");
+            int previous=step;
+            parked=n.getBoolean("Parked");step=Math.max(0,Math.min(END-1,n.getInt("Step")));
+            long time=n.getLong("Time");
+            visual=step>0&&previous>0&&previous<=step?Math.max(step,visual):step;
+            call=n.getBoolean("Call");
+            handoff=arrival=-1;
+            lift.read(n.contains("Handoff")?n.getLong("Handoff"):-1,time);
+            supply.read(n.contains("Arrival")?n.getLong("Arrival"):-1,time);
+            incoming=n.contains("Arrival")?n.getInt("Slot"):-1;
+            source=Direction.from3DDataValue(n.getInt("From"));
             recipe=null;pattern.clear();
             var card=n.getList("Pattern",Tag.TAG_STRING);
             if(card.size()!=9)return;

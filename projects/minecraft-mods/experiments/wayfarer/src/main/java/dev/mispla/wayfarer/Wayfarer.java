@@ -92,6 +92,7 @@ public final class Wayfarer implements ModInitializer {
         OrderPanel.register();
         Shuttle.register();
         PatternPress.register();
+        BerthLamp.register();
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(Assembly::tick);
         ServerPlayConnectionEvents.DISCONNECT.register((handler,server)->Assembly.forget(handler.player));
         ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->Boarding.join(handler.player));

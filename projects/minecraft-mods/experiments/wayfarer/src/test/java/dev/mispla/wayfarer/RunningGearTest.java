@@ -6,6 +6,26 @@ import static dev.mispla.wayfarer.Power.*;
 final class RunningGearTest {
     private static void expect(boolean ok,String s){if(!ok)throw new AssertionError(s);}
     static void check(){
+        var twin=new Power(2,0);
+        expect(twin.pullLimit(480_000,4)==10,"two engines carry the reference hull");
+        expect(twin.pullLimit(960_000,4)==5&&new Power(4,0).pullLimit(960_000,4)==10,"refit restores pull");
+        expect(twin.pullLimit(500_000_000,4)>0&&new Power(0,0).pullLimit(1,1)==0,"no size cut-off or missing-engine thrust");
+        var steam=new Power(2,STEAM);
+        expect(steam.pullLimit(960_000,2)>5&&steam.pullLimit(960_000,3)==5,"steam low gear");
+        for(var mode:values())for(int dir:new int[]{-1,1}){
+            double goal=dir*mode.speed,rate=3.3;
+            for(double current:new double[]{-goal,-goal*.25,goal,goal*1.1}){
+                expect(demand(goal,current,rate,3)==goal,"deceleration unchanged");
+                expect(demand(0,current,rate,3)==0,"coast unchanged");
+            }
+            double at=0;
+            for(int n=0;n<160;n++){
+                double force=(demand(goal,at,rate,3)-at)*rate;
+                expect(dir*force>=0&&dir*force<3.000001,"longitudinal force");
+                at+=force/20;
+            }
+            expect(Math.abs(goal-at)<.00001,"steady speed");
+        }
         long mask=0;
         for(int n=0;n<16;n++)mask=Light.ROOF.set(mask,n);
         for(int n=0;n<16;n++){

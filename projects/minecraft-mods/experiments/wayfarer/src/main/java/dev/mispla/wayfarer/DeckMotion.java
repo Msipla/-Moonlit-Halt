@@ -33,7 +33,7 @@ final class DeckMotion {
                 var chunk=chunks.getChunkNow(x,z);
                 if(chunk==null){missing=true;return;}
                 for(var entity:chunk.getBlockEntities().values()){
-                    if(entity instanceof DeckFixture fixture&&!entity.isRemoved()&&!fixture.stowed())
+                    if(entity instanceof DeckFixture fixture&&!entity.isRemoved()&&fixture.needsStow())
                         moving.add(entity.getBlockPos());
                 }
             }
@@ -80,6 +80,12 @@ final class DeckMotion {
         }
     }
 
+    static boolean moored(ServerLevel w,LoadedServerShip ship){
+        if(!ship.isStatic())return false;
+        var drive=drive(w,ship);
+        return drive!=null&&drive.docked();
+    }
+
     private static Drive drive(ServerLevel w,LoadedServerShip ship){
         var k=keels.get(ship);
         if(k!=null && w.hasChunkAt(k) && w.getBlockEntity(k) instanceof Drive d && !d.isRemoved()
@@ -115,6 +121,12 @@ final class DeckMotion {
             && b.minY<cell.getY()+.998+headroom&&b.maxY>cell.getY()+.002;
     }
 
+    // A horizontal gate doubles as a walkable bridge. The feet of someone
+    // standing on its top face do not intersect the block's open volume.
+    static double footRoom(boolean gate,BlockPos anchor,BlockPos cell){
+        return gate||cell.getY()!=anchor.getY()?.06:0;
+    }
+
     // The caller checks its own track and reservations. Return the local offending
     // cell so clearing a blockage can resume the same job after reload or rotation.
     static BlockPos blockedAt(ServerLevel w,BlockPos anchor,Iterable<BlockPos> sweep){
@@ -127,6 +139,7 @@ final class DeckMotion {
         boolean dock=d.docked()&&ship.isStatic();
         boolean cabin=d.isSealed()&&inside(d.room,d.getBlockPos(),anchor);
         if(!dock&&(!cabin||(!d.cruising()&&d.form()!=Hull.Mode.DIVE)))return anchor;
+        boolean gate=w.getBlockState(anchor).is(Shuttle.GATE);
         for(var cell:sweep){
             boolean dry=cabin&&inside(d.room,d.getBlockPos(),cell);
             if(!dock&&!dry)return cell;
@@ -134,7 +147,7 @@ final class DeckMotion {
             if(d.rig.obstruction(cell.subtract(d.getBlockPos()),d.form())!=null)return cell;
             var area=DeckMount.footprint(ship,cell,.002,1);
             var inverse=ship.getWorldToShip();
-            double clearance=cell.getY()!=anchor.getY()?.06:0;
+            double clearance=footRoom(gate,anchor,cell);
             var people=clearance==0?area:DeckMount.footprint(ship,cell,.002,1+clearance);
             // People are tracked in world space. A player who just boarded may
             // not be in the correct entity section for the first server tick.

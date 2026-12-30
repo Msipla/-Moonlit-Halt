@@ -10,18 +10,20 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.*;
 import net.minecraft.util.Mth;
 import static net.minecraft.world.level.block.Blocks.*;
+import org.valkyrienskies.mod.common.VSGameUtilsKt;
 
 /** One damped pendulum and one acoustic voice per occupied cabin, irrespective
  * of the number of light fittings. No time or sound advances in the renderer. */
 final class CabinBell {
     private static final Set<BlockPos> exposed=new HashSet<>();
+    private static final CabinSway sway=new CabinSway();
     private static Drive aboard;
     private static float angle,last,velocity,wind,oldWind,heave;
     private static boolean wet;
     private static int quiet;
 
     static void reset(){
-        aboard=null;exposed.clear();
+        aboard=null;exposed.clear();sway.reset();
         angle=last=velocity=wind=oldWind=heave=0;
         wet=false;quiet=0;
     }
@@ -29,6 +31,13 @@ final class CabinBell {
         if(d!=aboard){reset();aboard=d;}
         if(d==null)return;
         var w=mc.level;
+        var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,d.getBlockPos());
+        if(ship==null)sway.reset();
+        else{
+            var transform=ship.getTransform();
+            sway.sample(ship.getVelocity(),ship.getAngularVelocity().y(),
+                transform.getShipToWorldRotation(),transform.getPositionInShip());
+        }
         long now=w.getGameTime();
         var leg=d.approach;
         boolean entry=leg!=null&&d.form()==Hull.Mode.AIR&&!leg.land()&&!leg.lift(d.form());
@@ -39,7 +48,7 @@ final class CabinBell {
         float kick=Mth.clamp((lift-heave)*1.15f,-2,2);
         heave=lift;
         last=angle;
-        velocity=velocity*.89f-angle*.091f+kick+(strike?4.9f:Cockpit.log.strike()?2.7f:0);
+        velocity=velocity*.89f-angle*.091f+kick+(strike?4.9f:0);
         angle=Mth.clamp(angle+velocity,-22,22);
         var shift=d.shift;
         boolean flight=d.form()==Hull.Mode.AIR||shift!=null&&shift.to()==Hull.Mode.AIR;
@@ -78,6 +87,11 @@ final class CabinBell {
     static void draw(long now,BlockPos mount,long tap,boolean here,float swingX,float swingZ,float dt,
                      PoseStack p,MultiBufferSource out,int light,int overlay){
         float tilt=here?Mth.lerp(dt,last,angle):0;
+        if(here){
+            double x=mount.getX()+.5,z=mount.getZ()+.5;
+            swingX+=sway.pitch(x,z,dt);
+            swingZ+=sway.roll(x,z,dt);
+        }
         float elapsed=now-tap+dt;
         if(elapsed>=0&&elapsed<28){
             float fall=1-elapsed/28;
@@ -89,8 +103,8 @@ final class CabinBell {
         var mesh=new RigMesh(out,overlay);
         p.pushPose();
         p.translate(.5,5.07/16,.5);
-        p.mulPose(Axis.XP.rotationDegrees(swingX+tilt+gust*(9+12*Mth.sin(beat))));
-        p.mulPose(Axis.ZP.rotationDegrees(swingZ+tilt*.45f+gust*(14+12*Mth.cos(beat))));
+        p.mulPose(Axis.XP.rotationDegrees(Mth.clamp(swingX+tilt+gust*(9+12*Mth.sin(beat)),-42,42)));
+        p.mulPose(Axis.ZP.rotationDegrees(Mth.clamp(swingZ+tilt*.45f+gust*(14+12*Mth.cos(beat)),-42,42)));
         mesh.box(p.last(),EXPOSED_CUT_COPPER,light,0,-.023f,0,.255f,.049f,.255f);
         for(int i=0;i<4;i++){
             p.mulPose(Axis.YP.rotationDegrees(90));
