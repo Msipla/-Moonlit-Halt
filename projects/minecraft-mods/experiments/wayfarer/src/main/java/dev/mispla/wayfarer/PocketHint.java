@@ -23,7 +23,10 @@ final class PocketHint {
         hit=localHit(mc,hit);
         var pos=hit.getBlockPos();
         var state=mc.level.getBlockState(pos);
-        if(!state.is(Carousel.BLOCK)&&!state.is(OrderPanel.BLOCK))return;
+        if(!state.is(Carousel.BLOCK)&&!state.is(OrderPanel.BLOCK)){
+            WorkshopHint.draw(g,mc,hit,state);
+            return;
+        }
         var at=mc.level.getBlockEntity(pos);
         var held=mc.player.getMainHandItem();
         boolean ruler=held.is(Shuttle.RULE);
@@ -66,15 +69,20 @@ final class PocketHint {
         label(g,mc,slot,n>0?FOAM:GOLD,text(wheel.clipped(slot)?"pinned":"stock",name,n));
     }
 
-    private static void label(GuiGraphics g,Minecraft mc,int key,int tint,String title){
+    static int card(GuiGraphics g,Minecraft mc,int tint,String title){
         String line=fit(mc.font,title,g.guiWidth()-48);
         int width=mc.font.width(line)+27, x=(g.guiWidth()-width)/2, y=g.guiHeight()/2+18;
         g.fill(x,y,x+width,y+17,0xe10c1b1f);
         g.fill(x,y,x+1,y+17,tint);
+        g.drawString(mc.font,line,x+19,y+4,IVORY,false);
+        return x+5;
+    }
+
+    private static void label(GuiGraphics g,Minecraft mc,int key,int tint,String title){
+        int x=card(g,mc,tint,title),y=g.guiHeight()/2+18;
         for(int i=0;i<4;i++){
-            int u=x+5+(i%2)*5,v=y+4+(i/2)*5;
+            int u=x+(i%2)*5,v=y+4+(i/2)*5;
             g.fill(u,v,u+4,v+4,i==key?tint:EDGE);
         }
-        g.drawString(mc.font,line,x+19,y+4,IVORY,false);
     }
 }

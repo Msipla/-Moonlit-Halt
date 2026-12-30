@@ -90,6 +90,14 @@ final class PatternPressTest {
         stored.putBoolean("Call",true);copy.load(stored);
         check(copy.ordering()&&copy.getUpdateTag().getBoolean("Call")&&copy.saveWithoutMetadata().getBoolean("Call"),"call is explicit");
         check(copy.stowed()&&copy.needsStow()&&copy.readyForAssembly(),"quiet feeder still needs a departure latch");
+        check(copy.shortage(-1)==Items.WHEAT&&copy.missing(Items.WHEAT)==3,"three empty wheat cells");
+        var mix=stored.copy();var parts=pattern.copy();
+        parts.set(4,StringTag.valueOf("minecraft:sugar"));mix.put("Pattern",parts);
+        var supplies=bed();supplies.load(mix);
+        check(supplies.shortage(-1)==Items.WHEAT&&supplies.shortage(4)==Items.SUGAR&&
+                supplies.missing(Items.WHEAT)==2&&supplies.missing(Items.SUGAR)==1,"pointed ingredient priority");
+        supplies.setItem(4,new ItemStack(Items.SUGAR));
+        check(supplies.shortage(4)==Items.WHEAT&&supplies.missing(Items.SUGAR)==0,"filled cell no longer requested");
         var shown=copy.getUpdateTag();
         shown.putLong("Handoff",850);shown.putLong("Time",850);copy.load(shown);
         check(copy.remaining(860)==1&&copy.fork(860)==0,"correction does not jump");
@@ -107,6 +115,7 @@ final class PatternPressTest {
         var wheat=new ItemStack(Items.WHEAT);
         for(int i=0;i<3;i++)check(Linkage.deposit(copy,wheat,Direction.EAST),"fill next space");
         check(!Linkage.deposit(copy,wheat,Direction.UP)&&copy.countItem(Items.WHEAT)==3,"never stack inputs");
+        check(copy.shortage(3)==Items.AIR&&copy.missing(Items.WHEAT)==0,"complete grid");
         stored.putInt("Step",15);copy.load(stored);
         check(!copy.stowed()&&copy.needsStow()&&!copy.canPlaceItem(3,wheat),"fingers clear");
         stored.putInt("Step",0);stored.putBoolean("Parked",true);copy.load(stored);

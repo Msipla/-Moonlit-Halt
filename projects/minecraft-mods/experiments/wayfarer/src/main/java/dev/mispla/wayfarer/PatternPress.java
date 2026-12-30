@@ -76,6 +76,10 @@ final class PatternPress extends BaseEntityBlock {
     @Override public int getAnalogOutputSignal(BlockState s,Level w,BlockPos pos){
         return w.getBlockEntity(pos) instanceof Bed bed&&bed.output()>=0?15:0;
     }
+    static int slot(Direction front,BlockHitResult hit){
+        var local=hit.getLocation().subtract(Vec3.atCenterOf(hit.getBlockPos()));
+        return hit.getDirection()==Direction.UP&&local.y<0?slot(front,local):-1;
+    }
     static int slot(Direction front,Vec3 delta){
         Direction right=front.getCounterClockWise();
         return 3*cell(delta.x*front.getStepX()+delta.z*front.getStepZ())
@@ -86,9 +90,7 @@ final class PatternPress extends BaseEntityBlock {
         if(hand!=InteractionHand.MAIN_HAND)return InteractionResult.PASS;
         if(p instanceof ServerPlayer sp&&p.mayBuild()&&Interior.inReach(sp,pos)&&w.mayInteract(p,pos)
                 &&w.getBlockEntity(pos) instanceof Bed bed){
-            var local=hit.getLocation().subtract(Vec3.atCenterOf(pos));
-            int i=hit.getDirection()==Direction.UP&&local.y<0?slot(s.getValue(FRONT),local):-1;
-            bed.touch(sp,i);
+            bed.touch(sp,slot(s.getValue(FRONT),hit));
         }
         return InteractionResult.sidedSuccess(w.isClientSide);
     }
@@ -127,9 +129,21 @@ final class PatternPress extends BaseEntityBlock {
         }
         Bed(BlockPos pos,BlockState s){super(TYPE,pos,s);}
         boolean taught(){return recipe!=null;}
+        boolean paused(){return parked;}
         boolean callsForParts(){return call&&taught();}
         boolean ordering(){return callsForParts()&&!parked&&stowed()&&output()<0;}
         Item wants(int i){return pattern.get(i);}
+        // Incomplete cells only. Looking at one explicitly takes priority.
+        Item shortage(int aim){
+            if(aim>=0&&aim<9&&stock.get(aim).isEmpty()&&wants(aim)!=Items.AIR)return wants(aim);
+            for(int i:INPUT)if(stock.get(i).isEmpty()&&wants(i)!=Items.AIR)return wants(i);
+            return Items.AIR;
+        }
+        int missing(Item item){
+            int n=0;
+            for(int i:INPUT)if(wants(i)==item&&stock.get(i).isEmpty())n++;
+            return n;
+        }
         int output(){
             for(int i:OUTPUT)if(!stock.get(i).isEmpty())return i;
             return -1;
