@@ -79,9 +79,7 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
                 mesh.box(ink,DARK_OAK_PLANKS,light,side*.425f,.15f,0,.068f,.031f,.53f);
             }
             if(!u.empty()){
-                pose.translate(0,.275,0);
-                pose.mulPose(Axis.YP.rotationDegrees(24));
-                pose.scale(.51f,.51f,.51f);
+                CarouselRenderer.placeOnTray(u,pose,partial);
                 Minecraft.getInstance().getItemRenderer().renderStatic(u.getItem(0),ItemDisplayContext.FIXED,
                     light,overlay,pose,buffers,u.getLevel(),0);
             }

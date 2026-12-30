@@ -85,6 +85,7 @@ public final class Wayfarer implements ModInitializer {
         Registry.register(BuiltInRegistries.ITEM,id(name),new BlockItem(block,new Item.Properties()));
     }
     public void onInitialize() {
+        Carousel.register();
         Shuttle.register();
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(Assembly::tick);
         ServerPlayConnectionEvents.DISCONNECT.register((handler,server)->Assembly.forget(handler.player));
