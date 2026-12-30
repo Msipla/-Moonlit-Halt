@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import math
 from pathlib import Path
 
 DEFAULT = Path(__file__).resolve().parents[1] / "evidence/deck/flight-frames.csv"
@@ -19,12 +20,12 @@ def read_times(path: Path):
     if not rows:
         raise SystemExit("FAIL empty frame CSV")
     for key, scale in (("elapsed_ns", 1e-6), ("timestamp_ns", 1e-6),
-                       ("output_pts_ms", 1.0), ("timestamp_ms", 1.0)):
+                       ("pts_us", 1e-3), ("output_pts_ms", 1.0), ("timestamp_ms", 1.0)):
         if key in rows[0]:
             times = [float(r[key]) * scale for r in rows]
             if len(times) < 2:
                 raise SystemExit("FAIL fewer than two frames")
-            if any(not __import__("math").isfinite(t) for t in times):
+            if any(not math.isfinite(t) for t in times):
                 raise SystemExit(f"FAIL non-finite {key}")
             if any(b < a for a, b in zip(times, times[1:])):
                 raise SystemExit(f"FAIL time moves backwards in {key}")
