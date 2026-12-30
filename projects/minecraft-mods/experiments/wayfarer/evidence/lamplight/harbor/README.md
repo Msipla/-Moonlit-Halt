@@ -27,3 +27,17 @@
 - 两个包各 29 项。除 `level.dat` 和两个岸上区域文件外，解包后逐字节相等，包括 VS 船数据、船区块、实体和兴趣点记录。世界信息只换显示名、时刻、出生朝向和玩家视角。
 - 两个区域文件内 1,118 个非空区块扇区相同。剩余六块逐格核过 589,824 个状态，含朝向和属性。新增 2,649 处取代空气，136 处取代水。模板写入的 15,142 个位置与存档内状态逐个一致，含 10,401 格空气和 1,956 格水。
 - 六块内旧的 15 个方块实体逐字段相等，最终 57 个。施工范围外的待执行方块刻和流体刻保持原样。这里记录的是建造、保存和结构复查，玩家的移动与实际使用另外记录。
+
+## 从两份留存材料恢复交付档
+
+供实际下载试玩的是独立重建版。JAR 与初次实测相同，整屋模板和旧港也是原件。先前的 `2eccfbfc` 是原始新屋测量使用的压缩包。保存前工作环境断开，临时盘未保留原 ZIP。用[重建程序](RestoreHarbor.java)从归潮工坊原包和本目录的 `lamplight.nbt` 生成新副本，不读取或写入玩家已经打开过的世界。使用 17.0.21.1 的 Corretto 17，按下面方法两次输出的 SHA-256 都是 `78501d42deaa14c6fa65aa0a6317df3ab5851fbe7fd7dc9ab42764b1746ff56c`。其他 JDK 或压缩库可能改变容器字节，应同时做解包检查。
+
+用 Java 17 和项目带官方映射的开发依赖编译 `CheckHarbor.java` 和 `RestoreHarbor.java`。在此目录执行以下命令，`CP` 指向项目开发类路径。给第二个参数指定一个不存在的文件。新目录名固定为 `Wayfarer-Lamplight`。
+
+```sh
+javac --release 17 -encoding UTF-8 -proc:none -cp "$CP" CheckHarbor.java RestoreHarbor.java
+java -cp ".:$CP" RestoreHarbor Wayfarer-Workshop.zip Wayfarer-Lamplight.zip lamplight.nbt
+java -cp ".:$CP" CheckHarbor Wayfarer-Workshop.zip Wayfarer-Lamplight.zip lamplight.nbt
+```
+
+使用模板中全部 42 个方块实体的原始数据，按世界位置补坐标。原港实体和计划刻照抄。跨区块的刻度灯和需持续读取模拟量的刻度灯共 8 只，首次读数在载入后第 1 刻排队，随后由模组正常更新。六个区块的派生光照与高度交给游戏按新方块重新计算。没有把原版 `2eccfbfc` 的首开性能或某次红石刷新时刻直接套给重建版。前文列出的格位、修改边界、方块实体及旧档保护检查均重新通过。
