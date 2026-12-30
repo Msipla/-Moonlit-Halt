@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
+import org.valkyrienskies.mod.common.VSGameUtilsKt;
 
 /** A captive linear slide. The housing alone owns the payload, even across a save. */
 final class Shuttle extends BaseEntityBlock {
@@ -130,6 +131,10 @@ final class Shuttle extends BaseEntityBlock {
         boolean empty(){return load.isEmpty();}
         boolean extended(){return motion==0&&step==duration();}
         public BlockPos blockedAt(){return obstruction==null?null:worldPosition.offset(obstruction);}
+        String location(BlockPos target){
+            return VSGameUtilsKt.isBlockInShipyard(level,worldPosition)
+                ?Linkage.relative(face(),target.subtract(worldPosition)):target.toShortString();
+        }
         List<BlockPos> sweep(){
             var path=new ArrayList<BlockPos>(length);
             for(int n=1;n<=length;n++)path.add(worldPosition.relative(face(),n));
@@ -221,7 +226,7 @@ final class Shuttle extends BaseEntityBlock {
             if(sweep().stream().anyMatch(cell->!level.mayInteract(p,cell))){
                 hint(p,"行程经过受保护区域");return;
             }
-            if(moving()){hint(p,obstruction==null?"行进中，请稍候":"请清理 "+blockedAt().toShortString());return;}
+            if(moving()){hint(p,obstruction==null?"行进中，请稍候":"请清理 "+location(blockedAt()));return;}
             if(end&&!gate()&&extended()&&!empty()&&item.isEmpty()){
                 take(p);block(null);return;
             }
@@ -235,7 +240,7 @@ final class Shuttle extends BaseEntityBlock {
                 if(!Linkage.idle(this)){hint(p,Linkage.returnHome(this));return;}
                 if(step!=0){hint(p,"收回后再调行程");return;}
                 length=length%MAX+1;changed();sound(SoundEvents.LEVER_CLICK,1.15f);
-                hint(p,"行程 "+length+" 格 · 落点 "+worldPosition.relative(face(),length).toShortString());return;
+                hint(p,"行程 "+length+" 格 · 落点 "+location(worldPosition.relative(face(),length)));return;
             }
             hint(p,Linkage.order(this,true));
         }

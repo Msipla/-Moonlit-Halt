@@ -1,5 +1,6 @@
 package dev.mispla.wayfarer;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.SimpleContainer;
@@ -18,6 +19,13 @@ final class LinkageTest {
     }
     private static void require(boolean value,String message){if(!value)throw new AssertionError(message);}
     static void check(){
+        for(var face:Direction.Plane.HORIZONTAL){
+            var tip=BlockPos.ZERO.relative(face,3);
+            require(Linkage.relative(face,tip).equals("机座前方 3 格"),"heading "+face);
+            require(Linkage.relative(face,tip.below()).equals("机座前方 3 格下方 1 格"),"under tip");
+        }
+        require(Linkage.relative(Direction.DOWN,BlockPos.ZERO.below(2)).equals("机座下方 2 格"),"shutter");
+        require(Linkage.relative(Direction.UP,BlockPos.ZERO).equals("机座"),"local interlock");
         var shelf=new Shelf();
         var book=new ItemStack(Items.BOOK).setHoverName(Component.literal("Night watch"));
         for(var side:Direction.values())if(side!=Direction.NORTH)

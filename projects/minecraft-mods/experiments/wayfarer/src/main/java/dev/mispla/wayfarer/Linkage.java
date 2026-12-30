@@ -91,12 +91,20 @@ final class Linkage {
         u.hint(p,"已记住现在的位置 · 空手点任一座，依次动作、倒序复位");
     }
     private static void job(Unit root,Job next){root.job=next;root.setChanged();}
+    static String relative(Direction face,BlockPos delta){
+        int along=delta.getX()*face.getStepX()+delta.getZ()*face.getStepZ();
+        int dy=delta.getY();
+        String where="机座";
+        if(along!=0)where+=(along>0?"前方 ":"后方 ")+Math.abs(along)+" 格";
+        if(dy!=0)where+=(dy>0?"上方 ":"下方 ")+Math.abs(dy)+" 格";
+        return where;
+    }
     static String order(Unit u,boolean manual){
         var group=chain(u);
         if(group.isEmpty())return "连接中断 · 等待加载，或用联动尺连点同座解除";
         var root=group.get(0);
         for(var v:group)if(v.blockedAt()!=null){
-            return "等候 "+v.blockedAt().toShortString()+" · 清障后续行，潜行空手退回";
+            return "等候 "+v.location(v.blockedAt())+" · 清障后续行，潜行空手退回";
         }
         if(root.job!=Job.IDLE||group.stream().anyMatch(Unit::moving))return "运行中 · 潜行空手可退回";
         if(root.parked){
