@@ -1,0 +1,345 @@
+package dev.mispla.wayfarer;
+
+import java.util.*;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.*;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.*;
+import net.minecraft.sounds.*;
+import net.minecraft.util.*;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.*;
+import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.block.state.properties.*;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.*;
+import net.minecraft.world.phys.shapes.*;
+
+/** A captive linear slide. The housing alone owns the payload, even across a save. */
+final class Shuttle extends BaseEntityBlock {
+    static final int MAX=6;
+    static final DirectionProperty FACE=BlockStateProperties.FACING;
+    static final Shuttle TRAY=new Shuttle(false), GATE=new Shuttle(true);
+    static final Stroke STROKE=new Stroke();
+    static final Item RULE=new Item(new Item.Properties().stacksTo(1)){
+        @Override public void appendHoverText(ItemStack stack,Level w,List<Component> lines,TooltipFlag flags){
+            lines.add(Component.translatable("tooltip.wayfarer.link_rule").withStyle(ChatFormatting.AQUA));
+        }
+    };
+    static BlockEntityType<Unit> TYPE;
+    private final boolean gate;
+    private Shuttle(boolean gate){
+        super(Properties.of().strength(2.5f).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK).noOcclusion());
+        this.gate=gate;
+    }
+    static void register(){
+        part("shuttle",TRAY);part("shutter",GATE);
+        Registry.register(BuiltInRegistries.BLOCK,Wayfarer.id("slide_stroke"),STROKE);
+        Registry.register(BuiltInRegistries.ITEM,Wayfarer.id("link_rule"),RULE);
+        TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,Wayfarer.id("shuttle"),
+            FabricBlockEntityTypeBuilder.create(Unit::new,TRAY,GATE).build());
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+            .register(e->{e.accept(TRAY);e.accept(GATE);e.accept(RULE);});
+    }
+    private static void part(String name,Block block){
+        Registry.register(BuiltInRegistries.BLOCK,Wayfarer.id(name),block);
+        Registry.register(BuiltInRegistries.ITEM,Wayfarer.id(name),new BlockItem(block,new Item.Properties()));
+    }
+    @Override public void appendHoverText(ItemStack stack,BlockGetter w,List<Component> lines,TooltipFlag flags){
+        lines.add(Component.translatable(gate?"tooltip.wayfarer.shutter":"tooltip.wayfarer.shuttle").withStyle(ChatFormatting.AQUA));
+        lines.add(Component.translatable("tooltip.wayfarer.stroke").withStyle(ChatFormatting.GOLD));
+    }
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FACE);}
+    @Override public BlockState getStateForPlacement(BlockPlaceContext c){
+        return defaultBlockState().setValue(FACE,gate?c.getClickedFace():c.getHorizontalDirection().getOpposite());
+    }
+    @Override public RenderShape getRenderShape(BlockState s){return RenderShape.MODEL;}
+    @Override public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext c){
+        return gate?Shapes.block():box(0,0,0,16,9,16);
+    }
+    @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){return new Unit(p,s);}
+    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level w,BlockState s,BlockEntityType<T> t){
+        return w.isClientSide?null:createTickerHelper(t,TYPE,(world,pos,state,u)->u.tick((ServerLevel)world));
+    }
+    @Override public void onRemove(BlockState s,Level w,BlockPos pos,BlockState next,boolean moving){
+        if(!next.is(this)&&!w.isClientSide&&w.getBlockEntity(pos) instanceof Unit u){
+            u.release();
+            if(!u.empty())Containers.dropItemStack(w,pos.getX(),pos.getY(),pos.getZ(),u.load);
+            u.load=ItemStack.EMPTY;
+        }
+        super.onRemove(s,w,pos,next,moving);
+    }
+    @Override public void neighborChanged(BlockState s,Level w,BlockPos p,Block block,BlockPos from,boolean moved){
+        if(w.isClientSide||!(w.getBlockEntity(p) instanceof Unit u))return;
+        boolean power=w.hasNeighborSignal(p);
+        if(u.powered!=power){
+            u.powered=power;u.setChanged();
+            if(power)Linkage.order(u,false);
+        }
+    }
+    @Override public boolean hasAnalogOutputSignal(BlockState s){return true;}
+    @Override public int getAnalogOutputSignal(BlockState s,Level w,BlockPos pos){
+        return w.getBlockEntity(pos) instanceof Unit u&&u.extended()?15:0;
+    }
+    @Override public InteractionResult use(BlockState s,Level w,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit){
+        if(hand!=InteractionHand.MAIN_HAND)return InteractionResult.PASS;
+        if(p instanceof ServerPlayer sp&&w.getBlockEntity(pos) instanceof Unit u)u.use(sp,false);
+        return InteractionResult.sidedSuccess(w.isClientSide);
+    }
+
+    static final class Unit extends BlockEntity implements WorldlyContainer {
+        private int length,step;
+        private long stamp;
+        private int motion;
+        private boolean powered,feed;
+        private ItemStack load=ItemStack.EMPTY;
+        private BlockPos obstruction;
+        BlockPos before,after;
+        boolean rest;
+        Linkage.Job job=Linkage.Job.IDLE;
+
+        Unit(BlockPos pos,BlockState state){super(TYPE,pos,state);length=gate()?1:2;}
+        boolean gate(){return getBlockState().is(GATE);}
+        Direction face(){return getBlockState().getValue(FACE);}
+        public boolean readyForAssembly(){return stowed()&&empty()&&Linkage.idle(this);}
+        public List<BlockPos> links(){
+            var out=new ArrayList<BlockPos>(2);
+            if(before!=null)out.add(worldPosition.offset(before));
+            if(after!=null)out.add(worldPosition.offset(after));
+            return out;
+        }
+        public boolean stowed(){return step==0&&motion==0&&job==Linkage.Job.IDLE&&!feed;}
+        boolean empty(){return load.isEmpty();}
+        boolean extended(){return motion==0&&step==duration();}
+        BlockPos blockedAt(){return obstruction==null?null:worldPosition.offset(obstruction);}
+        List<BlockPos> sweep(){
+            var path=new ArrayList<BlockPos>(length);
+            for(int n=1;n<=length;n++)path.add(worldPosition.relative(face(),n));
+            return path;
+        }
+        int length(){return length;}
+        int duration(){return 10+length*9;}
+        boolean moving(){return motion!=0;}
+        float distance(double time){
+            double pose=step;
+            if(level!=null&&level.isClientSide&&obstruction==null)pose+=motion*Math.max(0,time-stamp);
+            return length*SlidePlan.ease(pose/duration());
+        }
+        private void changed(){
+            setChanged();
+            if(level!=null&&!level.isClientSide){
+                stamp=level.getGameTime();
+                level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
+            }
+        }
+        void block(BlockPos at){
+            BlockPos rel=at==null?null:at.subtract(worldPosition);
+            if(Objects.equals(rel,obstruction))return;
+            obstruction=rel;changed();
+            if(at!=null)sound(SoundEvents.CHAIN_HIT,.67f);
+        }
+        private void sound(SoundEvent event,float pitch){
+            level.playSound(null,worldPosition,event,SoundSource.BLOCKS,.32f,pitch);
+        }
+        private void tick(ServerLevel w){
+            if(moving()){
+                if(obstruction!=null&&w.getGameTime()%5!=0)return;
+                if(!reserve(w))return;
+                step+=motion;
+                setChanged();
+                if(step==duration()||step==0){
+                    motion=0;
+                    if(step==0)release();
+                    changed();
+                    w.updateNeighbourForOutputSignal(worldPosition,getBlockState().getBlock());
+                    sound(Wayfarer.PAWL,step==0?.92f:1.16f);
+                }
+                return;
+            }
+            if(feed&&w.getGameTime()%5==0&&!empty()&&step==0)Linkage.startFeed(this);
+            if(before==null&&job!=Linkage.Job.IDLE)Linkage.advance(this);
+        }
+        boolean drive(boolean extend){
+            if(moving())return false;
+            if(extend?extended():step==0){block(null);return true;}
+            if(obstruction!=null&&level.getGameTime()%5!=0)return false;
+            if(!reserve((ServerLevel)level))return false;
+            motion=extend?1:-1;changed();
+            sound(Wayfarer.SERVO,extend?1.17f:1.36f);
+            return false;
+        }
+        private boolean reserve(ServerLevel w){
+            var path=sweep();
+            BlockPos stop=ShuttleSpace.check(w,this,path);
+            if(stop!=null){block(stop);return false;}
+            for(int i=0;i<path.size();i++){
+                BlockPos p=path.get(i);
+                var s=w.getBlockState(p);
+                if(!s.isAir()&&!Stroke.owns(s,face(),i+1)){block(p);return false;}
+            }
+            for(int i=0;i<path.size();i++){
+                BlockPos p=path.get(i);
+                if(Stroke.owns(w.getBlockState(p),face(),i+1))continue;
+                if(!w.getBlockState(p).isAir()||!w.setBlock(p,STROKE.defaultBlockState().setValue(FACE,face())
+                        .setValue(Stroke.INDEX,i+1),Block.UPDATE_ALL)){
+                    if(step==0)release();
+                    block(p);return false;
+                }
+            }
+            block(null);return true;
+        }
+        private void release(){
+            for(int n=1;n<=length;n++){
+                var p=worldPosition.relative(face(),n);
+                if(level.hasChunkAt(p)&&Stroke.owns(level.getBlockState(p),face(),n))level.removeBlock(p,false);
+            }
+        }
+
+        void use(ServerPlayer p,boolean end){
+            var at=end?worldPosition.relative(face(),length):worldPosition;
+            if(!p.mayBuild()||!Interior.inReach(p,at)||!level.mayInteract(p,at)||!level.mayInteract(p,worldPosition))return;
+            var item=p.getMainHandItem();
+            if(item.is(RULE)){Linkage.select(p,this);return;}
+            if(moving()){hint(p,obstruction==null?"行进中，请稍候":"请清理 "+blockedAt().toShortString());return;}
+            if(end&&!gate()&&extended()&&!empty()&&item.isEmpty()){
+                take(p);Linkage.returnHome(this);return;
+            }
+            if(!item.isEmpty()){
+                if(gate()||step!=0||!empty()){hint(p,"空手试动 · 联动尺连接下一座");return;}
+                load=item.split(1);changed();sound(Wayfarer.PAWL,.83f);
+                hint(p,"装好 "+load.getHoverName().getString()+" · 空手轻点送出");return;
+            }
+            if(p.isShiftKeyDown()){
+                if(!empty()&&step==0){take(p);return;}
+                if(!Linkage.idle(this)){Linkage.returnHome(this);hint(p,"正在退回 · 遇阻先清路");return;}
+                if(step!=0){hint(p,"收回后再调行程");return;}
+                length=length%MAX+1;changed();sound(SoundEvents.LEVER_CLICK,1.15f);
+                hint(p,"行程 "+length+" 格 · 落点 "+worldPosition.relative(face(),length).toShortString());return;
+            }
+            hint(p,Linkage.order(this,true));
+        }
+        void hint(ServerPlayer p,String text){p.displayClientMessage(Component.literal(text),true);}
+        private void take(ServerPlayer p){
+            ItemStack item=load;load=ItemStack.EMPTY;feed=false;changed();
+            if(!p.getInventory().add(item))p.drop(item,false);
+            sound(Wayfarer.PAWL,1.42f);
+        }
+        boolean unload(){
+            if(gate()||empty()||!extended())return true;
+            var end=worldPosition.relative(face(),length);
+            for(Direction d:new Direction[]{face(),Direction.DOWN}){
+                var dest=end.relative(d);
+                if(!ShuttleSpace.local(level,worldPosition,dest)){block(dest);return false;}
+                if(!(level.getBlockEntity(dest) instanceof Container box))continue;
+                if(!Linkage.deposit(box,load,d.getOpposite())){block(dest);return false;}
+                load=ItemStack.EMPTY;feed=false;block(null);changed();sound(Wayfarer.PAWL,1.52f);
+                return true;
+            }
+            block(null);return false; // open counter: wait for a hand
+        }
+        void start(){feed=false;setChanged();}
+
+        // Only the back port of an empty slide accepts automatic input.
+        private static final int[] NONE={},PORT={0};
+        @Override public int[] getSlotsForFace(Direction side){return !gate()&&side==face().getOpposite()?PORT:NONE;}
+        @Override public boolean canPlaceItemThroughFace(int i,ItemStack item,Direction d){
+            return d==face().getOpposite()&&canPlaceItem(i,item);
+        }
+        @Override public boolean canPlaceItem(int i,ItemStack item){
+            return i==0&&!gate()&&empty()&&stowed()&&Linkage.idle(this);
+        }
+        @Override public boolean canTakeItemThroughFace(int i,ItemStack item,Direction d){return false;}
+        @Override public int getContainerSize(){return gate()?0:1;}
+        @Override public int getMaxStackSize(){return 1;}
+        @Override public boolean isEmpty(){return empty();}
+        @Override public ItemStack getItem(int i){return i==0?load:ItemStack.EMPTY;}
+        @Override public ItemStack removeItem(int i,int count){
+            if(i!=0||count<1)return ItemStack.EMPTY;
+            var old=removeItemNoUpdate(i);changed();return old;
+        }
+        @Override public ItemStack removeItemNoUpdate(int i){
+            if(i!=0)return ItemStack.EMPTY;
+            var old=load;load=ItemStack.EMPTY;feed=false;return old;
+        }
+        @Override public void setItem(int i,ItemStack stack){
+            if(i!=0||gate())return;
+            load=stack;feed=!stack.isEmpty();changed();
+        }
+        @Override public boolean stillValid(Player p){return false;}
+        @Override public void clearContent(){removeItem(0,1);}
+
+        @Override protected void saveAdditional(CompoundTag n){
+            super.saveAdditional(n);
+            n.putInt("Travel",length);n.putInt("Step",step);n.putInt("Motion",motion);n.putLong("Clock",stamp);
+            n.putBoolean("Power",powered);n.putBoolean("Feed",feed);n.putBoolean("Rest",rest);
+            n.putString("Job",job.name());
+            if(!empty())n.put("Cargo",load.save(new CompoundTag()));
+            if(before!=null)n.putLong("Before",before.asLong());
+            if(after!=null)n.putLong("After",after.asLong());
+            if(obstruction!=null)n.putLong("Stop",obstruction.asLong());
+        }
+        @Override public void load(CompoundTag n){
+            super.load(n);
+            length=Mth.clamp(n.getInt("Travel"),1,MAX);step=Mth.clamp(n.getInt("Step"),0,duration());
+            motion=Integer.signum(n.getInt("Motion"));stamp=n.getLong("Clock");
+            if(step==0&&motion<0||step==duration()&&motion>0)motion=0;
+            powered=n.getBoolean("Power");feed=n.getBoolean("Feed");rest=n.getBoolean("Rest");
+            try{job=Linkage.Job.valueOf(n.getString("Job"));}catch(IllegalArgumentException e){job=Linkage.Job.IDLE;}
+            load=ItemStack.of(n.getCompound("Cargo"));
+            before=offset(n,"Before");after=offset(n,"After");obstruction=offset(n,"Stop");
+        }
+        private static BlockPos offset(CompoundTag n,String name){
+            return n.contains(name)?BlockPos.of(n.getLong(name)):null;
+        }
+        @Override public CompoundTag getUpdateTag(){return saveWithoutMetadata();}
+        @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
+    }
+
+    /** A reversible reservation, with no payload or mutable world coordinates. */
+    static final class Stroke extends Block {
+        static final IntegerProperty INDEX=IntegerProperty.create("reach",1,MAX);
+        Stroke(){super(Properties.of().noOcclusion().dynamicShape().strength(-1,3600000).noLootTable()
+            .pushReaction(PushReaction.BLOCK));}
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FACE,INDEX);}
+        static boolean owns(BlockState s,Direction d,int n){
+            return s.is(STROKE)&&s.getValue(FACE)==d&&s.getValue(INDEX)==n;
+        }
+        static BlockPos source(BlockState s,BlockPos p){return p.relative(s.getValue(FACE),-s.getValue(INDEX));}
+        static Unit unit(BlockState s,BlockGetter w,BlockPos p){
+            var pos=source(s,p);
+            if(w instanceof Level l&&!l.hasChunkAt(pos))return null;
+            return w.getBlockEntity(pos) instanceof Unit u&&u.face()==s.getValue(FACE)&&u.length>=s.getValue(INDEX)?u:null;
+        }
+        @Override public void onPlace(BlockState s,Level w,BlockPos p,BlockState old,boolean moving){
+            if(!w.isClientSide)w.scheduleTick(p,this,60);
+        }
+        @Override public void tick(BlockState s,ServerLevel w,BlockPos p,RandomSource random){
+            var u=unit(s,w,p);
+            if(w.hasChunkAt(source(s,p))&&(u==null||u.step==0&&!u.moving()))w.removeBlock(p,false);
+            else w.scheduleTick(p,this,60);
+        }
+        @Override public ItemStack getCloneItemStack(BlockGetter w,BlockPos p,BlockState s){return ItemStack.EMPTY;}
+        @Override public RenderShape getRenderShape(BlockState s){return RenderShape.INVISIBLE;}
+        @Override public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext ctx){
+            Unit u=unit(s,w,p);
+            if(u==null)return Shapes.empty();
+            if(u.gate())return Shapes.block();
+            return box(0,5,0,16,10,16);
+        }
+        @Override public InteractionResult use(BlockState s,Level w,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit){
+            if(hand!=InteractionHand.MAIN_HAND)return InteractionResult.PASS;
+            Unit u=unit(s,w,pos);if(p instanceof ServerPlayer sp&&u!=null)u.use(sp,s.getValue(INDEX)==u.length);
+            return InteractionResult.sidedSuccess(w.isClientSide);
+        }
+    }
+}

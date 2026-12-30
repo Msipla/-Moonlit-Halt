@@ -128,5 +128,13 @@
   "block.wayfarer.outrigger_foil": "Outrigger Foil",
   "block.wayfarer.outrigger_foil.hint": "Fit to both sides at keel level for lift at speed. Becomes a dive plane.",
   "block.wayfarer.heron_leg": "Heron Strider",
-  "block.wayfarer.heron_leg.hint": "Fit at keel level. Alternating feet fold into side guards."
+  "block.wayfarer.heron_leg.hint": "Fit at keel level. Alternating feet fold into side guards.",
+  "block.wayfarer.shuttle": "Serving slide",
+  "block.wayfarer.shutter": "Telescoping shutter",
+  "item.wayfarer.link_rule": "Linking rule",
+  "tooltip.wayfarer.shuttle": "Faces you. Load one item, then tap empty-handed to send it.",
+  "tooltip.wayfarer.shutter": "Extends from the clicked face. Tap to open or close.",
+  "tooltip.wayfarer.stroke": "Retract, then sneak and tap empty-handed to adjust reach.",
+  "tooltip.wayfarer.link_rule": "Set the rest positions. Tap two bases in order, or one twice to disconnect.",
+  "block.wayfarer.slide_stroke": "Slide travel"
 }
