@@ -100,4 +100,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except (KeyError, ValueError) as exc:
+        print(f"FAIL malformed flight sample: {exc}")
+        raise SystemExit(1)
