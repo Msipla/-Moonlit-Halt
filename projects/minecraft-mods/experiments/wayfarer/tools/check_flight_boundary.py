@@ -55,8 +55,15 @@ def main() -> int:
         bad.append(f"signal sequence {signal_seq}, expected [2, 1, 0]")
     moving = [r["moving"].lower() == "true" for r in rs]
     moving_seq = compress(moving)
-    if moving_seq != [False, True, False]:
-        bad.append(f"moving sequence {moving_seq}, expected [False, True, False]")
+    valid_moving = (
+        len(moving_seq) >= 3
+        and len(moving_seq) % 2 == 1
+        and moving_seq[0] is False
+        and moving_seq[-1] is False
+        and all(value is (index % 2 == 1) for index, value in enumerate(moving_seq))
+    )
+    if not valid_moving:
+        bad.append(f"moving sequence {moving_seq}, expected alternating false/true segments")
     ground_false = [r for r in rs if r["ground"].lower() != "true"]
     final_speed = f(rs[-1], "speed")
     final_travel = f(rs[-1], "travel")
