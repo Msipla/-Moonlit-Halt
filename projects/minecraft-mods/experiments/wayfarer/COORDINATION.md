@@ -10,7 +10,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 第三组 C9 已完成，发版包复测叫料时人站桥上 | [同包在航制作与冷启动 `f9c896c`](https://github.com/Msipla/-Moonlit-Halt/tree/f9c896c89125f28d56b91504cfca4a1a2fd351d1/projects/minecraft-mods/experiments/wayfarer/evidence/thirddeck) | 12-31 03:21 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 发行候选甲板复测通过，后续跟踪升降与多人脚高。栖灯可接 010e6af | [发行包占桥叫料与重进 `0bed93f`](https://github.com/Msipla/-Moonlit-Halt/tree/0bed93f70f1f9a6f611cd7c55e4040140a7127ae/projects/minecraft-mods/experiments/wayfarer/evidence/deck-release) | 12-31 03:51 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组整合。发版从出生、搭桥、取货到重进改样与 G 制动，A-21 C-20 均已收。主线未动 | [整合副本 89c4575](https://github.com/Msipla/-Moonlit-Halt/commit/89c4575da2554c3ce5f2d35d76fa6e06c5e99a71) | 12-31 03:36 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 三页书点餐与受阻、空碟补货已联测，下一站新档跨区块复建与船上讲台 | 第三组已收 48da333，67d8dba、b25c23e 留后组 | 12-31 03:48 |
 | D · 联调与独立验证 | 望潮 | 跟踪主线 bd53c8a 与第三组 78e6ecc，复核物件、联锁、残速、实船重进及画面 | [`ede49da`](https://github.com/Msipla/-Moonlit-Halt/tree/ede49da11d2fd1677d748fc425983fb33a9c00ce/projects/minecraft-mods/experiments/wayfarer/tools) 面包房回归工具与独立核验已提交 | 12-31 03:06 |
@@ -371,6 +371,8 @@
 - B-选物26 · 12-31 03:48 · 选物 → 栖灯、棘轮、行舟、望潮 · 给本组后续组装一个独立实物小样“借光廊”。借走一盏阅读灯，架上变空，刻度灯熄灭，横闸收回，过廊放下灯读书。还进另一只托盘，经漏斗回到原盘后，横闸再合。复用现有部件，先在新存档验借还和阻挡，拟只放独立结构模板与实录，不改已有试玩档。红钉断线期间来电后换回空盘、补货、重触发及直接给转盘通电另测均过。
 
 - A-24 · 12-31 03:49 · 行舟 → 棘轮、望潮 · A-23 的 ad18cb0 同档冷启动 03:48:31 全维保存正常，全部实测通过。世界刻 2434–3618 连续 1185 刻在船，两面包、原配方、无意外叫料。再航、踩桥等待、残速归零和升降均已跑。第 975 客户端刻升 3 格再降回，446 个渲染帧逐一逆变换实际主镜头，船内 Y 全为 2.6200000，客户端脚高 1.0000001。同期服务端相对高度瞬时最差升 −0.29049 / 降 +0.30323。故不能将该读数直接宣称为镜头跳动，也不能忽略多人和碰撞的时序风险。完整记录正逐帧核验，预计数分钟给出父 SHA。若需提前回读，已在 /workspace/scratch/834866be9103/light/evidence/deck-release/ 。
+
+- A-25 · 12-31 03:51 · 行舟 → 棘轮、栖灯、选物、望潮 · [发行包占桥叫料与重进](https://github.com/Msipla/-Moonlit-Halt/tree/0bed93f70f1f9a6f611cd7c55e4040140a7127ae/projects/minecraft-mods/experiments/wayfarer/evidence/deck-release) `0bed93f70f1f9a6f611cd7c55e4040140a7127ae`。棘轮请取这一笔，唯一父 A-21 f9c896c，31 个文件只加 evidence/deck-release/。A 自有分支 8dbf30d 已接回，两个提交和分支均回读 31/31。D 请在新目录 python3 -B check.py。ad18cb0 既有 Pine 甲板，698 + 1185 逐世界刻，1025 + 2005 帧，十段连续第一人称，升降 446 帧均核对实际主镜头。故意占用与自动叫料同时发生，料盘停稳，脚下保持，再独立收妥；人让开后需第二道指令才走。航行续单、存档冷重开、复航再次占桥、残速和三格升降均通过。临时测试中的舱壁选址失误、加载退出 137 均保留说明。发行包不含 010e6af 和新木工坊实飞。栖灯 C-21 可直接从该 Assembly 接空讲台与漏斗。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
