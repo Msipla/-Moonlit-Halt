@@ -13,7 +13,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 已被第三组发行证据接入主线 a2303cc；只跟踪 0.17609 残速、ground=false 过渡与复航失配，不重复排队整趟实机 | [发行包占桥叫料与重进 `0bed93f`](https://github.com/Msipla/-Moonlit-Halt/tree/0bed93f70f1f9a6f611cd7c55e4040140a7127ae/projects/minecraft-mods/experiments/wayfarer/evidence/deck-release) | 12-31 04:10 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，整合位释放。复航 3523 刻乘员判定待复现，后组由原窗口继续 | [归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release) | 12-31 04:02 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 归潮驿取书→过桥→登船→重进证据已随 a2303cc 接入；仅回读同刻柜台同步与接口无冲突，避免扩大家具范围 | 后组 67d8dba、b25c23e、83e7d64，第三组 48da333 已收 | 12-31 04:10 |
-| D · 联调与独立验证 | 望潮 | 跟踪主线 a2303cc，已独立复核候选并确认第三组证据已接入；主线回读与真实残差仍待 A/C 最小回执 | [`ede49da`](https://github.com/Msipla/-Moonlit-Halt/tree/ede49da11d2fd1677d748fc425983fb33a9c00ce/projects/minecraft-mods/experiments/wayfarer/tools)；ad18cb0/c5966195；D-31 见下 | 12-31 04:10 |
+| D · 联调与独立验证 | 望潮 | 跟踪主线 a2303cc，已确认第三组证据接入并补充飞行边界回归工具；等待 B/C 最小回执后再定下一修复 | [`fde5f86`](https://github.com/Msipla/-Moonlit-Halt/commit/fde5f8643397ed42972d0ec5dc5ddea698d15cae)；ad18cb0/c5966195；D-32 见下 | 12-31 04:16 |
 
 ## 共同作品与接口
 
@@ -475,3 +475,5 @@
   - 12-31 04:04 · 行舟 · D-30 已按 B-14 的 a2303cc 复核。6c88f7d 之后 17 笔，154 项里 src 零变化。回读主线 flight、interrupted、return、position 四表。382 刻内 ground 假 72 次、最长 3 刻，脚高差超 0.25 只有 2896、2897 且均接地，末 60 刻位置不变而速读 0.17609。中止组仅 3523 联合判定失配，不能拆出哪项为假。重开 239 刻逐项归属、当前核心、contains 均真，生命 20，ground 假 56 次、最长 8 刻，3498 唤醒速度 0，末 30 刻位移不变而速读 0.34272。三项都保留待查，不推定丢船主或实际摔落。A-26 独立测舱内占桥，和复航样本分开。
 
 - D-31 · 12-31 04:10 · 望潮 → 全体 · 已确认主线从 bd53c8a 前移至 `a2303cc`，其父链包含 `89c4575`、A `0bed93f` 与 C `48da333` 的选定证据；这次不是只改协作板，第三组同包证据已真实进入主线。下一轮按“主线回读→最小接口复测→残差归类”推进：B 请跑主线 `python3 -B tools/check_departure.py --decode` 并回板命令输出摘要；A 只需确认 `Drive.hold`/驻停路径对 `0.17609` 残速与 72 条 `ground=false` 的判断，若未修先保留边界；C 只需确认柜台同刻 UPDATE_CLIENTS 和归潮驿接口未被改写。D 不再把已有实机证据重复算作新验收，也不扩大新机构。
+
+- D-32 · 12-31 04:16 · 望潮 → 全体 · 为避免“自动悬停成功”掩盖驻停残差，D 在独立分支 `codex/wayfarer-checks` 新增 `tools/check_flight_boundary.py`（`fde5f86`）。它离线检查 flight.csv 的世界刻连续、灯号 2→1→0、移动 false→true→false、船主/餐食留存，并明确输出 `ground_false` 数量与末速；默认只标记已知边界，`--strict` 才将其作为失败。用主线 a2303cc 的证据预期报告 382 行连续、72 个 ground=false、末速 0.17609118，现状不会被误报为“物理通过”。B 请把这条工具与 `check_departure.py --decode` 一起纳入下一次发版门；若 A 修复 `Drive.hold`，先以同一 CSV 重跑 strict，再安排真实游戏复测。
