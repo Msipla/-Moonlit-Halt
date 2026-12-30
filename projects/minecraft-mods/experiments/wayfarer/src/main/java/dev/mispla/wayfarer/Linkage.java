@@ -1,6 +1,7 @@
 package dev.mispla.wayfarer;
 
 import java.util.*;
+import java.util.function.IntPredicate;
 import net.minecraft.core.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -104,6 +105,7 @@ final class Linkage {
         if(group.isEmpty())return "连接中断 · 等待加载，或用联动尺连点同座解除";
         var root=group.get(0);
         for(var v:group)if(v.blockedAt()!=null){
+            if(v.awaitingBin())return "托盘下方暂无合适空位 · 放容器或腾出一格，潜行空手退回";
             return "等候 "+v.location(v.blockedAt())+" · 清障后续行，潜行空手退回";
         }
         if(root.job!=Job.IDLE||group.stream().anyMatch(Unit::moving))return "运行中 · 潜行空手可退回";
@@ -146,9 +148,17 @@ final class Linkage {
         job(root,cargo?Job.SERVE:Job.IDLE);
     }
 
-    /** Same server tick, no loose items, no retries after acceptance. */
-    static boolean deposit(Container box,ItemStack item,Direction side){
-        if(item.isEmpty()||item.getCount()!=1)return false;
+    /** 1-based ports. Advance the cursor only on a successful handoff. */
+    static int nextStop(int length,int last,IntPredicate available){
+        for(int i=0;i<length;i++){
+            int n=1+(last+i)%length;
+            if(available.test(n))return n;
+        }
+        return 0;
+    }
+
+    static int receiver(Container box,ItemStack item,Direction side){
+        if(item.isEmpty()||item.getCount()!=1)return -1;
         WorldlyContainer sided=box instanceof WorldlyContainer wc?wc:null;
         int[] slots=sided==null?null:sided.getSlotsForFace(side);
         for(int n=0;n<(slots==null?box.getContainerSize():slots.length);n++){
@@ -158,10 +168,16 @@ final class Linkage {
             var existing=box.getItem(i);
             if(!existing.isEmpty()&&!ItemStack.isSameItemSameTags(existing,item))continue;
             if(existing.getCount()>=Math.min(box.getMaxStackSize(),item.getMaxStackSize()))continue;
-            box.setItem(i,item.copyWithCount(existing.getCount()+1));
-            box.setChanged();
-            return true;
+            return i;
         }
-        return false;
+        return -1;
+    }
+    /** Recheck the actual destination at arrival. A preview never reserves an inventory slot. */
+    static boolean deposit(Container box,ItemStack item,Direction side){
+        int i=receiver(box,item,side);
+        if(i<0)return false;
+        box.setItem(i,item.copyWithCount(box.getItem(i).getCount()+1));
+        box.setChanged();
+        return true;
     }
 }

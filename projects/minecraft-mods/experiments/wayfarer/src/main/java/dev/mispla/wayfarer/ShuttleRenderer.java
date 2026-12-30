@@ -37,6 +37,16 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
         }
         if(d.getAxis()==Direction.Axis.Y)pose.mulPose(Axis.XP.rotationDegrees(d==Direction.UP?-90:90));
         else pose.mulPose(Axis.YP.rotationDegrees(-d.toYRot()));
+        if(u.distributing()&&rule){
+            for(int i=1;i<=u.length();i++){
+                boolean target=!u.empty()&&i==u.reach()&&!u.awaitingBin();
+                var lamp=target?SEA_LANTERN:HONEYCOMB_BLOCK;
+                for(int side:new int[]{-1,1}){
+                    mesh.box(pose.last(),lamp,LightTexture.FULL_BRIGHT,side*.34f,-.452f,i,.05f,.045f,.64f);
+                    mesh.box(pose.last(),lamp,LightTexture.FULL_BRIGHT,0,-.452f,i+side*.30f,.69f,.045f,.05f);
+                }
+            }
+        }
         var ink=pose.last();
         boolean blocked=u.blockedAt()!=null;
         mesh.box(ink,blocked?REDSTONE_BLOCK:u.moving()?HONEYCOMB_BLOCK:SEA_LANTERN,LightTexture.FULL_BRIGHT,
@@ -71,6 +81,9 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
                 }
             }
             pose.translate(0,0,travel);
+            if(u.distributing())for(int side:new int[]{-1,1})for(int i=-1;i<=1;i++)
+                mesh.box(pose.last(),i==0?SEA_LANTERN:HONEYCOMB_BLOCK,LightTexture.FULL_BRIGHT,
+                    side*.46f,.075f,i*.146f,.026f,.052f,.084f);
             mesh.box(ink,DARK_PRISMARINE,light,0,-.017f,0,.91f,.1f,.85f);
             mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,0,.049f,0,.827f,.054f,.765f);
             for(int side:new int[]{-1,1}){

@@ -26,12 +26,29 @@ final class LinkageTest {
         }
         require(Linkage.relative(Direction.DOWN,BlockPos.ZERO.below(2)).equals("机座下方 2 格"),"shutter");
         require(Linkage.relative(Direction.UP,BlockPos.ZERO).equals("机座"),"local interlock");
+        for(int length=1;length<=6;length++)for(int mask=0;mask<(1<<length);mask++){
+            final int open=mask;
+            int last=0;
+            int[] visits=new int[length+1];
+            for(int round=0;round<2*Math.max(1,Integer.bitCount(mask));round++){
+                int port=Linkage.nextStop(length,last,n->(open&(1<<(n-1)))!=0);
+                require((port==0)==(mask==0),"all bins unavailable");
+                if(port!=0)visits[port]++;
+                last=port;
+            }
+            for(int port=1;port<=length;port++)
+                require(visits[port]==((mask&(1<<(port-1)))==0?0:2),"skipped or starved port "+port);
+        }
         var shelf=new Shelf();
         var book=new ItemStack(Items.BOOK).setHoverName(Component.literal("Night watch"));
         for(var side:Direction.values())if(side!=Direction.NORTH)
             require(!Linkage.deposit(shelf,book,side),"wrong face");
         shelf.locked=true;
         require(!Linkage.deposit(shelf,book,Direction.NORTH)&&shelf.isEmpty(),"locked");
+        shelf.locked=false;
+        require(Linkage.receiver(shelf,book,Direction.NORTH)==1&&shelf.isEmpty(),"preview does not insert");
+        shelf.locked=true;
+        require(!Linkage.deposit(shelf,book,Direction.NORTH)&&shelf.isEmpty(),"lost slot while moving");
         shelf.locked=false;
         require(Linkage.deposit(shelf,book,Direction.NORTH),"first insertion");
         require(!Linkage.deposit(shelf,book,Direction.NORTH)&&shelf.getItem(0).isEmpty(),"full");

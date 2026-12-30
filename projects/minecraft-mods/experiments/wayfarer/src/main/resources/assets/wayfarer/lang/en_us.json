@@ -145,6 +145,7 @@
   "item.wayfarer.link_rule": "Linking rule",
   "tooltip.wayfarer.shuttle": "Faces you. Load one item, then tap empty-handed to send it.",
   "tooltip.wayfarer.shutter": "Extends from the clicked face. Tap to open or close.",
+  "tooltip.wayfarer.distribute": "Tap the extended empty tray tip with a linking rule to cycle through containers below.",
   "tooltip.wayfarer.stroke": "Retract, then sneak and tap empty-handed to adjust reach.",
   "tooltip.wayfarer.link_rule": "Tap two bases in order, or one twice to unlink. Sneak-tap to stow.",
   "block.wayfarer.slide_stroke": "Slide travel",

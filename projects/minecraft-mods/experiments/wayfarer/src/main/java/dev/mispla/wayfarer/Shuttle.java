@@ -111,7 +111,8 @@ final class Shuttle extends BaseEntityBlock {
         private int length,step;
         private long stamp;
         private int motion;
-        private boolean powered,feed;
+        private boolean powered,feed,distribute;
+        private int lastStop,stop;
         private ItemStack load=ItemStack.EMPTY;
         private BlockPos obstruction;
         BlockPos before,after;
@@ -137,18 +138,21 @@ final class Shuttle extends BaseEntityBlock {
             return VSGameUtilsKt.isBlockInShipyard(level,worldPosition)
                 ?Linkage.relative(face(),target.subtract(worldPosition)):target.toShortString();
         }
+        int reach(){return stop==0?length:stop;}
+        boolean distributing(){return distribute;}
+        boolean awaitingBin(){return distribute&&stop==0&&!empty()&&step==0&&obstruction!=null&&obstruction.getY()<0;}
         List<BlockPos> sweep(){
-            var path=new ArrayList<BlockPos>(length);
-            for(int n=1;n<=length;n++)path.add(worldPosition.relative(face(),n));
+            var path=new ArrayList<BlockPos>(reach());
+            for(int n=1;n<=reach();n++)path.add(worldPosition.relative(face(),n));
             return path;
         }
         int length(){return length;}
-        int duration(){return 10+length*9;}
+        int duration(){return 10+reach()*9;}
         boolean moving(){return motion!=0;}
         float distance(double time){
             double pose=step;
             if(level!=null&&level.isClientSide&&obstruction==null)pose+=motion*Math.max(0,time-stamp);
-            return length*SlidePlan.ease(pose/duration());
+            return reach()*SlidePlan.ease(pose/duration());
         }
         private void changed(){
             setChanged();
@@ -174,7 +178,7 @@ final class Shuttle extends BaseEntityBlock {
                 setChanged();
                 if(step==duration()||step==0){
                     motion=0;
-                    if(step==0)release();
+                    if(step==0){release();stop=0;}
                     changed();
                     w.updateNeighbourForOutputSignal(worldPosition,getBlockState().getBlock());
                     sound(Wayfarer.PAWL,step==0?.92f:1.16f);
@@ -186,8 +190,18 @@ final class Shuttle extends BaseEntityBlock {
         }
         boolean drive(boolean extend){
             if(moving())return false;
-            if(extend?extended():step==0){block(null);return true;}
+            if(extend?extended():step==0){
+                if(!extend&&stop!=0){stop=0;changed();}
+                block(null);return true;
+            }
             if(obstruction!=null&&level.getGameTime()%5!=0)return false;
+            if(extend&&distribute&&!empty()&&stop==0){
+                stop=Linkage.nextStop(length,lastStop,n->{
+                    var dest=bin(n);
+                    return dest!=null&&Linkage.receiver(dest,load,Direction.UP)>=0;
+                });
+                if(stop==0){block(worldPosition.relative(face(),lastStop%length+1).below());return false;}
+            }
             if(!reserve((ServerLevel)level))return false;
             motion=extend?1:-1;changed();
             sound(Wayfarer.SERVO,extend?1.17f:1.36f);
@@ -214,17 +228,23 @@ final class Shuttle extends BaseEntityBlock {
             block(null);return true;
         }
         private void release(){
-            for(int n=1;n<=length;n++){
+            for(int n=1;n<=reach();n++){
                 var p=worldPosition.relative(face(),n);
                 if(level.hasChunkAt(p)&&Stroke.owns(level.getBlockState(p),face(),n))level.removeBlock(p,false);
             }
         }
 
         void use(ServerPlayer p,boolean end){
-            var at=end?worldPosition.relative(face(),length):worldPosition;
+            var at=end?worldPosition.relative(face(),reach()):worldPosition;
             if(!p.mayBuild()||!Interior.inReach(p,at)||!level.mayInteract(p,at)||!level.mayInteract(p,worldPosition))return;
             var item=p.getMainHandItem();
-            if(item.is(RULE)){Linkage.select(p,this);return;}
+            if(item.is(RULE)){
+                if(end&&!gate()&&extended()&&empty()&&Linkage.idle(this)){
+                    distribute=!distribute;lastStop=0;changed();sound(Wayfarer.PAWL,distribute?1.4f:.8f);
+                    hint(p,distribute?"沿途轮送 · 在盘下放容器，收回再给料":"定点递送 · 盘头前方、下方或手接");
+                }else Linkage.select(p,this);
+                return;
+            }
             if(sweep().stream().anyMatch(cell->!level.mayInteract(p,cell))){
                 hint(p,"行程经过受保护区域");return;
             }
@@ -241,7 +261,7 @@ final class Shuttle extends BaseEntityBlock {
                 if(!empty()&&step==0&&Linkage.idle(this)){take(p);return;}
                 if(!Linkage.idle(this)){hint(p,Linkage.returnHome(this));return;}
                 if(step!=0){hint(p,"收回后再调行程");return;}
-                length=length%MAX+1;changed();sound(SoundEvents.LEVER_CLICK,1.15f);
+                length=length%MAX+1;lastStop=0;changed();sound(SoundEvents.LEVER_CLICK,1.15f);
                 hint(p,"行程 "+length+" 格 · 落点 "+location(worldPosition.relative(face(),length)));return;
             }
             hint(p,Linkage.order(this,true));
@@ -252,8 +272,21 @@ final class Shuttle extends BaseEntityBlock {
             if(!p.getInventory().add(item))p.drop(item,false);
             sound(Wayfarer.PAWL,1.42f);
         }
+        private Container bin(int n){
+            var p=worldPosition.relative(face(),n).below();
+            return ShuttleSpace.local(level,worldPosition,p)&&level.getBlockEntity(p) instanceof Container box?box:null;
+        }
         boolean unload(){
             if(gate()||empty()||!extended())return true;
+            if(distribute){
+                var box=bin(stop);
+                if(box!=null&&Linkage.deposit(box,load,Direction.UP)){
+                    lastStop=stop;
+                    load=ItemStack.EMPTY;feed=false;sound(Wayfarer.PAWL,1.52f);
+                    if(box instanceof Landing target)target.fromShuttle(Direction.DOWN);
+                }else feed=true; // The bin changed en route. Carry the original home before reselecting.
+                block(null);changed();return true;
+            }
             var end=worldPosition.relative(face(),length);
             for(Direction d:new Direction[]{face(),Direction.DOWN}){
                 var dest=end.relative(d);
@@ -304,6 +337,9 @@ final class Shuttle extends BaseEntityBlock {
         private void writeState(CompoundTag n,boolean display){
             n.putInt("Travel",length);n.putInt("Step",step);n.putInt("Motion",motion);n.putLong("Clock",level==null?stamp:level.getGameTime());
             n.putBoolean("Parked",parked);
+            if(distribute){
+                n.putBoolean("Distribute",true);n.putInt("LastStop",lastStop);n.putInt("Port",stop);
+            }
             n.putBoolean("Power",powered);n.putBoolean("Feed",feed);n.putBoolean("Rest",rest);
             n.putString("Job",job.name());
             if(!empty())n.put("Cargo",(display?DisplayStack.of(load):load).save(new CompoundTag()));
@@ -313,7 +349,11 @@ final class Shuttle extends BaseEntityBlock {
         }
         @Override public void load(CompoundTag n){
             super.load(n);
-            length=Mth.clamp(n.getInt("Travel"),1,MAX);step=Mth.clamp(n.getInt("Step"),0,duration());
+            length=Mth.clamp(n.getInt("Travel"),1,MAX);
+            distribute=!gate()&&n.getBoolean("Distribute");
+            lastStop=distribute?Mth.clamp(n.getInt("LastStop"),0,length):0;
+            stop=distribute?Mth.clamp(n.getInt("Port"),0,length):0;
+            step=Mth.clamp(n.getInt("Step"),0,duration());
             motion=Integer.signum(n.getInt("Motion"));stamp=n.getLong("Clock");
             if(step==0&&motion<0||step==duration()&&motion>0)motion=0;
             parked=n.getBoolean("Parked");
@@ -346,7 +386,7 @@ final class Shuttle extends BaseEntityBlock {
         static Unit unit(BlockState s,BlockGetter w,BlockPos p){
             var pos=source(s,p);
             if(w instanceof Level l&&!l.hasChunkAt(pos))return null;
-            return w.getBlockEntity(pos) instanceof Unit u&&u.face()==s.getValue(FACE)&&u.length>=s.getValue(INDEX)?u:null;
+            return w.getBlockEntity(pos) instanceof Unit u&&u.face()==s.getValue(FACE)&&u.reach()>=s.getValue(INDEX)?u:null;
         }
         @Override public void onPlace(BlockState s,Level w,BlockPos p,BlockState old,boolean moving){
             if(!w.isClientSide)w.scheduleTick(p,this,60);
@@ -362,12 +402,12 @@ final class Shuttle extends BaseEntityBlock {
             Unit u=unit(s,w,p);
             if(u==null)return Shapes.empty();
             if(u.gate())return Shapes.block();
-            if(s.getValue(INDEX)==u.length)return box(0,5,0,16,10,16);
+            if(s.getValue(INDEX)==u.reach())return box(0,5,0,16,10,16);
             return u.face().getAxis()==Direction.Axis.X?box(0,5,2,16,8,14):box(2,5,0,14,8,16);
         }
         @Override public InteractionResult use(BlockState s,Level w,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit){
             if(hand!=InteractionHand.MAIN_HAND)return InteractionResult.PASS;
-            Unit u=unit(s,w,pos);if(p instanceof ServerPlayer sp&&u!=null)u.use(sp,s.getValue(INDEX)==u.length);
+            Unit u=unit(s,w,pos);if(p instanceof ServerPlayer sp&&u!=null)u.use(sp,s.getValue(INDEX)==u.reach());
             return InteractionResult.sidedSuccess(w.isClientSide);
         }
     }
