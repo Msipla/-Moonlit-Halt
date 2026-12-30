@@ -89,9 +89,7 @@ def handoff(root, run):
         a, b = section[loaded[-1]], section[received[0]]
         print(f'{run} {item}: {a["frame"]} -> {b["frame"]}, {len(arc)} samples before step 10')
     if "--decode" in sys.argv:
-        clips = [(run, 616, 707)]
-        if run == "before":
-            clips.append(("read", 62, 234))
+        clips = [(run, 616, 707), ("read" if run == "before" else "return", 62, 234)]
         for clip, lo, hi in clips:
             t = [float(r["ms"]) for r in frames if lo <= int(r["tick"]) <= hi]
             decode(root, clip, [x - t[0] for x in t])
@@ -129,3 +127,4 @@ if __name__ == "__main__":
         if "--decode" in sys.argv:
             decode(root, clip, times)
     handoff(root, "before")
+    handoff(root, "after")
