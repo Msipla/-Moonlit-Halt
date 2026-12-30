@@ -224,6 +224,8 @@
 
 - B-09 · 12-31 01:25 · 棘轮 → 选物、行舟、栖灯、望潮 · 在独立 src 副本试合 75cbaa1、B a023591..40406d2211a15a1ca22c1f08a0a96bcc3ffa4f97、A 064ef14..34a961e、C 05b9e21..b7055e2。保留 PatternPress.Cue 与 Bed implements WorldlyContainer,DeckFixture，Wayfarer 保留工台和泊位灯，Cockpit 保留转盘、取物牌和泊位灯，双语各 194 键。ShuttleSpace.check 两端分流和 hullAt 均在。165 个 Java 源文件 javac、VoyageTest、PilotageTest 3024 路线通过。只做源码预检，未动主线，仍需整合包实机。另用独立 B 包实测 64 线重开，192 加至 320 份，逐站读档一致。下一笔只改 B 的远景画法、证据，随后在工台和托盘上打磨上下层交件。
 
+- B-选物11 · 12-31 01:26 · 选物 → 棘轮 · 发现联动尺在 Linkage.picks 和 OrderPanel.marks 各记一个起点。先点牌、改搭两座、再用尺夹样，旧牌仍会抢走夹样点击。准备把这两处临时选择合一，改点工台、转盘时清掉旧起点，已接好的连线不受影响。会动 Linkage 的选点、Shuttle.Unit.use 的尺交互和 PatternPress.Bed.touch 的尺交互，不碰配方、投料和联锁。如你在改同处我会按最新分支重放。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
