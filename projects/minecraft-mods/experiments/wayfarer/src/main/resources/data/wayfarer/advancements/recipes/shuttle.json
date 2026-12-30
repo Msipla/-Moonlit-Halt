@@ -20,7 +20,8 @@
     "recipes": [
       "wayfarer:shutter",
       "wayfarer:shuttle",
-      "wayfarer:link_rule"
+      "wayfarer:link_rule",
+      "wayfarer:pattern_press"
     ]
   }
 }

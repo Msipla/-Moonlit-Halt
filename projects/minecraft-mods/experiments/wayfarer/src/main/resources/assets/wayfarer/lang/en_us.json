@@ -147,5 +147,8 @@
   "tooltip.wayfarer.shutter": "Extends from the clicked face. Tap to open or close.",
   "tooltip.wayfarer.stroke": "Retract, then sneak and tap empty-handed to adjust reach.",
   "tooltip.wayfarer.link_rule": "Tap two bases in order, or one twice to unlink. Sneak-tap to stow.",
-  "block.wayfarer.slide_stroke": "Slide travel"
+  "block.wayfarer.slide_stroke": "Slide travel",
+  "block.wayfarer.pattern_press": "Pattern press",
+  "tooltip.wayfarer.pattern_press": "Set a crafting grid. Tap the upright lid with an empty hand to teach it.",
+  "tooltip.wayfarer.pattern_feed": "Feed above or beside, collect in front. Sneak-tap to forget."
 }

@@ -147,5 +147,8 @@
   "tooltip.wayfarer.shutter": "依附着面伸出一格 · 空手开合，可封窗、铺桥",
   "tooltip.wayfarer.stroke": "收回后潜行空手调行程 · 用联动尺连接",
   "tooltip.wayfarer.link_rule": "依次点两座，连点同座拆开 · 潜行点机座全收",
-  "block.wayfarer.slide_stroke": "滑台行程"
+  "block.wayfarer.slide_stroke": "滑台行程",
+  "block.wayfarer.pattern_press": "摹工台",
+  "tooltip.wayfarer.pattern_press": "照工作台摆九格 · 空手点竖板制一份并记住",
+  "tooltip.wayfarer.pattern_feed": "上方或侧面进料 · 正前方交件，潜行空手忘样"
 }
