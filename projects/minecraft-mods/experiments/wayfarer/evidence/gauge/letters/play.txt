@@ -1,0 +1,19 @@
+OK same template and key
+OK one letter in kitchen
+click 137 -4, 67, 14 up held=1 comparator SUCCESS
+OK south comparator by survival placement
+OK quiet before opening
+click 207 -4, 68, 15 up held=0 air SUCCESS
+OK first seated
+OK letter arrived once
+click 387 -1, 68, 13 up held=0 air SUCCESS
+OK signed original to seated reader
+open letter SUCCESS
+OK letter on screen
+OK stood up and reset
+click 611 -4, 68, 15 up held=0 air SUCCESS
+OK second sit does not duplicate book
+OK removed chair releases rider
+OK empty gap reset
+click 786 -4, 68, 15 up held=0 air SUCCESS
+OK seated logout

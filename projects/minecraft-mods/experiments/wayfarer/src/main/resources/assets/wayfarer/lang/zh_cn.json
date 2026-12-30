@@ -109,7 +109,7 @@
   "tooltip.wayfarer.writing_desk": "右击合成，拿纸或地图制图。滑舱移动时自动收桌板。",
   "tooltip.wayfarer.reading_lamp": "空手轻点切换阅读、夜灯与熄灯。",
   "block.wayfarer.salon_chair": "海松扶手椅",
-  "tooltip.wayfarer.salon_chair": "空手坐下，潜行起身。",
+  "tooltip.wayfarer.salon_chair": "空手坐下，潜行起身。有人坐时，比较器读数为 15。",
   "block.wayfarer.drop_table": "翻板餐桌",
   "tooltip.wayfarer.drop_table": "空手收放桌板。滑动前自动收起。",
   "block.wayfarer.day_berth": "拼接卧铺",

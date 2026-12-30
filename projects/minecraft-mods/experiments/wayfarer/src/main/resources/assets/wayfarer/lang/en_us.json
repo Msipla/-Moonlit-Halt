@@ -109,7 +109,7 @@
   "tooltip.wayfarer.writing_desk": "Use to craft. Hold paper or a map for cartography. Folds in transit.",
   "tooltip.wayfarer.reading_lamp": "Use with an empty hand to cycle reading, night and off.",
   "block.wayfarer.salon_chair": "Spruce Lounge Chair",
-  "tooltip.wayfarer.salon_chair": "Sit empty-handed. Sneak to stand.",
+  "tooltip.wayfarer.salon_chair": "Sit empty-handed. Sneak to stand. A comparator reads 15 while occupied.",
   "block.wayfarer.drop_table": "Drop-leaf Table",
   "tooltip.wayfarer.drop_table": "Fold by hand. Secures itself before the carriage moves.",
   "block.wayfarer.day_berth": "Sectional Berth",

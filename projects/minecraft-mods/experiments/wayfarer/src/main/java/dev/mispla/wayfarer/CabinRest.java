@@ -58,6 +58,17 @@ final class CabinRest {
                 }));
             }
         });
+        // A saved passenger can return after an empty chair already went quiet.
+        ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->{
+            var p=handler.player;
+            server.tell(new net.minecraft.server.TickTask(server.getTickCount(),()->{
+                if(!p.isRemoved()&&p.getVehicle() instanceof ShipMountingEntity mount){
+                    var w=p.serverLevel();
+                    var pos=mount.blockPosition();
+                    if(w.hasChunkAt(pos)&&w.getBlockState(pos).is(Furnishing.CHAIR.block()))watchChair(w,pos);
+                }
+            }));
+        });
         ServerPlayConnectionEvents.DISCONNECT.register((handler,server)->SLEEP.remove(handler.player));
         ServerTickEvents.END_WORLD_TICK.register(w->{
             if(SLEEP.isEmpty())return;
@@ -111,7 +122,13 @@ final class CabinRest {
         if(mount==null)return;
         mount.setController(false);
         mount.moveTo(pos.getX()+.5,pos.getY()+.32,pos.getZ()+.5);
-        if(!w.addFreshEntity(mount)||!p.startRiding(mount,true))mount.discard();
+        if(!w.addFreshEntity(mount)||!p.startRiding(mount,true)){mount.discard();return;}
+        watchChair(w,pos);
+    }
+    private static void watchChair(ServerLevel w,BlockPos pos){
+        var chair=Furnishing.CHAIR.block();
+        w.updateNeighbourForOutputSignal(pos,chair);
+        w.scheduleTick(pos,chair,4);
     }
     static void sleep(ServerPlayer p,BlockPos pos,BlockState state){
         var w=p.serverLevel();

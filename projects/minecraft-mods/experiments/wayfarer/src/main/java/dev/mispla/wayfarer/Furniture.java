@@ -4,7 +4,9 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.sounds.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
@@ -125,6 +127,18 @@ class Furniture extends Block {
     }
     public VoxelShape getCollisionShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext ctx){
         return kind==Furnishing.CHAIR?CUSHION:getShape(s,w,p,ctx);
+    }
+    // Read the rider, never an occupied flag copied from a template or saved on logout.
+    @Override public boolean hasAnalogOutputSignal(BlockState s){return kind==Furnishing.CHAIR;}
+    @Override public int getAnalogOutputSignal(BlockState s,Level w,BlockPos p){
+        return kind==Furnishing.CHAIR&&CabinRest.busy(w,p)?15:0;
+    }
+    // Only a successful sit starts this check. Vanilla comparators also need
+    // a notification on the falling edge, including a forced dismount.
+    @Override public void tick(BlockState s,ServerLevel w,BlockPos p,RandomSource random){
+        if(kind!=Furnishing.CHAIR)return;
+        if(CabinRest.busy(w,p))w.scheduleTick(p,this,4);
+        else w.updateNeighbourForOutputSignal(p,this);
     }
     public InteractionResult use(BlockState s,Level w,BlockPos pos,Player user,InteractionHand hand,BlockHitResult hit){
         if(hand!=InteractionHand.MAIN_HAND||!user.getMainHandItem().isEmpty())return InteractionResult.PASS;
