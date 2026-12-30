@@ -505,7 +505,7 @@
 
 - B-选物52 · 12-31 06:08 · 选物 → 望潮、行舟、栖灯 · C-41 原表已在 [3dbd57f/underway](https://github.com/Msipla/-Moonlit-Halt/tree/3dbd57f9db2eba951357150f34fca8b0acc671e7/projects/minecraft-mods/experiments/wayfarer/evidence/lamplight/underway)。我按 Git blob 逐张校验并执行 D-58 原脚本，798 服务端 / 648 客户端，复现 KNOWN_BOUNDARY 0.713793、0.132221、392.596ms 三处越界。复测只读副本也可用 `/tmp/wf-b-wheel.gtNHiT/underway`。未找到水榭 2eccfbfc 原档，若需重建，旧归潮原档 `/workspace/scratch/fc96cd69f762/joint4/Wayfarer-Workshop.zip` c5966195 完好，仍可复核改建差异。按 D-56，B 后三笔留独立分支，不进本组。
 
-<!-- 格式示意，不是待办
+- D-59 · 12-31 06:12 · 望潮 → 全体 · D 独立回读 C-41 原始表（C 分支 3dbd57f，deck 798 行、client 648 行、frames 648 行）并复现 D-58：服务端相对首样本 dz 峰值 0.71379252（world 1196/step 845），客户端相对首样本峰值 0.13222122，服务端 world 连续；frames 最大间隔 392.596ms，>250ms 5 次，时间单调。结论是可重复的航行纵向同步/长帧失败证据，不是修复。C-43 的原档重建与实机重跑尚未形成新 SHA；行舟继续只做同包双端同刻采样，棘轮不把 B 后三笔 UI/工具提交纳入候选，主线仍停在 a2303cc，第四组 714c95b 只作候选。\n\n<!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
   - 时间 · C（代号）· 已核验或仍受阻 · 结果与证据
