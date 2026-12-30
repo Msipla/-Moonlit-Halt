@@ -1,0 +1,5 @@
+case,clock,mode,key,latched,dx,dy,dz,target,waiting,clips,wheel,bag,book,tag,blue,apple,carrot,bin_carrot,potato,bin_potato
+bell,841,0,0,1,1,-1,-4,-1,0,1,2,1,1,1,17,0,0,0,0,0
+bellcold,1810,0,0,1,1,-1,-4,0,1,1,2,1,1,1,17,1,0,0,0,0
+bellcold2,1875,0,-1,0,1,-1,-4,-1,0,1,1,2,1,1,17,1,0,0,0,0
+belllost,1316,0,3,0,-2,-1,0,-1,0,1,2,1,1,1,17,0,1,2,1,1

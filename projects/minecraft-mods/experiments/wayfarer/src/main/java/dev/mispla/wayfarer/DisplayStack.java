@@ -1,6 +1,8 @@
 package dev.mispla.wayfarer;
 
 import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -30,7 +32,19 @@ final class DisplayStack {
             copy.putString("material",trim.getString("material"));
             copy.putString("pattern",trim.getString("pattern"));
         }
-        if(source.isEnchanted())icon.getOrCreateTag().put("Enchantments",source.getEnchantmentTags().copy());
+        if(source.isEnchanted()){
+            // Keep the glint, enchantment IDs and levels. Extra data belongs on the real tool.
+            var shown=new ListTag();
+            var tags=source.getEnchantmentTags();
+            for(int i=0;i<tags.size();i++){
+                var tag=tags.getCompound(i);
+                var visible=new CompoundTag();
+                if(tag.contains("id",Tag.TAG_STRING))visible.putString("id",tag.getString("id"));
+                if(tag.contains("lvl",Tag.TAG_ANY_NUMERIC))visible.put("lvl",tag.get("lvl"));
+                shown.add(visible);
+            }
+            icon.getOrCreateTag().put("Enchantments",shown);
+        }
         return icon;
     }
 

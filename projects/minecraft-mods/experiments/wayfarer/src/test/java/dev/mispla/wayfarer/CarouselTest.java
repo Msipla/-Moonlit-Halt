@@ -5,6 +5,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -54,12 +56,62 @@ final class CarouselTest {
         n.putLong("Source",BlockPos.ZERO.relative(face,16).asLong());
         panel.load(n);
         require(!panel.readyForAssembly()&&panel.links().equals(java.util.List.of(origin.relative(face,16))),"unloaded source");
+        require(panel.bellKey()==-1&&panel.signal(true)<0,"old signs ignore power");
+        checkBell(panel,state);
         var relocated=new OrderPanel.Face(origin.above(4),state);
         relocated.load(panel.getUpdateTag());
         require(relocated.links().equals(java.util.List.of(origin.above(4).relative(face,16))),"relative link");
         n.putLong("Source",BlockPos.ZERO.relative(face,16).above().asLong());
         relocated.load(n);
         require(relocated.links().isEmpty()&&relocated.getUpdateTag().isEmpty(),"out of range");
+    }
+    private static void checkBell(OrderPanel.Face original,net.minecraft.world.level.block.state.BlockState state){
+        var face=new OrderPanel.Face(original.getBlockPos(),state);
+        for(int key=0;key<4;key++)for(int bits=0;bits<128;bits++){
+            face.load(original.getUpdateTag());
+            boolean last=(bits&1)!=0;
+            face.teach(key,last);
+            require(face.signal(last)<0,"teaching is silent");
+            for(int i=1;i<=6;i++){
+                boolean high=(bits&(1<<i))!=0;
+                var n=face.saveWithoutMetadata();
+                face.load(n);
+                require(face.bellKey()==key&&face.signal(high)==(high&&!last?key:-1),"one order per edge");
+                require(face.signal(high)<0,"neighbor chatter");
+                last=high;
+            }
+            int other=(key+1)&3;
+            face.teach(other,true);
+            require(face.bellKey()==other&&face.signal(true)<0,"move mark while powered");
+            face.teach(other,true);
+            require(face.bellKey()<0&&!face.getUpdateTag().contains("BellKey")&&face.signal(true)<0,"remove mark");
+        }
+        var tray=wheel(original.facing());
+        face.load(original.getUpdateTag());
+        for(int i=0;i<4;i++)tray.setItem(i,new ItemStack(Items.BREAD,5));
+        require(face.stock(tray)==0&&!face.lit(),"off by default");
+        for(int key=0;key<4;key++){
+            face.teach(key,false);
+            require(face.stock(null)==0,"no signal for a missing wheel");
+            for(int count=1;count<=64;count++){
+                tray.setItem(key,new ItemStack(Items.BREAD,count));
+                require(face.stock(tray)==Math.min(15,count),"raw stock");
+                require(tray.clip(key)&&face.stock(tray)==Math.min(15,count-1),"skip the sample");
+                require(tray.clip(key),"clear sample");
+            }
+            tray.removeItemNoUpdate(key);
+            require(face.stock(tray)==0&&face.signal(true)==key&&face.lit(),"power independent of inventory");
+            require(face.signal(false)<0&&!face.lit(),"power released");
+            tray.setItem(key,new ItemStack(Items.BREAD,5));
+        }
+        var broken=original.getUpdateTag();
+        broken.putByte("BellKey",(byte)4);
+        face.load(broken);
+        require(face.bellKey()<0,"unknown key");
+        broken.putByte("BellKey",(byte)2);
+        broken.remove("Source");
+        face.load(broken);
+        require(face.bellKey()<0&&face.getUpdateTag().isEmpty(),"no orphan command");
     }
     private static void blockedOutlet(Direction face){
         var port=BlockPos.ZERO.relative(face);
@@ -114,14 +166,19 @@ final class CarouselTest {
         wheel.load(order);
         require(wheel.selectFor(bed)==-1&&wheel.saveWithoutMetadata().getBoolean("ForPress")
                 &&wheel.available(2)==1,"only one pending feed across restart");
-        require(!wheel.withdraw(2),"panel cannot cancel automatic supply");
+        require(wheel.recallKey()<0&&!wheel.withdraw(2),"panel cannot cancel automatic supply");
         order.putInt("Selection",-1);wheel.load(order);
         require(!wheel.saveWithoutMetadata().getBoolean("ForPress"),"idle clears obsolete order");
-        require(!wheel.withdraw(2)&&!wheel.withdraw(-1)&&wheel.stowed(),"never reorder on a late cancellation");
+        require(wheel.recallKey()<0&&!wheel.withdraw(2)&&!wheel.withdraw(-1)&&wheel.stowed(),"never reorder on a late cancellation");
         order.putInt("Selection",2);order.putBoolean("ForPress",false);
         order.putInt("Ticks",28);order.putBoolean("Waiting",true);wheel.load(order);
-        require(wheel.waiting()&&!wheel.withdraw(0)&&wheel.waiting(),"wrong button leaves blocked order alone");
+        require(wheel.recallKey()==2&&wheel.waiting()&&!wheel.withdraw(0)&&wheel.waiting(),"wrong button leaves blocked order alone");
+        var shown=wheel(face);
+        shown.load(wheel.getUpdateTag());
+        require(shown.recallKey()==2,"view points to the only cancellable key");
         require(wheel.withdraw(2)&&!wheel.waiting()&&!wheel.withdraw(2)&&wheel.available(2)==1,"recall only once");
+        shown.load(wheel.getUpdateTag());
+        require(shown.recallKey()<0,"no stale frame while retracting");
         var cold=wheel(face);cold.load(wheel.saveWithoutMetadata());
         for(int tick=0;tick<40;tick++)cold.animate();
         require(cold.push(0)==0&&!cold.waiting()&&cold.clipped(2)&&cold.countItem(Items.WHEAT)==2,
@@ -161,6 +218,8 @@ final class CarouselTest {
         wheel.setItem(3,new ItemStack(Items.IRON_PICKAXE));
         require(!wheel.clip(0)&&!wheel.clip(3)&&wheel.clip(2),"only stackable stock");
         require(wheel.available(2)==0&&wheel.next()==3&&!wheel.readyForAssembly(),"reserve last real fish");
+        require(!wheel.pulse(0)&&!wheel.pulse(2)&&!wheel.pulse(-1)&&!wheel.pulse(4)
+                &&wheel.stowed()&&wheel.next()==3,"bell never substitutes another dish");
         wheel.removeItemNoUpdate(3);
         require(wheel.next()==-1&&wheel.countItem(Items.COOKED_SALMON)==1,"redstone skips last sample");
         require(Linkage.deposit(wheel,food,Direction.UP)&&wheel.getItem(0).isEmpty()&&wheel.available(2)==1,"fill pinned even with earlier openings");
@@ -188,7 +247,29 @@ final class CarouselTest {
         cold.clearContent();
         require(!cold.getUpdateTag().contains("Clips")&&cold.readyForAssembly(),"no hidden sample");
     }
+    private static void enchantedTools(){
+        var tool=new ItemStack(Items.IRON_PICKAXE);
+        tool.enchant(Enchantments.BLOCK_EFFICIENCY,3);
+        tool.enchant(Enchantments.UNBREAKING,2);
+        var extra=new net.minecraft.nbt.CompoundTag();
+        extra.putString("note","not a model property");
+        tool.getEnchantmentTags().getCompound(0).put("extra",extra);
+        var original=tool.copy();
+        var stock=wheel(Direction.SOUTH);
+        stock.setItem(0,tool);
+        var card=wheel(Direction.SOUTH);
+        card.load(stock.getUpdateTag());
+        var icon=card.getItem(0);
+        require(icon.hasFoil()&&EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_EFFICIENCY,icon)==3
+                &&EnchantmentHelper.getItemEnchantmentLevel(Enchantments.UNBREAKING,icon)==2,"tool glint and both levels");
+        require(!icon.getEnchantmentTags().getCompound(0).contains("extra"),"display omits extra enchantment fields");
+        var saved=wheel(Direction.SOUTH);
+        saved.load(stock.saveWithoutMetadata());
+        require(ItemStack.isSameItemSameTags(original,tool)&&ItemStack.isSameItemSameTags(original,saved.getItem(0)),
+                "filter only the display copy");
+    }
     static void check(){
+        enchantedTools();
         var sample=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("West-Pit"));
         sample.setDamageValue(17);
         // Sending a menu to nearby clients must not also send the contents of a book or box.

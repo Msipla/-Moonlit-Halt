@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "amber": "wayfarer:block/nook_amber",
+    "gilt": "wayfarer:block/nook_gilt",
+    "particle": "wayfarer:block/nook_teak"
+  },
+  "elements": [
+    {"from":[1.43,14.58,1.43],"to":[2.65,15.55,2.65],"faces":{"north":{"texture":"#gilt"},"south":{"texture":"#gilt"},"east":{"texture":"#gilt"},"west":{"texture":"#gilt"},"up":{"texture":"#gilt"},"down":{"texture":"#gilt"}}},
+    {"from":[1.34,15.55,1.34],"to":[2.74,15.86,2.74],"faces":{"north":{"texture":"#amber"},"south":{"texture":"#amber"},"east":{"texture":"#amber"},"west":{"texture":"#amber"},"up":{"texture":"#amber"},"down":{"texture":"#amber"}}}
+  ]
+}

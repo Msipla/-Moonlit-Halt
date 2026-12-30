@@ -131,7 +131,15 @@ final class Assembly {
                             require(oven.isEmpty() && !s.getValue(Galley.LIT),"请先取出舷灯灶内的全部物品并等火熄灭，再装配");
                         if (be instanceof ParlorDesk.Locker locker)
                             require(locker.contents.isEmpty(),"请先取空舱内储物柜，再装配");
-                        require(be instanceof Furniture.Pivot && Furniture.ready(w,pos) || be instanceof Recorder.Unit || be instanceof Helm.Station || be instanceof ParlorDesk.Locker || be instanceof BarrelBlockEntity || be instanceof ChestBlockEntity || be instanceof AbstractFurnaceBlockEntity
+                        if(s.is(Blocks.HOPPER) && be instanceof HopperBlockEntity hopper)
+                            require(hopper.isEmpty(),"请先取空漏斗，再装配 · 距龙骨 "+rel.toShortString());
+                        else if(s.is(Blocks.LECTERN) && be instanceof LecternBlockEntity lectern)
+                            require(lectern.getBook().isEmpty() && !s.getValue(LecternBlock.HAS_BOOK),
+                                "请先取下讲台上的书，再装配 · 距龙骨 "+rel.toShortString());
+                        else require(be instanceof Furniture.Pivot && Furniture.ready(w,pos)
+                            || be instanceof Recorder.Unit || be instanceof Helm.Station || be instanceof ParlorDesk.Locker
+                            || be instanceof BarrelBlockEntity || be instanceof ChestBlockEntity || be instanceof AbstractFurnaceBlockEntity
+                            || s.is(Blocks.COMPARATOR) && be instanceof ComparatorBlockEntity
                             || be instanceof SignBlockEntity,"暂不支持这种方块实体 · "+pos.toShortString());
                     }
                 }

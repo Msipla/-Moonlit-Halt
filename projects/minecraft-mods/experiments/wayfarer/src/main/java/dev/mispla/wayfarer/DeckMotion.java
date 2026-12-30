@@ -9,13 +9,17 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4dc;
+import org.joml.Vector3d;
+import org.joml.Vector3dc;
 import org.joml.primitives.AABBd;
 import org.valkyrienskies.core.api.ships.LoadedServerShip;
 import org.valkyrienskies.mod.common.VSGameUtilsKt;
+import org.valkyrienskies.mod.common.util.IEntityDraggingInformationProvider;
 
 /** Keep the mechanism in ship coordinates. Only its swept volume visits the world. */
 final class DeckMotion {
     private static final WeakHashMap<LoadedServerShip,BlockPos> keels=new WeakHashMap<>();
+    private static final double RIDER_SLIP=2;
 
     private List<BlockPos> waiting=List.of();
     private long deadline;
@@ -127,6 +131,61 @@ final class DeckMotion {
         return gate||cell.getY()!=anchor.getY()?.06:0;
     }
 
+    // The last world position can be a ship step behind the deck. A recent
+    // contact on this hull may veto a stroke, never clear a world obstruction.
+    private static Vector3dc contact(ServerPlayer player,LoadedServerShip ship,int age){
+        if(!(player instanceof IEntityDraggingInformationProvider rider))return null;
+        var ride=rider.getDraggingInformation();
+        if(!ride.isEntityBeingDraggedByAShip()||ride.getLastShipStoodOn()!=ship.getId()
+            ||ride.getTicksSinceStoodOnShip()>age)return null;
+        return ride.getServerRelativePlayerPosition();
+    }
+
+    static AABB carriedBox(Vector3dc feet,Matrix4dc toWorld,AABB body){
+        if(feet==null)return null;
+        var delta=toWorld.transformPosition(feet,new Vector3d())
+            .sub((body.minX+body.maxX)*.5,body.minY,(body.minZ+body.maxZ)*.5);
+        return delta.lengthSquared()<=RIDER_SLIP*RIDER_SLIP?body.move(delta.x,delta.y,delta.z):null;
+    }
+
+    // A player packet and a physics step may use different deck poses.
+    // Recover support only at a real top face under the rider's local feet.
+    static boolean onTop(Vector3dc feet,double radius,AABB shape){
+        double x=Math.max(0,Math.max(shape.minX-feet.x(),feet.x()-shape.maxX));
+        double z=Math.max(0,Math.max(shape.minZ-feet.z(),feet.z()-shape.maxZ));
+        return Math.abs(feet.y()-shape.maxY)<1.0/64&&x*x+z*z<radius*radius;
+    }
+
+    static void support(net.minecraft.server.MinecraftServer server){
+        for(var p:server.getPlayerList().getPlayers()){
+            if(p.onGround()||!p.isAlive()||p.isSpectator()||p.isPassenger()||p.isSleeping()||p.isSwimming()
+                ||p.getAbilities().flying||p.isFallFlying()||p.getDeltaMovement().y>.08||p.fallDistance>.5)continue;
+            var d=Drive.aboard(p);
+            if(d==null)continue;
+            var w=p.serverLevel();
+            var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,d.getBlockPos());
+            if(ship!=null&&supported(w,ship,p))p.setOnGround(true);
+        }
+    }
+
+    private static boolean supported(ServerLevel w,LoadedServerShip ship,ServerPlayer p){
+        var feet=contact(p,ship,1);
+        var body=carriedBox(feet,ship.getShipToWorld(),p.getBoundingBox());
+        if(body==null||Math.abs(body.minY-p.getY())>.45)return false;
+        double r=p.getBbWidth()*.5;
+        var min=BlockPos.containing(feet.x()-r,feet.y()-1.0/64,feet.z()-r);
+        var max=BlockPos.containing(feet.x()+r,feet.y()-1.0/64,feet.z()+r);
+        for(var cell:BlockPos.betweenClosed(min.below(),max)){
+            if(!w.hasChunkAt(cell)||VSGameUtilsKt.getLoadedShipManagingPos(w,cell)!=ship)continue;
+            var state=w.getBlockState(cell);
+            if(state.isAir())continue;
+            for(var part:state.getCollisionShape(w,cell,net.minecraft.world.phys.shapes.CollisionContext.of(p)).toAabbs()){
+                if(onTop(feet,r,part.move(cell)))return true;
+            }
+        }
+        return false;
+    }
+
     // The caller checks its own track and reservations. Return the local offending
     // cell so clearing a blockage can resume the same job after reload or rotation.
     static BlockPos blockedAt(ServerLevel w,BlockPos anchor,Iterable<BlockPos> sweep){
@@ -151,9 +210,16 @@ final class DeckMotion {
             var people=clearance==0?area:DeckMount.footprint(ship,cell,.002,1+clearance);
             // People are tracked in world space. A player who just boarded may
             // not be in the correct entity section for the first server tick.
-            for(var player:w.players())
-                if(!player.isSpectator()&&player.getBoundingBox().intersects(people)
-                    &&touches(inverse,cell,player.getBoundingBox(),clearance))return cell;
+            var nearby=dock?people:people.inflate(RIDER_SLIP);
+            for(var player:w.players()){
+                if(player.isSpectator())continue;
+                var box=player.getBoundingBox();
+                if(box.intersects(people)&&touches(inverse,cell,box,clearance))return cell;
+                if(!dock&&box.intersects(nearby)){
+                    var carried=carriedBox(contact(player,ship,2),ship.getShipToWorld(),box);
+                    if(carried!=null&&touches(inverse,cell,carried,clearance))return cell;
+                }
+            }
             if(!w.getEntitiesOfClass(LivingEntity.class,people,e->!e.isSpectator()
                 &&touches(inverse,cell,e.getBoundingBox(),clearance)).isEmpty())return cell;
             for(var other:VSGameUtilsKt.getShipsIntersecting(w,area))

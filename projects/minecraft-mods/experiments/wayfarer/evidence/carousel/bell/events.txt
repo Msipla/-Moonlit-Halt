@@ -1,0 +1,95 @@
+[entry] 227590096fedcb4d0f69d2530901050d12560545892feee1e98f8c51f5ece6ed
+OK tidehouse reproduced, shut and linked
+OK room behind original stove
+OK survival placement Block{wayfarer:carousel} Block{wayfarer:carousel}[facing=south]
+OK survival placement Block{wayfarer:order_panel} Block{wayfarer:order_panel}[facing=south]
+OK customer menu wired to stockroom, clear rail
+OK bread, one pinned, journal, one vacant key
+OK default silent
+OK clear pressure and neighbor positions
+step 1 at 0
+client key 1 54 class_2339{x=-1, y=72, z=2} 0 1 redstone
+OK dust teaches real key 0 with no use or dispensing
+step 2 at 56
+OK walking onto stone plate orders bread
+step 3 at 70
+OK still standing, repeated notifications caused one delivery
+step 4 at 240
+client key 4 275 class_2339{x=0, y=71, z=2} -1 0 air
+OK real use from counter to inventory
+step 5 at 276
+OK constant power, no duplicate after stepping off and draining rail
+step 6 at 356
+[return] 227590096fedcb4d0f69d2530901050d12560545892feee1e98f8c51f5ece6ed
+step 10 at 0
+OK reboot held signal and inventory, no second order
+step 11 at 90
+client key 11 132 class_2339{x=-1, y=72, z=2} 3 1 redstone shift false
+OK real retarget under power to empty key
+step 12 at 136
+OK power released
+OK empty key consumed a pulse without substitution
+OK stock arrives by the hopper port
+step 13 at 166
+OK no delivery from replenishment or noise
+step 14 at 222
+client key 14 270 class_2339{x=-1, y=72, z=2} 3 1 redstone shift false
+OK real dust click removes the pin
+step 15 at 272
+OK disabled sign ignores fresh pulse
+step 16 at 312
+client key 16 354 class_2339{x=-1, y=72, z=2} 0 1 redstone shift false
+OK teach stocked key high without firing
+OK park delivery arm
+step 17 at 356
+OK teaching is silent even with stock
+step 18 at 389
+OK requested bread stays in its pocket while rail is parked
+step 19 at 429
+OK three repeat presses while waiting, still a single job
+step 20 at 469
+client key 20 512 class_2339{x=-1, y=72, z=2} 0 0 air shift true
+OK real crouch use recalls the order under power
+unpause 恢复初始姿势和自动进料
+step 21 at 519
+OK busy repeats did not queue when service resumed
+step 22 at 615
+OK fresh edge sends one and keeps the last sample
+step 23 at 718
+client key 23 761 class_2339{x=0, y=71, z=2} -1 0 air shift false
+OK second real pickup
+step 24 at 764
+OK one clipped loaf and three other stocked dishes, no substitution
+step 25 at 874
+client key 25 904 class_2339{x=-1, y=72, z=2} 0 1 link_rule shift false
+step 26 at 929
+client key 26 959 class_2339{x=-1, y=72, z=2} 0 1 link_rule shift false
+OK two real ruler taps clear the link and the pin
+step 27 at 962
+OK new link has no inherited command
+step 28 at 982
+OK original loaf, original signed journal and all other stock intact
+[source] 227590096fedcb4d0f69d2530901050d12560545892feee1e98f8c51f5ece6ed
+step 10 at 0
+OK copied continuous high, first order already taken
+OK temporary fixture space clear
+step 11 at 26
+OK repointing to a second wheel discards former selection
+step 12 at 46
+client key 12 78 class_2339{x=-1, y=72, z=2} 3
+OK real pin on key 3
+step 13 at 83
+OK missing wheel blocks assembly
+OK lost source consumes rising edge
+step 14 at 145
+OK reconnect while sign is still high
+OK two distinct dishes, next is potato not carrot
+step 15 at 165
+OK no deferred delivery after replacing and loading the source
+step 16 at 245
+OK new edge chooses key 3 instead of next key 1
+step 17 at 300
+OK second edge chooses same pocket after the turn
+step 18 at 362
+OK direct wheel still cycles independently to potato
+OK original wheel remains untouched and command is local

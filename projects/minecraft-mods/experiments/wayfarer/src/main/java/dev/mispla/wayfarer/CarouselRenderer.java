@@ -13,6 +13,8 @@ final class CarouselRenderer implements BlockEntityRenderer<Carousel.Wheel> {
     @Override public void render(Carousel.Wheel wheel,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
         var level=wheel.getLevel();
         if(level==null)return;
+        var mc=Minecraft.getInstance();
+        int mark=mc.player==null||mc.options.hideGui?-1:PocketHint.markedSlot(wheel,mc.player.tickCount);
         float index=wheel.index(partial), push=wheel.push(partial);
         var mesh=new RigMesh(buffers,overlay);
         pose.pushPose();
@@ -40,6 +42,10 @@ final class CarouselRenderer implements BlockEntityRenderer<Carousel.Wheel> {
             mesh.box(head,BIRCH_PLANKS,light,0,.506f,.321f,.28f,.022f,.269f);
             for(int side:new int[]{-1,1})
                 mesh.box(head,CUT_COPPER,light,side*.151f,.515f,.321f,.022f,.04f,.242f);
+            if(i==mark)for(int side:new int[]{-1,1}){
+                mesh.box(head,SEA_LANTERN,LightTexture.FULL_BRIGHT,side*.151f,.543f,.321f,.027f,.016f,.242f);
+                mesh.box(head,SEA_LANTERN,LightTexture.FULL_BRIGHT,side*.099f,.532f,.442f,.105f,.023f,.022f);
+            }
             if(wheel.clipped(i)){
                 mesh.box(head,CUT_COPPER,light,.144f,.56f,.317f,.029f,.075f,.089f);
                 mesh.box(head,GOLD_BLOCK,light,.107f,.596f,.317f,.099f,.023f,.062f);
@@ -49,7 +55,7 @@ final class CarouselRenderer implements BlockEntityRenderer<Carousel.Wheel> {
             pose.popPose();
         }
         // Submit all solid geometry before switching the buffer source for item models.
-        var renderer=Minecraft.getInstance().getItemRenderer();
+        var renderer=mc.getItemRenderer();
         for(int i=0;i<4;i++){
             var stack=wheel.getItem(i);
             if(stack.isEmpty())continue;
