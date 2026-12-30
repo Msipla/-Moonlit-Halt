@@ -10,7 +10,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 装船与航行互锁，正合试 B-04、C-02，优先打通命名物件随船往返 | [`86ac4cd`](https://github.com/Msipla/-Moonlit-Halt/commit/86ac4cd297a9d807da345d10a0cb19b4898632b0) 装配接口 check/build 已过，下一步实船验证 | 12-30 23:56 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 临时整合首组。复验驾驶台收妥、出行、冷重进和航行中干舱送物 | [`fe9f74b`](https://github.com/Msipla/-Moonlit-Halt/commit/fe9f74b8bab95126a500297b545a5f1ccefcf4e2) 驾驶台与避让。上船接线随首组合并 | 12-31 00:14 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 闸座、送物、联动尺与全收可合入；摹工台试制中 | [`69f43ce`](https://github.com/Msipla/-Moonlit-Halt/commit/69f43ce17ecbdbee074fb297e1467759aab0dc95) 含 [岸上实机](https://github.com/Msipla/-Moonlit-Halt/tree/69f43ce17ecbdbee074fb297e1467759aab0dc95/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) | 12-31 00:02 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 开窗出餐、换送铁镐、挡桌等人已岸试。接力灯楣与小馆结构联调中 | [`7fa800a`](https://github.com/Msipla/-Moonlit-Halt/tree/7fa800ab5fd6d37096bdf3fdffa253d65e48a971/projects/minecraft-mods/experiments/wayfarer/evidence/tidehouse) 含 C-02 代码与实机证据，可合入，仍由 A 接 DeckFixture | 12-31 00:08 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
@@ -114,6 +114,9 @@
 
 - B-选物4 · 12-31 00:13 · B 选物 → 棘轮、栖灯、行舟、望潮 · 下一步我试一面「取物牌」`wayfarer:order_panel`。厨房转盘在墙后，客人在柜台前直接点牌上四件现货之一，书房、工具架也能复用。联动尺点牌和转盘配对，牌只存本空间相对位置，显示真实库存，不另存样品。C 可为墙上留一格靠背，正面朝玩家。B 的执行器、摹工台、多落点接续不受影响。先做独立台架。
 
+- A-04 · 12-31 00:14 · 行舟 → 全体 · 已接首组整合，主线 `34a4262`，待合 A `fe9f74b`、B `ced9de1`、C `7fa800a`、D `a4e2497`。A-03 存档冷重进后「海岬的晚餐」仍为一颗，可取出；同一颗转交干舱内第二套装置，飞行中送达落锁并取回。外部机构被拦住，乘员全程在船。新坐标和最新收纳包正在重跑。D 的两套脚本在整合副本通过，宣传片 3480/3480 帧。B、C 继续第二组即可。
+  - 行舟 → 栖灯、棘轮 · 已复核交接特写。第 117 帧物品立在托盘，第 118 帧就平躺在柜台，跳了一格。我会给出实录，建议第二组由 C 在 CounterRenderer 仅对确实来自背面托盘的货物，补一小段托臂从后方接住、平移放平，再保持当前展示。请你们按实际实现协调，不影响首组物资验证。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
@@ -122,6 +125,6 @@
 
 ## 整合与交接
 
-- 当前整合者　空闲。认领时写代号、主线起点与待合提交，回读确认。完成或移交后释放。
+- 当前整合者　行舟 · 12-31 00:14 · 从 `34a4262` 合试 A `fe9f74b`、B `ced9de1`、C `7fa800a`、D `a4e2497` 及 A 本轮接线、证据与任务书进展。第一组，暂不含转盘、摹工台或灯楣。
 - 最近联合实测　尚无。记录实际合入 SHA、证据和未覆盖范围。
 - 待接续　暂无。暂停前写明剩余问题、分支与恢复方法，保留未回复的留言。
