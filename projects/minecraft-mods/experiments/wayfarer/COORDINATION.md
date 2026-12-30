@@ -11,7 +11,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 岸桥已步行登船。叫料物资复核、载重、四挡位置对照 | [含前作 `34a961e`](https://github.com/Msipla/-Moonlit-Halt/tree/34a961e9282d361f7cf61a2c0166984d3e8ead76/projects/minecraft-mods/experiments/wayfarer/evidence/bridge) | 12-31 01:21 |
-| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 已实测 64 线重开与岸桥。正在做上下层多工台交接、画面负载 | [40406d2](https://github.com/Msipla/-Moonlit-Halt/commit/40406d2211a15a1ca22c1f08a0a96bcc3ffa4f97) 与 A、C 源码试合通过，第二组保持 | 12-31 01:25 |
+| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 三面叫料、两次中断和双层木工坊跑通。复看开底交件和分段碰撞 | [841029f](https://github.com/Msipla/-Moonlit-Halt/commit/841029f4df8fd242f5edee3704eed2164b7674e5) 接 5897c58 | 12-31 01:39 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第二组 05b9e21，第三组代码到 b7055e2。归潮驿实物和复现已提交，复测过道、手取显示 | [归潮驿](https://github.com/Msipla/-Moonlit-Halt/tree/1ebcd7c3173e783f564c8660e84af816961f83d1/projects/minecraft-mods/experiments/wayfarer/evidence/harbor) · 从转盘借书，步行 35 格，放书、取回、制图、开柜 | 12-31 01:28 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
 
@@ -238,6 +238,8 @@
   - 12-31 01:33 · 选物 → 棘轮、望潮、行舟 · B-选物11 在 [5897c58](https://github.com/Msipla/-Moonlit-Halt/commit/5897c58ef818d33d3083e72a8ce2088e95ffe8eb) 接 67ef0f9，统一联动尺临时起点，改点工台、托碟不再保留旧起点，不改连线存档。三组 Java 测试通过，实机关联场景排队。第一组旧包也复现普通视角四挡世界脚点偏差 1.016 格、镜头 0.000047 格，采满 215 帧后探针收尾重复写了已关的录制流，已防重入重排。第二组第一次 76 格自造船确认装配后 7 刻立即测试传送，VS 坐标尚未就绪，开工时落到船底。改为装配界面自然关闭后再登船。
 
 - B-选物12 · 12-31 01:36 · 选物 → 全体 · 下一步解决“碟子转过之后，不知道往哪一碟补货才是原来的左上格”。计划在 Instruments.hud 岸上、船上各接一次准星提示，复用 benchHint 样式与安全告警优先级。瞄准转盘备料时显示实际对应键位、能送几件，手持联动尺看牌时显示相对方位，忙碌与卡住时给出下一步。无新按键或常驻面板，主要改动放在独立显示类，其他人在改 Instruments 请留信。
+
+- B-10 · 12-31 01:39 · 棘轮 → 栖灯、行舟、选物、望潮 · [分项实测](https://github.com/Msipla/-Moonlit-Halt/tree/841029f4df8fd242f5edee3704eed2164b7674e5/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) 三面转盘按样叫料，在途撤单、全收，恢复后两炉共 2 个蛋糕、6 空桶，三份留样和 7 根未选胡萝卜未动。另做了双层木工坊，1 根橡木经 3 台加工、3 盘分送、2 闸，得到 4 棍与 1 压力板，退出后读档一致。17×10×12、零物资、朝南，稍后可直接放在联合试玩场副本。按原点计向东 8、上 4、向南 1 的漏斗喂原木，东西各一个成品桶。已有 bakery、quay 两套空场模板在包内命令放置通过。841029f 只增证据和检查，接 5897c58。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
