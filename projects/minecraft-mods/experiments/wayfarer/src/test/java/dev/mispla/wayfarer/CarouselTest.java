@@ -56,12 +56,44 @@ final class CarouselTest {
         n.putLong("Source",BlockPos.ZERO.relative(face,16).asLong());
         panel.load(n);
         require(!panel.readyForAssembly()&&panel.links().equals(java.util.List.of(origin.relative(face,16))),"unloaded source");
+        require(panel.bellKey()==-1&&panel.signal(true)<0,"old signs ignore power");
+        checkBell(panel,state);
         var relocated=new OrderPanel.Face(origin.above(4),state);
         relocated.load(panel.getUpdateTag());
         require(relocated.links().equals(java.util.List.of(origin.above(4).relative(face,16))),"relative link");
         n.putLong("Source",BlockPos.ZERO.relative(face,16).above().asLong());
         relocated.load(n);
         require(relocated.links().isEmpty()&&relocated.getUpdateTag().isEmpty(),"out of range");
+    }
+    private static void checkBell(OrderPanel.Face original,net.minecraft.world.level.block.state.BlockState state){
+        var face=new OrderPanel.Face(original.getBlockPos(),state);
+        for(int key=0;key<4;key++)for(int bits=0;bits<128;bits++){
+            face.load(original.getUpdateTag());
+            boolean last=(bits&1)!=0;
+            face.teach(key,last);
+            require(face.signal(last)<0,"teaching is silent");
+            for(int i=1;i<=6;i++){
+                boolean high=(bits&(1<<i))!=0;
+                var n=face.saveWithoutMetadata();
+                face.load(n);
+                require(face.bellKey()==key&&face.signal(high)==(high&&!last?key:-1),"one order per edge");
+                require(face.signal(high)<0,"neighbor chatter");
+                last=high;
+            }
+            int other=(key+1)&3;
+            face.teach(other,true);
+            require(face.bellKey()==other&&face.signal(true)<0,"move mark while powered");
+            face.teach(other,true);
+            require(face.bellKey()<0&&!face.getUpdateTag().contains("BellKey")&&face.signal(true)<0,"remove mark");
+        }
+        var broken=original.getUpdateTag();
+        broken.putByte("BellKey",(byte)4);
+        face.load(broken);
+        require(face.bellKey()<0,"unknown key");
+        broken.putByte("BellKey",(byte)2);
+        broken.remove("Source");
+        face.load(broken);
+        require(face.bellKey()<0&&face.getUpdateTag().isEmpty(),"no orphan command");
     }
     private static void blockedOutlet(Direction face){
         var port=BlockPos.ZERO.relative(face);
@@ -163,6 +195,8 @@ final class CarouselTest {
         wheel.setItem(3,new ItemStack(Items.IRON_PICKAXE));
         require(!wheel.clip(0)&&!wheel.clip(3)&&wheel.clip(2),"only stackable stock");
         require(wheel.available(2)==0&&wheel.next()==3&&!wheel.readyForAssembly(),"reserve last real fish");
+        require(!wheel.pulse(0)&&!wheel.pulse(2)&&!wheel.pulse(-1)&&!wheel.pulse(4)
+                &&wheel.stowed()&&wheel.next()==3,"bell never substitutes another dish");
         wheel.removeItemNoUpdate(3);
         require(wheel.next()==-1&&wheel.countItem(Items.COOKED_SALMON)==1,"redstone skips last sample");
         require(Linkage.deposit(wheel,food,Direction.UP)&&wheel.getItem(0).isEmpty()&&wheel.available(2)==1,"fill pinned even with earlier openings");

@@ -87,10 +87,15 @@ final class PocketHint {
         boolean ruler=held.is(Shuttle.RULE);
         if(at instanceof OrderPanel.Face panel){
             int slot=panel.key(hit);
-            if(slot<0||!held.isEmpty()&&!ruler)return;
+            boolean dust=held.is(net.minecraft.world.item.Items.REDSTONE);
+            if(slot<0||!held.isEmpty()&&!ruler&&!dust)return;
             var stock=panel.source();
-            if(stock==null){
+            if(dust&&panel.bellKey()==slot){
+                label(g,mc,slot,ALERT,text("forget"));
+            }else if(stock==null){
                 label(g,mc,-1,ALERT,text(panel.readyForAssembly()?"pair":"lost"));
+            }else if(dust){
+                label(g,mc,slot,GOLD,text("bell"));
             }else if(ruler){
                 trace(panel,stock,slot,mc.player.tickCount);
                 var d=panel.bearing();

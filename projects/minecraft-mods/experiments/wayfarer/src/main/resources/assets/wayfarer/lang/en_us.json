@@ -218,5 +218,10 @@
   "hint.wayfarer.workshop.full": "Check the receiver or take the item by hand",
   "hint.wayfarer.workshop.signal": "Tap the tip to change the powered action",
   "hint.wayfarer.workshop.loop": "Tap the tip to serve bins along the way",
-  "hint.wayfarer.workshop.direct": "Tap the tip for single-stop delivery"
+  "hint.wayfarer.workshop.direct": "Tap the tip for single-stop delivery",
+  "tooltip.wayfarer.order_panel.bell": "Mark a key with redstone dust. Each pulse sends one. Tap again to clear.",
+  "message.wayfarer.order_panel.bell": "Red stud set · pulse the panel to send one from this key",
+  "message.wayfarer.order_panel.forget": "Red stud removed · hand orders still work",
+  "hint.wayfarer.pocket.bell": "Mark this key · one item per pulse",
+  "hint.wayfarer.pocket.forget": "Tap again to remove the red stud"
 }

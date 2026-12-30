@@ -190,7 +190,7 @@ final class Carousel extends BaseEntityBlock {
                 sound(Wayfarer.PAWL,1.35f);
             }else sendOne(p,slot);
         }
-        private boolean canOperate(ServerPlayer p,int slot) {
+        boolean canOperate(ServerPlayer p,int slot) {
             return level==p.serverLevel()&&p.mayBuild()&&!p.isSpectator()&&slot>=0&&slot<items.size()
                     &&level.mayInteract(p,worldPosition)&&level.mayInteract(p,worldPosition.relative(outlet()));
         }
@@ -221,10 +221,12 @@ final class Carousel extends BaseEntityBlock {
             if(powered==now)return;
             powered=now;
             setChanged();
-            if(now&&stowed()){
-                int slot=next();
-                if(slot>=0)request(slot);
-            }
+            if(now&&stowed())pulse(next());
+        }
+        boolean pulse(int slot) {
+            if(!stowed()||slot<0||slot>=items.size()||available(slot)<=0)return false;
+            request(slot);
+            return true;
         }
         // A press only asks for material at its two sides or back. Recheck the port
         // before handing over, since another feeder may fill the last space in flight.

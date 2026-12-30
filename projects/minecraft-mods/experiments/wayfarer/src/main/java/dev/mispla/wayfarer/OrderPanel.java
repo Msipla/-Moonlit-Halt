@@ -7,6 +7,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -49,6 +50,7 @@ final class OrderPanel extends BaseEntityBlock {
     @Override public void appendHoverText(ItemStack item,BlockGetter w,List<Component> lines,TooltipFlag flags){
         lines.add(Component.translatable("tooltip.wayfarer.order_panel").withStyle(ChatFormatting.AQUA));
         lines.add(Component.translatable("tooltip.wayfarer.order_panel.use").withStyle(ChatFormatting.GOLD));
+        lines.add(Component.translatable("tooltip.wayfarer.order_panel.bell").withStyle(ChatFormatting.YELLOW));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FRONT);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext c){
@@ -81,9 +83,19 @@ final class OrderPanel extends BaseEntityBlock {
         w.playSound(null,source,Wayfarer.PAWL,SoundSource.BLOCKS,.32f,1.31f);
         return true;
     }
+    @Override public void neighborChanged(BlockState s,Level w,BlockPos pos,Block b,BlockPos from,boolean moving){
+        if(!w.isClientSide&&w.getBlockEntity(pos) instanceof Face panel&&panel.bellKey()>=0){
+            int slot=panel.signal(w.hasNeighborSignal(pos));
+            if(slot<0)return;
+            var wheel=panel.source();
+            if(wheel!=null&&wheel.pulse(slot))panel.click(slot);
+        }
+    }
+
     @Override public InteractionResult use(BlockState state,Level w,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
         var held=player.getMainHandItem();
-        if(hand!=InteractionHand.MAIN_HAND||(!held.isEmpty()&&!held.is(Shuttle.RULE)))return InteractionResult.PASS;
+        boolean dust=held.is(Items.REDSTONE)&&hit.getDirection()==state.getValue(FRONT);
+        if(hand!=InteractionHand.MAIN_HAND||(!held.isEmpty()&&!held.is(Shuttle.RULE)&&!dust))return InteractionResult.PASS;
         if(player instanceof ServerPlayer p&&p.mayBuild()&&Interior.inReach(p,pos)&&w.mayInteract(p,pos)
                 &&w.getBlockEntity(pos) instanceof Face panel)panel.tap(p,hit);
         return InteractionResult.sidedSuccess(w.isClientSide);
@@ -91,6 +103,8 @@ final class OrderPanel extends BaseEntityBlock {
 
     static final class Face extends BlockEntity {
         private BlockPos offset;
+        private int bell=-1;
+        private boolean powered;
         Face(BlockPos p,BlockState s){super(TYPE,p,s);}
         public boolean stowed(){return true;}
         public boolean readyForAssembly(){return offset==null||source()!=null;}
@@ -103,8 +117,31 @@ final class OrderPanel extends BaseEntityBlock {
         }
         private void point(BlockPos delta){
             offset=delta;
+            bell=-1;
+            powered=false;
+            sync();
+        }
+        private void sync(){
             setChanged();
             level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
+        }
+        int bellKey(){return bell;}
+
+        // A taught key is not an order. Latch an already powered line without firing.
+        void teach(int slot,boolean high){
+            bell=slot==bell?-1:slot;
+            powered=bell>=0&&high;
+        }
+
+        // Consume the edge even if the source is busy, empty or unloaded. No delayed orders.
+        int signal(boolean high){
+            if(bell<0||powered==high)return -1;
+            powered=high;
+            setChanged();
+            return high?bell:-1;
+        }
+        private void click(int slot){
+            level.playSound(null,worldPosition,Wayfarer.PAWL,SoundSource.BLOCKS,.36f,1.18f+slot*.11f);
         }
         Direction facing(){return getBlockState().getValue(FRONT);}
         // Player faces the panel. Positive axes are right, up and into the wall.
@@ -133,23 +170,42 @@ final class OrderPanel extends BaseEntityBlock {
                 }
                 return;
             }
-            var wheel=source();
-            if(wheel==null){hint(p,offset==null?"setup":"missing");return;}
             int slot=key(hit);
             if(slot<0){hint(p,"aim");return;}
+            var wheel=source();
+            if(p.getMainHandItem().is(Items.REDSTONE)){
+                if(slot!=bell&&(wheel==null||!wheel.canOperate(p,slot))){
+                    hint(p,offset==null?"setup":"missing");
+                    return;
+                }
+                Linkage.take(p);
+                teach(slot,level.hasNeighborSignal(worldPosition));
+                sync();
+                hint(p,bell<0?"forget":"bell");
+                click(slot);
+                return;
+            }
+            if(wheel==null){hint(p,offset==null?"setup":"missing");return;}
             // A late withdrawal must never turn into a second order.
             if(p.isShiftKeyDown()){wheel.recall(p,slot);return;}
             if(wheel.getItem(slot).isEmpty()){hint(p,"empty");return;}
-            if(wheel.sendOne(p,slot))level.playSound(null,worldPosition,Wayfarer.PAWL,SoundSource.BLOCKS,.36f,1.18f+slot*.11f);
+            if(wheel.sendOne(p,slot))click(slot);
         }
         @Override protected void saveAdditional(CompoundTag n){
             super.saveAdditional(n);
             if(offset!=null)n.putLong("Source",offset.asLong());
+            if(bell>=0){
+                n.putByte("BellKey",(byte)bell);
+                n.putBoolean("BellPowered",powered);
+            }
         }
         @Override public void load(CompoundTag n){
             super.load(n);
             BlockPos value=BlockPos.of(n.getLong("Source"));
             offset=reachable(value)?value:null;
+            int key=n.contains("BellKey",Tag.TAG_BYTE)?n.getByte("BellKey"):-1;
+            bell=offset!=null&&key>=0&&key<4?key:-1;
+            powered=bell>=0&&n.getBoolean("BellPowered");
         }
         @Override public CompoundTag getUpdateTag(){return saveWithoutMetadata();}
         @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
