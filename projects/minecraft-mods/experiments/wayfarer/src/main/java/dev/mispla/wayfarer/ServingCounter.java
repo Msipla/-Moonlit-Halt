@@ -92,7 +92,11 @@ final class ServingCounter extends HorizontalDirectionalBlock implements EntityB
         // It never owns a second stack or participates in save recovery.
         boolean fromRail;
         public void fromShuttle(Direction travel){
-            fromRail=step==0&&!isEmpty()&&travel==getBlockState().getValue(FACING);
+            var state=getBlockState();
+            fromRail=step==0&&!isEmpty()&&travel==state.getValue(FACING);
+            // The tray may have ticked already. Announce acceptance in the same
+            // server tick as the sender clears its own display.
+            if(level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,state,state,Block.UPDATE_CLIENTS);
         }
 
         Tray(BlockPos p,BlockState s){super(Wayfarer.TRAY_TYPE,p,s);}
