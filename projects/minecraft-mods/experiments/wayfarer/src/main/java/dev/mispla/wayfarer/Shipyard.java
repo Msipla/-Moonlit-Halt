@@ -38,7 +38,7 @@ final class Shipyard extends Screen {
         rigs=new RigPreview(revision!=null);
         rigs.refresh(shape.blocks());
         spindles=shape.blocks().values().stream().anyMatch(s->s.is(Wayfarer.SPINDLE));
-        mounts=shape.blocks().entrySet().stream().filter(e->e.getValue().getBlock() instanceof DeckMount)
+        mounts=shape.blocks().entrySet().stream().filter(e->e.getValue().getBlock() instanceof DeckMount&&!e.getValue().is(Wayfarer.SILL))
             .map(Map.Entry::getKey).sorted().toList();
         this.motors=motors;
         this.marked=marked;

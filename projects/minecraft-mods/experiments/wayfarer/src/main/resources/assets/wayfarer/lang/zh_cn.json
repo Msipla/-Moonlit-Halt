@@ -1,4 +1,7 @@
 {
+  "block.wayfarer.landing_sill": "翻舷座",
+  "tooltip.wayfarer.landing_sill.place": "面朝舷外嵌入地板，外一格立五宽四高的木墙或玻璃窗。",
+  "tooltip.wayfarer.landing_sill.use": "空手右击翻开露台，上两排做檐，下两排铺地。",
   "block.wayfarer.keel": "远行屋龙骨",
   "block.wayfarer.panel": "变形翼板",
   "block.wayfarer.trim": "机架整流罩",

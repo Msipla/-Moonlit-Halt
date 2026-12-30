@@ -87,6 +87,7 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         if(Minecraft.getInstance().screen instanceof Shipyard yard)yard.drawn(ship.getId());
         var spin=shafts.computeIfAbsent(drive,k->new Motion());
         spin.rail.draw(drive,world.getGameTime()+(double)partial,pose,buffers,overlay);
+        TerraceRenderer.draw(drive,world.getGameTime()+(double)partial,pose,buffers,light,overlay);
         WingRenderer.render(drive,world.getGameTime()+(double)partial,pose,buffers,light,overlay);
         if (drive.patio.moving()) {
             var annex=drive.patio;

@@ -42,14 +42,14 @@ public final class Cockpit implements ClientModInitializer {
     static boolean pilot;
     private static boolean waitForRelease;
     private static int brakeTicks;
-    static boolean railReady;
+    static boolean railReady,terraceReady;
     static Power power=Power.FACTORY;
     static int engines,noticeTicks,bridge,patio;
-    static String annex() {return patio>=7?"滑舱":patio>=5?"折翼":patio>=3?"花厅":"阳台";}
-    static boolean folding() {return patio==2 || patio==4 || patio==6 || patio==8;}
+    static String annex() {return patio>=10?"露台":patio>=7?"滑舱":patio>=5?"折翼":patio>=3?"花厅":"阳台";}
+    static boolean folding() {return patio==2 || patio==4 || patio==6 || patio==8 || patio==11;}
     static boolean deckOut() {return bridge!=0 || patio!=0;}
     static boolean deckBusy() {return bridge==4 || folding();}
-    static int stowAction() {return patio==1 || patio==3 || patio==5 || patio==7 ? 39 : bridge>0 && bridge<=3 ? 38 : 0;}
+    static int stowAction() {return patio==1 || patio==3 || patio==5 || patio==7 || patio==10 ? 39 : bridge>0 && bridge<=3 ? 38 : 0;}
     static String notice="";
     private static KeyMapping faster, slower, left, right, up, down, brake, panel;
     private static KeyMapping key(String name,int code) {
@@ -231,10 +231,11 @@ public final class Cockpit implements ClientModInitializer {
             float upSpeed=buf.isReadable()?RunLog.decode(buf.readByte()):0;
             var plant=new Power(count,buf.isReadable()?buf.readUnsignedByte():0);
             client.execute(()->{
-                railReady=balcony==9;
+                railReady=balcony==9||balcony==13;
+                terraceReady=balcony==12||balcony==13;
                 if (deckOut() && span==0 && (balcony==0||railReady)) waitForRelease=true;
                 bridge=span;
-                patio=railReady?0:balcony;
+                patio=railReady?0:balcony==12?7:balcony;
                 boolean sameShip = ticks > 0 && pos.equals(keel);
                 if (sameShip && sealed && fault != null && client.player != null)
                     client.player.playSound(net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE, .42f, .64f);
@@ -351,6 +352,7 @@ public final class Cockpit implements ClientModInitializer {
         }
         private void railAction(){
             if(!pilot||station==null||!station.equals(keel)||ticks<=0)return;
+            if(terraceReady&&!(patio==7&&hasShiftDown())){releaseUntil=0;send(14);return;}
             if(patio==7){
                 long now=net.minecraft.Util.getMillis();
                 if(now>=releaseUntil){releaseUntil=now+4000;return;}
@@ -364,6 +366,7 @@ public final class Cockpit implements ClientModInitializer {
             return d!=null&&d.slide.returning();
         }
         private int dockAction() {
+            if(patio==11)return 0;
             if(patio==8)return railReturning()?-1:0;
             if(ShiftDisplay.current()!=null||ShiftDisplay.approach()!=null)return 0;
             if (running) return 0;
@@ -497,7 +500,7 @@ public final class Cockpit implements ClientModInitializer {
             leave.setX(x+(railSlot?260:242));leave.setWidth(railSlot?38:56);
             if(patio!=7)releaseUntil=0;
             boolean confirm=releaseUntil>net.minecraft.Util.getMillis();
-            String caption=confirm?"确认原地固定":patio==7?"原地固定…":"展开滑舱";
+            String caption=terraceReady&&!(patio==7&&hasShiftDown())?"展开露台":confirm?"确认原地固定":patio==7?"原地固定…":"展开滑舱";
             if(!rail.getMessage().getString().equals(caption))rail.setMessage(Component.literal(caption));
             rail.accent=confirm?ALERT:FOAM;
             boolean pair=bridge!=0 && patio!=0;
@@ -506,7 +509,7 @@ public final class Cockpit implements ClientModInitializer {
             stowBridge.visible=stowPatio.visible=pair;
             stowBridge.active=stowPatio.active=pair && pilot && !deckBusy();
             brake.visible=!pair;
-            String action=!free?"中止升降":shift!=null?shift.returning()?"正在复位":"取消变形":inspect?"返回驾驶":running?"制动驻停":patio==8?railReturning()?"正在退回":"中止滑动":folding()?"折叠中":patio!=0?"收起"+annex():bridge==4?"伸缩中":
+            String action=!free?"中止升降":shift!=null?shift.returning()?"正在复位":"取消变形":inspect?"返回驾驶":running?"制动驻停":patio==11?"中止翻舷":patio==8?railReturning()?"正在退回":"中止滑动":folding()?"折叠中":patio!=0?"收起"+annex():bridge==4?"伸缩中":
                 bridge>0?"收回舷桥":design==Design.CUSTOM?"基地整备":"制动驻停";
             if (!brake.getMessage().getString().equals(action)) brake.setMessage(Component.literal(action));
             brake.accent=running||!free ? ALERT : GOLD;
@@ -543,7 +546,9 @@ public final class Cockpit implements ClientModInitializer {
                 return;
             }
             desk.render(g,x,y,mx,my,dt);
-            String tip=patio==8?(railReturning()?"滑舱正沿原路退回  ·  请留在固定甲板":"请留在固定甲板  ·  中止后沿原路退回"):
+            String tip=patio==11?"让开舷侧  ·  锁定后才可通行":
+                patio==10?"露台已开放  ·  回到固定甲板后再收起":
+                patio==8?(railReturning()?"滑舱正沿原路退回  ·  请留在固定甲板":"请留在固定甲板  ·  中止后沿原路退回"):
                 folding()?annex()+"正在变形，请等待锁定":
                 pair && bridge!=4?annex()+"和舷桥已展开  ·  离港前分别收起":
                 patio==7?"滑舱已锁定  ·  收回前请清空滑道":

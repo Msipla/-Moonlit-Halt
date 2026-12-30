@@ -204,6 +204,7 @@ final class Assembly {
             var rig=fitted(plan,drive.form());
             rig.requireSpace(world,VSGameUtilsKt.getLoadedShipManagingPos(world,keel),keel,drive.form(),drive.rig);
             drive.rig=rig;
+            drive.terrace.survey(plan);
             drive.refit(plan.room,plan.motors);
             drive.say(player,"整备完成  ·  "+(drive.rig.manual()?"手装 × "+drive.rig.mounts().size():"自动配装")+"  ·  机组 × "+plan.motors.size()+(plan.room.valid()?"  ·  舱室密封":"  ·  开放甲板"));
         } catch (IllegalArgumentException ex) {note(player,ex.getMessage());}
@@ -313,6 +314,7 @@ final class Assembly {
             drive.claim(p);
             drive.custom(plan.room,plan.motors);
             drive.rig=rig;
+            drive.terrace.survey(plan);
             var ship=ShipAssembler.assembleToShip(w,new HashSet<>(plan.blocks.keySet()),1.0);
             ship.setStatic(true);
             id=ship.getId();

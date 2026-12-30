@@ -281,6 +281,7 @@ public final class VoyageTest {
         RigTest.check();
         LoftTest.check();
         SlideTest.check();
+        TerraceTest.check();
         LightingTest.check();
         ShiftTest.check();
         ApproachTest.check();

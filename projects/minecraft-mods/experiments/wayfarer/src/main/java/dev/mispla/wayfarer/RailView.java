@@ -227,7 +227,7 @@ final class RailView {
             pose.pushPose();
             pose.translate(pos.getX(),pos.getY(),pos.getZ());
             if(state.is(Wayfarer.DESK)){
-                RotorRenderer.desk(state,folded*40,pose,buffers,moving.light(pos),overlay);
+                RotorRenderer.desk(state,0,pose,buffers,moving.light(pos),overlay);
             }else{
                 if(!state.is(Furnishing.BUNK.block()))renderer.renderBatched(state,pos,moving,pose,
                     buffers.getBuffer(ItemBlockRenderTypes.getMovingBlockRenderType(state)),true,random);

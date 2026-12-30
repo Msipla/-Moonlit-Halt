@@ -123,6 +123,7 @@ final class Slide {
     void toggle(Drive d,ServerPlayer p){
         var w=p.serverLevel();
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,d.getBlockPos());
+        if(d.terrace.out()){d.say(p,"请先收起露台");return;}
         if(plan==null||moving()||ship==null||!ship.isStatic()||!d.docked()||!p.isAlive()||!p.mayBuild()||
             !d.ownedBy(p)||Drive.aboard(p)!=d||d.patio.out()||d.wings.out()||d.bridge.out()){
             d.say(p,"请由基地主人停稳、退出潜航并收起其他部件");return;

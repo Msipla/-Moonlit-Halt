@@ -110,7 +110,7 @@ final class FurnitureRenderer implements BlockEntityRenderer<Furniture.Pivot> {
     }
     static void display(BlockState s,float stow,PoseStack pose,MultiBufferSource buffers,int light,int overlay,int mode){
         if(s.is(Wayfarer.DESK)&&stow>0){
-            RotorRenderer.desk(s,40*stow,pose,buffers,light,overlay);
+            RotorRenderer.desk(s,0,pose,buffers,light,overlay);
             return;
         }
         if(!s.is(BUNK.block())||stow==0)

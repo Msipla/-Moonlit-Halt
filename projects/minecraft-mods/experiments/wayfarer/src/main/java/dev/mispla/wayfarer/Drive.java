@@ -28,8 +28,9 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     final Wings wings=new Wings();
     private final Road road=new Road();
     boolean roadReady(){return shift==null && (plan==Design.CUSTOM||plan==Design.ROVER)&&mode==Mode.LAND&&!active&&
-        !bridge.out()&&!patio.out()&&!wings.out()&&!slide.out();}
+        !bridge.out()&&!patio.out()&&!wings.out()&&!slide.out()&&!terrace.out();}
     void cut(ServerPlayer p,long id,int cell){road.cut(this,p,id,cell);}
+    final Terrace terrace=new Terrace();
     final Slide slide=new Slide();
     private final Passage trip=new Passage();
     Room room=Room.stock(Design.ROVER);
@@ -55,7 +56,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     }
     boolean ownedBy(ServerPlayer player) {return player.getUUID().equals(owner) && !player.isSpectator();}
     boolean docked() {return shift==null && plan==Design.CUSTOM && !active && mode!=Mode.DIVE;}
-    boolean readyForWork() {return docked() && !bridge.out() && !patio.out() && !wings.out() && !slide.out();}
+    boolean readyForWork() {return docked() && !bridge.out() && !patio.out() && !wings.out() && !slide.out()&&!terrace.out();}
     void refit(Room box,List<BlockPos> mounts) {
         room=box;
         motors=List.copyOf(mounts);
@@ -91,6 +92,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(approach!=null)approach.write(tag);
         bridge.write(tag,true);
         patio.write(tag,true);
+        terrace.write(tag,true);
         wings.write(tag,true);
         slide.write(tag);
         return tag;
@@ -119,6 +121,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         trip.write(tag);
         bridge.write(tag,false);
         patio.write(tag,false);
+        terrace.write(tag,false);
         wings.write(tag,false);
         slide.write(tag);
         if(owner!=null) tag.putUUID("Pilot",owner);
@@ -129,6 +132,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         super.load(tag);
         trip.read(tag);
         bridge.read(tag,level!=null && level.isClientSide);
+        terrace.read(tag,level!=null && level.isClientSide);
         patio.read(tag,level!=null && level.isClientSide);
         wings.read(tag,level!=null && level.isClientSide);
         slide.read(tag,level!=null && level.isClientSide);
@@ -352,7 +356,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     private boolean clear(ServerPlayer p,ServerShip ship,Mode next,boolean apply){
         var w=p.serverLevel();
         if(!plan.modes.contains(next)||next==mode||!ship.isStatic()||active||bridge.out()||
-            slide.out()||patio.out()||wings.out()||!ownedBy(p)||!p.isAlive()||aboard(p)!=this)return false;
+            terrace.out()||slide.out()||patio.out()||wings.out()||!ownedBy(p)||!p.isAlive()||aboard(p)!=this)return false;
         if(power(ship).count()==0){say(p,"动力缺失，请先整备");return false;}
         if(next==Mode.DIVE && !readyToDive(p))return false;
         if((next==Mode.SEA||next==Mode.DIVE)&&!Double.isFinite(water(w,at(ship,0,0)))){
@@ -527,13 +531,23 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             }
             return;
         }
+        if(terrace.out()){
+            if(a==0&&terrace.moving())terrace.reverse(this,ship,p,"翻舷制动");
+            else if(a==39&&!terrace.moving())terrace.toggle(this,p,ship,terrace.bay);
+            else if(a!=0)say(p,"请先在驾驶台收起露台");
+            return;
+        }
         if(a==0&&slide.moving()){
             if(aboard(p)==this)slide.reverse(this,ship,p,"滑舱制动");
             return;
         }
         if (a==37) {Assembly.refit(p,this);return;}
         if(a==16){road.inspect(this,p);return;}
-        if(a==14){if(readyForWork()&&slide.plan!=null)slide.toggle(this,p);return;}
+        if(a==14){
+            if(terrace.bay!=null&&(slide.open||slide.plan==null))terrace.toggle(this,p,ship,terrace.bay);
+            else if(readyForWork()&&slide.plan!=null)slide.toggle(this,p);
+            return;
+        }
         if(a==15){
             if(slide.open&&!slide.moving()&&docked()&&ship.isStatic()&&p.isAlive()&&p.mayBuild()&&aboard(p)==this){
                 slide.open=false;slide.plan=null;syncHull();
@@ -686,8 +700,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 if (mode == Mode.DIVE && !sealed && fault != null) fault.write(data);
                 // Preserve both optional deck slots before appending the signed rudder order.
                 data.writeByte(bridge.moving()?4:bridge.length);
-                data.writeByte(slide.out()?(slide.moving()?8:7):wings.out()&&!patio.moving()?wings.status():
-                    patio.out()?patio.status():slide.plan!=null?9:0);
+                data.writeByte(terrace.out()?terrace.status():slide.out()?(slide.moving()?8:terrace.bay!=null?12:7):wings.out()&&!patio.moving()?wings.status():
+                    patio.out()?patio.status():slide.plan!=null?9:terrace.bay!=null?13:0);
                 var current=order;
                 data.writeByte(Telegraph.rudder(active&&current!=null?current.turn:0));
                 // Same velocity sample as the helm. Preserve the signed travel
@@ -711,6 +725,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(!active) {
             if(!ship.isStatic())ship.setStatic(true);
             bridge.tick(this,w,ship,pilot);
+            terrace.tick(this,w,ship,pilot);
             patio.tick(this,w,ship,pilot);
             wings.tick(this,w,ship,pilot);
             slide.tick(this,w,ship,pilot);

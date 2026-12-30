@@ -39,7 +39,7 @@ class DeckMount extends HorizontalDirectionalBlock {
     }
 
     public void appendHoverText(ItemStack stack, BlockGetter world, List<Component> lines, TooltipFlag flags) {
-        String key=this==Wayfarer.PARLOR?"tooltip.wayfarer.parlor":this==Wayfarer.BALCONY?"tooltip.wayfarer.balcony":"tooltip.wayfarer.gangway";
+        String key=this==Wayfarer.SILL?"tooltip.wayfarer.landing_sill":this==Wayfarer.PARLOR?"tooltip.wayfarer.parlor":this==Wayfarer.BALCONY?"tooltip.wayfarer.balcony":"tooltip.wayfarer.gangway";
         lines.add(Component.translatable(key+".place").withStyle(ChatFormatting.AQUA));
         lines.add(Component.translatable(key+".use").withStyle(ChatFormatting.GOLD));
     }
@@ -52,6 +52,11 @@ class DeckMount extends HorizontalDirectionalBlock {
             if (drive==null || ship==null || !drive.ownedBy(player) || !player.mayBuild() || !player.isAlive()
                 || ship!=VSGameUtilsKt.getLoadedShipManagingPos(player.serverLevel(),drive.getBlockPos())) {
                 player.displayClientMessage(Component.literal("请由基地主人在基地上操作甲板部件"),true);
+            } else if (this==Wayfarer.SILL) {
+                var bay=new Terrace.Bay(pos.subtract(drive.getBlockPos()),state.getValue(FACING));
+                drive.terrace.toggle(drive,player,ship,bay);
+            } else if(drive.terrace.out()){
+                drive.say(player,"请先收起露台");
             } else if (drive.slide.out()) {
                 drive.say(player,"请先收回滑舱");
             } else if (drive.wings.moving()) {

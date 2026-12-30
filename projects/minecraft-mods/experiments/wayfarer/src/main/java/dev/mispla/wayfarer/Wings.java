@@ -112,7 +112,7 @@ final class Wings {
 
     private static boolean here(Drive d,ServerPlayer p,LoadedServerShip ship,BlockPos pos,Direction face) {
         var w=p.serverLevel();
-        if(ship==null || !p.isAlive() || !d.ownedBy(p) || !p.mayBuild() || !d.docked() || d.slide.out() || !ship.isStatic()
+        if(ship==null || !p.isAlive() || !d.ownedBy(p) || !p.mayBuild() || !d.docked() || d.slide.out() || d.terrace.out() || !ship.isStatic()
             || d.getLevel()!=w || d.isRemoved() || !w.hasChunkAt(pos) || !Gangway.Span.inReach(pos.subtract(d.getBlockPos()))
             || VSGameUtilsKt.getLoadedShipManagingPos(w,pos)!=ship) return false;
         var state=w.getBlockState(pos);

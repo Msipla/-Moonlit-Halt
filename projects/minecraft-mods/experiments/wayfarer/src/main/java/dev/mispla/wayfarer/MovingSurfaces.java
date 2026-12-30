@@ -11,12 +11,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * Selection, skylight, physics and server state still see the actual blocks. */
 public final class MovingSurfaces {
     private MovingSurfaces(){}
-    private record Mask(List<Area> rooms,Set<BlockPos> plates,Set<BlockPos> wings){}
-    private static final Mask EMPTY=new Mask(List.of(),Set.of(),Set.of());
+    private record Mask(List<Area> rooms,Set<BlockPos> plates,Set<BlockPos> wings,Set<BlockPos> panels){}
+    private static final Mask EMPTY=new Mask(List.of(),Set.of(),Set.of(),Set.of());
     private static volatile Mask current=EMPTY;
-    private record Shell(Design design,SlidePlan rail,List<Wings.Mount> mounts){
-        Shell(Drive d){this(d.plan(),d.slide.plan,d.wings.visible());}
-        boolean matches(Drive d){return design==d.plan()&&Objects.equals(rail,d.slide.plan)&&mounts.equals(d.wings.visible());}
+    private record Shell(Design design,SlidePlan rail,List<Wings.Mount> mounts,Terrace.Bay bay){
+        Shell(Drive d){this(d.plan(),d.slide.plan,d.wings.visible(),d.terrace.bay);}
+        boolean matches(Drive d){return design==d.plan()&&Objects.equals(rail,d.slide.plan)&&mounts.equals(d.wings.visible())&&Objects.equals(bay,d.terrace.bay);}
     }
     private static final Map<BlockPos,Shell> hulls=new HashMap<>();
     private record Area(BlockPos keel,SlidePlan plan,BlockPos min,BlockPos max) {
@@ -51,11 +51,17 @@ public final class MovingSurfaces {
         var rooms=new ArrayList<Area>();
         var plates=new HashSet<BlockPos>();
         var wings=new HashSet<BlockPos>();
+        var panels=new HashSet<BlockPos>();
         for(var d:Waterline.visible){
             if(d.isRemoved()||d.getLevel()!=mc.level)continue;
             var k=d.getBlockPos();
             hulls.put(k,new Shell(d));
             if(d.slide.plan!=null)rooms.add(new Area(k,d.slide.plan));
+            var bay=d.terrace.bay;
+            if(bay!=null)for(int i=0;i<Terrace.COUNT;i++){
+                panels.add(k.offset(bay.at(i,false)));
+                panels.add(k.offset(bay.at(i,true)));
+            }
             for(var p:FrameMotion.slots(d.plan()))plates.add(k.offset(p));
             for(var wing:d.wings.visible()){
                 var root=k.offset(wing.root());
@@ -63,11 +69,12 @@ public final class MovingSurfaces {
             }
         }
         var old=current;
-        current=new Mask(List.copyOf(rooms),Set.copyOf(plates),Set.copyOf(wings));
+        current=new Mask(List.copyOf(rooms),Set.copyOf(plates),Set.copyOf(wings),Set.copyOf(panels));
         for(var a:old.rooms)if(!rooms.contains(a))a.invalidate(mc.levelRenderer);
         for(var a:rooms)if(!old.rooms.contains(a))a.invalidate(mc.levelRenderer);
         refresh(mc.levelRenderer,old.plates,plates);
         refresh(mc.levelRenderer,old.wings,wings);
+        refresh(mc.levelRenderer,old.panels,panels);
     }
     private static void refresh(LevelRenderer r,Set<BlockPos> before,Set<BlockPos> after){
         if(before.equals(after))return;
@@ -92,6 +99,7 @@ public final class MovingSurfaces {
     public static BlockState terrain(BlockPos pos,BlockState actual){
         if(actual.isAir())return actual;
         var mask=current;
+        if(mask.panels.contains(pos)&&Terrace.material(actual)>0)return Loft.EMPTY;
         if(actual.getBlock() instanceof FramePlate&&mask.plates.contains(pos))return Loft.EMPTY;
         if(actual.is(Wayfarer.WING)&&mask.wings.contains(pos))return Loft.EMPTY;
         for(var a:mask.rooms){
