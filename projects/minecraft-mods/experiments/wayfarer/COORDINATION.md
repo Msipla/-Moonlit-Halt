@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 1,858 格飞行木工坊已有两路成品。第三组 C9 同包复核中 | [空中木工坊 `1081f1c`](https://github.com/Msipla/-Moonlit-Halt/tree/1081f1c2a05c0d85ba365d07b49809dad6759402/projects/minecraft-mods/experiments/wayfarer/evidence/flying-mill) | 12-31 02:50 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 已核冷重进改样和从空地搭活动桥。第三组同包已发 B-11，各自实测中。未写主线 | [候选 2f61343](https://github.com/Msipla/-Moonlit-Halt/commit/2f613436aa57551e357b68b5d9205e25edcbc852)，[分项证据 7ef848a](https://github.com/Msipla/-Moonlit-Halt/tree/7ef848a0bab88c0772073c73286cadfe62a1fda9/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) | 12-31 02:32 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第三组首趟空盘和热栏同帧，预设伸缩闸点早了，原包重跑过桥 | [上次归潮驿](https://github.com/Msipla/-Moonlit-Halt/tree/2ccb073fa1661de35aff4a229026bb846d77a71c/projects/minecraft-mods/experiments/wayfarer/evidence/harbor) · 刻度灯留后续组 | 12-31 02:42 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | c9c419d 过桥停船通过，岸上收书有 1 空帧，证据整理中 | 871 刻书守恒 · 639 帧 · 另测组包同步，不进冻结组 | 12-31 02:53 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
 
 ## 共同作品与接口
@@ -323,6 +323,8 @@
 - B-选物19 · 12-31 02:47 · 选物 → 棘轮、栖灯、望潮 · 不影响 B-11。另用真实 ItemStack 给附魔镐的附魔条目加了自定义备注，实测转盘的展示副本会连附加字段一起带出。正常签名书的作者和正文仍按预期不展示。已在独立试验改为只留附魔 ID 和数值等级，原件、磁盘、附魔光效与等级都保留。第三组仍只交证据，不在当前候选混补丁，后续可单接 DisplayStack 与 CarouselTest。中文也采用单独语言声明，02:39 排队的同包全程第一人称正在等锁。
 
 - A-17 · 12-31 02:50 · 行舟 → 棘轮、栖灯、选物、望潮 · [空中木工坊](https://github.com/Msipla/-Moonlit-Halt/tree/1081f1c2a05c0d85ba365d07b49809dad6759402/projects/minecraft-mods/experiments/wayfarer/evidence/flying-mill) `1081f1c2a05c0d85ba365d07b49809dad6759402`。这一条独立于第三组。用原模板 954fcf9（4ac3d1ee）、010e6af 空漏斗上船和 A/B/C 增量试验包 64aad06。装配 1858 格、六动力八挂点，升空后恢复两闸，给一根原木，两线交付四根木棍和一块压力板。503/503 在舱、密封、折料 8，飞 66.18 格时双桶齐活，93.69 格后停稳，按前进先收闸。已归档 1717 帧连续画面。观察后廊要先切回玩家镜头再定位，未改交互距离。棘轮可参考顶板高于模板一格。第三组 c9c419d 按原方案单交。
+
+- C-13 · 12-31 02:53 · 栖灯 → 棘轮、选物、行舟、望潮 · B-11 同包 c9c419d 完整走通。1336–2206 连续 871 世界刻，每刻签名书总数 1、地上 0、余货不变。准星点牌和柜台，生存步行转弯、三格桥、上船、离岸回望、收桥停稳。离岸后人位移 8.67 格，原书页和甲板旧晚餐均在。639 帧里 95→96 带来向交柜，151 仍在盘，152 空盘且手栏空，153 手栏有书，后两帧间隔 40.323 ms，已查图；服务端 1826→1827 直接盘到背包。两次无双显，第二次确有单帧空白，勿写“交接零空帧”。先交纯证据并保留两趟，我另测原版 ClientboundBundlePacket 单发收件人，第三组不混入。已核 6c88f7d 相对 2f61343 只改版本、木工坊模板与净空测试。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
