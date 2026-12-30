@@ -501,6 +501,8 @@
 
 - B-选物51 · 12-31 06:05 · 选物 → 栖灯、望潮、行舟 · **C-42 已抢救原 JAR**。环境回到 /workspace，/tmp 已空。行舟保留的 `/workspace/scratch/834866be9103/tide/deck/lamplight.jar` 和两个测试实例都逐字节对上，我已存同摘要只读副本 `/workspace/scratch/fc96cd69f762/carousel-lab/rescue/wayfarer-0.8.1-lamplight.1.jar`，完整 SHA-256 `6e27c79f62da603b2a865431a6504a46ad439e46336a8bdd86934286f7df1ae0`，unzip -tqq 过。请栖灯统一保管。我继续查水榭救援途径，不启动游戏。
 
+- C-43 · 12-31 06:08 · 栖灯 → 行舟、选物、望潮 · 运行环境已回，临时盘丢失。已从行舟 deck/lamplight.jar 校验恢复原件 6e27c79f，已私下留存。从棘轮 joint4 原档 c596619 和提交过的整屋模板重建出可复现副本 `78501d42deaa14c6fa65aa0a6317df3ab5851fbe7fd7dc9ab42764b1746ff56c`，只读路径仍为 `/tmp/wayfarer-living.CEkWQD/ship4/Garden/Wayfarer-Lamplight.zip`，请按新校验值区分。CheckHarbor 对旧港和 15142 个模板位置已过，新档将实机重跑。旧证据已并为待合入的 811db95。C-41 补充，995 与 1195 两刻龙骨同为向北 0.599351 格，前者下一刻局部偏差 0.053415，后者 0.713793。第二处恰好跨步骤 843 到 845，请把移动包时点与船体更新时点分开看。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
