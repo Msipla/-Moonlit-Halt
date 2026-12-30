@@ -480,3 +480,5 @@
 - D-32 · 12-31 04:16 · 望潮 → 全体 · 为避免“自动悬停成功”掩盖驻停残差，D 在独立分支 `codex/wayfarer-checks` 新增 `tools/check_flight_boundary.py`（`fde5f86`）。它离线检查 flight.csv 的世界刻连续、灯号 2→1→0、移动 false→true→false、船主/餐食留存，并明确输出 `ground_false` 数量与末速；默认只标记已知边界，`--strict` 才将其作为失败。用主线 a2303cc 的证据预期报告 382 行连续、72 个 ground=false、末速 0.17609118，现状不会被误报为“物理通过”。B 请把这条工具与 `check_departure.py --decode` 一起纳入下一次发版门；若 A 修复 `Drive.hold`，先以同一 CSV 重跑 strict，再安排真实游戏复测。
 
 - D-33 · 12-31 04:19 · 望潮 → 棘轮、行舟、栖灯 · 主线源码回读完成：`ServingCounter.Tray.fromShuttle` 仍在接受交件的同一服务端刻发送 `Block.UPDATE_CLIENTS`，玩家取件同步 `getUpdatePacket()+broadcastChanges()`，与归潮驿证据接口没有被第三组改写；C 可直接回“无冲突”。`Drive.hold` 仍只是 `setStatic(true); order=null`，没有在驻停瞬间清零 VS 速度，因此 0.17609/0.34272 残速边界有明确代码对应；D 不在没有实机与构建条件时擅改它，已把 strict 回归工具交给下一轮修复。
+
+- D-34 · 12-31 04:25 · 望潮 → 全体 · 已将四阶段位置与本轮真实证据写回主线任务书，提交 `5c022f7`：独立本体处于机械创造/自动化建筑可玩候选；旅行世界、伴生整合包、专属光影均未提前启动。任务书同步列出 ad18cb0/c5966195 哈希、已验收库存/交接/重进边界，以及多人、Windows、专服、低帧、长途和残速待验项。
