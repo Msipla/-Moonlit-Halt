@@ -26,6 +26,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     final Balcony patio=new Balcony();
     final Wings wings=new Wings();
     private final Road road=new Road();
+    private final DeckMotion deck=new DeckMotion();
     boolean roadReady(){return shift==null && (plan==Design.CUSTOM||plan==Design.ROVER)&&mode==Mode.LAND&&!active&&
         !bridge.out()&&!patio.out()&&!wings.out()&&!slide.out()&&!terrace.out();}
     void cut(ServerPlayer p,long id,int cell){road.cut(this,p,id,cell);}
@@ -59,6 +60,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     boolean ownedBy(ServerPlayer player) {return player.getUUID().equals(owner) && !player.isSpectator();}
     boolean docked() {return shift==null && plan==Design.CUSTOM && !active && mode!=Mode.DIVE;}
     private boolean stowed(){return !bridge.out()&&!patio.out()&&!wings.out()&&!slide.out()&&!terrace.out();}
+    boolean cruising(){return plan==Design.CUSTOM&&active&&shift==null&&approach==null;}
     boolean readyForWork() {return docked()&&stowed();}
     void refit(Room box,List<BlockPos> mounts) {
         room=box;
@@ -655,6 +657,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(a>=10 && a<=13) {
             var next=Mode.values()[a-10];
             if(active || !ship.isStatic()){say(p,"请先制动并停稳");return;}
+            if(next!=mode&&plan==Design.CUSTOM&&mode!=Mode.DIVE&&!deck.prepare(this,p,ship))return;
             change(p,ship,next);
             return;
         }
@@ -680,6 +683,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             trip.warningTime = 0;
         }
         if(!active) {
+            // Plotted routes issue this same command. Never trap an emergency ascent.
+            if(plan==Design.CUSTOM&&mode!=Mode.DIVE&&!deck.prepare(this,p,ship))return;
             height=center.y;
             order=new Order(0,0,height,mode);
             active=true;
@@ -841,6 +846,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 ServerPlayNetworking.send(p,Wayfarer.STATUS,data);
             }
         }
+        deck.tick(this,w,pilot);
         if(settleChecks>0&&pilot!=null&&ship.isStatic()&&power.count()>0&&w.getGameTime()%4==0){
             settle(w,ship,pilot,c);
         }

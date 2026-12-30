@@ -1,0 +1,162 @@
+package dev.mispla.wayfarer;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.WeakHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
+import org.joml.Matrix4dc;
+import org.joml.primitives.AABBd;
+import org.valkyrienskies.core.api.ships.LoadedServerShip;
+import org.valkyrienskies.mod.common.VSGameUtilsKt;
+
+/** Keep the mechanism in ship coordinates. Only its swept volume visits the world. */
+final class DeckMotion {
+    private static final WeakHashMap<LoadedServerShip,BlockPos> keels=new WeakHashMap<>();
+
+    private List<BlockPos> waiting=List.of();
+    private long deadline;
+
+    // A departure request may secure machinery but never schedules a departure.
+    // Recheck the live hull when the pilot actually starts, including any additions.
+    boolean prepare(Drive d,ServerPlayer pilot,LoadedServerShip ship){
+        var w=pilot.serverLevel();
+        waiting=List.of();
+        var chunks=w.getChunkSource();
+        class Survey {
+            final List<BlockPos> moving=new ArrayList<>();
+            boolean missing;
+            void check(int x,int z){
+                var chunk=chunks.getChunkNow(x,z);
+                if(chunk==null){missing=true;return;}
+                for(var entity:chunk.getBlockEntities().values()){
+                    if(entity instanceof DeckFixture fixture&&!entity.isRemoved()&&!fixture.stowed())
+                        moving.add(entity.getBlockPos());
+                }
+            }
+        }
+        var survey=new Survey();
+        ship.getActiveChunksSet().forEach(survey::check);
+        if(survey.missing){d.say(pilot,"请等船上区块加载完再出发");return false;}
+        if(survey.moving.isEmpty())return true;
+        for(var pos:survey.moving){
+            if(!(w.getBlockEntity(pos) instanceof DeckFixture fixture)||!w.mayInteract(pilot,pos)
+                ||!fixture.requestStow(pilot)){
+                d.say(pilot,"无法收回机构，请检查联动和权限 · 距龙骨 "+pos.subtract(d.getBlockPos()).toShortString());
+                return false;
+            }
+        }
+        waiting=survey.moving;
+        deadline=w.getGameTime()+600;
+        d.say(pilot,"正在收回船上机构，收妥后请再次操作");
+        return false;
+    }
+
+    // Only track the specific moving bases for this short-lived notification.
+    // A missing block, unload or disembarkation cancels the notification.
+    void tick(Drive d,ServerLevel w,ServerPlayer pilot){
+        if(waiting.isEmpty()||w.getGameTime()%5!=0)return;
+        if(pilot==null||!d.docked()||w.getGameTime()>deadline){waiting=List.of();return;}
+        boolean moving=false;
+        for(var pos:waiting){
+            if(!w.hasChunkAt(pos)||!(w.getBlockEntity(pos) instanceof DeckFixture fixture)){
+                waiting=List.of();
+                return;
+            }
+            if(fixture.stowed())continue;
+            moving=true;
+            var blocked=fixture.blockedAt();
+            if(blocked!=null){
+                if(w.getGameTime()%40==0)d.say(pilot,"收纳受阻，请让开行程 · 距龙骨 "+blocked.subtract(d.getBlockPos()).toShortString());
+                return;
+            }
+        }
+        if(!moving){
+            waiting=List.of();
+            d.say(pilot,"机构已收妥，可以出发了");
+        }
+    }
+
+    private static Drive drive(ServerLevel w,LoadedServerShip ship){
+        var k=keels.get(ship);
+        if(k!=null && w.hasChunkAt(k) && w.getBlockEntity(k) instanceof Drive d && !d.isRemoved()
+            && VSGameUtilsKt.getLoadedShipManagingPos(w,k)==ship)return d;
+        var chunks=w.getChunkSource();
+        Drive[] found={null};
+        ship.getActiveChunksSet().forEach((x,z)->{
+            if(found[0]!=null)return;
+            var chunk=chunks.getChunkNow(x,z);
+            if(chunk!=null)for(var entity:chunk.getBlockEntities().values())
+                if(entity instanceof Drive d&&!d.isRemoved()&&VSGameUtilsKt.getLoadedShipManagingPos(w,d.getBlockPos())==ship){
+                    found[0]=d;
+                    keels.put(ship,d.getBlockPos());
+                    return;
+                }
+        });
+        return found[0];
+    }
+
+    // The lamps mark the outside corners. The whole stroke, not just
+    // its destination, must lie strictly inside the pressure hull.
+    static boolean inside(Room room,BlockPos keel,BlockPos cell){
+        var p=cell.subtract(keel);
+        return room.inside(p.getX()+.5,p.getY()+.5,p.getZ()+.5);
+    }
+
+    // Test on the local axes too. The world AABB of a diagonal track
+    // encloses empty corners in which a passenger can stand safely.
+    static boolean touches(Matrix4dc inverse,BlockPos cell,AABB box,double headroom){
+        var b=new AABBd(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ).transform(inverse);
+        return b.minX<cell.getX()+.998&&b.maxX>cell.getX()+.002
+            && b.minZ<cell.getZ()+.998&&b.maxZ>cell.getZ()+.002
+            && b.minY<cell.getY()+.998+headroom&&b.maxY>cell.getY()+.002;
+    }
+
+    // The caller checks its own track and reservations. Return the local offending
+    // cell so clearing a blockage can resume the same job after reload or rotation.
+    static BlockPos blockedAt(ServerLevel w,BlockPos anchor,Iterable<BlockPos> sweep){
+        if(!VSGameUtilsKt.isBlockInShipyard(w,anchor))return null;
+        var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,anchor);
+        if(ship==null)return anchor;
+        var d=drive(w,ship);
+        if(d==null||d.shift!=null||d.approach!=null||d.slide.moving()||d.terrace.moving()||d.bridge.moving()
+            ||d.patio.moving()||d.wings.moving())return anchor;
+        boolean dock=d.docked()&&ship.isStatic();
+        boolean cabin=d.isSealed()&&inside(d.room,d.getBlockPos(),anchor);
+        if(!dock&&(!cabin||(!d.cruising()&&d.form()!=Hull.Mode.DIVE)))return anchor;
+        for(var cell:sweep){
+            boolean dry=cabin&&inside(d.room,d.getBlockPos(),cell);
+            if(!dock&&!dry)return cell;
+            if(w.isOutsideBuildHeight(cell)||!w.hasChunkAt(cell)||VSGameUtilsKt.getLoadedShipManagingPos(w,cell)!=ship)return cell;
+            if(d.rig.obstruction(cell.subtract(d.getBlockPos()),d.form())!=null)return cell;
+            var area=DeckMount.footprint(ship,cell,.002,1);
+            var inverse=ship.getWorldToShip();
+            double clearance=cell.getY()!=anchor.getY()?.06:0;
+            var people=clearance==0?area:DeckMount.footprint(ship,cell,.002,1+clearance);
+            // People are tracked in world space. A player who just boarded may
+            // not be in the correct entity section for the first server tick.
+            for(var player:w.players())
+                if(!player.isSpectator()&&player.getBoundingBox().intersects(people)
+                    &&touches(inverse,cell,player.getBoundingBox(),clearance))return cell;
+            if(!w.getEntitiesOfClass(LivingEntity.class,people,e->!e.isSpectator()
+                &&touches(inverse,cell,e.getBoundingBox(),clearance)).isEmpty())return cell;
+            for(var other:VSGameUtilsKt.getShipsIntersecting(w,area))
+                if(other.getId()!=ship.getId())return cell;
+            for(var p:BlockPos.betweenClosed(BlockPos.containing(area.minX,area.minY,area.minZ),
+                                             BlockPos.containing(area.maxX,area.maxY,area.maxZ))){
+                if(w.isOutsideBuildHeight(p)||!w.hasChunkAt(p)||!w.getWorldBorder().isWithinBounds(p))return cell;
+                var state=w.getBlockState(p);
+                if(state.isAir())continue;
+                if(!dry&&!state.getFluidState().isEmpty()&&touches(inverse,cell,new AABB(p),0))return cell;
+                for(var box:state.getCollisionShape(w,p).toAabbs()){
+                    var bounds=box.move(p);
+                    if(bounds.intersects(area)&&touches(inverse,cell,bounds,0))return cell;
+                }
+            }
+        }
+        return null;
+    }
+}
