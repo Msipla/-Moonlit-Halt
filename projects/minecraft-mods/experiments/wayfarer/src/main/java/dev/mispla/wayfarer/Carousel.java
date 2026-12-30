@@ -260,7 +260,10 @@ final class Carousel extends BaseEntityBlock {
 
         @Override protected void saveAdditional(CompoundTag n) {
             super.saveAdditional(n);
-            ContainerHelper.saveAllItems(n,items);
+            writeState(n,false);
+        }
+        private void writeState(CompoundTag n,boolean display){
+            ContainerHelper.saveAllItems(n,display?DisplayStack.of(items):items);
             n.putInt("Front",front);
             n.putInt("Selection",target);
             n.putInt("Ticks",ticks);
@@ -286,7 +289,11 @@ final class Carousel extends BaseEntityBlock {
                     &&stock==getItem(front).getCount()+1&&!n.getBoolean("Stopping"))
                 lastDispatch=level.getGameTime();
         }
-        @Override public CompoundTag getUpdateTag(){return saveWithoutMetadata();}
+        @Override public CompoundTag getUpdateTag(){
+            var n=new CompoundTag();
+            writeState(n,true);
+            return n;
+        }
         @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
     }
 }

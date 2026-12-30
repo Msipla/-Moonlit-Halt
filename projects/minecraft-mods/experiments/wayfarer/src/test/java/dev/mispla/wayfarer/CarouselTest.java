@@ -18,6 +18,25 @@ final class CarouselTest {
     static void check(){
         var sample=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("West-Pit"));
         sample.setDamageValue(17);
+        // Sending a menu to nearby clients must not also send the contents of a book or box.
+        var vault=wheel(Direction.NORTH);
+        var book=new ItemStack(Items.WRITTEN_BOOK).setHoverName(Component.literal("Log 14"));
+        var pages=new net.minecraft.nbt.ListTag();
+        pages.add(net.minecraft.nbt.StringTag.valueOf("private-page"));
+        book.getOrCreateTag().put("pages",pages);
+        var box=new ItemStack(Items.BLUE_SHULKER_BOX);
+        box.getOrCreateTagElement("BlockEntityTag").putString("CustomName","private-box");
+        vault.setItem(0,book);
+        vault.setItem(1,box);
+        vault.setItem(2,sample.copy());
+        var shown=wheel(Direction.NORTH);
+        shown.load(vault.getUpdateTag());
+        require(!shown.getItem(0).getTag().contains("pages")&&shown.getItem(0).getHoverName().getString().equals("Log 14")
+                &&shown.getItem(1).getTagElement("BlockEntityTag")==null&&shown.getItem(2).getDamageValue()==17,"icon fields");
+        var disk=wheel(Direction.NORTH);
+        disk.load(vault.saveWithoutMetadata());
+        require(ItemStack.isSameItemSameTags(book,disk.getItem(0))&&ItemStack.isSameItemSameTags(box,disk.getItem(1))
+                &&disk.getItem(0).getTag().contains("pages")&&disk.getItem(1).getTagElement("BlockEntityTag")!=null,"full disk payload");
         int cases=0;
         for(var face:Direction.Plane.HORIZONTAL){
             var a=wheel(face);
@@ -36,7 +55,7 @@ final class CarouselTest {
             require(Linkage.deposit(a,new ItemStack(Items.APPLE),Direction.UP)&&a.getItem(2).getCount()==63
                     &&a.getItem(0).isEmpty(),"top up before occupying another pocket");
             a.setItem(0,sample.copy());
-            var original=a.getUpdateTag();
+            var original=a.saveWithoutMetadata();
             for(int front=0;front<4;front++){
                 var n=original.copy();
                 n.putInt("Front",front);
@@ -60,10 +79,10 @@ final class CarouselTest {
                         require(!Linkage.deposit(b,new ItemStack(Items.APPLE),Direction.UP),"don't merge in flight");
                         require(b.waiting()==(t==duration),"exit hold");
                         if(b.waiting())require(b.blockedAt().equals(b.getBlockPos().relative(face)),"blocked side");
-                        var c=wheel(face);c.load(b.getUpdateTag());
+                        var c=wheel(face);c.load(b.saveWithoutMetadata());
                         require(ItemStack.isSameItemSameTags(c.getItem(0),sample)&&c.getItem(2).getCount()==63,"reload keeps stock");
                         require(c.index(0)==b.index(0)&&c.push(0)==b.push(0)&&c.waiting()==b.waiting(),"reload keeps motion");
-                        var stop=c.getUpdateTag();
+                        var stop=c.saveWithoutMetadata();
                         stop.putBoolean("Stopping",true);
                         c.load(stop);
                         require(!c.waiting()&&c.push(40)==0&&c.index(40)==front+diff,"stop at detent without pushing");
