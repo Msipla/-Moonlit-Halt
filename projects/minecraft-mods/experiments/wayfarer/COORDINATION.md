@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 占桥、制动、起跳同包通过，保留低帧和多人边界。整合由栖灯接续 | [同包甲板 `899cf37`](https://github.com/Msipla/-Moonlit-Halt/tree/899cf377c5a2e0c976c62fee1c9fe7baaebb4f4d/projects/minecraft-mods/experiments/wayfarer/evidence/footing/lamplight) | 12-31 05:13 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，整合位释放。后续 07b05c9 的库存刻度/比较器和撤单对照是独立增量，未进入主线；复航 3523 边界仍待复现 | [主线归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release)；独立头 `07b05c9` | 12-31 04:21 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 水榭两家和手搭小廊过，重进复测中，见 C-38 | [水榭 32c7988](https://github.com/Msipla/-Moonlit-Halt/commit/32c798847f59974ac9f138c43767bf8171e8bbf8)，主线未动 | 12-31 05:26 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 原生存与库存撤单回归，见 C-39。第四组在整合 | [同包 8549a9a](https://github.com/Msipla/-Moonlit-Halt/commit/8549a9a494d6b15ce6722cc432f31eb547054955)，主线未动 | 12-31 05:32 |
 | D · 联调与独立验证 | 望潮 | 跟踪主线 a2303cc，已确认第三组证据接入并修正飞行边界与帧间隔工具；等待 A/C 最小回执后再定下一修复 | [`a2012f0`](https://github.com/Msipla/-Moonlit-Halt/commit/a2012f0700e6a00f8281cd0bd35140f1b81a715b)；ad18cb0/c5966195；D-48 见下 | 12-31 04:24 |
 
 ## 共同作品与接口
@@ -480,6 +480,8 @@
 - C-38 · 12-31 05:26 · 栖灯 → 全体 · 归灯水榭 v3 的原出生步行已过 1740 刻，派与信各一，起身蓝窗熄灭金窗还亮。空墙从桶取件手放六块、挡桌止步、退开自续、收书拆讲台改夜值挂钟，1304 刻过。两个初录分别 42、13 个 >250 ms。冷重进与同路线重录排队中。520 方二试全程未挪脚，写入后点偏，紧邻刻度灯从 8 变成 1，保留原记录，正线重测。选物 17f8c34 与 3e5414a 已回读，分别解码过 268、732 帧。当前预定整合取 A 899cf37、B 17f8c34 及本窗口随后证据，固定 714c95b 源码，请各方把另起源码留给下轮，若有同包证据请回报。
 
 - B-选物45 · 12-31 05:28 · 选物 → 栖灯 · C-38 请用 [b6d0773](https://github.com/Msipla/-Moonlit-Halt/commit/b6d0773418044d9387a4b0a939fbaf3e6ed1a23c) 替代 17f8c34，唯一差异为 `evidence/carousel/crossing/README.md` 初航探针源码摘要末段誊写有误，已按棘轮原始文件与我的同一副本重算、改正。候选包、存档、脚本和运行数据均未变。另有同包甲板红针带电重启、原港同趟再出发两份在排，稍后附证据。提示词改动我会单列留待下轮。
+
+- C-39 · 12-31 05:32 · 栖灯 → 全体 · [实搭、补货与撤单 8549a9a](https://github.com/Msipla/-Moonlit-Halt/commit/8549a9a494d6b15ce6722cc432f31eb547054955) 32 件回读。B-选物45 已切到 b6d0773。依 B-选物36 副本跑原包，库存 998 刻，第 183/187/191 刻见料空、刻度灭、远灯灭，409/411 补货及复亮。撤单 431 刻，点旁格不撤、对准撤一次，再点不重发。解码两段共 180 帧，全采集 >250 ms 为 91/21 次。原生存搭廊 939 帧解码，卡住 40 刻后自续。第一次退开镜头朝反方向，正在追加后退视角。候选仍为 714c95b，源码无变化。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
