@@ -2,6 +2,7 @@
 from pathlib import Path
 from math import dist, isfinite
 
+from check_boarding import transitions
 from check_cabin_recording import table
 from check_sailing_study import assert_actions, passage, pictures
 from check_tidehouse import require
@@ -45,6 +46,26 @@ def deck(path, *, count, start, travel, world_off, server_off, parked, samples, 
     print(f"server ground false ticks {below}, max presentation gap {max(delays):.3f} ms, {n} over 250 ms")
 
 
+def off_axis(path):
+    """A failed click is not a completed flight, even when the pie arrives."""
+    p=table(path,"passage")
+    d=table(path,"deck")
+    c=table(path,"client")
+    actions=(path/"play.txt").read_text(encoding="utf8").splitlines()
+    require(len(p)==len(d)==582 and len(c)==419,"off-axis run")
+    require(actions[-1].startswith("FAIL timeout 493") and
+            any(s.startswith("event 904 1 1 0 1 1 0 1 15 ") for s in actions), "lost failure")
+    for i,(a,b) in enumerate(zip(p,d)):
+        require(a["world"]==b["world"]==str(i+583) and a["ground"]==b["ground"]=="true", i)
+        require(a["total"]=="1" and a["bag"]=="0" and a["linked"]=="1",a)
+    for key,states in (("page","01"),("rail","010"),("plate","01")):
+        require(transitions(r[key] for r in p)==list(states),key)
+    require(all(r["e_mark"]==("8" if i<242 else "1") and r["menu"]=="-"
+                for i,r in enumerate(c)), "unrecorded change")
+    print("Preserved off-axis timeout: 582 ticks, mark 8 -> 1, no second page")
+
+
 if __name__=="__main__":
+    off_axis(ROOT/"offaxis")
     deck(ROOT/"flight", count=843, start=528, travel=60.28416, world_off=1,
          server_off=[1075], parked=101, samples=353, gaps=9)

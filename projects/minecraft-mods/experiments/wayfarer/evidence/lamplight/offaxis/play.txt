@@ -1,0 +1,30 @@
+OK same static supper template
+expected 请先收回机构并取出物品 · 3, 1, -4
+OK loaded carousel refused
+OK book in barrel preflight
+layout 520 engines 2 Room[min=class_2339{x=-8, y=0, z=-9}, max=class_2339{x=4, y=5, z=-1}] seal null
+OK connected and sealed
+OK empty paired preflight
+RMB 118 0, 76, 17 south held=1 kit
+press 625 23 基地蓝图 true
+press 566 354 远行屋 · 工坊 true
+bearing ( 5.000E-1  7.550E+1  1.750E+1) keel class_2338{x=-28669950, y=125, z=12290051} visitor (-4.5, 77.0, 15.519999999552965)
+OK on own ship
+OK book and relative pairing survived assembly
+OK returned original stock
+event 583 0 1 0 0 8 0 0 15 0 0 1 1 1 0
+OK stopped sealed book cabin
+command 230 12  in 0
+command 294 1  in 0
+RMB 365 -28669955, 127, 12290047 south held=1 written_book
+event 797 1 1 0 1 8 0 0 15 0 0 1 1 1 0
+event 807 1 1 0 1 8 0 0 15 0 0 0 1 1 0
+event 835 1 1 0 1 8 0 0 15 0 0 0 0 1 0
+read write level 1 state 1 0 1 8 0 0 15 0 0 0 0 1 0 hand 0 air at 867
+OK write
+RMB 472 -28669955, 127, 12290047 south held=0 air
+event 904 1 1 0 1 1 0 1 15 0 0 0 0 0 0
+waiting 493 (-3.559587463736534, 77.04703817958247, -15.61211584880948) net.minecraft.class_3965@66b3db35 1 0 1 1 0 1 15 0 0 0 0 0 0 hand 0 air null
+waiting 493 (-3.559269841760397, 77.04703802685012, -24.579643247649074) net.minecraft.class_3965@3fb9f17b 1 0 1 1 0 1 15 0 0 0 0 0 0 hand 0 air null
+waiting 493 (-3.5588571466505527, 77.04703802679403, -33.52805983275175) net.minecraft.class_3965@12205a5b 1 0 1 1 0 1 15 0 0 0 0 0 0 hand 0 air null
+FAIL timeout 493 distance 48.22428869828582 1 0 1 1 0 1 15 0 0 0 0 0 0

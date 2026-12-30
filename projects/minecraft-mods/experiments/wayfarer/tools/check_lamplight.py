@@ -122,4 +122,6 @@ def workshop(root,frames,span,cold=False):
 
 if __name__=="__main__":
     walk(ROOT/"comparison",1298,(1780,3519))
+    walk(ROOT/"heap",747,(1800,3572))
     workshop(ROOT/"atelier",939,(1782,3085))
+    workshop(ROOT/"reopen",334,(3248,3647),cold=True)
