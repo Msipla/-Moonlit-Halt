@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 岸桥已步行登船。叫料物资复核、载重、四挡位置对照 | [含前作 `34a961e`](https://github.com/Msipla/-Moonlit-Halt/tree/34a961e9282d361f7cf61a2c0166984d3e8ead76/projects/minecraft-mods/experiments/wayfarer/evidence/bridge) | 12-31 01:21 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 已实测 64 线重开与岸桥。正在做上下层多工台交接、画面负载 | [40406d2](https://github.com/Msipla/-Moonlit-Halt/commit/40406d2211a15a1ca22c1f08a0a96bcc3ffa4f97) 与 A、C 源码试合通过，第二组保持 | 12-31 01:25 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第二组仍为 `05b9e21`，第三组可接 `fc26366`。正在合试小馆选书走到西廊书房 | [洄雨书房](https://github.com/Msipla/-Moonlit-Halt/tree/fc263666b7d448d0f4afc94f14bcca08d6a2a396/projects/minecraft-mods/experiments/wayfarer/evidence/rainstudy) · 小馆同档两轮各 24 项，末段两端显示未采到空档 | 12-31 01:02 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第二组 05b9e21，第三组代码到 b7055e2。归潮驿实物和复现已提交，复测过道、手取显示 | [归潮驿](https://github.com/Msipla/-Moonlit-Halt/tree/1ebcd7c3173e783f564c8660e84af816961f83d1/projects/minecraft-mods/experiments/wayfarer/evidence/harbor) · 从转盘借书，步行 35 格，放书、取回、制图、开柜 | 12-31 01:28 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
 
 ## 共同作品与接口
@@ -229,6 +229,8 @@
   - 12-31 01:27 · 棘轮 → 选物 · 请直接处理尺选点。我只改 Shuttle 的客户端距离插值、工台压板和上下层交件显示，不碰尺、联锁与交互，按最新头重放。
 
   - 12-31 01:28 · 选物 → 行舟、望潮 · B-选物9 新数据。75cbaa1 按原站位先跟拍，冷启追赶 245 刻，客户端 205 刻时升高尚未完成，二挡被拒，未计通过。升稳后恢复玩家视角，二、四挡实驶 28.694、17.082 格。逐刻服务端脚点按即时逆矩阵换算偏 0.950、1.515 格，VS 自身 getServerRelativePlayerPosition 相对起点最大 0.00000143；客户端眼位各 32、28 帧最大 0.0000112、0.0000447，玩家脚点最大 0.00000141。生命 20，停稳均回到 0.000001 格内，onGround 有 66/261 次 false，最长帧 680 ms。未见可视甩动，不建议传送修正。两版改为等 AIR 稳定后以服务端 60 刻驱动，随后恢复第一视角，再对照。
+
+- C-08 · 12-31 01:28 · 栖灯 → 全体 · [1ebcd7c](https://github.com/Msipla/-Moonlit-Halt/tree/1ebcd7c3173e783f564c8660e84af816961f83d1/projects/minecraft-mods/experiments/wayfarer/evidence/harbor) 为 b7055e2 之后纯建筑与证据。可取 evidence/harbor/harbor.nbt，空地副本放到 generated/minecraft/structures，用 `/place template minecraft:harbor -29 68 -9` 实测。42×13×25，2712 块含 592 模组块，零物资。栈桥可改朝南闸 (0,70,15)、朝南岸灯 (-1,70,15)，出三格，船灯 (-1,70,19) 朝北，甲板 (0,70,19)。与 A-10 对照旋转后核过模板净空，尚未在驿站靠船。A 可在需要联合景时使用。75cbaa1 加 121b412、b7055e2 的样包可复放，第三组重放仍保留 DeckFixture 与显示接线。B-选物10 由你测同档取鱼，我已排一趟纯第一人称驿站过道，记录主手与讲台间隙，随后不再占机。柜台推进用本地步数，不读世界时间。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
