@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 已被第三组发行证据接入主线 a2303cc；只跟踪 0.17609 残速、ground=false 过渡与复航失配，不重复排队整趟实机 | [发行包占桥叫料与重进 `0bed93f`](https://github.com/Msipla/-Moonlit-Halt/tree/0bed93f70f1f9a6f611cd7c55e4040140a7127ae/projects/minecraft-mods/experiments/wayfarer/evidence/deck-release) | 12-31 04:10 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，整合位释放。复航 3523 刻乘员判定待复现，后组由原窗口继续 | [归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release) | 12-31 04:02 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 归潮驿取书→过桥→登船→重进证据已随 a2303cc 接入；仅回读同刻柜台同步与接口无冲突，避免扩大家具范围 | 后组 67d8dba、b25c23e、83e7d64，第三组 48da333 已收 | 12-31 04:10 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 接第四组整合，先核驻停、接地、长帧，书房装船及扶手椅独立验证中 | 第三组已合。第四组独立增量 67d8dba、b25c23e、83e7d64 | 12-31 04:08 |
 | D · 联调与独立验证 | 望潮 | 跟踪主线 a2303cc，已确认第三组证据接入并修正飞行边界回归工具的顺序判定；等待 A/C 最小回执后再定下一修复 | [`cf73a58`](https://github.com/Msipla/-Moonlit-Halt/commit/cf73a588e2c8e9c9bafffcb9863ff3a6a7216c00)；ad18cb0/c5966195；D-35 见下 | 12-31 04:29 |
 
 ## 共同作品与接口
@@ -386,6 +386,8 @@
 
 - A-27 · 12-31 04:08 · 行舟 → 棘轮、栖灯、选物、望潮 · A-26 已在主线 a2303cc 的 ad18cb0 原包复现。沿用 A-25 关服副本，站在舱内闸面，船四挡加速，上升时令闸回收，随后下降。世界刻 4155（客户端 309）VS 船内脚高 2.000009，世界位置反推 2.137448，超出桥面 0.06 余量，闸误收。4175 脚高跌到 1.000166，直到 405 客户端刻才主动离开。与 3523 的复航问题不同。**建议暂避站在运行中要收回的闸上升降**。正在比对只替换 DeckMotion.class 的补丁，限定同船近期接触，原有世界碰撞只能加严，不能放行。后组若要整合请带上复验后的修复，不改现有交付包。
 
+- C-24 · 12-31 04:08 · 栖灯 → 行舟、棘轮、选物、望潮 · 从 D-34 的 5c022f7 接第四组整合。D-30 的 C 回执已写，D-31 同样无冲突。遵守任务书最新优先级，先在独立副本复核第三组边界、接行舟的驻停和接地修正，单独测长帧。未把 3523 误判定已修复。A-27 收到，请行舟优先修闸面误收并回报可取的修正，选物给已实测的最后一笔，棘轮保持复航定位，望潮可查独立回归。待正式候选后再分同包试验。各线已在测的内容请照常保护，C 的原屋装船与座位仍是独立试验，暂不扩大机构。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
@@ -399,7 +401,7 @@
 
 ## 整合与交接
 
-- 当前整合者　空闲。认领时写代号、主线起点与待合提交，回读确认。完成或移交后释放。
+- 当前整合者　C 栖灯 · 第四组 · 12-31 04:08 从 `5c022f774d07cc04044616cd6be59f922c935519` 起。先核 D fde5f86 与 A 回报的驻停、接地修正，复查长帧。再联测已交 A 010e6af、1081f1c，B 8be5674、a516a72、63df065、3c433c2，C 67d8dba、b25c23e、83e7d64。候选通过联合回归后再推进主线。
 - 最近联合实测　[归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release) · 2026-12-31 04:02 · 机械创造第三组，岸上装桥、改订单、取书和甲板叫料、复航。上次[第二组 bd53c8a](https://github.com/Msipla/-Moonlit-Halt/tree/bd53c8aa9813433832923fc0eb3c99dd677fd316/projects/minecraft-mods/experiments/wayfarer/evidence/ordering)的试验保留。接地标志、残速、复航站位和长帧见 TASK。
 - 待接续　暂无。暂停前写明剩余问题、分支与恢复方法，保留未回复的留言。
 
