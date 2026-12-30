@@ -35,3 +35,7 @@ gallery [(-44, 'minecraft:air', 'minecraft:lantern'), (-36, 'minecraft:air', 'mi
 left [('stick', 4)] right [] kit [('written_book', 1), ('wheat', 15), ('oak_log', 10), ('oak_planks', 19)]
 presses [((-40, 74, -17), 'minecraft:oak_planks', 0), ((-40, 73, -13), 'minecraft:oak_button', 0), ((-40, 73, -15), 'minecraft:stick', 0), ((-30, 71, -13), None, 0)]
 new captain? True lamp wayfarer:berth_lamp clear hull corner minecraft:air ramp 37
+return19
+pack [('bread', 1, None), ('written_book', 1, '今夜值班'), ('wheat', 12, None)]
+return19 same pilot True pilot stored True player True pos [-2.3624849431216717, 73.98787849583837, -54.70007188990712] food in cabin {'id': 'minecraft:golden_apple', 'Count': 1, 'tag': {'display': {'Name': '{"text":"海岬的晚餐"}'}}}
+player health 20.0 shipyard offset (-28669952, 126, 12290056) press minecraft:bread ramp 0

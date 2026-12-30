@@ -1,0 +1,29 @@
+[03:42:43] [Render thread/INFO]: [STDOUT]: CHECK/ READY (-2.362614005804062, 73.99358496972701, -36.070133958011866)
+[03:42:43] [Server thread/INFO]: [STDOUT]: CHECK/ OK return above water with recipe
+[03:42:43] [Server thread/INFO]: [STDOUT]: CHECK/ Q,1,3396,11,73.49358446726502,73.99358496972701,0.0,0,false,true,true,1,true,0.0,0.0,0.5000107698142529,-34.36770516820252,1,12
+[03:42:43] [Server thread/INFO]: [STDOUT]: CHECK/ OK still where we braked
+[03:42:47] [Render thread/INFO]: [STDOUT]: CHECK/ phase 12 (-2.3626134395599365, 73.9935849697257, -36.07013424113393) t204 w0
+[03:42:49] [Render thread/INFO]: [STDOUT]: CHECK/ click 247 缓行
+[03:42:49] [Server thread/INFO]: [STDOUT]: CHECK/ Q,119,3514,12,73.49358446726502,73.99358496972502,0.0,0,false,true,true,1,true,0.0,0.0,0.5000107698142529,-34.36770516820252,1,12
+[03:42:49] [Server thread/INFO]: [STDOUT]: CHECK/ Q,120,3515,12,73.49358446726502,73.99358496972494,0.0,0,true,true,true,1,true,0.0,0.0,0.5000107698142529,-34.36770516820252,1,12
+[03:42:50] [Render thread/INFO]: [STDOUT]: CHECK/ phase 13 (-2.362610101699829, 73.99359199641647, -36.538315584883094) t257 w0
+[03:42:54] [Render thread/INFO]: [STDOUT]: CHECK/ click 340 制动驻停
+[03:42:55] [Render thread/INFO]: [STDOUT]: CHECK/ phase 14 (-2.3624724857509136, 73.99356608631084, -55.96756971441209) t367 w0
+[03:42:58] [Server thread/INFO]: [STDOUT]: CHECK/ Q,298,3693,14,73.49211640307144,73.99211709785283,0.0,0,false,true,true,1,true,0.17976700050571517,19.90535425811029,0.5001427084207535,-54.273059425875545,1,12
+[03:42:58] [Render thread/INFO]: [STDOUT]: CHECK/ OK new departure after cold start 298 rise -0.0014680641935882477 travel 19.90535425811029
+[03:42:58] [Render thread/INFO]: [STDOUT]: CHECK/ READY (-2.362473763525486, 73.99211709785351, -55.97550437413156)
+[03:42:58] [Server thread/INFO]: [STDOUT]: CHECK/ Q,299,3694,11,73.49211640307144,73.99211709785286,0.0,0,false,true,true,1,true,0.17976700050571517,19.90535425811029,0.5001427084207535,-54.273059425875545,1,12
+[03:42:59] [Server thread/INFO]: [STDOUT]: CHECK/ Q,302,3697,11,73.49211640307144,73.99211709785294,0.0,0,false,true,true,1,true,0.17976700050571517,19.90535425811029,0.5001427084207535,-54.273059425875545,1,12
+[03:43:01] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+Time: 2026-12-31 03:43:02
+Description: Unexpected error
+
+java.lang.RuntimeException: java.io.IOException: Stream closed
+	at knot//dev.mispla.wayfarer.Probe.film(Probe.java:51)
+	at knot//dev.mispla.wayfarer.Probe.lambda$onInitializeClient$2(Probe.java:37)
+Caused by: java.io.IOException: Stream closed
+	at java.base/java.lang.ProcessBuilder$NullOutputStream.write(ProcessBuilder.java:445)
+	at java.base/java.io.OutputStream.write(OutputStream.java:162)
+	at java.base/java.io.BufferedOutputStream.write(BufferedOutputStream.java:123)
+	at java.base/java.io.FilterOutputStream.write(FilterOutputStream.java:108)
+	at knot//dev.mispla.wayfarer.Probe.film(Probe.java:50)
