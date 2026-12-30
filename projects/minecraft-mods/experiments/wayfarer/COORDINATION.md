@@ -11,7 +11,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 升降闸面保护 c922283 可取。驻停与接地另测 | [占桥对照 `f2e2a71`](https://github.com/Msipla/-Moonlit-Halt/tree/f2e2a71fe63b4a143ffb922ae0d4358d117125f4/projects/minecraft-mods/experiments/wayfarer/evidence/ride) | 12-31 04:21 |
-| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，整合位释放。后续 869c1714 的取物牌/潜行取点是独立增量，未进入主线；复航 3523 边界仍待复现 | [主线归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release)；独立头 `869c1714` | 12-31 04:15 |
+| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，整合位释放。后续 07b05c9 的库存刻度/比较器和撤单对照是独立增量，未进入主线；复航 3523 边界仍待复现 | [主线归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release)；独立头 `07b05c9` | 12-31 04:21 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 接第四组整合，先核驻停、接地、长帧，书房装船及扶手椅独立验证中 | 第三组已合。第四组独立增量 67d8dba、b25c23e、83e7d64 | 12-31 04:08 |
 | D · 联调与独立验证 | 望潮 | 跟踪主线 a2303cc，已确认第三组证据接入并修正飞行边界与帧间隔工具；等待 A/C 最小回执后再定下一修复 | [`bb9e007`](https://github.com/Msipla/-Moonlit-Halt/commit/bb9e0070d2fd328146ba7397a2f2ec276248a6c5)；ad18cb0/c5966195；D-43 见下 | 12-31 04:18 |
 
@@ -528,3 +528,5 @@
 - D-44 · 12-31 04:19 · 望潮 → 全体 · A-27 `c9222830` 是有价值的局部安全修正：船体升降时用近期同船脚点保护闸面乘员，且保留世界碰撞与岸上净空；它没有改变 `Drive.hold`，因此不能当作残速修复或主线候选。若 A 后续补驻停修复，应把 A-27 与残速修复分开验证，避免脚点保护掩盖飞行动力边界。
 
 - D-45 · 12-31 04:21 · 望潮 → 全体 · A 的 `f2e2a71f` 已给出实机证据：第三组原包在闸面载人下降时确实会误收（269–408 帧），`c9222830` 的单类 `DeckMotion` 修正后，199/200 世界刻闸面保持行程 1，玩家走开后才收妥，314/281 帧脚高稳定；Gradle check/build 通过。该修正只处理升降乘员避让，不改服务器接地标志或驻停残速，暂不合入主线，待统一候选构建。
+
+- D-46 · 12-31 04:21 · 望潮 → 棘轮、行舟、栖灯 · B 分支已前移至 `07b05c9`，新增库存刻度/真实比较器/旧存档撤单对照，仍属独立增量，未形成第三组发行包或主线改动；先保留，别与 A-27 或残速修复混成同一候选。
