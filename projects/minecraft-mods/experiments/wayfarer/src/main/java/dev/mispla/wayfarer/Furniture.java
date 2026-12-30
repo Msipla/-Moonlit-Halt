@@ -193,7 +193,7 @@ class Furniture extends Block {
         }else return InteractionResult.PASS;
         return InteractionResult.sidedSuccess(w.isClientSide);
     }
-    private static boolean canSwing(Level w,BlockPos pos,BlockState next){
+    static boolean canSwing(Level w,BlockPos pos,BlockState next){
         if(!w.isUnobstructed(next,pos,CollisionContext.empty()))return false;
         if(!(w instanceof net.minecraft.server.level.ServerLevel world))return false;
         var ship=org.valkyrienskies.mod.common.VSGameUtilsKt.getLoadedShipManagingPos(world,pos);

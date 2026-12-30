@@ -1,0 +1,179 @@
+pavilion ready
+t30 gate=0 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t40 gate=0 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t50 gate=0 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t60 gate=0 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+use Block{wayfarer:shutter}[facing=down] CONSUME
+t70 gate=5 slide=0 halted=null job=OUT stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t80 gate=15 slide=0 halted=null job=OUT stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t90 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t100 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+OK closed gate
+use Block{wayfarer:shutter}[facing=down] CONSUME
+use Block{wayfarer:shuttle}[facing=south] CONSUME
+OK linked
+saved class_2382{x=25, y=12, z=25}
+t110 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t120 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t130 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t140 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t150 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t160 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t170 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t180 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t190 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t200 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+t210 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+settled218 gate=0 slide=0 halted=class_2338{x=0, y=71, z=1} job=OUT stove=0 air hopper=0 air payload=1 cooked_salmon plate=0 air ready=false hand=0 air stock=0
+t220 gate=0 slide=0 halted=class_2338{x=0, y=71, z=1} job=OUT stove=0 air hopper=0 air payload=1 cooked_salmon plate=0 air ready=false hand=0 air stock=0
+t230 gate=0 slide=0 halted=class_2338{x=0, y=71, z=1} job=OUT stove=0 air hopper=0 air payload=1 cooked_salmon plate=0 air ready=false hand=0 air stock=0
+t240 gate=0 slide=0 halted=class_2338{x=0, y=71, z=1} job=OUT stove=0 air hopper=0 air payload=1 cooked_salmon plate=0 air ready=false hand=0 air stock=0
+t250 gate=0 slide=0 halted=class_2338{x=0, y=71, z=1} job=OUT stove=0 air hopper=1 cooked_salmon payload=1 cooked_salmon plate=0 air ready=false hand=0 air stock=0
+OK held behind glass
+t260 gate=0 slide=0 halted=class_2338{x=0, y=71, z=1} job=OUT stove=0 air hopper=1 cooked_salmon payload=1 cooked_salmon plate=0 air ready=false hand=0 air stock=0
+t270 gate=0 slide=0 halted=null job=OUT stove=0 air hopper=1 cooked_salmon payload=1 cooked_salmon plate=0 air ready=false hand=0 air stock=0
+t280 gate=0 slide=10 halted=null job=OUT stove=0 air hopper=1 cooked_salmon payload=1 cooked_salmon plate=0 air ready=false hand=0 air stock=0
+t290 gate=0 slide=18 halted=null job=OUT stove=0 air hopper=1 cooked_salmon payload=1 cooked_salmon plate=0 air ready=false hand=0 air stock=0
+t300 gate=0 slide=28 halted=null job=SERVE stove=0 air hopper=1 cooked_salmon payload=1 cooked_salmon plate=0 air ready=false hand=0 air stock=0
+t310 gate=0 slide=17 halted=null job=BACK stove=0 air hopper=1 cooked_salmon payload=0 air plate=1 cooked_salmon ready=false hand=0 air stock=0
+t320 gate=0 slide=10 halted=null job=BACK stove=0 air hopper=1 cooked_salmon payload=0 air plate=1 cooked_salmon ready=false hand=0 air stock=0
+t330 gate=2 slide=0 halted=null job=BACK stove=0 air hopper=1 cooked_salmon payload=0 air plate=1 cooked_salmon ready=true hand=0 air stock=0
+t340 gate=9 slide=0 halted=null job=BACK stove=0 air hopper=1 cooked_salmon payload=0 air plate=1 cooked_salmon ready=true hand=0 air stock=0
+t350 gate=18 slide=0 halted=null job=OUT stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+settled360 gate=12 slide=0 halted=null job=OUT stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+t360 gate=11 slide=0 halted=null job=OUT stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+OK first course
+OK arrival lights and opens table
+t370 gate=2 slide=0 halted=null job=OUT stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+t380 gate=0 slide=13 halted=null job=OUT stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+t390 gate=0 slide=23 halted=null job=OUT stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+t400 gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+settled402 gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+t410 gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+t420 gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+t430 gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+OK second waits for first
+t440 gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+t450 gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+t460 gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 cooked_salmon plate=1 cooked_salmon ready=true hand=0 air stock=0
+ray=0, 71, 2 SUCCESS
+t470 gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 cooked_salmon plate=0 air ready=false hand=1 cooked_salmon stock=1
+t480 gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 cooked_salmon plate=0 air ready=false hand=1 cooked_salmon stock=1
+t490 gate=0 slide=24 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 cooked_salmon ready=false hand=1 cooked_salmon stock=1
+t500 gate=0 slide=15 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 cooked_salmon ready=false hand=0 air stock=1
+t510 gate=0 slide=3 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 cooked_salmon ready=true hand=0 air stock=1
+t520 gate=4 slide=0 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 cooked_salmon ready=true hand=0 air stock=1
+t530 gate=14 slide=0 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 cooked_salmon ready=true hand=0 air stock=1
+settled534 gate=17 slide=0 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 cooked_salmon ready=true hand=0 air stock=1
+t540 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=1 cooked_salmon ready=true hand=0 air stock=1
+t550 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=1 cooked_salmon ready=true hand=0 air stock=1
+ray=0, 71, 2 SUCCESS
+t560 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=1 cooked_salmon stock=2
+t570 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=1 cooked_salmon stock=2
+t580 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=1 cooked_salmon stock=2
+settled582 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=1 cooked_salmon stock=2
+OK two meals
+use Block{wayfarer:shuttle}[facing=south] CONSUME
+use Block{wayfarer:shuttle}[facing=south] CONSUME
+t590 gate=12 slide=0 halted=null job=OUT stove=0 air hopper=0 air payload=1 iron_pickaxe plate=0 air ready=false hand=0 air stock=1
+t600 gate=1 slide=0 halted=null job=OUT stove=0 air hopper=0 air payload=1 iron_pickaxe plate=0 air ready=false hand=0 air stock=1
+t610 gate=0 slide=7 halted=null job=OUT stove=0 air hopper=0 air payload=1 iron_pickaxe plate=0 air ready=false hand=0 air stock=1
+t620 gate=0 slide=17 halted=null job=OUT stove=0 air hopper=0 air payload=1 iron_pickaxe plate=0 air ready=false hand=0 air stock=1
+t630 gate=0 slide=27 halted=null job=OUT stove=0 air hopper=0 air payload=1 iron_pickaxe plate=0 air ready=false hand=0 air stock=1
+t640 gate=0 slide=21 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=false hand=0 air stock=1
+t650 gate=0 slide=12 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=false hand=0 air stock=1
+t660 gate=0 slide=1 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=true hand=0 air stock=1
+t670 gate=8 slide=0 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=true hand=0 air stock=1
+settled675 gate=16 slide=0 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=true hand=0 air stock=1
+t680 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=true hand=0 air stock=1
+OK tool on plate
+t690 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=true hand=0 air stock=1
+t700 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=true hand=0 air stock=1
+t710 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=true hand=0 air stock=1
+t720 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=true hand=0 air stock=1
+t730 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=true hand=0 air stock=1
+row730 0 0 0 0
+row735 0 0 0 0
+row740 0 0 0 0
+row745 0 0 0 0
+row750 0 0 0 0
+row755 0 0 0 0
+row760 0 0 0 0
+row765 0 0 0 0
+row770 0 0 0 0
+use Block{wayfarer:valance}[facing=south,latched=false,stage=0] CONSUME
+row775 2 0 0 0
+row780 2 0 0 0
+row785 1 0 0 0
+row790 1 2 0 0
+row795 1 2 0 0
+row800 1 1 3 0
+row805 1 1 3 0
+row810 1 1 3 0
+row815 1 1 3 0
+row820 1 1 3 0
+row825 1 1 3 0
+row830 1 1 3 0
+row835 1 1 3 0
+OK desk holds for player
+row840 1 1 3 0
+row845 1 1 2 0
+row850 1 1 2 0
+row855 1 1 1 1
+row860 1 1 1 1
+row865 1 1 1 1
+row870 1 1 1 1
+row875 1 1 1 1
+row880 1 1 1 1
+row885 1 1 1 1
+row890 1 1 1 1
+OK desk opens then light
+use Block{wayfarer:valance}[facing=south,latched=true,stage=1] CONSUME
+row895 2 1 1 1
+row900 2 1 1 1
+row905 0 2 1 1
+row910 0 2 1 1
+row915 0 2 1 1
+row920 0 0 2 1
+row925 0 0 2 1
+row930 0 0 2 1
+row935 0 0 0 0
+row940 0 0 0 0
+row945 0 0 0 0
+row950 0 0 0 0
+row955 0 0 0 0
+row960 0 0 0 0
+OK closed and dim
+row965 0 0 0 0
+row970 2 0 0 0
+row975 2 0 0 0
+row980 1 0 0 0
+row985 1 2 0 0
+row990 1 2 0 0
+row995 1 1 0 0
+row1000 1 1 2 0
+row1005 1 1 2 0
+row1010 1 1 1 1
+row1015 1 1 1 1
+row1020 1 1 1 1
+row1025 1 1 1 1
+row1030 1 1 1 1
+OK redstone on
+row1035 2 1 1 1
+row1040 2 1 1 1
+row1045 2 1 1 1
+row1050 0 2 1 1
+row1055 0 2 1 1
+row1060 0 2 1 1
+row1065 0 0 2 1
+row1070 0 0 2 1
+row1075 0 0 2 1
+row1080 0 0 2 1
+row1085 0 0 0 0
+row1090 0 0 0 0
+OK redstone off
+row1095 0 0 0 0
+row1100 0 0 0 0
+row1105 0 0 0 0
+row1110 0 0 0 0
+row1115 0 0 0 0

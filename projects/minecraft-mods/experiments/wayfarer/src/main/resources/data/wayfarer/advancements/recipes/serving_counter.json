@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "parts": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:copper_ingot",
+              "wayfarer:galley",
+              "wayfarer:roller_blind",
+              "wayfarer:drop_table"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "wayfarer:serving_counter",
+      "wayfarer:valance"
+    ]
+  }
+}

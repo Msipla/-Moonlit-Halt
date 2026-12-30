@@ -29,6 +29,8 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 
 /** A captive linear slide. The housing alone owns the payload, even across a save. */
 final class Shuttle extends BaseEntityBlock {
+    /** An accepted item has left the tray. Optional visual cue, never a second transfer. */
+    interface Landing { void fromShuttle(Direction travel); }
     static final int MAX=6;
     static final DirectionProperty FACE=BlockStateProperties.FACING;
     static final Shuttle TRAY=new Shuttle(false), GATE=new Shuttle(true);
@@ -259,6 +261,7 @@ final class Shuttle extends BaseEntityBlock {
                 if(!(level.getBlockEntity(dest) instanceof Container box))continue;
                 if(!Linkage.deposit(box,load,d.getOpposite())){block(dest);return false;}
                 load=ItemStack.EMPTY;feed=false;block(null);changed();sound(Wayfarer.PAWL,1.52f);
+                if(box instanceof Landing target)target.fromShuttle(d);
                 return true;
             }
             block(null);return false; // open counter: wait for a hand
@@ -296,11 +299,14 @@ final class Shuttle extends BaseEntityBlock {
 
         @Override protected void saveAdditional(CompoundTag n){
             super.saveAdditional(n);
+            writeState(n,false);
+        }
+        private void writeState(CompoundTag n,boolean display){
             n.putInt("Travel",length);n.putInt("Step",step);n.putInt("Motion",motion);n.putLong("Clock",level==null?stamp:level.getGameTime());
             n.putBoolean("Parked",parked);
             n.putBoolean("Power",powered);n.putBoolean("Feed",feed);n.putBoolean("Rest",rest);
             n.putString("Job",job.name());
-            if(!empty())n.put("Cargo",load.save(new CompoundTag()));
+            if(!empty())n.put("Cargo",(display?DisplayStack.of(load):load).save(new CompoundTag()));
             if(before!=null)n.putLong("Before",before.asLong());
             if(after!=null)n.putLong("After",after.asLong());
             if(obstruction!=null)n.putLong("Stop",obstruction.asLong());
@@ -319,7 +325,11 @@ final class Shuttle extends BaseEntityBlock {
         private static BlockPos offset(CompoundTag n,String name){
             return n.contains(name)?BlockPos.of(n.getLong(name)):null;
         }
-        @Override public CompoundTag getUpdateTag(){return saveWithoutMetadata();}
+        @Override public CompoundTag getUpdateTag(){
+            var n=new CompoundTag();
+            writeState(n,true);
+            return n;
+        }
         @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
     }
 

@@ -1,0 +1,6 @@
+{
+  "parent": "wayfarer:block/valance",
+  "textures": {
+    "ind": "minecraft:block/redstone_block"
+  }
+}

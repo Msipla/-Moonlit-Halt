@@ -1,0 +1,130 @@
+package dev.mispla.wayfarer;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+/** Exercise real item/NBT paths with the vanilla horizontal facing property. No game world. */
+final class CarouselTest {
+    private static void require(boolean v,String label){if(!v)throw new AssertionError("carousel: "+label);}
+    private static Carousel.Wheel wheel(Direction side) {
+        var state=Blocks.FURNACE.defaultBlockState().setValue(Interior.FRONT,side);
+        return new Carousel.Wheel(new BlockPos(-6,70,15),state);
+    }
+    private static void checkPanel(Direction face) {
+        var origin=new BlockPos(11,73,-7);
+        var state=Blocks.FURNACE.defaultBlockState().setValue(Interior.FRONT,face);
+        var panel=new OrderPanel.Face(origin,state);
+        var center=Vec3.atCenterOf(origin).relative(face,-.25);
+        var right=switch(face){
+            case NORTH -> Direction.WEST;
+            case EAST -> Direction.NORTH;
+            case SOUTH -> Direction.EAST;
+            case WEST -> Direction.SOUTH;
+            default -> throw new AssertionError("horizontal only");
+        };
+        for(int i=0;i<4;i++){
+            var point=center.relative(right,(i%2==0?-.21875:.21875)).add(0,i<2?.21875:-.21875,0);
+            require(panel.key(new BlockHitResult(point,face,origin,false))==i,"panel aim "+face+" "+i);
+            require(panel.key(new BlockHitResult(point,face.getOpposite(),origin,false))==-1,"back of panel");
+            require(panel.key(new BlockHitResult(point,face,origin.above(),false))==-1,"other block");
+        }
+        require(panel.key(new BlockHitResult(center,face,origin,false))==-1,"panel divider");
+        require(panel.key(new BlockHitResult(center.relative(right,.49).add(0,.27,0),face,origin,false))==-1,"panel edge");
+        require(panel.readyForAssembly()&&panel.links().isEmpty(),"unwired");
+        var n=panel.saveWithoutMetadata();
+        n.putLong("Source",BlockPos.ZERO.relative(face,16).asLong());
+        panel.load(n);
+        require(!panel.readyForAssembly()&&panel.links().equals(java.util.List.of(origin.relative(face,16))),"unloaded source");
+        var relocated=new OrderPanel.Face(origin.above(4),state);
+        relocated.load(panel.getUpdateTag());
+        require(relocated.links().equals(java.util.List.of(origin.above(4).relative(face,16))),"relative link");
+        n.putLong("Source",BlockPos.ZERO.relative(face,16).above().asLong());
+        relocated.load(n);
+        require(relocated.links().isEmpty()&&relocated.getUpdateTag().isEmpty(),"out of range");
+    }
+    static void check(){
+        var sample=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("West-Pit"));
+        sample.setDamageValue(17);
+        // Sending a menu to nearby clients must not also send the contents of a book or box.
+        var vault=wheel(Direction.NORTH);
+        var book=new ItemStack(Items.WRITTEN_BOOK).setHoverName(Component.literal("Log 14"));
+        var pages=new net.minecraft.nbt.ListTag();
+        pages.add(net.minecraft.nbt.StringTag.valueOf("private-page"));
+        book.getOrCreateTag().put("pages",pages);
+        var box=new ItemStack(Items.BLUE_SHULKER_BOX);
+        box.getOrCreateTagElement("BlockEntityTag").putString("CustomName","private-box");
+        vault.setItem(0,book);
+        vault.setItem(1,box);
+        vault.setItem(2,sample.copy());
+        var shown=wheel(Direction.NORTH);
+        shown.load(vault.getUpdateTag());
+        require(!shown.getItem(0).getTag().contains("pages")&&shown.getItem(0).getHoverName().getString().equals("Log 14")
+                &&shown.getItem(1).getTagElement("BlockEntityTag")==null&&shown.getItem(2).getDamageValue()==17,"icon fields");
+        var disk=wheel(Direction.NORTH);
+        disk.load(vault.saveWithoutMetadata());
+        require(ItemStack.isSameItemSameTags(book,disk.getItem(0))&&ItemStack.isSameItemSameTags(box,disk.getItem(1))
+                &&disk.getItem(0).getTag().contains("pages")&&disk.getItem(1).getTagElement("BlockEntityTag")!=null,"full disk payload");
+        int cases=0;
+        for(var face:Direction.Plane.HORIZONTAL){
+            checkPanel(face);
+            var a=wheel(face);
+            var pos=Vec3.atCenterOf(a.getBlockPos());
+            require(a.readyForAssembly()&&a.next()==-1&&a.at(pos)==-1,"empty");
+            for(var side:Direction.values()){
+                boolean accepts=side==face.getOpposite()||side==Direction.UP;
+                require(Linkage.deposit(a,sample,side)==accepts,"feed "+side);
+                if(accepts){
+                    require(!a.readyForAssembly()&&a.stowed(),"loaded interlock");
+                    require(!a.canTakeItemThroughFace(0,sample,side),"locked");
+                    require(ItemStack.isSameItemSameTags(a.removeItem(0,1),sample),"item identity");
+                }
+            }
+            a.setItem(2,new ItemStack(Items.APPLE,62));
+            require(Linkage.deposit(a,new ItemStack(Items.APPLE),Direction.UP)&&a.getItem(2).getCount()==63
+                    &&a.getItem(0).isEmpty(),"top up before occupying another pocket");
+            a.setItem(0,sample.copy());
+            var original=a.saveWithoutMetadata();
+            for(int front=0;front<4;front++){
+                var n=original.copy();
+                n.putInt("Front",front);
+                a.load(n);
+                require(a.next()==(front<2?2:0),"round robin skips empty");
+                for(var side:Direction.Plane.HORIZONTAL){
+                    int physical=a.at(pos.relative(side,.31));
+                    require(physical==((front+side.get2DDataValue()-face.get2DDataValue())&3),"hit mapping");
+                }
+                for(int target=0;target<4;target++){
+                    int diff=target-front;
+                    if(diff<-1)diff+=4;
+                    if(diff>2)diff-=4;
+                    int duration=10+Math.abs(diff)*9;
+                    for(int t=0;t<=duration;t++){
+                        n.putInt("Selection",target);
+                        n.putInt("Ticks",t);
+                        n.putBoolean("Waiting",t==duration);
+                        var b=wheel(face);b.load(n);
+                        require(!b.stowed()&&!b.readyForAssembly(),"pending interlock");
+                        require(!Linkage.deposit(b,new ItemStack(Items.APPLE),Direction.UP),"don't merge in flight");
+                        require(b.waiting()==(t==duration),"exit hold");
+                        if(b.waiting())require(b.blockedAt().equals(b.getBlockPos().relative(face)),"blocked side");
+                        var c=wheel(face);c.load(b.saveWithoutMetadata());
+                        require(ItemStack.isSameItemSameTags(c.getItem(0),sample)&&c.getItem(2).getCount()==63,"reload keeps stock");
+                        require(c.index(0)==b.index(0)&&c.push(0)==b.push(0)&&c.waiting()==b.waiting(),"reload keeps motion");
+                        var stop=c.saveWithoutMetadata();
+                        stop.putBoolean("Stopping",true);
+                        c.load(stop);
+                        require(!c.waiting()&&c.push(40)==0&&c.index(40)==front+diff,"stop at detent without pushing");
+                        cases++;
+                    }
+                }
+            }
+        }
+        System.out.println("Carousel passed: "+cases+" facing, selection, load and cancellation poses");
+    }
+}
