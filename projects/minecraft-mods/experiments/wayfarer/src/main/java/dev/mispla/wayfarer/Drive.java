@@ -464,24 +464,27 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         return null;
     }
 
-    // A blocked physics region can go static with a full-speed sample.
-    // VS retains that velocity through setStatic. Discard it on release,
-    // preserving the exact pose and centre of mass, never moving a rider.
+    // VS freezes the pose but retains the last physics velocity. Reset it
+    // on the parking edge and on waking a save or an externally frozen ship.
+    private static void clearMotion(ServerLevel w,LoadedServerShip ship){
+        if(ship.getVelocity().lengthSquared()<1e-10&&ship.getAngularVelocity().lengthSquared()<1e-10)return;
+        var pose=ship.getTransform();
+        var rest=new org.valkyrienskies.core.impl.game.ShipTeleportDataImpl(
+            pose.getPositionInWorld(),pose.getShipToWorldRotation(),
+            new Vector3d(),new Vector3d(),null,null,null);
+        VSGameUtilsKt.getShipObjectWorld(w).teleportShip(ship,rest);
+    }
+
     private static void release(ServerLevel w,LoadedServerShip ship){
         if(!ship.isStatic())return;
-        if(ship.getVelocity().lengthSquared()>.04||ship.getAngularVelocity().lengthSquared()>.01){
-            var pose=ship.getTransform();
-            var rest=new org.valkyrienskies.core.impl.game.ShipTeleportDataImpl(
-                pose.getPositionInWorld(),pose.getShipToWorldRotation(),
-                new Vector3d(),new Vector3d(),null,null,null);
-            VSGameUtilsKt.getShipObjectWorld(w).teleportShip(ship,rest);
-        }
+        clearMotion(w,ship);
         ship.setStatic(false);
     }
 
     private void hold(LoadedServerShip ship){
-        ship.setStatic(true);
         order=null;
+        ship.setStatic(true);
+        if(level instanceof ServerLevel w)clearMotion(w,ship);
     }
     private void park(LoadedServerShip ship){
         hold(ship);
@@ -874,7 +877,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             return;
         }
         if(!active) {
-            if(!ship.isStatic())ship.setStatic(true);
+            if(!ship.isStatic())hold(ship);
             bridge.tick(this,w,ship,pilot);
             terrace.tick(this,w,ship,pilot);
             patio.tick(this,w,ship,pilot);
@@ -984,7 +987,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             // A long descent from flight to water can take more than 50 ticks.
             boolean blocked = idle >= 50 && Math.abs(ship.getVelocity().y()) < .09;
             if (++idle > 8 && (levelled || blocked || idle > 100)) {
-                ship.setStatic(true); active=false; order=null; return;
+                hold(ship); active=false; return;
             }
         } else idle=0;
         order=new Order(Mth.clamp(power.thrust(gear,mode), -cruiseLimit, cruiseLimit),turn,height,mode,power.takeoff(gear),
