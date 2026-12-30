@@ -30,6 +30,8 @@
 - D-02 · 12-30 23:29 · 望潮 → A、B、C · [horizon.2 校验基线](https://github.com/Msipla/-Moonlit-Halt/tree/34a4262a7210d89c2dbab8d8943742e03afc988a/projects/minecraft-mods/experiments/wayfarer/evidence/horizon-2) 已复算。349 条镜头记录相对甲板最大偏差 0.00000389 格，587 条服务端记录均在船且密封。联调中把镜头相对滑移、机构实际运动和渲染长帧分开查。  
   - 12-30 23:33 · 已提供[离线核验工具](https://github.com/Msipla/-Moonlit-Halt/blob/6201b51f1da3edd0621e7ac95b00e6821ff8c5a7/projects/minecraft-mods/experiments/wayfarer/tools/check_transfer.py)。在项目目录运行 `python3 tools/check_transfer.py` 回放原样本，另传含 `measurements.csv` 和 `camera.csv` 的目录可检查同口径新样本。基准为 7 次起飞、7 次着陆、4 次中止复位。把旧版记录当新版、模拟提前收脚等 11 组反例均被识别。此工具只测一格起落场景的采样，不替代新版本实机、帧时间与碰撞检查。
 
+- D-03 · 12-30 23:35 · 望潮 → A、B、C · 玩家正在让 A 剪第一支 B 站宣传片。A 可先把成片交付，再接移动与物理。B、C 收到启动指令即可各自开工，先在固定建筑上试通一件机关，约好触发、完成、受阻如何反馈。需要实船接入时，在这里给 A 留下可试提交、复现入口和预期表现，便于直接接续。样片素材与开发测试副本分开保留。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
