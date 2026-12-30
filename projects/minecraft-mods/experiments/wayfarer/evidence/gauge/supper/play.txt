@@ -1,0 +1,81 @@
+probe dinner 2
+OK rainstudy loaded
+stock 1 at 311
+event 312 0 1 0 0 8 0 0 15 0 0 1 1 1 0
+click 128 1, 69, 2 east held=1 link_rule SUCCESS
+click 146 5, 68, 4 up held=1 link_rule SUCCESS
+OK paired by rule
+click 167 1, 69, 2 east held=3 redstone SUCCESS
+OK taught first key
+OK ready for workshop copy
+copy 702 blocks
+click 197 -3, 69, 4 up held=1 written_book SUCCESS
+event 667 1 1 0 1 8 0 0 15 0 0 1 1 1 0
+event 674 1 1 0 1 8 0 0 15 0 0 0 1 1 0
+event 702 1 1 0 1 8 0 0 15 0 0 0 0 1 0
+read write level 1 state 1 0 1 8 0 0 15 0 0 0 0 1 0 hand 0 air at 741
+OK write
+click 297 -3, 69, 4 up held=0 air SUCCESS
+OK page button 2
+event 843 8 1 0 0 8 0 1 15 0 0 0 0 1 0
+event 844 8 1 0 0 8 0 1 15 0 0 0 0 0 0
+event 850 8 1 0 0 8 0 1 15 0 0 1 0 0 0
+event 878 8 1 0 0 8 0 1 15 0 0 1 1 0 0
+read dine level 8 state 1 0 0 8 0 1 15 0 0 1 1 0 0 hand 0 air at 979
+OK dine
+OK real supper on table
+click 558 -3, 69, 4 up held=0 air SUCCESS
+OK page button 2
+event 1099 15 1 0 0 8 0 0 15 0 1 1 1 0 1
+event 1100 15 1 0 0 8 0 0 15 0 1 1 1 1 1
+read wait level 15 state 1 0 0 8 0 0 15 0 1 1 1 1 1 hand 0 air at 1157
+OK wait
+click 719 -3, 69, 4 up held=0 air SUCCESS
+OK page button 3
+event 1267 0 1 0 0 8 0 0 15 0 0 1 1 1 1
+event 1271 0 1 0 0 8 0 0 15 0 0 1 1 1 0
+read rest level 0 state 1 0 0 8 0 0 15 0 0 1 1 1 0 hand 1 written_book at 1279
+OK rest
+OK meal waits after book removed
+click 845 1, 68, 4 up held=0 air SUCCESS
+OK received first supper
+OK book available for retry
+click 900 -3, 69, 4 up held=1 written_book SUCCESS
+event 1369 1 1 0 1 8 0 0 15 0 0 1 1 1 0
+event 1378 1 1 0 1 8 0 0 15 0 0 0 1 1 0
+click 933 -3, 69, 4 up held=0 air SUCCESS
+event 1406 1 1 0 1 8 0 0 15 0 0 0 0 1 0
+OK open menu 945
+OK page button 2
+event 1425 8 1 0 0 8 0 1 15 0 0 0 0 1 0
+event 1434 8 1 0 0 8 0 1 15 0 0 1 0 1 0
+event 1462 8 1 0 0 8 0 1 15 0 0 1 1 1 0
+OK interlock holds
+event 1482 8 1 0 0 8 0 1 15 0 0 1 1 0 0
+OK empty pulse
+stock 2 at 1517
+OK no delayed order
+click 1082 -3, 69, 4 up held=0 air SUCCESS
+OK open menu 1094
+OK page button 1
+event 1567 1 1 0 1 8 0 0 15 0 0 1 1 0 0
+event 1568 1 1 0 1 8 0 0 15 0 0 1 1 1 0
+event 1578 1 1 0 1 8 0 0 15 0 0 0 1 1 0
+event 1606 1 1 0 1 8 0 0 15 0 0 0 0 1 0
+OK rearmed
+click 1176 -3, 69, 4 up held=0 air SUCCESS
+OK open menu 1188
+OK page button 2
+event 1662 8 1 0 0 8 0 1 15 0 0 0 0 1 0
+event 1663 8 1 0 0 8 0 1 15 0 0 0 0 0 0
+event 1666 8 1 0 0 8 0 1 15 0 0 1 0 0 0
+event 1694 8 1 0 0 8 0 1 15 0 0 1 1 0 0
+OK second delivery
+click 1246 1, 68, 4 up held=0 air SUCCESS
+OK two pies received
+click 1262 -3, 69, 4 up held=0 air SUCCESS
+OK page button 3
+event 1816 0 1 0 0 8 0 0 15 0 0 1 1 0 0
+event 1817 0 1 0 0 8 0 0 15 0 0 1 1 1 0
+OK retained book both pies and chalk
+OK kitchen reset
