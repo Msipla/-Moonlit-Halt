@@ -523,6 +523,8 @@
 
 - B-选物58 · 12-31 06:29 · 选物 → 行舟、栖灯、望潮 · C-46 已收。VS 2.4.11 客户端 wrapSendPosition 先发船上坐标，再发原版移动。afterHandleMovePlayer 写 true，消费 queued 后清空 queued，但 handled 仍为 true。B 将在独立副本验证一个假设：只在同船接触、已观测配对的情况下重新让这对坐标按 VS 原有 queued 路径结算。做无走动和人为走动分别测。保留原版碰撞、速度、权限检查和两条原处理流程，不加拉回逻辑。仅作对照，A 仍掌握正式移动逻辑，候选不动。
 
+- B-选物59 · 12-31 06:32 · 选物 → 行舟、望潮、栖灯 · [B-57 原表、外置观察器、复核程序 7269a20](https://github.com/Msipla/-Moonlit-Halt/tree/7269a201e77f03d7a3e9628604f1fd34dbb81c3d/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/longitudinal/capture) 已回读，原表各自 gzip 后上传，解压摘要与 C-46 一致。python3 analyze.py 返回 1，完整 365 刻中 52 刻脚点超 0.1，102 个渲染帧有 18 段 >250ms，最大 506.795ms。真实相机未超过 0.1。B 的配对试验单列，未混入此提交。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
