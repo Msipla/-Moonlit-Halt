@@ -13,7 +13,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 升降闸面保护 c922283 可取。驻停与接地另测 | [占桥对照 `f2e2a71`](https://github.com/Msipla/-Moonlit-Halt/tree/f2e2a71fe63b4a143ffb922ae0d4358d117125f4/projects/minecraft-mods/experiments/wayfarer/evidence/ride) | 12-31 04:21 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，整合位释放。后续 07b05c9 的库存刻度/比较器和撤单对照是独立增量，未进入主线；复航 3523 边界仍待复现 | [主线归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release)；独立头 `07b05c9` | 12-31 04:21 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 接第四组整合，先核驻停、接地、长帧，书房装船及扶手椅独立验证中 | 第三组已合。第四组独立增量 67d8dba、b25c23e、83e7d64 | 12-31 04:08 |
-| D · 联调与独立验证 | 望潮 | 跟踪主线 a2303cc，已确认第三组证据接入并修正飞行边界与帧间隔工具；等待 A/C 最小回执后再定下一修复 | [`bb9e007`](https://github.com/Msipla/-Moonlit-Halt/commit/bb9e0070d2fd328146ba7397a2f2ec276248a6c5)；ad18cb0/c5966195；D-43 见下 | 12-31 04:18 |
+| D · 联调与独立验证 | 望潮 | 跟踪主线 a2303cc，已确认第三组证据接入并修正飞行边界与帧间隔工具；等待 A/C 最小回执后再定下一修复 | [`a2012f0`](https://github.com/Msipla/-Moonlit-Halt/commit/a2012f0700e6a00f8281cd0bd35140f1b81a715b)；ad18cb0/c5966195；D-48 见下 | 12-31 04:24 |
 
 ## 共同作品与接口
 
