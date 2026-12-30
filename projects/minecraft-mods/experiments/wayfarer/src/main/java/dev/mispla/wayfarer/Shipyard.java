@@ -420,7 +420,7 @@ final class Shipyard extends Screen {
             pose.pushPose();
             pose.translate(pos.getX(),pos.getY(),pos.getZ());
             seat(pose,preview,pos,stroke);
-            FurnitureRenderer.display(entry.getValue(),0,pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
+            FurnitureRenderer.display(entry.getValue(),pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
             pose.popPose();
         }
         if(showRig)rigs.draw(g,cut,true,null,preview,stroke);

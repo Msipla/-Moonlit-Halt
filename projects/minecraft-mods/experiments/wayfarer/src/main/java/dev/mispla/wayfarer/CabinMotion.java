@@ -7,6 +7,9 @@ final class CabinMotion {
     static float fold(double elapsed,int duration){
         return SlidePlan.ease(Math.min(elapsed,duration-elapsed)/LOCK);
     }
+    static float floor(double openingTime,int duration){
+        return SlidePlan.ease((openingTime-duration+LOCK)/LOCK);
+    }
     static float travel(double elapsed,int duration){
         return SlidePlan.ease((elapsed-LOCK)/(duration-2*LOCK));
     }

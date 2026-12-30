@@ -764,6 +764,22 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             if(Math.abs(height-altitude)<.04)altitude=Double.NaN;
             else vertical=Mth.clamp((altitude-height)*6,-1,1);
         }
+        // VS handles the physical hull. The folded racks sit outside it,
+        // so a vertical order must not press them into a bank that would
+        // subsequently veto surfacing. Keep manual ascent available.
+        // The servo can still be descending after the last requested step.
+        boolean descending=vertical<0 || vertical==0&&height<c.y-.06;
+        if(mode==Mode.DIVE&&descending&&w.getGameTime()%3==0){
+            double look=Approach.depthMargin(ship.getVelocity().y());
+            var depth=new Approach(mode,c.y-look,w.getGameTime());
+            var hit=depth.blocked(this,w,ship,c.y,false);
+            if(hit!=null){
+                stop("下潜净空不足");
+                height=c.y;
+                vertical=turn=0;
+                if(pilot!=null)say(pilot,"下潜制动 · "+hit.object().getString()+" "+hit.contact().toShortString()+" · 可上升或换位");
+            }
+        }
         double desired=height;
         if(mode==Mode.LAND) {
             double ground=ground(w,ship);

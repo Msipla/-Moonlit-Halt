@@ -551,13 +551,15 @@ public final class Cockpit implements ClientModInitializer {
                 patio==8?(railReturning()?"滑舱正沿原路退回  ·  请留在固定甲板":"请留在固定甲板  ·  中止后沿原路退回"):
                 folding()?annex()+"正在变形，请等待锁定":
                 pair && bridge!=4?annex()+"和舷桥已展开  ·  离港前分别收起":
+                patio==7&&terraceReady?"滑舱落锁 · 可展开露台  /  按住 Shift 可固定滑舱":
                 patio==7?"滑舱已锁定  ·  收回前请清空滑道":
                 patio==5?"折翼已锁定  ·  驾驶台按展开的逆序收回":
                 patio==3 && bridge==0?"窗前书桌  ·  合成、制图、储物":
                 patio==1 && bridge==0?"阳台已展开  ·  外排九宫格可合成物品":
                 bridge==4?"舷桥正在伸缩，请等待锁定":bridge>0?"舷桥已展开 "+bridge+" 格  ·  离港前请清空桥面":
                 !pilot?"仅部署者可以驾驶":
-                design==Design.CUSTOM && mode==3 && !running?"切出潜航后可整备主体与操作舷桥":
+                design==Design.CUSTOM && mode==3 && !running?"浮航可自动上浮 · 机组受阻时先上升 3 格":
+                !running&&railReady&&mode!=3?"驻泊可展开 · 站在固定甲板上，落锁后再走入":
                 engines==0?"动力缺失，请补装机组并在基地整备":
                 !running && design!=Design.CUSTOM && fix.track().isEmpty() && fix.unfinished().isEmpty()?
                     (mode==2?"先上升，再缓行":"点缓行出发")+"  ·  离开可走动，制动后停稳":

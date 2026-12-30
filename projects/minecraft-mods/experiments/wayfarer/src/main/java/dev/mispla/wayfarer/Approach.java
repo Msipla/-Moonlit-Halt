@@ -45,6 +45,11 @@ record Approach(Mode target, double goal, long start) {
     boolean settled(double y,double speed){
         return Math.abs(goal-y)<.04 && speed<.095;
     }
+    // Include the next three ticks plus braking distance. No distant
+    // chunk loads, and no claim that the whole column is clear.
+    static double depthMargin(double verticalSpeed){
+        return Mth.clamp(.48-.46*verticalSpeed,.48,2.8);
+    }
     static boolean deep(ServerLevel w,double x,double z,double surface){
         var bed=BlockPos.containing(x,surface-2,z);
         return w.hasChunkAt(bed) && w.getFluidState(bed).is(FluidTags.WATER)

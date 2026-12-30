@@ -120,7 +120,7 @@ final class ShiftDisplay {
                 var root=net.minecraft.core.BlockPos.ZERO;
                 var face=net.minecraft.core.Direction.EAST;
                 var state=Loft.material(kind.code(face));
-                FurnitureRenderer.display(state,0,p,out,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
+                FurnitureRenderer.display(state,p,out,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
                 // Block rendering can switch buffer layers.
                 new RigRenderer(p,out,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,true)
                     .draw(new RigPlan.Mount(root,kind,face),actual,0,0,0,0);

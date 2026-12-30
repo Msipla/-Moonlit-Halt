@@ -43,7 +43,7 @@ final class Slide {
     float floor(double now){
         if(!moving())return open?1:0;
         double t=clock(now);
-        return SlidePlan.ease((open?CabinMotion.LOCK-t:t-plan.duration()+CabinMotion.LOCK)/CabinMotion.LOCK);
+        return CabinMotion.floor(open?plan.duration()-t:t,plan.duration());
     }
     // Latch stroke. Fittings keep their own selected pose.
     float leaf(double now){

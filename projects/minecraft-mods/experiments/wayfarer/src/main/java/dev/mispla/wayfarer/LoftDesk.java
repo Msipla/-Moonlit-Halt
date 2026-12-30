@@ -485,10 +485,16 @@ final class LoftDesk extends Screen {
             var pos=e.getKey();if(pos.getY()>cut)continue;
             pose.pushPose();pose.translate(pos.getX(),pos.getY(),pos.getZ());
             if(rail!=null){
+                float lift=rail.lift(pos);
+                if(lift>0){
+                    pose.pushPose();pose.translate(0,lift-1,0);
+                    FurnitureRenderer.display(Wayfarer.RISER.defaultBlockState(),pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
+                    pose.popPose();
+                }
                 float amount=rail.offset(pos);
                 pose.translate(amount*rail.dx(),0,amount*rail.dz());
             }
-            FurnitureRenderer.display(e.getValue(),rail==null?0:rail.folded(pos),pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
+            FurnitureRenderer.display(e.getValue(),pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
             pose.popPose();
         }
         if(show)rigs.draw(g,cut,rail!=null);

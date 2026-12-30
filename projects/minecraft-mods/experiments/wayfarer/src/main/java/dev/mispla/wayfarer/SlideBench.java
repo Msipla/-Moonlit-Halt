@@ -25,7 +25,7 @@ final class SlideBench {
     private SlidePlan.Survey survey;
     private RigPlan.Fault clash;
     private Hull.Blueprint frame;
-    private float stop,progress,fold;
+    private float stop,progress,lift;
     private long play;
     private int x,y,w,h,left,right,bar;
     private boolean dragging,miss;
@@ -120,7 +120,7 @@ final class SlideBench {
     boolean picking(){return plan==null;}
     Hull.Blueprint view(){
         progress=stop;
-        fold=0;
+        lift=0;
         if(plan!=null){
             double cursor=stop;
             if(play!=0){
@@ -129,11 +129,14 @@ final class SlideBench {
                 if(time>=2.45){play=0;stop=0;}
             }
             progress=CabinMotion.travel(cursor*plan.duration(),plan.duration());
-            fold=CabinMotion.fold(cursor*plan.duration(),plan.duration());
+            lift=CabinMotion.floor(cursor*plan.duration(),plan.duration());
         }
         return frame;
     }
-    float folded(BlockPos cell){return ready()&&plan.contains(cell)?fold:0;}
+    float lift(BlockPos cell){
+        if(lift<=0||!ready()||!plan.vacated(cell)||!rails.contains(cell.below()))return 0;
+        return desk.draft.model.get(cell).isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE,cell)?lift:0;
+    }
     float offset(BlockPos cell){return ready()&&plan.contains(cell)?travel*progress:0;}
     int dx(){return direction.getStepX();}
     int dz(){return direction.getStepZ();}

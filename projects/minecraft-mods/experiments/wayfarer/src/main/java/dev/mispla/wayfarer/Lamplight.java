@@ -208,13 +208,12 @@ final class Lamplight {
             }
             return reflection;
         }
-        private void project(VertexConsumer out,Matrix4f model,LightCast cast,float intensity,float ex,float ez){
+        private void project(VertexConsumer out,Matrix4f model,LightCast cast,float strength,float ex,float ez){
+            if(strength<.004f)return;
             frustum.set(clip.set(RenderSystem.getProjectionMatrix()).mul(RenderSystem.getModelViewMatrix()).mul(model));
             for(var f:cast.faces){
                 var dir=f.normal();
                 if((ex-f.a())*dir.getStepX()+(ey-f.b())*dir.getStepY()+(ez-f.c())*dir.getStepZ()<=0)continue;
-                float strength=intensity;
-                if(strength<.004f)continue;
                 int n=f.n(),stride=n+1;
                 if(!frustum.testAab(f.a(),f.b(),f.c(),f.px(n),f.py(n,n),f.pz(n)))continue;
                 float[] a=polish(f,cast,ex,ez);

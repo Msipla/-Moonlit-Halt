@@ -169,7 +169,7 @@ final class Joinery {
         }
         if(!s.isAir()){
             p.translate(-.5,-.5,-.5);
-            FurnitureRenderer.display(s,0,p,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
+            FurnitureRenderer.display(s,p,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
         }
         p.popPose();
     }
@@ -223,7 +223,7 @@ final class Joinery {
             if(front&&lift>=1)continue;
             p.pushPose();
             p.translate(pos.getX(),pos.getY()+(front?lift*extent*2:0),pos.getZ());
-            FurnitureRenderer.display(e.getValue(),0,p,g.bufferSource(),LightTexture.pack(9,10),OverlayTexture.NO_OVERLAY);
+            FurnitureRenderer.display(e.getValue(),p,g.bufferSource(),LightTexture.pack(9,10),OverlayTexture.NO_OVERLAY);
             p.popPose();
         }
         for(int i=0;i<parts.size();i++)drawPart(g,i);

@@ -70,6 +70,9 @@ final class SlideTest {
             for(double t=0;t<=p.duration();t+=.125){
                 float fold=CabinMotion.fold(t,p.duration());
                 float step=CabinMotion.travel(t,p.duration());
+                float lift=CabinMotion.floor(t,p.duration());
+                require(lift==0||step==1,"raise the floor only after the wall clears");
+                require(Math.abs(lift-motion.floor(p.duration()-t))<.00001,"preview matches returning floor");
                 require(step==0||step==1||fold==1,"translate only after securing");
                 var jack=CabinMotion.jack(40*fold);
                 require(jack.length()>10&&jack.length()<14&&jack.endY()<15,"piston stroke");

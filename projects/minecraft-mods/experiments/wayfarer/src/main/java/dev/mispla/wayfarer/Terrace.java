@@ -135,8 +135,22 @@ final class Terrace {
             if(stock[i]!=0&&stock[i]!=id)return "舷板有改动";
             stock[i]=(byte)id;
         }
-        // At 63 degrees a two-block leaf with one-block thickness sweeps
-        // beyond its final two rows. Include the tip, not the entire third bay.
+        // The inner and outer faces must not tear off a player's attached
+        // ladder, rail or torch. Full cubes and independent furnishings stay.
+        if(full)for(int i=0;i<COUNT;i++){
+            var rel=bay.at(i,open);
+            for(var dir:Direction.values()){
+                var neighbor=rel.relative(dir);
+                if(bay.covers(neighbor))continue;
+                var pos=k.offset(neighbor);
+                if(!w.hasChunkAt(pos))return "舷墙附近未加载";
+                var state=w.getBlockState(pos);
+                if(!state.isAir()&&!(state.getBlock() instanceof Furniture)&&!(state.getBlock() instanceof PromenadeRail)&&!Loft.fixedStep(state)&&
+                    (!state.isCollisionShapeFullBlock(w,pos)||state.getBlock() instanceof net.minecraft.world.level.block.FallingBlock))
+                    return "请移开舷板边的附着物 · "+neighbor.toShortString();
+            }
+        }
+        // A two-block leaf plus thickness sweeps into the third cell.
         for(int x=-2;x<=2;x++)for(int depth=1;depth<=3;depth++){
             var base=k.offset(bay.cell(x,depth,0));
             if(!w.hasChunkAt(base)||w.isOutsideBuildHeight(base.above(5))||

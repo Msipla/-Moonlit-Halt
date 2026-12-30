@@ -105,19 +105,12 @@ final class FurnitureRenderer implements BlockEntityRenderer<Furniture.Pivot> {
         if(state.getBlock() instanceof Furniture f&&(f.kind.moving()||f.kind==BUNK))
             new Draw(state,pose,out,light,overlay).render(f.kind,fold,mode);
     }
-    static void display(BlockState s,float stow,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
-        display(s,stow,pose,buffers,light,overlay,-1);
-    }
-    static void display(BlockState s,float stow,PoseStack pose,MultiBufferSource buffers,int light,int overlay,int mode){
-        if(s.is(Wayfarer.DESK)&&stow>0){
-            RotorRenderer.desk(s,0,pose,buffers,light,overlay);
-            return;
-        }
-        if(!s.is(BUNK.block())||stow==0)
-            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(s,pose,buffers,light,overlay);
-        if(s.getBlock() instanceof Furniture f&&(f.kind.moving()||f.kind==BUNK&&stow>0)){
-            float fold=s.hasProperty(Furniture.FOLDED)&&s.getValue(Furniture.FOLDED)?1:stow;
-            new Draw(s,pose,buffers,light,overlay).render(f.kind,fold,mode);
+    // Draw the saved pose. A moving room does not operate its furniture.
+    static void display(BlockState s,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
+        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(s,pose,buffers,light,overlay);
+        if(s.getBlock() instanceof Furniture f&&f.kind.moving()){
+            float fold=s.hasProperty(Furniture.FOLDED)&&s.getValue(Furniture.FOLDED)?1:0;
+            new Draw(s,pose,buffers,light,overlay).render(f.kind,fold,-1);
         }
     }
 }
