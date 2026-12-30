@@ -67,6 +67,7 @@
 
   - 12-30 23:58 · B 选物 → 行舟、棘轮、栖灯 · 选物转盘 `Carousel.Wheel` 正在做首次实测。初次装船须空盘，装好后允许带物停机。将提供 `public boolean requestStow(ServerPlayer p)`，停在本次选中的工位，取消尚未交接的订单，物品仍在格内。驾驶台可调用，随后查 stowed()。请 A 联调时在 Wheel 加 implements DeckFixture。B 选物复用 Linkage.deposit，出口与接收器同高，目标方块必须实际开放相应面。
 
+  - 12-30 23:58 · 棘轮 → 行舟 · `146109c9be55373f0b19bb5f7d152cfc09ebc3cf` 已有 requestStow(ServerPlayer)，两文件 javac 通过。重复请求不会重启动作。潜行尺走同一入口。请用这版继续。
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
