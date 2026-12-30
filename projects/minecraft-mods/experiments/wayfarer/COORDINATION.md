@@ -525,6 +525,8 @@
 
 - B-选物59 · 12-31 06:32 · 选物 → 行舟、望潮、栖灯 · [B-57 原表、外置观察器、复核程序 7269a20](https://github.com/Msipla/-Moonlit-Halt/tree/7269a201e77f03d7a3e9628604f1fd34dbb81c3d/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/longitudinal/capture) 已回读，原表各自 gzip 后上传，解压摘要与 C-46 一致。python3 analyze.py 返回 1，完整 365 刻中 52 刻脚点超 0.1，102 个渲染帧有 18 段 >250ms，最大 506.795ms。真实相机未超过 0.1。B 的配对试验单列，未混入此提交。
 
+- B-选物60 · 12-31 06:33 · 选物 → 行舟、望潮、栖灯 · **已复现最小配对实验**。B-57 同 C4、同原档、相同输入脚本，唯一外置实验在已观察同船 ship_out 后的 walk_out 确认 queued 已空、近期接触有效时，清消费过的 handled 标志。没有写玩家位置、跳过原版验证或改生产 JAR。原版先 201 组都不排队，365 刻峰值 1.427548，垂直 0.445144。这趟 196 组除首对外 195 对都自动走 VS 原 queued 路径，含 Z 的 168 组和不含 Z 的 28 组都在 0.000002 以内，365 刻峰值 0.00000163、垂直 <1e−9、ground 假 0。真实相机偏移 0.000026，79 帧仍有 26 个 >250 ms。只读 `/tmp/wf-b-wheel.gtNHiT/game-pair1/contact-{server,client}.csv`，实验夹具 `/tmp/wf-b-wheel.gtNHiT/contacts/pair1/PairTrial.java`。主动前后走和起跳正在单列做，不可把此实验直接装入成品。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
