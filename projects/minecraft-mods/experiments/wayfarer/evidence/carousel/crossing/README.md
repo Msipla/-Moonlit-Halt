@@ -26,5 +26,5 @@
 | --- | --- |
 | 第四组原包 0.8.1-lamplight.1 | `6e27c79f62da603b2a865431a6504a46ad439e46336a8bdd86934286f7df1ae0` |
 | 第三组 Wayfarer-Workshop.zip | `c5966195ce7ceb96c569034476456de9c2a7f51b7025d54b6ff4454af0134d34` |
-| 第三组初航脚本源码，独立装载 | `de41055a1fa50b77a77f6d51700259e6d8d81b4a25c1ee6d8d81b4a25c1ee6d8` |
+| 第三组初航脚本源码，独立装载 | `de41055a1fa50b77a77f6d51700259e6d8d81b4a25c1ee6d2a70a53e04b0dcf6` |
 | 关服后 level.dat | `cd6fea117b63e0ff7ab1d899ad3fffe4d66e8461eaaab06e93b4c506b0ab9f2b` |
