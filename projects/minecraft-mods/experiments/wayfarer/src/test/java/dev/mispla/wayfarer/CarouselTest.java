@@ -5,6 +5,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -188,7 +190,29 @@ final class CarouselTest {
         cold.clearContent();
         require(!cold.getUpdateTag().contains("Clips")&&cold.readyForAssembly(),"no hidden sample");
     }
+    private static void enchantedTools(){
+        var tool=new ItemStack(Items.IRON_PICKAXE);
+        tool.enchant(Enchantments.BLOCK_EFFICIENCY,3);
+        tool.enchant(Enchantments.UNBREAKING,2);
+        var extra=new net.minecraft.nbt.CompoundTag();
+        extra.putString("note","not a model property");
+        tool.getEnchantmentTags().getCompound(0).put("extra",extra);
+        var original=tool.copy();
+        var stock=wheel(Direction.SOUTH);
+        stock.setItem(0,tool);
+        var card=wheel(Direction.SOUTH);
+        card.load(stock.getUpdateTag());
+        var icon=card.getItem(0);
+        require(icon.hasFoil()&&EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_EFFICIENCY,icon)==3
+                &&EnchantmentHelper.getItemEnchantmentLevel(Enchantments.UNBREAKING,icon)==2,"tool glint and both levels");
+        require(!icon.getEnchantmentTags().getCompound(0).contains("extra"),"display omits extra enchantment fields");
+        var saved=wheel(Direction.SOUTH);
+        saved.load(stock.saveWithoutMetadata());
+        require(ItemStack.isSameItemSameTags(original,tool)&&ItemStack.isSameItemSameTags(original,saved.getItem(0)),
+                "filter only the display copy");
+    }
     static void check(){
+        enchantedTools();
         var sample=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("West-Pit"));
         sample.setDamageValue(17);
         // Sending a menu to nearby clients must not also send the contents of a book or box.
