@@ -61,6 +61,17 @@ final class CarouselTest {
         relocated.load(n);
         require(relocated.links().isEmpty()&&relocated.getUpdateTag().isEmpty(),"out of range");
     }
+    private static void blockedOutlet(Direction face){
+        var port=BlockPos.ZERO.relative(face);
+        require(PocketHint.outletHint(face,null).equals("no_bin"),"no receiver");
+        require(PocketHint.outletHint(face,wheel(face)).equals("check_bin"),"do not guess free slots");
+        for(var heading:Direction.values())
+            require(PocketHint.trayHint(face,heading,false,true).equals(heading==face?"check_bin":"reverse"),"tray alignment "+heading);
+        require(PocketHint.trayHint(face,face,true,true).equals("resume_tray"),"parked tray");
+        require(PocketHint.trayHint(face,face,false,false).equals("previous"),"tray returning");
+        var bed=new PatternPress.Bed(port,Blocks.FURNACE.defaultBlockState().setValue(PatternPress.FRONT,face));
+        require(PocketHint.outletHint(face,bed).equals("teach"),"untaught bed");
+    }
     private static void pressOrders(Direction face) {
         var wheel=wheel(face);
         var pos=wheel.getBlockPos().relative(face);
@@ -92,8 +103,12 @@ final class CarouselTest {
         require(Linkage.deposit(bed,new ItemStack(Items.EGG),Direction.UP)&&wheel.selectFor(bed)==0,"sugar last");
         require(Linkage.deposit(bed,new ItemStack(Items.SUGAR),Direction.UP)&&wheel.selectFor(bed)==-1,"no empty target");
         data.putBoolean("Parked",true);bed.load(data);
-        require(wheel.selectFor(bed)==-1,"parked press");
+        require(wheel.selectFor(bed)==-1&&PocketHint.outletHint(face,bed).equals("resume_press"),"parked press");
         data.putBoolean("Parked",false);bed.load(data);
+        bed.setItem(9,new ItemStack(Items.BREAD));
+        require(PocketHint.outletHint(face,bed).equals("take"),"await collection");
+        bed.load(data);
+        require(PocketHint.outletHint(face,bed).equals("check_bin"),"avoid guesses about missing stock");
         var order=wheel.saveWithoutMetadata();
         order.putInt("Selection",2);order.putBoolean("ForPress",true);order.putInt("Ticks",6);
         wheel.load(order);
@@ -216,6 +231,7 @@ final class CarouselTest {
         int cases=0;
         for(var face:Direction.Plane.HORIZONTAL){
             checkPanel(face);
+            blockedOutlet(face);
             clips(face);
             pressOrders(face);
             adjustedClock(face);

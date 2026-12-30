@@ -3,6 +3,9 @@ package dev.mispla.wayfarer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.core.Direction;
+import net.minecraft.world.Container;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
@@ -15,6 +18,31 @@ final class PocketHint {
     }
     private static String direction(String a,String b,int distance){
         return distance==0?"":"  "+text(distance>0?a:b,Math.abs(distance));
+    }
+
+    // Diagnose what is visible at the port. A remote chest's contents are not
+    // synced to this client. Never probe or simulate an insertion while drawing.
+    static String outletHint(Direction face,BlockEntity receiver){
+        if(receiver instanceof Shuttle.Unit tray){
+            if(tray.gate())return "no_bin";
+            return trayHint(face,tray.face(),tray.parked,tray.empty()&&tray.stowed());
+        }else if(receiver instanceof PatternPress.Bed bed){
+            if(bed.paused())return "resume_press";
+            if(!bed.taught())return "teach";
+            if(bed.output()>=0)return "take";
+        }else if(!(receiver instanceof Container))return "no_bin";
+        return "check_bin";
+    }
+    static String trayHint(Direction outlet,Direction tray,boolean parked,boolean clear){
+        if(tray!=outlet)return "reverse";
+        if(parked)return "resume_tray";
+        return clear?"check_bin":"previous";
+    }
+    private static void blocked(GuiGraphics g,Minecraft mc,Carousel.Wheel wheel,boolean panel){
+        var dest=wheel.blockedAt();
+        String cause=dest!=null&&ShuttleSpace.local(mc.level,wheel.getBlockPos(),dest)
+                ?outletHint(wheel.outlet(),mc.level.getBlockEntity(dest)):"blocked";
+        label(g,mc,wheel.target(),ALERT,text(panel?"cancel_key":"cancel_wheel",text(cause)));
     }
 
     static void draw(GuiGraphics g,Minecraft mc){
@@ -41,7 +69,7 @@ final class PocketHint {
                 label(g,mc,slot,GOLD,text("source")+direction("right","left",d.getX())+
                         direction("in","out",d.getZ())+direction("up","down",d.getY()));
             }else if(stock.waiting()){
-                label(g,mc,stock.target(),ALERT,text("blocked"));
+                blocked(g,mc,stock,true);
             }else if(stock.clipped(slot)&&stock.available(slot)==0){
                 label(g,mc,slot,GOLD,text("reserve"));
             }
@@ -49,7 +77,7 @@ final class PocketHint {
         }
         if(!(at instanceof Carousel.Wheel wheel))return;
         if(wheel.waiting()){
-            label(g,mc,wheel.target(),ALERT,text("blocked"));
+            blocked(g,mc,wheel,false);
             return;
         }
         if(!wheel.stowed())return;
