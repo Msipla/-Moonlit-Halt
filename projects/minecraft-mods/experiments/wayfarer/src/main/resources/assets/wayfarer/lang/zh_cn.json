@@ -142,5 +142,8 @@
   "tooltip.wayfarer.shutter": "依附着面伸出一格 · 空手开合，可封窗、铺桥",
   "tooltip.wayfarer.stroke": "收回后潜行空手调行程 · 用联动尺连接",
   "tooltip.wayfarer.link_rule": "依次点两座，连点同座拆开 · 潜行点机座全收",
-  "block.wayfarer.slide_stroke": "滑台行程"
+  "block.wayfarer.slide_stroke": "滑台行程",
+  "block.wayfarer.berth_lamp": "泊位对灯",
+  "tooltip.wayfarer.berth_lamp.place": "在船舷与岸边各装一盏，让两扇铜窗相对。",
+  "tooltip.wayfarer.berth_lamp.use": "相距 2 至 10 格。琥珀色表示看见对岸，停稳后灯窗全开，两端都能接红石。"
 }

@@ -80,6 +80,12 @@ final class DeckMotion {
         }
     }
 
+    static boolean moored(ServerLevel w,LoadedServerShip ship){
+        if(!ship.isStatic())return false;
+        var drive=drive(w,ship);
+        return drive!=null&&drive.docked();
+    }
+
     private static Drive drive(ServerLevel w,LoadedServerShip ship){
         var k=keels.get(ship);
         if(k!=null && w.hasChunkAt(k) && w.getBlockEntity(k) instanceof Drive d && !d.isRemoved()

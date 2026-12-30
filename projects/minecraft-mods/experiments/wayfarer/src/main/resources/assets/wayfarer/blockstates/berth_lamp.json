@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "wayfarer:block/berth_lamp",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "wayfarer:block/berth_lamp",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "wayfarer:block/berth_lamp",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "wayfarer:block/berth_lamp",
+      "y": 270
+    }
+  }
+}

@@ -43,7 +43,27 @@ final class RefitTest {
         }
     }
 
+    private static void berthLamps(){
+        for(Direction facing:Direction.Plane.HORIZONTAL){
+            int bx=facing.getStepX(),bz=facing.getStepZ();
+            for(int reach=0;reach<=12;reach++)for(int h=-4;h<=4;h++)for(int side=-5;side<=5;side++){
+                int x=bx*reach-bz*side,z=bz*reach+bx*side;
+                boolean lit=BerthLamp.Lens.sight(x,h*.5,z,bx,bz,facing.getOpposite());
+                require(lit==(reach>=2&&reach*reach+side*side<=100&&Math.abs(h)<=3&&Math.abs(side)<=1),
+                    "mooring range, offset and height");
+                require(!BerthLamp.Lens.sight(x,h*.5,z,bx,bz,facing),"facing away");
+            }
+        }
+        for(int sign:new int[]{-1,1}){
+            double yaw=sign*Math.toRadians(15);
+            require(BerthLamp.Lens.sight(6,0,0,Math.cos(yaw),Math.sin(yaw),Direction.WEST),"angled approach");
+            require(!BerthLamp.Lens.sight(8,0,0,Math.cos(yaw),Math.sin(yaw),Direction.WEST),"out of beam");
+            require(!BerthLamp.Lens.sight(2,0,1,Math.sqrt(.5),Math.sqrt(.5)*sign,Direction.WEST),"crossing");
+        }
+    }
+
     static void check() {
+        berthLamps();
         movingDeck();
         var keel = new BlockPos(1444,64,453);
         require(Wayfarer.Control.current(0,0,1,true),"bound emergency stop");

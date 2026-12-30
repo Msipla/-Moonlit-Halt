@@ -142,5 +142,8 @@
   "tooltip.wayfarer.shutter": "Extends from the clicked face. Tap to open or close.",
   "tooltip.wayfarer.stroke": "Retract, then sneak and tap empty-handed to adjust reach.",
   "tooltip.wayfarer.link_rule": "Tap two bases in order, or one twice to unlink. Sneak-tap to stow.",
-  "block.wayfarer.slide_stroke": "Slide travel"
+  "block.wayfarer.slide_stroke": "Slide travel",
+  "block.wayfarer.berth_lamp": "Berth Lantern",
+  "tooltip.wayfarer.berth_lamp.place": "Face one lantern on the hull toward another on the quay.",
+  "tooltip.wayfarer.berth_lamp.use": "Leave 2–10 blocks. Amber means in sight. At rest both shutters open and power redstone."
 }

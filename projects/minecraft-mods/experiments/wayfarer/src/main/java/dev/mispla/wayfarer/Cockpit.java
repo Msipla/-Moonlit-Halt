@@ -129,6 +129,7 @@ public final class Cockpit implements ClientModInitializer {
     }
 
     public void onInitializeClient() {
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(BerthLamp.TYPE,ctx->new BerthRenderer());
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(Shuttle.TYPE,ctx->new ShuttleRenderer());
         net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin.register(ctx->
             ctx.addModels(RotorRenderer.BODY,RotorRenderer.LEAF,RotorRenderer.SLEEVE,RotorRenderer.ROD));
