@@ -2,11 +2,19 @@ package dev.mispla.wayfarer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.AABB;
 
 final class LinkageTest {
     private static final class Shelf extends SimpleContainer implements WorldlyContainer {
@@ -18,7 +26,34 @@ final class LinkageTest {
         public int getMaxStackSize(){return 1;}
     }
     private static void require(boolean value,String message){if(!value)throw new AssertionError(message);}
+    // Sweep the width and height of a standing player from either staircase to the feed hopper.
+    // The template is read directly, so this also catches a misplaced beam or hanging lantern.
+    private static void gallery(){
+        try(var in=LinkageTest.class.getResourceAsStream("/data/wayfarer/structures/sawmill.nbt")){
+            require(in!=null,"missing sawmill");
+            var mill=NbtIo.readCompressed(in);
+            var palette=mill.getList("palette",Tag.TAG_COMPOUND);
+            var lane=new AABB(2.2,4,1.2,7.8,5.8,1.8);
+            var opposite=lane.move(6,0,0);
+            int floor=0;
+            for(var entry:mill.getList("blocks",Tag.TAG_COMPOUND)){
+                var block=(CompoundTag)entry;
+                var pos=block.getList("pos",Tag.TAG_INT);
+                int x=pos.getInt(0),y=pos.getInt(1),z=pos.getInt(2);
+                if(x<2||x>14||x==8||z!=1||y<3||y>5)continue;
+                var state=NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(),palette.getCompound(block.getInt("state")));
+                var shape=state.getCollisionShape(EmptyBlockGetter.INSTANCE,new BlockPos(x,y,z));
+                if(y==3&&Block.isShapeFullBlock(shape))floor++;
+                for(var box:shape.toAabbs()){
+                    var world=box.move(x,y,z);
+                    require(!lane.intersects(world)&&!opposite.intersects(world),"blocked gallery "+state+" "+world);
+                }
+            }
+            require(floor==12,"missing gallery floor");
+        }catch(java.io.IOException e){throw new AssertionError(e);}
+    }
     static void check(){
+        gallery();
         for(var face:Direction.Plane.HORIZONTAL){
             var tip=BlockPos.ZERO.relative(face,3);
             require(Linkage.relative(face,tip).equals("机座前方 3 格"),"heading "+face);
