@@ -59,6 +59,12 @@ final class WingPlanTest {
         var bay=new WingPlan("0011111"+"0021112"+"0021512"+"0043334"+"0043334"+"0024542"+"0004440",3,2,3,21);
         check(bay.issue()==null,"stern joints");
         motion(bay);
+        var lamps=bay.layout();
+        var emitter=lamps.stream().filter(tile->tile.ink()==5).findFirst().orElseThrow();
+        int dark=net.minecraft.client.renderer.LightTexture.pack(3,8);
+        check(WingRenderer.illumination(bay,lamps,emitter,0,dark)==dark,"unseen panel contributed light");
+        check(WingRenderer.illumination(bay,lamps,emitter,bay.ticks(),dark)
+            ==net.minecraft.client.renderer.LightTexture.pack(14,8),"light lost on lock");
         var root=new BlockPos(1,1,2);
         for(int x:new int[]{-3,3}){
             var fan=new RigPlan.Mount(new BlockPos(x,2,2),RigPlan.Kind.FAN,Direction.SOUTH);

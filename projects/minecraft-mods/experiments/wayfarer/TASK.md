@@ -369,7 +369,7 @@
 
 ## 沉浸感与连续性
 
-**2026-12-30 · 0.6.0-keel.1 实机复测中**　沿用 `Msipla/-Moonlit-Halt` 的 `codex/wayfarer` 分支，目录 `projects/minecraft-mods/experiments/wayfarer/`。讨论基线为 [b5515a5](https://github.com/Msipla/-Moonlit-Halt/commit/b5515a57f1548003fb96c2d74c4e65feb96905ad) 的 [0.6.0-inlay.1《窗前一盏灯》](README.md#inlay-1)，本体源码 [90342b9](https://github.com/Msipla/-Moonlit-Halt/commit/90342b9c480b5cc5ffa52e9bc448ef6ca6b135f6)。按篇首协作约定核对最新进展，从实际状态接续。
+**2026-12-30 · 0.6.0-chime.1 实机复测中**　沿用 `Msipla/-Moonlit-Halt` 的 `codex/wayfarer` 分支，目录 `projects/minecraft-mods/experiments/wayfarer/`。讨论基线为 [b5515a5](https://github.com/Msipla/-Moonlit-Halt/commit/b5515a57f1548003fb96c2d74c4e65feb96905ad) 的 [0.6.0-inlay.1《窗前一盏灯》](README.md#inlay-1)，本体源码 [90342b9](https://github.com/Msipla/-Moonlit-Halt/commit/90342b9c480b5cc5ffa52e9bc448ef6ca6b135f6)。按篇首协作约定核对最新进展，从实际状态接续。
 
 **我站在过道里，盯着吊灯下风铃的一片铜叶。书房向湖面滑出去，铜叶跟着走。房间停稳了，它还轻轻摆了两下。等我走到窗前，桌上还是刚才那张地图。**
 
