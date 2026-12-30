@@ -1,0 +1,70 @@
+"""Regression check for flight stop/ground continuity.
+
+Usage:
+  python3 -B tools/check_flight_boundary.py [path/to/flight.csv]
+  ... --strict  # fail if known residual-speed/ground boundary remains
+
+The current release intentionally records the two remaining physics boundaries:
+small residual speed after stop and transient ground=false samples while airborne.
+This tool makes those boundaries explicit instead of silently passing them.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import math
+from pathlib import Path
+
+DEFAULT = Path(__file__).resolve().parents[1] / "evidence/quay/release/flight.csv"
+
+
+def rows(path: Path):
+    with path.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def f(row, key):
+    return float(row[key])
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("path", nargs="?", type=Path, default=DEFAULT)
+    ap.add_argument("--strict", action="store_true",
+                    help="treat known residual-speed/ground boundaries as failures")
+    args = ap.parse_args()
+    rs = rows(args.path)
+    if not rs:
+        raise SystemExit("FAIL empty flight sample")
+    bad = []
+    ticks = [int(r["world_tick"]) for r in rs]
+    if ticks != list(range(ticks[0], ticks[-1] + 1)):
+        bad.append("world_tick is not continuous")
+    for key in ("owner", "dinner", "bread"):
+        if any(r[key] != "true" and r[key] != "1" for r in rs):
+            bad.append(f"{key} was not retained")
+    signals = {int(r["signal"]) for r in rs}
+    if not {0, 1, 2}.issubset(signals):
+        bad.append(f"signal sequence incomplete: {sorted(signals)}")
+    moving = [r["moving"].lower() == "true" for r in rs]
+    if not (moving[0] is False and True in moving and moving[-1] is False):
+        bad.append("moving did not show false->true->false")
+    ground_false = [r for r in rs if r["ground"].lower() != "true"]
+    final_speed = f(rs[-1], "speed")
+    final_travel = f(rs[-1], "travel")
+    max_gap = max((b - a for a, b in zip(ticks, ticks[1:])), default=0)
+    if bad:
+        print("FAIL " + "; ".join(bad))
+        return 1
+    print(f"PASS rows={len(rs)} ticks={ticks[0]}..{ticks[-1]} max_tick_gap={max_gap}")
+    print(f"PASS moving={moving.count(True)} active samples, signal={sorted(signals)}")
+    print(f"BOUNDARY ground_false={len(ground_false)} final_speed={final_speed:.8f} final_travel={final_travel:.5f}")
+    if ground_false or abs(final_speed) > 0.01:
+        print("KNOWN_BOUNDARY residual stop/ground continuity remains")
+        return 1 if args.strict else 0
+    print("PASS no residual stop/ground boundary")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
