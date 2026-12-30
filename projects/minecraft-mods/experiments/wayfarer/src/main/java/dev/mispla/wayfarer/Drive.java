@@ -39,6 +39,9 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     private Mode mode = Mode.LAND;
     Mode form(){return mode;}
     Shift shift;
+    private Transfer transfer;
+    private int settleChecks;
+    static final double HEAVE=2.4;
     Approach approach;
     private int blockedLift;
     private Design plan = Design.ROVER;
@@ -55,7 +58,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     }
     boolean ownedBy(ServerPlayer player) {return player.getUUID().equals(owner) && !player.isSpectator();}
     boolean docked() {return shift==null && plan==Design.CUSTOM && !active && mode!=Mode.DIVE;}
-    boolean readyForWork() {return docked() && !bridge.out() && !patio.out() && !wings.out() && !slide.out()&&!terrace.out();}
+    private boolean stowed(){return !bridge.out()&&!patio.out()&&!wings.out()&&!slide.out()&&!terrace.out();}
+    boolean readyForWork() {return docked()&&stowed();}
     void refit(Room box,List<BlockPos> mounts) {
         room=box;
         motors=List.copyOf(mounts);
@@ -124,6 +128,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         wings.write(tag,false);
         slide.write(tag);
         if(owner!=null) tag.putUUID("Pilot",owner);
+        if(mode==Mode.LAND&&(settleChecks>0||transfer!=null||approach!=null&&approach.land()))tag.putBoolean("SettleGear",true);
         tag.putString("Form",mode.name());
         writePlan(tag);
     }
@@ -156,6 +161,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         owner = tag.hasUUID("Pilot") ? tag.getUUID("Pilot") : null;
         mode = plan.start;
         for(var m:Mode.values()) if(m.name().equals(tag.getString("Form"))) mode=m;
+        transfer=null;
+        settleChecks=mode==Mode.LAND&&tag.getBoolean("SettleGear")?20:0;
         shift=Shift.read(tag,mode,plan);
         approach=level!=null&&level.isClientSide?Approach.read(tag):null;
         blockedLift=0;
@@ -355,8 +362,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     // also hides the moving frame, so never call it to preview a descent.
     private boolean clear(ServerPlayer p,ServerShip ship,Mode next,boolean apply){
         var w=p.serverLevel();
-        if(!plan.modes.contains(next)||next==mode||!ship.isStatic()||active||bridge.out()||
-            terrace.out()||slide.out()||patio.out()||wings.out()||!ownedBy(p)||!p.isAlive()||aboard(p)!=this)return false;
+        if(!plan.modes.contains(next)||next==mode||!ship.isStatic()||active||!stowed()||
+            !ownedBy(p)||!p.isAlive()||aboard(p)!=this)return false;
         if(power(ship).count()==0){say(p,"动力缺失，请先整备");return false;}
         if(next==Mode.DIVE && !readyToDive(p))return false;
         if((next==Mode.SEA||next==Mode.DIVE)&&!Double.isFinite(water(w,at(ship,0,0)))){
@@ -384,8 +391,19 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         return false;
     }
     private void beginShift(ServerPlayer p,ServerShip ship,Mode next){
+        var action=new Shift(mode,next,level.getGameTime(),false);
+        Transfer stroke=null;
+        if(action.groundFlight()){
+            double y=at(ship,0,0).y;
+            double land=next==Mode.LAND?ground(p.serverLevel(),ship)+Approach.GROUND:y;
+            if(!Double.isFinite(land))return;
+            stroke=next==Mode.AIR?new Transfer(y,y+Transfer.LIFT):new Transfer(Math.min(y,land),y);
+            var leg=new Approach(next,stroke.goal(action),action.start());
+            if(!report(p,leg.blocked(this,p.serverLevel(),ship,y,true)))return;
+        }
         if(!clear(p,ship,next,false))return;
-        shift=new Shift(mode,next,level.getGameTime(),false);
+        transfer=stroke;
+        shift=action;
         if(plan!=Design.CUSTOM)FramePlate.begin(this);
         syncHull();
     }
@@ -410,6 +428,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 if(!Double.isFinite(ground)){say(p,"先降至地面上方 8 格以内");return;}
                 target=ground+Approach.GROUND;
                 if(target>c.y+.3){say(p,"附近有高地，请升高后移至平地");return;}
+                if(mode==Mode.AIR)target=Math.min(c.y,Transfer.approach(ground,mode));
             }else{
                 double sea=water(w,c,Approach.RANGE);
                 if(!Double.isFinite(sea)||Math.abs(sea-c.y)>Approach.RANGE){
@@ -422,16 +441,17 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             }
             if(Math.abs(c.y-target)>.045){
                 if(plan==Design.CUSTOM&&!report(p,rig.check(w,ship,worldPosition,mode,next)))return;
-                startLeg(p,ship,new Approach(next,target,w.getGameTime()));
+                report(p,startLeg(w,ship,new Approach(next,target,w.getGameTime())));
                 return;
             }
         }
         beginShift(p,ship,next);
     }
 
-    private void startLeg(ServerPlayer p,LoadedServerShip ship,Approach leg){
+    private Clearance startLeg(ServerLevel w,LoadedServerShip ship,Approach leg){
         double y=at(ship,0,0).y;
-        if(!report(p,leg.blocked(this,p.serverLevel(),ship,y,true)))return;
+        var hit=leg.blocked(this,w,ship,y,true);
+        if(hit!=null)return hit;
         gear=steer=lift=idle=steeringTicks=liftTicks=blockedLift=0;
         course=Double.NaN;
         trip.warningTime=0;
@@ -439,11 +459,15 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         order=new Order(0,0,y,mode);
         ship.setStatic(false);
         syncHull();
+        return null;
     }
 
-    private void park(LoadedServerShip ship){
-        order=null;
+    private void hold(LoadedServerShip ship){
         ship.setStatic(true);
+        order=null;
+    }
+    private void park(LoadedServerShip ship){
+        hold(ship);
         active=false;
         altitude=Double.NaN;
         approach=null;
@@ -468,7 +492,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             }
             if(leg.land()){
                 double floor=ground(w,ship);
-                if(!Double.isFinite(floor)||flooded(floor,water(w,c))||Math.abs(floor+Approach.GROUND-leg.goal())>.1){
+                if(!Double.isFinite(floor)||flooded(floor,water(w,c))||Math.abs(Transfer.approach(floor,mode)-leg.goal())>.1){
                     park(ship);say(pilot,"落点有变，已悬停");return;
                 }
             }else if(!leg.lift(mode)){
@@ -481,7 +505,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         }
         if(done){
             park(ship);
-            if(!leg.lift(mode))beginShift(pilot,ship,leg.target());
+            if(mode!=leg.target())beginShift(pilot,ship,leg.target());
             return;
         }
         blockedLift=elapsed>20&&speed<.045&&Math.abs(leg.goal()-c.y)>.12?blockedLift+1:0;
@@ -490,10 +514,57 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         order=new Order(0,0,height,mode);
     }
 
-    private void tickShift(ServerLevel w,LoadedServerShip ship,ServerPlayer p){
+    private enum Stroke { MOVING, READY, STOP }
+    private Stroke transferStep(ServerLevel w,LoadedServerShip ship,ServerPlayer p,Vector3d c,long now){
+        float air=shift.flight(shift.position(now));
+        double goal=transfer.goal(shift),target=transfer.command(shift,air);
+        if(now%3==0||shift.finished(now)||order==null&&Math.abs(c.y-target)>.001){
+            var leg=new Approach(shift.to(),goal,now);
+            var hit=leg.blocked(this,w,ship,c.y,false);
+            boolean floorMoved=shift.to()==Mode.LAND&&!shift.returning()&&
+                Math.abs(ground(w,ship)+Approach.GROUND-goal)>.31;
+            if(hit!=null||floorMoved){
+                if(hit!=null)report(p,hit);else say(p,"落点有变，恢复悬停");
+                if(shift.returning())return Stroke.STOP;
+                hold(ship);
+                shift=shift.reverse(now);
+                syncHull();
+                return Stroke.MOVING;
+            }
+        }
+        if(order!=null||Math.abs(target-c.y)>.001){
+            order=new Order(0,0,target,mode);
+            if(ship.isStatic())ship.setStatic(false);
+        }
+        if(transfer.waitForHull(shift,air,c.y,ship.getVelocity().y())){
+            if(!shift.paused()){
+                shift=shift.pause(now);
+                syncHull();
+            }else if(now-shift.start()-shift.held()>80){
+                say(p,"升降受阻，已停止交接");
+                return Stroke.STOP;
+            }
+            return Stroke.MOVING;
+        }
+        if(shift.paused()){
+            shift=shift.resume(now);
+            syncHull();
+        }
+        return shift.finished(now)?Stroke.READY:Stroke.MOVING;
+    }
+
+    private void tickShift(ServerLevel w,LoadedServerShip ship,ServerPlayer p,Vector3d c,Power power){
         long now=w.getGameTime();
         var before=mode;
-        if(p==null || !ship.isStatic() || now<shift.start()){
+        boolean interrupted=p==null || now<shift.start() || ship.isStatic()!=(order==null);
+        if(transfer!=null){
+            var state=interrupted||power.count()==0?Stroke.STOP:transferStep(w,ship,p,c,now);
+            if(state==Stroke.MOVING)return;
+            if(mode==Mode.LAND&&(p==null||power.count()==0))settleChecks=20;
+            interrupted=state==Stroke.STOP;
+            hold(ship);
+        }
+        if(interrupted){
             shift=null;
         }else if(!shift.finished(now)){
             if(shift.returning()||!rig.manual()||(now-shift.start())%4!=0||
@@ -505,13 +576,16 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             mode=shift.to();shift=null;
             trip.warningTime=0;
         }else shift=shift.reverse(now);
-        if(shift==null)FramePlate.release(this,w);
+        if(shift==null){
+            transfer=null;
+            FramePlate.release(this,w);
+        }
         syncHull();
         if(mode==Mode.AIR&&(before==Mode.SEA||before==Mode.DIVE)){
             double surface=water(w,at(ship,0,0));
             double y=at(ship,0,0).y;
             if(Double.isFinite(surface)&&Math.abs(surface+Approach.FLOAT-y)<.15)
-                startLeg(p,ship,new Approach(Mode.AIR,y+Approach.RISE,now));
+                report(p,startLeg(w,ship,new Approach(Mode.AIR,y+Approach.RISE,now)));
         }
     }
     void input(ServerPlayer p,int a) {
@@ -523,6 +597,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             if(a==0){park(ship);say(p,"已驻停  ·  保持"+mode.title);}
             return;
         }
+        if(settleChecks>0){settleChecks=0;setChanged();}
         if(a!=0&&CabinRest.asleep(this)){say(p,"还有人在卧铺休息");return;}
         if(shift!=null){
             if(a==0&&!shift.returning()){
@@ -690,6 +765,24 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         return top;
     }
 
+    // A mid-lift save retains only a request to seat the LAND suspension.
+    // The keel can arrive before its outer chunks. Wait for a stationary ship
+    // and an occupied cabin. Never start a trip or persist a throttle order.
+    private void settle(ServerLevel w,LoadedServerShip ship,ServerPlayer pilot,Vector3d c){
+        settleChecks--;
+        if(shift==null&&!active&&mode==Mode.LAND&&stowed()){
+            double floor=ground(w,ship),y=floor+Approach.GROUND;
+            if(!Double.isFinite(floor)&&settleChecks>0)return;
+            if(c.y>y+.04&&c.y<y+Transfer.LIFT+.1&&!flooded(floor,water(w,c))){
+                var hit=startLeg(w,ship,new Approach(mode,y,w.getGameTime()));
+                if(hit!=null&&hit.kind()==Clearance.Kind.UNLOADED&&settleChecks>0)return;
+                report(pilot,hit);
+            }
+        }
+        settleChecks=0;
+        setChanged();
+    }
+
     void tick(ServerLevel w) {
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,worldPosition);
         if(ship==null)return;
@@ -743,17 +836,20 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 var bow=ship.getTransform().getShipToWorldRotation().transform(new Vector3d(0,0,-1));
                 data.writeByte(RunLog.encode(active?bow.dot(ship.getVelocity()):0));
                 data.writeByte(RunLog.encode(active&&current!=null?current.speed:0));
-                data.writeByte(RunLog.encode(active?ship.getVelocity().y():0));
+                data.writeByte(RunLog.encode(active||transfer!=null&&order!=null?ship.getVelocity().y():0));
                 data.writeByte(power.flags());
                 ServerPlayNetworking.send(p,Wayfarer.STATUS,data);
             }
+        }
+        if(settleChecks>0&&pilot!=null&&ship.isStatic()&&power.count()>0&&w.getGameTime()%4==0){
+            settle(w,ship,pilot,c);
         }
         if(approach!=null){
             guide(w,ship,pilot,c,power);
             return;
         }
         if(shift!=null){
-            tickShift(w,ship,pilot);
+            tickShift(w,ship,pilot,c,power);
             return;
         }
         if(!active) {
@@ -896,7 +992,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         accel.sub(velocity).mul(along>=0 && along<target.speed*target.speed?response*target.pull:3.3);
         // Dampen heave independently of horizontal throttle. Ease into the
         // surface instead of passing below it and springing back up.
-        double climb = Mth.clamp(error * 2.4, -4.5, 4.5);
+        double climb = Mth.clamp(error * HEAVE, -4.5, 4.5);
         accel.y = Mth.clamp((climb - velocity.y()) * 7.2, -7, 7);
         if(accel.lengthSquared()>100)accel.normalize(10);
         accel.y+=space.getAerodynamicUtils().getAtmosphereForDimension(space.getDimension()).getThird();

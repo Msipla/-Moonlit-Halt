@@ -71,6 +71,9 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         if(drive==null)return shift.position(now);
         return shafts.computeIfAbsent(drive,k->new Motion()).clock.sample(shift,now);
     }
+    static RigRenderer.Travel runningGear(Drive drive){
+        return shafts.computeIfAbsent(drive,k->new Motion()).manual;
+    }
     static void diagram(Drive drive,Outrigger unit,Shift.Rig rig){
         var motion=shafts.get(drive);
         if(motion==null)unit.draw(rig,0,0,0);

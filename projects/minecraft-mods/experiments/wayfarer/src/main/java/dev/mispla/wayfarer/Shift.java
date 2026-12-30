@@ -6,26 +6,43 @@ import net.minecraft.util.Mth;
 
 /** The server keeps the last locked form until both latches close. The clock travels
  * with block entity updates, never with the save. Reversing retraces the same pose. */
-record Shift(Mode from,Mode to,long start,boolean returning) {
-    static final int TICKS=52;
+record Shift(Mode from,Mode to,long start,boolean returning,int held) {
+    Shift(Mode from,Mode to,long start,boolean returning){this(from,to,start,returning,-1);}
+    // A stalled suspension sends one frozen phase and one release. In between
+    // there is no speculative animation or stream of clock corrections.
+    boolean paused(){return held>=0;}
+    private int elapsed(long now){return paused()?held:(int)Math.max(0L,Math.min(ticks(),now-start));}
+    Shift pause(long now){return new Shift(from,to,start,returning,elapsed(now));}
+    Shift resume(long now){return new Shift(from,to,now-held,returning);}
+    // A separate stroke for ground/air gives the lift gear its normal deployment
+    // time, then the suspension time to unload. Both directions share one cam.
+    boolean groundFlight(){return from==Mode.LAND&&to==Mode.AIR || from==Mode.AIR&&to==Mode.LAND;}
+    int ticks(){return groundFlight()?88:52;}
+    float flight(float p){return to==Mode.AIR?p:from==Mode.AIR?1-p:0;}
+    float rotor(float p){
+        float air=flight(p);
+        return groundFlight()?Mth.clamp(air/.56f,0,1):air;
+    }
     float position(double now){
-        float p=Mth.clamp((float)((now-start)/TICKS),0,1);
+        float p=Mth.clamp((float)((paused()?held:now-start)/ticks()),0,1);
         return returning?1-p:p;
     }
-    boolean finished(long now){return now-start>=TICKS || now<start;}
+    boolean finished(long now){return !paused()&&(now-start>=ticks() || now<start);}
     Shift reverse(long now){
         if(returning)return this;
-        return new Shift(from,to,now-TICKS+Math.max(0L,Math.min(TICKS,now-start)),true);
+        return new Shift(from,to,now-ticks()+elapsed(now),true);
     }
     void write(CompoundTag t){
         t.putString("Shifting",to.name());
         t.putLong("Latch",start);
         t.putBoolean("Returning",returning);
+        if(paused())t.putInt("HeldPhase",held);
     }
     static Shift read(CompoundTag t,Mode locked,Design design){
         if(!t.contains("Latch",4))return null;
         for(var m:Mode.values())if(m!=locked && design.modes.contains(m) && m.name().equals(t.getString("Shifting")))
-            return new Shift(locked,m,t.getLong("Latch"),t.getBoolean("Returning"));
+            return new Shift(locked,m,t.getLong("Latch"),t.getBoolean("Returning"),
+                t.contains("HeldPhase",3)?t.getInt("HeldPhase"):-1);
         return null;
     }
     static float ease(float v,float a,float b){
@@ -39,7 +56,7 @@ record Shift(Mode from,Mode to,long start,boolean returning) {
     }
     // Per-tick displacement controls the servo, even when the stroke runs backwards.
     float load(float fraction,boolean sub){
-        float h=.5f/TICKS;
+        float h=.5f/ticks();
         if(sub)return Math.min(1,24*(ease(fraction+h,.15f,.90f)-ease(fraction-h,.15f,.90f)));
         var a=Rig.sample(this,fraction-h);
         var b=Rig.sample(this,fraction+h);
@@ -66,6 +83,10 @@ record Shift(Mode from,Mode to,long start,boolean returning) {
         }
         static Rig sample(Shift change,float p){
             var a=locked(change.from);var b=locked(change.to);
+            if(change.groundFlight()){
+                float rotor=change.rotor(p);
+                p=change.to==Mode.AIR?rotor:1-rotor;
+            }
             if(p<=0)return a;
             if(p>=1)return b;
             // Clear the hull before slewing. The rear gimbal always turns via the

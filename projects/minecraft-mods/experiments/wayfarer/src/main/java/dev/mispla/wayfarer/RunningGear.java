@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 import static net.minecraft.world.level.block.Blocks.*;
 import static dev.mispla.wayfarer.Track.*;
 import org.joml.Vector3d;
+import org.valkyrienskies.core.api.ships.ClientShip;
 import org.valkyrienskies.core.api.ships.Ship;
 
 /** Visual suspension only. Contact never changes the hull, collision boxes or navigation. */
@@ -20,17 +21,24 @@ final class RunningGear {
     private double last=Double.NaN;
 
     static float strut(float[] travel,int i,Level level,Ship ship,BlockPos keel,double x,double z,float dt){
-        var center=ship.getShipToWorld().transformPosition(new Vector3d(keel.getX()+.5+x,keel.getY()+.5,keel.getZ()+.5+z));
+        float gap=gap(level,ship,keel,x,z);
+        float target=Float.isFinite(gap)?Mth.clamp(gap,-.31f,.87f):0;
+        return travel[i]=Mth.lerp(1-(float)Math.exp(-dt*1.25),travel[i],target);
+    }
+
+    // Sample in the same interpolated frame as the cabin, not the most recent
+    // simulation packet. Zero is the nominal extension on a level road.
+    static float gap(Level level,Ship ship,BlockPos keel,double x,double z){
+        var frame=ship instanceof ClientShip client?client.getRenderTransform():ship.getTransform();
+        var center=frame.getShipToWorld().transformPosition(new Vector3d(keel.getX()+.5+x,keel.getY()+.5,keel.getZ()+.5+z));
         var pos=BlockPos.containing(center.x,center.y-.4,center.z).mutable();
-        float target=0;
         if(level.hasChunkAt(pos))for(int step=0;step<4;step++,pos.move(0,-1,0)){
             var shape=level.getBlockState(pos).getCollisionShape(level,pos);
             if(shape.isEmpty())continue;
             double top=pos.getY()+shape.max(net.minecraft.core.Direction.Axis.Y);
-            target=Mth.clamp((float)(center.y-top)-1.64f,-.31f,.87f);
-            break;
+            return (float)(center.y-top-Approach.GROUND);
         }
-        return travel[i]=Mth.lerp(1-(float)Math.exp(-dt*1.25),travel[i],target);
+        return Float.POSITIVE_INFINITY;
     }
     void render(Drive d,Ship ship,double now,double velocity,float progress,Shift.Rig rig,
                 float spin,float roll,PoseStack p,MultiBufferSource out,int light,int overlay,boolean detail){

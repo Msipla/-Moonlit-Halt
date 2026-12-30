@@ -17,7 +17,9 @@ final class Machinery extends AbstractTickableSoundInstance {
     private static final Channel driveSound=new Channel(), contactSound=new Channel();
     private static BlockPos vessel;
     private final boolean contact;
-    private static boolean engaged,hover;
+    private static boolean engaged;
+    private static float hover;
+    private static Hull.Mode contactForm;
     private static int shiftStage;
     private static long lastLatch=Long.MIN_VALUE;
 
@@ -115,7 +117,7 @@ final class Machinery extends AbstractTickableSoundInstance {
         }
         void follow(Minecraft mc,boolean audible,boolean contact){
             if(!audible){clear();return;}
-            if(!Cockpit.running && !(contact&&hover)){retry=0;return;} // tick() lets the tail decay.
+            if(!Cockpit.running && !(contact&&hover>0)){retry=0;return;} // tick() lets the tail decay.
             var sounds=mc.getSoundManager();
             if(loop!=null&&!loop.isStopped()&&sounds.isActive(loop)){retry=0;return;}
             if(retry>0){retry--;return;}
@@ -126,7 +128,7 @@ final class Machinery extends AbstractTickableSoundInstance {
         }
     }
     private Machinery(boolean contact){
-        super(!contact?Wayfarer.ENGINE:switch(Hull.Mode.values()[Cockpit.mode]){
+        super(!contact?Wayfarer.ENGINE:switch(contactForm){
             case LAND -> Wayfarer.ROLL;
             case SEA -> Wayfarer.WASH;
             case AIR -> Wayfarer.DOWNWASH;
@@ -141,7 +143,7 @@ final class Machinery extends AbstractTickableSoundInstance {
     public void tick(){
         if(Cockpit.ticks<=0){stop();return;}
         var log=Cockpit.log;
-        var form=Hull.Mode.values()[Cockpit.mode];
+        var form=contact?contactForm:Hull.Mode.values()[Cockpit.mode];
         float air=form==Hull.Mode.DIVE?.68f:Cockpit.sealed?.84f:1;
         float flow=log.flow(),work=log.effort();
         float gain,frequency;
@@ -170,7 +172,8 @@ final class Machinery extends AbstractTickableSoundInstance {
                 frequency*=.78f;
             }
         }
-        float target=Cockpit.running?Math.max(.002f,gain*air):contact&&hover?.033f:0;
+        float target=Cockpit.running?Math.max(.002f,gain*air):contact?hover*(.033f+.055f*Math.min(1,Math.abs(log.lift()))):0;
+        if(contact&&hover>0&&!Cockpit.running)frequency*=.69f+.31f*hover;
         volume=Mth.lerp(contact?.17f:.24f,volume,target);
         pitch=Mth.lerp(.23f,pitch,frequency);
         if(target==0&&volume<.004f)stop();
@@ -179,7 +182,7 @@ final class Machinery extends AbstractTickableSoundInstance {
         driveSound.clear();
         CabinBell.reset();
         contactSound.clear();
-        lastLatch=Long.MIN_VALUE;shiftStage=0;engaged=hover=false;lastMode=-1;vessel=null;
+        lastLatch=Long.MIN_VALUE;shiftStage=0;engaged=false;hover=0;lastMode=-1;vessel=null;
     }
     static void update(Minecraft mc){
         if(mc.level==null||mc.player==null){disconnect();Wash.clear();return;}
@@ -210,12 +213,18 @@ final class Machinery extends AbstractTickableSoundInstance {
             }
             boolean audible = mc.options.getSoundSourceVolume(SoundSource.MASTER) > 0
                 && mc.options.getSoundSourceVolume(SoundSource.BLOCKS) > 0;
-            // The rig can lock one tick before the cabin status arrives.
-            // Wait for both before picking a loop for a stationary aircraft.
-            hover=drive!=null && shift==null && drive.form()==Hull.Mode.AIR
-                && Cockpit.mode==Hull.Mode.AIR.ordinal()
-                &&(drive.plan()==Design.CUSTOM||drive.plan()==Design.ROVER);
-            if(lastMode!=Cockpit.mode)contactSound.clear();
+            // Match the sound to the loaded shaft. Keep a single loop across
+            // the mode packet, including a reversal just before touchdown.
+            var form=Hull.Mode.values()[Cockpit.mode];
+            hover=0;
+            if(shift!=null&&shift.groundFlight()){
+                form=Hull.Mode.AIR;
+                hover=RigMotion.sample(drive.form(),shift,shift.position(mc.level.getGameTime())).clutch();
+            }else if(drive!=null&&shift==null&&!Cockpit.running){
+                form=drive.form();
+                if(form==Hull.Mode.AIR&&(drive.plan()==Design.CUSTOM||drive.plan()==Design.ROVER))hover=1;
+            }
+            if(contactForm!=form){contactSound.clear();contactForm=form;}
             driveSound.follow(mc,audible,false);
             contactSound.follow(mc,audible,true);
             if(audible&&Cockpit.log.strike()&&engaged&&Cockpit.mode!=Hull.Mode.DIVE.ordinal())

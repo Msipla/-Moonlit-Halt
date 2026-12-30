@@ -7,11 +7,40 @@ final class ShiftTest {
     private static void require(boolean ok,String item){
         if(!ok)throw new AssertionError(item);
     }
+    private static void transfer(Shift s){
+        var stroke=new Transfer(65.5,66.5);
+        boolean up=s.to()==Mode.AIR;
+        require(stroke.goal(s)==(up?66.5:65.5),"transfer goal");
+        for(int i=0;i<=s.ticks();i++){
+            long now=s.start()+i;
+            var reverse=s.reverse(now);
+            var hold=s.pause(now);
+            var frozen=new CompoundTag();hold.write(frozen);
+            require(hold.equals(Shift.read(frozen,s.from(),Design.CUSTOM)),"frozen phase packet");
+            require(hold.position(now+27)==s.position(now)&&!hold.finished(now+27),"freeze while load shifts");
+            require(hold.resume(now+27).position(now+27)==s.position(now),"resume without jump");
+            require(hold.reverse(now+27).position(now+27)==reverse.position(now),"brake during hold");
+            float p=s.position(now),air=s.flight(p);
+            var rig=RigMotion.sample(s.from(),s,p);
+            if(rig.stowed()>0)require(rig.clutch()>.999f,"no fold before thrust");
+            if(air<.51)require(stroke.position(air)==stroke.ground(),"no lift before wind-up");
+            require(stroke.goal(s)!=stroke.goal(reverse),"brake selects source latch");
+            for(var motion:new Shift[]{s,reverse}){
+                double target=stroke.command(motion,air);
+                require(target>=stroke.ground()&&target<=stroke.hover(),"within cleared shaft");
+                require(!stroke.waitForHull(motion,air,stroke.goal(motion),0),"release latch at rest");
+                if(stroke.rising(motion)&&air>=.66)require(stroke.waitForHull(motion,air,65.5,0),"slow lift");
+                if(!stroke.rising(motion)&&air<=.54)require(stroke.waitForHull(motion,air,66.5,0),"slow descent");
+            }
+        }
+    }
     static void check(){
         int paths=0,frames=0;
         for(Mode a:Mode.values())for(Mode b:Mode.values()){
             if(a==b)continue;
             var m=new Shift(a,b,1200000000L,false);
+            if(m.groundFlight())transfer(m);
+            else require(m.ticks()==52,"retain other strokes");
             var tag=new CompoundTag();m.write(tag);
             require(m.equals(Shift.read(tag,a,Design.CUSTOM)),"clock roundtrip");
             require(Shift.read(tag,b,Design.CUSTOM)==null,"no second latch");
@@ -22,8 +51,8 @@ final class ShiftTest {
             require(end.equals(last),"lock "+b);
             require(m.load(0,false)==0&&m.load(1,false)==0,"quiet end stops");
             var prev=first;
-            for(int i=1;i<=Shift.TICKS*4;i++){
-                float fraction=i/(4f*Shift.TICKS);
+            for(int i=1;i<=m.ticks()*4;i++){
+                float fraction=i/(4f*m.ticks());
                 var arm=Shift.Rig.sample(m,fraction);
                 require(m.load(fraction,false)>=0 && m.load(fraction,false)<=1,"servo load");
                 require(Math.abs(Math.hypot(arm.reach(),arm.rise())-arm.length())<.0001,"rigid spar");
@@ -35,7 +64,7 @@ final class ShiftTest {
                 require(arm.yaw()<.01f || arm.pitch()<.01f || arm.length()>2.4f,"clearance");
                 prev=arm;
             }
-            for(int i=0;i<=Shift.TICKS;i++){
+            for(int i=0;i<=m.ticks();i++){
                 long now=m.start()+i;
                 Shift back=m.reverse(now);
                 require(back.equals(back.reverse(now+1)),"repeat brake");
@@ -62,7 +91,7 @@ final class ShiftTest {
             float before=clock.sample(m,time);
             time+=2.4;
             float slow=clock.sample(m,time);
-            require(slow>=before && (slow-before)*Shift.TICKS<1,"single frame hitch");
+            require(slow>=before && (slow-before)*m.ticks()<1,"single frame hitch");
             require(slow==clock.sample(m,time-.25),"clock correction");
             for(int i=0;i<24;i++)clock.sample(m,time+=.25);
             require(Math.abs(clock.sample(m,time)-m.position(time))<.0001f,"lag repaid");

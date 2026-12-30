@@ -111,11 +111,12 @@ record CoastalGear(PoseStack p,RigMesh mesh,int light,boolean detail){
         p.popPose();
     }
 
-    void stride(RigMotion r,int side,double distance,float drop,float walking){
+    void stride(RigMotion r,int side,double distance,Stride.Pad[] feet,float walking){
         box(INK,.65f,.13f,0,.35f,.34f,1.64f);
         box(JADE,.87f,.13f,0,.12f,.20f,.61f);
         for(int s=-1;s<=1;s+=2){
-            var q=Stride.pose(r.stowed(),side,s,distance,walking,drop);
+            var pad=feet==null?null:feet[s<0?0:1];
+            var q=Stride.pose(r.stowed(),side,s,distance,walking,pad==null?0:pad.drop,pad==null?0:pad.inset);
             float z=.68f*s;
             link(Stride.HIP,Stride.HEIGHT,z,q.kneeX(),q.kneeY(),q.kneeZ(),.235f);
             link(q.kneeX(),q.kneeY(),q.kneeZ(),q.x(),q.y(),q.z(),.197f);

@@ -8,7 +8,7 @@ final class ShiftClock {
 
     float sample(Shift motion,double now){
         double dt=now-previous;
-        double target=motion.position(now)*Shift.TICKS;
+        double target=motion.position(now)*motion.ticks();
         boolean reversing=last!=null&&!last.returning()&&motion.returning()
             &&last.from()==motion.from()&&last.to()==motion.to();
         if((!motion.equals(last)&&!reversing)||Math.abs(dt)>=5||Math.abs(target-tick)>5){
@@ -25,10 +25,10 @@ final class ShiftClock {
             tick+=dir*Math.max(0,Math.min(gap,step));
             interval+=.24*(dt-interval);
         }else if(dt<0&&motion.equals(last)){
-            return (float)(tick/Shift.TICKS);
+            return (float)(tick/motion.ticks());
         }
         previous=now;
         last=motion;
-        return (float)(tick/Shift.TICKS);
+        return (float)(tick/motion.ticks());
     }
 }

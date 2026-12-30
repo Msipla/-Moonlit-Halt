@@ -69,7 +69,18 @@ final class ShiftDisplay {
         var mode=change!=null?change.to():drive!=null?drive.form():Mode.values()[Cockpit.mode];
         var rig=change==null?Shift.Rig.locked(mode):Shift.Rig.sample(change,t);
         String phase=change==null?"已锁定":stage(change,t,sub);
-        if(change!=null&&drive!=null&&drive.rig.manual()&&!change.returning()&&t>.11&&t<.89){
+        if(change!=null&&change.groundFlight()&&!change.returning()){
+            boolean up=change.to()==Mode.AIR;
+            float air=change.flight(t);
+            boolean feet=drive!=null&&drive.rig.has(RigPlan.Kind.WALK);
+            boolean duct=drive!=null&&drive.rig.has(RigPlan.Kind.DUCT);
+            if(air<.07f)phase=up?"解锁":"着地锁定";
+            else if(air<.44f)phase=duct?(up?"展开涵道":"收起涵道"):(up?"展开升力桨":"收起升力桨");
+            else if(air<.55f)phase=up?"接合升力":"卸载升力";
+            else if(air<.69f)phase=up?"托起船体":"缓冲承重";
+            else if(air<.95f)phase=feet?(up?"并足收膝":"伸足迎地"):(up?"离地爬升":"缓降着陆");
+            else phase=up?"悬停锁定":"解除悬停";
+        }else if(change!=null&&drive!=null&&drive.rig.manual()&&!change.returning()&&t>.11&&t<.89){
             boolean lifting=change.to()==Mode.AIR;
             if((lifting||change.from()==Mode.AIR)&&drive.rig.has(RigPlan.Kind.DUCT))
                 phase=lifting?(t<.35?"推出风箱":t<.66?"涵道转平":"开启百叶"):(t<.39?"合拢百叶":"收回风箱");
@@ -118,6 +129,9 @@ final class ShiftDisplay {
             var shown=new java.util.LinkedHashMap<RigPlan.Kind,RigPlan.Mount>();
             for(var m:drive.rig.mounts())shown.putIfAbsent(m.kind(),m);
             var actual=RigMotion.sample(mode,change,t);
+            var gear=RotorRenderer.runningGear(drive);
+            var diagram=new RigRenderer(p,out,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,true);
+            diagram.walking=0;
             int i=0;
             for(var kind:shown.keySet()){
                 p.pushPose();
@@ -132,8 +146,8 @@ final class ShiftDisplay {
                 var state=Loft.material(kind.code(face));
                 FurnitureRenderer.display(state,p,out,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
                 // Block rendering can switch buffer layers.
-                new RigRenderer(p,out,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,true)
-                    .draw(new RigPlan.Mount(root,kind,face),actual,0,0,0,0);
+                if(kind==RigPlan.Kind.WALK)diagram.feet=gear.pads(drive.rig.mounts().indexOf(shown.get(kind)));
+                diagram.draw(new RigPlan.Mount(root,kind,face),actual,gear.angle(),0,gear.angle(),0);
                 p.popPose();
             }
         }else{

@@ -279,7 +279,11 @@ public final class Cockpit implements ClientModInitializer {
                 else if(!mc.isPaused())obstruction.tick(mc.screen instanceof Panel);
             }
             if (!mc.isPaused()){
-                if(ticks>0)log.tick(Hull.Mode.values()[mode],running,speed,along,request,rudder,heave);
+                if(ticks>0){
+                    // A vertical handover moves the cabin without enabling the throttle.
+                    if(!running&&heave!=0)log.tick(Hull.Mode.AIR,true,Math.abs(heave),0,0,0,heave);
+                    else log.tick(Hull.Mode.values()[mode],running,speed,along,request,rudder,heave);
+                }
                 Instruments.update();
             }
             Machinery.update(mc);
@@ -542,15 +546,18 @@ public final class Cockpit implements ClientModInitializer {
             for(var b:vertical)b.active=free&&!model&&pilot&&!deckOut()&&(mode==2||mode==3);
             Brass.base(g,x,y,308,226);
             label(g,design==Design.CUSTOM?"基地驾驶台":design.title+"驾驶台",29,10,IVORY);
-            right(g,font,(running?mode==0?"行驶中":mode==2?"飞行中":"航行中":"驻停")+"    "+(sealed?"舱室密封":"舱室通风"),x+297,y+10,
+            boolean lifting=shift!=null&&shift.groundFlight();
+            String state=shift!=null?(shift.returning()?"复位中":"变形中"):running?mode==0?"行驶中":mode==2?"飞行中":"航行中":"驻停";
+            right(g,font,state+"    "+(sealed?"舱室密封":"舱室通风"),x+297,y+10,
                 mode==3&&!sealed?ALERT:running?FOAM:GOLD);
             g.fill(x+10,y+24,x+298,y+64,INK);
             g.fill(x+77,y+30,x+78,y+58,EDGE);
             g.fill(x+229,y+30,x+230,y+58,EDGE);
-            label(g,mode==0?"车速  m/s":"航速  m/s",16,30,MUTED);
-            label(g,String.format(Locale.ROOT,"%.2f",speed),16,44,FOAM);
+            label(g,lifting?"升降  m/s":mode==0?"车速  m/s":"航速  m/s",16,30,MUTED);
+            label(g,lifting?String.format(Locale.ROOT,"%+.1f",heave):String.format(Locale.ROOT,"%.2f",speed),16,44,FOAM);
+            float ratio=lifting?Math.abs(heave)/1.2f:speed/Hull.Mode.values()[mode].speed;
             for(int i=0;i<10;i++)g.fill(x+16+i*5,y+56,x+20+i*5,y+58,
-                speed>i*Hull.Mode.values()[mode].speed*.1f?FOAM:EDGE);
+                ratio>i*.1f?FOAM:EDGE);
             tape(g,font,x+153,y+32,68,dt);
             String compass=degrees(heading)+(Float.isFinite(course)?"  →  "+degrees(course):"");
             label(g,compass,153-font.width(compass)/2,51,IVORY);

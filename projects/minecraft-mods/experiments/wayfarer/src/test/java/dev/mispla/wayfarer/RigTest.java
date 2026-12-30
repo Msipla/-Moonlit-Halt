@@ -42,13 +42,25 @@ final class RigTest {
         AUTO.write(tag);
         check(!tag.contains("RigSockets"),"last socket removed");
         for(int i=FIRST;i<=Loft.LAST_SOCKET;i++)check(Loft.slot(i)>=Loft.RIG&&Loft.slot(i)<Loft.SLOTS,"invoice "+i);
-        for(int i=0;i<=100;i++)for(int j=0;j<60;j++)for(int s:new int[]{-1,1})for(float d:new float[]{-.31f,.34f}){
-            var q=Stride.pose(i*.01f,1,s,j*Stride.PERIOD/60,1,d);
+        for(int i=0;i<=100;i++)for(int j=0;j<60;j++)for(int s:new int[]{-1,1})for(float d:new float[]{-.31f,.34f})
+            for(float tuck:new float[]{0,Stride.INSET}){
+            var q=Stride.pose(i*.01f,1,s,j*Stride.PERIOD/60,1,d,tuck);
             double l=Math.hypot(Math.hypot(q.kneeX()-Stride.HIP,q.kneeY()-Stride.HEIGHT),q.kneeZ()-.68*s);
             double r=Math.hypot(Math.hypot(q.kneeX()-q.x(),q.kneeY()-q.y()),q.kneeZ()-q.z());
             check(Math.abs(l-Stride.LINK)<1e-5&&Math.abs(r-Stride.LINK)<1e-5,"knee linkage");
             check(q.kneeY()<1.34&&q.kneeX()<3.25&&Math.abs(q.z())<1.23,"stride clearance");
         }
+        var foot=new Stride.Pad();
+        foot.plant(Float.POSITIVE_INFINITY,-.14f,40);
+        check(foot.inset>.55f&&Math.abs(foot.drop+.14f)<1e-5,"dock edge");
+        for(int i=0;i<50;i++){
+            float height=1.5f+.01f*i;
+            foot.plant(Float.POSITIVE_INFINITY,height-1.64f,40);
+            var q=Stride.pose(0,1,1,0,0,foot.drop,foot.inset);
+            check(q.x()+.26f<1.5f&&Math.abs(height+q.y()-.18f-Math.max(0,height-1.98f))<1e-5,"planted pad");
+        }
+        foot.plant(.1f,.1f,40);
+        check(foot.inset<.001&&Math.abs(foot.drop-.1f)<1e-5,"full stance");
         check(Drive.foilRise(1)==0&&Drive.foilRise(4)>0&&Drive.foilRise(6)==.38,"foil height");
         var root=new BlockPos(4,0,-1);
         var invalid=new Mount(root,Kind.ARM,Direction.NORTH);
@@ -82,7 +94,7 @@ final class RigTest {
             var motion=new Shift(from,to,0,false);
             check(RigMotion.sample(from,motion,0).equals(RigMotion.sample(from,null,1)),"start "+from);
             check(RigMotion.sample(from,motion,1).equals(RigMotion.sample(to,null,0)),"end "+to);
-            for(int j=0;j<=Shift.TICKS;j++){
+            for(int j=0;j<=motion.ticks();j++){
                 var r=RigMotion.sample(from,motion,motion.position(j));
                 check(r.sword()*r.plane()==0,"retract foil before extending dive plane");
                 check(r.tilt()==0||r.tray()>.7,"ring exits before tilt");

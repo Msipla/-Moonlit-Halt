@@ -7,7 +7,7 @@ record RigMotion(Shift.Rig arm,float stowed,float reach,float height,float fan,f
     // Peak work, not a sum per socket: fitting a second identical drive should
     // not double the cabin volume. Use the same cam derivatives on the way back.
     static float work(RigPlan plan,Shift shift,float t){
-        float half=.5f/Shift.TICKS;
+        float half=.5f/shift.ticks();
         var start=sample(shift.from(),shift,t-half);
         var end=sample(shift.from(),shift,t+half);
         float peak=0;
@@ -48,7 +48,7 @@ record RigMotion(Shift.Rig arm,float stowed,float reach,float height,float fan,f
         var arm=shift==null?Shift.Rig.locked(locked):Shift.Rig.sample(shift,t);
         float belt=shift==null?(locked==Mode.LAND?0:1):Track.stow(shift,t);
         float unfold=shift==null?(locked==Mode.AIR?1:0):
-            shift.to()==Mode.AIR?t:shift.from()==Mode.AIR?1-t:0;
+            shift.rotor(t);
         // Move the folded crown clear of the window first. Feather the blades
         // before retracting, so their tips never pass through the side wall.
         float reach=1.04f+1.39f*Shift.cam(unfold,.045f,.46f);

@@ -190,6 +190,9 @@ record RigPlan(List<Mount> mounts) {
         }
     }
     Clearance check(ServerLevel w,ServerShip ship,BlockPos base,Mode from,Mode to){
+        return check(w,ship,base,from,to,0);
+    }
+    Clearance check(ServerLevel w,ServerShip ship,BlockPos base,Mode from,Mode to,double dy){
         if(!manual())return null;
         var tr=ship.getShipToWorld();
         List<Mount> working=null;
@@ -214,11 +217,7 @@ record RigPlan(List<Mount> mounts) {
             var pos=base.offset(fault.cell);
             return new Clearance(to,Clearance.Kind.FITTING,fault.cell,Clearance.world(tr,pos),Component.literal(fault.message()));
         }
-        for(var m:moving.mounts){
-            var hit=outside(w,ship,base,m.space(from,to),to);
-            if(hit!=null)return hit;
-        }
-        return null;
+        return moving.sweep(w,ship,base,from,to,dy);
     }
     Clearance sweep(ServerLevel w,ServerShip ship,BlockPos base,Mode from,Mode to,double dy){
         for(var m:mounts){

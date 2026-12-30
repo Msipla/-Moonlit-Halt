@@ -24,6 +24,7 @@ final class Track {
     static float linkSpan(float half){return (float)Math.sqrt(Math.max(0,.81-half*half));}
     static float stow(Shift shift,float progress){
         if(shift==null)return 0;
+        if(shift.groundFlight())return Shift.cam(shift.flight(progress),.66f,.96f);
         if(shift.from()==Hull.Mode.LAND)return Shift.cam(progress,.025f,.48f);
         if(shift.to()==Hull.Mode.LAND)return Shift.cam(1-progress,.025f,.48f);
         return 1;

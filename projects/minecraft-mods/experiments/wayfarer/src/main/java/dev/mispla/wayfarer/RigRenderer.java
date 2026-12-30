@@ -17,6 +17,7 @@ final class RigRenderer {
     private final boolean detail;
     private final int lit;
     float walking=1;
+    Stride.Pad[] feet;
     RigRenderer(PoseStack p,MultiBufferSource out,int light,int overlay,boolean detail){
         this.p=p;
         this.detail=detail;
@@ -26,15 +27,21 @@ final class RigRenderer {
     }
     static final class Travel {
         private final Shaft fan=new Shaft();
+        float angle(){return fan.angle();}
+        Stride.Pad[] pads(int index){return index>=0&&index<pads.length?pads[index]:null;}
         private double last=Double.NaN,run,turn;
         private RigPlan fitted=RigPlan.AUTO;
         private float[] springs=new float[0];
+        private Stride.Pad[][] pads=new Stride.Pad[0][];
         void draw(Drive d,Ship ship,double now,double speed,double load,RigMotion r,float spin,float roll,
                   PoseStack pose,MultiBufferSource out,int lit,int overlay,boolean near){
             double dt=Double.isFinite(last)?Math.max(0,Math.min(3,now-last))/20:0;
-            float settle=fitted.equals(d.rig)?(float)(dt*20):40;
-            fitted=d.rig;
-            if(springs.length!=fitted.mounts().size())springs=new float[fitted.mounts().size()];
+            float settle=d.shift!=null&&d.shift.groundFlight()||!fitted.equals(d.rig)?40:(float)(dt*20);
+            if(!fitted.equals(d.rig)){
+                fitted=d.rig;
+                springs=new float[fitted.mounts().size()];
+                pads=new Stride.Pad[springs.length][];
+            }
             last=now;
             if(d.shift==null&&d.form()==Hull.Mode.LAND){
                 run+=speed*dt;
@@ -51,10 +58,20 @@ final class RigRenderer {
                 boolean wheel=m.kind()==RigPlan.Kind.ARM;
                 double x=m.root().getX()+(wheel?2.56:1.26)*m.side();
                 float drop=0;
-                if(m.kind()==RigPlan.Kind.WALK)x=m.root().getX()+1.76*m.side();
-                if(!m.kind().elevated()&&m.kind()!=RigPlan.Kind.FOIL&&r.stowed()<1){
+                if(m.kind()==RigPlan.Kind.WALK){
+                    if(pads[i]==null)pads[i]=new Stride.Pad[]{new Stride.Pad(),new Stride.Pad()};
+                    renderer.feet=pads[i];
+                    x=m.root().getX()+Stride.REACH*m.side();
+                    if(r.stowed()<1)for(int j=0;j<2;j++){
+                        double z=m.root().getZ()+(j==0?-.68:.68);
+                        float outer=RunningGear.gap(d.getLevel(),ship,d.getBlockPos(),x,z);
+                        float inner=outer>.34f?RunningGear.gap(d.getLevel(),ship,d.getBlockPos(),x-Stride.INSET*m.side(),z):outer;
+                        pads[i][j].plant(outer,inner,settle);
+                    }
+                }else if(!m.kind().elevated()&&m.kind()!=RigPlan.Kind.FOIL&&r.stowed()<1){
                     drop=RunningGear.strut(springs,i,d.getLevel(),ship,d.getBlockPos(),x,m.root().getZ(),settle);
-                    if(!wheel)drop=Math.min(.34f,drop); // respect both .8-block links
+                    if(wheel)drop*=1-Shift.cam(r.arm().shoulder(),-35,0);
+                    else drop=Math.min(.34f,drop); // respect both .8-block links
                 }
                 // Axles on the outside of a turn cover more ground. Keep the
                 // extra phase through folding, even with the road wheels idle.
@@ -80,7 +97,7 @@ final class RigRenderer {
                 switch(mount.kind()){
                     case DUCT -> tools.duct(r,fan*mount.side());
                     case FOIL -> tools.foil(r.linked(mount.link()));
-                    case WALK -> tools.stride(r,mount.side(),distance,drop,walking);
+                    case WALK -> tools.stride(r,mount.side(),distance,feet,walking);
                 }
             }
             case FAN -> {

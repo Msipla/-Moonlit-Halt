@@ -6,7 +6,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Matrix4f;
 import static dev.mispla.wayfarer.Hull.Mode;
@@ -105,12 +104,13 @@ final class RigPreview {
     void draw(GuiGraphics g,int cut,boolean rail,Joinery play,Hull.Blueprint launching,float stroke){
         if(!plan.manual())return;
         double tick=Util.getMillis()/50.0;
-        float t=Mth.clamp((float)((tick-started/50.0)/Shift.TICKS),0,1);
         var change=rail||source==form?null:new Shift(source,form,0,false);
+        float t=change==null?1:change.position(tick-started/50.0);
         var mode=rail?home:form;
         var pose=RigMotion.sample(mode,change,t);
         float angle=blade.advance(tick,pose.clutch()*2.35);
         var painter=new RigRenderer(g.pose(),g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,true);
+        if(change!=null&&t<1)painter.walking=0;
         for(var m:plan.mounts()){
             if(m.root().getY()>cut)continue;
             var s=layout.get(m.root());

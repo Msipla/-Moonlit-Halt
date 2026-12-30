@@ -19,6 +19,7 @@ record Approach(Mode target, double goal, long start) {
     boolean land(){return target==Mode.LAND;}
     String label(Mode current,double y){
         if(lift(current))return "离水爬升";
+        if(land()&&current==Mode.LAND)return "支架复位";
         if(current==Mode.DIVE)return "上浮交接";
         if(land()&&current==Mode.SEA)return "浅滩落轮";
         if(!land()&&current==Mode.LAND)return "缓降入水";
@@ -71,6 +72,9 @@ record Approach(Mode target, double goal, long start) {
             var hit=Hull.obstacle(w,ship,area,target,BlockPos.ZERO,BlockPos.containing(area.getCenter()));
             if(hit!=null)return hit;
         }
+        // During a moving shift verify the sockets as well. One swept volume
+        // covers both the current equipment and its remaining vertical travel.
+        if(d.shift!=null)return d.rig.check(w,ship,d.getBlockPos(),d.form(),target,dy);
         return d.rig.sweep(w,ship,d.getBlockPos(),d.form(),target,dy);
     }
 }
