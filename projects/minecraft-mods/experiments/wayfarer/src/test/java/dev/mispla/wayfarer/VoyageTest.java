@@ -287,6 +287,7 @@ public final class VoyageTest {
         require(Approach.depthMargin(-3)>Approach.depthMargin(-.2)&&Approach.depthMargin(-20)<3,"dive brake margin");
         LightingTest.check();
         CounterTest.check();
+        SignalGaugeTest.check();
         ShiftTest.check();
         ApproachTest.check();
         TelegraphTest.check();

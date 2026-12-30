@@ -43,6 +43,7 @@ public final class Wayfarer implements ModInitializer {
         FAN=new RigSocket.Crown(), DUCT=new RigSocket(RigPlan.Kind.DUCT),
         FOIL=new RigSocket.Foil(), WALK=new RigSocket(RigPlan.Kind.WALK);
     static final Block CABINET=new CabinStorage();
+    static final Block GAUGE=new SignalGauge();
     static BlockEntityType<Furniture.Pivot> PIVOT_TYPE;
     static final Block RISER=new SlideRail.Riser(), RAIL=new SlideRail(), SHOE=new SlideRail.Shoe();
     static final ResourceLocation ROAD=id("road");
@@ -120,6 +121,7 @@ public final class Wayfarer implements ModInitializer {
         part("writing_desk",DESK);part("reading_lamp",LAMP);
         for(var k:Furnishing.ALL)part(k.name,k.block());
         part("fitted_locker",CABINET);
+        part("signal_gauge",GAUGE);
         part("swing_arm",ARM);part("belt_unit",BELT);part("crown_rotor",FAN);
         part("iris_duct",DUCT);part("outrigger_foil",FOIL);part("heron_leg",WALK);
         PIVOT_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("fitting_pivot"),
@@ -140,7 +142,7 @@ public final class Wayfarer implements ModInitializer {
         GALLEY_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("galley"),
             FabricBlockEntityTypeBuilder.create(Galley.Oven::new,GALLEY).build());
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(RECORDER);e.accept(MOTOR);e.accept(STEAM);e.accept(SOLAR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(SILL);e.accept(GUARD);e.accept(PARLOR);e.accept(SPINDLE);e.accept(RAIL);e.accept(DESK);e.accept(LAMP);for(var b:FITTINGS)e.accept(b);e.accept(CABINET);e.accept(ARM);e.accept(BELT);e.accept(FAN);e.accept(DUCT);e.accept(FOIL);e.accept(WALK);});
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e->e.addAfter(GALLEY,COUNTER,VALANCE));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e->e.addAfter(GALLEY,COUNTER,VALANCE,GAUGE));
         ServerPlayNetworking.registerGlobalReceiver(WING_SAVE,(server,player,handler,buf,sender)->{
             if(buf.readableBytes()!=16+WingPlan.BYTES)return;
             var keel=buf.readBlockPos();

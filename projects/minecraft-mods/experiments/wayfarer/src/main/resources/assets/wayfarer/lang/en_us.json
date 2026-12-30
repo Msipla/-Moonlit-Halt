@@ -147,5 +147,13 @@
   "block.wayfarer.outrigger_foil": "Outrigger Foil",
   "block.wayfarer.outrigger_foil.hint": "Fit to both sides at keel level for lift at speed. Becomes a dive plane.",
   "block.wayfarer.heron_leg": "Heron Strider",
-  "block.wayfarer.heron_leg.hint": "Fit at keel level. Alternating feet fold into side guards."
+  "block.wayfarer.heron_leg.hint": "Fit at keel level. Alternating feet fold into side guards.",
+  "block.wayfarer.signal_gauge": "Signal Gauge",
+  "tooltip.wayfarer.gauge": "Red stripe reads the block behind. Gold arrow sends power ahead.",
+  "tooltip.wayfarer.gauge.teach": "Use to match a level. Use redstone dust for a minimum. Lit output is 15.",
+  "tooltip.wayfarer.gauge.read": "Use paper to inspect. Sneak with an empty hand to reset. Try a lectern.",
+  "message.wayfarer.gauge.clear": "Reading %s  ·  No mark",
+  "message.wayfarer.gauge.exact": "Reading %s  ·  Lights at %s",
+  "message.wayfarer.gauge.minimum": "Reading %s  ·  Lights at %s or higher",
+  "message.wayfarer.gauge.zero": "No signal. Set the red stripe against the source. Previous mark kept."
 }

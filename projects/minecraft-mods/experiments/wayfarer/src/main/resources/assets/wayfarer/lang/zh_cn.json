@@ -147,5 +147,13 @@
   "block.wayfarer.outrigger_foil": "浮梭水翼",
   "block.wayfarer.outrigger_foil.hint": "左右舷各装一座，快航时抬船 · 潜航时收翼放舵",
   "block.wayfarer.heron_leg": "鹭足行架",
-  "block.wayfarer.heron_leg.hint": "龙骨层外侧 · 双足轮流着地，离地后收成护舷"
+  "block.wayfarer.heron_leg.hint": "龙骨层外侧 · 双足轮流着地，离地后收成护舷",
+  "block.wayfarer.signal_gauge": "刻度灯",
+  "tooltip.wayfarer.gauge": "红线读背后方块的比较器读数或红石信号。金箭头向前输出。",
+  "tooltip.wayfarer.gauge.teach": "空手记住此刻度。拿红石粉记为下限，亮灯时输出 15。",
+  "tooltip.wayfarer.gauge.read": "拿纸看读数。潜行空手清除。试试把背面贴在讲台上。",
+  "message.wayfarer.gauge.clear": "当前 %s  ·  未标记",
+  "message.wayfarer.gauge.exact": "当前 %s  ·  恰好 %s 时亮灯",
+  "message.wayfarer.gauge.minimum": "当前 %s  ·  达到 %s 即亮灯",
+  "message.wayfarer.gauge.zero": "背后没有信号。把红线贴住信号源，原刻度保留。"
 }

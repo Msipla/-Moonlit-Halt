@@ -1,0 +1,32 @@
+{
+  "multipart": [
+    {"when":{"facing":"south","lit":"false"},"apply":{"model":"wayfarer:block/signal_gauge"}},
+    {"when":{"facing":"south","lit":"true"},"apply":{"model":"wayfarer:block/signal_gauge_lit"}},
+    {"when":{"facing":"south","minimum":"true"},"apply":{"model":"wayfarer:block/gauge_minimum"}},
+    {"when":{"facing":"south","mark":"1|3|5|7|9|11|13|15"},"apply":{"model":"wayfarer:block/gauge_stud"}},
+    {"when":{"facing":"south","mark":"2|3|6|7|10|11|14|15"},"apply":{"model":"wayfarer:block/gauge_stud","y":90}},
+    {"when":{"facing":"south","mark":"4|5|6|7|12|13|14|15"},"apply":{"model":"wayfarer:block/gauge_stud","y":180}},
+    {"when":{"facing":"south","mark":"8|9|10|11|12|13|14|15"},"apply":{"model":"wayfarer:block/gauge_stud","y":270}},
+    {"when":{"facing":"west","lit":"false"},"apply":{"model":"wayfarer:block/signal_gauge","y":90}},
+    {"when":{"facing":"west","lit":"true"},"apply":{"model":"wayfarer:block/signal_gauge_lit","y":90}},
+    {"when":{"facing":"west","minimum":"true"},"apply":{"model":"wayfarer:block/gauge_minimum","y":90}},
+    {"when":{"facing":"west","mark":"1|3|5|7|9|11|13|15"},"apply":{"model":"wayfarer:block/gauge_stud","y":90}},
+    {"when":{"facing":"west","mark":"2|3|6|7|10|11|14|15"},"apply":{"model":"wayfarer:block/gauge_stud","y":180}},
+    {"when":{"facing":"west","mark":"4|5|6|7|12|13|14|15"},"apply":{"model":"wayfarer:block/gauge_stud","y":270}},
+    {"when":{"facing":"west","mark":"8|9|10|11|12|13|14|15"},"apply":{"model":"wayfarer:block/gauge_stud"}},
+    {"when":{"facing":"north","lit":"false"},"apply":{"model":"wayfarer:block/signal_gauge","y":180}},
+    {"when":{"facing":"north","lit":"true"},"apply":{"model":"wayfarer:block/signal_gauge_lit","y":180}},
+    {"when":{"facing":"north","minimum":"true"},"apply":{"model":"wayfarer:block/gauge_minimum","y":180}},
+    {"when":{"facing":"north","mark":"1|3|5|7|9|11|13|15"},"apply":{"model":"wayfarer:block/gauge_stud","y":180}},
+    {"when":{"facing":"north","mark":"2|3|6|7|10|11|14|15"},"apply":{"model":"wayfarer:block/gauge_stud","y":270}},
+    {"when":{"facing":"north","mark":"4|5|6|7|12|13|14|15"},"apply":{"model":"wayfarer:block/gauge_stud"}},
+    {"when":{"facing":"north","mark":"8|9|10|11|12|13|14|15"},"apply":{"model":"wayfarer:block/gauge_stud","y":90}},
+    {"when":{"facing":"east","lit":"false"},"apply":{"model":"wayfarer:block/signal_gauge","y":270}},
+    {"when":{"facing":"east","lit":"true"},"apply":{"model":"wayfarer:block/signal_gauge_lit","y":270}},
+    {"when":{"facing":"east","minimum":"true"},"apply":{"model":"wayfarer:block/gauge_minimum","y":270}},
+    {"when":{"facing":"east","mark":"1|3|5|7|9|11|13|15"},"apply":{"model":"wayfarer:block/gauge_stud","y":270}},
+    {"when":{"facing":"east","mark":"2|3|6|7|10|11|14|15"},"apply":{"model":"wayfarer:block/gauge_stud"}},
+    {"when":{"facing":"east","mark":"4|5|6|7|12|13|14|15"},"apply":{"model":"wayfarer:block/gauge_stud","y":90}},
+    {"when":{"facing":"east","mark":"8|9|10|11|12|13|14|15"},"apply":{"model":"wayfarer:block/gauge_stud","y":180}}
+  ]
+}
