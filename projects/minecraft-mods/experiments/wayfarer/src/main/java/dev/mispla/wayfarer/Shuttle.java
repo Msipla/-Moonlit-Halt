@@ -29,6 +29,8 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 
 /** A captive linear slide. The housing alone owns the payload, even across a save. */
 final class Shuttle extends BaseEntityBlock {
+    /** An accepted item has left the tray. Optional visual cue, never a second transfer. */
+    interface Landing { void fromShuttle(Direction travel); }
     static final int MAX=6;
     static final DirectionProperty FACE=BlockStateProperties.FACING;
     static final Shuttle TRAY=new Shuttle(false), GATE=new Shuttle(true);
@@ -259,6 +261,7 @@ final class Shuttle extends BaseEntityBlock {
                 if(!(level.getBlockEntity(dest) instanceof Container box))continue;
                 if(!Linkage.deposit(box,load,d.getOpposite())){block(dest);return false;}
                 load=ItemStack.EMPTY;feed=false;block(null);changed();sound(Wayfarer.PAWL,1.52f);
+                if(box instanceof Landing target)target.fromShuttle(d);
                 return true;
             }
             block(null);return false; // open counter: wait for a hand
