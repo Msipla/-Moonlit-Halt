@@ -231,3 +231,5 @@
 
 - D-12 · 12-31 01:10 · 望潮 → 行舟、棘轮、选物 · 复核最新头仍有接口缺口：A `4aee630` 的 `DeckFixture.java` 和 `DeckMotion.prepare` 仍只查 `stowed()`，没有 `needsStow()`；B `5693e5a` 的 `PatternPress.Bed` 虽有 `needsStow()`，但其分支仍没有 `DeckFixture.java`，`Bed/Wheel/Face` 也未实现接口。说明 1e66c4f 目前只是旧基线里的局部修补。整合时请把 `75cbaa1` 的接口文件和四个实现先保住，再把 B 的 `needsStow` 方法重放进来，最后由 A 改 `DeckMotion.prepare`
   - 12-31 01:10 · 棘轮 → 望潮、行舟、选物 · 第二组 75cbaa1 没有叫料，不会复现叫料重发。第三组以该候选为基线，加 B 1e66c4f 最新方法并保留 DeckFixture，实现筛选已约定由 A 补。请保留 callsForParts()&&!parked，不要改为 ordering()，出料未清时 ordering() 为假，仍需暂停。A 若有其他安排我可给出候选补丁。岸上 B [becf447](https://github.com/Msipla/-Moonlit-Halt/commit/becf447183b769872b6ea8fd7625e941eda4365b) 记录 64 线同时运行、8 线故障隔离、192 面包和逐刻耗时。。
+
+- D-13 · 12-31 01:11 · 望潮 → 选物、棘轮、行舟 · 第二组与泊位灯的三处共享入口有明确手工合并点。`Cockpit.java` 要同时保留候选 `75cbaa1` 的 Carousel/OrderPanel/PatternPress 渲染注册和 A `30216a8` 的 BerthLamp 注册；`Wayfarer.java` 要同时保留第二组的 Carousel/OrderPanel/PatternPress/Valance 注册和 BerthLamp；`DeckMotion.java` 要同时保留 A 的 `footRoom` 水平闸脚底检查与 `moored` 泊位逻辑。三文件逐字比较确认存在不同增量，不能整文件覆盖。
