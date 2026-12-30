@@ -64,8 +64,8 @@ final class Valance extends HorizontalDirectionalBlock {
     }
     private static boolean automatic(Level w,BlockPos p,BlockState s){
         var lower=w.getBlockState(p.below());
-        return lower.is(Wayfarer.COUNTER)&&lower.getValue(FACING)==s.getValue(FACING)
-            &&lower.getValue(BlockStateProperties.LIT)||w.hasNeighborSignal(p);
+        return (lower.is(Wayfarer.COUNTER)&&lower.getValue(FACING)==s.getValue(FACING)
+            &&lower.getValue(BlockStateProperties.LIT))||w.hasNeighborSignal(p);
     }
     @Override public void onPlace(BlockState s,Level w,BlockPos p,BlockState old,boolean moved){
         if(!w.isClientSide&&!old.is(this))w.scheduleTick(p,this,2);

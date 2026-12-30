@@ -88,6 +88,12 @@ final class ServingCounter extends HorizontalDirectionalBlock implements EntityB
         static final int TRAVEL=20;
         private ItemStack cargo=ItemStack.EMPTY;
         private int step;
+        // A display hint set by the sender only after an accepted insertion.
+        // It never owns a second stack or participates in save recovery.
+        boolean fromRail;
+        public void fromShuttle(Direction travel){
+            fromRail=step==0&&!isEmpty()&&travel==getBlockState().getValue(FACING);
+        }
 
         Tray(BlockPos p,BlockState s){super(Wayfarer.TRAY_TYPE,p,s);}
         public boolean readyForAssembly(){return step==0&&isEmpty();}
@@ -126,24 +132,30 @@ final class ServingCounter extends HorizontalDirectionalBlock implements EntityB
             super.load(tag);
             step=Math.min(TRAVEL,Math.max(0,tag.getInt("Step")));
             cargo=tag.contains("Serving")?ItemStack.of(tag.getCompound("Serving")):ItemStack.EMPTY;
+            fromRail=tag.getBoolean("FromRail");
         }
         @Override public CompoundTag getUpdateTag(){
             // Only sync the display, not the pages of a book or a box's nested inventory.
             var tag=new CompoundTag();
             tag.putInt("Step",step);
             if(!isEmpty()){
-                var show=new ItemStack(cargo.getItem());
-                var data=cargo.getTag();
-                if(data!=null){
-                    for(String key:List.of("Damage","Potion","CustomPotionColor","CustomModelData","Trim"))
-                        if(data.contains(key))show.getOrCreateTag().put(key,data.get(key).copy());
-                    var display=data.getCompound("display");
-                    if(display.contains("color"))show.getOrCreateTagElement("display").putInt("color",display.getInt("color"));
-                    if(cargo.isEnchanted())show.getOrCreateTag().put("Enchantments",cargo.getEnchantmentTags().copy());
-                }
-                tag.put("Serving",show.save(new CompoundTag()));
+                if(fromRail&&step<10)tag.putBoolean("FromRail",true);
+                tag.put("Serving",display(cargo).save(new CompoundTag()));
             }
             return tag;
+        }
+
+        static ItemStack display(ItemStack cargo){
+            var show=new ItemStack(cargo.getItem());
+            var data=cargo.getTag();
+            if(data!=null){
+                for(String key:List.of("Damage","Potion","CustomPotionColor","CustomModelData","Trim"))
+                    if(data.contains(key))show.getOrCreateTag().put(key,data.get(key).copy());
+                var display=data.getCompound("display");
+                if(display.contains("color"))show.getOrCreateTagElement("display").putInt("color",display.getInt("color"));
+                if(cargo.isEnchanted())show.getOrCreateTag().put("Enchantments",cargo.getEnchantmentTags().copy());
+            }
+            return show;
         }
         @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 
@@ -153,6 +165,7 @@ final class ServingCounter extends HorizontalDirectionalBlock implements EntityB
         @Override public ItemStack getItem(int slot){return slot==0?cargo:ItemStack.EMPTY;}
         @Override public void setItem(int slot,ItemStack item){
             if(slot!=0)return;
+            fromRail=false;
             cargo=item;
             setChanged();
         }

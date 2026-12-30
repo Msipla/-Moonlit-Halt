@@ -2,6 +2,7 @@ package dev.mispla.wayfarer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import org.joml.Quaternionf;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;
@@ -12,8 +13,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Two parallel pairs of rockers carry a level plate through a shallow arc. */
 final class CounterRenderer implements BlockEntityRenderer<ServingCounter.Tray> {
-    private static final ResourceLocation PAIR=Wayfarer.id("block/counter_rockers");
-    private static final ResourceLocation PLATE=Wayfarer.id("block/counter_plate");
+    private static final ResourceLocation PAIR=new ResourceLocation("wayfarer","block/counter_rockers");
+    private static final ResourceLocation PLATE=new ResourceLocation("wayfarer","block/counter_plate");
 
     static void register(){
         ModelLoadingPlugin.register(ctx->ctx.addModels(PAIR,PLATE));
@@ -30,7 +31,8 @@ final class CounterRenderer implements BlockEntityRenderer<ServingCounter.Tray> 
         if(t.getLevel()==null)return;
         var state=t.getBlockState();
         if(!state.is(Wayfarer.COUNTER))return;
-        float angle=55*(2*SlidePlan.ease(t.travel(partial))-1);
+        float progress=t.travel(partial);
+        float angle=55*(2*SlidePlan.ease(progress)-1);
         double radians=Math.toRadians(angle);
         double y=8+3.6*Math.cos(radians),z=8+3.6*Math.sin(radians);
         pose.pushPose();
@@ -55,13 +57,25 @@ final class CounterRenderer implements BlockEntityRenderer<ServingCounter.Tray> 
             var renderer=Minecraft.getInstance().getItemRenderer();
             var model=renderer.getModel(cargo,t.getLevel(),null,0);
             boolean solid=model.isGui3d();
-            float scale=solid?.21f:.46f;
-            pose.translate(.5,(solid?10.68:9.28)/16,.5);
-            if(!solid)pose.mulPose(Axis.XP.rotationDegrees(-90));
-            pose.mulPose(Axis.YP.rotationDegrees(180));
-            pose.scale(scale,scale,scale);
+            seat(pose,solid,t.fromRail?progress*ServingCounter.Tray.TRAVEL:10,y,z);
             renderer.render(cargo,ItemDisplayContext.FIXED,false,pose,buffers,light,overlay,model);
         }
         pose.popPose();
+    }
+
+    // In plate space the incoming carrier is one cell back, at 12.4/16 height.
+    // Keep its last pose through the first packet, then land on the moving plate.
+    static void seat(PoseStack pose,boolean solid,float step,double y,double z){
+        float f=SlidePlan.ease((step-1)/9);
+        float src=1-f;
+        double high=solid?10.68:9.28;
+        pose.translate(.5,(high*f+(12.4-(y-8))*src)/16+.69*src*f,.5-src*z/16-src*.5);
+        var rotation=new Quaternionf();
+        if(!solid)rotation.rotateX((float)(-Math.PI/2));
+        rotation.rotateY((float)Math.PI);
+        if(src>0)rotation.slerp(Axis.YP.rotationDegrees(24),src);
+        pose.mulPose(rotation);
+        float size=.51f*src+(solid?.21f:.46f)*f;
+        pose.scale(size,size,size);
     }
 }
