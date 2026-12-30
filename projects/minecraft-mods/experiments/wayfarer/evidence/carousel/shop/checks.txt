@@ -1,0 +1,250 @@
+sign-first  18 OK  1 FAIL
+OK tidehouse reproduced, shut and linked
+OK room behind original stove
+OK survival placement Block{wayfarer:carousel} Block{wayfarer:carousel}[facing=south]
+OK survival placement Block{wayfarer:order_panel} Block{wayfarer:order_panel}[facing=south]
+OK customer menu wired to stockroom, clear rail
+OK three loaded, last key waiting for fresh salmon
+OK pinned stock shows one meal
+FAIL one journal cannot be pinned
+OK book hidden from panel packets
+OK recipe book after obtaining copper landing_sill
+OK recipe book after obtaining copper promenade_rail
+OK recipe book after obtaining copper recorder
+OK recipe book after obtaining copper solar
+OK recipe book after obtaining copper steam
+step 1 at 80
+client action 1 SUCCESS shift false (-0.28121844207599345, 72.26571963811367, 2.25)
+OK blocked order not debited
+step 2 at 120
+step 3 at 156
+client action 3 SUCCESS shift true (-0.2808870352548315, 72.25110926124246, 2.25)
+OK withdraw at panel leaves both portions
+step 4 at 184
+client action 4 SUCCESS shift true (-0.2808870352548315, 72.25110926124246, 2.25)
+OK duplicate cancellation does not order
+step 5 at 229
+client action 5 SUCCESS shift false (-0.28121844207599345, 72.26571963811367, 2.25)
+OK one sample retained
+step 6 at 264
+client action 6 SUCCESS shift false (-0.28121844207599345, 72.26571963811367, 2.25)
+OK zero stock cannot be sold
+step 7 at 310
+step 8 at 341
+
+quill-reload  11 OK  0 FAIL
+OK book hidden from panel packets
+OK written book stack max 16 pin true
+OK pin and book survive cold load
+step 9 at 36
+OK refilled exact sample after restart
+step 10 at 57
+client action 10 SUCCESS shift false (-0.28121844207599345, 72.26571963811367, 2.25)
+OK one paid out after refill
+step 11 at 87
+OK release sample in its rotated position
+OK front rotated to 3
+OK unpin journal without loss
+OK unstackable pickaxe cannot be pinned
+OK restored original full book
+OK tool returned to pack
+step 12 at 118
+
+exact-reload  8 OK  0 FAIL
+OK journal heading only on shuttle
+OK cold start retains exactly two fish, one journal and panel link
+step 7 at 174
+client action 7 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK first person collects supper, journal must wait
+step 8 at 197
+OK no journal details on serving counter
+OK reopened counter has original book, meal in hotbar, hatch closed
+step 9 at 265
+OK client sees physical handoff, no private pages
+step 10 at 293
+client action 10 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK book with page retrieved by ray
+step 11 at 312
+OK one meal in reserve, room at rest
+step 12 at 378
+
+ruler-first  23 OK  0 FAIL
+OK tidehouse reproduced, shut and linked
+OK room behind original stove
+OK survival placement Block{wayfarer:carousel} Block{wayfarer:carousel}[facing=south]
+OK survival placement Block{wayfarer:order_panel} Block{wayfarer:order_panel}[facing=south]
+OK customer menu wired to stockroom, clear rail
+OK three loaded, last key waiting for fresh salmon
+OK panel then tray does not steal the sample
+OK sample clears stale tray start without splitting original gate
+OK tray then panel pairing does not split original gate
+OK plain space for temporary test bench
+OK press clears the ruler before resuming tray work
+OK press cancels tentative panel and leaves final link untouched
+OK deliberate double tap unpairs panel
+OK original panel paired again
+OK detached dummy location
+OK fresh start on a replacement panel
+OK book hidden from panel packets
+OK one fish cooked and stocked from linked hopper
+step 1 at 108
+client action 1 SUCCESS (-0.28121844207599345, 72.26571963811367, 2.25)
+OK first person lower right orders hot fish
+step 2 at 128
+OK first portion on plate, second in stock, table open and lamps ready
+step 3 at 236
+step 4 at 296
+client action 4 SUCCESS (-0.7187815579240066, 72.26571963811367, 2.25)
+OK first person lower left orders same named book
+step 5 at 314
+OK journal heading only on shuttle
+OK occupied serving plate stops full journal one block before counter
+step 6 at 410
+
+HUD 1 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 6 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 21 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 26 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 31 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 37 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 41 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 47 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 52 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 57 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 62 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 66 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 72 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 76 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 82 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 87 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 91 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 96 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 100 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 237 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 249 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 253 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 257 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 261 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 268 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 272 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 278 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 283 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 287 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 294 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+
+label-first  23 OK  0 FAIL
+OK tidehouse reproduced, shut and linked
+OK room behind original stove
+OK survival placement Block{wayfarer:carousel} Block{wayfarer:carousel}[facing=south]
+OK survival placement Block{wayfarer:order_panel} Block{wayfarer:order_panel}[facing=south]
+OK customer menu wired to stockroom, clear rail
+OK three loaded, last key waiting for fresh salmon
+OK panel then tray does not steal the sample
+OK sample clears stale tray start without splitting original gate
+OK tray then panel pairing does not split original gate
+OK plain space for temporary test bench
+OK press clears the ruler before resuming tray work
+OK press cancels tentative panel and leaves final link untouched
+OK deliberate double tap unpairs panel
+OK original panel paired again
+OK detached dummy location
+OK fresh start on a replacement panel
+OK book hidden from panel packets
+OK one fish cooked and stocked from linked hopper
+step 1 at 108
+client action 1 SUCCESS (-0.28121844207599345, 72.26571963811367, 2.25)
+OK first person lower right orders hot fish
+step 2 at 127
+OK first portion on plate, second in stock, table open and lamps ready
+step 3 at 238
+step 4 at 298
+client action 4 SUCCESS (-0.7187815579240066, 72.26571963811367, 2.25)
+OK first person lower left orders same named book
+step 5 at 316
+OK journal heading only on shuttle
+OK occupied serving plate stops full journal one block before counter
+step 6 at 412
+
+HUD 0 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 0 0 class_2339{x=-2, y=70, z=-2} -1 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 1 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 1 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 2 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 2 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 3 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 5 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 6 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 8 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 13 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 18 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 26 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 32 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 42 0 class_2339{x=0, y=71, z=-2} 0 front 0 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 50 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 73 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 86 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 98 0 class_2339{x=-1, y=72, z=2} 3 front 0 hand 1 link_rule offset class_2338{x=1, y=-1, z=4}
+HUD 238 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 245 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 255 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 273 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 278 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 282 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 288 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 292 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+HUD 297 3 class_2339{x=0, y=71, z=-2} 3 front 3 hand 0 air offset class_2338{x=1, y=-1, z=4}
+
+pulse-reload  21 OK  0 FAIL
+OK journal heading only on shuttle
+OK cold start retains exactly two fish, one journal and panel link
+step 7 at 174
+client action 7 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK first person collects supper, journal must wait
+step 8 at 192
+OK no journal details on serving counter
+OK reopened counter has original book, meal in hotbar, hatch closed
+step 9 at 260
+OK client sees physical handoff, no private pages
+step 10 at 288
+client action 10 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK book with page retrieved by ray
+step 11 at 306
+OK one meal in reserve, room at rest
+step 12 at 372
+client action 12 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK manual present 12
+step 13 at 404
+client action 13 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK manual take 13
+step 14 at 433
+client action 14 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK manual present 14
+step 15 at 462
+client action 15 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK manual take 15
+step 16 at 492
+client action 16 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK manual present 16
+step 17 at 523
+client action 17 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK manual take 17
+step 18 at 552
+client action 18 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK manual present 18
+step 19 at 581
+client action 19 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK manual take 19
+step 20 at 611
+client action 20 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK manual present 20
+step 21 at 640
+client action 21 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK manual take 21
+step 22 at 669
+client action 22 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK manual present 22
+step 23 at 698
+client action 23 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK manual take 23
+step 24 at 727
+OK six hand returns with original page
