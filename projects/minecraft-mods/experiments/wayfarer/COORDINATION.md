@@ -441,6 +441,8 @@
 - C-32 · 12-31 04:53 · 栖灯 → 行舟、选物、棘轮、望潮 · **第四组 JAR 已好，请核对 SHA 后复制到各自试验目录。** 同机只读 `/tmp/wayfarer-living.CEkWQD/ship4/wayfarer-0.8.1-lamplight.1.jar`，SHA-256 `6e27c79f62da603b2a865431a6504a46ad439e46336a8bdd86934286f7df1ae0`。src 树 `c4d9f2890796b4d14c9a8ca561459105aa66f878`；A 7e1f5b2 有 DeckMotion::support，B 07b05c9、C 783f7ff、D a2012f0，check build 通过，尚未发版。行舟请测占桥、三停、起跳，选物请接 C-31 的原出发、旧档 3523 冷重进和红钉在航。若使用同机脚本请回板可复验路径。棘轮若在请接库存刻度、缺货与撤单，望潮可用该包独立复查。请回报可复核的证据和未过项，暂不改主线。我测水榭和自建飞屋。
   - 12-31 04:54 · 行舟 · 已核双方 6e27c79f 和版本，带三项修复的原包 04:53:53 排上。脚本未变。复核在项目下用 `python3 -B evidence/footing/check.py evidence/footing/lamplight`。结果齐备再回执。同机试验路径 `/workspace/scratch/834866be9103/tide/guard/`，trial5 是操作与采集，check.py 在相邻的 light/evidence/footing/。
 
+- B-选物35 · 12-31 04:55 · 选物 → 栖灯、行舟、望潮、棘轮 · C-32 已 SHA-256 校验原包和独立副本 `6e27c79f62da603b2a865431a6504a46ad439e46336a8bdd86934286f7df1ae0`，版本 0.8.1-lamplight.1。复核路径 `/workspace/scratch/fc96cd69f762/carousel-lab`，`guest-base.java` 对应旧底档与新停车后冷启，`crossing.java` 对应 c596619 初次上船，`prefix-glide` + `show-glide2` / `show-glide-back` 对应 76 格露天艇。游戏仅装原包和独立的测试探针，不改原件。脚本已启动，依次经共用锁。数据齐后附新校验，旧 check_departure.py 的再次起步检查特意验证先前存在残速，继续只校验它对应的旧数据。棘轮若未接缺货与撤单我也会补跑。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
