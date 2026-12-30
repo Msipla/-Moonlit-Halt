@@ -30,11 +30,26 @@ final class LightingTest {
             cast=new LightCast(grid,Form.PENDANT,side);
             float pass=cast.through(a,.5f,c);
             require(pass>.8f&&pass<1,"glass transmits "+side);
+            grid[far]=null;
+            grid[index(x,-1,z)]=SPRUCE_PLANKS.defaultBlockState();
+            cast=new LightCast(grid,Form.PENDANT,side);
+            cast.bake();
+            require(cast.faces.stream().anyMatch(face->face.normal()==side&&face.n()==3),"sunlit edge on sill");
+            grid[index(x,-1,z)]=null;
             grid[near]=SPRUCE_SLAB.defaultBlockState();
             cast=new LightCast(grid,Form.SCONCE,side);
             require(cast.through(a,.12f,c)==0&&cast.through(a,.9f,c)==1,"light clears slab "+side);
             grid[near]=grid[far]=null;
         }
+        // At each crossing, carried geometry blocks but never receives
+        // the second (stationary) contribution a second time.
+        var cargo=new BlockState[SIZE];
+        java.util.Arrays.fill(cargo,AIR.defaultBlockState());
+        grid[index(0,-1,0)]=cargo[index(0,-1,0)]=OAK_PLANKS.defaultBlockState();
+        grid[index(1,0,0)]=OAK_PLANKS.defaultBlockState();
+        var deck=new LightCast(grid,Form.PENDANT,Direction.SOUTH);
+        deck.bake(cargo);
+        require(deck.faces.size()==1&&deck.faces.get(0).normal()==Direction.WEST,"one receiver per frame");
         var start=BlockPos.ZERO.above();
         var rail=SlidePlan.between(start,start.east(3),Direction.SOUTH,2);
         var clear=RailView.roomLight(rail,Map.of(start,14,start.east(),9));

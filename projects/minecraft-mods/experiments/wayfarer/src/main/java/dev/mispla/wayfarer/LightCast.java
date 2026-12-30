@@ -27,6 +27,7 @@ final class LightCast {
     private final int dx,dz;
     private final byte[] media=new byte[SIZE];
     private final BlockState[] grid;
+    static final int MAX_GRID=10;
     private final boolean lines;
     final List<Face> faces=new ArrayList<>();
 
@@ -170,7 +171,7 @@ final class LightCast {
         a+=nx*.004f;b+=ny*.004f;c+=nz*.004f;
         float d2=(a-x)*(a-x)+(b-y)*(b-y)+(c-z)*(c-z);
         if(d2>27)return;
-        int n=moving?10:lines&&d2<10?9:d2<2?7:d2<7?4:3;
+        int n=moving?MAX_GRID:lines&&d2<10?9:d2<2?7:d2<7?4:3;
         var f=new Face(side,a,b,c,width/n,height/n,n,new float[(n+1)*(n+1)],moving);
         boolean any=false;
         for(int j=0;j<=n;j++)for(int i=0;i<=n;i++){
@@ -190,16 +191,48 @@ final class LightCast {
         }
         face(Direction.UP,i+left/16,j+h/16,k+back/16,(right-left)/16,(front-back)/16,folding);
     }
+    // Light caught in the narrow border of a window. Keep the pane clear.
+    // Only the outer face backed by a sill or jamb can pick up this line.
+    private void rim(int i,int j,int k){
+        float u=i+.5f-x,w=k+.5f-z;
+        boolean east=Math.abs(u)>Math.abs(w);
+        if(Math.max(Math.abs(u),Math.abs(w))<.8f||u*u+w*w>8)return;
+        Direction side=east?(u>0?Direction.EAST:Direction.WEST):(w>0?Direction.SOUTH:Direction.NORTH);
+        if(solid(i+side.getStepX(),j,k+side.getStepZ()))return;
+        float a=i+(east?(u>0?1.004f:-.004f):0),c=k+(east?0:w>0?1.004f:-.004f);
+        // Corners meet without double exposure, even for continuous glazing.
+        for(int edge=0;edge<4;edge++){
+            boolean vertical=edge>=2;
+            int s=edge%2==0?-1:1;
+            if(!solid(i+(vertical&&!east?s:0),j+(vertical?0:s),k+(vertical&&east?s:0)))continue;
+            float band=s<0?0:.947f;
+            float offset=vertical?band:0,height=vertical?.894f:.053f,width=vertical?.053f:1;
+            float du=east?height:width,dv=east?width:height;
+            var f=new Face(side,a+(east?0:offset),j+(vertical?.053f:band),c+(east?offset:0),
+                du/3,dv/3,3,new float[16],false);
+            boolean lit=false;
+            for(int q=0;q<16;q++){
+                float value=sample(f.px(q%4),f.py(q%4,q/4),f.pz(q/4),side.getOpposite());
+                f.values[q]=Math.min(.52f,value*1.45f);
+                lit|=value>.03f;
+            }
+            if(lit)faces.add(f);
+        }
+    }
     private boolean solid(int i,int j,int k){
         return Math.abs(i)<=R&&Math.abs(j)<=R&&Math.abs(k)<=R&&media[index(i,j,k)]==WOOD;
     }
-    void bake(){
+    void bake(){bake(null);}
+    // Fixed receivers seen from a moving source can share the room's
+    // occluders without projecting anything onto the room twice.
+    void bake(BlockState[] exclude){
         faces.clear();
         for(int j=-R;j<=R;j++)for(int k=-R;k<=R;k++)for(int i=-R;i<=R;i++){
             int slot=index(i,j,k);
             var s=grid[slot];
-            if(s==null||s.isAir())continue;
+            if(s==null||s.isAir()||exclude!=null&&!exclude[slot].isAir())continue;
             switch(media[slot]){
+                case GLAZING -> rim(i,j,k);
                 case WOOD,LOW,HIGH -> {
                     float lo=j+(media[slot]==HIGH?.5f:0),h=media[slot]==WOOD?1:.5f;
                     if(!solid(i-1,j,k))face(Direction.WEST,i,lo,k,h,1,false);

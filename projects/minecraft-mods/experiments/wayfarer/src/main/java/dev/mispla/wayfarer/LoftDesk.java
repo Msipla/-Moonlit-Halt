@@ -495,8 +495,8 @@ final class LoftDesk extends Screen {
         g.flush();pose.popPose();
         if(twilight){
             com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1,1,1,1);
-            if(proof==null)proof=new Lamplight.Proof(draft.model,draft.changes().keySet(),cut);
-            proof.draw(frame);
+            if(proof==null)proof=new Lamplight.Proof(draft.model,draft.changes().keySet(),cut,false);
+            proof.draw(frame,1);
         }
         pose.pushPose();pose.translate(0,0,384);
         if(mechanical()&&rail==null)rigs.mark(g,frame,cut);

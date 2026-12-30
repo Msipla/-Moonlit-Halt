@@ -43,7 +43,8 @@ final class Joinery {
     private final Map<BlockPos,Integer> order=new HashMap<>();
     private final Vector3f center;
     private final float yaw,pitch,extent;
-    private final int duration,span,delay;
+    private final int duration,span,delay,hold;
+    private Lamplight.Proof ignition;
     private final boolean turn;
     private final RigPreview rigs;
     private final Map<BlockPos,BlockState> model;
@@ -72,7 +73,8 @@ final class Joinery {
         extent=Math.max(gear?5.6f:3.9f,hi.distance(lo)+3.2f);
         delay=turn?340:250;
         span=turn?1060:830;
-        duration=delay+span+(parts.size()==1?0:Math.min(1730,420+parts.size()*175))+350;
+        hold=parts.get(parts.size()-1).pass==Pass.LIGHT&&parts.get(parts.size()-1).lit()?860:350;
+        duration=delay+span+(parts.size()==1?0:Math.min(1730,420+parts.size()*175))+hold;
     }
     int count(){return parts.size();}
     static float ease(float t){
@@ -83,7 +85,7 @@ final class Joinery {
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(event,pitch,volume));
     }
     private float progress(int i){
-        float offset=i*(duration-delay-span-350f)/Math.max(1,parts.size()-1);
+        float offset=i*(duration-delay-span-(float)hold)/Math.max(1,parts.size()-1);
         return Mth.clamp((time-delay-offset)/span,0,1);
     }
     boolean tick(long now){
@@ -227,6 +229,14 @@ final class Joinery {
         for(int i=0;i<parts.size();i++)drawPart(g,i);
         rigs.draw(g,hull.high().getY(),true,this,null,1);
         g.flush();p.popPose();
+        if(lit&&hold>350&&lift==1){
+            if(ignition==null){
+                var cutaway=new HashMap<>(model);
+                cutaway.keySet().removeIf(at->!order.containsKey(at)&&!visible(at));
+                ignition=new Lamplight.Proof(cutaway,order.keySet(),hull.high().getY(),true);
+            }
+            ignition.draw(frame,ease((time-duration+hold+60)/200f)*ease((duration-time-270)/160f));
+        }
         var part=parts.get(active);
         p.pushPose();p.translate(0,0,390);
         if(focus>.65f){

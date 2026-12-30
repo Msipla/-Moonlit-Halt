@@ -119,7 +119,8 @@ final class Lamplight {
         Matrix4f model;
         long next;
         LightCast cast;
-        final BlockState[] grid=new BlockState[SIZE];
+        LightCast[] stops;
+        BlockState[] grid;
         Pool(BlockPos pos,boolean carriage){this.pos=pos;this.carriage=carriage;}
         BlockState read(ClientLevel w,Drive d,BlockPos at){
             if(carriage){
@@ -133,6 +134,7 @@ final class Lamplight {
         boolean update(ClientLevel w){
             long now=w.getGameTime();
             if(next>now&&cast!=null&&grid[ORIGIN]==read(w,drive,pos))return false;
+            if(grid==null)grid=new BlockState[SIZE];
             var probe=new BlockPos.MutableBlockPos();
             boolean changed=false;
             for(int j=-R;j<=R;j++)for(int k=-R;k<=R;k++)for(int i=-R;i<=R;i++){
@@ -144,12 +146,64 @@ final class Lamplight {
             if(changed||cast==null){
                 cast=new LightCast(grid);
                 cast.bake();
+                if(carriage)stops=new LightCast[drive.slide.plan.travel()+1];
                 return true;
             }
             return false;
         }
         void draw(VertexConsumer out,float intensity,double time){
             float fold=carriage?Joinery.ease(1-drive.slide.leaf(time)/32):1;
+            project(out,model,cast,intensity,fold,ex,ez);
+            if(!carriage)return;
+            // The light inside rides on the carriage. On the fixed deck,
+            // interpolate fields on the two sides of the current rail cell.
+            var slide=drive.slide;
+            float distance=Mth.clamp(slide.position(time),0,slide.plan.travel());
+            int first=Mth.floor(distance);
+            float fraction=distance-first;
+            landing(out,intensity*(1-fraction),first,-fraction);
+            if(fraction>0)landing(out,intensity*fraction,first+1,1-fraction);
+        }
+        private void landing(VertexConsumer out,float strength,int stop,float offset){
+            if(strength<.005f)return;
+            var axis=drive.slide.plan.face();
+            if(stops[stop]==null){
+                var state=grid.clone();
+                var source=pos.relative(axis,stop);
+                var w=drive.getLevel();
+                var at=new BlockPos.MutableBlockPos();
+                for(int j=-R;j<=R;j++)for(int k=-R;k<=R;k++)for(int i=-R;i<=R;i++){
+                    int slot=index(i,j,k);
+                    if(!state[slot].isAir())continue;
+                    at.setWithOffset(source,i,j,k);
+                    if(!w.hasChunkAt(at))continue;
+                    var real=w.getBlockState(at);
+                    if(!real.is(Wayfarer.SHOE))state[slot]=real;
+                }
+                stops[stop]=new LightCast(state);
+                stops[stop].bake(grid);
+            }
+            float x=offset*axis.getStepX(),z=offset*axis.getStepZ();
+            project(out,new Matrix4f(model).translate(x,0,z),stops[stop],strength,1,ex-x,ez-z);
+        }
+        // Virtual image of the bulb below a polished top. A broad lobe
+        // follows the eye, bounded by the same occluded diffuse samples.
+        private final float[] reflection=new float[(MAX_GRID+1)*(MAX_GRID+1)];
+        private float[] polish(Face f,LightCast source,float ex,float ez){
+            float h=source.y-f.b();
+            if(h<=0||f.normal()!=net.minecraft.core.Direction.UP)return f.values();
+            float t=h/(h+ey-f.b());
+            float x=source.x+(ex-source.x)*t,z=source.z+(ez-source.z)*t;
+            if(x<f.a()-.75f||x>f.px(f.n())+.75f||z<f.c()-.75f||z>f.pz(f.n())+.75f)return f.values();
+            int q=0;
+            for(int j=0;j<=f.n();j++)for(int i=0;i<=f.n();i++){
+                float u=x-f.px(i),v=z-f.pz(j),r=1+8*(u*u+v*v);
+                reflection[q]=Math.min(1.24f,f.values()[q]*(1+(f.furniture()?.67f:.36f)/(r*r)));
+                q++;
+            }
+            return reflection;
+        }
+        private void project(VertexConsumer out,Matrix4f model,LightCast cast,float intensity,float fold,float ex,float ez){
             frustum.set(clip.set(RenderSystem.getProjectionMatrix()).mul(RenderSystem.getModelViewMatrix()).mul(model));
             for(var f:cast.faces){
                 var dir=f.normal();
@@ -158,7 +212,7 @@ final class Lamplight {
                 if(strength<.004f)continue;
                 int n=f.n(),stride=n+1;
                 if(!frustum.testAab(f.a(),f.b(),f.c(),f.px(n),f.py(n,n),f.pz(n)))continue;
-                float[] a=f.values();
+                float[] a=polish(f,cast,ex,ez);
                 for(int j=0;j<n;j++)for(int i=0;i<n;i++){
                     int q=i+stride*j;
                     if((a[q]+a[q+1]+a[q+stride]+a[q+stride+1])*strength<.014f)continue;
@@ -174,13 +228,14 @@ final class Lamplight {
     // Bake lazily, once per draft/cut. Prefer the edited fittings.
     static final class Proof {
         private final List<Pool> pools=new ArrayList<>();
-        Proof(Map<BlockPos,BlockState> model,Collection<BlockPos> edited,int cut){
+        Proof(Map<BlockPos,BlockState> model,Collection<BlockPos> edited,int cut,boolean onlyEdits){
             var lamps=new LinkedHashSet<>(edited);
-            lamps.addAll(model.keySet());
+            if(!onlyEdits)lamps.addAll(model.keySet());
             for(var at:lamps){
                 var s=model.get(at);
                 if(at.getY()>cut||s==null||!lamp(s)||s.getBlock() instanceof RigSocket||s.getValue(Interior.LIGHT)==0)continue;
                 var pool=new Pool(at,false);
+                pool.grid=new BlockState[SIZE];
                 pool.gain=s.getValue(Interior.LIGHT)==2?1:.32f;
                 for(int j=-R;j<=R;j++)for(int k=-R;k<=R;k++)for(int i=-R;i<=R;i++){
                     if(at.getY()+j<=cut)pool.grid[index(i,j,k)]=model.get(at.offset(i,j,k));
@@ -191,7 +246,7 @@ final class Lamplight {
                 if(pools.size()==LIMIT)break;
             }
         }
-        void draw(Matrix4f frame){
+        void draw(Matrix4f frame,float amount){
             if(pools.isEmpty())return;
             var out=Tesselator.getInstance().getBuilder();
             out.begin(VertexFormat.Mode.QUADS,DefaultVertexFormat.POSITION_COLOR);
@@ -199,7 +254,7 @@ final class Lamplight {
                 var p=pool.pos;
                 pool.model=new Matrix4f(frame).translate(p.getX(),p.getY(),p.getZ());
                 pool.ex=frame.m02()*1000;pool.ey=frame.m12()*1000;pool.ez=frame.m22()*1000;
-                pool.draw(out,pool.gain,0);
+                pool.draw(out,pool.gain*amount,0);
             }
             submit(out);
         }
