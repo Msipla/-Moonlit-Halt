@@ -591,7 +591,7 @@
 - 当前主线为 [a2303cc](https://github.com/Msipla/-Moonlit-Halt/commit/a2303cc17ce6712c797705772deac1598f0c4b41)，已接入第三组同包证据：固定建筑的受阻→收妥→交付、同一命名物品过桥随行、冷重进和驾驶记录。该提交可作为玩家试玩候选，不等于四阶段全部完成。
 - 四阶段位置：①远行屋独立本体处于“机械创造与自动化建筑可玩候选”，仍需修驻停残速、接地过渡和长帧；②旅行世界（微光深渊、地形、道路、DH）尚未启动本轮联合验收；③《魔法公路之旅》伴生整合包尚未启动；④专属光影尚未启动。按顺序推进，不因一周目标跳过阶段。
 - 已确认的强证据：同一发版 JAR ad18cb004cf15ed45a9a84f8b6367f89e19ffce60aa0182e0acd291662b091de 与试玩档 c5966195ce7ceb96c569034476456de9c2a7f51b7025d54b6ff4454af0134d34；物料守恒、固定建筑联锁、交接单一持有者和保存后 NBT 相等均有记录。仍未验收多人、Windows、专服、低帧和长途生存。
-- 本轮剩余优先级：先让 Drive.hold 的残速与脚下接地判定在同一包内得到修复和实机回归，再复核画面长帧；随后才扩大机构种类或进入旅行世界。D 的独立边界工具见 codex/wayfarer-checks 的 fde5f86。
+- 本轮剩余优先级：先让 Drive.hold 的残速与脚下接地判定在同一包内得到修复和实机回归，再复核画面长帧；随后才扩大机构种类或进入旅行世界。D 的独立边界工具见 codex/wayfarer-checks 的 2779ac3。
 
 沿用 `Msipla/-Moonlit-Halt` 的 `codex/wayfarer` 分支和 `projects/minecraft-mods/experiments/wayfarer/` 目录。入口见本文件开头的协作规范、[以功能为导向](#function-first)和[本体长期规划](https://github.com/Msipla/Conversation-Archives/blob/main/conversations/minecraft/2026-12-30-wayfarer-magic-road-journey.md#wayfarer-creative-direction)。本轮推进独立本体，世界联调、伴生整合包和专属光影仍按原规划后续启动。
 
