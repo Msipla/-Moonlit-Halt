@@ -1,0 +1,34 @@
+OK original linkage
+OK three wheat in grid
+OK taught bread
+OK cannot take under press
+OK wheat consumed once
+OK cake taught
+OK cake plus three buckets
+OK wrong material refused
+OK place bakery from built in data
+OK template empty and linked
+OK samples available, buckets stay usable
+C,282,912,0,false,false,-1,-1,-1,4,3,2,3,3,1,1,3,0,0,0,0
+OK no order before player consent
+OK enabled order by tapping taught press
+C,284,914,0,true,true,-1,-1,-1,4,3,2,3,3,1,1,3,0,0,0,0
+OK cancel moving order by ruler
+C,286,916,1,false,false,3,-1,-1,4,3,2,3,3,1,1,3,0,0,0,0
+C,330,960,1,false,false,-1,-1,-1,4,3,2,3,3,1,1,3,0,0,0,0
+C,332,962,1,false,false,-1,-1,-1,4,3,2,3,3,1,1,3,0,0,0,0
+OK cancel left part in wheel
+OK stop while a plate is moving
+C,334,964,3,true,false,3,-1,-1,4,3,2,3,3,1,1,3,0,0,0,0
+C,380,1010,3,true,false,-1,-1,-1,4,3,2,3,3,1,1,3,0,0,0,0
+OK stow with queued ingredient retained
+OK resume held recipe
+C,382,1012,4,true,true,3,-1,-1,4,3,2,3,3,1,1,3,0,0,0,0
+OK two loaves through original gate
+OK template made one loaf by itself
+OK three real samples, six buckets, two cakes
+OK stays idle at last samples
+OK load sawmill
+OK sawmill two gates two arms three patterns
+OK single oak to four sticks and one pressure plate 658
+end supply 6 client 1445

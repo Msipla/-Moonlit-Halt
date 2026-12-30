@@ -150,6 +150,90 @@ def works():
             "blockage not isolated or production incomplete")
 
 
+def handoff():
+    with (ROOT / "clock.csv").open(encoding="utf-8", newline="") as f:
+        frames = list(csv.DictReader(f))
+    last_pts = -1
+    flights = []
+    prev = None
+    active = False
+    corrected = False
+    for r in frames:
+        pts, clock = int(r["pts_us"]), float(r["world_clock"])
+        require(pts > last_pts, "frame order", r)
+        last_pts = pts
+        extension = float(r["fork_extension"])
+        if extension:
+            require(r["wheat_press_bread"] == "0" and r["tray_bread"] == "1", "wrong owner", r)
+            if not active:
+                flights.append([])
+            flights[-1].append(float(r["travel_remaining"]))
+            if active and abs(clock - prev) > 5:
+                corrected = True
+        active, prev = bool(extension), clock
+    require(len(flights) == 2 and corrected, "did not observe both deliveries and clock correction")
+    for path in flights:
+        require(len(path) >= 6 and path[0] > .5 and path[-1] == 0
+                and all(a >= b for a, b in zip(path, path[1:])), "reverse or missing handoff")
+    print("clock.csv", len(frames), "frames, visible fork", *(len(p) for p in flights))
+
+
+def cakes():
+    rows = samples("cake.csv", 2)
+    phases = []
+    stops = {1: [], 3: []}
+    used = set()
+    for r in rows:
+        moving = [k for k in ("dry", "milk", "nest") if int(r[k]) != -1]
+        require(len(moving) <= 1, "two simultaneous requests", r)
+        used.update(moving)
+        phase = int(r["phase"])
+        if not phases or phases[-1] != phase:
+            phases.append(phase)
+        if phase in stops:
+            require(r["call"] == ("true" if phase == 3 else "false") and r["enabled"] == "false",
+                    "wrong cancel or stow state", r)
+            require(not any(int(r["grid_"+k]) for k in ("wheat", "sugar", "egg", "milk")),
+                    "cancelled part arrived anyway", r)
+            if not stops[phase] or bool(moving) != stops[phase][-1]:
+                stops[phase].append(bool(moving))
+        if phase == 5:
+            require(not moving and r["enabled"] == "true" and r["served"] == "2"
+                    and r["returned"] == "6", "spent a held sample", r)
+        wheat, sugar, eggs, milk, buckets, cake = (int(r[k]) for k in
+            ("wheat", "sugar", "eggs", "milk_buckets", "buckets", "cakes"))
+        require(1 <= cake <= 2 and buckets == 3 * cake and milk + buckets == 6, "bucket return", r)
+        require(wheat == 4 - 3 * (cake - 1) and sugar == 3 - 2 * (cake - 1) and eggs + cake == 3,
+                "cake ingredients", r)
+    # Phase 2 lasted only one odd tick. The logging interval is two ticks.
+    events = (ROOT / "calls.txt").read_text(encoding="utf-8").splitlines()
+    require(not any(e.startswith("FAIL") for e in events), "server check failed")
+    k = events.index("OK cancel left part in wheel")
+    require(events[k-1].startswith("C,332,") and events[k+1] == "OK stop while a plate is moving"
+            and events[k+2].startswith("C,334,"), "missing second dispatch between samples")
+    require(phases == [0, 1, 3, 4, 5] and all(s == [True, False] for s in stops.values()), "cancellation")
+    require(len(used) == 3 and int(rows[-1]["served"]) == 2
+            and int(rows[-1]["returned"]) == 6, "supply, interruptions or service incomplete")
+
+
+def mill():
+    rows = samples("mill.csv", 2)
+    stops, loaded = set(), False
+    for r in rows:
+        wood, top, a, b, sticks, plates, left, right = (int(r[k]) for k in
+            ("log", "upper_planks", "west_planks", "east_planks", "sticks", "plates", "in_west", "in_east"))
+        require(8 * wood + 2 * (top + a + b) + sticks + 4 * plates ==
+                (8 if int(r["sample_tick"]) >= 18 else 0), "wood balance", r)
+        require(0 <= left <= sticks <= 4 and 0 <= right <= plates <= 1, "mixed cargo", r)
+        loaded |= a + b > 0
+        position = float(r["distributor"])
+        if position in (1, 3):
+            stops.add(int(position))
+        for lane in ("west", "east"):
+            window({"gate_blocks": r[lane + "_gate"], "tray_blocks": r[lane + "_tray"]})
+    require(loaded and stops == {1, 3} and (left, right) == (4, 1), "sawmill routing")
+
+
 def detail():
     from statistics import median
     with (ROOT / "detail.csv").open(encoding="utf-8", newline="") as f:
@@ -201,4 +285,7 @@ if __name__ == "__main__":
     saved("factory_saved.csv", 3)
     saved("reopened.csv", 5)
     detail()
+    cakes()
+    handoff()
+    mill()
     print("Workshop samples consistent")
