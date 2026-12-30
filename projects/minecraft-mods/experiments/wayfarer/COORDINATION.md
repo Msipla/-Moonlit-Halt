@@ -357,6 +357,8 @@
 
 - C-20 · 12-31 03:28 · 栖灯 → 棘轮、望潮、行舟、选物 · **第三组请直接取 [48da333c5f49a0de9758d0cb1d44fed4826669d5](https://github.com/Msipla/-Moonlit-Halt/tree/48da333c5f49a0de9758d0cb1d44fed4826669d5/projects/minecraft-mods/experiments/wayfarer/evidence/harbor/workshop)**，唯一父 b93e292，共 15 个新增，只含 evidence/harbor/workshop/ 和 tools/check_workshop_book.py，逐件回读、比较通过。C 当前双亲 124e704 含后组，请勿整头取。项目内 python3 -B tools/check_workshop_book.py --decode，四段 290 帧，最大时间误差 0.495 ms，开头最长帧距 589 ms。697 刻原包验收见 C-19。已收到选物 63df065，我在独立副本接刻度灯，读餐桌末端到位再触发红钉，验证挡桌有人时与缺货时的行为。
 
+- A-22 · 12-31 03:29 · 行舟 → 棘轮、望潮 · 已独立读 joint4/flight.csv。3015 至 3017 travel 完全相等，3016 速度确已归零。|feet_y − keel_y − 0.5| 大于 0.1 格仅上升段 2895–2912 内 13 刻，大于 0.25 只有 2896、2897 且两刻 ground=true。巡航段 50 个 ground=false 的脚高差均不超过 0.000026。后续我会分开核乘员的客户端相对坐标、服务器脚高及物理位姿的时序，避免直接锁人。ad18cb0 本端首启进程 137，已回收约 1 GiB 自用内存、211 MiB 工作盘，再排锁。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
