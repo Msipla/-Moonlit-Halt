@@ -444,9 +444,35 @@ final class Shuttle extends BaseEntityBlock {
         @Override public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext ctx){
             Unit u=unit(s,w,p);
             if(u==null)return Shapes.empty();
-            if(u.gate())return Shapes.block();
-            if(s.getValue(INDEX)==u.reach())return box(0,5,0,16,10,16);
-            return u.face().getAxis()==Direction.Axis.X?box(0,5,2,16,8,14):box(2,5,0,14,8,16);
+            return section(u.face(),u.gate(),s.getValue(INDEX),u.distance(0));
+        }
+        // Reservation blocks keep the entire path clear. Only the part already
+        // reached by the sleeve can support feet or be selected with the ruler.
+        static VoxelShape section(Direction face,boolean gate,int cell,float distance){
+            double end=distance-(cell-1);
+            if(end<=0)return Shapes.empty();
+            var axis=face.getAxis();
+            boolean reverse=face.getAxisDirection()==Direction.AxisDirection.NEGATIVE;
+            double extent=Math.min(1,end);
+            double low=reverse?1-extent:0,high=reverse?1:extent;
+            if(gate){
+                if(extent==1)return Shapes.block();
+                return switch(axis){
+                    case X->Shapes.box(low,0,0,high,1,1);
+                    case Y->Shapes.box(0,low,0,1,high,1);
+                    case Z->Shapes.box(0,0,low,1,1,high);
+                };
+            }
+            // The wider tray can straddle two cells. Rails trail behind it.
+            boolean alongX=axis==Direction.Axis.X;
+            var rails=alongX?Shapes.box(low,.3125,.125,high,.5,.875)
+                            :Shapes.box(.125,.3125,low,.875,.5,high);
+            if(end>=2)return rails;
+            double tail=Math.max(0,end-1);
+            if(reverse)high=1-tail;else low=tail;
+            var tray=alongX?Shapes.box(low,.3125,0,high,.625,1)
+                           :Shapes.box(0,.3125,low,1,.625,high);
+            return tail==0?tray:Shapes.or(rails,tray);
         }
         @Override public InteractionResult use(BlockState s,Level w,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit){
             if(hand!=InteractionHand.MAIN_HAND)return InteractionResult.PASS;

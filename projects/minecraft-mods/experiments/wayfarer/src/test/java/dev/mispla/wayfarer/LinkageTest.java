@@ -65,6 +65,25 @@ final class LinkageTest {
             cursor.read(7,0);
             require(cursor.at(0,300.9)==7,"visual crossed an obstruction");
         }
+        for(var face:Direction.values())for(int sixteenths=0;sixteenths<=96;sixteenths++){
+            float distance=sixteenths/16f;
+            var axis=face.getAxis();
+            double total=0;
+            for(int i=1;i<=6;i++){
+                var gate=Shuttle.Stroke.section(face,true,i,distance);
+                require(gate.isEmpty()==(i-1>=distance),"invisible gate collision");
+                if(gate.isEmpty())continue;
+                var b=gate.bounds();
+                total+=b.max(axis)-b.min(axis);
+                require(face.getAxisDirection()==Direction.AxisDirection.POSITIVE?b.min(axis)==0:b.max(axis)==1,"gap");
+                if(axis.isHorizontal()){
+                    var tray=Shuttle.Stroke.section(face,false,i,distance).bounds();
+                    require(tray.max(axis)==b.max(axis)&&tray.min(axis)==b.min(axis),"rail exceeds stroke");
+                    require(tray.maxY==(distance-i<1?.625:.5),"tray and rail heights");
+                }
+            }
+            require(total==distance,"wrong total support");
+        }
         var shelf=new Shelf();
         var book=new ItemStack(Items.BOOK).setHoverName(Component.literal("Night watch"));
         for(var side:Direction.values())if(side!=Direction.NORTH)
