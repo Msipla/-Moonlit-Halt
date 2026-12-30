@@ -61,7 +61,8 @@ final class Carousel extends BaseEntityBlock {
     @Override public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext c){return BODY;}
     @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){return new Wheel(p,s);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level w,BlockState s,BlockEntityType<T> t) {
-        return w.isClientSide?null:createTickerHelper(t,TYPE,(level,pos,state,wheel)->wheel.tick());
+        return w.isClientSide?createTickerHelper(t,TYPE,(level,pos,state,wheel)->wheel.animate())
+                :createTickerHelper(t,TYPE,(level,pos,state,wheel)->wheel.tick());
     }
     @Override public void onRemove(BlockState s,Level w,BlockPos pos,BlockState next,boolean moving) {
         if(!next.is(this)&&!w.isClientSide&&w.getBlockEntity(pos) instanceof Wheel wheel)
@@ -89,18 +90,21 @@ final class Carousel extends BaseEntityBlock {
         // Each clip holds the last real item. No filter inventory or duplicated stack.
         private int clips;
         private boolean powered, waiting, stopping, forPress;
-        private long stamp;
-        // Visual transition on the client only. Never persisted, never an inventory.
-        private long lastDispatch=-1;
+        // Clients count their own short strokes. Server clock corrections may jump
+        // across an entire turn. Neither display field is a second inventory or job.
+        private int pose, sinceDispatch=8;
 
         Wheel(BlockPos pos,BlockState s){super(TYPE,pos,s);}
         Direction outlet(){return getBlockState().getValue(FRONT);}
         boolean waiting(){return waiting;}
         int target(){return target;}
         int front(){return front;}
-        float handoff(double now) {
-            if(lastDispatch<0||now<lastDispatch||now>=lastDispatch+8)return 0;
-            return 1-SlidePlan.ease((now-lastDispatch)/8);
+        void animate(){
+            if(sinceDispatch<8)sinceDispatch++;
+            if(!stowed()&&!waiting)pose+=Integer.compare(stopping?turnTime():duration(),pose);
+        }
+        float handoff(double partial) {
+            return sinceDispatch>=8?0:1-SlidePlan.ease((sinceDispatch+partial)/8);
         }
         public BlockPos blockedAt(){return waiting?worldPosition.relative(outlet()):null;}
         public boolean stowed(){return target<0;}
@@ -122,14 +126,12 @@ final class Carousel extends BaseEntityBlock {
         private int turns(){return stowed()?0:Math.floorMod(target-front+1,4)-1;}
         private int turnTime(){return 3+9*Math.abs(turns());}
         private int duration(){return turnTime()+7;}
-        private double phase(double now) {
+        private double phase(double partial) {
             if(waiting)return ticks;
-            double elapsed=Math.max(0,now-stamp);
-            if(!stopping)return ticks+elapsed;
-            return ticks<turnTime()?Math.min(turnTime(),ticks+elapsed):Math.max(turnTime(),ticks-elapsed);
+            return pose+partial*Integer.compare(stopping?turnTime():duration(),pose);
         }
-        float index(double now){return front+turns()*SlidePlan.ease(phase(now)/turnTime());}
-        float push(double now){return stowed()?0:SlidePlan.ease((phase(now)-turnTime())/7);}
+        float index(double partial){return front+turns()*SlidePlan.ease(phase(partial)/turnTime());}
+        float push(double partial){return stowed()?0:SlidePlan.ease((phase(partial)-turnTime())/7);}
 
         int at(Vec3 hit) {
             var d=hit.subtract(Vec3.atCenterOf(worldPosition));
@@ -349,11 +351,12 @@ final class Carousel extends BaseEntityBlock {
             n.putBoolean("Powered",powered);
             n.putBoolean("Waiting",waiting);
             n.putBoolean("Stopping",stopping);
+            // Retain the existing field for clients that predate local animation.
             n.putLong("Clock",level==null?0:level.getGameTime());
         }
         @Override public void load(CompoundTag n) {
             super.load(n);
-            int previous=target;
+            int previous=target, originalFront=front;
             int stock=previous<0?0:getItem(previous).getCount();
             items.clear();
             ContainerHelper.loadAllItems(n,items);
@@ -367,10 +370,12 @@ final class Carousel extends BaseEntityBlock {
             waiting=!stopping&&ticks==duration()&&n.getBoolean("Waiting");
             forPress=!stowed()&&n.getBoolean("ForPress");
             powered=n.getBoolean("Powered");
-            stamp=n.getLong("Clock");
+            // A power edge or identical packet should not turn a running dial back.
+            if(previous!=target||originalFront!=front||stowed()||waiting)pose=ticks;
+            else if(!stopping)pose=Math.max(pose,ticks);
             if(level!=null&&level.isClientSide&&previous==front&&stowed()
                     &&stock==getItem(front).getCount()+1&&!n.getBoolean("Stopping"))
-                lastDispatch=level.getGameTime();
+                sinceDispatch=0;
         }
         @Override public CompoundTag getUpdateTag(){
             var n=new CompoundTag();

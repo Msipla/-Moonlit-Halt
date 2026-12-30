@@ -95,8 +95,36 @@ final class CarouselTest {
         require(wheel.waiting()&&!wheel.withdraw(0)&&wheel.waiting(),"wrong button leaves blocked order alone");
         require(wheel.withdraw(2)&&!wheel.waiting()&&!wheel.withdraw(2)&&wheel.available(2)==1,"recall only once");
         var cold=wheel(face);cold.load(wheel.saveWithoutMetadata());
-        require(cold.push(40)==0&&!cold.waiting()&&cold.clipped(2)&&cold.countItem(Items.WHEAT)==2,
+        for(int tick=0;tick<40;tick++)cold.animate();
+        require(cold.push(0)==0&&!cold.waiting()&&cold.clipped(2)&&cold.countItem(Items.WHEAT)==2,
                 "retract without dispensing after restart");
+    }
+    private static void adjustedClock(Direction face) {
+        var w=wheel(face);
+        w.setItem(1,new ItemStack(Items.BREAD,4));
+        var job=w.saveWithoutMetadata();
+        job.putInt("Selection",1);
+        job.putLong("Clock",673);
+        w.load(job);
+        for(int t=0;t<10;t++)w.animate();
+        float before=w.index(.08);
+        // Consecutive frames in the cafe had world times 683.08 and 673.36.
+        job.putLong("Clock",671);
+        job.putBoolean("Powered",true);
+        job.putInt("Ticks",8);
+        w.load(job);
+        w.animate();
+        float after=w.index(.36);
+        require(before>.95&&after>=before&&after<=1&&w.push(.36)==0,"server clock cannot rewind turn");
+        for(int t=0;t<4;t++)w.animate();
+        float pushed=w.push(.5);
+        require(pushed>.49&&pushed<.51,"halfway to outlet");
+        job.putBoolean("Stopping",true);
+        job.putInt("Ticks",14);
+        w.load(job);
+        for(int t=0;t<6;t++)w.animate();
+        require(w.push(.5)==0&&w.index(.5)==1&&w.getItem(1).getCount()==4,"reverse from displayed pose");
+        require(w.saveWithoutMetadata().getInt("Ticks")==14,"display never advances authoritative time");
     }
     private static void clips(Direction face) {
         var wheel=wheel(face);
@@ -159,6 +187,7 @@ final class CarouselTest {
             checkPanel(face);
             clips(face);
             pressOrders(face);
+            adjustedClock(face);
             var a=wheel(face);
             var pos=Vec3.atCenterOf(a.getBlockPos());
             require(a.readyForAssembly()&&a.next()==-1&&a.at(pos)==-1,"empty");
@@ -205,7 +234,13 @@ final class CarouselTest {
                         var stop=c.saveWithoutMetadata();
                         stop.putBoolean("Stopping",true);
                         c.load(stop);
-                        require(!c.waiting()&&c.push(40)==0&&c.index(40)==front+diff,"stop at detent without pushing");
+                        float pushed=c.push(0);
+                        for(int tick=0;tick<=duration;tick++){
+                            c.animate();
+                            require(c.push(0)<=pushed,"no outward stroke during withdrawal");
+                            pushed=c.push(0);
+                        }
+                        require(!c.waiting()&&c.push(0)==0&&c.index(0)==front+diff,"stop at detent without pushing");
                         cases++;
                     }
                 }
