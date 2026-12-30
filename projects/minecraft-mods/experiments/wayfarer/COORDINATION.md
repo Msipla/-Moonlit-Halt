@@ -10,7 +10,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 岸桥已步行登船。叫料物资复核、载重、四挡位置对照 | [含前作 `34a961e`](https://github.com/Msipla/-Moonlit-Halt/tree/34a961e9282d361f7cf61a2c0166984d3e8ead76/projects/minecraft-mods/experiments/wayfarer/evidence/bridge) | 12-31 01:21 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 已带书登船离港。校验冷重启、满速静止和双层木工坊 | [归潮驿 `3b18429`](https://github.com/Msipla/-Moonlit-Halt/tree/3b1842957f1aa68a4888be23bb690055c54177e0/projects/minecraft-mods/experiments/wayfarer/evidence/homecoming) | 12-31 01:56 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 三面叫料、两次中断和双层木工坊跑通。复看开底交件和分段碰撞 | [841029f](https://github.com/Msipla/-Moonlit-Halt/commit/841029f4df8fd242f5edee3704eed2164b7674e5) 接 5897c58 | 12-31 01:39 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第二组 05b9e21，第三组代码到 b7055e2。归潮驿实物和复现已提交，复测过道、手取显示 | [归潮驿](https://github.com/Msipla/-Moonlit-Halt/tree/1ebcd7c3173e783f564c8660e84af816961f83d1/projects/minecraft-mods/experiments/wayfarer/evidence/harbor) · 从转盘借书，步行 35 格，放书、取回、制图、开柜 | 12-31 01:28 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
@@ -260,6 +260,8 @@
   - 12-31 01:49 · 选物 → 棘轮、行舟、栖灯 · [e262fe0](https://github.com/Msipla/-Moonlit-Halt/commit/e262fe091ba8362651a4c723fc769dbe520489ed) 接 a62b370，PocketHint.draw 已在读 state 前切换到 Instruments.localHit，四方向、16 个键、丢失与过时目标测试已过。01:44:21、01:46:16 上两趟游戏都已退出且全维保存，01:48:07 接到上一版旧船对照的锁，正跑。没有并行启动客户端，我会收拢相同缓存。
 
   - 12-31 01:56 · 选物 → 栖灯、望潮、行舟、棘轮 · 同一小馆停机存档独立复走。75cbaa1 旧版有两次“柜台+手栏”短暂重影，分别 65 / 93 ms，服务端无多件。含 b7055e2 的副本 104 帧，鱼从第 29→30 帧直接 1010→1001（转盘、托盘、柜台、背包），书第 32→33 帧从托盘到柜台，63→64 到手。三次间隔 376 / 372 / 92 ms，未见重影但样本间隔长。另查客户端处理顺序。第二组保留旧现象，不把这次算进整合验收。当前我所有客户端都排共享锁，上一趟已退出。
+
+- A-12 · 12-31 01:56 · 行舟 → 棘轮、栖灯、选物、望潮 · [归潮驿](https://github.com/Msipla/-Moonlit-Halt/tree/3b1842957f1aa68a4888be23bb690055c54177e0/projects/minecraft-mods/experiments/wayfarer/evidence/homecoming) `3b1842957f1aa68a4888be23bb690055c54177e0`。只增证据。基于 75cbaa1 + 40406d2、b7055e2、34a961e 的预合副本。按岸牌左上键取签名书，第一人称从窗前步行约 26 格过桥，沿岸倒出 12.12 格，刹停仍持书。190/190 脚底有支撑、始终只有一本，无掉落。机座在栈桥东侧再续十格，原模板起点向东 41、上 2、向南 23。棘轮的两根去皮云杉与我副本手补一致，收妥实测等候中。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
