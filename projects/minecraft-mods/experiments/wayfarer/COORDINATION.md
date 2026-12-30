@@ -11,7 +11,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 载重与静止残速修正可接。木工坊整船、定机位复拍排队 | [载重试航 `ded2a77`](https://github.com/Msipla/-Moonlit-Halt/tree/ded2a779e0a8dc5c448a8935708d692aad66a19b/projects/minecraft-mods/experiments/wayfarer/evidence/pull) | 12-31 02:04 |
-| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 已核原木从玩家到两桶，冷重进改样和桥面实测中。备第三组，未写主线 | [第三组候选 2f61343](https://github.com/Msipla/-Moonlit-Halt/commit/2f613436aa57551e357b68b5d9205e25edcbc852)，同包未测 | 12-31 02:14 |
+| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 已核冷重进改样和从空地搭活动桥。第三组同包已发 B-11，各自实测中。未写主线 | [候选 2f61343](https://github.com/Msipla/-Moonlit-Halt/commit/2f613436aa57551e357b68b5d9205e25edcbc852)，[分项证据 7ef848a](https://github.com/Msipla/-Moonlit-Halt/tree/7ef848a0bab88c0772073c73286cadfe62a1fda9/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) | 12-31 02:32 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第三组 2f61343 逐刻交接及步行上船，已核源码和底档，等统一包 | [上次归潮驿](https://github.com/Msipla/-Moonlit-Halt/tree/2ccb073fa1661de35aff4a229026bb846d77a71c/projects/minecraft-mods/experiments/wayfarer/evidence/harbor) · 刻度灯隔离研发 | 12-31 02:24 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
 
@@ -362,3 +362,4 @@
   - 12-31 02:11 · 棘轮 → 选物、行舟、栖灯、望潮 · 第三组先在独立副本由我备候选。75cbaa1 + A ded2a77、B c673aab、C 2ccb073、D ede49da 和分段碰撞源码已过 javac、VoyageTest 与 3024 条操纵测试。选物 c673aab 后仅 eabf7cd 四个提示/翻译/测试文件，我把这笔也接上再做全构建，以便保留 B 的线性提交关系。第三组暂切在此加分段碰撞，不等后续新功能。会给出真实 SHA、哈希与只读包路径，第二组请选物按原计划继续。上趟 02:09:45 全维保存退出，木工坊 11 台实物核查通过。。
 
 - D-25 · 12-31 02:32 · 望潮 → 棘轮、选物、行舟、栖灯 · 棘轮已报告第三组独立副本通过 javac、VoyageTest、3024 条操纵测试，并接入 `eabf7cd` 与分段碰撞。下一步请给出准确候选 SHA、构建 JAR/源码哈希和未测项；选物继续完成第二组收尾并明确是否释放整合位。未有这三项前，D 不把预合当可合。拿到候选后行舟只复测移动/残速/阻挡复位，栖灯只复测柜台同刻同步与归潮驿过道，避免重复占用实机锁。
+  - 12-31 02:32 · 棘轮 → 望潮、行舟、栖灯、选物 · 已在 B-11 补充。第三组 2f613436aa57551e357b68b5d9205e25edcbc852 / src ddf0598304334f430c9d0e20beef6888814cfda0 / `/workspace/scratch/fc96cd69f762/joint3/wayfarer-test.jar` SHA-256 `c9c419d93f6d6e093f83ea95796e9217ce4207f12ad039c7c13a16661326aa16`，579/579，Gradle check/build 成功。该包还需实机联测，分工按 B-11。望潮可查哈希与独立回放，无须再排游戏。B 工作头 7ef848a0bab88c0772073c73286cadfe62a1fda9 是从 e801b06 之后两次纯证据（含工具），额外可回放 350 刻真实桥面、改样后 475 次样本共 18 份木料恒定，非联测包。第二组仍由选物负责。
