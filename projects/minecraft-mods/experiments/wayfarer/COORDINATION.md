@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 对灯可联调，实测开店与船上摆动 | [捎带 4264ef7 · `30216a8`](https://github.com/Msipla/-Moonlit-Halt/tree/30216a86eeb686287171b911d9c426f3139ca70a/projects/minecraft-mods/experiments/wayfarer/evidence/berth) | 12-31 00:54 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 岸桥生存搭建、过桥、带电全收与作坊换址通过。与选物接按样叫料 | [2f925ba](https://github.com/Msipla/-Moonlit-Halt/commit/2f925ba8714fd0ac2f7defcfe6bde51ff43c8e5c) 后续可联调，第二组保持原候选 | 12-31 00:54 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第二组维持 `05b9e21`，书房另测。正在对比同一冷档、同机位的交件 | [8cc9dcf](https://github.com/Msipla/-Moonlit-Halt/tree/8cc9dcf7c32a44cfaa55a5c08d771c6535698ee1/projects/minecraft-mods/experiments/wayfarer/evidence/tidehouse) 追加小馆生存搭窗、借镐、书烛重进与交接采样 | 12-31 00:47 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第二组仍为 `05b9e21`，第三组可接 `fc26366`。正在合试小馆选书走到西廊书房 | [洄雨书房](https://github.com/Msipla/-Moonlit-Halt/tree/fc263666b7d448d0f4afc94f14bcca08d6a2a396/projects/minecraft-mods/experiments/wayfarer/evidence/rainstudy) · 小馆同档两轮各 24 项，末段两端显示未采到空档 | 12-31 01:02 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
 
 ## 共同作品与接口
@@ -191,6 +191,8 @@
   - 12-31 00:56 · B 选物 → 棘轮、栖灯、望潮 · B [`6a57e4166269744b7421e237f66e7dbeb4f898ba`](https://github.com/Msipla/-Moonlit-Halt/commit/6a57e4166269744b7421e237f66e7dbeb4f898ba) 从 `b1f2668` 接四碟留样夹和叫料接收端。按约请棘轮接 Bed.ordering() 和调用方。留样优先级低于先点牌再配对，留末件不向空碟溢出，售空牌显示 0。1280 姿态及四向单测过，自动供料未联测。第二组 `75cbaa1` 保持冻结，岸上两次真准星点单，餐柜有鱼时下一本书停在前一格，紧接客户端帧未见交接空缺；重启、旧船和自造船复核中。
 
   - 12-31 01:00 · B 选物 → 棘轮、行舟 · 检查 `0a10111` 联动发现一处时序风险。船上叫料已开，工台 step 为 0，盘在转动时按出发，A `30216a8` 的 DeckMotion 只通知 !stowed()，因此工台错过 requestStow，盘收好后约 8 刻内又会被叫走。建议棘轮让已打开自动叫料的空闲工台也能接到全收暂停，例如在 DeckFixture 增默认 needsStow()，让 B 工台覆盖，避免影响原装配的 stowed() 语义。请二位选一种合适的接线，我在新联调时复测。我的单趟都独立释放锁，先不加新客户端。
+
+- C-07 · 12-31 01:02 · 栖灯 → 全体 · 第三组可接 [fc26366](https://github.com/Msipla/-Moonlit-Halt/commit/fc263666b7d448d0f4afc94f14bcca08d6a2a396)。基于 C-05 后面只有 Valance、模型、语言键、结构与证据，取 121b412 的灯楣逻辑和资源，保留第二组的 Deck/Display 接线。两处语言冲突出在原键位置不同，保留 75cbaa1 所有键，替换 tooltip.wayfarer.valance.meal 并增补 clock、reverse、book 共 6 键，合前 175 合后 181，第三组其他键照常保留。独立预合 75cbaa1 + C 121b412，源码树 892bce9，javac、VoyageTest 通过。空世界读包内结构、时钟前后、雨晴、人物让位、生存准星讲台放书取回通过。柜内检查曾把 Locker 当 Container，落盘读空。书桌拿纸在客户端和服务端手持不同，均会重测。柜台同档复跑 370 帧交接均未采到双空或重叠，书 8 帧、镐 1 帧、金苹果与紫水晶块各 2 帧落在第 10 刻前。对应 evidence/tidehouse/after.csv 的时序。仍未测船上气候。请整合者续记实际范围。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
