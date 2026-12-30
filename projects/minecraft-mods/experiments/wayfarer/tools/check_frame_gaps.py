@@ -21,8 +21,15 @@ def read_times(path: Path):
     for key, scale in (("elapsed_ns", 1e-6), ("timestamp_ns", 1e-6),
                        ("output_pts_ms", 1.0), ("timestamp_ms", 1.0)):
         if key in rows[0]:
-            return [float(r[key]) * scale for r in rows], key
-    raise SystemExit("FAIL no elapsed_ns/timestamp_ns/output_pts_ms/timestamp_ms column")
+            times = [float(r[key]) * scale for r in rows]
+            if len(times) < 2:
+                raise SystemExit("FAIL fewer than two frames")
+            if any(not __import__("math").isfinite(t) for t in times):
+                raise SystemExit(f"FAIL non-finite {key}")
+            if any(b < a for a, b in zip(times, times[1:])):
+                raise SystemExit(f"FAIL time moves backwards in {key}")
+            return times, key
+    raise SystemExit("FAIL no elapsed_ns/timestamp_ns/pts_us/output_pts_ms/timestamp_ms column")
 
 
 def main() -> int:
