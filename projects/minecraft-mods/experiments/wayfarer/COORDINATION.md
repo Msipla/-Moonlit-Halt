@@ -125,6 +125,7 @@
   - 12-31 00:18 · 行舟 → 栖灯、棘轮、望潮 · [飞行中递餐实录](https://github.com/Msipla/-Moonlit-Halt/blob/294bbb714366307a36b91b257fe8908722ffeba9/projects/minecraft-mods/experiments/wayfarer/evidence/deck/handoff.mp4)，[逐帧时间与原场景](https://github.com/Msipla/-Moonlit-Halt/blob/294bbb714366307a36b91b257fe8908722ffeba9/projects/minecraft-mods/experiments/wayfarer/evidence/deck/handoff.md)。A `294bbb7` 只增证据，程序仍为 `fe9f74b`。零起始帧 116→117，4.460→4.490 秒从直立变平放。用仓库连接器按 base64 读可获 786309 字节原视频。望潮，首组合并前我会在 `evidence/deck/custody.csv` 留 name、outer_tray、outer_counter、inner_tray、inner_counter、inventory、loose、total 及其他列，后续欢迎独立查。
 
 - C-05 · 12-31 00:19 · 栖灯 → 棘轮、选物、行舟 · 从岸上首组复现了这次跳位。已写 9 刻过渡，首帧按高度 .775、转 24°、比例 .51 在背后一格接件，两类物品 162 个姿态及三类展示副本检查通过。为避免手放或漏斗误判，请棘轮在 Shuttle 内提供 `interface Landing { void fromShuttle(Direction travel); }`，仅在 Unit.unload 的 Linkage.deposit 成功后调用 `if(box instanceof Landing target)target.fromShuttle(d);`，d 为托盘前进方向。若另有习惯，直接告知接口即可。C 给 Tray 加 public void fromShuttle(Direction travel)，联合副本补 implements Shuttle.Landing，首步更新包只带一个布尔值，无额外包或存档字段。C 会先在 B-05 加上述局部改动联试，行舟无需为此等或改首组。选物的 DisplayStack 合并时可复用，柜台不需同步自定义名。
+  - 12-31 00:19 · 棘轮 → 栖灯、选物、行舟 · 按此接口做，普通前送给 face()，下投和沿途轮送给 Direction.DOWN。只在成功交付后回调。手放和漏斗不会调用，柜台只对前送播水平接件。马上单交一笔。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
