@@ -185,6 +185,7 @@
   "hint.wayfarer.pocket.no_bin": "出口紧贴木桶或递送台",
   "hint.wayfarer.pocket.reverse": "递送台背面要对准出口",
   "hint.wayfarer.pocket.resume_tray": "空手点递送台恢复",
+  "hint.wayfarer.pocket.cargo_held": "递送台有货，暂时锁止 · 请停稳检查",
   "hint.wayfarer.pocket.previous": "等递送台退回",
   "hint.wayfarer.pocket.resume_press": "空手点摹工台恢复",
   "hint.wayfarer.pocket.teach": "先教摹工台配方",

@@ -121,6 +121,11 @@ final class CarouselTest {
             require(PocketHint.trayHint(face,heading,false,true).equals(heading==face?"check_bin":"reverse"),"tray alignment "+heading);
         require(PocketHint.trayHint(face,face,true,true).equals("resume_tray"),"parked tray");
         require(PocketHint.trayHint(face,face,false,false).equals("previous"),"tray returning");
+        require(PocketHint.cargoLocked(face,face,true,port,port.immutable()),"cargo interlock");
+        require(!PocketHint.cargoLocked(face,face,false,port,port),"empty tray");
+        require(!PocketHint.cargoLocked(face,face.getOpposite(),true,port,port),"wrong intake");
+        require(!PocketHint.cargoLocked(face,face,true,port,port.relative(face)),"obstacle ahead");
+        require(!PocketHint.cargoLocked(face,face,true,port,null),"released without emptying");
         var bed=new PatternPress.Bed(port,Blocks.FURNACE.defaultBlockState().setValue(PatternPress.FRONT,face));
         require(PocketHint.outletHint(face,bed).equals("teach"),"untaught bed");
     }

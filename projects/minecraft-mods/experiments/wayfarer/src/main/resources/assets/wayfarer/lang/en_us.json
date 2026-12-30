@@ -185,6 +185,7 @@
   "hint.wayfarer.pocket.no_bin": "Attach a barrel or tray",
   "hint.wayfarer.pocket.reverse": "Face tray away from outlet",
   "hint.wayfarer.pocket.resume_tray": "Tap tray to resume",
+  "hint.wayfarer.pocket.cargo_held": "Loaded tray locked · Stop and check mount",
   "hint.wayfarer.pocket.previous": "Waiting for tray",
   "hint.wayfarer.pocket.resume_press": "Tap press to resume",
   "hint.wayfarer.pocket.teach": "Teach the press a recipe",
