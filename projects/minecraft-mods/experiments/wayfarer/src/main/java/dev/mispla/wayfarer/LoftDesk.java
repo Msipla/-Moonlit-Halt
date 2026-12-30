@@ -105,7 +105,7 @@ final class LoftDesk extends Screen {
         var k=key(a,z,20,19,name,action);k.icon=icon;return k;
     }
     private void reset(){
-        camera.turn(33,27,Util.getMillis());zoom=1;panX=panY=0;cut=bounds.high().getY();controls();
+        proof=null;camera.turn(33,27,Util.getMillis());zoom=1;panX=panY=0;cut=bounds.high().getY();controls();
     }
     private void controls(){
         if(review||up==null)return;
@@ -128,6 +128,7 @@ final class LoftDesk extends Screen {
     }
     private void select(int i){cancelMove();tool=i;corner=null;until=0;controls();}
     private void change(int delta){
+        proof=null;
         cut=Mth.clamp(cut+delta,bounds.low().getY(),bounds.high().getY());
         controls();
     }
@@ -142,6 +143,9 @@ final class LoftDesk extends Screen {
                           BlockPos root,boolean aboard,Loft draft,long until){}
     private static Sketch sketch;
     private BlockPos root;
+    private boolean night;
+    private Lamplight.Proof proof;
+    private Brass.Key lantern;
     private Joinery film;
     private boolean waiting,closedOrder,success,rejected;
     void site(net.minecraft.client.multiplayer.ClientLevel world,BlockPos at,boolean reopen){
@@ -172,7 +176,7 @@ final class LoftDesk extends Screen {
     }
     void resume(LoftDesk old,boolean applied,String why){
         camera=old.camera;panX=old.panX;panY=old.panY;zoom=old.zoom;
-        material=old.material;tool=old.tool;mirrored=old.mirrored;
+        night=old.night;material=old.material;tool=old.tool;mirrored=old.mirrored;
         System.arraycopy(old.samples,0,samples,0,samples.length);
         clip.putAll(old.clip);
         if(old.cut!=old.bounds.high().getY())cut=Mth.clamp(old.cut,bounds.low().getY(),bounds.high().getY());
@@ -231,7 +235,12 @@ final class LoftDesk extends Screen {
             rebuildWidgets();
         });
         gear.accent=mechanical()?FOAM:GOLD;
-        if(!mechanical())cancelMove();
+        lantern=null;
+        if(!mechanical()){
+            cancelMove();
+            lantern=key(r+2,b-61,29,17,night?"白昼":"试灯",()->{night=!night;rebuild();});
+            lantern.accent=night?FOAM:GOLD;
+        }
         if(mechanical()){
             move=key(r+2,(t+b)/2-3,29,16,"挪位",()->{
                 if(relocating)cancelMove();
@@ -288,6 +297,7 @@ final class LoftDesk extends Screen {
     private void warn(String msg){success=false;message=msg;until=Util.getMillis()+2700;}
     private void history(boolean forward){cancelMove();draft.history(forward);refresh();}
     private void refresh(){
+        proof=null;
         rigs.refresh(draft.model);
         problem=draft.problem();
         if(problem==null&&rigs.installation!=null)problem=rigs.installation.message();
@@ -370,7 +380,7 @@ final class LoftDesk extends Screen {
             warn("这里已有方块，换材请用铅笔");return;
         }
         stage(edits);
-        if(draft.model.containsKey(target)){cut=Math.max(cut,target.getY());controls();}
+        if(draft.model.containsKey(target)){proof=null;cut=Math.max(cut,target.getY());controls();}
     }
     public boolean mouseClicked(double u,double v,int btn){
         if(waiting)return true;
@@ -469,6 +479,8 @@ final class LoftDesk extends Screen {
         matrix.m02(matrix.m02()*.12f).m12(matrix.m12()*.12f).m22(matrix.m22()*.12f).m32(165+(matrix.m32()-165)*.12f);
         frame=new Matrix4f(matrix);
         Lighting.setupFor3DItems();
+        boolean twilight=night&&!show&&!waiting;
+        if(twilight)com.mojang.blaze3d.systems.RenderSystem.setShaderColor(.43f,.52f,.65f,1);
         for(var e:draft.model.entrySet()){
             var pos=e.getKey();if(pos.getY()>cut)continue;
             pose.pushPose();pose.translate(pos.getX(),pos.getY(),pos.getZ());
@@ -481,6 +493,11 @@ final class LoftDesk extends Screen {
         }
         if(show)rigs.draw(g,cut,rail!=null);
         g.flush();pose.popPose();
+        if(twilight){
+            com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1,1,1,1);
+            if(proof==null)proof=new Lamplight.Proof(draft.model,draft.changes().keySet(),cut);
+            proof.draw(frame);
+        }
         pose.pushPose();pose.translate(0,0,384);
         if(mechanical()&&rail==null)rigs.mark(g,frame,cut);
         for(var e:draft.changes().entrySet()){
@@ -591,7 +608,7 @@ final class LoftDesk extends Screen {
             return;
         }
         text(g,"建造台",x+30,y+10,40,IVORY);
-        text(g,(aboard?"停驻":"工坊")+"  /  "+draft.model.size()+" 格",x+71,y+10,w-(aboard?323:280),GOLD);
+        text(g,(night&&!mechanical()&&!review?"试灯":aboard?"停驻":"工坊")+"  /  "+draft.model.size()+" 格",x+71,y+10,w-(aboard?323:280),GOLD);
         scene(g,mx,my);
         if(!review){
             int amount=draft.changes().size();
@@ -635,6 +652,7 @@ final class LoftDesk extends Screen {
             if(inside(mx,my)&&hover==null&&corner==null&&problem==null&&tool<2)
                 hover="右拖旋转  ·  滚轮缩放  ·  Shift 拖动平移";
             if(mirror.isMouseOver(mx,my))hover="沿龙骨左右镜像  ·  同时修改两舷";
+            if(lantern!=null&&lantern.isMouseOver(mx,my))hover=night?"回到白昼视图":"试灯  ·  降低层数，预览桌灯、壁灯和吊灯";
             if(undo.isMouseOver(mx,my))hover="撤销  Ctrl + Z";
             if(redo.isMouseOver(mx,my))hover="重做  Ctrl + Y";
         }

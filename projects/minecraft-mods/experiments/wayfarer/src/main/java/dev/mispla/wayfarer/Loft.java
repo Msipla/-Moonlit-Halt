@@ -188,7 +188,12 @@ final class Loft {
                 int n=Math.min(-due[i],Math.max(0,stack.getMaxStackSize()-stack.getCount()));
                 stack.grow(n);due[i]+=n;
             }
-            for(int j=0;j<slots.size()&&due[i]<0;j++)if(slots.get(j).isEmpty()){
+            // Keep an empty hand free for the next lamp, seat or helm.
+            // Fill the pack before opening another stack on the hotbar.
+            int start=slots.size()==36?9:0;
+            for(int offset=0;offset<slots.size()&&due[i]<0;offset++){
+                int j=(start+offset)%slots.size();
+                if(!slots.get(j).isEmpty())continue;
                 int n=Math.min(-due[i],item.getMaxStackSize());
                 slots.set(j,new ItemStack(item,n));due[i]+=n;
             }

@@ -177,7 +177,7 @@ final class Joinery {
         var p=g.pose();
         var mesh=new RigMesh(g.bufferSource(),OverlayTexture.NO_OVERLAY);
         int lit=LightTexture.FULL_BRIGHT;
-        float grip=ease(step/.37f)*ease((1-step)/.18f);
+        float grip=ease(step/.27f)*ease((1-step)/.12f);
         p.pushPose();
         p.mulPose(Axis.YP.rotationDegrees(-Math.round(yaw/90)*90));
         for(int x=-1;x<=1;x+=2)for(int y=-1;y<=1;y+=2){
@@ -192,7 +192,10 @@ final class Joinery {
     private final Vector3f eye=new Vector3f();
     private boolean visible(BlockPos pos){
         float dx=pos.getX()+.5f-center.x,dy=pos.getY()+.5f-center.y,dz=pos.getZ()+.5f-center.z;
-        return eye.dot(dx,dy,dz)<.58f||time<90||time>duration-100;
+        // Let the pane pass the lintel. A general depth cut misses the roof
+        // directly above the clamp at a low viewing angle.
+        boolean overhead=dy>.55f&&dx*dx+dz*dz<2.26f;
+        return !overhead&&eye.dot(dx,dy,dz)<.58f||time<65||time>duration-65;
     }
     void draw(GuiGraphics g,LoftDesk desk,DockView camera,float panX,float panY,float zoom,
               int l,int t,int r,int b){

@@ -45,6 +45,12 @@ final class LoftTest {
         var bill=d.quote(List.of(glass,tagged,ItemStack.EMPTY));
         check(bill.fault()==null&&glass.getCount()==6&&bill.slots().get(0).getCount()==5
             &&bill.slots().get(2).is(Items.GLASS)&&bill.slots().get(1).hasTag(),"survival exchange");
+        var kit=new ArrayList<>(Collections.nCopies(36,ItemStack.EMPTY));
+        kit.set(8,glass);
+        var salvage=d.quote(kit);
+        check(salvage.slots().get(0).isEmpty()&&salvage.slots().get(9).is(Items.GLASS),"keep helm hand free");
+        for(int j=9;j<36;j++)kit.set(j,tagged);
+        check(d.quote(kit).slots().get(0).is(Items.GLASS),"last resort hotbar");
         d.history(false);d.history(true);
         check(d.model.get(at)==next && d.original(at)==old,"undo redo");
         var other=keel.north();

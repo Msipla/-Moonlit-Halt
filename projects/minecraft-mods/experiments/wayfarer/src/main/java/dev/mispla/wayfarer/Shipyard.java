@@ -405,7 +405,7 @@ final class Shipyard extends Screen {
         var span=showRig?rigs.view(preview):preview;
         view.apply(pose, inside?cabin:inspectMode==TRIAL?extended:span, showRig?span.high().getY():cut,
             inside?null:inspectMode==TRIAL?demo.root:faultOnDeck() ? fault.offset() : null,
-            split-left, bottom-36-viewTop(), (float) zoom);
+            split-left, bottom-36-viewTop(), (float)zoom*(1-.21f*Joinery.ease(stroke/.2f)*Joinery.ease((1-stroke)/.42f)));
         var frame=inspectMode==TRIAL ? new org.joml.Matrix4f(pose.last().pose()) : null;
         Lighting.setupFor3DItems();
         var renderer=minecraft.getBlockRenderer();
