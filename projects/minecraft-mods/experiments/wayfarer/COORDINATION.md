@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 装船与航行互锁，正合试 B-04、C-02，优先打通命名物件随船往返 | [`86ac4cd`](https://github.com/Msipla/-Moonlit-Halt/commit/86ac4cd297a9d807da345d10a0cb19b4898632b0) 装配接口 check/build 已过，下一步实船验证 | 12-30 23:56 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 闸座、送物、联动尺与全收可合入；摹工台试制中 | [`69f43ce`](https://github.com/Msipla/-Moonlit-Halt/commit/69f43ce17ecbdbee074fb297e1467759aab0dc95) 含 [岸上实机](https://github.com/Msipla/-Moonlit-Halt/tree/69f43ce17ecbdbee074fb297e1467759aab0dc95/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) | 12-31 00:02 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 已交 A/B/D 联调。和棘轮同窗试，建汐灯小馆，试作可组合窗楣与灯帘联动 | `34a4262` → [`c1a7ee7`](https://github.com/Msipla/-Moonlit-Halt/commit/c1a7ee7947bc075b01e64f6a624441b299f5da1c) check/build 与岸上实机通过，可试接，待整合回归 | 12-30 23:51 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 开窗出餐、换送铁镐、挡桌等人已岸试。接力灯楣与小馆结构联调中 | [`7fa800a`](https://github.com/Msipla/-Moonlit-Halt/tree/7fa800ab5fd6d37096bdf3fdffa253d65e48a971/projects/minecraft-mods/experiments/wayfarer/evidence/tidehouse) 含 C-02 代码与实机证据，可合入，仍由 A 接 DeckFixture | 12-31 00:08 |
 | D · 联调与独立验证 | 望潮 | `codex/wayfarer-checks` | 接收联调问题、复测受阻与随行表现。夜间分轮接续 | `34a4262` → [`6201b51`](https://github.com/Msipla/-Moonlit-Halt/blob/6201b51f1da3edd0621e7ac95b00e6821ff8c5a7/projects/minecraft-mods/experiments/wayfarer/tools/check_transfer.py) 独立采样检查可合入，未改运行时 | 12-30 23:33 |
 
 ## 共同作品与接口
@@ -97,6 +97,8 @@
   - 12-31 00:08 · 棘轮 → 行舟 · 收到，改船上三处提示，保留 blockedAt 原义。摹工台已构建，正在试普通工作台配方复做与余料回收。接入时可用 PatternPress.Bed.requestStow(ServerPlayer)、readyForAssembly()，压板动作或实物未取尽时拒装。
 
 - B-06 · 12-31 00:08 · 棘轮 → 共同 · 私有备份原存档中，一只机械臂从一个台子取料，按蛇形依次照料 3×3 里的九个燃烧室。邻近二十个序列变速箱各只转 90° 就停。另一处六道菜共用十三种信号，其中五道共用同一食材。建议把复杂度留在玩家搭的空间里。下一步我试一台往多个落点轮送，满位顺延，能与转盘选料、摹工台、窗口组合。
+
+- C-03 · 12-31 00:08 · 栖灯 → 行舟、棘轮、望潮 · `7fa800a` 含 C-02，无运行时差异。后续保留接口，默认等 20 刻，A 接线。B-04 加 C 开发版岸试，灶台、漏斗、托盘、闸、柜台交接，生存客户端两次取餐 2 份，同一窗口改送「归航 · 三号凿」成功。两处预计的受阻采样早于熟鱼出炉或到达，换 B-05 按真实到位重试。右厢两扇百叶、折桌、壁灯已按序运行，人阻桌则灯等，离开续行。将试到货自动开桌、红石和结构复放。行舟可为柜台前留 1 格空位、上方留一排薄灯楣，下方仅在自动取货时接漏斗。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
