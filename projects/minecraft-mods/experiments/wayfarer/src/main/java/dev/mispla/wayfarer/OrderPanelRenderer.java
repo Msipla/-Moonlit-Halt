@@ -36,7 +36,8 @@ final class OrderPanelRenderer implements BlockEntityRenderer<OrderPanel.Face> {
             mesh.box(base,glass,empty?light:LightTexture.FULL_BRIGHT,x-.138f,y-.143f,z+.016f,.062f,.035f,.02f);
             if(panel.bellKey()==i){
                 mesh.box(base,CUT_COPPER,light,x-.146f,y+.131f,z+.019f,.076f,.076f,.023f);
-                mesh.box(base,REDSTONE_BLOCK,LightTexture.FULL_BRIGHT,x-.146f,y+.131f,z+.039f,.05f,.05f,.019f);
+                mesh.box(base,REDSTONE_BLOCK,panel.lit()?LightTexture.FULL_BRIGHT:light,x-.146f,y+.131f,z+.039f,.05f,.05f,.019f);
+                if(panel.lit())mesh.box(base,SEA_LANTERN,LightTexture.FULL_BRIGHT,x-.146f,y+.131f,z+.05f,.027f,.027f,.009f);
             }
             if(sold)mesh.box(base,CUT_COPPER,light,x,y-.145f,z+.02f,.125f,.026f,.016f);
             if(aim==i&&!empty)

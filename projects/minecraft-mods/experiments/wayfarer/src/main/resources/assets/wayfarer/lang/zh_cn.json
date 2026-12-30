@@ -219,7 +219,7 @@
   "hint.wayfarer.workshop.signal": "点闸头切换通电开合方式",
   "hint.wayfarer.workshop.loop": "点盘头切换为沿途轮送",
   "hint.wayfarer.workshop.direct": "点盘头恢复定点递送",
-  "tooltip.wayfarer.order_panel.bell": "红石粉点一格 · 每次来电送一件 · 再点取消",
+  "tooltip.wayfarer.order_panel.bell": "红石粉点一格或取消 · 来电送一件 · 比较器读可送数量",
   "message.wayfarer.order_panel.bell": "已钉上红钉 · 给牌通电一次，送这一格一件",
   "message.wayfarer.order_panel.forget": "已取下红钉 · 仍可手动点单",
   "hint.wayfarer.pocket.bell": "点一下钉住这格 · 来电送一件",

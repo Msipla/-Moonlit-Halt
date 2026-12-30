@@ -86,6 +86,24 @@ final class CarouselTest {
             face.teach(other,true);
             require(face.bellKey()<0&&!face.getUpdateTag().contains("BellKey")&&face.signal(true)<0,"remove mark");
         }
+        var tray=wheel(original.facing());
+        face.load(original.getUpdateTag());
+        for(int i=0;i<4;i++)tray.setItem(i,new ItemStack(Items.BREAD,5));
+        require(face.stock(tray)==0&&!face.lit(),"off by default");
+        for(int key=0;key<4;key++){
+            face.teach(key,false);
+            require(face.stock(null)==0,"no signal for a missing wheel");
+            for(int count=1;count<=64;count++){
+                tray.setItem(key,new ItemStack(Items.BREAD,count));
+                require(face.stock(tray)==Math.min(15,count),"raw stock");
+                require(tray.clip(key)&&face.stock(tray)==Math.min(15,count-1),"skip the sample");
+                require(tray.clip(key),"clear sample");
+            }
+            tray.removeItemNoUpdate(key);
+            require(face.stock(tray)==0&&face.signal(true)==key&&face.lit(),"power independent of inventory");
+            require(face.signal(false)<0&&!face.lit(),"power released");
+            tray.setItem(key,new ItemStack(Items.BREAD,5));
+        }
         var broken=original.getUpdateTag();
         broken.putByte("BellKey",(byte)4);
         face.load(broken);

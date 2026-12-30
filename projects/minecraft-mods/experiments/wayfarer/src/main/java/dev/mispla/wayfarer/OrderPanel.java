@@ -10,7 +10,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.sounds.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
@@ -83,6 +85,43 @@ final class OrderPanel extends BaseEntityBlock {
         w.playSound(null,source,Wayfarer.PAWL,SoundSource.BLOCKS,.32f,1.31f);
         return true;
     }
+    @Override public boolean hasAnalogOutputSignal(BlockState s){return true;}
+
+    // A comparator can read directly, or through one solid block. Don't load its chunk.
+    private static boolean hasReader(ServerLevel w,BlockPos pos){
+        for(var side:Direction.Plane.HORIZONTAL){
+            var p=pos.relative(side);
+            if(!w.hasChunkAt(p))continue;
+            var state=w.getBlockState(p);
+            if(!state.hasAnalogOutputSignal()&&state.isRedstoneConductor(w,p)){
+                p=p.relative(side);
+                if(!w.hasChunkAt(p))continue;
+                state=w.getBlockState(p);
+            }
+            if(state.is(Blocks.COMPARATOR)&&state.getValue(ComparatorBlock.FACING)==side.getOpposite())return true;
+        }
+        return false;
+    }
+    @Override public int getAnalogOutputSignal(BlockState s,Level w,BlockPos pos){
+        if(!(w.getBlockEntity(pos) instanceof Face panel)||panel.bellKey()<0)return 0;
+        int count=panel.stock(panel.source());
+        // A remote wheel cannot notify the comparator next to this panel. Start a
+        // sparse watch on first read. Gauges sample independently and need no watch.
+        if(w instanceof ServerLevel world&&!world.getBlockTicks().hasScheduledTick(pos,this)&&hasReader(world,pos)){
+            panel.last=count;
+            world.scheduleTick(pos,this,8);
+        }
+        return count;
+    }
+    @Override public void tick(BlockState s,ServerLevel w,BlockPos pos,RandomSource random){
+        if(!(w.getBlockEntity(pos) instanceof Face panel)||panel.bellKey()<0||!hasReader(w,pos))return;
+        int count=panel.stock(panel.source());
+        w.scheduleTick(pos,this,8);
+        if(panel.last!=count){
+            panel.last=count;
+            w.updateNeighbourForOutputSignal(pos,this);
+        }
+    }
     @Override public void neighborChanged(BlockState s,Level w,BlockPos pos,Block b,BlockPos from,boolean moving){
         if(!w.isClientSide&&w.getBlockEntity(pos) instanceof Face panel&&panel.bellKey()>=0){
             int slot=panel.signal(w.hasNeighborSignal(pos));
@@ -104,6 +143,7 @@ final class OrderPanel extends BaseEntityBlock {
     static final class Face extends BlockEntity {
         private BlockPos offset;
         private int bell=-1;
+        private int last=-1; // Unsaved comparator sample. Never used for orders.
         private boolean powered;
         Face(BlockPos p,BlockState s){super(TYPE,p,s);}
         public boolean stowed(){return true;}
@@ -123,9 +163,13 @@ final class OrderPanel extends BaseEntityBlock {
         }
         private void sync(){
             setChanged();
-            level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
+            if(level!=null)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
         }
         int bellKey(){return bell;}
+        boolean lit(){return powered;}
+        int stock(Carousel.Wheel wheel){
+            return bell<0||wheel==null?0:Math.max(0,Math.min(15,wheel.available(bell)));
+        }
 
         // A taught key is not an order. Latch an already powered line without firing.
         void teach(int slot,boolean high){
@@ -137,7 +181,7 @@ final class OrderPanel extends BaseEntityBlock {
         int signal(boolean high){
             if(bell<0||powered==high)return -1;
             powered=high;
-            setChanged();
+            sync();
             return high?bell:-1;
         }
         private void click(int slot){
