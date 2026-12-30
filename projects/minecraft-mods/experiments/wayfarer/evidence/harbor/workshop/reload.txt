@@ -1,0 +1,12 @@
+OK survival at both saves
+OK selected first slot at both saves
+OK original wheel and hotbar
+OK night story exact stack with pages and slot
+OK duty book exact stack with pages and slot
+OK one more inventory stack
+OK wheel emptied
+OK counter empty and home
+OK shuttle home
+OK pilot persisted
+OK pilot matches visitor
+saved position [-2.884614109992981d,71.00108851649445d,-15.538330549374223d]
