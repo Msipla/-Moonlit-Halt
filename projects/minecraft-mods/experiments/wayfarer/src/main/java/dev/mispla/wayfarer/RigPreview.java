@@ -16,6 +16,7 @@ import static dev.mispla.wayfarer.Instruments.*;
 final class RigPreview {
     RigPlan plan=RigPlan.AUTO;
     RigPlan.Fault fault,installation,passage;
+    private Map<BlockPos,BlockState> layout=Map.of();
     private SlidePlan saved;
     Mode form;
     private Mode source;
@@ -33,6 +34,7 @@ final class RigPreview {
         refresh(model);
     }
     void refresh(Map<BlockPos,BlockState> model){
+        layout=model;
         plan=RigPlan.survey(model);
         installation=plan.inspect(model::containsKey,home,home);
         fault=source==home&&form==home?installation:plan.inspect(model::containsKey,source,form);
@@ -75,7 +77,9 @@ final class RigPreview {
         for(var m:plan.mounts()){
             if(m.root().getY()>cut)continue;
             if(++count>RigPlan.LIMIT)break;
-            painter.draw(m,pose,angle,0,angle,0);
+            var s=layout.get(m.root());
+            int lamp=s!=null&&s.hasProperty(Interior.LIGHT)?s.getValue(Interior.LIGHT):0;
+            painter.draw(m,pose,angle,0,angle,0,0,lamp);
         }
     }
     void outline(GuiGraphics g,Matrix4f frame,BlockPos at){

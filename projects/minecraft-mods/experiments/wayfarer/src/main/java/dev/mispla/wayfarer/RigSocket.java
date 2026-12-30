@@ -15,12 +15,17 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 
-final class RigSocket extends Block {
+class RigSocket extends Block {
     final RigPlan.Kind kind;
     RigSocket(RigPlan.Kind kind){
-        super(Properties.of().strength(2.5f).sound(SoundType.COPPER).pushReaction(PushReaction.BLOCK).lightLevel(s->5));
+        super(Properties.of().strength(2.5f).sound(SoundType.COPPER).pushReaction(PushReaction.BLOCK).lightLevel(s->s.hasProperty(Interior.LIGHT)?
+            Interior.emission(s.getValue(Interior.LIGHT)):5));
         this.kind=kind;
         registerDefaultState(defaultBlockState().setValue(Interior.FRONT,Direction.EAST));
+    }
+    static final class Crown extends RigSocket {
+        Crown(){super(RigPlan.Kind.FAN);registerDefaultState(defaultBlockState().setValue(Interior.LIGHT,2));}
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(Interior.FRONT,Interior.LIGHT);}
     }
     protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(Interior.FRONT);}
     public BlockState getStateForPlacement(BlockPlaceContext c){
@@ -46,6 +51,10 @@ final class RigSocket extends Block {
         if(p instanceof ServerPlayer sp){
             var face=s.getValue(Interior.FRONT);
             var d=Drive.aboard(sp);
+            if(kind==RigPlan.Kind.FAN){
+                LanternLine.dim(sp,pos,s,d);
+                return InteractionResult.CONSUME;
+            }
             String status=d==null?"用展开器检查自建基地":d.rig.mounts().stream()
                 .anyMatch(m->m.root().equals(pos.subtract(d.getBlockPos()))&&m.matches(s))?"已接合":"请在舵台确认整备";
             sp.displayClientMessage(Component.literal(kind.title+" · 朝"+switch(face){

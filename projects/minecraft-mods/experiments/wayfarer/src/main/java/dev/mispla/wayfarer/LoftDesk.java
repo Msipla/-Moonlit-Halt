@@ -74,7 +74,7 @@ final class LoftDesk extends Screen {
         cancelMove();
         var s=samples[n];
         if(n==repeat||secondary){
-            if(s.getBlock() instanceof RigSocket)s=RigSocket.turn(s);
+            if(s.getBlock() instanceof RigSocket&&(!secondary||!s.hasProperty(Interior.LIGHT)))s=RigSocket.turn(s);
             else if(secondary&&s.hasProperty(Furniture.FOLDED))s=s.cycle(Furniture.FOLDED);
             else if(s.hasProperty(Interior.LIGHT)&&(secondary||!s.hasProperty(Interior.FRONT)))
                 s=s.setValue(Interior.LIGHT,(s.getValue(Interior.LIGHT)+2)%3);

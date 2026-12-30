@@ -22,6 +22,8 @@ record RigMotion(Shift.Rig arm,float stowed,float reach,float height,float fan,f
         }
         return Math.min(1,peak);
     }
+    static float rootAngle(float fan){return 77*(1-fan);}
+    static float elbowAngle(float fan){return 20*(1-Shift.cam(fan,0,.70f));}
     static RigMotion sample(Mode locked,Shift shift,float t){
         var arm=shift==null?Shift.Rig.locked(locked):Shift.Rig.sample(shift,t);
         float belt=shift==null?(locked==Mode.LAND?0:1):Track.stow(shift,t);
@@ -31,7 +33,7 @@ record RigMotion(Shift.Rig arm,float stowed,float reach,float height,float fan,f
         // before retracting, so their tips never pass through the side wall.
         float reach=1.04f+1.39f*Shift.cam(unfold,.045f,.46f);
         float height=.50f+1.07f*Shift.cam(unfold,.25f,.69f);
-        float fan=Shift.cam(unfold,.47f,.86f);
-        return new RigMotion(arm,belt,reach,height,fan,Shift.cam(unfold,.81f,.99f));
+        float fan=Shift.cam(unfold,.46f,.79f);
+        return new RigMotion(arm,belt,reach,height,fan,Shift.cam(unfold,.80f,.975f));
     }
 }

@@ -89,7 +89,7 @@
   "block.wayfarer.pantry_hatch": "Pantry Hatch",
   "tooltip.wayfarer.pantry_hatch": "Opens the nearest fitted locker within 12 blocks on board. Safe on rails.",
   "block.wayfarer.pendant": "Opal Pendant",
-  "tooltip.wayfarer.pendant": "Use empty-handed to set reading, night or off.",
+  "tooltip.wayfarer.pendant": "Use to dim. Behind a rotor, close a blind or turn off to mute the bell.",
   "block.wayfarer.cabin_sconce": "Berth Sconce",
   "tooltip.wayfarer.cabin_sconce": "Mount against a wall. Use empty-handed to dim.",
   "block.wayfarer.roller_blind": "Venetian Blind",
@@ -113,5 +113,5 @@
   "block.wayfarer.belt_unit": "Low Profile Track",
   "block.wayfarer.belt_unit.hint": "Keel level, port or starboard. Leaves the room above clear.",
   "block.wayfarer.crown_rotor": "Crown Rotor",
-  "block.wayfarer.crown_rotor.hint": "Any outward face. Extends, rises and opens in flight."
+  "block.wayfarer.crown_rotor.hint": "Use when folded to dim lamps up to six blocks behind it, one level up or down. Lower a blind to split the line."
 }

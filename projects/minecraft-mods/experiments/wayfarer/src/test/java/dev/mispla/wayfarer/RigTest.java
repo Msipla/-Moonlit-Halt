@@ -66,7 +66,14 @@ final class RigTest {
                 check(Math.abs(back.reach()-r.reach())<1e-5 && Math.abs(back.height()-r.height())<1e-5
                     &&Math.abs(back.fan()-r.fan())<1e-5 && Math.abs(back.clutch()-r.clutch())<1e-5
                     &&Math.abs(back.stowed()-r.stowed())<1e-5,"cancel "+j);
-                check(r.reach()-.21f-1.44f*Math.sin(Math.toRadians(89*r.fan()+1))>.5,"rotor clears cabin");
+                double rootTilt=Math.toRadians(RigMotion.rootAngle(r.fan()));
+                double tipTilt=rootTilt+Math.toRadians(RigMotion.elbowAngle(r.fan()));
+                double knee=.2+.58*Math.cos(rootTilt);
+                double radius=Math.max(knee,knee+.85*Math.cos(tipTilt));
+                double edge=Math.hypot(radius+.076,.18);
+                check(r.reach()-edge>.5,"hinged blade clears cabin");
+                if(r.fan()==0)check(edge<.46,"folded lantern fits one cell");
+                check(r.reach()+edge<4.5,"tip inside reserved span");
                 check(r.clutch()==0||r.fan()>.95,"blade before clutch");
             }
         }

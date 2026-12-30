@@ -18,6 +18,9 @@ final class Loft {
         SMOOTH_QUARTZ, WHITE_CONCRETE, CYAN_TERRACOTTA, BRICKS, STONE_BRICKS, POLISHED_DEEPSLATE, CUT_COPPER, OXIDIZED_CUT_COPPER);
     // Slots 24 and 25 are the desk and lamp. Save IDs 25..32 predate the interior palette.
     private static final List<Block> HOME=List.of(CRAFTING_TABLE,BOOKSHELF,CARTOGRAPHY_TABLE,SMITHING_TABLE,WHITE_WOOL,RED_WOOL);
+    // The old four crown IDs remain bright. Append dim and dark variants
+    // only to construction packets. Rig and rail saves keep their old bounds.
+    static final int LAST_SOCKET=RigPlan.LAST+8;
     static final int RIG=32+Furnishing.ALL.length, SLOTS=RIG+3, DESK=33, LAMP=37, LAST=Furnishing.LAST;
     static int slot(int id){
         if(id>=RigPlan.FIRST)return RIG+RigPlan.Kind.of(id).ordinal();
@@ -37,7 +40,10 @@ final class Loft {
     }
     static int code(BlockState s) {
         if(s==EMPTY)return 0;
-        if(s.getBlock() instanceof RigSocket socket)return socket.kind.code(s.getValue(Interior.FRONT));
+        if(s.getBlock() instanceof RigSocket socket){
+            int facing=socket.kind.code(s.getValue(Interior.FRONT));
+            return socket.kind==RigPlan.Kind.FAN?facing+4*(2-s.getValue(Interior.LIGHT)):facing;
+        }
         if(s.getBlock() instanceof Furniture f)return f.kind.encode(s);
         if(s.getBlock() instanceof Interior.Desk)return DESK+s.getValue(Interior.FRONT).get2DDataValue();
         if(s.getBlock() instanceof Interior.Lamp)return LAMP+s.getValue(Interior.LIGHT);
@@ -48,7 +54,12 @@ final class Loft {
     }
     static BlockState material(int id){
         if(id==0)return EMPTY;
-        if(id>=RigPlan.FIRST)return sample(slot(id)).defaultBlockState().setValue(Interior.FRONT,RigPlan.Kind.of(id).face(id));
+        if(id>=RigPlan.FIRST){
+            var kind=RigPlan.Kind.of(id);
+            int shade=kind==RigPlan.Kind.FAN?(id-kind.first)/4:0;
+            var s=sample(slot(id)).defaultBlockState().setValue(Interior.FRONT,kind.face(id-4*shade));
+            return shade==0?s:s.setValue(Interior.LIGHT,2-shade);
+        }
         if(id>=Furnishing.FIRST)return Furnishing.of(id).state(id);
         if(id>=LAMP)return Wayfarer.LAMP.defaultBlockState().setValue(Interior.LIGHT,id-LAMP);
         if(id>=DESK)return Wayfarer.DESK.defaultBlockState().setValue(Interior.FRONT,Direction.from2DDataValue(id-DESK));
@@ -69,7 +80,7 @@ final class Loft {
         for(int i=0;i<count;i++){
             var pos=new BlockPos(buf.readByte(),buf.readByte(),buf.readByte());
             int id=buf.readUnsignedByte();
-            if(!fits(pos)||pos.equals(BlockPos.ZERO)||id>RigPlan.LAST||id==31||id==32||edit.put(pos,material(id))!=null)return null;
+            if(!fits(pos)||pos.equals(BlockPos.ZERO)||id>LAST_SOCKET||id==31||id==32||edit.put(pos,material(id))!=null)return null;
         }
         return edit;
     }

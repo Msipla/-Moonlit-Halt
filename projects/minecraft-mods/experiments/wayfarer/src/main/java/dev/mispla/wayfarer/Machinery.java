@@ -123,6 +123,7 @@ final class Machinery extends AbstractTickableSoundInstance {
     }
     private static void disconnect(){
         driveSound.clear();
+        CabinBell.reset();
         contactSound.clear();
         lastLatch=Long.MIN_VALUE;shiftStage=0;engaged=hover=false;lastMode=-1;vessel=null;
     }
@@ -138,6 +139,7 @@ final class Machinery extends AbstractTickableSoundInstance {
             var sounds=mc.getSoundManager();
             var drive=ShiftDisplay.currentDrive();
             var shift=drive==null?null:drive.shift;
+            CabinBell.tick(mc,drive);
             int step=shift==null?0:shift.returning()?2:1;
             if(step!=shiftStage){
                 if(shiftStage==0)sounds.play(new Servo(drive));
@@ -173,12 +175,16 @@ final class Machinery extends AbstractTickableSoundInstance {
         int budget = 42;
         for (var drive : Waterline.visible) {
             if (drive.isRemoved() || drive.getLevel() != mc.level) continue;
-            if (Cockpit.ticks > 0 && drive.getBlockPos().equals(Cockpit.keel) && !Cockpit.running) continue;
+            boolean aboard=Cockpit.ticks>0&&drive.getBlockPos().equals(Cockpit.keel);
+            if(aboard&&!Cockpit.running&&drive.shift==null&&drive.approach==null)continue;
             var ship = VSGameUtilsKt.getLoadedShipManagingPos(mc.level, drive.getBlockPos());
             if (ship == null) continue;
             var center = ship.getTransform().getPositionInWorld();
             double distance = mc.player.distanceToSqr(center.x(), center.y(), center.z());
             if (distance > 88 * 88) continue;
+            if(distance<40*40)budget-=SurfaceEffect.update(mc.level,drive,ship,budget);
+            if(budget<=0)break;
+            if(drive.shift!=null||aboard&&!Cockpit.running)continue;
             budget -= wake(mc.level, drive, ship, distance < 32 * 32, budget);
             if(budget>0 && Cockpit.ticks>0 && drive.getBlockPos().equals(Cockpit.keel) && Cockpit.running && Cockpit.power.steam()
                 && !Cockpit.power.quiet(Cockpit.gear) && worldPuff(mc.level,drive,ship))budget--;

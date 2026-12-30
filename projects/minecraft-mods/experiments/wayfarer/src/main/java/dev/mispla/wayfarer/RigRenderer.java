@@ -43,7 +43,8 @@ final class RigRenderer {
             for(int i=0;i<fitted.mounts().size();i++){
                 var m=fitted.mounts().get(i);
                 var pos=d.getBlockPos().offset(m.root());
-                if(!m.matches(d.getLevel().getBlockState(pos)))continue;
+                var socket=d.getLevel().getBlockState(pos);
+                if(!m.matches(socket))continue;
                 boolean wheel=m.kind()==RigPlan.Kind.ARM;
                 double x=m.root().getX()+(wheel?2.56:1.26)*m.side();
                 float drop=0;
@@ -54,14 +55,15 @@ final class RigRenderer {
                 // Axles on the outside of a turn cover more ground. Keep the
                 // extra phase through folding, even with the road wheels idle.
                 float bias=wheel?(float)(Math.toDegrees(-turn*x/.73)%360):0;
-                renderer.draw(m,r,spin+bias,roll+bias,rotation,run+turn*x,drop);
+                renderer.draw(m,r,spin+bias,roll+bias,rotation,run+turn*x,drop,
+                    socket.hasProperty(Interior.LIGHT)?socket.getValue(Interior.LIGHT):0);
             }
         }
     }
     void draw(RigPlan.Mount mount,RigMotion r,float spin,float roll,float fan,double distance){
-        draw(mount,r,spin,roll,fan,distance,0);
+        draw(mount,r,spin,roll,fan,distance,0,2);
     }
-    private void draw(RigPlan.Mount mount,RigMotion r,float spin,float roll,float fan,double distance,float drop){
+    void draw(RigPlan.Mount mount,RigMotion r,float spin,float roll,float fan,double distance,float drop,int light){
         var pos=mount.root();
         p.pushPose();
         p.translate(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5);
@@ -70,7 +72,7 @@ final class RigRenderer {
             case BELT -> track(mount.side(),r,distance,drop);
             case FAN -> {
                 p.mulPose(Axis.YP.rotationDegrees(270-mount.face().toYRot()));
-                crown(r,fan*mount.side());
+                crown(r,fan*mount.side(),light);
             }
         }
         p.popPose();
@@ -107,7 +109,7 @@ final class RigRenderer {
         box(r.arm().bolt()>.5f?SHROOMLIGHT:SEA_LANTERN,.69f*side,0,-.87f,.05f,.12f,.28f);
         p.popPose();
     }
-    private void crown(RigMotion r,float rotation){
+    private void crown(RigMotion r,float rotation,int light){
         // Nested square sleeves. Stroke never exceeds the combined overlap.
         float extension=r.reach()-1.04f;
         box(DARK,.73f,0,0,.98f,.39f,.59f);
@@ -115,7 +117,12 @@ final class RigRenderer {
         box(ENAMEL,.79f+extension*.5f,0,0,.98f,.295f,.463f);
         box(RIM,1.22f+extension*.5f,0,0,.11f,.34f,.52f);
         box(STEEL,r.reach()-.33f,0,0,.89f,.193f,.29f);
-        box(r.arm().bolt()>.4f?SHROOMLIGHT:SEA_LANTERN,.82f,.20f,0,.42f,.046f,.12f);
+        box(r.fan()>.6f?SEA_LANTERN:light>0?SHROOMLIGHT:STEEL,.82f,.20f,0,.42f,.046f,.12f);
+        if(detail)for(int s=-1;s<=1;s+=2){
+            box(STEEL,.79f,-.041f,s*.301f,.56f,.106f,.076f);
+            box(RIM,.64f,-.041f,s*.305f,.068f,.198f,.10f);
+            box(IRON_BLOCK,.8f+extension*.49f,-.14f,s*.205f,.89f,.07f,.07f);
+        }
         p.pushPose();p.translate(r.reach(),0,0);
         box(OXIDE,0,0,0,.55f,.47f,.56f);
         box(RIM,0,-.22f,0,.44f,.12f,.45f);
@@ -129,19 +136,46 @@ final class RigRenderer {
         p.mulPose(Axis.YP.rotationDegrees(rotation));
         box(DARK,0,0,0,.43f,.30f,.43f);
         box(RIM,0,.16f,0,.32f,.082f,.32f);
-        box(SEA_LANTERN,0,.227f,0,.19f,.077f,.19f);
+        // Within the stowed 1 × 1 column, the elbow bows out and the
+        // tip curves back in. Both spans become one pitched blade in flight.
+        float open=r.fan();
+        box(open>.8f?SEA_LANTERN:RIM,0,.227f,0,.19f,.077f,.19f);
         for(int i=0;i<4;i++){
-            p.pushPose();p.translate(.21,.03,0);
-            box(RIM,0,0,0,.15f,.16f,.23f);
-            p.mulPose(Axis.ZP.rotationDegrees(89*(1-r.fan())));
-            p.mulPose(Axis.XP.rotationDegrees(11*r.fan()));
-            box(STEEL,.30f,0,0,.62f,.102f,.115f);
-            box(OXIDE,.72f,0,0,1.01f,.083f,.28f);
-            box(ENAMEL,.98f,.009f,.04f,.77f,.086f,.24f);
-            if(detail)box(RIM,1.22f,0,.036f,.085f,.12f,.28f);
-            box(i==0?SHROOMLIGHT:SEA_LANTERN,1.38f,0,.042f,.065f,.10f,.203f);
-            p.popPose();p.mulPose(Axis.YP.rotationDegrees(90));
+            p.pushPose();
+            p.translate(.2,.05,0);
+            box(RIM,0,0,0,.153f,.184f,.275f);
+            if(detail)box(STEEL,0,0,0,.083f,.088f,.301f);
+            p.mulPose(Axis.ZP.rotationDegrees(RigMotion.rootAngle(open)));
+            p.mulPose(Axis.XP.rotationDegrees(11*open));
+            box(STEEL,.23f,0,0,.46f,.096f,.175f);
+            box(DARK,.378f,0,0,.439f,.093f,.316f);
+            inlay(light,open,.387f,.33f,.23f,false);
+            p.translate(.58,0,0);
+            box(RIM,0,0,0,.084f,.122f,.347f);
+            p.mulPose(Axis.ZP.rotationDegrees(RigMotion.elbowAngle(open)));
+            box(OXIDE,.351f,0,0,.718f,.092f,.351f);
+            box(ENAMEL,.386f,.036f,.026f,.664f,.061f,.261f);
+            inlay(light,open,.343f,.567f,.26f,true);
+            box(DARK,.732f,0,0,.185f,.105f,.253f);
+            box(RIM,.708f,0,0,.082f,.137f,.309f);
+            box(open>.7f?SEA_LANTERN:light>0?SHROOMLIGHT:STEEL,.806f,-.009f,0,.088f,.115f,.18f);
+            if(detail){
+                box(RIM,.335f,-.062f,0,.035f,.026f,.26f);
+                box(RIM,.335f,-.063f,0,.083f,.034f,.095f);
+                box(RIM,.351f,.066f,-.12f,.674f,.025f,.035f);
+            }
+            p.popPose();
+            p.mulPose(Axis.YP.rotationDegrees(90));
         }
         p.popPose();
+    }
+    private void inlay(int light,float open,float x,float length,float width,boolean longSpan){
+        // The glow travels with each leaf. Only the real socket and linked
+        // lamps emit world light, with no moving light blocks or chunk writes.
+        Block pane=open>.52f?DARK:light==2?OCHRE_FROGLIGHT:light==1&&longSpan?SHROOMLIGHT:STEEL;
+        int brightness=pane==OCHRE_FROGLIGHT?LightTexture.FULL_BRIGHT:
+            pane==SHROOMLIGHT?LightTexture.pack(10,8):lit;
+        mesh.box(p.last(),pane,brightness,x,-.048f,0,length,.023f,width);
+        if(detail)for(int i=-1;i<=1;i+=2)box(RIM,x,-.049f,i*width*.5f,length+.04f,.032f,.027f);
     }
 }

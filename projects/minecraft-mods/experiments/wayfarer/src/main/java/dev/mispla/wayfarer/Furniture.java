@@ -64,7 +64,8 @@ class Furniture extends Block {
         Sconce(){super(Furnishing.SCONCE);registerDefaultState(defaultBlockState().setValue(LIGHT,2));}
         protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FRONT,LIGHT);}
     }
-    private static final class Pendant extends Furniture {
+    private static final class Pendant extends Furniture implements EntityBlock {
+        public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new Pivot(pos,state);}
         Pendant(){super(Furnishing.PENDANT);registerDefaultState(defaultBlockState().setValue(LIGHT,2));}
         protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(LIGHT);}
     }

@@ -36,7 +36,7 @@ public final class Wayfarer implements ModInitializer {
     static final Block DESK=new Interior.Desk(), LAMP=new Interior.Lamp();
     static final Block[] FITTINGS=java.util.Arrays.stream(Furnishing.ALL).map(Furniture::create).toArray(Block[]::new);
     static final RigSocket ARM=new RigSocket(RigPlan.Kind.ARM), BELT=new RigSocket(RigPlan.Kind.BELT),
-        FAN=new RigSocket(RigPlan.Kind.FAN);
+        FAN=new RigSocket.Crown();
     static final Block CABINET=new CabinStorage();
     static BlockEntityType<Furniture.Pivot> PIVOT_TYPE;
     static final Block RAIL=new SlideRail(), SHOE=new SlideRail.Shoe();
@@ -106,7 +106,7 @@ public final class Wayfarer implements ModInitializer {
         part("swing_arm",ARM);part("belt_unit",BELT);part("crown_rotor",FAN);
         PIVOT_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("fitting_pivot"),
             FabricBlockEntityTypeBuilder.create(Furniture.Pivot::new,Furnishing.TABLE.block(),
-                Furnishing.CLOCK.block(),Furnishing.BLIND.block()).build());
+                Furnishing.CLOCK.block(),Furnishing.BLIND.block(),Furnishing.PENDANT.block()).build());
         CabinRest.init();
         Registry.register(BuiltInRegistries.BLOCK,id("slide_shoe"),SHOE);
         Registry.register(BuiltInRegistries.BLOCK,id("wing"),WING);

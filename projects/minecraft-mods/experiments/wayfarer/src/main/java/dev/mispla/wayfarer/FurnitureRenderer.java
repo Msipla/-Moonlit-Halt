@@ -89,6 +89,7 @@ final class FurnitureRenderer implements BlockEntityRenderer<Furniture.Pivot> {
     public void render(Furniture.Pivot pivot,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
         var s=pivot.getBlockState();
         if(!(s.getBlock() instanceof Furniture f)||pivot.getLevel()==null)return;
+        if(f.kind==PENDANT){CabinBell.draw(pivot,partial,pose,buffers,light,overlay);return;}
         double now=pivot.getLevel().getGameTime()+(double)partial;
         float mode=-1;
         if(f.kind==CLOCK&&HelmRenderer.linked(pivot)){
