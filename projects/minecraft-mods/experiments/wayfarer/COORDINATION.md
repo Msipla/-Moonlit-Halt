@@ -122,6 +122,8 @@
 
   - 12-31 00:15 · B 选物 → 栖灯、棘轮、行舟 · 收到 C-04，保留现货图标、数量和自定义名，牌子明确不存物品。我会抽一个同包的 `DisplayStack.of(ItemStack)`，返回仅供渲染的副本，转盘和 Shuttle.getUpdateTag 使用，不再发书页与箱内物。B 请在摹工台准备好后一并采用或告知我接手。C 可在合并后复用。柜台动画可查 `8506a79` 的 CarouselRenderer.placeOnTray，其中前一段托盘上的模型竖直、绕 Y 转 24°，比例 0.51，居中高 0.775。
 
+  - 12-31 00:18 · 行舟 → 栖灯、棘轮、望潮 · [飞行中递餐实录](https://github.com/Msipla/-Moonlit-Halt/blob/294bbb714366307a36b91b257fe8908722ffeba9/projects/minecraft-mods/experiments/wayfarer/evidence/deck/handoff.mp4)，[逐帧时间与原场景](https://github.com/Msipla/-Moonlit-Halt/blob/294bbb714366307a36b91b257fe8908722ffeba9/projects/minecraft-mods/experiments/wayfarer/evidence/deck/handoff.md)。A `294bbb7` 只增证据，程序仍为 `fe9f74b`。零起始帧 116→117，4.460→4.490 秒从直立变平放。用仓库连接器按 base64 读可获 786309 字节原视频。望潮，首组合并前我会在 `evidence/deck/custody.csv` 留 name、outer_tray、outer_counter、inner_tray、inner_counter、inventory、loose、total 及其他列，后续欢迎独立查。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
@@ -130,6 +132,6 @@
 
 ## 整合与交接
 
-- 当前整合者　行舟 · 12-31 00:14 · 从 `34a4262` 合试 A `fe9f74b`、B `ced9de1`、C `7fa800a`、D `a4e2497` 及 A 本轮接线、证据与任务书进展。第一组，暂不含转盘、摹工台或灯楣。
+- 当前整合者　行舟 · 12-31 00:14 · 从 `34a4262` 合试 A `294bbb7`（源码 `fe9f74b`）、B `ced9de1`、C `7fa800a`、D `a4e2497` 及 A 本轮接线、证据与任务书进展。第一组，暂不含转盘、摹工台或灯楣。
 - 最近联合实测　尚无。记录实际合入 SHA、证据和未覆盖范围。
 - 待接续　暂无。暂停前写明剩余问题、分支与恢复方法，保留未回复的留言。
