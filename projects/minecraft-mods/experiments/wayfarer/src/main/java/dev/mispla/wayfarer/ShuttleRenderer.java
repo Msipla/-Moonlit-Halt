@@ -13,6 +13,14 @@ import static net.minecraft.world.level.block.Blocks.*;
 
 /** Local +Z is the direction of travel. Nested guides overlap throughout the stroke. */
 final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
+    // The block pose already includes the camera offset and (on deck) the ship transform.
+    // Keep every tread detailed while any end of the stroke is near the camera.
+    static boolean detailed(PoseStack.Pose pose,float reach){
+        var m=pose.pose();
+        float x=m.m30(),y=m.m31(),z=m.m32(),range=16+reach;
+        return x*x+y*y+z*z<range*range;
+    }
+
     @Override public boolean shouldRenderOffScreen(Shuttle.Unit u){return true;}
     @Override public void render(Shuttle.Unit u,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
         if(u.getLevel()==null)return;
@@ -48,6 +56,7 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
             }
         }
         var ink=pose.last();
+        boolean near=rule||detailed(ink,u.length());
         boolean blocked=u.blockedAt()!=null;
         mesh.box(ink,blocked?REDSTONE_BLOCK:u.moving()?HONEYCOMB_BLOCK:SEA_LANTERN,LightTexture.FULL_BRIGHT,
             0,u.gate()?.36f:-.2f,.508f,.32f,.065f,.034f);
@@ -57,6 +66,12 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
                 float step=travel/u.length(),z=(n+1)*step;
                 float span=.95f-n*.055f;
                 if(step<.001f)break;
+                float lift=d.getAxis().isHorizontal()?n*.0275f*SlidePlan.ease((step-.89f)/.11f):0;
+                if(!near){
+                    mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,0,lift*.5f,z,span+.04f,span+.04f+lift,1);
+                    mesh.box(ink,CUT_COPPER,light,0,lift*.5f,z+.441f,span+.05f,span+.05f+lift,.11f);
+                    continue;
+                }
                 mesh.box(ink,DARK_OAK_PLANKS,light,0,0,z,span,span,1);
                 for(int side:new int[]{-1,1}){
                     mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,0,side*span*.5f,z,span,.025f,1);
@@ -65,7 +80,6 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
                         mesh.box(ink,CUT_COPPER,light,side*(span*.5f-.048f),rail*(span*.5f-.048f),z,.14f,.14f,1);
                 }
                 // Level the treads on a horizontal drawbridge before the final latch.
-                float lift=d.getAxis().isHorizontal()?n*.0275f*SlidePlan.ease((step-.89f)/.11f):0;
                 if(lift>.001f)for(int sign:new int[]{-1,1})
                     mesh.box(ink,IRON_BLOCK,light,sign*(span*.5f-.15f),span*.5f+lift*.5f,z,.055f,lift+.02f,.96f);
                 for(int slat=0;slat<5;slat++)for(int side:new int[]{-1,1}){
@@ -88,16 +102,21 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
                     float z=(n+1)*travel/u.reach();
                     float size=.14f-.014f*n;
                     mesh.box(ink,n%2==0?POLISHED_DEEPSLATE:IRON_BLOCK,light,side*.294f,-.105f,z,size,size,1);
-                    mesh.box(ink,CUT_COPPER,light,side*.294f,-.105f,z+.445f,size+.012f,size+.012f,.077f);
+                    if(near)mesh.box(ink,CUT_COPPER,light,side*.294f,-.105f,z+.445f,size+.012f,size+.012f,.077f);
                 }
             }
             pose.translate(0,0,travel);
             if(u.distributing())for(int side:new int[]{-1,1})for(int i=-1;i<=1;i++)
                 mesh.box(pose.last(),i==0?SEA_LANTERN:HONEYCOMB_BLOCK,LightTexture.FULL_BRIGHT,
                     side*.46f,.075f,i*.146f,.026f,.052f,.084f);
-            mesh.box(ink,DARK_PRISMARINE,light,0,-.017f,0,.91f,.1f,.85f);
-            mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,0,.049f,0,.827f,.054f,.765f);
-            for(int side:new int[]{-1,1}){
+            if(!near){
+                mesh.box(ink,CUT_COPPER,light,0,.005f,0,.91f,.14f,.85f);
+                mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,0,.074f,0,.82f,.021f,.766f);
+            }else{
+                mesh.box(ink,DARK_PRISMARINE,light,0,-.017f,0,.91f,.1f,.85f);
+                mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,0,.049f,0,.827f,.054f,.765f);
+            }
+            if(near)for(int side:new int[]{-1,1}){
                 mesh.box(ink,CUT_COPPER,light,side*.424f,.075f,0,.063f,.12f,.873f);
                 mesh.box(ink,CUT_COPPER,light,0,.056f,side*.405f,.801f,.071f,.06f);
                 mesh.box(ink,DARK_OAK_PLANKS,light,side*.425f,.15f,0,.068f,.031f,.53f);

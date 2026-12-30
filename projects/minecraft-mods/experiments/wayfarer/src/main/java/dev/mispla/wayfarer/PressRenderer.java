@@ -17,6 +17,7 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
         m.translate(.5,0,.5);
         m.mulPose(Axis.YP.rotationDegrees(-bed.getBlockState().getValue(PatternPress.FRONT).toYRot()));
         double now=bed.getLevel().getGameTime()+(double)partial;
+        boolean near=ShuttleRenderer.detailed(m.last(),0);
         float t=bed.closed(now);
         int out=bed.output();
         mesh.box(m.last(),out>=0?SEA_LANTERN:bed.taught()?HONEYCOMB_BLOCK:DARK_PRISMARINE,
@@ -25,7 +26,8 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
             mesh.box(m.last(),bed.ordering()?SEA_LANTERN:CUT_COPPER,LightTexture.FULL_BRIGHT,
                 sign*.247f,.13f,.505f,.066f,.067f,.024f);
         }
-        for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++){
+        if(!near)mesh.box(m.last(),STRIPPED_SPRUCE_WOOD,light,0,.247f,.03f,.837f,.031f,.837f);
+        else for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++){
             int i=(z+1)*3+x+1;
             var item=bed.getItem(i);
             var tile=!item.isEmpty()?CUT_COPPER:bed.wants(i)!=Items.AIR?HONEYCOMB_BLOCK:DARK_PRISMARINE;
@@ -35,7 +37,7 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
         for(int sign:new int[]{-1,1}){
             m.pushPose();m.translate(.447*sign,.315,-.354);m.mulPose(Axis.XP.rotationDegrees(270*t));
             mesh.box(m.last(),POLISHED_DEEPSLATE,light,0,0,0,.092f,.18f,.18f);
-            for(int i=0;i<6;i++){
+            if(near)for(int i=0;i<6;i++){
                 m.mulPose(Axis.XP.rotationDegrees(60));
                 mesh.box(m.last(),CUT_COPPER,light,0,.103f,0,.087f,.067f,.08f);
             }
@@ -45,7 +47,10 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
         m.pushPose();m.translate(0,.31,-.368);
         m.mulPose(Axis.XP.rotationDegrees(-88*(1-t)));
         // A lattice keeps the small samples visible through the standing lid.
-        for(int i=0;i<=3;i++){
+        if(!near){
+            mesh.box(m.last(),CUT_COPPER,light,0,0,.345f,.80f,.055f,.71f);
+            mesh.box(m.last(),DARK_PRISMARINE,light,0,-.03f,.345f,.61f,.031f,.55f);
+        }else for(int i=0;i<=3;i++){
             mesh.box(m.last(),CUT_COPPER,light,(i-1.5f)*.25f,0,.345f,.05f,.058f,.71f);
             mesh.box(m.last(),DARK_PRISMARINE,light,0,0,.231f*i,.79f,.075f,.045f);
         }
@@ -69,6 +74,7 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
         else for(int i=0;i<9;i++){
             var s=bed.getItem(i);
             boolean sample=s.isEmpty();
+            if(sample&&!near)continue;
             if(sample&&bed.wants(i)!=Items.AIR)s=new ItemStack(bed.wants(i));
             if(s.isEmpty())continue;
             float x=(i%3-1)*.283f,y=.306f,z=.03f+(i/3-1)*.283f;

@@ -150,19 +150,46 @@ def works():
             "blockage not isolated or production incomplete")
 
 
-def saved():
-    with (ROOT / "factory_saved.csv").open(encoding="utf-8", newline="") as f:
+def detail():
+    from statistics import median
+    with (ROOT / "detail.csv").open(encoding="utf-8", newline="") as f:
+        data = list(csv.DictReader(f))
+    require(len(data) >= 272, "short render run")
+    groups = {n: [] for n in range(3)}
+    last = 0
+    for n, row in enumerate(data, 1):
+        tick = int(row["server_tick"])
+        require(int(row["frame"]) == n and tick >= last and int(row["world_render_ns"]) > 0
+                and row["force_full"] == ("true" if n % 4 in (0, 1) else "false"), "ABBA sequence", row)
+        last = tick
+        # Skip warmup, screenshot quartets and the quartet following each.
+        if n % 4 or n <= 40 or n in (68, 72, 208, 212, 216):
+            continue
+        abba = data[n-4:n]
+        if len({r["phase"] for r in abba}) != 1:
+            continue
+        a, b, c, d = [int(r["world_render_ns"]) / 1e6 for r in abba]
+        groups[int(row["phase"])].append(((a+d)/2, (b+c)/2))
+    for label, pairs in [*groups.items(), ("all", sum(groups.values(), []))]:
+        require(len(pairs) >= 5, "too few same-phase quartets")
+        print("phase", label, len(pairs), "pairs, median ms %.2f vs %.2f, saving %.1f%%, faster %d" %
+              (median(a for a, b in pairs), median(b for a, b in pairs),
+               100 * median(1 - b/a for a, b in pairs), sum(b < a for a, b in pairs)))
+
+
+def saved(name, loaves):
+    with (ROOT / name).open(encoding="utf-8", newline="") as f:
         depots = list(csv.DictReader(f))
     coords = set()
     for r in depots:
         x, z = int(r["column"]), int(r["row"])
         coords.add((x, z))
         require(all(r[k] == "0" for k in ("hopper_wheat", "bed_wheat", "bed_bread", "tray_bread", "span"))
-                and r["barrel_bread"] == "3" and r["door"] == "19" and r["paired"] == "1"
+                and int(r["barrel_bread"]) == loaves and r["door"] == "19" and r["paired"] == "1"
                 and r["recipe"] == "minecraft:bread" and int(r["obstructions"]) == (1664 if x == 0 else 0),
                 "saved station state", r)
     require(len(depots) == 64 and coords == {(x, z) for x in range(8) for z in range(8)}, "station grid")
-    print("factory_saved.csv", len(depots), "stations")
+    print(name, len(depots), "stations")
 
 
 if __name__ == "__main__":
@@ -171,5 +198,7 @@ if __name__ == "__main__":
     line()
     crossing()
     works()
-    saved()
+    saved("factory_saved.csv", 3)
+    saved("reopened.csv", 5)
+    detail()
     print("Workshop samples consistent")
