@@ -1,0 +1,50 @@
+"""Replay the 520-block room on the integrated build. No fabricated departure signals."""
+from pathlib import Path
+from math import dist, isfinite
+
+from check_cabin_recording import table
+from check_sailing_study import assert_actions, passage, pictures
+from check_tidehouse import require
+
+
+ROOT = Path(__file__).resolve().parents[1]/"evidence/lamplight"
+
+
+def deck(path, *, count, start, travel, world_off, server_off, parked, samples, gaps):
+    assert_actions(path)
+    ticks = passage(path, count=count, start=start, travel=travel, airborne=world_off)
+    rows = table(path, "deck")
+    require(len(rows)==len(ticks), "missing server tick end")
+    below = []
+    for t, r in zip(ticks,rows):
+        require(t["world"]==r["world"], r)
+        require(r["aboard"]==r["owner"]=="true" and r["health"]=="20.000", r)
+        require(r["moored"]==t["moored"] and r["ground"] in {"true","false"}, r)
+        require(all(isfinite(float(r[k])) for k in ("x","y","z","dx","dy","dz","speed","omega","fall")), r)
+        if r["ground"]=="false":
+            below.append(int(r["world"]))
+        if r["moored"]=="true":
+            require(float(r["speed"])==float(r["omega"])==0, r)
+    require(below==server_off, ("server-end ground loss",below))
+    require(rows[-parked-1]["moored"]=="false", "earlier stop")
+    held = rows[-parked:]
+    require(parked>=60 and all(r["moored"]=="true" for r in held), "partial hold")
+    changes = []
+    for keys in (("x","y","z"),("dx","dy","dz")):
+        positions = [tuple(float(x[k]) for k in keys) for x in held]
+        changes.append(max(dist(p,positions[0]) for p in positions))
+    require(changes[0]==0 and changes[1]<.015625, ("displacement",changes))
+    frames = pictures(path)
+    require(len(frames)==samples, "incomplete replay")
+    ns = [int(r["elapsed_ns"]) for r in frames]
+    require(all(abs(n*.000001-float(r["ms"]))<=.00051 for n,r in zip(ns,frames)), "frame timestamps")
+    delays = [(b-a)*1e-6 for a,b in zip(ns,ns[1:])]
+    n = sum(d>250 for d in delays)
+    require(n==gaps, "timing record changed")
+    print(f"{path.name}: {parked} ticks at rest, drift {changes[0]}, relative excursion {changes[1]:.7f}")
+    print(f"server ground false ticks {below}, max presentation gap {max(delays):.3f} ms, {n} over 250 ms")
+
+
+if __name__=="__main__":
+    deck(ROOT/"flight", count=843, start=528, travel=60.28416, world_off=1,
+         server_off=[1075], parked=101, samples=353, gaps=9)

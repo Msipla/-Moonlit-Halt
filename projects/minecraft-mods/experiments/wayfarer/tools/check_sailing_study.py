@@ -11,8 +11,8 @@ from check_tidehouse import require
 ROOT = Path(__file__).resolve().parents[1]/"evidence/gauge/passage"
 
 
-def assert_actions():
-    data = (ROOT/"play.txt").read_text(encoding="utf8").splitlines()
+def assert_actions(root=ROOT):
+    data = (root/"play.txt").read_text(encoding="utf8").splitlines()
     expected = ["same static supper template","loaded carousel refused","book in barrel preflight",
                 "connected and sealed","empty paired preflight","on own ship",
                 "book and relative pairing survived assembly","returned original stock",
@@ -24,17 +24,20 @@ def assert_actions():
     # A misplaced name check on a presentation-only stack is retained in the record.
     # Reject any other warning or a server-side loss of the real item's name.
     alerts=[s for s in data if " FAIL " in s]
+    if root != ROOT:
+        require(not alerts, alerts)
+        return
     require(len(alerts)==52 and all(s.startswith("client FAIL name ") and
             1043<=int(s.split()[3])<=1122 for s in alerts), "unexpected check result")
     print(f"{len(alerts)} client-only name warnings, no server name loss")
 
 
-def passage():
-    rows = table(ROOT, "passage")
-    require(len(rows)==762 and rows[0]["world"]=="636", "partial passage")
+def passage(root=ROOT, *, count=762, start=636, airborne=91, travel=60.737775):
+    rows = table(root, "passage")
+    require(len(rows)==count and int(rows[0]["world"])==start, "partial passage")
     route=[]
     for i,r in enumerate(rows):
-        require(int(r["world"])==636+i and int(r["sample"])==1+i, r)
+        require(int(r["world"])==start+i and int(r["sample"])==1+i, r)
         require(r["aboard"]==r["sealed"]=="true" and r["books"]==r["linked"]==r["total"]=="1",r)
         require(r["key"]=="0" and r["ground"] in ("true","false"),r)
         require(all(math.isfinite(float(r[k])) for k in ("x","y","z","dx","dy","dz")),r)
@@ -61,13 +64,14 @@ def passage():
     require(starts==sorted(set(starts)), "service out of sequence")
     off=sum(r["ground"]=="false" for r in rows)
     dist=float(rows[0]["z"])-float(rows[-1]["z"])
-    require(off==91 and abs(dist-60.737775)<.00001, "wrong flight")
+    require(off==airborne and abs(dist-travel)<.00001, "wrong flight")
     require(len({r["z"] for r in rows[-60:]})==1,"drift while parked")
     print(f"{len(rows)} ticks on board, {dist:.6f} north, ground false on {off} ticks")
+    return rows
 
 
-def pictures():
-    c=footage(ROOT,["departure","write","supper","collect","lamp","moored"])
+def pictures(root=ROOT):
+    c=footage(root,["departure","write","supper","collect","lamp","moored"])
     for k in ("rail","plate","lit_n","lit_e","lit_w","red_lamp"):
         track(c,k,["0","1","0"])
     for k in ("blind_folded","window_folded","table_folded"):
@@ -76,6 +80,7 @@ def pictures():
     track(c,"menu",["-","class_3935","-","class_3935","-","class_3935","-"])
     require(next(i for i,r in enumerate(c) if r["hand"]=="pumpkin_pie")==
             max(i for i,r in enumerate(c) if r["plate"]=="1")+1,"plate to hand")
+    return c
 
 
 if __name__=="__main__":
