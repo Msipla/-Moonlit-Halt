@@ -26,11 +26,13 @@ final class Slide {
     boolean out(){return open||moving();}
     Map<BlockPos,Integer> cargo(){return cargo;}
     float position(double now){
+        if(!moving())return open?plan.travel():0;
         float f=CabinMotion.travel(now-start,plan.duration());
         return (open?1-f:f)*plan.travel();
     }
     // Lift before the main stroke, and lower onto the stops on approach.
     float leaf(double now){
+        if(!moving())return 0;
         return 40*CabinMotion.fold(now-start,plan.duration());
     }
     static boolean busy(ServerLevel level,BlockPos pos){

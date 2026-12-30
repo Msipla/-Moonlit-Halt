@@ -3,6 +3,7 @@ package dev.mispla.wayfarer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import java.util.WeakHashMap;
+import net.minecraft.core.BlockPos;
 import org.joml.Vector3d;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
@@ -63,6 +64,9 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
     }
     private static final WeakHashMap<Drive,Motion> shafts=new WeakHashMap<>();
 
+    static java.util.Map<BlockPos,Integer> room(Drive d){
+        return shafts.computeIfAbsent(d,k->new Motion()).rail.contents(d);
+    }
     static float progress(Drive drive,Shift shift,double now){
         if(drive==null)return shift.position(now);
         return shafts.computeIfAbsent(drive,k->new Motion()).clock.sample(shift,now);
@@ -73,6 +77,7 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         else unit.draw(rig,motion.roll+motion.prop.angle(),motion.roll,0);
     }
 
+    @Override public int getViewDistance(){return 256;}
     public boolean shouldRenderOffScreen(Drive drive) {return true;}
     public void render(Drive drive,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
         if(drive.getLevel()==null)return;

@@ -71,27 +71,32 @@ final class CabinBell {
     }
 
     static void draw(Furniture.Pivot lamp,float dt,PoseStack p,MultiBufferSource out,int light,int overlay){
-        boolean here=aboard!=null&&HelmRenderer.linked(lamp);
+        draw(lamp.getLevel().getGameTime(),lamp.getBlockPos(),lamp.tap,aboard!=null&&HelmRenderer.linked(lamp),
+            0,0,dt,p,out,light,overlay);
+    }
+
+    static void draw(long now,BlockPos mount,long tap,boolean here,float swingX,float swingZ,float dt,
+                     PoseStack p,MultiBufferSource out,int light,int overlay){
         float tilt=here?Mth.lerp(dt,last,angle):0;
-        float elapsed=lamp.getLevel().getGameTime()-lamp.tap+dt;
+        float elapsed=now-tap+dt;
         if(elapsed>=0&&elapsed<28){
             float fall=1-elapsed/28;
             tilt+=23*fall*fall*Mth.sin(elapsed*.75f);
         }
-        long phase=Math.floorMod(lamp.getLevel().getGameTime(),2400);
-        float beat=(float)((phase+dt)*Math.PI/12+lamp.getBlockPos().getX()%17);
-        float gust=here&&exposed.contains(lamp.getBlockPos())?Mth.lerp(dt,oldWind,wind):0;
+        long phase=Math.floorMod(now,2400);
+        float beat=(float)((phase+dt)*Math.PI/12+mount.getX()%17);
+        float gust=here&&exposed.contains(mount)?Mth.lerp(dt,oldWind,wind):0;
         var mesh=new RigMesh(out,overlay);
         p.pushPose();
         p.translate(.5,5.07/16,.5);
-        p.mulPose(Axis.XP.rotationDegrees(tilt+gust*(9+12*Mth.sin(beat))));
-        p.mulPose(Axis.ZP.rotationDegrees(tilt*.45f+gust*(14+12*Mth.cos(beat))));
+        p.mulPose(Axis.XP.rotationDegrees(swingX+tilt+gust*(9+12*Mth.sin(beat))));
+        p.mulPose(Axis.ZP.rotationDegrees(swingZ+tilt*.45f+gust*(14+12*Mth.cos(beat))));
         mesh.box(p.last(),EXPOSED_CUT_COPPER,light,0,-.023f,0,.255f,.049f,.255f);
         for(int i=0;i<4;i++){
             p.mulPose(Axis.YP.rotationDegrees(90));
             mesh.box(p.last(),i%2==0?CUT_COPPER:OXIDIZED_CUT_COPPER,light,.095f,-.113f,0,.04f,.16f+i*.017f,.04f);
         }
-        p.mulPose(Axis.ZP.rotationDegrees(-tilt*.7f+gust*16*Mth.sin(beat)));
+        p.mulPose(Axis.ZP.rotationDegrees(-swingZ*.47f-tilt*.7f+gust*16*Mth.sin(beat)));
         mesh.box(p.last(),DARK_PRISMARINE,light,0,-.139f,0,.026f,.232f,.026f);
         mesh.box(p.last(),GOLD_BLOCK,light,0,-.175f,0,.068f,.061f,.068f);
         mesh.box(p.last(),WARPED_PLANKS,light,0,-.26f,0,.095f,.074f,.035f);

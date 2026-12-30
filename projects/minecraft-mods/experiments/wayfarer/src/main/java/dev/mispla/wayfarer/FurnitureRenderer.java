@@ -88,20 +88,22 @@ final class FurnitureRenderer implements BlockEntityRenderer<Furniture.Pivot> {
     }
     public void render(Furniture.Pivot pivot,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
         var s=pivot.getBlockState();
-        if(!(s.getBlock() instanceof Furniture f)||pivot.getLevel()==null)return;
+        if(!(s.getBlock() instanceof Furniture f)||pivot.getLevel()==null||MovingSurfaces.managed(pivot.getBlockPos()))return;
         if(f.kind==PENDANT){CabinBell.draw(pivot,partial,pose,buffers,light,overlay);return;}
         double now=pivot.getLevel().getGameTime()+(double)partial;
-        float mode=-1;
-        if(f.kind==CLOCK&&HelmRenderer.linked(pivot)){
-            mode=Cockpit.mode;
-            var drive=ShiftDisplay.currentDrive();
-            if(drive!=null&&drive.shift!=null){
-                var shift=drive.shift;
-                float step=Shift.cam(RotorRenderer.progress(drive,shift,now),.18f,.82f);
-                mode=shift.from().ordinal()+step*(shift.to().ordinal()-shift.from().ordinal());
-            }
-        }
+        float mode=f.kind==CLOCK&&HelmRenderer.linked(pivot)?dial(now):-1;
         new Draw(s,pose,buffers,light,overlay).render(f.kind,pivot.pose(now),mode);
+    }
+    static float dial(double now){
+        var drive=ShiftDisplay.currentDrive();
+        if(drive==null||drive.shift==null)return Cockpit.mode;
+        var shift=drive.shift;
+        float step=Shift.cam(RotorRenderer.progress(drive,shift,now),.18f,.82f);
+        return shift.from().ordinal()+step*(shift.to().ordinal()-shift.from().ordinal());
+    }
+    static void hinges(BlockState state,float fold,float mode,PoseStack pose,MultiBufferSource out,int light,int overlay){
+        if(state.getBlock() instanceof Furniture f&&(f.kind.moving()||f.kind==BUNK))
+            new Draw(state,pose,out,light,overlay).render(f.kind,fold,mode);
     }
     static void display(BlockState s,float stow,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
         display(s,stow,pose,buffers,light,overlay,-1);

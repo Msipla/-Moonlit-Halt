@@ -34,13 +34,17 @@ final class Lamplight {
     private static final class Room {
         private Map<BlockPos,Pool> lamps=Map.of();
         private long next;
-        private boolean moving;
+        private SlidePlan plan;
+        private Map<BlockPos,Integer> contents=Map.of();
         private BlockPos last;
         private void locate(ClientLevel w,BlockPos center,Drive d){
             var slide=d==null?null:d.slide;
-            boolean live=slide!=null&&slide.moving();
-            boolean handoff=moving!=live;
-            if(!handoff&&w.getGameTime()<next&&last!=null&&last.distSqr(center)<25)return;
+            var current=slide==null?null:slide.plan;
+            var cargo=current==null?Map.<BlockPos,Integer>of():RotorRenderer.room(d);
+            boolean changed=!Objects.equals(plan,current);
+            if(!changed&&contents==cargo&&w.getGameTime()<next&&last!=null&&last.distSqr(center)<25)return;
+            if(changed)lamps=Map.of();
+            contents=cargo;plan=current;
             last=center;next=w.getGameTime()+6;
             var found=new LinkedHashMap<BlockPos,Pool>();
             int lowY=d==null?center.getY()-12:center.getY();
@@ -60,27 +64,26 @@ final class Lamplight {
                         var s=section.getBlockState(i,j,k);
                         if(!lamp(s))continue;
                         var pos=new BlockPos(cx*16+i,cy*16+j,cz*16+k);
-                        if(live&&slide.cargo().containsKey(pos.subtract(center).relative(slide.plan.face(),slide.open?-slide.plan.travel():0)))continue;
-                        add(found,pos,false,handoff);
+                        if(plan!=null&&MovingSurfaces.managed(pos)&&MovingSurfaces.carries(s))continue;
+                        add(found,pos,false);
                     }
                 }
             }
-            if(live)slide.cargo().forEach((at,id)->{
-                if(lamp(SlidePlan.material(id)))add(found,center.offset(at),true,handoff);
+            contents.forEach((at,id)->{
+                if(lamp(SlidePlan.material(id)))add(found,center.offset(at),true);
             });
-            lamps=found;moving=live;
+            lamps=found;
         }
-        private void add(Map<BlockPos,Pool> found,BlockPos at,boolean carriage,boolean force){
+        private void add(Map<BlockPos,Pool> found,BlockPos at,boolean carriage){
             Pool pool=lamps.get(at);
             if(pool==null||pool.carriage!=carriage)pool=new Pool(at,carriage);
-            if(force)pool.next=0;
             found.put(at,pool);
         }
         void gather(WorldRenderContext ctx,Drive d,Matrix4d frame,Vector3d eye){
             var w=ctx.world();
             locate(w,d==null?BlockPos.containing(eye.x,eye.y,eye.z):d.getBlockPos(),d);
             float mx=0,mz=0;
-            if(moving){
+            if(plan!=null){
                 var slide=d.slide;
                 float step=slide.position(w.getGameTime()+(double)ctx.tickDelta());
                 mx=step*slide.plan.face().getStepX();mz=step*slide.plan.face().getStepZ();
@@ -120,16 +123,18 @@ final class Lamplight {
         long next;
         LightCast cast;
         LightCast[] stops;
+        final long[] refresh=new long[7];
         BlockState[] grid;
         Pool(BlockPos pos,boolean carriage){this.pos=pos;this.carriage=carriage;}
         BlockState read(ClientLevel w,Drive d,BlockPos at){
             if(carriage){
-                Integer id=d.slide.cargo().get(at.subtract(d.getBlockPos()));
+                Integer id=RotorRenderer.room(d).get(at.subtract(d.getBlockPos()));
                 return id==null?Loft.EMPTY:SlidePlan.material(id);
             }
             if(!w.hasChunkAt(at))return Loft.EMPTY;
             var s=w.getBlockState(at);
-            return s.is(Wayfarer.SHOE)?Loft.EMPTY:s;
+            return s.is(Wayfarer.SHOE)||d!=null&&d.slide.plan!=null&&MovingSurfaces.managed(at)
+                &&MovingSurfaces.carries(s)?Loft.EMPTY:s;
         }
         boolean update(ClientLevel w){
             long now=w.getGameTime();
@@ -167,7 +172,8 @@ final class Lamplight {
         private void landing(VertexConsumer out,float strength,int stop,float offset){
             if(strength<.005f)return;
             var axis=drive.slide.plan.face();
-            if(stops[stop]==null){
+            if(stops[stop]==null||drive.getLevel().getGameTime()>=refresh[stop]){
+                refresh[stop]=drive.getLevel().getGameTime()+12;
                 var state=grid.clone();
                 var source=pos.relative(axis,stop);
                 var w=drive.getLevel();
@@ -178,7 +184,7 @@ final class Lamplight {
                     at.setWithOffset(source,i,j,k);
                     if(!w.hasChunkAt(at))continue;
                     var real=w.getBlockState(at);
-                    if(!real.is(Wayfarer.SHOE))state[slot]=real;
+                    if(!real.is(Wayfarer.SHOE)&&!(MovingSurfaces.managed(at)&&MovingSurfaces.carries(real)))state[slot]=real;
                 }
                 stops[stop]=new LightCast(state);
                 stops[stop].bake(grid);

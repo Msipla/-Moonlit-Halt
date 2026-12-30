@@ -85,6 +85,22 @@ final class SlideTest {
             restart.read(live,true);
             require(!restart.moving(),"invalid stock");
         }
+        // Same stroke at 20 and 80 fps, including the free swing after the latch.
+        var coarse=new CabinMotion.Pendulum();
+        var fine=new CabinMotion.Pendulum();
+        float peak=0,tail=0;
+        int duration=CabinMotion.duration(2);
+        for(int i=0;i<=4*(duration+100);i++){
+            double now=i/4.;
+            float step=2*CabinMotion.travel(now,duration);
+            float tilt=fine.sample(now,step);
+            if(i%4==0)require(Math.abs(tilt-coarse.sample(now,step))<2,"frame-rate dependence");
+            peak=Math.max(peak,Math.abs(tilt));
+            if(now>=duration)tail=Math.max(tail,Math.abs(tilt));
+        }
+        require(peak>7&&peak<=20&&tail>.6&&tail<peak,"pendulum impulse and damping");
+        require(Math.abs(fine.sample(duration+101,2))<.02,"comes to rest");
+        require(fine.sample(3,0)==0,"rewind resets pendulum");
         require(SlidePlan.decode(new byte[0])==null,"old saves");
         require(SlidePlan.decode(new byte[]{1,1,1,2,2,2,4,1})==null,"direction");
         require(SlidePlan.decode(new byte[]{1,1,1,12,6,12,1,1})==null,"volume");

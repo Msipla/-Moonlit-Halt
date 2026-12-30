@@ -255,7 +255,7 @@ public final class Cockpit implements ClientModInitializer {
                 if(client.player!=null)Cabin.update(client.player,pos,dry,room);
             });
         });
-        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->Lamplight.clear());
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{Lamplight.clear();MovingSurfaces.clear();});
         ClientTickEvents.END_CLIENT_TICK.register(mc->{
             if (mc.player == null) { ticks=brakeTicks=0; keel=null; fix=null; }
             if (brakeTicks>0 && !mc.isPaused()) brakeTicks--;
@@ -305,6 +305,7 @@ public final class Cockpit implements ClientModInitializer {
             }
         });
         net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.AFTER_ENTITIES.register(LaunchPreview::render);
+        net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.START.register(ctx->MovingSurfaces.update());
         net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.LAST.register(Wash::render);
         net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.LAST.register(Lamplight::render);
         net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.AFTER_ENTITIES.register(ctx->{
