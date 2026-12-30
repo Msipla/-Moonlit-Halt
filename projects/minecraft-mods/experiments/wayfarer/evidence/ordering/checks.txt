@@ -1,0 +1,247 @@
+booth / first / 13 OK / 0 FAIL
+OK tidehouse reproduced, shut and linked
+OK room behind original stove
+OK survival placement Block{wayfarer:carousel} Block{wayfarer:carousel}[facing=south]
+OK survival placement Block{wayfarer:order_panel} Block{wayfarer:order_panel}[facing=south]
+OK customer menu wired to stockroom, clear rail
+OK three loaded, last key waiting for fresh salmon
+OK book hidden from panel packets
+OK one fish cooked and stocked from linked hopper
+step 1 at 108
+client action 1 SUCCESS (-0.28121844207599345, 72.26571963811367, 2.25)
+OK first person lower right orders hot fish
+step 2 at 129
+OK first portion on plate, second in stock, table open and lamps ready
+step 3 at 240
+step 4 at 273
+client action 4 SUCCESS (-0.7187815579240066, 72.26571963811367, 2.25)
+OK first person lower left orders same named book
+step 5 at 295
+OK journal heading only on shuttle
+OK occupied serving plate stops full journal one block before counter
+step 6 at 391
+
+booth / reload / 8 OK / 0 FAIL
+OK journal heading only on shuttle
+OK cold start retains exactly two fish, one journal and panel link
+step 7 at 16
+client action 7 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK first person collects supper, journal must wait
+step 8 at 34
+OK no journal details on serving counter
+OK reopened counter has original book, meal in hotbar, hatch closed
+step 9 at 102
+OK client sees physical handoff, no private pages
+step 10 at 130
+client action 10 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK book with page retrieved by ray
+step 11 at 150
+OK one meal in reserve, room at rest
+step 12 at 216
+
+journal / reload / 8 OK / 0 FAIL
+OK journal heading only on shuttle
+OK cold start retains exactly two fish, one journal and panel link
+step 7 at 174
+client action 7 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK first person collects supper, journal must wait
+step 8 at 193
+OK no journal details on serving counter
+OK reopened counter has original book, meal in hotbar, hatch closed
+step 9 at 263
+OK client sees physical handoff, no private pages
+step 10 at 291
+client action 10 SUCCESS (0.28210692302055806, 71.6875, 2.9334316387155814)
+OK book with page retrieved by ray
+step 11 at 309
+OK one meal in reserve, room at rest
+step 12 at 375
+
+oldstar / first / 3 OK / 1 FAIL
+OK legacy ship 2471 cells 16 fittings 20 motors
+step 1 at 51
+OK original cabin dry and rig stowed
+step 2 at 83
+OK airborne on original ship 1.0009158360355457
+step 3 at 180
+step 4 at 218
+FAIL legacy brake lift 1.0009158360355457 travel 16.13526070676744 maxDrift 1.7970289296291546 samples 71
+step 5 at 265
+
+course / first / 6 OK / 2 FAIL
+starship layout=2471 chunks=20 modules=16 engines=20 seal=true mode=LAND
+OK legacy ship loads
+FAIL legacy airborne
+FAIL legacy gear engaged
+OK legacy docked
+report 95 elapsed=204 worst=3.3900653427904716E-7
+baseline ( 5.000E-1  2.000E+0 -1.050E+1) SURVIVAL
+OK real view first gear test after braking
+step 3 at 0
+step 4 at 28
+step 5 at 88
+leg 2 travel 28.69405103288591 peak 0.9499474205317125 tail 8.693605658734542E-7 samples 140
+OK second gear brakes stopped
+step 6 at 139
+step 7 at 165
+step 8 at 183
+leg 4 travel 17.081575602293015 peak 1.5145169613170502 tail 9.352259495200483E-7 samples 235
+OK fourth gear brakes stopped
+step 9 at 234
+OK camera frames 83
+
+matched / first / 7 OK / 1 FAIL
+starship layout=2471 chunks=20 modules=16 engines=20 seal=true mode=LAND
+OK legacy ship loads
+OK legacy airborne
+OK legacy gear engaged
+OK legacy docked
+report 300 elapsed=300 worst=1.1345038121160774E-6 gear at 160
+baseline ( 5.000E-1  2.000E+0 -1.050E+1) SURVIVAL
+OK real view first gear test after braking
+step 3 at 0
+step 4 at 28
+step 5 at 88
+leg 2 travel 12.52981585264206 peak 3.6725159309272035 tail 2.5139007412765084E-4 samples 140
+OK second gear brakes stopped
+step 6 at 139
+step 7 at 165
+step 8 at 204
+leg 4 travel 15.884549766778946 peak 3.5024499360312396 tail 6.107237489518625E-6 samples 256
+OK fourth gear brakes stopped
+step 9 at 255
+FAIL camera frames 16
+
+prior / first / 7 OK / 1 FAIL
+starship layout=2471 chunks=20 modules=16 engines=20 seal=true mode=LAND
+OK legacy ship loads
+OK legacy airborne
+OK legacy gear engaged
+OK legacy docked
+report 300 elapsed=300 worst=7.884689343492246E-7 gear at 160
+baseline ( 5.000E-1  2.000E+0 -1.050E+1) SURVIVAL
+OK real view first gear test after braking
+step 3 at 0
+step 4 at 28
+step 5 at 88
+leg 2 travel 7.577160842716694 peak 0.48955051614337697 tail 8.333750001341203E-7 samples 140
+FAIL second gear brakes stopped
+step 6 at 139
+step 7 at 165
+step 8 at 202
+leg 4 travel 15.883037621155381 peak 1.2572143005261907 tail 1.8110112415968744E-4 samples 254
+OK fourth gear brakes stopped
+step 9 at 253
+OK camera frames 106
+
+anchor / first / 8 OK / 0 FAIL
+starship layout=2471 chunks=20 modules=16 engines=20 seal=true mode=LAND
+OK legacy ship loads
+OK legacy airborne
+chase t60 travel 11.150094324722886
+chase brake 220
+OK legacy gear engaged
+OK legacy docked
+report 300 elapsed=300 worst=2.070376795615137E-6 gear at 160
+baseline ( 5.000E-1  2.000E+0 -1.050E+1) SURVIVAL
+OK real view first gear test after braking
+step 3 at 0
+step 4 at 28
+cockpit t60 travel 23.103195618838072
+step 5 at 88
+leg 2 travel 24.908608278259635 peak 0.7275266982793535 tail 3.7348613128571256E-6 samples 140
+OK second gear brakes stopped
+step 6 at 139
+step 7 at 165
+step 8 at 181
+leg 4 travel 17.22677520290017 peak 1.5074629600300837 tail 5.472167416258362E-6 samples 233
+OK fourth gear brakes stopped
+step 9 at 232
+OK camera frames 287
+
+reprise / first / 8 OK / 0 FAIL
+starship layout=2471 chunks=20 modules=16 engines=20 seal=true mode=LAND
+OK legacy ship loads
+OK legacy airborne
+chase t60 travel 16.61959764175117
+chase brake 220
+OK legacy gear engaged
+OK legacy docked
+report 300 elapsed=300 worst=1.4696081364929585E-6 gear at 160
+baseline ( 5.000E-1  2.000E+0 -1.050E+1) SURVIVAL
+OK real view first gear test after braking
+step 3 at 0
+step 4 at 28
+cockpit t60 travel 22.3408483248204
+step 5 at 88
+leg 2 travel 23.997090313583612 peak 0.7539273072225826 tail 7.703338280842932E-7 samples 140
+OK second gear brakes stopped
+step 6 at 139
+step 7 at 165
+step 8 at 183
+leg 4 travel 16.317052556201816 peak 1.1960471723447013 tail 8.753897170592383E-7 samples 235
+OK fourth gear brakes stopped
+step 9 at 234
+OK camera frames 388
+
+marine5 / first / 25 OK / 0 FAIL
+OK survival placement Block{wayfarer:carousel} Block{wayfarer:carousel}[facing=south]
+OK survival placement Block{wayfarer:carousel} Block{wayfarer:carousel}[facing=south]
+OK survival placement Block{wayfarer:shuttle} Block{wayfarer:shuttle}[facing=south]
+OK survival placement Block{wayfarer:serving_counter} Block{wayfarer:serving_counter}[facing=south,lit=false]
+OK survival placement Block{wayfarer:pattern_press} Block{wayfarer:pattern_press}[facing=south]
+OK survival placement Block{wayfarer:order_panel} Block{wayfarer:order_panel}[facing=south]
+OK shore side linked before survey
+OK expected refusal 联动另一端未接入本船，请连接主体或解除联动 · 1, 2, 1
+OK new destination aboard
+OK expected refusal 请先收回机构并取出物品 · 2, 1, -3
+OK remove tool for assembly
+OK launch plan excludes shore, includes panel, counter and press 76
+step 1 at 0
+OK eligible player and tool
+step 2 at 25
+click build check
+preview click
+OK keel transferred to shipyard
+step 3 at 121
+OK aboard custom deck
+OK link relocated, empty press retained
+OK no detached shore moved
+OK original named tool stays in inventory
+OK loaded aboard
+OK order on stationary ship
+step 4 at 172
+OK departure held while turning
+OK detent reached without dispatch or auto departure
+step 5 at 203
+OK takeoff with order and pilot retained 72.5 to 73.50105499088795
+step 6 at 297
+ray contact (1.2809635140001774, 2.247797534877975, 1.25) display key -1 local key 2 hand 0 air
+client reach 6 2 key.mouse.right
+OK client ray reached the moved panel and indexed the original slot
+step 7 at 320
+OK raised plate, automatic lamp and accepted original
+step 8 at 417
+
+marine5 / reload / 4 OK / 0 FAIL
+step 10 at 9
+OK one named pickaxe and panel connection survived reload
+step 11 at 34
+ray contact (2.499999973922968, 1.4708006746996034, 2.0) display key -1 local key -1 hand 0 air
+client reach 11 -1 key.mouse.right
+OK same pickaxe collected after relaunch
+step 12 at 58
+OK deck refit keeps intra-ship panel
+OK shore stock still untouched after flight
+step 13 at 91
+
+receive / reload / 4 OK / 0 FAIL
+step 10 at 9
+OK one named pickaxe and panel connection survived reload
+step 11 at 109
+client reach 11 aim frames 66 key.mouse.right
+OK same pickaxe collected after relaunch
+step 12 at 172
+OK deck refit keeps intra-ship panel
+OK shore stock still untouched after flight
+step 13 at 205
