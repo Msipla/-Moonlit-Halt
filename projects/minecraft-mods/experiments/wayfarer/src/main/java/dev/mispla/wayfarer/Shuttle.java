@@ -68,6 +68,8 @@ final class Shuttle extends BaseEntityBlock {
     @Override public void appendHoverText(ItemStack stack,BlockGetter w,List<Component> lines,TooltipFlag flags){
         lines.add(Component.translatable(gate?"tooltip.wayfarer.shutter":"tooltip.wayfarer.shuttle").withStyle(ChatFormatting.AQUA));
         lines.add(Component.translatable("tooltip.wayfarer.stroke").withStyle(ChatFormatting.GOLD));
+        lines.add(Component.translatable(gate?"tooltip.wayfarer.shutter_signal":"tooltip.wayfarer.distribute")
+                .withStyle(ChatFormatting.GRAY));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FACE);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext c){
@@ -94,7 +96,9 @@ final class Shuttle extends BaseEntityBlock {
         boolean power=w.hasNeighborSignal(p);
         if(u.powered!=power){
             u.powered=power;u.setChanged();
-            if(power)Linkage.order(u,false);
+            if(u.signal!=Linkage.Signal.PULSE){
+                u.pending=!u.parked;
+            }else if(power)Linkage.order(u,false);
         }
     }
     @Override public boolean hasAnalogOutputSignal(BlockState s){return true;}
@@ -113,6 +117,8 @@ final class Shuttle extends BaseEntityBlock {
         private int motion;
         private boolean powered,feed,distribute;
         private int lastStop,stop;
+        private Linkage.Signal signal=Linkage.Signal.PULSE;
+        private boolean pending;
         private ItemStack load=ItemStack.EMPTY;
         private BlockPos obstruction;
         BlockPos before,after;
@@ -130,7 +136,7 @@ final class Shuttle extends BaseEntityBlock {
             if(after!=null)out.add(worldPosition.offset(after));
             return out;
         }
-        public boolean stowed(){return step==0&&motion==0&&job==Linkage.Job.IDLE&&!feed;}
+        public boolean stowed(){return step==0&&motion==0&&job==Linkage.Job.IDLE&&!feed&&!pending;}
         boolean empty(){return load.isEmpty();}
         boolean extended(){return motion==0&&step==duration();}
         public BlockPos blockedAt(){return obstruction==null?null:worldPosition.offset(obstruction);}
@@ -140,6 +146,7 @@ final class Shuttle extends BaseEntityBlock {
         }
         int reach(){return stop==0?length:stop;}
         boolean distributing(){return distribute;}
+        Linkage.Signal signal(){return signal;}
         boolean awaitingBin(){return distribute&&stop==0&&!empty()&&step==0&&obstruction!=null&&obstruction.getY()<0;}
         List<BlockPos> sweep(){
             var path=new ArrayList<BlockPos>(reach());
@@ -171,6 +178,9 @@ final class Shuttle extends BaseEntityBlock {
             level.playSound(null,worldPosition,event,SoundSource.BLOCKS,.32f,pitch);
         }
         private void tick(ServerLevel w){
+            if(pending&&w.getGameTime()%2==0&&Linkage.follow(this,signal,powered)){
+                pending=false;setChanged();
+            }
             if(moving()){
                 if(obstruction!=null&&w.getGameTime()%5!=0)return;
                 if(!reserve(w))return;
@@ -239,9 +249,14 @@ final class Shuttle extends BaseEntityBlock {
             if(!p.mayBuild()||!Interior.inReach(p,at)||!level.mayInteract(p,at)||!level.mayInteract(p,worldPosition))return;
             var item=p.getMainHandItem();
             if(item.is(RULE)){
-                if(end&&!gate()&&extended()&&empty()&&Linkage.idle(this)){
-                    distribute=!distribute;lastStop=0;changed();sound(Wayfarer.PAWL,distribute?1.4f:.8f);
-                    hint(p,distribute?"沿途轮送 · 在盘下放容器，收回再给料":"定点递送 · 盘头前方、下方或手接");
+                if(end&&extended()&&empty()&&!Linkage.picking(p)&&Linkage.idle(this)){
+                    if(gate()){
+                        signal=signal.next();pending=false;hint(p,signal.hint());
+                    }else{
+                        distribute=!distribute;lastStop=0;
+                        hint(p,distribute?"沿途轮送 · 在盘下放容器，收回再给料":"定点递送 · 盘头前方、下方或手接");
+                    }
+                    changed();sound(Wayfarer.PAWL,1.4f);
                 }else Linkage.select(p,this);
                 return;
             }
@@ -299,7 +314,7 @@ final class Shuttle extends BaseEntityBlock {
             }
             block(null);return false; // open counter: wait for a hand
         }
-        void latch(boolean lock){feed=false;parked=lock;changed();}
+        void latch(boolean lock){feed=false;pending=false;parked=lock;changed();}
 
         // Only the back port of an empty slide accepts automatic input.
         private static final int[] NONE={},PORT={0};
@@ -337,6 +352,9 @@ final class Shuttle extends BaseEntityBlock {
         private void writeState(CompoundTag n,boolean display){
             n.putInt("Travel",length);n.putInt("Step",step);n.putInt("Motion",motion);n.putLong("Clock",level==null?stamp:level.getGameTime());
             n.putBoolean("Parked",parked);
+            if(signal!=Linkage.Signal.PULSE){
+                n.putString("Signal",signal.name());n.putBoolean("Pending",pending);
+            }
             if(distribute){
                 n.putBoolean("Distribute",true);n.putInt("LastStop",lastStop);n.putInt("Port",stop);
             }
@@ -357,6 +375,12 @@ final class Shuttle extends BaseEntityBlock {
             motion=Integer.signum(n.getInt("Motion"));stamp=n.getLong("Clock");
             if(step==0&&motion<0||step==duration()&&motion>0)motion=0;
             parked=n.getBoolean("Parked");
+            signal=switch(gate()?n.getString("Signal"):""){
+                case "RETRACT"->Linkage.Signal.RETRACT;
+                case "EXTEND"->Linkage.Signal.EXTEND;
+                default->Linkage.Signal.PULSE;
+            };
+            pending=!parked&&signal!=Linkage.Signal.PULSE&&n.getBoolean("Pending");
             powered=n.getBoolean("Power");feed=n.getBoolean("Feed");rest=n.getBoolean("Rest");
             try{job=Linkage.Job.valueOf(n.getString("Job"));}catch(IllegalArgumentException e){job=Linkage.Job.IDLE;}
             load=ItemStack.of(n.getCompound("Cargo"));

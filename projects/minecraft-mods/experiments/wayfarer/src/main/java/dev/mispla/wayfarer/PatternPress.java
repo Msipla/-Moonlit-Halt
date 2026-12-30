@@ -101,6 +101,8 @@ final class PatternPress extends BaseEntityBlock {
         private int step;
         private boolean parked;
         private long time;
+        // Visual event only, never written into the saved inventory.
+        private long handoff=-1;
         Bed(BlockPos pos,BlockState s){super(TYPE,pos,s);}
         boolean taught(){return recipe!=null;}
         Item wants(int i){return pattern.get(i);}
@@ -200,8 +202,17 @@ final class PatternPress extends BaseEntityBlock {
                 var face=getBlockState().getValue(FRONT);
                 var dest=worldPosition.relative(face);
                 if(ShuttleSpace.local(level,worldPosition,dest)&&level.getBlockEntity(dest) instanceof Container box
-                        &&Linkage.deposit(box,stock.get(i).copyWithCount(1),face.getOpposite()))removeItem(i,1);
+                        &&Linkage.deposit(box,stock.get(i).copyWithCount(1),face.getOpposite())){
+                    if(box instanceof Shuttle.Unit)handoff=level.getGameTime();
+                    removeItem(i,1);
+                }
             }else if(taught()&&match()!=null)start();
+        }
+        float remaining(double now){
+            return handoff<0?0:1-SlidePlan.ease((now-handoff)/7);
+        }
+        float fork(double now){
+            return handoff<0?0:(1-remaining(now))*SlidePlan.ease((handoff+11-now)/4);
         }
         float closed(double now){
             if(step==0)return 0;
@@ -236,6 +247,7 @@ final class PatternPress extends BaseEntityBlock {
         }
         private void writeState(CompoundTag n,boolean display){
             ContainerHelper.saveAllItems(n,display?DisplayStack.of(stock):stock);
+            if(display&&handoff>=0&&level!=null&&level.getGameTime()-handoff<11)n.putLong("Handoff",handoff);
             n.putBoolean("Parked",parked);n.putInt("Step",step);n.putLong("Time",level==null?0:level.getGameTime());
             if(!taught())return;
             n.putString("Recipe",recipe.toString());
@@ -246,6 +258,7 @@ final class PatternPress extends BaseEntityBlock {
         @Override public void load(CompoundTag n){
             super.load(n);
             stock.clear();ContainerHelper.loadAllItems(n,stock);
+            handoff=n.contains("Handoff")?n.getLong("Handoff"):-1;
             parked=n.getBoolean("Parked");step=Math.max(0,Math.min(END-1,n.getInt("Step")));time=n.getLong("Time");
             recipe=null;pattern.clear();
             var card=n.getList("Pattern",Tag.TAG_STRING);

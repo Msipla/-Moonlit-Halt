@@ -53,31 +53,42 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
             0,u.gate()?.36f:-.2f,.508f,.32f,.065f,.034f);
         if(u.gate()){
             for(int n=0;n<u.length();n++){
-                float step=travel/u.length(),z=.5f+(n+.5f)*step;
+                // Rigid nested sleeves. Ribs have fixed spacing as they clear the preceding sleeve.
+                float step=travel/u.length(),z=(n+1)*step;
                 float span=.95f-n*.055f;
-                if(step<.001f)continue;
-                mesh.box(ink,DARK_OAK_PLANKS,light,0,0,z,span,span,step);
+                if(step<.001f)break;
+                mesh.box(ink,DARK_OAK_PLANKS,light,0,0,z,span,span,1);
                 for(int side:new int[]{-1,1}){
-                    mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,0,side*span*.5f,z,span,.025f,step);
-                    mesh.box(ink,DARK_PRISMARINE,light,side*span*.5f,0,z,.025f,span,step);
+                    mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,0,side*span*.5f,z,span,.025f,1);
+                    mesh.box(ink,DARK_PRISMARINE,light,side*span*.5f,0,z,.025f,span,1);
                     for(int rail:new int[]{-1,1})
-                        mesh.box(ink,CUT_COPPER,light,side*(span*.5f-.048f),rail*(span*.5f-.048f),z,.14f,.14f,step);
+                        mesh.box(ink,CUT_COPPER,light,side*(span*.5f-.048f),rail*(span*.5f-.048f),z,.14f,.14f,1);
                 }
+                // Level the treads on a horizontal drawbridge before the final latch.
+                float lift=d.getAxis().isHorizontal()?n*.0275f*SlidePlan.ease((step-.89f)/.11f):0;
+                if(lift>.001f)for(int sign:new int[]{-1,1})
+                    mesh.box(ink,IRON_BLOCK,light,sign*(span*.5f-.15f),span*.5f+lift*.5f,z,.055f,lift+.02f,.96f);
                 for(int slat=0;slat<5;slat++)for(int side:new int[]{-1,1}){
-                    float at=z+(slat-2)*step/5;
-                    mesh.box(ink,SPRUCE_PLANKS,light,0,side*(span*.5f+.018f),at,span-.21f,.02f,.173f*step);
-                    mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,side*(span*.5f+.018f),0,at,.02f,span-.21f,.173f*step);
+                    float at=z+(slat-2)*.2f;
+                    float top=side*(span*.5f+.016f)+(side>0?lift:0);
+                    mesh.box(ink,SPRUCE_PLANKS,light,0,top,at,span-.21f,.021f,.173f);
+                    mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,side*(span*.5f+.016f),0,at,.021f,span-.21f,.173f);
                 }
             }
             mesh.box(ink,CUT_COPPER,light,0,0,.49f+travel,.97f,.97f,.05f);
             mesh.box(ink,DARK_PRISMARINE,light,0,0,.505f+travel,.80f,.80f,.04f);
+            if(rule||u.signal()!=Linkage.Signal.PULSE){
+                float notch=switch(u.signal()){case EXTEND->.12f;case RETRACT->-.12f;default->0;};
+                mesh.box(ink,POLISHED_DEEPSLATE,light,0,.24f,.534f+travel,.38f,.105f,.026f);
+                mesh.box(ink,notch==0?CUT_COPPER:SEA_LANTERN,LightTexture.FULL_BRIGHT,notch,.24f,.555f+travel,.08f,.076f,.038f);
+            }
         }else{
             for(int side:new int[]{-1,1}){
-                for(int n=0;n<u.length();n++){
-                    float z=(n+.5f)*travel/u.length();
+                for(int n=0;n<u.reach()&&travel>.001f;n++){
+                    float z=(n+1)*travel/u.reach();
                     float size=.14f-.014f*n;
-                    mesh.box(ink,n%2==0?POLISHED_DEEPSLATE:IRON_BLOCK,light,side*.294f,-.105f,z,size,size,travel/u.length()+.45f);
-                    mesh.box(ink,CUT_COPPER,light,side*.294f,-.105f,z+travel/(2*u.length())+.18f,size+.025f,size+.025f,.082f);
+                    mesh.box(ink,n%2==0?POLISHED_DEEPSLATE:IRON_BLOCK,light,side*.294f,-.105f,z,size,size,1);
+                    mesh.box(ink,CUT_COPPER,light,side*.294f,-.105f,z+.445f,size+.012f,size+.012f,.077f);
                 }
             }
             pose.translate(0,0,travel);
@@ -92,7 +103,7 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
                 mesh.box(ink,DARK_OAK_PLANKS,light,side*.425f,.15f,0,.068f,.031f,.53f);
             }
             if(!u.empty()){
-                CarouselRenderer.placeOnTray(u,pose,partial);
+                if(!PressRenderer.placeOnTray(u,pose,travel,partial))CarouselRenderer.placeOnTray(u,pose,partial);
                 Minecraft.getInstance().getItemRenderer().renderStatic(u.getItem(0),ItemDisplayContext.FIXED,
                     light,overlay,pose,buffers,u.getLevel(),0);
             }

@@ -26,6 +26,19 @@ final class LinkageTest {
         }
         require(Linkage.relative(Direction.DOWN,BlockPos.ZERO.below(2)).equals("机座下方 2 格"),"shutter");
         require(Linkage.relative(Direction.UP,BlockPos.ZERO).equals("机座"),"local interlock");
+        for(var mode:Linkage.Signal.values()){
+            require(mode.next().next().next()==mode,"mode cycle");
+            for(var job:Linkage.Job.values())for(int bits=0;bits<16;bits++){
+                boolean power=(bits&1)!=0,rest=(bits&2)!=0,paused=(bits&4)!=0,loaded=(bits&8)!=0;
+                var next=mode.target(power,rest,job,paused,loaded);
+                if(paused||loaded||job==Linkage.Job.PARK||job==Linkage.Job.SERVE||mode==Linkage.Signal.PULSE)
+                    require(next==job,"power interrupts custody or park");
+                else{
+                    boolean endPose=next==Linkage.Job.OUT?!rest:rest;
+                    require(endPose==(mode==Linkage.Signal.RETRACT?!power:power),"signal polarity");
+                }
+            }
+        }
         for(int length=1;length<=6;length++)for(int mask=0;mask<(1<<length);mask++){
             final int open=mask;
             int last=0;

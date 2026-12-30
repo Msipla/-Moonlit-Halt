@@ -145,6 +145,7 @@
   "item.wayfarer.link_rule": "联动尺",
   "tooltip.wayfarer.shuttle": "托盘朝你伸出两格 · 放一件，空手点一下送出",
   "tooltip.wayfarer.shutter": "依附着面伸出一格 · 空手开合，可封窗、铺桥",
+  "tooltip.wayfarer.shutter_signal": "用尺点伸出的闸头 · 切换通电收回、通电伸出或按钮",
   "tooltip.wayfarer.distribute": "空盘伸出后用联动尺点盘头 · 切换沿途轮送给盘下容器",
   "tooltip.wayfarer.stroke": "收回后潜行空手调行程 · 用联动尺连接",
   "tooltip.wayfarer.link_rule": "依次点两座，连点同座拆开 · 潜行点机座全收",

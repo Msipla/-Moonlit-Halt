@@ -14,6 +14,22 @@ import static dev.mispla.wayfarer.Shuttle.Unit;
  * One root issues orders. A missing reciprocal link pauses rather than skipping a step. */
 final class Linkage {
     enum Job { IDLE, OUT, SERVE, BACK, PARK }
+    enum Signal {
+        PULSE, RETRACT, EXTEND;
+        Signal next(){return switch(this){case PULSE->RETRACT;case RETRACT->EXTEND;case EXTEND->PULSE;};}
+        String hint(){
+            return switch(this){
+                case PULSE->"按钮模式 · 每次通电切换开合";
+                case RETRACT->"下次通电收回，断电伸出 · 再点可反向";
+                case EXTEND->"下次通电伸出，断电收回 · 再点恢复按钮";
+            };
+        }
+        Job target(boolean power,boolean rest,Job current,boolean paused,boolean loaded){
+            if(this==PULSE||current==Job.PARK||paused||loaded||current==Job.SERVE)return current;
+            boolean extended=(this==EXTEND)==power;
+            return extended==rest?Job.BACK:Job.OUT;
+        }
+    }
     private record Pick(Level level,BlockPos pos,long tick){}
     private static final Map<ServerPlayer,Pick> picks=new WeakHashMap<>();
 
@@ -51,6 +67,10 @@ final class Linkage {
         for(var v:all)v.latch(true);
         job(all.get(0),Job.PARK);
         return true;
+    }
+    static boolean picking(ServerPlayer player){
+        var a=picks.get(player);
+        return a!=null&&a.level==player.serverLevel()&&a.level.getGameTime()-a.tick<=1200;
     }
     static void select(ServerPlayer p,Unit u){
         var w=u.getLevel();var pos=u.getBlockPos();
@@ -119,6 +139,16 @@ final class Linkage {
         if(!returning)for(var v:group)v.latch(false);
         job(root,returning?Job.BACK:Job.OUT);
         return returning?"倒序收回":"依次动作 · 潜行空手可取回或调行程";
+    }
+    // Follow power transitions. Neither active transfers nor a parking command may be preempted.
+    static boolean follow(Unit gate,Signal mode,boolean power){
+        var group=chain(gate);
+        if(group.isEmpty())return false;
+        var root=group.get(0);
+        var next=mode.target(power,gate.rest,root.job,group.stream().anyMatch(v->v.parked),
+                group.stream().anyMatch(v->!v.empty()));
+        if(root.job!=next)job(root,next);
+        return true;
     }
     static void startFeed(Unit u){
         if(idle(u))order(u,false);

@@ -16,7 +16,8 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
         m.pushPose();
         m.translate(.5,0,.5);
         m.mulPose(Axis.YP.rotationDegrees(-bed.getBlockState().getValue(PatternPress.FRONT).toYRot()));
-        float t=bed.closed(bed.getLevel().getGameTime()+partial);
+        double now=bed.getLevel().getGameTime()+(double)partial;
+        float t=bed.closed(now);
         int out=bed.output();
         mesh.box(m.last(),out>=0?SEA_LANTERN:bed.taught()?HONEYCOMB_BLOCK:DARK_PRISMARINE,
             LightTexture.FULL_BRIGHT,0,.13f,.505f,.27f,.064f,.024f);
@@ -46,6 +47,20 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
         }
         mesh.box(m.last(),DARK_OAK_PLANKS,light,0,.045f,.644f,.39f,.055f,.064f);
         m.popPose();
+        float fork=bed.fork(now);
+        if(fork>.001f){
+            // Two telescoping tines raise the product over the rim, then slide back.
+            float dy=lift(fork),dz=.96f*fork;
+            float span=(float)Math.hypot(dy,dz);
+            m.pushPose();m.translate(0,.271,.04);
+            m.mulPose(Axis.XP.rotationDegrees(-(float)Math.toDegrees(Math.atan2(dy,dz))));
+            for(int sign:new int[]{-1,1}){
+                mesh.box(m.last(),CUT_COPPER,light,sign*.088f,0,span*.28f,.038f,.031f,span*.56f);
+                mesh.box(m.last(),IRON_BLOCK,light,sign*.088f,0,span*.76f,.028f,.022f,span*.52f);
+            }
+            m.popPose();
+            mesh.box(m.last(),DARK_PRISMARINE,light,0,.277f+dy,.04f+dz,.235f,.038f,.16f);
+        }
         if(out>=0)draw(bed.getItem(out),m,buf,light,overlay,0,.41f,.04f,.42f*(1-t),false);
         else for(int i=0;i<9;i++){
             var s=bed.getItem(i);
@@ -56,6 +71,21 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
                 (sample?.135f:.247f)*(1-t),true);
         }
         m.popPose();
+    }
+    private static float lift(float t){return .32f*t+.72f*t*(1-t);}
+    static boolean placeOnTray(Shuttle.Unit tray,PoseStack m,float travel,float partial){
+        var w=tray.getLevel();
+        var back=tray.getBlockPos().relative(tray.face().getOpposite());
+        if(!w.hasChunkAt(back)||!(w.getBlockEntity(back) instanceof PatternPress.Bed bed)
+                ||bed.getBlockState().getValue(PatternPress.FRONT)!=tray.face())return false;
+        float from=bed.remaining(w.getGameTime()+(double)partial);
+        if(from<=0)return false;
+        float t=1-from;
+        m.translate(0,-.09f+lift(t)+.045f*t,-(.96f+travel)*from);
+        m.mulPose(Axis.YP.rotationDegrees(19+5*t));
+        float size=.42f+.09f*t;
+        m.scale(size,size,size);
+        return true;
     }
     private static void draw(ItemStack item,PoseStack m,MultiBufferSource buf,int light,int overlay,
                              float x,float y,float z,float scale,boolean flat){
