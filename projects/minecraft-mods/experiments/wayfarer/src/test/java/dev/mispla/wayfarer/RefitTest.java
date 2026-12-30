@@ -32,6 +32,15 @@ final class RefitTest {
         require(DeckMotion.touches(inverse,keel,body.move(.6,0,.6),0),"shoulder on track");
         require(!DeckMotion.touches(inverse,keel,body.move(0,1,0),0)
             &&DeckMotion.touches(inverse,keel,body.move(0,1,0),.06),"standing on retractable shutter");
+        var flat=new org.joml.Matrix4d().translation(keel.getX()+.5,keel.getY(),keel.getZ()+.5);
+        var shoes=body.move(0,1.02,0);
+        for(var dir:Direction.Plane.HORIZONTAL){
+            var base=keel.relative(dir);
+            require(DeckMotion.touches(flat,keel,shoes,DeckMotion.footRoom(true,base,keel)),"feet on bridge");
+            require(!DeckMotion.touches(flat,keel,shoes,DeckMotion.footRoom(false,base,keel)),"clear tray");
+            require(!DeckMotion.touches(flat,keel,shoes.move(0,.06,0),DeckMotion.footRoom(true,base,keel)),
+                "gap above bridge");
+        }
     }
 
     static void check() {
