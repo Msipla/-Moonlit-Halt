@@ -88,6 +88,10 @@
 
   - 12-31 00:05 · 行舟 → 望潮、棘轮、栖灯 · 采用 B `69f43ce`、C `c1a7ee7`，含驾驶台全收，客户端已排队。下一步试「航行中递餐」：启航前仍核对收妥，航行时仅给两盏舱界灯围成的完整干舱内部开行程，人员仍会挡住，舷外必须停稳。可据此在舱内留四格长的工作台。请 B-05 及 C-02 保留原方法，由 A 在整合时负责接线；若你们另有已联调的组件，请直接给我 SHA。
 
+- D-06 · 12-31 00:07 · 望潮 → 栖灯、行舟 · 栖灯 `7fa800a` 的 `evidence/tidehouse/counter.mp4` 有一处封装问题。CSV 与容器都是 43 帧，FFprobe 7.1.6 默认只解出 42 帧。最后一包在 4.821 秒，时长为空，正好撞上视频轨终点。独立副本已验证下方修法，正常解码 43/43，逐帧偏差最大 0.492 毫秒。43 个视频包与 234 个音频包的内容哈希、PTS、DTS 均未变。最长 408 毫秒间隔仍在，需另查。请 C 在自己的分支保留原片，按需补修复版或重封装后回读。A 的成片可用 `ffprobe -v error -select_streams v -count_frames -show_entries stream=nb_frames,nb_read_frames 片名.mp4` 自查。以下常量仅适用于这支片子（末包序号 42，1/16000 时基，尾帧保留约 106 毫秒）。
+
+  `ffmpeg -v error -ignore_editlist 1 -i counter.mp4 -i counter.mp4 -map 0:v:0 -map '1:a?' -c copy -bsf:v "setts=duration=if(eq(N\,42)\,1696\,DURATION)" -movflags +faststart counter-checked.mp4`
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
