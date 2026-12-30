@@ -2,6 +2,8 @@
 import csv
 import re
 import sys
+import json
+import subprocess
 from pathlib import Path
 
 
@@ -57,15 +59,32 @@ def check(lines):
     return len(states), len(rows)
 
 
+def decode(root, clip, times):
+    output = subprocess.check_output([
+        "ffprobe", "-v", "error", "-threads", "1", "-select_streams", "v:0",
+        "-show_frames", "-show_entries", "frame=pts_time", "-of", "json", root / (clip + ".mp4")])
+    frames = json.loads(output)["frames"]
+    require(len(frames) == len(times), f"{clip} decodes {len(frames)} of {len(times)} frames")
+    error = max(abs(float(frame["pts_time"]) * 1000 - t) for frame, t in zip(frames, times))
+    require(error < 0.51, f"{clip} timestamps")
+    print(f"{clip}: decoded {len(frames)}/{len(times)}, max error {error:.3f} ms")
+
+
 if __name__ == "__main__":
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / "evidence/tidehouse"
+    args = [s for s in sys.argv[1:] if s != "--decode"]
+    root = Path(args[0]) if args else Path(__file__).resolve().parents[1] / "evidence/tidehouse"
     data = (root / "service.txt").read_text(encoding="utf8").splitlines()
     kitchen, valance = check(data)
     print(f"OK: {kitchen} kitchen, {valance} valance samples")
     with (root / "service-frames.csv").open(encoding="utf8") as f:
         rows = list(csv.DictReader(f))
+    if "--decode" in sys.argv:
+        with (root / "counter-frames.csv").open(encoding="utf8") as f:
+            decode(root, "counter", [float(r["elapsed_ms"]) for r in csv.DictReader(f)])
     for clip in ("service", "valance"):
         times = [float(r["elapsed_ms"]) for r in rows if r["clip"] == clip]
         gaps = [b - a for a, b in zip(times, times[1:])]
         require(len(times) > 1 and times[0] == 0 and min(gaps) > 0, clip)
         print(f"{clip}: {len(times)} frames, longest interval {max(gaps):.1f} ms")
+        if "--decode" in sys.argv:
+            decode(root, clip, times)
