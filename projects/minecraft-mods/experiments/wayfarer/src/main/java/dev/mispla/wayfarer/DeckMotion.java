@@ -9,13 +9,17 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4dc;
+import org.joml.Vector3d;
+import org.joml.Vector3dc;
 import org.joml.primitives.AABBd;
 import org.valkyrienskies.core.api.ships.LoadedServerShip;
 import org.valkyrienskies.mod.common.VSGameUtilsKt;
+import org.valkyrienskies.mod.common.util.IEntityDraggingInformationProvider;
 
 /** Keep the mechanism in ship coordinates. Only its swept volume visits the world. */
 final class DeckMotion {
     private static final WeakHashMap<LoadedServerShip,BlockPos> keels=new WeakHashMap<>();
+    private static final double RIDER_SLIP=2;
 
     private List<BlockPos> waiting=List.of();
     private long deadline;
@@ -127,6 +131,23 @@ final class DeckMotion {
         return gate||cell.getY()!=anchor.getY()?.06:0;
     }
 
+    // The last world position can be a ship step behind the deck. A recent
+    // contact on this hull may veto a stroke, never clear a world obstruction.
+    static AABB carriedBox(ServerPlayer player,LoadedServerShip ship){
+        if(!(player instanceof IEntityDraggingInformationProvider rider))return null;
+        var ride=rider.getDraggingInformation();
+        if(!ride.isEntityBeingDraggedByAShip()||ride.getLastShipStoodOn()!=ship.getId()
+            ||ride.getTicksSinceStoodOnShip()>2)return null;
+        return carriedBox(ride.getServerRelativePlayerPosition(),ship.getShipToWorld(),player.getBoundingBox());
+    }
+
+    static AABB carriedBox(Vector3dc feet,Matrix4dc toWorld,AABB body){
+        if(feet==null)return null;
+        var delta=toWorld.transformPosition(feet,new Vector3d())
+            .sub((body.minX+body.maxX)*.5,body.minY,(body.minZ+body.maxZ)*.5);
+        return delta.lengthSquared()<=RIDER_SLIP*RIDER_SLIP?body.move(delta.x,delta.y,delta.z):null;
+    }
+
     // The caller checks its own track and reservations. Return the local offending
     // cell so clearing a blockage can resume the same job after reload or rotation.
     static BlockPos blockedAt(ServerLevel w,BlockPos anchor,Iterable<BlockPos> sweep){
@@ -151,9 +172,16 @@ final class DeckMotion {
             var people=clearance==0?area:DeckMount.footprint(ship,cell,.002,1+clearance);
             // People are tracked in world space. A player who just boarded may
             // not be in the correct entity section for the first server tick.
-            for(var player:w.players())
-                if(!player.isSpectator()&&player.getBoundingBox().intersects(people)
-                    &&touches(inverse,cell,player.getBoundingBox(),clearance))return cell;
+            var nearby=dock?people:people.inflate(RIDER_SLIP);
+            for(var player:w.players()){
+                if(player.isSpectator())continue;
+                var box=player.getBoundingBox();
+                if(box.intersects(people)&&touches(inverse,cell,box,clearance))return cell;
+                if(!dock&&box.intersects(nearby)){
+                    var carried=carriedBox(player,ship);
+                    if(carried!=null&&touches(inverse,cell,carried,clearance))return cell;
+                }
+            }
             if(!w.getEntitiesOfClass(LivingEntity.class,people,e->!e.isSpectator()
                 &&touches(inverse,cell,e.getBoundingBox(),clearance)).isEmpty())return cell;
             for(var other:VSGameUtilsKt.getShipsIntersecting(w,area))

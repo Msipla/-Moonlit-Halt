@@ -41,6 +41,18 @@ final class RefitTest {
             require(!DeckMotion.touches(flat,keel,shoes.move(0,.06,0),DeckMotion.footRoom(true,base,keel)),
                 "gap above bridge");
         }
+        var world=new org.joml.Matrix4d(flat).invert();
+        var lag=shoes.move(0,.16,.92);
+        require(!DeckMotion.touches(flat,keel,lag,.06),"world sample misses moving bridge");
+        require(DeckMotion.carriedBox(null,world,lag)==null,"no local feet");
+        var feet=new Vector3d(keel.getX()+.5,keel.getY()+1,keel.getZ()+.5);
+        var carried=DeckMotion.carriedBox(feet,world,lag);
+        require(carried!=null&&DeckMotion.touches(flat,keel,carried,.06)
+            &&!DeckMotion.touches(flat,keel,carried,0),"bridge waits without raising the tray");
+        require(DeckMotion.carriedBox(feet,world,lag.move(3,0,0))==null,"player left the area");
+        var clear=DeckMotion.carriedBox(new Vector3d(feet).add(1,0,0),world,lag);
+        require(clear!=null&&!DeckMotion.touches(flat,keel,clear,.06),"walked off bridge");
+        require(DeckMotion.carriedBox(new Vector3d(Double.NaN),world,lag)==null,"invalid local feet");
     }
 
     private static void berthLamps(){
