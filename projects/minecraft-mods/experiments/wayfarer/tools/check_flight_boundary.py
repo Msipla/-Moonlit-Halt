@@ -24,7 +24,19 @@ def rows(path: Path):
 
 
 def f(row, key):
-    return float(row[key])
+    value = float(row[key])
+    if not math.isfinite(value):
+        raise ValueError(f"{key} is not finite: {row[key]}")
+    return value
+
+
+def boolean(row, key):
+    value = row[key].strip().lower()
+    if value in ("true", "1"):
+        return True
+    if value in ("false", "0"):
+        return False
+    raise ValueError(f"{key} is not boolean: {row[key]}")
 
 
 def main() -> int:
@@ -41,7 +53,7 @@ def main() -> int:
     if ticks != list(range(ticks[0], ticks[-1] + 1)):
         bad.append("world_tick is not continuous")
     for key in ("owner", "dinner", "bread"):
-        if any(r[key] != "true" and r[key] != "1" for r in rs):
+        if any(not boolean(r, key) for r in rs):
             bad.append(f"{key} was not retained")
     def compress(values):
         out = []
@@ -53,7 +65,7 @@ def main() -> int:
     signal_seq = compress([int(r["signal"]) for r in rs])
     if signal_seq != [2, 1, 0]:
         bad.append(f"signal sequence {signal_seq}, expected [2, 1, 0]")
-    moving = [r["moving"].lower() == "true" for r in rs]
+    moving = [boolean(r, "moving") for r in rs]
     moving_seq = compress(moving)
     valid_moving = (
         len(moving_seq) >= 3
@@ -64,9 +76,15 @@ def main() -> int:
     )
     if not valid_moving:
         bad.append(f"moving sequence {moving_seq}, expected alternating false/true segments")
-    ground_false = [r for r in rs if r["ground"].lower() != "true"]
+    ground = [boolean(r, "ground") for r in rs]
+    ground_false = [r for r, is_grounded in zip(rs, ground) if not is_grounded]
     final_speed = f(rs[-1], "speed")
     final_travel = f(rs[-1], "travel")
+    for row in rs:
+        f(row, "keel_y")
+        f(row, "feet_y")
+        f(row, "speed")
+        f(row, "travel")
     max_gap = max((b - a for a, b in zip(ticks, ticks[1:])), default=0)
     if bad:
         print("FAIL " + "; ".join(bad))
