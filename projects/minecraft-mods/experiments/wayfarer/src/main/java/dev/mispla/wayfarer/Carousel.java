@@ -216,7 +216,7 @@ final class Carousel extends BaseEntityBlock {
         // A press only asks for material at its two sides or back. Recheck the port
         // before handing over, since another feeder may fill the last space in flight.
         private boolean feeds(PatternPress.Bed bed) {
-            return bed.taught()&&bed.stowed()&&bed.getBlockState().getValue(PatternPress.FRONT)!=outlet().getOpposite();
+            return bed.ordering()&&bed.getBlockState().getValue(PatternPress.FRONT)!=outlet().getOpposite();
         }
         int selectFor(PatternPress.Bed bed) {
             if(!stowed()||!feeds(bed))return -1;

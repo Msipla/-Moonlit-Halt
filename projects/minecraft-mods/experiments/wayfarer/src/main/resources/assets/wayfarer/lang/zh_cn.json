@@ -152,6 +152,7 @@
   "block.wayfarer.slide_stroke": "滑台行程",
   "block.wayfarer.pattern_press": "摹工台",
   "tooltip.wayfarer.pattern_press": "照工作台摆九格 · 空手点竖板制一份并记住",
+  "tooltip.wayfarer.pattern_call": "学会后用尺点台面开启叫料 · 两侧或背后接转盘出口",
   "tooltip.wayfarer.pattern_feed": "上方或侧面进料 · 正前方交件，潜行空手忘样",
   "block.wayfarer.order_panel": "取物牌",
   "tooltip.wayfarer.order_panel": "手持联动尺先点牌，再点选物转盘",

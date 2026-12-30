@@ -64,6 +64,9 @@ final class CarouselTest {
         data.putString("Recipe","test:pastry");
         data.put("Pattern",pattern);
         bed.load(data);
+        require(wheel.selectFor(bed)==-1,"a remembered recipe is not permission to order");
+        data.putBoolean("Call",true);
+        bed.load(data);
         require(wheel.selectFor(bed)==3,"first usable ingredient skips the sample");
         require(Linkage.deposit(wheel,new ItemStack(Items.WHEAT),Direction.UP)&&wheel.selectFor(bed)==2,
                 "judge in pattern order, not carousel order");

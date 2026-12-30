@@ -206,7 +206,9 @@ final class Linkage {
     static boolean deposit(Container box,ItemStack item,Direction side){
         int i=receiver(box,item,side);
         if(i<0)return false;
-        box.setItem(i,item.copyWithCount(box.getItem(i).getCount()+1));
+        var result=item.copyWithCount(box.getItem(i).getCount()+1);
+        if(box instanceof PatternPress.Bed bed)bed.delivered(i,side,result);
+        else box.setItem(i,result);
         box.setChanged();
         return true;
     }

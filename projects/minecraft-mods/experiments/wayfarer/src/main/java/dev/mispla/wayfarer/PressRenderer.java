@@ -21,6 +21,10 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
         int out=bed.output();
         mesh.box(m.last(),out>=0?SEA_LANTERN:bed.taught()?HONEYCOMB_BLOCK:DARK_PRISMARINE,
             LightTexture.FULL_BRIGHT,0,.13f,.505f,.27f,.064f,.024f);
+        if(bed.callsForParts())for(int sign:new int[]{-1,1}){
+            mesh.box(m.last(),bed.ordering()?SEA_LANTERN:CUT_COPPER,LightTexture.FULL_BRIGHT,
+                sign*.247f,.13f,.505f,.066f,.067f,.024f);
+        }
         for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++){
             int i=(z+1)*3+x+1;
             var item=bed.getItem(i);
@@ -67,8 +71,29 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
             boolean sample=s.isEmpty();
             if(sample&&bed.wants(i)!=Items.AIR)s=new ItemStack(bed.wants(i));
             if(s.isEmpty())continue;
-            draw(s,m,buf,light,overlay,(i%3-1)*.283f,.306f,.03f+(i/3-1)*.283f,
-                (sample?.135f:.247f)*(1-t),true);
+            float x=(i%3-1)*.283f,y=.306f,z=.03f+(i/3-1)*.283f;
+            float q=sample?1:bed.progress(i,now);
+            if(q<1){
+                var front=bed.getBlockState().getValue(PatternPress.FRONT);
+                boolean rear=bed.source()==front.getOpposite();
+                float side=rear?0:bed.source()==front.getCounterClockWise()?1:-1;
+                // Lift first, pass over the rim, then lower into the actual empty cell.
+                float from=1-SlidePlan.ease(rear?(q-.21f)/.55f:q/.84f);
+                x+=(.551f*side-x)*from;
+                z+=((rear?-.551f:0)-z)*from;
+                float lift=rear?.586f:.088f;
+                y+=.27f+lift*SlidePlan.ease(q/.32f)-(.27f+lift)*SlidePlan.ease((q-.66f)/.34f);
+                float end=SlidePlan.ease((1-q)/.24f);
+                float hub=rear?(x>0?.446f:-.446f):side*.446f;
+                float arm=hub+(x-hub)*end;
+                float shelf=z*end-.35f*(1-end);
+                float height=.265f+(y-.306f)*end;
+                mesh.box(m.last(),IRON_BLOCK,light,hub,(height+.265f)*.5f,-.35f,.034f,height-.24f,.034f);
+                mesh.box(m.last(),CUT_COPPER,light,hub,height,(shelf-.35f)*.5f,.042f,.037f,Math.abs(shelf+.35f)+.034f);
+                mesh.box(m.last(),IRON_BLOCK,light,(hub+arm)*.5f,height,shelf,Math.abs(hub-arm)+.036f,.021f,.031f);
+                mesh.box(m.last(),DARK_PRISMARINE,light,arm,height,shelf,.19f*end,.024f,.126f*end);
+            }
+            draw(s,m,buf,light,overlay,x,y,z,(sample?.135f:.247f+.055f*(1-q))*(1-t),true);
         }
         m.popPose();
     }

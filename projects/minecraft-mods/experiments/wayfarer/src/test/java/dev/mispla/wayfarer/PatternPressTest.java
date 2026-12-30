@@ -20,6 +20,18 @@ final class PatternPressTest {
             Vec3 point=Vec3.ZERO.relative(face,(i/3-1)*.283+.03).relative(face.getCounterClockWise(),(i%3-1)*.283);
             check(PatternPress.slot(face,point)==i,"grid orientation "+face+" "+i);
         }
+        var cue=new PatternPress.Cue();
+        cue.read(100,100);
+        for(int i=0;i<12;i++){
+            double at=100+i+.25;
+            check(cue.elapsed(at+((i&1)==0?6:-6))==Math.min(11,i)+.25,"skip world resync");
+            cue.tick();
+            cue.read(100,100+i);
+        }
+        cue.read(113,116);
+        check(cue.elapsed(300.5)==3.5,"late arrival starts partway through");
+        cue.read(-1,117);
+        check(cue.elapsed(117)==11,"no replay on reload");
         var original=bed();
         var journal=new ItemStack(Items.WRITTEN_BOOK).setHoverName(Component.literal("Instructions"));
         var pages=new ListTag();pages.add(StringTag.valueOf("unshared"));
@@ -38,7 +50,17 @@ final class PatternPressTest {
         for(int i=0;i<9;i++)pattern.add(StringTag.valueOf(i>=3&&i<=5?"minecraft:wheat":"minecraft:air"));
         stored.put("Pattern",pattern);
         copy.load(stored);
-        check(copy.readyForAssembly()&&copy.taught()&&copy.isEmpty(),"empty remembered bed");
+        check(copy.readyForAssembly()&&copy.taught()&&copy.isEmpty()&&!copy.ordering(),"old patterns stay manual");
+        stored.putBoolean("Call",true);copy.load(stored);
+        check(copy.ordering()&&copy.getUpdateTag().getBoolean("Call")&&copy.saveWithoutMetadata().getBoolean("Call"),"call is explicit");
+        var shown=copy.getUpdateTag();
+        shown.putLong("Handoff",850);shown.putLong("Time",850);copy.load(shown);
+        check(copy.remaining(860)==1&&copy.fork(860)==0,"correction does not jump");
+        for(int i=1;i<=11;i++){
+            copy.animate();copy.load(shown);
+            check(Math.abs(copy.remaining(840+i)-1+SlidePlan.ease(i/7.0))<1e-5,"consistent fork phase");
+        }
+        check(copy.fork(900)==0&&!copy.saveWithoutMetadata().contains("Handoff"),"visual event not saved");
         for(var dir:Direction.values()){
             for(int i=0;i<9;i++)check(copy.canPlaceItemThroughFace(i,new ItemStack(Items.WHEAT),dir)
                     ==(dir!=Direction.DOWN&&i>=3&&i<=5),"port "+dir+" "+i);
@@ -51,7 +73,7 @@ final class PatternPressTest {
         stored.putInt("Step",15);copy.load(stored);
         check(!copy.stowed()&&!copy.canPlaceItem(3,wheat),"fingers clear");
         stored.putInt("Step",0);stored.putBoolean("Parked",true);copy.load(stored);
-        check(copy.stowed()&&!copy.canPlaceItem(3,wheat),"paused feeder");
+        check(copy.stowed()&&!copy.ordering()&&!copy.canPlaceItem(3,wheat),"paused feeder");
         stored.putBoolean("Parked",false);copy.load(stored);
         copy.setItem(9,new ItemStack(Items.STICK,4));copy.setItem(12,new ItemStack(Items.BUCKET));
         check(copy.output()==9&&!copy.canPlaceItem(3,wheat),"result before feed");

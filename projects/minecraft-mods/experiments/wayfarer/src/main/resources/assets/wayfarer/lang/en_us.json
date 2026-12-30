@@ -152,6 +152,7 @@
   "block.wayfarer.slide_stroke": "Slide travel",
   "block.wayfarer.pattern_press": "Pattern press",
   "tooltip.wayfarer.pattern_press": "Set a crafting grid. Tap the upright lid with an empty hand to teach it.",
+  "tooltip.wayfarer.pattern_call": "Tap the taught press with a linking rule to call for parts from side or rear carousel outlets.",
   "tooltip.wayfarer.pattern_feed": "Feed above or beside, collect in front. Sneak-tap to forget.",
   "block.wayfarer.order_panel": "Order Panel",
   "tooltip.wayfarer.order_panel": "Tap the panel, then a carousel with a Link Rule.",
