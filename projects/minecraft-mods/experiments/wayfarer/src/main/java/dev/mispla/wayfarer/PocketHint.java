@@ -1,5 +1,6 @@
 package dev.mispla.wayfarer;
 
+import java.lang.ref.WeakReference;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.language.I18n;
@@ -13,6 +14,32 @@ import static dev.mispla.wayfarer.Instruments.*;
 
 /** Match the spoon under the crosshair to its key, even after the table turns. */
 final class PocketHint {
+    // One local guide, keyed by pocket rather than compass direction. It cannot
+    // keep a departed world alive or reappear on a replacement block.
+    private static WeakReference<OrderPanel.Face> sign=new WeakReference<>(null);
+    private static WeakReference<Carousel.Wheel> marked=new WeakReference<>(null);
+    private static int key, seen, previous;
+
+    private static void trace(OrderPanel.Face panel,Carousel.Wheel wheel,int slot,int tick){
+        if(!sign.refersTo(panel))sign=new WeakReference<>(panel);
+        if(!marked.refersTo(wheel))marked=new WeakReference<>(wheel);
+        key=slot;
+        previous=wheel.getItem(slot).getCount();
+        seen=tick;
+    }
+
+    static int markedSlot(Carousel.Wheel wheel,int tick){
+        if(!marked.refersTo(wheel))return -1;
+        var panel=sign.get();
+        int count=wheel.getItem(key).getCount();
+        if(tick<seen||tick-seen>=300||count>previous||panel==null||panel.isRemoved()||panel.source()!=wheel){
+            marked.clear();
+            return -1;
+        }
+        previous=count;
+        return key;
+    }
+
     private static String text(String key,Object... args){
         return I18n.get("hint.wayfarer.pocket."+key,args);
     }
@@ -65,9 +92,10 @@ final class PocketHint {
             if(stock==null){
                 label(g,mc,-1,ALERT,text(panel.readyForAssembly()?"pair":"lost"));
             }else if(ruler){
+                trace(panel,stock,slot,mc.player.tickCount);
                 var d=panel.bearing();
                 label(g,mc,slot,GOLD,text("source")+direction("right","left",d.getX())+
-                        direction("in","out",d.getZ())+direction("up","down",d.getY()));
+                        direction("in","out",d.getZ())+direction("up","down",d.getY())+"  ·  "+text("rim"));
             }else if(stock.waiting()){
                 blocked(g,mc,stock,true);
             }else if(stock.clipped(slot)&&stock.available(slot)==0){
