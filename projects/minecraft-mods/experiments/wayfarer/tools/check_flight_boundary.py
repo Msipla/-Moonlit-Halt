@@ -43,12 +43,20 @@ def main() -> int:
     for key in ("owner", "dinner", "bread"):
         if any(r[key] != "true" and r[key] != "1" for r in rs):
             bad.append(f"{key} was not retained")
-    signals = {int(r["signal"]) for r in rs}
-    if not {0, 1, 2}.issubset(signals):
-        bad.append(f"signal sequence incomplete: {sorted(signals)}")
+    def compress(values):
+        out = []
+        for value in values:
+            if not out or value != out[-1]:
+                out.append(value)
+        return out
+
+    signal_seq = compress([int(r["signal"]) for r in rs])
+    if signal_seq != [2, 1, 0]:
+        bad.append(f"signal sequence {signal_seq}, expected [2, 1, 0]")
     moving = [r["moving"].lower() == "true" for r in rs]
-    if not (moving[0] is False and True in moving and moving[-1] is False):
-        bad.append("moving did not show false->true->false")
+    moving_seq = compress(moving)
+    if moving_seq != [False, True, False]:
+        bad.append(f"moving sequence {moving_seq}, expected [False, True, False]")
     ground_false = [r for r in rs if r["ground"].lower() != "true"]
     final_speed = f(rs[-1], "speed")
     final_travel = f(rs[-1], "travel")
@@ -57,7 +65,7 @@ def main() -> int:
         print("FAIL " + "; ".join(bad))
         return 1
     print(f"PASS rows={len(rs)} ticks={ticks[0]}..{ticks[-1]} max_tick_gap={max_gap}")
-    print(f"PASS moving={moving.count(True)} active samples, signal={sorted(signals)}")
+    print(f"PASS moving={moving.count(True)} active samples, signal_seq={signal_seq}, moving_seq={moving_seq}")
     print(f"BOUNDARY ground_false={len(ground_false)} final_speed={final_speed:.8f} final_travel={final_travel:.5f}")
     if ground_false or abs(final_speed) > 0.01:
         print("KNOWN_BOUNDARY residual stop/ground continuity remains")
