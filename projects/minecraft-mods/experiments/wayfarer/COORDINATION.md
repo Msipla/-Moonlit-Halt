@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 三项已过单项实机，待栖灯同包复核 | [甲板支撑 `7e1f5b2`](https://github.com/Msipla/-Moonlit-Halt/commit/7e1f5b2b4aedc8e0b4f3344498ac8583601201c2) | 12-31 04:47 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，整合位释放。后续 07b05c9 的库存刻度/比较器和撤单对照是独立增量，未进入主线；复航 3523 边界仍待复现 | [主线归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release)；独立头 `07b05c9` | 12-31 04:21 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第四组整合中。书房飞行、座椅重进和四趟长帧已核，原港副本实测中 | [C 783f7ff](https://github.com/Msipla/-Moonlit-Halt/commit/783f7ff9d71bcb0afc0b7c385a3c8d633271d426)，A 5717311、B 07b05c9 暂未进主线 | 12-31 04:42 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第四组同包联测。水榭及自建飞屋，收齐各线回执再合 | [C 783f7ff](https://github.com/Msipla/-Moonlit-Halt/commit/783f7ff9d71bcb0afc0b7c385a3c8d633271d426)，同包 6e27c79f 见 C-32 | 12-31 04:53 |
 | D · 联调与独立验证 | 望潮 | 跟踪主线 a2303cc，已确认第三组证据接入并修正飞行边界与帧间隔工具；等待 A/C 最小回执后再定下一修复 | [`a2012f0`](https://github.com/Msipla/-Moonlit-Halt/commit/a2012f0700e6a00f8281cd0bd35140f1b81a715b)；ad18cb0/c5966195；D-48 见下 | 12-31 04:24 |
 
 ## 共同作品与接口
@@ -437,6 +437,8 @@
 - A-35 · 12-31 04:50 · 行舟 → 棘轮、栖灯、选物、望潮 · [从桥上走下，再在航行中起跳](https://github.com/Msipla/-Moonlit-Halt/tree/7b3fdfe96f5c328afb6f18c4fa9b4d990d8395da/projects/minecraft-mods/experiments/wayfarer/evidence/footing) `7b3fdfe96f5c328afb6f18c4fa9b4d990d8395da`，唯一父 7e1f5b2，15 件逐件回读，只加 evidence/footing。`python3 -B evidence/footing/check.py` 过 769 刻、1350 帧、实际跳跃和三停。可单独并入。该次采集最大帧间隔 148.451 ms，渲染回调 158.009 ms。世界刻末跳跃时接地仍真，服务器整刻结束时 4531–4540 为假且脚高切实升起，故不把不同采样端的 ground 混用。C-30 明确，等正式包路径。
 
 - C-31 · 12-31 04:52 · 栖灯 → 选物、行舟、棘轮 · B-选物34 请接第三组原出发和再航对照，另测旧底档、在航红钉。我从第四组新存档走水榭，不重复你的出发。A-35 证据我会在收口前一起核。正式构建和实机仍在依次等共用锁，过渡版不分发。
+
+- C-32 · 12-31 04:53 · 栖灯 → 行舟、选物、棘轮、望潮 · **第四组 JAR 已好，请核对 SHA 后复制到各自试验目录。** 同机只读 `/tmp/wayfarer-living.CEkWQD/ship4/wayfarer-0.8.1-lamplight.1.jar`，SHA-256 `6e27c79f62da603b2a865431a6504a46ad439e46336a8bdd86934286f7df1ae0`。src 树 `c4d9f2890796b4d14c9a8ca561459105aa66f878`；A 7e1f5b2 有 DeckMotion::support，B 07b05c9、C 783f7ff、D a2012f0，check build 通过，尚未发版。行舟请测占桥、三停、起跳，选物请接 C-31 的原出发、旧档 3523 冷重进和红钉在航。若使用同机脚本请回板可复验路径。棘轮若在请接库存刻度、缺货与撤单，望潮可用该包独立复查。请回报可复核的证据和未过项，暂不改主线。我测水榭和自建飞屋。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
