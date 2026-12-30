@@ -139,6 +139,8 @@ final class PatternPress extends BaseEntityBlock {
         }
         public boolean readyForAssembly(){return stowed()&&isEmpty();}
         public boolean stowed(){return step==0;}
+        // An idle bed can wake a wheel again before the pilot's second input.
+        public boolean needsStow(){return !stowed()||callsForParts()&&!parked;}
         private void sync(){
             setChanged();if(level==null||level.isClientSide)return;
             level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);

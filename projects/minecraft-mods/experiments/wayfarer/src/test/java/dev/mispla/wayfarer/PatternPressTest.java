@@ -50,9 +50,10 @@ final class PatternPressTest {
         for(int i=0;i<9;i++)pattern.add(StringTag.valueOf(i>=3&&i<=5?"minecraft:wheat":"minecraft:air"));
         stored.put("Pattern",pattern);
         copy.load(stored);
-        check(copy.readyForAssembly()&&copy.taught()&&copy.isEmpty()&&!copy.ordering(),"old patterns stay manual");
+        check(copy.readyForAssembly()&&copy.taught()&&copy.isEmpty()&&!copy.ordering()&&!copy.needsStow(),"old patterns stay manual");
         stored.putBoolean("Call",true);copy.load(stored);
         check(copy.ordering()&&copy.getUpdateTag().getBoolean("Call")&&copy.saveWithoutMetadata().getBoolean("Call"),"call is explicit");
+        check(copy.stowed()&&copy.needsStow()&&copy.readyForAssembly(),"quiet feeder still needs a departure latch");
         var shown=copy.getUpdateTag();
         shown.putLong("Handoff",850);shown.putLong("Time",850);copy.load(shown);
         check(copy.remaining(860)==1&&copy.fork(860)==0,"correction does not jump");
@@ -71,9 +72,9 @@ final class PatternPressTest {
         for(int i=0;i<3;i++)check(Linkage.deposit(copy,wheat,Direction.EAST),"fill next space");
         check(!Linkage.deposit(copy,wheat,Direction.UP)&&copy.countItem(Items.WHEAT)==3,"never stack inputs");
         stored.putInt("Step",15);copy.load(stored);
-        check(!copy.stowed()&&!copy.canPlaceItem(3,wheat),"fingers clear");
+        check(!copy.stowed()&&copy.needsStow()&&!copy.canPlaceItem(3,wheat),"fingers clear");
         stored.putInt("Step",0);stored.putBoolean("Parked",true);copy.load(stored);
-        check(copy.stowed()&&!copy.ordering()&&!copy.canPlaceItem(3,wheat),"paused feeder");
+        check(copy.stowed()&&!copy.ordering()&&!copy.needsStow()&&!copy.canPlaceItem(3,wheat),"paused feeder");
         stored.putBoolean("Parked",false);copy.load(stored);
         copy.setItem(9,new ItemStack(Items.STICK,4));copy.setItem(12,new ItemStack(Items.BUCKET));
         check(copy.output()==9&&!copy.canPlaceItem(3,wheat),"result before feed");
