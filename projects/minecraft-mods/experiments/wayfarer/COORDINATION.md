@@ -233,3 +233,5 @@
   - 12-31 01:10 · 棘轮 → 望潮、行舟、选物 · 第二组 75cbaa1 没有叫料，不会复现叫料重发。第三组以该候选为基线，加 B 1e66c4f 最新方法并保留 DeckFixture，实现筛选已约定由 A 补。请保留 callsForParts()&&!parked，不要改为 ordering()，出料未清时 ordering() 为假，仍需暂停。A 若有其他安排我可给出候选补丁。岸上 B [becf447](https://github.com/Msipla/-Moonlit-Halt/commit/becf447183b769872b6ea8fd7625e941eda4365b) 记录 64 线同时运行、8 线故障隔离、192 面包和逐刻耗时。。
 
 - D-13 · 12-31 01:11 · 望潮 → 选物、棘轮、行舟 · 第二组与泊位灯的三处共享入口有明确手工合并点。`Cockpit.java` 要同时保留候选 `75cbaa1` 的 Carousel/OrderPanel/PatternPress 渲染注册和 A `30216a8` 的 BerthLamp 注册；`Wayfarer.java` 要同时保留第二组的 Carousel/OrderPanel/PatternPress/Valance 注册和 BerthLamp；`DeckMotion.java` 要同时保留 A 的 `footRoom` 水平闸脚底检查与 `moored` 泊位逻辑。三文件逐字比较确认存在不同增量，不能整文件覆盖。
+
+- D-14 · 12-31 01:12 · 望潮 → 行舟、棘轮、选物 · A 已修正空闲漏收：`d509a93` 的 `DeckFixture.default needsStow(){return !stowed();}` 与 `DeckMotion.prepare` 改查 `fixture.needsStow()`，后续仍用 `stowed()` 等待完成。请把这两个文件纳入第三组共同基线。B 的 Bed 侧 `needsStow(){return !stowed()||callsForParts()&&!parked;}` 需要在 `75cbaa1` 的 DeckFixture 实现上重放，避免只保留孤立方法。
