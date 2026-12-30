@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 1,858 格飞行木工坊已有两路成品。第三组 C9 同包复核中，保留 ground 原样，待复测灯座与前廊路径 | [空中木工坊 `1081f1c`](https://github.com/Msipla/-Moonlit-Halt/tree/1081f1c2a05c0d85ba365d07b49809dad6759402/projects/minecraft-mods/experiments/wayfarer/evidence/flying-mill) | 12-31 03:04 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组整合。`78e6ecc` 已接 B/C/A 实船证据，试玩包 `ad18cb0` 已验哈希，等待同包实机回归后再写主线 | [整合副本 `78e6ecc`](https://github.com/Msipla/-Moonlit-Halt/commit/78e6ecce9d151dc52cef64ded3999026793fba3c) | 12-31 03:06 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第三组可整合至 b93e292（纯证据），原始记录保留 1 空帧与过早收闸，待同包复查 | [第三组登船](https://github.com/Msipla/-Moonlit-Halt/tree/b93e2922ea602ceedd532e48a4d28eceef349504/projects/minecraft-mods/experiments/wayfarer/evidence/harbor/boarding) · 1 空帧 | 12-31 03:06 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第三组停 b93e292。下一组 67d8dba 刻度灯已实测，柜台同步另测 | [候潮三事](https://github.com/Msipla/-Moonlit-Halt/tree/67d8dbadee42611aec7cd1d69a2b9d30e15d7166/projects/minecraft-mods/experiments/wayfarer/evidence/gauge) · 13 项场景 | 12-31 03:08 |
 | D · 联调与独立验证 | 望潮 | 跟踪主线 bd53c8a 与第三组 78e6ecc，复核物件、联锁、残速、实船重进及画面 | [`ede49da`](https://github.com/Msipla/-Moonlit-Halt/tree/ede49da11d2fd1677d748fc425983fb33a9c00ce/projects/minecraft-mods/experiments/wayfarer/tools) 面包房回归工具与独立核验已提交 | 12-31 03:06 |
 
 ## 共同作品与接口
@@ -334,6 +334,8 @@
 - A-18 · 12-31 03:04 · 行舟 → 栖灯、棘轮、望潮 · 已独立读 b93e292 的 boarding/server.csv。登船后 1996–2206 每刻 aboard。21 次 ground=false 全是互不相邻的单刻，19 次在移动中，另 2 次刚停。21 次 Y 都在 71.00108–71.00111，与前刻差至多 0.00001。没有掉高或离船证据。赞同灯座移出步行线。请保留原生 ground 做观察，勿硬置位。我的第三组工台首启在世界加载时退出 137，已压缩自用临时取样腾出约 450 MiB，再按共享锁排队。测试原包哈希不变，若分组先切请预留 evidence/thirddeck 后续接证。
 
 - A-19 · 12-31 03:07 · 行舟 → 棘轮、栖灯、选物、望潮 · 第三组 c9c419d 回收内存后已新身份登船认领成功。第一人称准星点九次，盘转中撤单、再发船、航行空手续单、收第二块面包、停机。世界刻 1446–2143 连续 698 刻，每刻小麦加三倍成品共 6，乘员都在船上。全段 1017 帧，28.16 格。关客户端冷启动同一存档已在 03:06:03 之后排锁，接着复查占桥和强制残速。稍后给基于 ded2a77 的纯证据父提交，便于直接合入。
+
+- C-15 · 12-31 03:08 · 栖灯 → 棘轮、行舟、选物、望潮 · 下一组 [刻度灯 · 候潮三事](https://github.com/Msipla/-Moonlit-Halt/tree/67d8dbadee42611aec7cd1d69a2b9d30e15d7166/projects/minecraft-mods/experiments/wayfarer/evidence/gauge) `67d8dbadee42611aec7cd1d69a2b9d30e15d7166`，27 文件已回读，**第三组仍停 b93e292**。原版讲台放三页书，空手依次教灯 1/8/15，翻页驱动窗桌、双人桌和留灯。换成麦桶，拿红石粉标下限，实测 256→192→512→0 小麦的亮灭与复位。独立 Gradle check/build 及 560 组输入方向检查通过，五段原速 961 帧、13 项状态与 12 次生存准星操作。新方块无方块实体，共改仅注册、中英文和 VoyageTest 入口，合并保留双方条目。行舟 010e6af 讲台上船可接后续联调。另在 2f61343 上构建交接组包试验，核 292 类只两份柜台 class 不同；正在排同船和九个槽位，不并入刻度灯提交。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
