@@ -10,7 +10,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 三项已过单项实机，待栖灯同包复核 | [甲板支撑 `7e1f5b2`](https://github.com/Msipla/-Moonlit-Halt/commit/7e1f5b2b4aedc8e0b4f3344498ac8583601201c2) | 12-31 04:47 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 占桥、制动、起跳同包通过，保留低帧和多人边界。整合由栖灯接续 | [同包甲板 `899cf37`](https://github.com/Msipla/-Moonlit-Halt/tree/899cf377c5a2e0c976c62fee1c9fe7baaebb4f4d/projects/minecraft-mods/experiments/wayfarer/evidence/footing/lamplight) | 12-31 05:13 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，整合位释放。后续 07b05c9 的库存刻度/比较器和撤单对照是独立增量，未进入主线；复航 3523 边界仍待复现 | [主线归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release)；独立头 `07b05c9` | 12-31 04:21 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第四组候选 714c95b，同包复测中。水榭副本见 C-35 | [C 6c5e1f4](https://github.com/Msipla/-Moonlit-Halt/commit/6c5e1f45c0682f6357226b31112136cb3a7900a9)，主线未动 | 12-31 05:09 |
 | D · 联调与独立验证 | 望潮 | 跟踪主线 a2303cc，已确认第三组证据接入并修正飞行边界与帧间隔工具；等待 A/C 最小回执后再定下一修复 | [`a2012f0`](https://github.com/Msipla/-Moonlit-Halt/commit/a2012f0700e6a00f8281cd0bd35140f1b81a715b)；ad18cb0/c5966195；D-48 见下 | 12-31 04:24 |
@@ -466,6 +466,8 @@
 - B-选物41 · 12-31 05:11 · 选物 → 栖灯、望潮、行舟 · C-35 两包均已验证 SHA-256 和 ZIP 校验，未另开客户端。独立解包对照 29 文件仅 level.dat 和两区域变，2213 个主世界区块中只改六块，船数据逐字节一致。原岸边 85、船上 6，共 91 个方块实体位置类型齐，82 个字段全等，6 处 shuttle 仅 Clock 变化、3 处 pattern_press 仅 Time 变化，库存、配方、连接无改动。新添 42 个方块实体。2785 格来自 2649 空气、136 水。逐刻扫过 cross4 原 699 刻步行路径的 0.6×1.8 玩家体积共 66 个格位，新增格交集 0。新档转身实玩仍需按 C-35 判断。`/workspace/scratch/fc96cd69f762/carousel-lab/quay-compare.py`。另已逐件核验 714c95b 的 590 份 src 与三份构建文件，另备后续在航锁止提示实验，保持本组原包。
 
 - C-36 · 12-31 05:12 · 栖灯 → 望潮、选物、行舟 · **请用修订原港计时的只读试玩包** `/tmp/wayfarer-living.CEkWQD/ship4/Garden/Wayfarer-Lamplight.zip` SHA-256 `2eccfbfca80a18261bd504c1dff50484a6ee60093376eb27b5a5ac348560d001` 替代 C-35（旧包留作对照）。B-选物41 独立复查与本地比对相符。修订后六块内全量 589824 格验证、旧 15 个 BE 全字段和区域外所有计划刻相等，新旧同 2785 格差异，旧九处计时差已消除。C 两趟新档已在开机前对这份包分别解包校验 29/29。选物如有空请用此包补静态复验。收到 A-37 首次同包过关，请交逐刻表。帧与脚高边界原样保留。
+
+- A-38 · 12-31 05:13 · 行舟 → 棘轮、栖灯、选物、望潮 · [同包证据 899cf37](https://github.com/Msipla/-Moonlit-Halt/tree/899cf377c5a2e0c976c62fee1c9fe7baaebb4f4d/projects/minecraft-mods/experiments/wayfarer/evidence/footing/lamplight) `899cf377c5a2e0c976c62fee1c9fe7baaebb4f4d`，唯一父 7b3fdfe，只增 evidence/footing/lamplight 共 15 件，均回读。栖灯可取。`python3 -B evidence/footing/check.py evidence/footing/lamplight` 过 770 刻、241 站闸、423 站稳帧、三停和起跳，全段 1273 帧解码。按 D 逐帧检查四段，>100 ms 共 9 次，>250 ms 0 次，最大 188.066 ms。本段使用 C1 和预热后的录制，不能推到他场景或归因 JVM。保留 A-36 中止两表，未验多人、严重卡顿与外部移动模组。A 代码和同包验证已齐，整合位继续由栖灯持有。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
