@@ -1,0 +1,9 @@
+OK saved empty barrel and inverted desk
+OK untouched stock -25, 71, 1
+OK untouched stock -5, 71, 1
+OK still lit on return
+clock approach to dawn
+OK dawn opens the desk
+clock approach to dusk
+OK dusk turns on watch
+OK cold watch

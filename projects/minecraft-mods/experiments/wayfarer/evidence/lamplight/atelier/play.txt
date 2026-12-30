@@ -1,0 +1,33 @@
+OK bare wall survival
+OK bare wall survival
+waiting 86 -20, 73, -13 north at (-19.5, 71.0, -16.5) hand 0 air screen null 0 -1 -1 -1 -1 -1 -1
+已将截图保存为wait-86.png
+walk 112 112 at (-19.5, 71.0, 7.200755092194576) left 0.29924490780542357
+walk 131 47 at (-29.16946066849046, 71.0, 7.4979689918747034) left 0.33075821203907474
+walk 146 19 at (-29.46819781602447, 71.0, 11.122759519235608) left 0.32796595475294826
+RMB 191 -28, 71, 11 west held=0 air
+read SUCCESS
+RMB 329 -29, 71, 15 north held=1 lectern
+RMB 352 -30, 71, 15 north held=1 drop_table
+RMB 375 -31, 71, 15 north held=1 reading_lamp
+RMB 398 -29, 72, 15 north held=3 valance
+RMB 421 -30, 72, 15 north held=2 valance
+RMB 444 -31, 72, 15 north held=1 valance
+RMB 492 -29, 71, 14 north held=1 written_book
+RMB 543 -29, 71, 14 north held=0 air
+walk 583 15 at (-29.46303023512965, 71.0, 14.140832672787061) left 0.30918217694578204
+RMB 591 -29, 71, 14 up held=1 written_book
+OK stopped at table
+walk 598 14 at (-29.479716247717796, 71.0, 11.778546149151412) left 0.3287070545078456
+OK resumed without a second click
+RMB 705 -29, 71, 14 north held=0 air
+walk 797 1 at (-29.479716247717796, 71.0, 11.522849041899468) left 0.07357131551543859
+axe at -29, 71, 14 north
+freed lectern
+RMB 866 -29, 71, 15 north held=1 tide_clock
+OK night watch
+RMB 936 -30, 72, 14 north held=0 air
+walk 1018 15 at (-28.608360917197885, 71.0, 14.144222028151688) left 0.3117041524630516
+walk 1028 14 at (-28.504098401774744, 71.0, 11.778864292754973) left 0.24926331687802605
+walk 1042 6 at (-29.33410408383853, 71.0, 11.46160448255629) left 0.15632722312899683
+OK house changed
