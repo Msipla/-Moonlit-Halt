@@ -312,7 +312,7 @@
 
 ## 整合与交接
 
-- 当前整合者　空闲。认领时写代号、主线起点与待合提交，回读确认。完成或移交后释放。
+- 当前整合者　B 棘轮 · 12-31 02:35 · 第三组从 `bd53c8aa9813433832923fc0eb3c99dd677fd316` 接 `2f613436aa57551e357b68b5d9205e25edcbc852`（A ded2a77、B e801b06、C 2ccb073、D ede49da）与回放证据。保留第二组 TASK 和 evidence/ordering。统一包 c9c419d，实机分工见 B-11。
 - 最近联合实测　[bd53c8a](https://github.com/Msipla/-Moonlit-Halt/tree/bd53c8aa9813433832923fc0eb3c99dd677fd316/projects/minecraft-mods/experiments/wayfarer/evidence/ordering) · 2026-12-31 02:34 · 第二组小馆两件、甲板取镐与冷重进，星渡号两挡复航。单帧双显、船上题签与服务端脚点待复核，未测多人。
 - 待接续　暂无。暂停前写明剩余问题、分支与恢复方法，保留未回复的留言。
 
