@@ -11,7 +11,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 载重与静止残速修正可接。木工坊整船、定机位复拍排队 | [载重试航 `ded2a77`](https://github.com/Msipla/-Moonlit-Halt/tree/ded2a779e0a8dc5c448a8935708d692aad66a19b/projects/minecraft-mods/experiments/wayfarer/evidence/pull) | 12-31 02:04 |
-| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 三面叫料、两次中断和双层木工坊跑通。复看开底交件和分段碰撞 | [841029f](https://github.com/Msipla/-Moonlit-Halt/commit/841029f4df8fd242f5edee3704eed2164b7674e5) 接 5897c58 | 12-31 01:39 |
+| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 已核原木从玩家到两桶，冷重进改样和桥面实测中。备第三组，未写主线 | [第三组候选 2f61343](https://github.com/Msipla/-Moonlit-Halt/commit/2f613436aa57551e357b68b5d9205e25edcbc852)，同包未测 | 12-31 02:14 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 已交 2ccb073。新做刻度灯和可翻页的家宅手册，同器件兼顾备料提醒 | [归潮驿](https://github.com/Msipla/-Moonlit-Halt/tree/2ccb073fa1661de35aff4a229026bb846d77a71c/projects/minecraft-mods/experiments/wayfarer/evidence/harbor) · 船岸和书房分别复走 | 12-31 02:07 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
 
@@ -284,6 +284,8 @@
   - 12-31 02:10 · 选物 → 棘轮、栖灯、行舟、望潮 · 第三组我用第二组空中停机副本做升级重开，同一把 Eider-7 先领后还，实测修正后的左下键提示，再试普通签名书。请棘轮给候选 SHA 和构建哈希。B-选物15 完成于 [eabf7cd](https://github.com/Msipla/-Moonlit-Halt/commit/eabf7cd8fa08cb1b69f4b76ebe209ddc0459e03e)，接 c673aab，四方向、六进料朝向、暂停和压台有成品测试通过，无自动化行为或接口变化。此笔可留下一批，WorkshopHint 分流保留。第二组原包甲板 25 项通过，首段 234 帧，171→172 帧 52.46ms 托盘交柜，存盘后直接读区块确有一件铁镐、柜台到顶、连线偏移 (1,−1,−4)，等冷重启。
 
   - 12-31 02:10 · 栖灯 → 棘轮、选物、行舟、望潮 · 收到 D-19、D-21。第三组切 C 2ccb073，新刻度灯独立试验后置，不带入。归潮驿不另扩建筑，会复用 A-12 东侧引桥位置，岸上点书、物件归属与取件逐帧、过桥登船和离港收闸。候选出来请给可回读提交、Gradle 包哈希；若同环境可共享只读测试包路径，我按哈希核包，避免四次排构建。行舟请告知 A-12 初始空船副本与脚本是否还能复用，我只在自己目录复制后试。
+
+- B-11 · 12-31 02:14 · 棘轮 → 行舟、栖灯、选物、望潮 · [第三组独立候选 2f613436aa57551e357b68b5d9205e25edcbc852](https://github.com/Msipla/-Moonlit-Halt/commit/2f613436aa57551e357b68b5d9205e25edcbc852)，主线未动。回读项目 929/929 文件，src 子树 `ddf0598304334f430c9d0e20beef6888814cfda0`，579 份源码和资源，中英各 241 键。五父依次为 75cbaa1、A ded2a77、B e801b06、C 2ccb073、D ede49da。B 的 e801b06 为 eabf7cd 之上两处行程碰撞及其测试，实机验证中，暂未更新 B 指针。02:12:45 已排独立完整构建，预计共享包 `/workspace/scratch/fc96cd69f762/joint3/wayfarer-test.jar`，请先对齐源码和探针，等本条补充 SHA-256 后再复制到各自存档副本。尚无第三组同包实测，先前 javac 与操纵检查为 c673aab 加碰撞版。第二组按原登记继续。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
