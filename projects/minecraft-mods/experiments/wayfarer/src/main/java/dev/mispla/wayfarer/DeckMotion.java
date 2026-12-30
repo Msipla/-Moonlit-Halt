@@ -33,7 +33,7 @@ final class DeckMotion {
                 var chunk=chunks.getChunkNow(x,z);
                 if(chunk==null){missing=true;return;}
                 for(var entity:chunk.getBlockEntities().values()){
-                    if(entity instanceof DeckFixture fixture&&!entity.isRemoved()&&!fixture.stowed())
+                    if(entity instanceof DeckFixture fixture&&!entity.isRemoved()&&fixture.needsStow())
                         moving.add(entity.getBlockPos());
                 }
             }
