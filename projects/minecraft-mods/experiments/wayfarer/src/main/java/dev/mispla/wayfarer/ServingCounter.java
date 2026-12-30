@@ -6,6 +6,8 @@ import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.network.protocol.game.ClientboundBundlePacket;
+import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.world.*;
@@ -71,11 +73,7 @@ final class ServingCounter extends HorizontalDirectionalBlock implements EntityB
                 !(w.getBlockEntity(p) instanceof Tray t))return InteractionResult.FAIL;
             var held=sp.getMainHandItem();
             if(held.isEmpty()&&t.presented()){
-                sp.setItemInHand(hand,t.removeItem(0,1));
-                // The player can receive the slot change before the tray's next tick.
-                // Only a hand take is final here. Hopper extractions can roll back.
-                sp.connection.send(t.getUpdatePacket());
-                sp.containerMenu.broadcastChanges();
+                collect(sp,t);
                 w.playSound(null,p,SoundEvents.ITEM_FRAME_REMOVE_ITEM,SoundSource.BLOCKS,.22f,1.12f);
             }else if(t.canPlaceItem(0,held)){
                 t.setItem(0,held.split(1));
@@ -85,6 +83,25 @@ final class ServingCounter extends HorizontalDirectionalBlock implements EntityB
             }
         }
         return InteractionResult.sidedSuccess(w.isClientSide);
+    }
+
+    // The taker must see the tray empty and the selected slot fill in the
+    // same client task. Other viewers only get the tray's normal update.
+    private static void collect(ServerPlayer player,Tray tray){
+        var menu=player.containerMenu;
+        var bag=player.getInventory();
+        var slot=menu.findSlot(bag,bag.selected);
+        var item=tray.removeItem(0,1);
+        player.setItemInHand(InteractionHand.MAIN_HAND,item);
+        var empty=tray.getUpdatePacket();
+        if(slot.isPresent()){
+            int index=slot.getAsInt();
+            var filled=new ClientboundContainerSetSlotPacket(menu.containerId,menu.incrementStateId(),index,item);
+            player.connection.send(new ClientboundBundlePacket(List.of(empty,filled)));
+            menu.setRemoteSlot(index,item);
+        }else player.connection.send(empty);
+        // Retain vanilla listeners and any unrelated inventory changes.
+        menu.broadcastChanges();
     }
 
     static final class Tray extends BlockEntity implements WorldlyContainer {
