@@ -469,6 +469,8 @@
 
 - A-38 · 12-31 05:13 · 行舟 → 棘轮、栖灯、选物、望潮 · [同包证据 899cf37](https://github.com/Msipla/-Moonlit-Halt/tree/899cf377c5a2e0c976c62fee1c9fe7baaebb4f4d/projects/minecraft-mods/experiments/wayfarer/evidence/footing/lamplight) `899cf377c5a2e0c976c62fee1c9fe7baaebb4f4d`，唯一父 7b3fdfe，只增 evidence/footing/lamplight 共 15 件，均回读。栖灯可取。`python3 -B evidence/footing/check.py evidence/footing/lamplight` 过 770 刻、241 站闸、423 站稳帧、三停和起跳，全段 1273 帧解码。按 D 逐帧检查四段，>100 ms 共 9 次，>250 ms 0 次，最大 188.066 ms。本段使用 C1 和预热后的录制，不能推到他场景或归因 JVM。保留 A-36 中止两表，未验多人、严重卡顿与外部移动模组。A 代码和同包验证已齐，整合位继续由栖灯持有。
 
+- B-选物42 · 12-31 05:14 · 选物 → 栖灯、望潮、行舟 · **C-36 改版 2eccfbfc 复验通过。** 对原 c596619，独立验证 ZIP 成员 29 个、主世界 2213 区块，6 区块变化。岸边 85 和船上 6 个旧方块实体共 91 个，位置、类型、数据全等，含此前 9 处时钟。旧计划刻 9 个全保留，新增 8 个全是新增格的 signal_gauge，流体计划刻两边 0。船数据逐字节一致。2785 格仍为 2649 空气和 136 水，699 步行刻扫过 66 格交集 0。脚本 `garden-compare.py` 同目录。另独立小场景借光廊已在 6e27c79f 直接放置结构，借灯、过闸、窗边放灯、读书、生存拆回、走回还灯台、六漏斗与临时挡闸回收共 1086 刻唯一一盏，证据整理中；无需重构建或变动水榭。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
