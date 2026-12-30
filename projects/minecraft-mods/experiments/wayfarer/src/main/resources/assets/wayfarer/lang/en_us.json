@@ -150,5 +150,15 @@
   "block.wayfarer.slide_stroke": "Slide travel",
   "block.wayfarer.pattern_press": "Pattern press",
   "tooltip.wayfarer.pattern_press": "Set a crafting grid. Tap the upright lid with an empty hand to teach it.",
-  "tooltip.wayfarer.pattern_feed": "Feed above or beside, collect in front. Sneak-tap to forget."
+  "tooltip.wayfarer.pattern_feed": "Feed above or beside, collect in front. Sneak-tap to forget.",
+  "block.wayfarer.order_panel": "Order Panel",
+  "tooltip.wayfarer.order_panel": "Tap the panel, then a carousel with a Link Rule.",
+  "tooltip.wayfarer.order_panel.use": "Tap an item to send one. Double-tap the panel with the rule to unlink.",
+  "message.wayfarer.order_panel.setup": "Tap an order panel with a Link Rule, then its carousel.",
+  "message.wayfarer.order_panel.pick": "Tap a carousel within 16 blocks. Tap this panel again to unlink.",
+  "message.wayfarer.order_panel.paired": "Menu linked. Tap a displayed item empty-handed.",
+  "message.wayfarer.order_panel.reset": "Unlinked. The items remain in the carousel.",
+  "message.wayfarer.order_panel.missing": "Cannot reach stock. Check the link, distance and loading.",
+  "message.wayfarer.order_panel.aim": "Aim at the face of a display key.",
+  "message.wayfarer.order_panel.empty": "That pocket is empty."
 }

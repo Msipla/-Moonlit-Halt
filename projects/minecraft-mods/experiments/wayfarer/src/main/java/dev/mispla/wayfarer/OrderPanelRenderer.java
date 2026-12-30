@@ -1,0 +1,79 @@
+package dev.mispla.wayfarer;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.phys.BlockHitResult;
+
+import static net.minecraft.world.level.block.Blocks.*;
+
+/** The four keys keep their positions while the actual carousel turns. */
+final class OrderPanelRenderer implements BlockEntityRenderer<OrderPanel.Face> {
+    @Override public void render(OrderPanel.Face panel,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
+        var source=panel.source();
+        var mc=Minecraft.getInstance();
+        var mesh=new RigMesh(buffers,overlay);
+        boolean fitting=mc.player!=null&&mc.player.getMainHandItem().is(Shuttle.RULE);
+        int aim=!mc.options.hideGui&&mc.hitResult instanceof BlockHitResult hit?panel.key(hit):-1;
+        pose.pushPose();
+        pose.translate(.5,.5,.5);
+        pose.mulPose(Axis.YP.rotationDegrees(-panel.facing().toYRot()));
+        var base=pose.last();
+        for(int i=0;i<4;i++){
+            float x=(i%2==0?-.21875f:.21875f),y=i<2?.21875f:-.21875f;
+            boolean down=source!=null&&source.target()==i;
+            boolean empty=source==null||source.getItem(i).isEmpty();
+            float z=down?-.32f:-.281f;
+            var glass=down?(source.waiting()?REDSTONE_BLOCK:HONEYCOMB_BLOCK):empty?POLISHED_DEEPSLATE:SEA_LANTERN;
+            mesh.box(base,down?STRIPPED_SPRUCE_WOOD:DARK_PRISMARINE,light,x,y,z-.032f,.393f,.385f,.083f);
+            mesh.box(base,glass,empty?light:LightTexture.FULL_BRIGHT,x-.138f,y-.143f,z+.016f,.062f,.035f,.02f);
+            if(aim==i&&!empty)
+                mesh.box(base,HONEYCOMB_BLOCK,LightTexture.FULL_BRIGHT,x,y+.164f,z+.019f,.21f,.021f,.018f);
+            if(empty){
+                mesh.box(base,fitting?SEA_LANTERN:STRIPPED_WARPED_STEM,light,x,y,z+.015f,.112f,.021f,.01f);
+                if(fitting)mesh.box(base,SEA_LANTERN,light,x,y,z+.015f,.021f,.112f,.01f);
+            }
+        }
+        if(source!=null)for(int i=0;i<4;i++){
+            var item=source.getItem(i);
+            if(item.isEmpty())continue;
+            float x=(i%2==0?-.21875f:.21875f),y=i<2?.21875f:-.21875f;
+            float z=source.target()==i?-.32f:-.281f;
+            pose.pushPose();
+            pose.translate(x,y+.029f,z+.044f);
+            var renderer=mc.getItemRenderer();
+            boolean solid=renderer.getModel(item,panel.getLevel(),null,i).isGui3d();
+            if(solid){
+                pose.translate(0,0,.088f);
+                pose.mulPose(Axis.XP.rotationDegrees(20));
+                pose.mulPose(Axis.YP.rotationDegrees(-35));
+            }
+            float size=solid?.196f:.292f;
+            pose.scale(size,size,size);
+            renderer.renderStatic(item,ItemDisplayContext.FIXED,light,overlay,pose,buffers,panel.getLevel(),i);
+            pose.popPose();
+            String count=String.valueOf(item.getCount());
+            pose.pushPose();
+            pose.translate(x+.157f,y-.073f,z+.152f);
+            pose.scale(.011f,-.011f,.011f);
+            mc.font.drawInBatch(count,-mc.font.width(count),0,0xfffcf1cc,true,pose.last().pose(),
+                buffers,Font.DisplayMode.NORMAL,0,LightTexture.FULL_BRIGHT);
+            pose.popPose();
+        }
+        if(source!=null&&aim>=0&&!source.getItem(aim).isEmpty()){
+            // Keep identically shaped tools and books distinguishable before ordering.
+            String name=mc.font.plainSubstrByWidth(source.getItem(aim).getHoverName().getString(),92);
+            pose.pushPose();
+            pose.translate(0,.54,-.191);
+            pose.scale(.0115f,-.0115f,.0115f);
+            mc.font.drawInBatch(name,-mc.font.width(name)*.5f,0,0xfff9edcd,false,pose.last().pose(),
+                buffers,Font.DisplayMode.NORMAL,0xd1162529,LightTexture.FULL_BRIGHT);
+            pose.popPose();
+        }
+        pose.popPose();
+    }
+}

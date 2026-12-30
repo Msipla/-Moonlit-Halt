@@ -150,5 +150,15 @@
   "block.wayfarer.slide_stroke": "滑台行程",
   "block.wayfarer.pattern_press": "摹工台",
   "tooltip.wayfarer.pattern_press": "照工作台摆九格 · 空手点竖板制一份并记住",
-  "tooltip.wayfarer.pattern_feed": "上方或侧面进料 · 正前方交件，潜行空手忘样"
+  "tooltip.wayfarer.pattern_feed": "上方或侧面进料 · 正前方交件，潜行空手忘样",
+  "block.wayfarer.order_panel": "取物牌",
+  "tooltip.wayfarer.order_panel": "手持联动尺先点牌，再点选物转盘",
+  "tooltip.wayfarer.order_panel.use": "空手点现货送一件 · 联动尺连点牌子解绑",
+  "message.wayfarer.order_panel.setup": "请用联动尺先点取物牌，再点选物转盘",
+  "message.wayfarer.order_panel.pick": "再点 16 格内的转盘 · 重复点本牌可解绑",
+  "message.wayfarer.order_panel.paired": "已连接 · 空手点选牌上物品送出一件",
+  "message.wayfarer.order_panel.reset": "已断开 · 实物仍在原转盘",
+  "message.wayfarer.order_panel.missing": "未找到转盘 · 检查同一空间内 16 格范围与加载状态",
+  "message.wayfarer.order_panel.aim": "请瞄准牌子正面的四块按键",
+  "message.wayfarer.order_panel.empty": "这格暂时没有存货"
 }

@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /** Exercise real item/NBT paths with the vanilla horizontal facing property. No game world. */
@@ -14,6 +15,38 @@ final class CarouselTest {
     private static Carousel.Wheel wheel(Direction side) {
         var state=Blocks.FURNACE.defaultBlockState().setValue(Interior.FRONT,side);
         return new Carousel.Wheel(new BlockPos(-6,70,15),state);
+    }
+    private static void checkPanel(Direction face) {
+        var origin=new BlockPos(11,73,-7);
+        var state=Blocks.FURNACE.defaultBlockState().setValue(Interior.FRONT,face);
+        var panel=new OrderPanel.Face(origin,state);
+        var center=Vec3.atCenterOf(origin).relative(face,-.25);
+        var right=switch(face){
+            case NORTH -> Direction.WEST;
+            case EAST -> Direction.NORTH;
+            case SOUTH -> Direction.EAST;
+            case WEST -> Direction.SOUTH;
+            default -> throw new AssertionError("horizontal only");
+        };
+        for(int i=0;i<4;i++){
+            var point=center.relative(right,(i%2==0?-.21875:.21875)).add(0,i<2?.21875:-.21875,0);
+            require(panel.key(new BlockHitResult(point,face,origin,false))==i,"panel aim "+face+" "+i);
+            require(panel.key(new BlockHitResult(point,face.getOpposite(),origin,false))==-1,"back of panel");
+            require(panel.key(new BlockHitResult(point,face,origin.above(),false))==-1,"other block");
+        }
+        require(panel.key(new BlockHitResult(center,face,origin,false))==-1,"panel divider");
+        require(panel.key(new BlockHitResult(center.relative(right,.49).add(0,.27,0),face,origin,false))==-1,"panel edge");
+        require(panel.readyForAssembly()&&panel.links().isEmpty(),"unwired");
+        var n=panel.saveWithoutMetadata();
+        n.putLong("Source",BlockPos.ZERO.relative(face,16).asLong());
+        panel.load(n);
+        require(!panel.readyForAssembly()&&panel.links().equals(java.util.List.of(origin.relative(face,16))),"unloaded source");
+        var relocated=new OrderPanel.Face(origin.above(4),state);
+        relocated.load(panel.getUpdateTag());
+        require(relocated.links().equals(java.util.List.of(origin.above(4).relative(face,16))),"relative link");
+        n.putLong("Source",BlockPos.ZERO.relative(face,16).above().asLong());
+        relocated.load(n);
+        require(relocated.links().isEmpty()&&relocated.getUpdateTag().isEmpty(),"out of range");
     }
     static void check(){
         var sample=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("West-Pit"));
@@ -39,6 +72,7 @@ final class CarouselTest {
                 &&disk.getItem(0).getTag().contains("pages")&&disk.getItem(1).getTagElement("BlockEntityTag")!=null,"full disk payload");
         int cases=0;
         for(var face:Direction.Plane.HORIZONTAL){
+            checkPanel(face);
             var a=wheel(face);
             var pos=Vec3.atCenterOf(a.getBlockPos());
             require(a.readyForAssembly()&&a.next()==-1&&a.at(pos)==-1,"empty");

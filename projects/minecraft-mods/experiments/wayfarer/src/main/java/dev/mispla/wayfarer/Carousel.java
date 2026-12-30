@@ -112,7 +112,7 @@ final class Carousel extends BaseEntityBlock {
         private void cancel() {
             waiting=false;
             stopping=true;
-            sync();
+            setChanged();
         }
 
         // Slot zero starts on the spout. Slots increase clockwise from above.
@@ -140,6 +140,7 @@ final class Carousel extends BaseEntityBlock {
         }
         private void tap(ServerPlayer p,Vec3 hit) {
             var held=p.getMainHandItem();
+            if(held.is(Shuttle.RULE)){OrderPanel.bind(p,this);return;}
             if(!stowed()&&!stopping&&held.isEmpty()&&p.isShiftKeyDown()){
                 cancel();
                 say(p,"cancel");
@@ -166,10 +167,16 @@ final class Carousel extends BaseEntityBlock {
                 var stack=removeItem(slot,getItem(slot).getCount());
                 if(!p.getInventory().add(stack))p.drop(stack,false);
                 sound(Wayfarer.PAWL,1.35f);
-            }else if(level.mayInteract(p,worldPosition.relative(outlet()))){
-                request(slot);
-                say(p,"send",getItem(slot).getHoverName());
-            }
+            }else sendOne(p,slot);
+        }
+        boolean sendOne(ServerPlayer p,int slot) {
+            if(level!=p.serverLevel()||!p.mayBuild()||p.isSpectator()||slot<0||slot>=items.size()
+                    ||!level.mayInteract(p,worldPosition)||!level.mayInteract(p,worldPosition.relative(outlet())))return false;
+            if(!stowed()){say(p,waiting?"wait":"busy");return false;}
+            if(getItem(slot).isEmpty())return false;
+            request(slot);
+            say(p,"send",getItem(slot).getHoverName());
+            return true;
         }
         private void say(ServerPlayer p,String key,Object... args) {
             p.displayClientMessage(Component.translatable("message.wayfarer.carousel."+key,args),true);
@@ -186,7 +193,7 @@ final class Carousel extends BaseEntityBlock {
         private void request(int slot) {
             target=slot;
             ticks=0;
-            sync();
+            setChanged();
             sound(Wayfarer.SERVO,1.42f);
         }
         private void finish() {
@@ -194,7 +201,7 @@ final class Carousel extends BaseEntityBlock {
             target=-1;
             ticks=0;
             waiting=stopping=false;
-            sync();
+            setChanged();
             sound(Wayfarer.PAWL,1.08f);
         }
         private void tick() {
@@ -221,13 +228,14 @@ final class Carousel extends BaseEntityBlock {
                 finish();
             }else if(!waiting){
                 waiting=true;
-                sync();
+                setChanged();
                 sound(SoundEvents.CHAIN_HIT,.65f);
             }
         }
 
-        private void sync() {
-            setChanged();
+        // A hopper can grow a retained stack and call setChanged without calling setItem.
+        @Override public void setChanged() {
+            super.setChanged();
             if(level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
         }
         @Override public int[] getSlotsForFace(Direction side) {
@@ -251,12 +259,12 @@ final class Carousel extends BaseEntityBlock {
         @Override public ItemStack getItem(int i){return items.get(i);}
         @Override public ItemStack removeItem(int i,int count) {
             var result=ContainerHelper.removeItem(items,i,count);
-            if(!result.isEmpty())sync();
+            if(!result.isEmpty())setChanged();
             return result;
         }
         @Override public ItemStack removeItemNoUpdate(int i){return ContainerHelper.takeItem(items,i);}
-        @Override public void setItem(int i,ItemStack item){items.set(i,item);sync();}
-        @Override public void clearContent(){items.clear();sync();}
+        @Override public void setItem(int i,ItemStack item){items.set(i,item);setChanged();}
+        @Override public void clearContent(){items.clear();setChanged();}
 
         @Override protected void saveAdditional(CompoundTag n) {
             super.saveAdditional(n);

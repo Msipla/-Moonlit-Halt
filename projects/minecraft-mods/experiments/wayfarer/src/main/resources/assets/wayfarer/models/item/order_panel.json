@@ -1,0 +1,22 @@
+{
+  "parent": "wayfarer:block/order_panel",
+  "display": {
+    "gui": {
+      "rotation": [
+        12,
+        -24,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    }
+  }
+}

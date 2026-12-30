@@ -86,6 +86,7 @@ public final class Wayfarer implements ModInitializer {
     }
     public void onInitialize() {
         Carousel.register();
+        OrderPanel.register();
         Shuttle.register();
         PatternPress.register();
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(Assembly::tick);
