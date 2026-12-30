@@ -107,6 +107,14 @@ final class OrderPanel extends BaseEntityBlock {
             level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
         }
         Direction facing(){return getBlockState().getValue(FRONT);}
+        // Player faces the panel. Positive axes are right, up and into the wall.
+        BlockPos bearing(){
+            if(offset==null)return null;
+            var right=facing().getCounterClockWise();
+            var inward=facing().getOpposite();
+            return new BlockPos(offset.getX()*right.getStepX()+offset.getZ()*right.getStepZ(),offset.getY(),
+                    offset.getX()*inward.getStepX()+offset.getZ()*inward.getStepZ());
+        }
         int key(BlockHitResult hit){
             if(hit.getDirection()!=facing()||!hit.getBlockPos().equals(worldPosition))return -1;
             var delta=hit.getLocation().subtract(Vec3.atCenterOf(worldPosition));

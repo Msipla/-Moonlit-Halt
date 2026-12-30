@@ -38,6 +38,13 @@ final class CarouselTest {
         require(panel.key(new BlockHitResult(center.relative(right,.49).add(0,.27,0),face,origin,false))==-1,"panel edge");
         require(panel.readyForAssembly()&&panel.links().isEmpty(),"unwired");
         var n=panel.saveWithoutMetadata();
+        require(panel.bearing()==null,"unwired heading");
+        for(int sign:new int[]{-1,1}){
+            var offset=BlockPos.ZERO.relative(right,sign*3).above(sign*2).relative(face,-sign*4);
+            n.putLong("Source",offset.asLong());
+            panel.load(n);
+            require(panel.bearing().equals(new BlockPos(sign*3,sign*2,sign*4)),"relative bearing "+face+" "+sign);
+        }
         n.putLong("Source",BlockPos.ZERO.relative(face,16).asLong());
         panel.load(n);
         require(!panel.readyForAssembly()&&panel.links().equals(java.util.List.of(origin.relative(face,16))),"unloaded source");

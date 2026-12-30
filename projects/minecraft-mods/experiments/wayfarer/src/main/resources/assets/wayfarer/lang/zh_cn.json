@@ -170,5 +170,20 @@
   "message.wayfarer.carousel.pin": "已留一件 %s · 可送 %s 件",
   "message.wayfarer.carousel.unpin": "已松开 %s · 可送 %s 件",
   "message.wayfarer.carousel.restock": "%s 正在等补货 · 盘中最后一件是样品",
-  "message.wayfarer.carousel.not_pending": "这格没有待撤订单 · 已离盘的货请到终点取"
+  "message.wayfarer.carousel.not_pending": "这格没有待撤订单 · 已离盘的货请到终点取",
+  "hint.wayfarer.pocket.pair": "用联动尺点牌，再点转盘",
+  "hint.wayfarer.pocket.lost": "找不到转盘 · 检查原位与连线",
+  "hint.wayfarer.pocket.source": "转盘",
+  "hint.wayfarer.pocket.right": "右 %s",
+  "hint.wayfarer.pocket.left": "左 %s",
+  "hint.wayfarer.pocket.in": "向里 %s",
+  "hint.wayfarer.pocket.out": "向外 %s",
+  "hint.wayfarer.pocket.up": "上 %s",
+  "hint.wayfarer.pocket.down": "下 %s",
+  "hint.wayfarer.pocket.blocked": "出口受阻 · 潜行空手点亮格撤单",
+  "hint.wayfarer.pocket.reserve": "只剩样品 · 等待补货",
+  "hint.wayfarer.pocket.next": "点中心轮送下一格",
+  "hint.wayfarer.pocket.empty": "空碟 · 手持物品补到这一格",
+  "hint.wayfarer.pocket.pinned": "%s · 可送 %s · 留样 1",
+  "hint.wayfarer.pocket.stock": "%s · 可送 %s"
 }
