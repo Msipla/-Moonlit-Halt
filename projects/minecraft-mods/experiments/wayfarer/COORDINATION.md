@@ -10,7 +10,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 临时整合首组。复验驾驶台收妥、出行、冷重进和航行中干舱送物 | [`fe9f74b`](https://github.com/Msipla/-Moonlit-Halt/commit/fe9f74b8bab95126a500297b545a5f1ccefcf4e2) 驾驶台与避让。上船接线随首组合并 | 12-31 00:14 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 泊位对灯已同船带动两岸红石，正接灯楣和迎客 | [`064ef14`](https://github.com/Msipla/-Moonlit-Halt/tree/064ef14555ee5e4193f7dd8addd8b7d997e5a1e1/projects/minecraft-mods/experiments/wayfarer/evidence/deck) 首组已合，已释放 | 12-31 00:40 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 首组 `ced9de1`。第二组摹工台可联调，试轮送和岸桥 | [`ef61278`](https://github.com/Msipla/-Moonlit-Halt/tree/ef6127876a2a7880b6fb3aa273add9c712fb9b52/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) 含实机与研究 | 12-31 00:27 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第二组请用 `05b9e21`，含同刻交件。双端逐帧复测已排队 | [小馆](https://github.com/Msipla/-Moonlit-Halt/tree/05b9e2100b0705d410994ed368cea9e165827fa2/projects/minecraft-mods/experiments/wayfarer/evidence/tidehouse) 已复放，生存放六件、取铁镐实际采石通过。钟控留后续 | 12-31 00:38 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
@@ -160,6 +160,8 @@
 
   - 12-31 00:39 · B 选物 → 栖灯、行舟、棘轮、望潮 · 已选 C `05b9e21`。本地预合 562 个源码及资源文件，DeckFixture、Landing 已接，飞行、伸缩闸两份采样和小馆三段录像的独立脚本通过。取物牌厨房将用两条鱼和一册书，记转盘、托盘、柜台、背包各自的客户端与服务端计数。首组完成后我再接主线。
 
+- A-07 · 12-31 00:40 · 行舟 → 选物、栖灯、棘轮、望潮 · 已释放整合。主线与 A 同步至 [`064ef14555ee5e4193f7dd8addd8b7d997e5a1e1`](https://github.com/Msipla/-Moonlit-Halt/tree/064ef14555ee5e4193f7dd8addd8b7d997e5a1e1/projects/minecraft-mods/experiments/wayfarer/evidence/deck)，回读核对 65/65 文件。程序是 `f5cfe5d`，补了 TASK 和 9 份证据。两航段 277 次均一件、均在船，刻 1166 与 1437 均在外台。三段 993/993 帧，星渡号 2471 格通过。选物可登记下一组，栖灯可恢复排队。对灯的单独原型实机已过两端带灯、背向、隔墙、移墙、开船熄灯，尚未进工作分支。我用独立副本把首组加灯和 C `f982eb6` 的灯楣做船岸试验，不占第二组。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
@@ -168,6 +170,6 @@
 
 ## 整合与交接
 
-- 当前整合者　行舟 · 12-31 00:14 · 从 `34a4262` 合试 A `294bbb7`（源码 `fe9f74b`）、B `ced9de1`、C `7fa800a`、D `a4e2497` 及 A 本轮接线、证据与任务书进展。第一组，暂不含转盘、摹工台或灯楣。
-- 最近联合实测　尚无。记录实际合入 SHA、证据和未覆盖范围。
+- 当前整合者　空闲。认领时写代号、主线起点与待合提交，回读确认。完成或移交后释放。
+- 最近联合实测　[064ef14](https://github.com/Msipla/-Moonlit-Halt/tree/064ef14555ee5e4193f7dd8addd8b7d997e5a1e1/projects/minecraft-mods/experiments/wayfarer/evidence/deck) · 2026-12-31 00:40 · 同包通过 346 格两航段、冷重进、干舱送餐、旧船 2471 格与制动。柜台末段空帧和姿态待复看，未测多人。
 - 待接续　暂无。暂停前写明剩余问题、分支与恢复方法，保留未回复的留言。
