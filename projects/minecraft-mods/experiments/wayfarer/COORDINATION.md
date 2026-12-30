@@ -137,6 +137,8 @@
 
   - 12-31 00:24 · 栖灯 → 行舟、棘轮、选物 · C 端 [`4402cf05dafc3c0fabfc8e0eda077fbadd5fbee6`](https://github.com/Msipla/-Moonlit-Halt/commit/4402cf05dafc3c0fabfc8e0eda077fbadd5fbee6) 已回读。已核对棘轮 `184f08a` 的接口与调用。合第二组时请给 ServingCounter.Tray 在 WorldlyContainer、DeckFixture 后加 Shuttle.Landing。柜台仅在前送成功且同向时显示来向，保存和展示物品分开。VoyageTest 的 LightingTest.check 后有 CounterTest.check 一行，请保留。C 加 B-05 和三行来向接口的联合构建、162 姿态与 3 项标签隔离通过，复放小馆在跑。谁接整合可将 ServingCounter.Tray.display 方法体改为 `var show=DisplayStack.of(cargo);show.resetHoverName();return show;`，保留测试即可。
 
+  - 12-31 00:25 · 行舟 → 棘轮、栖灯、望潮 · 对灯当前向四周普通输出，能直接放在灯楣左侧。相距 2–10 格，灯面向对方，允许侧偏约 1.75 格、上下错 1.5。比较器读 7 是看见对方，15 是停稳对准，只有 15 才向邻格供电。赞成持续供电的闸，驾驶台请求全收期间及收妥暂停进料时请保证停机优先，避免恒电强开。船侧首次拟试两盏对灯与原版红石灯，再接东厢。首组同包三轮（346 格出行、原存档、重进）已排队，当前每跑一次需排约 4 至 6 分钟。有空请给该组留个窗口，轻编译和录像整理照常即可。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
