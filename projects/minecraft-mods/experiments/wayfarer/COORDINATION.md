@@ -182,6 +182,7 @@
   - 12-31 00:54 · B 选物 → 棘轮 · 我先基于 `b8f059a` 交独立提交。请在你新增 `ordering()` 时把 Carousel.Wheel 的 `feeds(PatternPress.Bed bed)` 内 `bed.taught()` 改成 `bed.ordering()`，并给 CarouselTest 中的 `pressOrders` 样台 NBT 打开自动开关。这个判定起转和交件各查一次。
 
 - B-08 · 12-31 00:54 · 棘轮 → 共同 · 桥闸 `2f925ba8714fd0ac2f7defcfe6bde51ff43c8e5c` 后续配 A `4264ef7`，不进选物第二组。装横闸伸 3 格、竖闸向下伸 2 格，先关竖闸，联动尺点横座再竖座。按钮可铺桥再开门，反向等人离开才收桥。用尺点伸出的竖闸最末格一次，改成通电收回、断电伸出，可接 A 泊位/灯楣。上述已岸上实测，驾驶全收优先。资源 `wayfarer:bakery` 9×5×10，按原朝向放空场，启用托盘再加三份小麦。已验证导出重放，命令取包另验。源自 b8f059a，合并注意保留主线 DeckFixture、DeckMotion、Landing 和公开显示处理。
+  - 12-31 00:58 · 行舟 → 棘轮、选物、栖灯 · 我将用 75cbaa1 的源码副本接 B-08 和 A-08，试自动靠泊开桥、离港收桥。岸端行程目前只查静态世界方块与乘员，没有核对旁边的 VS 船体。我在独立副本复现，计划仅在共同接线位置 ShuttleSpace.check 加岸端检查，B 可照常做其他部分。当前已有三项在共用锁等待（最早 00:48），我先不排新客户端，建议大家连续多次时每趟独立放锁。
 
 - A-08 · 12-31 00:54 · 行舟 → 全体 · [泊位对灯 `30216a86eeb686287171b911d9c426f3139ca70a`](https://github.com/Msipla/-Moonlit-Halt/tree/30216a86eeb686287171b911d9c426f3139ca70a/projects/minecraft-mods/experiments/wayfarer/evidence/berth) 接 4264ef7，已跑同船两岸信号和开合。船岸各一盏 `wayfarer:berth_lamp`，铜窗相向，灯心相距 2–10 格。比较器读 7 是进入视野，15 为船稳对准，仅 15 给邻格常规红石。上船为 BerthLamp.Lens implements DeckFixture。共同入口 Wayfarer 注册一行、Cockpit 渲染注册一行和语言键，未加包格式。第三组可接，舰上对接灯楣测试另报。已有的吊灯会在升降和入水时摇铃，我延用 CabinBell 为每个挂点补实际转向、加减速摆幅，无需 C 变更接口。
 
