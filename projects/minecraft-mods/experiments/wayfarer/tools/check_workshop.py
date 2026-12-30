@@ -1,0 +1,175 @@
+"""Recheck the workshop, supply and bridge samples. Python 3, no save needed."""
+import csv
+from pathlib import Path
+import sys
+
+ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / "evidence/shuttle"
+
+
+def require(condition, message, row=None):
+    if not condition:
+        raise ValueError(f"{message} at {row}" if row else message)
+
+
+def samples(filename, gap):
+    with (ROOT / filename).open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    require(len(rows) > 1, filename)
+    for a, b in zip(rows, rows[1:]):
+        step = int(b["sample_tick"]) - int(a["sample_tick"])
+        require(0 < step <= gap and int(b["world_tick"]) - int(a["world_tick"]) == step,
+                "missing sample or non-monotone time", b)
+    print(filename, len(rows), "samples")
+    return rows
+
+
+def window(row):
+    door, tray = float(row["gate_blocks"]), float(row["tray_blocks"])
+    require(0 <= door <= 1 and 0 <= tray <= 2 and door * tray == 0, "shared space", row)
+    return door, tray
+
+
+def bakery():
+    made = 0
+    rows = samples("press.csv", 4)
+    for r in rows:
+        window(r)
+        a, b, c = (int(r["bread_" + k]) for k in ("in_bakery", "on_tray", "in_barrel"))
+        require(a in (0, 1) and b in (0, 1) and c >= 0 and made <= a + b + c <= 2,
+                "loaf lost or duplicated", r)
+        made = a + b + c
+        require(0 <= int(r["wheat_in_bakery"]) <= 3, "overfilled baking grid", r)
+    require(any(r["bread_in_bakery"] == r["bread_on_tray"] == "1" for r in rows),
+            "second batch never held for slide")
+    last = rows[-1]
+    require(tuple(int(last[key]) for key in ("wheat_in_bakery", "bread_in_barrel", "cake_in_side_barrel",
+            "buckets_in_side_barrel", "sticks_in_side_barrel")) == (0, 2, 1, 3, 4), "products or buckets")
+
+
+def restart():
+    rows = samples("restart.csv", 3)
+    intercept = parked = False
+    for r in rows:
+        door, tray = window(r)
+        held, delivered = int(r["paper_on_tray"]), int(r["paper_in_barrel"])
+        require((held, delivered) in ((1, 0), (0, 1)), "ticket conservation", r)
+        if r["job"] == "PARK" and 0 < tray < 2:
+            intercept = True
+        if intercept and held and door == tray == 0 and r["job"] == "IDLE":
+            parked = True
+        if delivered:
+            require(parked, "delivered before deliberate recovery", r)
+    require(rows[0]["paper_on_tray"] == "1" and rows[-1]["paper_in_barrel"] == "1"
+            and window(rows[-1]) == (1, 0), "restart endpoints")
+
+
+def line():
+    rows = samples("route.csv", 2)
+    before = ["", "", ""]
+    bypass = home = held = False
+    for r in rows:
+        tray = r["tray"]
+        bins = [r["bin1"], r["bin2"], r["bin3"]]
+        ledger = r["hopper"] + tray + "".join(bins)
+        require("".join(sorted(ledger)) == "ABCDE" and len(tray) <= 1, "paper balance", r)
+        require(all(b.startswith(a) for a, b in zip(before, bins)), "delivered item moved again", r)
+        before = bins
+        distance = float(r["blocks"])
+        require(0 <= distance <= int(r["reach"]) <= 3, "tray out of bounds", r)
+        if tray == "B" and distance > 2:
+            bypass = True
+        if bypass and tray == "B" and distance < .01:
+            home = True
+        if bins[1] == "B":
+            require(home, "B must come home before second attempt", r)
+        if r["waiting"] == "true":
+            require(distance == 0 and tray, "empty wait or moving while all ports full", r)
+            held |= tray == "D" and r["hopper"] == "E"
+    require(held and before == ["ACE", "B", "D"], "missing retry, wrap or final assignment")
+
+
+def crossing():
+    walk = samples("walking.csv", 2)
+    far, blocked = False, []
+    for row in walk:
+        span, gate = float(row["span_blocks"]), float(row["gate_blocks"])
+        z = float(row["player_z"])
+        require(0 <= span <= 3 and 0 <= gate <= 2 and (span == 3 or gate == 2),
+                "door opened before the bridge was ready", row)
+        require(row["ground"] == "true" and float(row["player_y"]) == 69, "loss of footing", row)
+        if 6 <= z <= 9:
+            require(span == 3, "bridge folded under player", row)
+        if z > 10:
+            require(gate == 0, "door closed on crossing", row)
+            far = True
+        if row["blocked"] == "true":
+            require(far and row["job"] == "BACK" and span == 3 and gate == 2 and 5.7 <= z < 8.7,
+                    "wrong direction, location or order while yielding", row)
+            blocked.append(int(row["sample_tick"]))
+    require(len(blocked) >= 7 and blocked[-1] - blocked[0] == 2 * (len(blocked) - 1),
+            "no continuous wait for feet")
+    for endpoint in (walk[0], walk[-1]):
+        require(float(endpoint["span_blocks"]) == 0 and float(endpoint["gate_blocks"]) == 2
+                and float(endpoint["player_z"]) < 5.7 and endpoint["job"] == "IDLE", "shore", endpoint)
+
+    signal = samples("signal.csv", 2)
+    holding = []
+    restored = second = False
+    for row in signal:
+        span, gate = float(row["span_blocks"]), float(row["gate_blocks"])
+        require(0 <= span <= 3 and 0 <= gate <= 2 and row["span_parked"] == row["gate_parked"],
+                "paired parking", row)
+        if row["span_parked"] == "true":
+            if holding or row["job"] == "IDLE":
+                require(span == gate == 0 and row["job"] == "IDLE", "power overrode park", row)
+                if not holding or holding[-1] != row["powered"]:
+                    holding.append(row["powered"])
+        elif holding:
+            restored |= span == 0 and gate == 2
+            second |= restored and span == 3 and gate == 0
+    require(holding == ["true", "false", "true"] and second and signal[-1]["powered"] == "false"
+            and float(signal[-1]["span_blocks"]) == 0 and float(signal[-1]["gate_blocks"]) == 2,
+            "missing held signal, power cycle, resumption or withdrawal")
+
+
+def works():
+    rows = samples("factory.csv", 1)
+    require(int(rows[0]["sample_tick"]) == 85, "baseline missing")
+    holding = isolated = restored = False
+    for r in rows:
+        tick = int(r["sample_tick"])
+        wheat, oven, tray, barrels, waiting, busy, finished = (int(r[k]) for k in
+            ("wheat", "in_press", "on_tray", "in_barrel", "blocked", "busy", "done"))
+        require(wheat + 3 * (oven + tray + barrels) == (576 if tick >= 185 else 0), "material balance", r)
+        require(0 <= waiting <= 8 and 0 <= busy <= 64 and 0 <= finished <= 64,
+                "station counts", r)
+        holding |= waiting == 8 and tray >= 8 and tick <= 343
+        isolated |= waiting == 8 and barrels >= 56 and tick <= 343
+        restored |= waiting == 0 and finished == 64 and barrels == 192 and tick > 343
+    require(holding and isolated and restored and int(rows[-1]["done"]) == 64,
+            "blockage not isolated or production incomplete")
+
+
+def saved():
+    with (ROOT / "factory_saved.csv").open(encoding="utf-8", newline="") as f:
+        depots = list(csv.DictReader(f))
+    coords = set()
+    for r in depots:
+        x, z = int(r["column"]), int(r["row"])
+        coords.add((x, z))
+        require(all(r[k] == "0" for k in ("hopper_wheat", "bed_wheat", "bed_bread", "tray_bread", "span"))
+                and r["barrel_bread"] == "3" and r["door"] == "19" and r["paired"] == "1"
+                and r["recipe"] == "minecraft:bread" and int(r["obstructions"]) == (1664 if x == 0 else 0),
+                "saved station state", r)
+    require(len(depots) == 64 and coords == {(x, z) for x in range(8) for z in range(8)}, "station grid")
+    print("factory_saved.csv", len(depots), "stations")
+
+
+if __name__ == "__main__":
+    bakery()
+    restart()
+    line()
+    crossing()
+    works()
+    saved()
+    print("Workshop samples consistent")
