@@ -129,7 +129,7 @@ final class Shuttle extends BaseEntityBlock {
         public boolean stowed(){return step==0&&motion==0&&job==Linkage.Job.IDLE&&!feed;}
         boolean empty(){return load.isEmpty();}
         boolean extended(){return motion==0&&step==duration();}
-        BlockPos blockedAt(){return obstruction==null?null:worldPosition.offset(obstruction);}
+        public BlockPos blockedAt(){return obstruction==null?null:worldPosition.offset(obstruction);}
         List<BlockPos> sweep(){
             var path=new ArrayList<BlockPos>(length);
             for(int n=1;n<=length;n++)path.add(worldPosition.relative(face(),n));
