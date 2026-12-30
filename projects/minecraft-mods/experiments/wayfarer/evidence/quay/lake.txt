@@ -1,0 +1,22 @@
+language zh_cn 面包
+READY (-19.5, 71.0, -16.5)
+OK new arrival
+tap 171 class_2338{x=-23, y=73, z=-17} east false 0 air SUCCESS
+phase 1 (-19.5, 71.0, -16.5) t241 w121
+phase 2 (-29.385774714072735, 71.0, -16.5) t289 w162
+phase 3 (-29.517059199196176, 71.0, -14.388500808732177) t309 w182
+tap 339 class_2338{x=-28, y=71, z=-13} north false 0 air SUCCESS
+phase 4 (-29.50633591360773, 71.0, -14.133429091204595) t374 w247
+tap 410 class_2338{x=-30, y=71, z=-13} up false 15 wheat SUCCESS
+tap 434 class_2338{x=-30, y=71, z=-13} up false 14 wheat SUCCESS
+tap 458 class_2338{x=-30, y=71, z=-13} up false 13 wheat SUCCESS
+tap 484 class_2338{x=-30, y=71, z=-13} north false 0 air SUCCESS
+tap 560 class_2338{x=-30, y=71, z=-13} up false 0 air SUCCESS
+phase 5 (-29.50633591360773, 71.0, -14.133429091204595) t580 w442
+phase 6 (-29.502333386250946, 71.0, -16.248597095403284) t610 w498
+phase 7 (-20.695857912833976, 71.0, -16.50087832314659) t661 w543
+phase 8 (-19.580767602257616, 71.0, -15.586005398132592) t677 w558
+phase 9 (-2.617949665829688, 71.1101882335356, -15.5083713200255) t777 w653
+OK trained, crossed and claimed
+owner of class_2338{x=-28669952, y=126, z=12290056} AIR (-2.83371642041636, 71.18858823506143, -15.511837590067993)
+end trip 703 826
