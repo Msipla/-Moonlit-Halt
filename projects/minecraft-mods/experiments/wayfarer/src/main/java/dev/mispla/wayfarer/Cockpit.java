@@ -45,7 +45,11 @@ public final class Cockpit implements ClientModInitializer {
     static boolean railReady,terraceReady;
     static Power power=Power.FACTORY;
     static int engines,noticeTicks,bridge,patio;
-    static String annex() {return patio>=10?"露台":patio>=7?"滑舱":patio>=5?"折翼":patio>=3?"花厅":"阳台";}
+    private static String wall(){
+        var d=ShiftDisplay.currentDrive();
+        return d==null||d.terrace.bay==null?"露台":d.terrace.bay.style().title;
+    }
+    static String annex() {return patio>=10?wall():patio>=7?"滑舱":patio>=5?"折翼":patio>=3?"花厅":"阳台";}
     static boolean folding() {return patio==2 || patio==4 || patio==6 || patio==8 || patio==11;}
     static boolean deckOut() {return bridge!=0 || patio!=0;}
     static boolean deckBusy() {return bridge==4 || folding();}
@@ -515,7 +519,7 @@ public final class Cockpit implements ClientModInitializer {
             boolean confirm=releaseUntil>net.minecraft.Util.getMillis();
             var drive=ShiftDisplay.currentDrive();
             String extend=drive!=null&&drive.slide.plan!=null&&drive.slide.plan.vertical()?drive.slide.plan.title():"展开滑舱";
-            String caption=roomsMenu()&&!hasShiftDown()?"停驻布局":terraceReady&&!(patio==7&&hasShiftDown())?"展开露台":confirm?"确认原地固定":patio==7?"原地固定…":extend;
+            String caption=roomsMenu()&&!hasShiftDown()?"停驻布局":terraceReady&&!(patio==7&&hasShiftDown())?"展开"+wall():confirm?"确认原地固定":patio==7?"原地固定…":extend;
             if(!rail.getMessage().getString().equals(caption))rail.setMessage(Component.literal(caption));
             rail.accent=confirm?ALERT:FOAM;
             boolean pair=bridge!=0 && patio!=0;
@@ -566,7 +570,7 @@ public final class Cockpit implements ClientModInitializer {
                 patio==8?(railReturning()?"滑舱正沿原路退回  ·  请留在固定甲板":"请留在固定甲板  ·  中止后沿原路退回"):
                 folding()?annex()+"正在变形，请等待锁定":
                 pair && bridge!=4?annex()+"和舷桥已展开  ·  离港前分别收起":
-                patio==7&&terraceReady?"滑舱落锁 · 可展开露台  /  按住 Shift 可固定滑舱":
+                patio==7&&terraceReady?"滑舱落锁 · 可展开"+wall()+"  /  按住 Shift 可固定滑舱":
                 patio==7?"滑舱已锁定  ·  收回前请清空滑道":
                 patio==5?"折翼已锁定  ·  驾驶台按展开的逆序收回":
                 patio==3 && bridge==0?"窗前书桌  ·  合成、制图、储物":

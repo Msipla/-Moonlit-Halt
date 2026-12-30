@@ -2,7 +2,7 @@
   "block.wayfarer.promenade_rail": "Promenade Rail",
   "block.wayfarer.landing_sill": "Folding bulwark hinge",
   "tooltip.wayfarer.landing_sill.place": "Face out. Inset in floor. Build a 5×4 wall of planks or glass one cell out.",
-  "tooltip.wayfarer.landing_sill.use": "Use empty-handed to fold the lower rows into a deck and raise the awning.",
+  "tooltip.wayfarer.landing_sill.use": "Use empty-handed. Sneak-use while closed to select terrace, pier or awning.",
   "block.wayfarer.keel": "Keel",
   "block.wayfarer.panel": "Folding panel",
   "block.wayfarer.trim": "Fairing",

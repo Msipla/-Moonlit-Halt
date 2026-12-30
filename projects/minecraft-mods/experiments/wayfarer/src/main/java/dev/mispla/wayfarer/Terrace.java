@@ -15,34 +15,50 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
  * leaves can lock. Neither a save nor a client packet can mint material. */
 final class Terrace {
     static final int TICKS=66, WIDTH=5, COUNT=WIDTH*4;
-    record Bay(BlockPos root, Direction face) {
+    enum Style {
+        SPLIT("露台",2), PIER("长埠",4), SHADE("雨篷",4);
+        final String title;
+        final int reach;
+        Style(String title,int reach){this.title=title;this.reach=reach;}
+    }
+    record Bay(BlockPos root,Direction face,Style style) {
+        Bay(BlockPos root,Direction face){this(root,face,Style.SPLIT);}
+        int space(){return style.reach+1;}
+        boolean upper(int row){return style==Style.SHADE||style==Style.SPLIT&&row>=2;}
+        float angle(float progress,boolean upper){
+            // The divided wall unlocks the transom first. A single leaf
+            // takes the entire stroke to swing its longer, heavier edge.
+            double u=style==Style.SPLIT?(upper?progress/.78:(progress-.22)/.78):progress;
+            return (upper?90:-90)*SlidePlan.ease(u);
+        }
         BlockPos cell(int x,int depth,int height){return Parlor.cell(root,face,x,depth).above(height);}
         BlockPos at(int i,boolean out){
             int row=i/WIDTH;
-            return cell(i%WIDTH-2,out?(row<2?row+1:4-row):1,out?(row<2?0:5):row+1);
+            return cell(i%WIDTH-2,out?(upper(row)?4-row:row+1):1,out?(upper(row)?5:0):row+1);
         }
         boolean valid(){
             return face.getAxis().isHorizontal()&&Loft.fits(root)&&
-                Loft.fits(cell(-2,3,0))&&Loft.fits(cell(2,3,5));
+                Loft.fits(cell(-2,space(),0))&&Loft.fits(cell(2,space(),5));
         }
         boolean covers(BlockPos p){
             var v=p.subtract(root);
             int along=v.getX()*face.getStepX()+v.getZ()*face.getStepZ();
             int across=v.getZ()*face.getStepX()-v.getX()*face.getStepZ();
-            return Math.abs(across)<=2&&along>0&&along<=3&&v.getY()>=0&&v.getY()<=5;
+            return Math.abs(across)<=2&&along>0&&along<=space()&&v.getY()>=0&&v.getY()<=5;
         }
         // A cached pool of reflected light may outlive a lock by several
         // frames. Identify the original receiver from either physical stop.
         int leaf(int x,int y,int z){
             x-=root.getX();y-=root.getY();z-=root.getZ();
             int depth=x*face.getStepX()+z*face.getStepZ();
-            if(depth<1||depth>2||Math.abs(z*face.getStepX()-x*face.getStepZ())>2)return -1;
-            if(y==0||y==5)return y==0?2:3;
-            return depth==1&&y>0&&y<5?(y<3?0:1):-1;
+            if(depth<1||depth>style.reach||Math.abs(z*face.getStepX()-x*face.getStepZ())>2)return -1;
+            if(y==0)return style==Style.SHADE?-1:2;
+            if(y==5)return style==Style.PIER?-1:3;
+            return depth==1&&y>0&&y<5?(upper(y-1)?1:0):-1;
         }
         boolean isolated(SlidePlan slide,Room room){
             if(slide!=null)for(var c:slide.sweep())if(covers(c)||covers(c.below()))return false;
-            if(room.valid())for(int x=-2;x<=2;x++)for(int z=1;z<=3;z++){
+            if(room.valid())for(int x=-2;x<=2;x++)for(int z=1;z<=space();z++){
                 var p=cell(x,z,0);
                 if(p.getX()>=room.min().getX()&&p.getX()<=room.max().getX()&&
                    p.getZ()>=room.min().getZ()&&p.getZ()<=room.max().getZ()&&
@@ -54,11 +70,6 @@ final class Terrace {
     static int material(BlockState s){
         int id=Loft.code(s);
         return (id>0&&id<=Loft.STOCK.size()||id>=101&&id<=103)?id:0;
-    }
-    static float angle(float progress,boolean upper){
-        // Unseat the transom before lowering the landing. The reverse stroke
-        // brings the floor home while the overhead window is still clear.
-        return (upper?90:-90)*SlidePlan.ease(upper?progress/.78:(progress-.22)/.78);
     }
     Bay bay;
     private boolean open;
@@ -77,6 +88,10 @@ final class Terrace {
         return open?1-t:t;
     }
     void survey(Assembly.Plan plan){
+        if(bay!=null){
+            var old=plan.blocks().getOrDefault(plan.origin().offset(bay.root),Loft.EMPTY);
+            if(old.is(Wayfarer.SILL)&&old.getValue(DeckMount.FACING)==bay.face)return;
+        }
         bay=null;
         for(var e:plan.blocks().entrySet())if(e.getValue().is(Wayfarer.SILL)){
             var b=new Bay(e.getKey().subtract(plan.origin()),e.getValue().getValue(DeckMount.FACING));
@@ -88,6 +103,7 @@ final class Terrace {
         var t=new CompoundTag();
         t.putLong("Root",bay.root.asLong());
         t.putByte("Side",(byte)bay.face.get2DDataValue());
+        t.putByte("Style",(byte)bay.style.ordinal());
         t.putBoolean("Open",open);
         if(client&&moving()){
             t.putByteArray("Load",manifest);
@@ -102,7 +118,9 @@ final class Terrace {
         var t=tag.getCompound("Terrace");
         int side=t.getByte("Side");
         if(!t.contains("Root",4)||side<0||side>3)return;
-        var b=new Bay(BlockPos.of(t.getLong("Root")),Direction.from2DDataValue(side));
+        int style=t.getByte("Style");
+        if(style<0||style>=Style.values().length)return;
+        var b=new Bay(BlockPos.of(t.getLong("Root")),Direction.from2DDataValue(side),Style.values()[style]);
         if(!b.valid())return;
         bay=b;open=t.getBoolean("Open");
         if(!client)return;
@@ -112,13 +130,25 @@ final class Terrace {
         manifest=stock;start=t.getLong("Start");brake=t.getLong("Brake");
     }
 
+    void use(Drive d,ServerPlayer p,LoadedServerShip ship,BlockPos root,Direction face){
+        var choice=bay!=null&&bay.root.equals(root)&&bay.face==face?bay:new Bay(root,face);
+        if(!p.isShiftKeyDown()){toggle(d,p,ship,choice);return;}
+        if(out()||!d.docked()||!ship.isStatic()||d.slide.moving()){
+            d.say(p,"请停稳并合拢舷墙再选用途");return;
+        }
+        var styles=Style.values();
+        var next=new Bay(root,face,styles[(choice.style.ordinal()+1)%styles.length]);
+        if(!next.valid()){d.say(p,"翻舷超出整备边界");return;}
+        bay=next;d.syncHull();
+        d.say(p,"翻舷 · "+bay.style.title+"  /  留 "+bay.space()+" 格净空 · 松开潜行右击展开");
+    }
     void toggle(Drive d,ServerPlayer p,LoadedServerShip ship,Bay request){
         if(ship==null||!p.isAlive()||!p.mayBuild()||Drive.aboard(p)!=d||!d.ownedBy(p)
             ||!d.docked()||!ship.isStatic()||d.bridge.out()||d.patio.out()||d.wings.out()||d.slide.moving()){
             d.say(p,"请由主人停稳，退出潜航并收好舷桥、折翼和阳台");return;
         }
         if(moving()){d.say(p,"请等舷墙落锁");return;}
-        if(request==null||!request.valid()){d.say(p,"请给翻舷座外留三格净空，勿越过整备边界");return;}
+        if(request==null||!request.valid()){d.say(p,"请检查翻舷座外的整备边界");return;}
         if(open&&!request.equals(bay)){d.say(p,"请先收起已展开的露台");return;}
         var old=bay;
         bay=request;
@@ -127,7 +157,7 @@ final class Terrace {
         if(issue!=null){bay=old;d.say(p,issue);return;}
         start=p.serverLevel().getGameTime();brake=-1;manifest=stock;
         d.syncHull();sound(d,ship,false);
-        d.say(p,open?"露台回收中  ·  请留在内侧":"抬檐放舷中  ·  等灯带亮起再上台");
+        d.say(p,bay.style.title+(open?"回收中  ·  请留在内侧":"展开中  ·  请等落锁"));
     }
     private String check(Drive d,ServerPlayer p,LoadedServerShip ship,byte[] stock,boolean full){
         var w=p.serverLevel();
@@ -160,14 +190,15 @@ final class Terrace {
                     return "请移开舷板边的附着物 · "+neighbor.toShortString();
             }
         }
-        // A two-block leaf plus thickness sweeps into the third cell.
-        for(int x=-2;x<=2;x++)for(int depth=1;depth<=3;depth++){
+        // The outside corner sweeps one cell beyond the locked edge.
+        for(int x=-2;x<=2;x++)for(int depth=1;depth<=bay.space();depth++){
             var base=k.offset(bay.cell(x,depth,0));
             if(!w.hasChunkAt(base)||w.isOutsideBuildHeight(base.above(5))||
                 VSGameUtilsKt.getLoadedShipManagingPos(w,base)!=ship)return "请等舷外区块加载";
             for(int y=0;y<6;y++){
-                boolean occupied=open?depth<=2&&(y==0||y==5):depth==1&&y>=1&&y<=4;
                 var rel=bay.cell(x,depth,y);
+                if(!w.mayInteract(p,k.offset(rel)))return "舷外没有施工权限";
+                boolean occupied=open?bay.leaf(rel.getX(),rel.getY(),rel.getZ())>=2:depth==1&&y>=1&&y<=4;
                 if(!occupied&&!w.isEmptyBlock(base.above(y)))return "请移开舷外方块  ·  "+rel.toShortString();
                 if(full&&d.rig.manual()&&d.rig.obstruction(rel,d.form())!=null)return "挡住机组通道  ·  "+rel.toShortString();
             }
@@ -202,7 +233,7 @@ final class Terrace {
             for(var pos:moves.keySet())w.updateNeighborsAt(pos,w.getBlockState(pos).getBlock());
         }
         manifest=null;brake=-1;d.syncHull();sound(d,ship,true);
-        if(p!=null)d.say(p,open?"露台已锁定  ·  临水侧无栏杆，请留意脚下":"舷墙已合拢");
+        if(p!=null)d.say(p,!open?"舷墙已合拢":bay.style==Style.SHADE?"雨篷已锁定 · 下方临空，请勿踏出":bay.style.title+"已锁定 · 临水侧无栏杆");
     }
     private void sound(Drive d,LoadedServerShip ship,boolean locked){
         var p=d.getBlockPos().offset(bay.root);

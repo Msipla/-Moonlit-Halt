@@ -225,7 +225,7 @@ final class Lamplight {
                     int leaf=bay.leaf(origin.getX()+q%SIDE-R,origin.getY()+q/(SIDE*SIDE)-R,origin.getZ()+q/SIDE%SIDE-R);
                     if(leaf>=0&&phase!=(leaf>=2?1:0)){
                         boolean upper=(leaf&1)!=0;
-                        float angle=Terrace.angle(phase,upper)-Terrace.angle(leaf>=2?1:0,upper);
+                        float angle=bay.angle(phase,upper)-bay.angle(leaf>=2?1:0,upper);
                         // Old incident light vanishes edge-on. Never project an
                         // obsolete receiver across the opening, even on a cache hit.
                         if(Math.abs(angle)>=89.99f)continue;

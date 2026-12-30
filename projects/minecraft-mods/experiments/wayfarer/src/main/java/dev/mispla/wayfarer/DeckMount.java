@@ -53,8 +53,7 @@ class DeckMount extends HorizontalDirectionalBlock {
                 || ship!=VSGameUtilsKt.getLoadedShipManagingPos(player.serverLevel(),drive.getBlockPos())) {
                 player.displayClientMessage(Component.literal("请由基地主人在基地上操作甲板部件"),true);
             } else if (this==Wayfarer.SILL) {
-                var bay=new Terrace.Bay(pos.subtract(drive.getBlockPos()),state.getValue(FACING));
-                drive.terrace.toggle(drive,player,ship,bay);
+                drive.terrace.use(drive,player,ship,pos.subtract(drive.getBlockPos()),state.getValue(FACING));
             } else if(drive.terrace.out()){
                 drive.say(player,"请先收起露台");
             } else if (drive.slide.out()) {
