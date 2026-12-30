@@ -85,6 +85,46 @@ public final class Cockpit implements ClientModInitializer {
         return true;
     }
 
+    private static void survey(Minecraft client,net.minecraft.network.FriendlyByteBuf buf,
+                               Long receipt,boolean applied,String reason) {
+        if(!buf.isReadable()){
+            client.execute(()->{
+                if(client.screen instanceof LoftDesk old&&old.awaiting(receipt))
+                    old.unavailable(applied,reason);
+            });
+            return;
+        }
+        var blocks=new java.util.LinkedHashMap<net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState>();
+        int n=buf.readVarInt();
+        if(n<1||n>Assembly.LIMIT)return;
+        for(int j=0;j<n;j++)blocks.put(buf.readBlockPos(),net.minecraft.world.level.block.Block.stateById(buf.readVarInt()));
+        int power=buf.readVarInt();
+        boolean marked=buf.readBoolean();
+        boolean surveyed=marked && buf.isReadable();
+        Room.Fault fault = surveyed && buf.readBoolean() ? Room.Fault.read(buf) : null;
+        boolean rail=buf.readableBytes()==Assembly.Revision.BYTES+SlidePlan.BYTES;
+        boolean site=buf.readableBytes()==16;
+        if (!rail && !site && buf.isReadable() && buf.readableBytes()!=8 && buf.readableBytes()!=Assembly.Revision.BYTES) return;
+        var revision=rail || buf.readableBytes()==Assembly.Revision.BYTES ? Assembly.Revision.read(buf) : null;
+        var bytes=new byte[SlidePlan.BYTES];
+        if(rail)buf.readBytes(bytes);
+        Long ticket=revision!=null?Long.valueOf(revision.ticket()):buf.isReadable()?Long.valueOf(buf.readLong()):null;
+        var anchor=site?buf.readBlockPos():revision!=null?revision.keel():null;
+        var bounds=org.valkyrienskies.mod.common.assembly.ShipAssembler.findMinAndMax(blocks.keySet());
+        var shape=new Hull.Blueprint(blocks,bounds.getFirst(),bounds.getSecond());
+        client.execute(()->{
+            if(client.player==null)return;
+            var old=client.screen instanceof LoftDesk desk?desk:null;
+            if(receipt!=null&&(old==null||!old.awaiting(receipt)))return;
+            var screen=new Shipyard(shape,power,marked,surveyed,fault,revision).desk(ticket,SlidePlan.decode(bytes));
+            if(screen instanceof LoftDesk next){
+                next.site(client.level,anchor,receipt==null);
+                if(receipt!=null)next.resume(old,applied,reason);
+            }
+            client.setScreen(screen);
+        });
+    }
+
     public void onInitializeClient() {
         net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin.register(ctx->
             ctx.addModels(RotorRenderer.BODY,RotorRenderer.LEAF,RotorRenderer.SLEEVE,RotorRenderer.ROD));
@@ -166,25 +206,10 @@ public final class Cockpit implements ClientModInitializer {
             Long id=buf.isReadable()?buf.readLong():null;
             client.execute(()->{if(client.screen instanceof Shipyard yard)yard.accept(ticket,id);});
         });
-        ClientPlayNetworking.registerGlobalReceiver(Wayfarer.PREVIEW,(client,handler,buf,sender)->{
-            var blocks=new java.util.LinkedHashMap<net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState>();
-            int n=buf.readVarInt();
-            if(n<1||n>Assembly.LIMIT)return;
-            for(int j=0;j<n;j++)blocks.put(buf.readBlockPos(),net.minecraft.world.level.block.Block.stateById(buf.readVarInt()));
-            int power=buf.readVarInt();
-            boolean marked=buf.readBoolean();
-            boolean surveyed=marked && buf.isReadable();
-            Room.Fault fault = surveyed && buf.readBoolean() ? Room.Fault.read(buf) : null;
-            boolean rail=buf.readableBytes()==Assembly.Revision.BYTES+SlidePlan.BYTES;
-            if (!rail && buf.isReadable() && buf.readableBytes()!=8 && buf.readableBytes()!=Assembly.Revision.BYTES) return;
-            var revision=rail || buf.readableBytes()==Assembly.Revision.BYTES ? Assembly.Revision.read(buf) : null;
-            var bytes=new byte[SlidePlan.BYTES];
-            if(rail)buf.readBytes(bytes);
-            Long ticket=revision!=null?Long.valueOf(revision.ticket()):buf.isReadable()?Long.valueOf(buf.readLong()):null;
-            var bounds=org.valkyrienskies.mod.common.assembly.ShipAssembler.findMinAndMax(blocks.keySet());
-            var shape=new Hull.Blueprint(blocks,bounds.getFirst(),bounds.getSecond());
-            client.execute(()->{if(client.player!=null)client.setScreen(new Shipyard(shape, power, marked, surveyed, fault, revision).desk(ticket,SlidePlan.decode(bytes)));});
-        });
+        ClientPlayNetworking.registerGlobalReceiver(Wayfarer.PREVIEW,(client,handler,buf,sender)->
+            survey(client,buf,null,false,""));
+        ClientPlayNetworking.registerGlobalReceiver(Wayfarer.BUILD,(client,handler,buf,sender)->
+            survey(client,buf,buf.readLong(),buf.readBoolean(),buf.readUtf()));
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.STATUS,(client,handler,buf,sender)->{
             int m=buf.readByte(), g=buf.readByte();
             boolean active=buf.readBoolean(), dry=buf.readBoolean();

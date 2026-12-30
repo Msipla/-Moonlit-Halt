@@ -26,17 +26,23 @@ final class Assembly {
     }
 
     private static Plan scan(ServerPlayer p,BlockPos origin) {
-        ServerLevel w=p.serverLevel();
-        require(!p.isSpectator() && p.mayBuild() && p.getMainHandItem().is(KIT),"主手拿展开器，右击控制台预览自建基地");
-        require(origin.above().closerToCenterThan(p.position(),6) && !VSGameUtilsKt.isBlockInShipyard(w,origin),"请靠近待装配的控制台");
-        require(w.getBlockState(origin).is(Blocks.IRON_BLOCK) && w.getBlockState(origin.above()).is(HELM),"控制台下方需要一个铁块作为龙骨");
-        var plan=layout(p,origin,null);
-        var blocks=plan.blocks;
-        var ends=ShipAssembler.findMinAndMax(blocks.keySet());
+        var plan=surveySite(p,origin);
+        var w=p.serverLevel();
+        var ends=ShipAssembler.findMinAndMax(plan.blocks.keySet());
         var area=new AABB(ends.getFirst(),ends.getSecond().offset(1,2,1)).deflate(.01);
         require(!VSGameUtilsKt.getShipsIntersecting(w,area).iterator().hasNext(),"其他载具占用装配区域");
         require(w.getEntities((net.minecraft.world.entity.Entity)null,area,e->!e.isSpectator()).isEmpty(),"请站在基地范围外，移走内部生物、物品和展示框");
         return plan;
+    }
+
+    // Read geometry after a refusal even if the obstruction is still there.
+    // Both construction and launch must pass scan(), including clearance.
+    private static Plan surveySite(ServerPlayer p,BlockPos origin) {
+        ServerLevel w=p.serverLevel();
+        require(!p.isSpectator() && p.mayBuild() && p.getMainHandItem().is(KIT),"主手拿展开器，右击控制台预览自建基地");
+        require(origin.above().closerToCenterThan(p.position(),6) && !VSGameUtilsKt.isBlockInShipyard(w,origin),"请靠近待装配的控制台");
+        require(w.getBlockState(origin).is(Blocks.IRON_BLOCK) && w.getBlockState(origin.above()).is(HELM),"控制台下方需要一个铁块作为龙骨");
+        return layout(p,origin,null);
     }
 
     // Only first assembly moves blocks. A refit reads the connected ship in place,
@@ -145,14 +151,7 @@ final class Assembly {
     static void refit(ServerPlayer player,Drive drive) {
         orders.remove(player);
         try {
-            var plan=current(player,drive);
-            var w=player.serverLevel();
-            long ticket=w.random.nextLong();
-            var buf=preview(player,plan);
-            new Revision(plan.origin,ticket,drive.motors.size(),drive.room.valid()).write(buf);
-            if(drive.slide.plan!=null)buf.writeBytes(drive.slide.plan.encode());
-            orders.put(player,new WorkOrder(new java.lang.ref.WeakReference<>(drive),w.getGameTime()+12000,ticket,plan));
-            ServerPlayNetworking.send(player,PREVIEW,buf);
+            ServerPlayNetworking.send(player,PREVIEW,issue(player,current(player,drive),drive));
         } catch (IllegalArgumentException ex) {drive.say(player,ex.getMessage());}
     }
 
@@ -213,39 +212,73 @@ final class Assembly {
     static void inspect(ServerPlayer p,BlockPos base) {
         previews.remove(p);
         try {
-            var plan=scan(p,base);
-            var buf=preview(p,plan);
-            long ticket=p.serverLevel().random.nextLong();
-            buf.writeLong(ticket);
-            previews.put(p,new Pending(p.level().dimension().location().toString(),p.level().getGameTime()+12000,ticket,plan));
-            ServerPlayNetworking.send(p,PREVIEW,buf);
+            ServerPlayNetworking.send(p,PREVIEW,issue(p,scan(p,base),null));
         } catch(IllegalArgumentException ex) {note(p,ex.getMessage());}
+    }
+
+    // Every survey grants one fresh, player-bound ticket. A receipt travels
+    // with the new survey, never as a second unsolicited "open screen" packet.
+    private static net.minecraft.network.FriendlyByteBuf issue(ServerPlayer p,Plan plan,Drive drive){
+        var w=p.serverLevel();
+        long ticket=w.random.nextLong();
+        var buf=preview(p,plan);
+        if(drive==null){
+            buf.writeLong(ticket);
+            if(ServerPlayNetworking.canSend(p,BUILD))buf.writeBlockPos(plan.origin);
+            previews.put(p,new Pending(w.dimension().location().toString(),w.getGameTime()+12000,ticket,plan));
+        }else{
+            new Revision(plan.origin,ticket,drive.motors.size(),drive.room.valid()).write(buf);
+            if(drive.slide.plan!=null)buf.writeBytes(drive.slide.plan.encode());
+            orders.put(p,new WorkOrder(new java.lang.ref.WeakReference<>(drive),w.getGameTime()+12000,ticket,plan));
+        }
+        return buf;
     }
 
     static void construct(ServerPlayer p,boolean aboard,long ticket,Map<BlockPos,BlockState> changes){
         var w=p.serverLevel();
-        try {
+        Drive drive=null;
+        BlockPos origin=null;
+        boolean applied=false;
+        String why="";
+        try{
+            Plan original;
             if(aboard){
                 var order=orders.get(p);
                 if(order==null||ticket!=order.ticket)return;
                 orders.remove(p);
-                var d=order.drive.get();
-                require(d!=null && d.getLevel()==w && order.expires>=w.getGameTime(),"整备已过期，请重新打开");
-                require(order.plan.equals(current(p,d)),"主体已变化，未施工，请重读蓝图");
-                Shipwright.build(p,order.plan,changes,true);
-                refit(p,d);
-            } else {
+                drive=order.drive.get();
+                require(drive!=null&&drive.getLevel()==w,"基地已离开，请重新整备");
+                original=order.plan;
+                origin=original.origin;
+                require(order.expires>=w.getGameTime(),"整备已过期");
+            }else{
                 var pending=previews.get(p);
                 if(pending==null||ticket!=pending.ticket)return;
                 previews.remove(p);
-                require(pending.dimension.equals(w.dimension().location().toString()) && pending.until>=w.getGameTime(),
-                    "预览已过期，请重新打开");
-                require(pending.plan.equals(scan(p,pending.plan.origin)),"主体已变化，未施工，请重读蓝图");
-                Shipwright.build(p,pending.plan,changes,false);
-                inspect(p,pending.plan.origin);
+                require(pending.dimension.equals(w.dimension().location().toString()),"已切换维度");
+                original=pending.plan;
+                origin=original.origin;
+                require(pending.until>=w.getGameTime(),"预览已过期");
             }
-            note(p,"改造完成  ·  "+changes.size()+" 格  ·  已重新测绘");
-        }catch(IllegalArgumentException e){note(p,e.getMessage());}
+            require(original.equals(aboard?current(p,drive):scan(p,origin)),"主体已变化");
+            Shipwright.build(p,original,changes,aboard);
+            applied=true;
+        }catch(IllegalArgumentException e){why=e.getMessage();}
+
+        // Survey failures do not imply the preceding transaction rolled back.
+        net.minecraft.network.FriendlyByteBuf next=null;
+        if(origin!=null)try{
+            next=issue(p,aboard?current(p,drive):surveySite(p,origin),drive);
+        }catch(IllegalArgumentException e){if(applied)why=e.getMessage();}
+        if(ServerPlayNetworking.canSend(p,BUILD)){
+            var reply=PacketByteBufs.create();
+            reply.writeLong(ticket).writeBoolean(applied);
+            reply.writeUtf(why);
+            if(next!=null){reply.writeBytes(next);next.release();}
+            ServerPlayNetworking.send(p,BUILD,reply);
+        }else if(applied&&next!=null)ServerPlayNetworking.send(p,PREVIEW,next);
+        else if(next!=null)next.release();
+        note(p,applied?"施工完成  ·  "+changes.size()+" 格"+(next==null?"  ·  需重新测绘":""):"未施工  ·  "+why);
     }
 
     static void confirm(ServerPlayer p) {

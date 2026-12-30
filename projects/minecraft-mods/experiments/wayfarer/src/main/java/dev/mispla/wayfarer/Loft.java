@@ -120,6 +120,21 @@ final class Loft {
         undo.push(strokes);redo.clear();
         return null;
     }
+    // Rebase only untouched targets. A new occupant is never replaced by
+    // simply pressing Confirm again, even when it is the same kind of lamp.
+    BlockPos recover(Loft old){
+        var safe=new LinkedHashMap<BlockPos,BlockState>();
+        BlockPos conflict=null;
+        for(var e:old.changes().entrySet()){
+            var pos=e.getKey();
+            if(original(pos)==e.getValue())continue;
+            if(original(pos)==old.original(pos))safe.put(pos,e.getValue());
+            else if(conflict==null)conflict=pos;
+        }
+        if(!safe.isEmpty())stage(safe);
+        return conflict;
+    }
+
     boolean hasHistory(boolean forward){return !(forward?redo:undo).isEmpty();}
     void history(boolean forward) {
         if(!hasHistory(forward))return;

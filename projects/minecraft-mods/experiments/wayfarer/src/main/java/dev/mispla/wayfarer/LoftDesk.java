@@ -30,7 +30,7 @@ final class LoftDesk extends Screen {
     final Loft draft;
     private final long ticket;
     private final boolean aboard;
-    private final DockView camera=new DockView();
+    private DockView camera=new DockView();
     private final ItemStack[] swatches=java.util.stream.IntStream.range(0,Loft.SLOTS).mapToObj(i->new ItemStack(Loft.sample(i))).toArray(ItemStack[]::new);
     private final Brass.Key[] tools=new Brass.Key[TOOLS.length];
     private Brass.Key undo,redo,mirror,commit,up,down;
@@ -108,7 +108,7 @@ final class LoftDesk extends Screen {
         camera.turn(33,27,Util.getMillis());zoom=1;panX=panY=0;cut=bounds.high().getY();controls();
     }
     private void controls(){
-        if(review)return;
+        if(review||up==null)return;
         up.active=cut<bounds.high().getY();down.active=cut>bounds.low().getY();
         if(rail!=null||commit==null)return;
         for(int i=0;i<tools.length;i++)tools[i].selected=tool==i;
@@ -136,13 +136,63 @@ final class LoftDesk extends Screen {
         if(on)quote=minecraft.player.isCreative()?null:draft.quote(minecraft.player.getInventory().items);
         rebuildWidgets();
     }
+    // One short-lived local sketch. It owns no work order and cannot
+    // submit anything. A new server survey must match the site first.
+    private record Sketch(java.lang.ref.WeakReference<net.minecraft.client.multiplayer.ClientLevel> world,
+                          BlockPos root,boolean aboard,Loft draft,long until){}
+    private static Sketch sketch;
+    private BlockPos root;
+    private boolean waiting,closedOrder,success,rejected;
+    void site(net.minecraft.client.multiplayer.ClientLevel world,BlockPos at,boolean reopen){
+        root=at;
+        if(sketch!=null&&(sketch.world.get()!=world||Util.getMillis()>sketch.until))sketch=null;
+        if(reopen&&sketch!=null&&sketch.root.equals(at)&&sketch.aboard==aboard){
+            restore(sketch.draft,"返回工位");
+            sketch=null;
+        }
+    }
+    @Override public void onClose(){
+        if((waiting||rejected)&&!success&&root!=null&&!draft.changes().isEmpty())
+            sketch=new Sketch(new java.lang.ref.WeakReference<>(minecraft.level),root,aboard,draft,Util.getMillis()+120000);
+        super.onClose();
+    }
+    private void restore(Loft prior,String reason){
+        var clash=draft.recover(prior);
+        refresh();
+        rejected=true;
+        warn(reason+"  ·  留稿 "+draft.changes().size()+" 格"+
+            (clash==null?"":"  ·  略过冲突 "+clash.toShortString()));
+        until+=4200;
+    }
+    boolean awaiting(Long id){return id!=null&&ticket==id&&waiting&&!closedOrder;}
+    void unavailable(boolean applied,String why){
+        closedOrder=true;success=applied;
+        message=(applied?"已施工，请重新测绘":"未施工")+"  ·  "+why;
+    }
+    void resume(LoftDesk old,boolean applied,String why){
+        camera=old.camera;panX=old.panX;panY=old.panY;zoom=old.zoom;
+        material=old.material;tool=old.tool;mirrored=old.mirrored;
+        System.arraycopy(old.samples,0,samples,0,samples.length);
+        clip.putAll(old.clip);
+        if(old.cut!=old.bounds.high().getY())cut=Mth.clamp(old.cut,bounds.low().getY(),bounds.high().getY());
+        if(!applied){
+            restore(old.draft,"未施工  ·  "+why);
+        }else if(old.draft.changes().entrySet().stream().allMatch(e->draft.original(e.getKey())==e.getValue())){
+            complete(old.draft.changes().size());
+        }else warn("已施工，复测有变化  ·  请检查实物");
+    }
+    private void complete(int n){
+        message="施工完成  ·  "+n+" 格  ·  可继续修改或检查与"+(aboard?"整备":"装配");
+        success=true;until=Util.getMillis()+3600;
+    }
     private void send(){
+        if(waiting||!review)return;
         if(problem!=null||draft.changes().isEmpty()||quote!=null&&quote.fault()!=null)return;
         var buf=PacketByteBufs.create();
         buf.writeBoolean(aboard).writeLong(ticket);
         Loft.write(buf,draft.changes());
         ClientPlayNetworking.send(Wayfarer.BUILD,buf);
-        minecraft.setScreen(null);
+        waiting=true;review=false;rebuild();
     }
     private int sheetWidth(){return Math.min(w-24,java.util.Arrays.stream(bill).filter(n->n!=0).count()>24?480:332);}
     private int sheetHeight(){return Math.min(h-14,java.util.Arrays.stream(bill).filter(n->n!=0).count()>24?256:216);}
@@ -151,6 +201,7 @@ final class LoftDesk extends Screen {
         x=(width-w)/2;y=(height-h)/2;
         l=x+36;r=x+w-34;t=y+29;b=y+h-63;
         slot=Math.min(26,(w-120)/8);paletteX=x+(w-8*slot)/2;paletteY=b+6;
+        if(waiting)return;
         if(review){
             int sx=(width-sheetWidth())/2,sy=(height+sheetHeight())/2;
             key(sx+10,sy-26,62,18,"再改改",()->review(false));
@@ -225,7 +276,7 @@ final class LoftDesk extends Screen {
         });
         commit=key(end-70,y+h-26,68,18,"核对用料",()->review(true));commit.accent=GOLD;controls();
     }
-    private void warn(String msg){message=msg;until=Util.getMillis()+2700;}
+    private void warn(String msg){success=false;message=msg;until=Util.getMillis()+2700;}
     private void history(boolean forward){cancelMove();draft.history(forward);refresh();}
     private void refresh(){
         rigs.refresh(draft.model);
@@ -313,6 +364,7 @@ final class LoftDesk extends Screen {
         if(draft.model.containsKey(target)){cut=Math.max(cut,target.getY());controls();}
     }
     public boolean mouseClicked(double u,double v,int btn){
+        if(waiting)return true;
         if(review)return super.mouseClicked(u,v,btn);
         if(rail!=null&&btn==0&&rail.press(u,v))return true;
         int n=rail==null?swatch(u,v):-1;
@@ -326,6 +378,7 @@ final class LoftDesk extends Screen {
         return super.mouseClicked(u,v,btn);
     }
     public boolean mouseDragged(double u,double v,int btn,double dx,double dy){
+        if(waiting)return true;
         if(rail!=null&&btn==0&&rail.drag(u))return true;
         if(!review&&drag==btn){
             if(btn==0||hasShiftDown()){
@@ -340,6 +393,7 @@ final class LoftDesk extends Screen {
         drag=-1;return super.mouseReleased(u,v,btn);
     }
     public boolean mouseScrolled(double u,double v,double n){
+        if(waiting)return true;
         if(review||!inside(u,v))return super.mouseScrolled(u,v,n);
         if(hasShiftDown()){change(n>0?1:-1);return true;}
         float old=zoom;
@@ -348,6 +402,7 @@ final class LoftDesk extends Screen {
         panX=dx-(dx-panX)*zoom/old;panY=dy-(dy-panY)*zoom/old;return true;
     }
     public boolean keyPressed(int k,int sc,int mod){
+        if(waiting){if(k==256)onClose();return true;}
         if(rail!=null){if(k==256){leaveRail();return true;}return super.keyPressed(k,sc,mod);}
         if(!review&&hasControlDown()&&(k==90||k==89)){history(k==89||hasShiftDown());return true;}
         if(k==256&&review){review(false);return true;}
@@ -355,7 +410,7 @@ final class LoftDesk extends Screen {
         if(k==256&&corner!=null){corner=null;return true;}
         if(k==256&&!draft.changes().isEmpty()&&Util.getMillis()>discardUntil){
             discardUntil=Util.getMillis()+2600;
-            warn("图纸尚未施工，再按一次 Esc 放弃");
+            warn(rejected?"再按 Esc 离开，2 分钟内回到这里可续稿":"图纸尚未施工，再按一次 Esc 放弃");
             return true;
         }
         return super.keyPressed(k,sc,mod);
@@ -430,7 +485,7 @@ final class LoftDesk extends Screen {
         }
         if(moveFrom!=null)DockView.mark(g,frame,moveFrom,GOLD);
         if(corner!=null)DockView.mark(g,frame,corner,GOLD);
-        var hit=review?null:pick(mx,my);
+        var hit=review||waiting?null:pick(mx,my);
         if(hit!=null){
             var at=hit.at();
             var side=hit.side();
@@ -509,6 +564,13 @@ final class LoftDesk extends Screen {
             rail.paint(g,mx,my,rail.picking()?pick(mx,my):null);
             super.render(g,mx,my,dt);return;
         }
+        if(waiting){
+            text(g,"建造台   /   "+(closedOrder?"需复测":"等待回执"),x+30,y+10,w-52,GOLD);
+            scene(g,mx,my);
+            text(g,closedOrder?message:"正在核验图纸和材料  ·  已提交 "+draft.changes().size()+" 格",l,b+12,r-l,closedOrder?ALERT:IVORY);
+            text(g,"Esc 回到现场  ·  退出不会取消已提交的施工",l,b+32,r-l,MUTED);
+            return;
+        }
         text(g,"建造台",x+30,y+10,40,IVORY);
         text(g,(aboard?"停驻":"工坊")+"  /  "+draft.model.size()+" 格",x+71,y+10,w-(aboard?323:280),GOLD);
         scene(g,mx,my);
@@ -573,7 +635,7 @@ final class LoftDesk extends Screen {
             TOOLS[tool]+"  "+(tool<2?swatchName(material):tool==5?clip.size()+" 格":"")+
             "    右拖旋转  ·  滚轮缩放  ·  Shift 拖动平移";
         boolean alert=until>Util.getMillis();
-        text(g,alert?message:hint,x+11,y+h-21,w-96,alert||problem!=null?ALERT:FOAM);
+        text(g,alert?message:hint,x+11,y+h-21,w-96,(alert?!success:problem!=null)?ALERT:FOAM);
         if(review){
             g.flush();g.pose().pushPose();g.pose().translate(0,0,450);
             sheet(g);super.render(g,mx,my,dt);g.flush();g.pose().popPose();

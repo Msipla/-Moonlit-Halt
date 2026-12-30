@@ -21,6 +21,15 @@ final class LoftTest {
         src.put(keel.above(),BARREL.defaultBlockState());
         var d=new Loft(src);
         var at=keel.east(2);
+        var prior=new Loft(src);
+        prior.stage(Map.of(at,next,at.east(),next,at.west(),next));
+        var changed=new HashMap<>(src);
+        changed.put(at.west(),next);
+        changed.put(at.east(),IRON_BLOCK.defaultBlockState());
+        var fresh=new Loft(changed);
+        check(at.east().equals(fresh.recover(prior))&&fresh.changes().equals(Map.of(at,next)),"rebase excludes conflicts and applied changes");
+        fresh.history(false);
+        check(fresh.changes().isEmpty()&&fresh.model.equals(changed),"undo recovered draft without touching the new survey");
         check(d.stage(Map.of(keel,next))!=null,"keel");
         check(d.stage(Map.of(keel.above(),next,at,next))!=null && d.changes().isEmpty(),"atomic container rejection");
         check(d.stage(Map.of(at,Loft.EMPTY))==null && d.problem()!=null,"detached");
