@@ -59,12 +59,10 @@ record Approach(Mode target, double goal, long start) {
     // three metres plus the working equipment. No chunk tickets or excavation.
     Clearance blocked(Drive d,ServerLevel w,ServerShip ship,double y,boolean initial){
         var box=ship.getShipAABB();
-        if(box==null||box.maxX()<=box.minX()||box.maxY()<=box.minY()||box.maxZ()<=box.minZ()||
-            box.maxX()-box.minX()>64||box.maxZ()-box.minZ()>64||box.maxY()-box.minY()>48)
+        if(box==null||box.maxX()<=box.minX()||box.maxY()<=box.minY()||box.maxZ()<=box.minZ())
             return new Clearance(target,Clearance.Kind.UNLOADED,BlockPos.ZERO,Clearance.world(ship.getShipToWorld(),d.getBlockPos()),
                 net.minecraft.network.chat.Component.literal("船体范围未就绪"));
         double dy=initial?goal-y:Mth.clamp(goal-y,-3,3);
-        // Keep a single manual command bounded even on a large retrofitted world.
         var b=new AABBd(box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ());
         b.transform(ship.getShipToWorld());
         if(Math.abs(dy)>.04){

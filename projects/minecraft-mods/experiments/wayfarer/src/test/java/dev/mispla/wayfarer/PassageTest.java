@@ -104,6 +104,16 @@ final class PassageTest {
                 throw new AssertionError("land clearance at "+y+" "+result);
             trip.end("test");
         }
+        hull.setMin(-35,0,-48).setMax(36,56,49);
+        dock(origin,0);
+        rock=null;
+        for(var dest:List.of(origin.north(80),origin.east(80))){
+            trip.start(origin,List.of(dest),now,LogStamp.observe(sea,origin),0,false);
+            if(tick()!=null)throw new AssertionError("wide hull stopped in clear water");
+            trip.end("test");
+        }
+        stopBefore(origin,origin.north(80),origin.offset(35,118,-49),"前方受阻");
+        hull.setMin(-2,0,-6).setMax(3,5,7);
         loaded = false;
         stopBefore(origin, origin.north(40), null, "前方受阻");
         loaded = true;

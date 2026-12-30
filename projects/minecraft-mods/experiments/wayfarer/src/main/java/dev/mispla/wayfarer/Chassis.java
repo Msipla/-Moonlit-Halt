@@ -32,10 +32,9 @@ final class Chassis {
     static List<Row> find(int x0,int x1,int z0,int z1,BiPredicate<Integer,Integer> floor){
         var all=new ArrayList<Row>();
         for(int z=z0;z<z1;z++){
-            int left=x1,right=x0-1;
-            for(int x=x0;x<x1;x++)if(floor.test(x,z)){
-                left=Math.min(left,x);right=x;
-            }
+            int left=x0,right=x1-1;
+            while(left<right&&!floor.test(left,z))left++;
+            while(right>left&&!floor.test(right,z))right--;
             if(right-left>=2)all.add(new Row(left,right,z));
         }
         if(all.isEmpty())return List.of();

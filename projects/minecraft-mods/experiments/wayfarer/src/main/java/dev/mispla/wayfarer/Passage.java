@@ -174,6 +174,27 @@ final class Passage {
         return !state.isAir() && !state.getCollisionShape(world, pos).isEmpty();
     }
 
+    // A tall mast should not multiply air lookups all the way up the hull.
+    // Only skip the rest if both endpoints are in the same loaded world column.
+    private static boolean column(LevelReader w, Ship ship, double x, double z, int y, int h,
+                                  boolean road, Vector3d v, BlockPos.MutableBlockPos cell) {
+        var pose=ship.getShipToWorld();
+        int first=road&&h>1?1:0;
+        pose.transformPosition(v.set(x,y+first+.5,z));
+        if(obstructed(w,v,cell))return true;
+        if(h>6 && w instanceof net.minecraft.server.level.ServerLevel level){
+            pose.transformPosition(v.set(x,y+h-.5,z));
+            if(Mth.floor(v.x)==cell.getX() && Mth.floor(v.z)==cell.getZ() && v.y>=cell.getY()
+                && level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
+                    cell.getX(),cell.getZ())<=cell.getY())return false;
+        }
+        for(int j=first+1;j<h;j++){
+            pose.transformPosition(v.set(x,y+j+.5,z));
+            if(obstructed(w,v,cell))return true;
+        }
+        return false;
+    }
+
     // For a commanded turn inspect the outside rows at successive yaw offsets.
     // Rotate around the centre of mass, which can be far from a custom keel.
     private boolean sweptTurn(LevelReader w, Ship ship, double delta,boolean road) {
@@ -181,7 +202,7 @@ final class Passage {
         if (box == null) return true;
         int width = box.maxX() - box.minX(), length = box.maxZ() - box.minZ();
         int height = box.maxY() - box.minY();
-        if (width > 64 || length > 64 || height > 48 || width <= 0 || length <= 0 || height <= 0)
+        if (width <= 0 || length <= 0 || height <= 0)
             return true;
         var pivot = ship.getTransform().getPositionInWorld();
         var centre = ship.getWorldToShip().transformPosition(new Vector3d(pivot.x(), pivot.y(), pivot.z()));
@@ -189,8 +210,6 @@ final class Passage {
                                    Math.max(centre.z - box.minZ(), box.maxZ() - centre.z));
         double angle = Math.toRadians(Mth.clamp(delta, -15, 15));
         int samples = Math.max(1, (int)Math.ceil(Math.abs(angle) * radius / .85));
-        // Oversized extensions need manual manoeuvring. Bound server work per check.
-        if ((long)samples * 2 * (width + length) * height > 24000) return true;
         var p = new Vector3d();
         var cell = new BlockPos.MutableBlockPos();
         for (int n = 1; n <= samples; n++) {
@@ -202,10 +221,7 @@ final class Passage {
                     double dz = box.minZ() + .5 + (!end ? i : side == 0 ? 0 : length - 1) - centre.z;
                     double x = centre.x + c * dx - s * dz;
                     double z = centre.z + s * dx + c * dz;
-                    for (int j = road&&height>1?1:0; j < height; j++) {
-                        ship.getShipToWorld().transformPosition(p.set(x, box.minY() + j + .5, z));
-                        if (obstructed(w, p, cell)) return true;
-                    }
+                    if (column(w, ship, x, z, box.minY(), height, road, p, cell)) return true;
                 }
             }
         }
@@ -219,15 +235,13 @@ final class Passage {
         var cell = new BlockPos.MutableBlockPos();
         int reach = Mth.clamp((int)Math.ceil(ship.getVelocity().length() * .8) + 2, 3, 10);
         int width = box.maxX() - box.minX(), high = box.maxY() - box.minY();
-        if (width > 64 || high > 48 || width <= 0 || high <= 0) return true;
+        if (width <= 0 || high <= 0) return true;
         double travel = Math.min(reach, pilot.distance - Pilotage.radius(leg == course.size() - 1) + .3);
         for (int z = 1; z <= Math.ceil(travel); z++) {
             double step = Math.min(z, travel);
             double front = pilot.astern ? box.maxZ() - .5 + step : box.minZ() + .5 - step;
-            for (int i = 0; i < width; i++) for (int j = road&&high>1?1:0; j < high; j++) {
-                ship.getShipToWorld().transformPosition(v.set(box.minX() + i + .5, box.minY() + j + .5, front));
-                if (obstructed(w, v, cell)) return true;
-            }
+            for (int i = 0; i < width; i++)
+                if (column(w, ship, box.minX() + i + .5, front, box.minY(), high, road, v, cell)) return true;
         }
         return false;
     }

@@ -64,6 +64,9 @@ final class RefitTest {
         var stair=Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING,Direction.NORTH);
         require(Boarding.supported(stair,empty,BlockPos.ZERO,new Vector3d(.5,.5,.75))
             &&!Boarding.supported(stair,empty,BlockPos.ZERO,new Vector3d(.5,.5,.25)),"stair footprint");
+        var edge=new Road.Window(69,50,8);
+        require(edge.valid()&&edge.pages()==9&&edge.x()==64&&edge.y()==48&&edge.width()==5&&edge.height()==2
+            &&!new Road.Window(69,50,9).valid(),"far survey and last partial window");
         var road = new FriendlyByteBuf(Unpooled.buffer());
         try {
             var hit=new Road.Hit(keel.north(),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),5,true);

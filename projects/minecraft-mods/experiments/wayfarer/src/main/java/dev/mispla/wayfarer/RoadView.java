@@ -12,11 +12,13 @@ final class RoadView extends Screen {
     private final BlockPos keel;
     private final long id;
     private final Road.Face face;
+    private final int page,columns,pages;
     private final java.util.Set<BlockPos> batch=new java.util.HashSet<>();
     private int x,y,left,top,size,selected=-1;
     private Brass.Key cut;
-    RoadView(BlockPos keel,long id,Road.Face face){
+    RoadView(BlockPos keel,long id,Road.Face face,int page,int columns,int pages){
         super(Component.literal("房车 · 前方勘路"));
+        this.page=page;this.columns=columns;this.pages=pages;
         this.keel=keel;this.id=id;this.face=face;
         for(var h:face.batch())batch.add(h.pos());
     }
@@ -28,7 +30,11 @@ final class RoadView extends Screen {
         cut=addRenderableWidget(new Brass.Key(x+215,y+196,81,19,"一键开路",this::send));
         cut.accent=GOLD;refresh();
         addRenderableWidget(new Brass.Key(x+12,y+196,60,19,"关闭",this::onClose));
-        addRenderableWidget(new Brass.Key(x+77,y+196,62,19,"重测",()->Cockpit.send(16)));
+        addRenderableWidget(new Brass.Key(x+77,y+196,62,19,"从头重测",()->Cockpit.send(16)));
+        if(pages>1){
+            addRenderableWidget(new Brass.Key(x+145,y+196,30,19,"<",()->request(Road.PREV))).active=page>0;
+            addRenderableWidget(new Brass.Key(x+179,y+196,30,19,">",()->request(Road.NEXT))).active=page+1<pages;
+        }
     }
     private void refresh(){
         cut.active=selected>=0||!batch.isEmpty();
@@ -36,10 +42,13 @@ final class RoadView extends Screen {
     }
     private void send(){
         if(!cut.active||!connected())return;
-        var b=PacketByteBufs.create();
-        b.writeBlockPos(keel).writeLong(id).writeShort(selected<0?Road.SWEEP:selected);
-        ClientPlayNetworking.send(Wayfarer.ROAD,b);
+        request(selected<0?Road.SWEEP:selected);
         onClose();
+    }
+    private void request(int action){
+        var b=PacketByteBufs.create();
+        b.writeBlockPos(keel).writeLong(id).writeShort(action);
+        ClientPlayNetworking.send(Wayfarer.ROAD,b);
     }
     private boolean connected(){return Cockpit.ticks>0&&keel.equals(Cockpit.keel)&&!Cockpit.running&&Cockpit.mode==0&&!Cockpit.deckOut();}
     public void tick(){if(!connected())onClose();}
@@ -59,7 +68,8 @@ final class RoadView extends Screen {
         g.fill(0,0,width,height,0x90041318);
         Brass.base(g,x,y,308,226);
         g.drawString(font,"房车   /   前方五格",x+30,y+10,IVORY,false);
-        right(g,font,"迎面截面   "+face.width()+" × "+face.height(),x+294,y+10,GOLD);
+        right(g,font,pages>1?"左起 "+(page%columns+1)+"  下起 "+(page/columns+1)+"   "+(page+1)+"/"+pages:
+            "迎面截面   "+face.width()+" × "+face.height(),x+294,y+10,GOLD);
         Brass.chart(g,x+11,y+31,286,130);
         int hot=index(mx,my);
         for(int i=0;i<face.cells().size();i++){

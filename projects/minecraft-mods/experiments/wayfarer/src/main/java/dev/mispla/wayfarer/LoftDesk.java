@@ -326,9 +326,11 @@ final class LoftDesk extends Screen {
     private void copy(BlockPos at){
         if(corner==null){corner=at;return;}
         var found=new LinkedHashMap<BlockPos,BlockState>();
-        for(var p:BlockPos.betweenClosed(corner,at)){
-            var state=draft.model.get(p);
-            if(state==null)continue;
+        var region=net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(corner,at);
+        for(var entry:draft.model.entrySet()){
+            var p=entry.getKey();
+            if(!region.isInside(p))continue;
+            var state=entry.getValue();
             if(Loft.code(state)<1){warn("框选仅支持材料栏中的方块");corner=null;return;}
             found.put(p.immutable().subtract(corner),state);
             if(found.size()>Loft.LIMIT){warn("请缩小框选范围");corner=null;return;}

@@ -17,9 +17,19 @@ import static net.minecraft.world.level.block.Blocks.*;
 /** A view through the front plane of a parked base. Only first returns are visible.
  * Mining is one deliberate, server-surveyed operation, never a side effect of driving. */
 final class Road {
-    static final int REACH=5, SWEEP=65535, LIMIT=48;
+    static final int REACH=5, SWEEP=65535, PREV=65534, NEXT=65533, LIMIT=48, W=32, H=24;
     static final Set<Block> ROCKS=Set.of(STONE,GRANITE,ANDESITE,DIORITE,DEEPSLATE,TUFF,CALCITE,DIRT,GRASS_BLOCK,COARSE_DIRT);
     record Hit(BlockPos pos,BlockState state,int depth,boolean eligible){}
+    // Page along the bumper first, then up. Survey and cut use the same window.
+    record Window(int across,int high,int index){
+        int columns(){return (across+W-1)/W;}
+        int pages(){return columns()*((high+H-1)/H);}
+        int x(){return index%columns()*W;}
+        int y(){return index/columns()*H;}
+        int width(){return Math.min(W,across-x());}
+        int height(){return Math.min(H,high-y());}
+        boolean valid(){return across>0&&high>0&&index>=0&&index<pages();}
+    }
     record Face(int width,int height,List<Hit> cells){
         // At oblique angles two rays may hit the same voxel. Charge it to the pass once.
         List<Hit> batch(){
@@ -37,7 +47,7 @@ final class Road {
         }
         static Face read(FriendlyByteBuf b){
             int w=b.readUnsignedByte(),h=b.readUnsignedByte();
-            if(w<1||w>32||h<1||h>24)return null;
+            if(w<1||w>W||h<1||h>H)return null;
             var cells=new ArrayList<Hit>(w*h);
             for(int i=0;i<w*h;i++){
                 int depth=b.readUnsignedByte();
@@ -47,7 +57,7 @@ final class Road {
             return new Face(w,h,cells);
         }
     }
-    private record Survey(long id,long time,Face face){}
+    private record Survey(long id,long time,Window window,Face face){}
     private Survey last;
     private long next;
     private static boolean allowed(ServerPlayer p,BlockPos pos,BlockState s){
@@ -65,22 +75,23 @@ final class Road {
         return w.getEntities((Entity)null,area,e->!e.isSpectator()).isEmpty()&&
             !VSGameUtilsKt.getShipsIntersecting(w,new AABB(pos).deflate(.01)).iterator().hasNext();
     }
-    private Face scan(Drive d,ServerPlayer p){
+    private Survey scan(Drive d,ServerPlayer p,int index){
         var w=p.serverLevel();
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,d.getBlockPos());
         if(!d.roadReady()||!d.ownedBy(p)||!p.mayBuild()||!p.isAlive()||d.getLevel()!=w||Drive.aboard(p)!=d
             ||ship==null||!ship.isStatic())return null;
         var box=ship.getShipAABB();
         if(box==null)return null;
-        int width=box.maxX()-box.minX(),height=box.maxY()-box.minY();
-        if(width<1||height<1||width>32||height>24)return null;
+        var window=new Window(box.maxX()-box.minX(),box.maxY()-box.minY(),index);
+        if(!window.valid())return null;
+        int width=window.width(),height=window.height();
         var frame=ship.getShipToWorld();
         var cells=new ArrayList<Hit>(width*height);
         var v=new Vector3d();
         for(int y=height-1;y>=0;y--)for(int x=0;x<width;x++){
             Hit hit=null;
             for(int z=1;z<=REACH;z++){
-                frame.transformPosition(v.set(box.minX()+x+.5,box.minY()+y+.5,box.minZ()+.5-z));
+                frame.transformPosition(v.set(box.minX()+window.x()+x+.5,box.minY()+window.y()+y+.5,box.minZ()+.5-z));
                 var pos=BlockPos.containing(v.x,v.y,v.z);
                 if(w.isOutsideBuildHeight(pos)||!w.getWorldBorder().isWithinBounds(pos)||!w.hasChunkAt(pos)
                       ||VSGameUtilsKt.isBlockInShipyard(w,pos))return null;
@@ -90,26 +101,35 @@ final class Road {
             }
             cells.add(hit);
         }
-        return new Face(width,height,cells);
+        return new Survey(w.random.nextLong(),w.getGameTime(),window,new Face(width,height,cells));
     }
-    void inspect(Drive d,ServerPlayer p){
+    void inspect(Drive d,ServerPlayer p){inspect(d,p,0);}
+    private void inspect(Drive d,ServerPlayer p,int page){
         var w=p.serverLevel();long now=w.getGameTime();
         if(now<next||!d.ownedBy(p))return;
-        next=now+6;last=null;
-        var face=scan(d,p);
-        if(face==null){d.say(p,"请停稳房车，收起扩建部件并检查前方区块");return;}
-        last=new Survey(w.random.nextLong(),now,face);
+        next=now+4;
+        var survey=scan(d,p,page);
+        if(survey==null){d.say(p,"请停稳房车，收起扩建部件并检查前方区块");return;}
+        last=survey;
         var b=PacketByteBufs.create();
-        b.writeBlockPos(d.getBlockPos()).writeLong(last.id);face.write(b);
+        b.writeBlockPos(d.getBlockPos()).writeLong(last.id);
+        b.writeVarInt(last.window.index).writeVarInt(last.window.columns()).writeVarInt(last.window.pages());
+        last.face.write(b);
         ServerPlayNetworking.send(p,Wayfarer.ROAD,b);
     }
     void cut(Drive d,ServerPlayer p,long id,int index){
         var s=last;
-        if(s==null||s.id!=id||!d.ownedBy(p)||index<0||index!=SWEEP&&index>=s.face.cells.size())return;
+        if(s==null||s.id!=id||!d.ownedBy(p))return;
+        if(index==PREV||index==NEXT){
+            inspect(d,p,s.window.index+(index==NEXT?1:-1));
+            return;
+        }
+        if(index<0||index!=SWEEP&&index>=s.face.cells.size())return;
         last=null;
         var w=p.serverLevel();
         long age=w.getGameTime()-s.time;
-        if(age<0||age>1200||!s.face.equals(scan(d,p))){
+        var fresh=age<0||age>1200?null:scan(d,p,s.window.index);
+        if(fresh==null||!fresh.window.equals(s.window)||!s.face.equals(fresh.face)){
             d.say(p,"路况已变化，未清理 · 请重新勘路");return;
         }
         List<Hit> targets;

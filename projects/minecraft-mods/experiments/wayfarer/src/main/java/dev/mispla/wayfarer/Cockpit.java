@@ -191,11 +191,14 @@ public final class Cockpit implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.YARD,(client,handler,buf,sender)->
             client.execute(()->{if(client.player!=null)client.setScreen(new Shipyard(Design.settings(client.player.getMainHandItem())));}));
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.ROAD,(client,handler,buf,sender)->{
-            var core=buf.readBlockPos();long id=buf.readLong();var face=Road.Face.read(buf);
+            var core=buf.readBlockPos();long id=buf.readLong();
+            int page=buf.readVarInt(),columns=buf.readVarInt(),pages=buf.readVarInt();
+            if(page<0||page>=pages||columns<1)return;
+            var face=Road.Face.read(buf);
             if(face==null||buf.isReadable())return;
             client.execute(()->{
                 if(core.equals(keel)&&(client.screen instanceof Panel||client.screen instanceof RoadView))
-                    client.setScreen(new RoadView(core,id,face));
+                    client.setScreen(new RoadView(core,id,face,page,columns,pages));
             });
         });
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.LAUNCH,(client,handler,buf,sender)->{

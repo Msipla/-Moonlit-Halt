@@ -614,7 +614,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(a>=20){
             stalledLift=0;
             double step=a<26?3:10;
-            altitude=Mth.clamp((Double.isFinite(altitude)?altitude:height)+(a%2==0?step:-step),w.getMinBuildHeight()+2,w.getMaxBuildHeight()-plan.ceiling);
+            altitude=Mth.clamp((Double.isFinite(altitude)?altitude:height)+(a%2==0?step:-step),w.getMinBuildHeight()+2,ceiling(w,ship));
             return;
         }
         if(a<=2) gear=Mth.clamp(gear+(a==1 ? 1:-1),-2,4);
@@ -641,12 +641,27 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     static boolean flooded(double floor,double surface) {
         return Double.isFinite(surface) && surface-floor>1;
     }
+    private double ceiling(ServerLevel w,Ship ship){
+        var box=ship.getShipAABB();
+        if(plan!=Design.CUSTOM||box==null)return w.getMaxBuildHeight()-plan.ceiling;
+        return w.getMaxBuildHeight()-(box.maxY()-worldPosition.getY());
+    }
     private double ground(ServerLevel w,Ship ship) {return ground(w,ship,0);}
     private double ground(ServerLevel w,Ship ship,int lead) {
         double top=Double.NEGATIVE_INFINITY;
         BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
-        for(int x=-2;x<=2;x+=2) for(int z=-6;z<=6;z+=3) {
-            var c=at(ship,x,z+lead);
+        // Sample the actual extremities even on a hull with the keel at the stern.
+        // These are suspension probes. Landing clearance still covers the full shaft.
+        int x0=-2,x1=2,z0=-6,z1=6;
+        var box=ship.getShipAABB();
+        if(plan==Design.CUSTOM&&box!=null){
+            x0=box.minX()-worldPosition.getX();x1=box.maxX()-1-worldPosition.getX();
+            z0=box.minZ()-worldPosition.getZ();z1=box.maxZ()-1-worldPosition.getZ();
+        }
+        int nx=Math.max(1,Math.min(12,(x1-x0+1)/2)), nz=Math.max(1,Math.min(24,(z1-z0+2)/3));
+        for(int i=0;i<=nx;i++) for(int j=0;j<=nz;j++) {
+            var c=at(ship,x0+(x1-x0)*i/nx,z0+(z1-z0)*j/nz+lead);
+            if(!w.hasChunkAt(BlockPos.containing(c.x,c.y,c.z)))continue;
             for(int y=Mth.floor(c.y);y>=c.y-9;y--) {
                 pos.set(Mth.floor(c.x),y,Mth.floor(c.z));
                 if(!w.getBlockState(pos).getCollisionShape(w,pos).isEmpty()) { top=Math.max(top,y+1);break; }
@@ -809,7 +824,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         }
         // Do not accumulate a huge height command while pressing against rock.
         if(mode==Mode.AIR || mode==Mode.DIVE) desired=Mth.clamp(desired,c.y-2.5,c.y+2.5);
-        height=Mth.clamp(desired,w.getMinBuildHeight()+2,w.getMaxBuildHeight()-plan.ceiling);
+        height=Mth.clamp(desired,w.getMinBuildHeight()+2,ceiling(w,ship));
         // Under a roof or resting on a ledge a preset height may be unreachable.
         // A moment of zero vertical speed at a reversal must not cancel a climb.
         if((mode==Mode.DIVE||mode==Mode.AIR)&&Double.isFinite(altitude)
