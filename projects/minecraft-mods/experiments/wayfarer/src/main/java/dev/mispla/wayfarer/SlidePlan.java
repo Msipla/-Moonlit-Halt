@@ -22,6 +22,49 @@ record SlidePlan(BlockPos low,BlockPos high,Direction face,int travel) {
         return new byte[]{(byte)low.getX(),(byte)low.getY(),(byte)low.getZ(),(byte)high.getX(),(byte)high.getY(),
             (byte)high.getZ(),(byte)face.get2DDataValue(),(byte)travel};
     }
+    // Fit an ordinary narrow room over one bearing. A short, explicit search
+    // on request, never a per-frame scan. The exact two-corner tool is always
+    // available, and the server surveys the final selection independently.
+    static SlidePlan suggest(Map<BlockPos,BlockState> model,BlockPos rail,Direction face,int travel,Room room,Block bearing){
+        var out=rail.above();
+        var in=out.relative(face.getOpposite(),travel);
+        if(!model.containsKey(in)||!model.containsKey(out))return null;
+        var across=face.getClockWise();
+        SlidePlan best=null;
+        int score=Integer.MIN_VALUE;
+        for(int width:new int[]{3,2,4,5})for(int offset=0;offset<width;offset++){
+            var a=out.relative(across,-offset);
+            var b=in.relative(across,width-offset-1);
+            if(!model.containsKey(a)||!model.containsKey(b))continue;
+            for(int rise:new int[]{3,2,4}){
+                var box=between(a,b.above(rise),face,travel);
+                if(!box.valid()||box.crosses(room))continue;
+                var test=box.survey(model,false,bearing);
+                if(test.error()!=null)continue;
+                int roof=0,items=0;
+                for(var entry:test.cargo.entrySet()){
+                    if(entry.getKey().getY()==box.high.getY())roof++;
+                    int id=entry.getValue();
+                    if(id>=Loft.DESK&&id<Furnishing.TEAK.start)items++;
+                }
+                if(roof<2)continue;
+                // Favour a compact furnished bay around the centre of the rail.
+                int rank=Math.min(3,items)*4+Math.min(roof,6)-Math.abs(width-3)*4-
+                    Math.abs(rise-3)*2-Math.abs(2*offset-width+1);
+                if(rank>score){score=rank;best=box;}
+            }
+        }
+        return best;
+    }
+    boolean crosses(Room room){
+        if(!room.valid())return false;
+        for(var cell:sweep()){
+            if(cell.getX()>=room.min().getX()&&cell.getX()<=room.max().getX()&&
+               cell.getY()>=room.min().getY()&&cell.getY()<=room.max().getY()&&
+               cell.getZ()>=room.min().getZ()&&cell.getZ()<=room.max().getZ())return true;
+        }
+        return false;
+    }
     static SlidePlan decode(byte[] b){
         if(b.length!=BYTES||b[6]<0||b[6]>3)return null;
         var plan=new SlidePlan(new BlockPos(b[0],b[1],b[2]),new BlockPos(b[3],b[4],b[5]),Direction.from2DDataValue(b[6]),b[7]);

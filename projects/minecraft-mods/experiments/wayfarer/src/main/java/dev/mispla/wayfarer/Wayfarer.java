@@ -262,7 +262,7 @@ public final class Wayfarer implements ModInitializer {
                     return InteractionResult.FAIL;
                 }
                 if (!player.isCreative()) ctx.getItemInHand().shrink(1);
-                player.displayClientMessage(Component.literal("远行屋已展开 · 从南端登舱，右击控制台或龙骨驾驶"), false);
+                player.displayClientMessage(Component.literal("从南端登舱  ·  空手右击控制台，先点缓行  ·  停船点制动驻停"), false);
             }
             return InteractionResult.sidedSuccess(ctx.getLevel().isClientSide);
         }

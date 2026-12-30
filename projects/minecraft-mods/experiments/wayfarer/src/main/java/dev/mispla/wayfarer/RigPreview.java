@@ -18,11 +18,23 @@ final class RigPreview {
     RigPlan.Fault fault,installation,passage;
     private Map<BlockPos,BlockState> layout=Map.of();
     private SlidePlan saved;
+    private BlockState alternative;
+    private RigPlan.Fault issue(){return installation!=null?installation:fault!=null?fault:passage;}
+    BlockState alternative(){return alternative;}
+    BlockPos pivot(){return issue().mount().root();}
+    String diagnosis(){
+        if(installation!=null)return "当前装不上  ·  "+installation.message();
+        if(fault!=null)return "切换受阻  ·  "+fault.message();
+        if(passage!=null)return form==Mode.AIR?"收舱可飞  ·  悬停时不能推出滑舱":
+            "可以定程  ·  "+form.title+"停稳后仍不能推出滑舱";
+        return plan.manual()?"手装 "+plan.mounts().size()+" / 12  ·  "+form.title+"预演  ·  青框是机座":
+            "自动配装  ·  装上第一座后改为手装，拆完恢复自动";
+    }
     Mode form;
     private Mode source;
     private long started;
     private final Shaft blade=new Shaft();
-    private final Mode home;
+    final Mode home;
     RigPreview(boolean aboard){
         var d=aboard?ShiftDisplay.currentDrive():null;
         home=form=source=d==null?Mode.LAND:d.form();
@@ -38,13 +50,15 @@ final class RigPreview {
         plan=RigPlan.survey(model);
         installation=plan.inspect(model::containsKey,home,home);
         fault=source==home&&form==home?installation:plan.inspect(model::containsKey,source,form);
-        passage=passage(saved,form);
+        passage=passage(plan,saved,form);
+        alternative=turn();
     }
     void rail(SlidePlan rail){
         saved=rail;
-        passage=passage(rail,form);
+        passage=passage(plan,rail,form);
+        alternative=turn();
     }
-    private RigPlan.Fault passage(SlidePlan rail,Mode mode){
+    private static RigPlan.Fault passage(RigPlan plan,SlidePlan rail,Mode mode){
         if(rail==null||!rail.valid())return null;
         for(var mount:plan.mounts()){
             var zone=mount.space(mode,mode);
@@ -53,7 +67,30 @@ final class RigPreview {
         }
         return null;
     }
-    RigPlan.Fault conflict(SlidePlan rail){return passage(rail,home);}
+    RigPlan.Fault conflict(SlidePlan rail){return passage(plan,rail,home);}
+    // Try one bearing in the draft only. Do not trade a flight obstruction
+    // for a locked landing gear or a blocked room in a different mode.
+    private BlockState turn(){
+        var issue=issue();
+        if(issue==null||issue.mount().kind()!=RigPlan.Kind.FAN||plan.mounts().size()>RigPlan.LIMIT)return null;
+        var mount=issue.mount();
+        var candidate=layout.get(mount.root());
+        var list=new java.util.ArrayList<>(plan.mounts());
+        int slot=list.indexOf(mount);
+        for(int i=0;i<3;i++){
+            candidate=RigSocket.turn(candidate);
+            list.set(slot,new RigPlan.Mount(mount.root(),mount.kind(),candidate.getValue(Interior.FRONT)));
+            var test=new RigPlan(list);
+            if(test.inspect(layout::containsKey,source,form)!=null)continue;
+            boolean fits=true;
+            for(var dest:Mode.values()){
+                if(test.inspect(layout::containsKey,home,dest)!=null||
+                    dest!=Mode.DIVE&&passage(test,saved,dest)!=null){fits=false;break;}
+            }
+            if(fits)return candidate;
+        }
+        return null;
+    }
     Hull.Blueprint view(Hull.Blueprint hull){
         if(!plan.manual())return hull;
         var box=net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(hull.low(),hull.high());
@@ -84,23 +121,35 @@ final class RigPreview {
     }
     void outline(GuiGraphics g,Matrix4f frame,BlockPos at){
         for(var m:plan.mounts())if(m.root().equals(at)){
-            var zone=m.space(source,form);
-            var points=new org.joml.Vector3f[8];
-            for(int i=0;i<8;i++){
-                var p=frame.transformPosition((i&1)==0?zone.low().getX():zone.high().getX()+1,
-                    (i&2)==0?zone.low().getY()-(float)zone.below():zone.high().getY()+1,
-                    (i&4)==0?zone.low().getZ():zone.high().getZ()+1,new org.joml.Vector3f());
-                points[i]=p;
-                for(int bit=1;bit<8;bit*=2)if((i&bit)!=0)
-                    LoftDesk.line(g,points[i-bit],p,0x995adec9);
-            }
+            frame(g,frame,m.space(source,form),0x995adec9);
             break;
         }
     }
+    private static void frame(GuiGraphics g,Matrix4f frame,RigPlan.Zone zone,int color){
+        var points=new org.joml.Vector3f[8];
+        for(int i=0;i<8;i++){
+            var p=frame.transformPosition((i&1)==0?zone.low().getX():zone.high().getX()+1,
+                (i&2)==0?zone.low().getY()-(float)zone.below():zone.high().getY()+1,
+                (i&4)==0?zone.low().getZ():zone.high().getZ()+1,new org.joml.Vector3f());
+            points[i]=p;
+            for(int bit=1;bit<8;bit*=2)if((i&bit)!=0)
+                LoftDesk.line(g,points[i-bit],p,color);
+        }
+    }
     void mark(GuiGraphics g,Matrix4f frame,int cut){
-        var issue=fault==null?passage:fault;
+        var issue=issue();
         for(var m:plan.mounts())if(m.root().getY()<=cut)
             DockView.mark(g,frame,m.root(),issue!=null&&issue.mount()==m?GOLD:FOAM);
-        if(issue!=null)DockView.mark(g,frame,issue.cell(),ALERT);
+        if(issue!=null){
+            DockView.mark(g,frame,issue.cell(),ALERT);
+            if(issue==passage){
+                frame(g,frame,issue.mount().space(form,form),0x995adec9);
+                frame(g,frame,new RigPlan.Zone(saved.at(saved.low(),true),saved.at(saved.high(),true),0),0xbff3c170);
+                var a=issue.mount().root();
+                var b=issue.cell();
+                LoftDesk.line(g,frame.transformPosition(a.getX()+.5f,a.getY()+.5f,a.getZ()+.5f,new org.joml.Vector3f()),
+                    frame.transformPosition(b.getX()+.5f,b.getY()+.5f,b.getZ()+.5f,new org.joml.Vector3f()),GOLD);
+            }
+        }
     }
 }

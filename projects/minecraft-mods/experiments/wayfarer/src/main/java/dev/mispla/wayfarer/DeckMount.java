@@ -93,7 +93,8 @@ class DeckMount extends HorizontalDirectionalBlock {
             var offset=cell.subtract(drive.getBlockPos());
             for(int i=(int)Math.floor(bottom);i<Math.ceil(top);i++){
                 String hit=drive.rig.obstruction(offset.above(i),drive.form());
-                if(hit!=null)return hit;
+                if(hit!=null)return drive.form()==Hull.Mode.AIR?
+                    "收舱可飞  ·  悬停禁推  /  "+hit:hit+"  ·  整备中可挪位或换向";
             }
         }
         for (var other:VSGameUtilsKt.getShipsIntersecting(world,area))

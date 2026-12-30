@@ -116,14 +116,8 @@ final class Slide {
         catch(IllegalArgumentException ex){d.say(p,ex.getMessage());return;}
         var survey=plan.survey(Assembly.relative(hull),open);
         if(survey.error()!=null){d.say(p,survey.error());return;}
-        for(var room:List.of(d.room,hull.room())){
-            if(!room.valid())continue;
-            for(var cell:plan.sweep()){
-                if(cell.getX()>=room.min().getX()&&cell.getX()<=room.max().getX()&&cell.getY()>=room.min().getY()
-                    &&cell.getY()<=room.max().getY()&&cell.getZ()>=room.min().getZ()&&cell.getZ()<=room.max().getZ()){
-                    d.say(p,"滑道穿过密封舱，请调整舱界");return;
-                }
-            }
+        if(plan.crosses(d.room)||plan.crosses(hull.room())){
+            d.say(p,"滑道穿过密封舱，请调整舱界");return;
         }
         cargo=survey.cargo();
         var fault=clearance(d,p,ship,false,true);

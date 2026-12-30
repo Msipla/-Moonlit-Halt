@@ -36,7 +36,7 @@ final class LoftDesk extends Screen {
     private Brass.Key undo,redo,mirror,commit,up,down;
     private final Map<BlockPos,BlockState> clip=new LinkedHashMap<>();
     private BlockPos corner,moveFrom;
-    private Brass.Key move;
+    private Brass.Key move,turn;
     private boolean relocating;
     private int x,y,w,h,l,r,t,b,paletteX,paletteY,slot,tool,material=9,cut;
     private float panX,panY,zoom=1;
@@ -66,7 +66,7 @@ final class LoftDesk extends Screen {
         String hint=s.hasProperty(Interior.FRONT)?"  再点转向":"";
         if(s.hasProperty(Interior.LIGHT))hint+=hint.isEmpty()?"  再点调光":"  右键调光";
         if(s.getBlock() instanceof RigSocket socket)
-            return hint+(socket.kind==RigPlan.Kind.FAN?"  ·  任意层向外展开":"  ·  龙骨层朝左或右");
+            return hint+(socket.kind==RigPlan.Kind.FAN?"  ·  收桨作灯，背后六格联动":"  ·  龙骨层朝左或右");
         if(s.hasProperty(Furniture.FOLDED))hint+="  右键开合";
         return hint;
     }
@@ -178,6 +178,13 @@ final class LoftDesk extends Screen {
                 else {select(1);relocating=true;move.selected=true;}
             });
             move.selected=relocating;
+            turn=key(r+2,(t+b)/2+15,29,16,"试转",()->{
+                var alt=rigs.alternative();
+                if(alt==null||mirrored)return;
+                stage(Map.of(rigs.pivot(),alt));
+                rigs.target(rigs.form,draft.model);
+            });
+            turn.accent=GOLD;
             int a=paletteX+3*slot+2,step=(5*slot-2)/4;
             for(var mode:Hull.Mode.values()){
                 var k=key(a+step*mode.ordinal(),paletteY+2,step-1,19,mode.title,()->{
@@ -467,7 +474,24 @@ final class LoftDesk extends Screen {
             g.drawString(font,amount,left+span-6-font.width(amount),top,color,false);
             row++;
         }
-        if(row==0)text(g,"复用拆下的材料，无需补料",a+14,z+38,sw-32,Brass.BROWN);
+        if(row==0){
+            text(g,"只调整布局，复用原材料",a+14,z+38,sw-32,Brass.BROWN);
+            int dy=56;
+            for(var e:draft.changes().entrySet()){
+                if(dy>sh-65)break;
+                var pos=e.getKey();
+                var after=e.getValue();
+                String change=draft.original(pos).getBlock().getName().getString()+" → "+after.getBlock().getName().getString();
+                if(after.getBlock() instanceof RigSocket&&after.getBlock()==draft.original(pos).getBlock()){
+                    var side=after.getValue(Interior.FRONT);
+                    change=after.getBlock().getName().getString()+"  ·  朝"+switch(side){
+                        case NORTH->"船头";case SOUTH->"船尾";case WEST->"左舷";default->"右舷";
+                    };
+                }
+                text(g,pos.toShortString()+"    "+change,a+14,z+dy,sw-32,Brass.BROWN);
+                dy+=13;
+            }
+        }
         String note=quote==null?"创造模式  ·  不消耗材料":quote.fault()!=null?quote.fault():"背包材料齐全  ·  余料放回背包";
         text(g,note,a+11,z+sh-43,sw-22,quote!=null&&quote.fault()!=null?ALERT:FOAM);
     }
@@ -497,13 +521,21 @@ final class LoftDesk extends Screen {
             }
             if(mechanical()){
                 g.pose().pushPose();g.pose().translate(0,0,390);
-                var issue=rigs.fault==null?rigs.passage:rigs.fault;
-                boolean clash=issue!=null;
-                String line=clash?issue.message():rigs.plan.manual()?
-                    "手装 "+rigs.plan.mounts().size()+" / 12  ·  "+rigs.form.title+"预演  ·  青框为支点":
-                    "自动配装  ·  装上首座后手动接管，拆完恢复自动";
-                g.fill(l+2,t+5,r-2,t+21,0xd509181b);
-                text(g,line,l+6,t+9,r-l-12,clash?ALERT:FOAM);
+                boolean hard=rigs.installation!=null||rigs.fault!=null;
+                boolean clash=hard||rigs.passage!=null;
+                var alt=rigs.alternative();
+                turn.visible=alt!=null;
+                turn.active=turn.visible&&!mirrored;
+                g.fill(l+2,t+5,r-2,t+(clash?34:21),0xe509181b);
+                text(g,rigs.diagnosis(),l+6,t+9,r-l-12,hard?ALERT:clash?GOLD:FOAM);
+                if(clash){
+                    String next=alt==null?"试试挪位或低履带":mirrored?"关闭镜像可单独试转":
+                        "点试转，改朝"+switch(alt.getValue(Interior.FRONT)){
+                            case EAST->"右舷";case WEST->"左舷";case SOUTH->"船尾";default->"船头";
+                        }+"  ·  可撤销";
+                    String why=hard?"":rigs.passage.mount().kind().title+"占道 "+rigs.passage.cell().toShortString()+"  /  ";
+                    text(g,why+next,l+6,t+22,r-l-12,IVORY);
+                }
                 g.pose().popPose();
                 if(!clash&&overMode(mx,my))hover="点击试变形  ·  仅检查本船，驾驶前复查周围空间";
             }
@@ -517,6 +549,7 @@ final class LoftDesk extends Screen {
             for(int i=0;i<tools.length;i++){
                 if(tools[i].isMouseOver(mx,my))hover=TOOLS[i]+(i==4?"  ·  依次点两个对角，第一点为粘贴锚点":"");
             }
+            if(mechanical()&&turn.isMouseOver(mx,my))hover="试转只改图纸  ·  复查四种形态，确认施工才会动实船";
             if(mechanical()&&move.isMouseOver(mx,my))hover="机座挪位  ·  与另一块材料对调，支持撤销";
             if(inside(mx,my)&&hover==null&&corner==null&&problem==null&&tool<2)
                 hover="右拖旋转  ·  滚轮缩放  ·  Shift 拖动平移";

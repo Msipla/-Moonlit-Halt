@@ -22,8 +22,15 @@ final class HelmRenderer implements BlockEntityRenderer<Helm.Station> {
     static boolean hint(net.minecraft.client.gui.GuiGraphics g,net.minecraft.client.Minecraft mc){
         if(mc.player==null||mc.level==null||mc.player.isSpectator()||!mc.player.getMainHandItem().isEmpty()
             ||!mc.player.getOffhandItem().isEmpty()||!(mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit)
-            ||hit.getType()!=net.minecraft.world.phys.HitResult.Type.BLOCK
-            ||!(mc.level.getBlockEntity(hit.getBlockPos()) instanceof Helm.Station desk)||!linked(desk))return false;
+            ||hit.getType()!=net.minecraft.world.phys.HitResult.Type.BLOCK)return false;
+        var s=mc.level.getBlockState(hit.getBlockPos());
+        if(s.is(Wayfarer.FAN)){
+            String action=Cockpit.mode==2||Cockpit.running||ShiftDisplay.current()!=null?"收桨停稳后可以调光":
+                mc.player.isShiftKeyDown()?"单独调光":"调节灯组  ·  潜行只调本灯";
+            return caption(g,mc,"折冠旋翼  /  "+action);
+        }
+        if(s.is(Furnishing.PENDANT.block()))return caption(g,mc,"月白吊灯  /  空手调光  ·  放下卷帘可挡风");
+        if(!(mc.level.getBlockEntity(hit.getBlockPos()) instanceof Helm.Station desk)||!linked(desk))return false;
         String use=mc.options.keyUse.getTranslatedKeyMessage().getString();
         String label=use+"  驾驶台";
         // Match the exact ship-local ray which VS gives to useItemOn. The
@@ -35,12 +42,16 @@ final class HelmRenderer implements BlockEntityRenderer<Helm.Station> {
         var part=Helm.pick(contact);
         if(part!=null && Cockpit.pilot && part.available(Hull.Mode.values()[Cockpit.mode])){
             String action=part.title;
-            if(part!=Telegraph.Control.BRAKE && (Cockpit.deckOut()||ShiftDisplay.current()!=null))action="动力锁定";
+            if(part!=Telegraph.Control.BRAKE && (Cockpit.deckOut()||ShiftDisplay.current()!=null||ShiftDisplay.approach()!=null))action="动力锁定";
+            else if(ShiftDisplay.approach()!=null)action="中止升降";
             else if(ShiftDisplay.current()!=null)action="取消变形";
             else if(Cockpit.fix.target()!=null)action+=" · 接管航线";
             String shift=mc.options.keyShift.getTranslatedKeyMessage().getString();
             label=mc.player.isShiftKeyDown()?use+"  "+action:label+"    "+shift+" + "+use+"  "+action;
         }
+        return caption(g,mc,label);
+    }
+    private static boolean caption(net.minecraft.client.gui.GuiGraphics g,net.minecraft.client.Minecraft mc,String label){
         label=Instruments.fit(mc.font,label,g.guiWidth()-24);
         int x=g.guiWidth()/2,y=g.guiHeight()-69,r=mc.font.width(label)/2+6;
         g.fill(x-r,y,x+r,y+15,0xda0c1b1f);

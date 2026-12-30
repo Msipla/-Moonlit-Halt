@@ -365,15 +365,15 @@ final class Shipyard extends Screen {
             };
             if(deadline!=0){
                 subtitle=launched==null?"正在核对装配现场":firstFrame==0?"龙骨就位  ·  正在接合船体":"已接合  ·  可以登舱";
-                String[] help={"登舱后空手右击舵台","选档后可以离席","停稳再整备或换形"};
+                String[] help={"空手右击舵台","先点缓行，再点离开","制动停稳才能换形"};
                 for(int i=0;i<help.length;i++)g.drawString(font,help[i],split+11,top+111+i*16,Instruments.GOLD,false);
             }
             if(rigs.installation!=null)subtitle=rigs.installation.message();
             g.drawString(font,Instruments.fit(font,subtitle,split-left-19),left+13,top+27,
                 rigs.installation==null?0xffa7cfce:Instruments.ALERT);
         } else {
-            if(h>=252)g.drawString(font,switch(type){case 1 ->"浮航  /  潜航";case 2 ->"飞行  /  观景甲板";default ->"陆  /  海  /  空  /  潜";},split+12,top+188,0xffaaf2dc);
-            g.drawString(font,fit==2?"未封舱 · 无法隔水":type==1?"从码头北缘下水":"面向北方预留净空",split+12,top+(h>=252?202:183),0xffb7c5c7);
+            if(h>=252)g.drawString(font,type==0?"初次出发  ·  四栖房车":type==1?"浮航  /  潜航":"飞行  /  观景甲板",split+12,top+188,0xffaaf2dc);
+            g.drawString(font,fit==2?"未封舱 · 无法隔水":type==1?"从码头北缘下水":"潜行看净空，右击地面",split+12,top+(h>=252?202:183),0xffb7c5c7);
         }
         g.flush();
         g.enableScissor(left,viewTop(),split,bottom-36);

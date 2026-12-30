@@ -28,7 +28,7 @@ final class SlideBench {
     private float stop,progress,fold;
     private long play;
     private int x,y,w,h,left,right,bar;
-    private boolean dragging;
+    private boolean dragging,miss;
     private Brass.Key test,save,deploy;
     private static final String[] LABELS={"后侧","右侧","前侧","左侧"};
     private static final Direction[] SIDES={Direction.SOUTH,Direction.EAST,Direction.NORTH,Direction.WEST};
@@ -54,8 +54,17 @@ final class SlideBench {
     }
     private boolean validRoom(){return survey!=null&&survey.error()==null;}
     private boolean ready(){return validRoom()&&clash==null;}
+    private void suggest(){
+        var d=ShiftDisplay.currentDrive();
+        if(d==null||rails.size()!=1)return;
+        plan=SlidePlan.suggest(desk.draft.model,rails.get(0),direction,travel,d.room,Wayfarer.RAIL);
+        miss=plan==null;
+        if(miss)return;
+        first=null;update();desk.rebuild();
+    }
     void click(BlockPick hit){
         if(hit==null||plan!=null)return;
+        miss=false;
         if(first==null)first=hit.at();
         else{
             plan=SlidePlan.between(first,hit.at(),direction,travel);
@@ -64,7 +73,7 @@ final class SlideBench {
         }
     }
     private void adjust(Direction side,int length){
-        direction=side;travel=length;
+        direction=side;travel=length;miss=false;
         if(plan!=null)plan=new SlidePlan(plan.low(),plan.high(),direction,travel);
         update();desk.rebuild();
     }
@@ -73,6 +82,8 @@ final class SlideBench {
         bar=y+h-46;left=x+89;right=x+w-113;
         desk.key(x+w-69,y+5,60,17,"回到建造台",desk::leaveRail);
         desk.key(x+w-118,y+5,44,17,"重选",()->{plan=null;first=null;update();desk.rebuild();});
+        if(plan==null&&rails.size()==1&&w>=309)
+            desk.key(x+w-183,y+5,60,17,"试框房间",this::suggest).accent=GOLD;
         for(int i=0;i<4;i++){
             int k=i;
             var side=desk.key(x+8,y+32+i*23,25,20,LABELS[i],()->adjust(SIDES[k],travel));
@@ -165,7 +176,7 @@ final class SlideBench {
         String count=plan==null?"选择对角":(plan.high().getX()-plan.low().getX()+1)+" × "+
             (plan.high().getY()-plan.low().getY()+1)+" × "+(plan.high().getZ()-plan.low().getZ()+1);
         desk.text(g,"滑舱图纸",x+30,y+10,43,IVORY);
-        desk.text(g,count+(ready()?"   /   "+survey.cargo().size()+" 块":""),x+82,y+10,w-204,GOLD);
+        desk.text(g,count+(ready()?"   /   "+survey.cargo().size()+" 块":""),x+82,y+10,w-(plan==null?267:204),GOLD);
         desk.text(g,travel+" 格",x+34,bar-4,26,IVORY);
         Brass.patch(g,left-5,bar-8,right-left+10,17,0,320,192,32);
         g.fill(left,bar,right,bar+2,Brass.BROWN);
@@ -179,8 +190,11 @@ final class SlideBench {
         g.fill(head-2,bar-6,head+3,bar+7,ready()?0xff247779:Brass.LINE);
         g.fill(head,bar-4,head+1,bar+5,IVORY);
         String hint=rails.isEmpty()?"先把滑轨座嵌在地板下方的固定甲板里":
+            miss?"没有合适的房间  ·  换方向或点选两个对角":
+            plan==null&&first==null&&rails.size()==1?"选推出方向，点「试框房间」或手选两个对角":
             plan==null?(first==null?"点选房间一角":"点选另一对角")+(hit==null?"  ·  右拖旋转，Shift 滚轮切层":"   "+hit.at().toShortString()):
-            clash!=null?clash.message()+"  ·  可先定程，再挪机座":
+            clash!=null?clash.mount().kind().title+"占道 "+clash.cell().toShortString()+
+                (desk.rigs.home==Hull.Mode.AIR?"  ·  悬停禁推，可收舱飞行":"  ·  可定程，换形或挪位后再推") :
             !ready()?survey.error():test.isMouseOver(mx,my)?"查看往返动作，不改变实船":
             save.isMouseOver(mx,my)?"保存行程，空手右击滑轨座收放":
             deploy.isMouseOver(mx,my)?"保存并展开实船，驾驶台可收回":

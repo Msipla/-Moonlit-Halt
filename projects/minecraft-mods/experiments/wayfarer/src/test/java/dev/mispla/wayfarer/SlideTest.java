@@ -28,6 +28,14 @@ final class SlideTest {
             model.put(rail,IRON_BLOCK.defaultBlockState());
             for(int i=0;i<=n;i++)model.put(rail.above().relative(side,-i),GLASS.defaultBlockState());
             model.put(rail.above(2),BOOKSHELF.defaultBlockState());
+            require(SlidePlan.suggest(model,rail,side,n,Room.OPEN,IRON_BLOCK)==null,"no guess without walls");
+            var box=new HashMap<>(model);
+            for(int i=0;i<=n;i++)for(int j=-1;j<=1;j++)for(int y=1;y<=4;y++)
+                box.put(rail.above(y).relative(side,-i).relative(side.getClockWise(),j),GLASS.defaultBlockState());
+            var proposed=SlidePlan.suggest(box,rail,side,n,Room.OPEN,IRON_BLOCK);
+            require(proposed!=null&&proposed.survey(box,false,IRON_BLOCK).cargo().size()==12*(n+1),"fitted room "+side+n);
+            var sealed=new Room(new BlockPos(-8,0,-8),new BlockPos(8,6,8));
+            require(SlidePlan.suggest(box,rail,side,n,sealed,IRON_BLOCK)==null,"keep fixed cabin");
             var p=SlidePlan.between(rail.above(2),root.above().relative(side),side,n);
             require(p.equals(SlidePlan.decode(p.encode())),"plan round trip");
             var result=p.survey(model,false,IRON_BLOCK);
