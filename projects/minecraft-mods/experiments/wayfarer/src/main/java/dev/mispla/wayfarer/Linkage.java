@@ -12,7 +12,7 @@ import static dev.mispla.wayfarer.Shuttle.Unit;
 /** Teach the idle pose by example, then play outward in order and home in reverse.
  * One root issues orders. A missing reciprocal link pauses rather than skipping a step. */
 final class Linkage {
-    enum Job { IDLE, OUT, SERVE, BACK }
+    enum Job { IDLE, OUT, SERVE, BACK, PARK }
     private record Pick(Level level,BlockPos pos,long tick){}
     private static final Map<ServerPlayer,Pick> picks=new WeakHashMap<>();
 
@@ -44,6 +44,14 @@ final class Linkage {
     static void select(ServerPlayer p,Unit u){
         var w=u.getLevel();var pos=u.getBlockPos();
         var a=picks.remove(p);
+        if(p.isShiftKeyDown()){
+            var all=chain(u);
+            if(all.isEmpty()){u.hint(p,"连接中断 · 用联动尺连点同座解除");return;}
+            if(all.stream().anyMatch(v->!w.mayInteract(p,v.getBlockPos()))){u.hint(p,"机座受保护");return;}
+            for(var v:all)v.latch(true);
+            job(all.get(0),Job.PARK);
+            u.hint(p,"全组收妥后暂停进料 · 空手轻点恢复");return;
+        }
         if(a==null||a.level!=w||w.getGameTime()-a.tick>1200){
             picks.put(p,new Pick(w,pos,w.getGameTime()));
             u.hint(p,"先动这一座 · 再点下一座，重复点这里解除连接");return;
@@ -56,9 +64,9 @@ final class Linkage {
                 if(!w.mayInteract(p,v.getBlockPos())||v.moving()){u.hint(p,"相邻机座正忙或受保护");return;}
             }
             var left=neighbor(u,false);var right=neighbor(u,true);
-            if(left!=null){left.after=null;left.setChanged();}
-            if(right!=null){right.before=null;right.setChanged();}
-            u.before=null;u.after=null;u.job=Job.IDLE;u.rest=false;u.block(null);u.setChanged();
+            if(left!=null){left.after=null;left.latch(false);}
+            if(right!=null){right.before=null;right.latch(false);}
+            u.before=null;u.after=null;u.job=Job.IDLE;u.rest=false;u.block(null);u.latch(false);
             u.hint(p,"已解除这座的前后联动");return;
         }
         if(pos.distSqr(a.pos)>16*16||!ShuttleSpace.local(w,pos,a.pos)||!w.mayInteract(p,a.pos)
@@ -73,8 +81,8 @@ final class Linkage {
         if(all.stream().anyMatch(v->!w.mayInteract(p,v.getBlockPos())||!v.gate()&&v.extended())){
             u.hint(p,"请先收回托盘，确认每座都能操作");return;
         }
-        for(var v:all){v.rest=v.extended();v.setChanged();}
         first.after=pos.subtract(a.pos);u.before=a.pos.subtract(pos);
+        for(var v:all){v.rest=v.extended();v.latch(false);}
         u.hint(p,"已记住现在的位置 · 空手点任一座，依次动作、倒序复位");
     }
     private static void job(Unit root,Job next){root.job=next;root.setChanged();}
@@ -86,17 +94,26 @@ final class Linkage {
             return "等候 "+v.blockedAt().toShortString()+" · 清障后续行，潜行空手退回";
         }
         if(root.job!=Job.IDLE||group.stream().anyMatch(Unit::moving))return "运行中 · 潜行空手可退回";
+        if(root.parked){
+            if(!manual)return "已暂停进料";
+            for(var v:group)v.latch(false);
+            job(root,Job.BACK);
+            return "恢复初始姿势和自动进料";
+        }
         boolean returning=group.stream().allMatch(v->v.extended()!=v.rest);
-        if(!returning)for(var v:group)v.start();
+        if(!returning)for(var v:group)v.latch(false);
         job(root,returning?Job.BACK:Job.OUT);
         return returning?"倒序收回":"依次动作 · 潜行空手可取回或调行程";
     }
     static void startFeed(Unit u){
         if(idle(u))order(u,false);
     }
-    static void returnHome(Unit u){
+    static String returnHome(Unit u){
         var group=chain(u);
-        if(!group.isEmpty())job(group.get(0),Job.BACK);
+        if(group.isEmpty())return "连接中断 · 等待加载，或用联动尺连点同座解除";
+        var root=group.get(0);
+        if(root.job!=Job.PARK)job(root,Job.BACK);
+        return "正在退回 · 遇阻先清路";
     }
     static void advance(Unit root){
         var group=chain(root);
@@ -107,10 +124,10 @@ final class Linkage {
             job(root,Job.BACK);
             return;
         }
-        boolean back=root.job==Job.BACK;
+        boolean back=root.job==Job.BACK||root.job==Job.PARK;
         for(int n=0;n<group.size();n++){
             Unit u=group.get(back?group.size()-1-n:n);
-            if(!u.drive(back==u.rest))return;
+            if(!u.drive(root.job!=Job.PARK&&back==u.rest))return;
         }
         boolean cargo=!back&&group.stream().anyMatch(u->!u.gate()&&!u.empty());
         job(root,cargo?Job.SERVE:Job.IDLE);

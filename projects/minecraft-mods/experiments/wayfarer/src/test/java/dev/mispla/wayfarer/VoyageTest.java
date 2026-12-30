@@ -282,6 +282,7 @@ public final class VoyageTest {
         LoftTest.check();
         ScaleTest.check();
         SlideTest.check();
+        LinkageTest.check();
         if(!dev.mispla.wayfarer.Estuary.SALON.vacated(new BlockPos(-3,1,3)))throw new AssertionError("inboard floor");
         TerraceTest.check();
         require(Approach.depthMargin(-3)>Approach.depthMargin(-.2)&&Approach.depthMargin(-20)<3,"dive brake margin");

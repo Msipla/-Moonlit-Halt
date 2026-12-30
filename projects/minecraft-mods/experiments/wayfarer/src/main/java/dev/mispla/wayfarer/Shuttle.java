@@ -16,6 +16,7 @@ import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
@@ -32,6 +33,12 @@ final class Shuttle extends BaseEntityBlock {
     static final Shuttle TRAY=new Shuttle(false), GATE=new Shuttle(true);
     static final Stroke STROKE=new Stroke();
     static final Item RULE=new Item(new Item.Properties().stacksTo(1)){
+        @Override public InteractionResult useOn(UseOnContext ctx){
+            var w=ctx.getLevel();var pos=ctx.getClickedPos();
+            if(!ctx.isSecondaryUseActive()||!(w.getBlockEntity(pos) instanceof Unit u))return InteractionResult.PASS;
+            if(ctx.getPlayer() instanceof ServerPlayer p)u.use(p,false);
+            return InteractionResult.sidedSuccess(w.isClientSide);
+        }
         @Override public void appendHoverText(ItemStack stack,Level w,List<Component> lines,TooltipFlag flags){
             lines.add(Component.translatable("tooltip.wayfarer.link_rule").withStyle(ChatFormatting.AQUA));
         }
@@ -105,7 +112,7 @@ final class Shuttle extends BaseEntityBlock {
         private ItemStack load=ItemStack.EMPTY;
         private BlockPos obstruction;
         BlockPos before,after;
-        boolean rest;
+        boolean rest,parked;
         Linkage.Job job=Linkage.Job.IDLE;
 
         Unit(BlockPos pos,BlockState state){super(TYPE,pos,state);length=gate()?1:2;}
@@ -210,18 +217,21 @@ final class Shuttle extends BaseEntityBlock {
             if(!p.mayBuild()||!Interior.inReach(p,at)||!level.mayInteract(p,at)||!level.mayInteract(p,worldPosition))return;
             var item=p.getMainHandItem();
             if(item.is(RULE)){Linkage.select(p,this);return;}
+            if(sweep().stream().anyMatch(cell->!level.mayInteract(p,cell))){
+                hint(p,"行程经过受保护区域");return;
+            }
             if(moving()){hint(p,obstruction==null?"行进中，请稍候":"请清理 "+blockedAt().toShortString());return;}
             if(end&&!gate()&&extended()&&!empty()&&item.isEmpty()){
-                take(p);Linkage.returnHome(this);return;
+                take(p);block(null);return;
             }
             if(!item.isEmpty()){
-                if(gate()||step!=0||!empty()){hint(p,"空手试动 · 联动尺连接下一座");return;}
+                if(gate()||step!=0||!empty()||!Linkage.idle(this)){hint(p,"空手试动 · 联动尺连接下一座");return;}
                 load=item.split(1);changed();sound(Wayfarer.PAWL,.83f);
                 hint(p,"装好 "+load.getHoverName().getString()+" · 空手轻点送出");return;
             }
             if(p.isShiftKeyDown()){
-                if(!empty()&&step==0){take(p);return;}
-                if(!Linkage.idle(this)){Linkage.returnHome(this);hint(p,"正在退回 · 遇阻先清路");return;}
+                if(!empty()&&step==0&&Linkage.idle(this)){take(p);return;}
+                if(!Linkage.idle(this)){hint(p,Linkage.returnHome(this));return;}
                 if(step!=0){hint(p,"收回后再调行程");return;}
                 length=length%MAX+1;changed();sound(SoundEvents.LEVER_CLICK,1.15f);
                 hint(p,"行程 "+length+" 格 · 落点 "+worldPosition.relative(face(),length).toShortString());return;
@@ -247,7 +257,7 @@ final class Shuttle extends BaseEntityBlock {
             }
             block(null);return false; // open counter: wait for a hand
         }
-        void start(){feed=false;setChanged();}
+        void latch(boolean lock){feed=false;parked=lock;changed();}
 
         // Only the back port of an empty slide accepts automatic input.
         private static final int[] NONE={},PORT={0};
@@ -256,7 +266,7 @@ final class Shuttle extends BaseEntityBlock {
             return d==face().getOpposite()&&canPlaceItem(i,item);
         }
         @Override public boolean canPlaceItem(int i,ItemStack item){
-            return i==0&&!gate()&&empty()&&stowed()&&Linkage.idle(this);
+            return i==0&&!parked&&!gate()&&empty()&&stowed()&&Linkage.idle(this);
         }
         @Override public boolean canTakeItemThroughFace(int i,ItemStack item,Direction d){return false;}
         @Override public int getContainerSize(){return gate()?0:1;}
@@ -280,7 +290,8 @@ final class Shuttle extends BaseEntityBlock {
 
         @Override protected void saveAdditional(CompoundTag n){
             super.saveAdditional(n);
-            n.putInt("Travel",length);n.putInt("Step",step);n.putInt("Motion",motion);n.putLong("Clock",stamp);
+            n.putInt("Travel",length);n.putInt("Step",step);n.putInt("Motion",motion);n.putLong("Clock",level==null?stamp:level.getGameTime());
+            n.putBoolean("Parked",parked);
             n.putBoolean("Power",powered);n.putBoolean("Feed",feed);n.putBoolean("Rest",rest);
             n.putString("Job",job.name());
             if(!empty())n.put("Cargo",load.save(new CompoundTag()));
@@ -293,6 +304,7 @@ final class Shuttle extends BaseEntityBlock {
             length=Mth.clamp(n.getInt("Travel"),1,MAX);step=Mth.clamp(n.getInt("Step"),0,duration());
             motion=Integer.signum(n.getInt("Motion"));stamp=n.getLong("Clock");
             if(step==0&&motion<0||step==duration()&&motion>0)motion=0;
+            parked=n.getBoolean("Parked");
             powered=n.getBoolean("Power");feed=n.getBoolean("Feed");rest=n.getBoolean("Rest");
             try{job=Linkage.Job.valueOf(n.getString("Job"));}catch(IllegalArgumentException e){job=Linkage.Job.IDLE;}
             load=ItemStack.of(n.getCompound("Cargo"));
@@ -334,7 +346,8 @@ final class Shuttle extends BaseEntityBlock {
             Unit u=unit(s,w,p);
             if(u==null)return Shapes.empty();
             if(u.gate())return Shapes.block();
-            return box(0,5,0,16,10,16);
+            if(s.getValue(INDEX)==u.length)return box(0,5,0,16,10,16);
+            return u.face().getAxis()==Direction.Axis.X?box(0,5,2,16,8,14):box(2,5,0,14,8,16);
         }
         @Override public InteractionResult use(BlockState s,Level w,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit){
             if(hand!=InteractionHand.MAIN_HAND)return InteractionResult.PASS;

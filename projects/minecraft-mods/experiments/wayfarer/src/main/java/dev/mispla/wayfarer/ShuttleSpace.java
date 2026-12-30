@@ -23,7 +23,7 @@ final class ShuttleSpace {
         if(VSGameUtilsKt.isBlockInShipyard(w,origin))return origin;
         for(var p:path){
             if(!local(w,origin,p))return p;
-            if(!w.getEntitiesOfClass(LivingEntity.class,new AABB(p).deflate(.001),e->!e.isSpectator()).isEmpty())return p;
+            if(!w.getEntitiesOfClass(LivingEntity.class,new AABB(p).deflate(.001).expandTowards(0,unit.gate()?.06:0,0),e->!e.isSpectator()).isEmpty())return p;
         }
         return null;
     }

@@ -135,6 +135,6 @@
   "tooltip.wayfarer.shuttle": "托盘朝你伸出两格 · 放一件，空手点一下送出",
   "tooltip.wayfarer.shutter": "依附着面伸出一格 · 空手开合，可封窗、铺桥",
   "tooltip.wayfarer.stroke": "收回后潜行空手调行程 · 用联动尺连接",
-  "tooltip.wayfarer.link_rule": "先摆好初始姿势 · 依次点两座，连点同一座拆开",
+  "tooltip.wayfarer.link_rule": "依次点两座，连点同座拆开 · 潜行点机座全收",
   "block.wayfarer.slide_stroke": "滑台行程"
 }
