@@ -140,8 +140,9 @@ class Furniture extends Block {
                     LanternLine.Path.NONE:LanternLine.path(d,pos);
                 boolean off=s.getValue(LIGHT)==0;
                 String tip=path==LanternLine.Path.OPEN&&off?"风路通畅  ·  点亮后随风响":path.tip;
-                p.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,.31f,
-                    path==LanternLine.Path.OPEN?1.32f:path==LanternLine.Path.GLASS?1:.68f);
+                boolean open=path==LanternLine.Path.OPEN;
+                p.playNotifySound(Wayfarer.CHIME,SoundSource.BLOCKS,open?.29f:.18f,
+                    open?1.08f:path==LanternLine.Path.GLASS?.93f:.78f);
                 p.displayClientMessage(Component.literal("试铃  /  "+tip),true);
             }
             return InteractionResult.sidedSuccess(w.isClientSide);

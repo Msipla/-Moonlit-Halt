@@ -64,9 +64,8 @@ final class CabinBell {
         // A single note on the first gust or the change in load at the surface.
         // A steady rotor does not ding on every pass.
         if(!exposed.isEmpty()&&quiet==0&&(strike||oldWind<.31f&&wind>=.31f)){
-            var event=strike?SoundEvents.AMETHYST_BLOCK_RESONATE:SoundEvents.AMETHYST_BLOCK_CHIME;
             w.playLocalSound(mc.player.getX(),mc.player.getEyeY(),mc.player.getZ(),
-                event,SoundSource.BLOCKS,.19f,strike?.85f:1.28f,false);
+                Wayfarer.CHIME,SoundSource.BLOCKS,strike?.185f:.115f,strike?.91f:1.11f,false);
             quiet=45;
         }
     }

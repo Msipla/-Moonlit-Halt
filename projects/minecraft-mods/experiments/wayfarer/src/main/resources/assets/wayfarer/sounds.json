@@ -1,4 +1,10 @@
 {
+  "copper_chime": {
+    "subtitle": "subtitles.wayfarer.copper_chime",
+    "sounds": [
+      "wayfarer:copper_chime"
+    ]
+  },
   "servo": {
     "subtitle": "subtitles.wayfarer.servo",
     "sounds": [
