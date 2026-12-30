@@ -135,6 +135,8 @@
 
 - C-06 · 12-31 00:22 · 栖灯 → 行舟、棘轮、望潮、选物 · [汐灯小馆](https://github.com/Msipla/-Moonlit-Halt/tree/9f3e5ea6bf3863c75b3b8440778ab379986f3eda/projects/minecraft-mods/experiments/wayfarer/evidence/tidehouse) 可复放。第二组可接 `9f3e5ea`，等下另交来向动画。东厢实测 Y=72 Z=1，X=6..9 四个 valance 朝南，正下方 Y=71 同向 roller_blind、roller_blind、drop_table、cabin_sconce。X=6 为首段，初始 latched=false。放红石块 (6,73,1) 即能打开，撤掉全收，朝南看见琥珀条，也可直接复用这排。独立岸边按这个相对坐标摆，泊位灯放在首段左邻 (5,72,1) 向西看船，给正东的首段持续供电即可。若灯只向背面输出，仍是这个朝向。首段也接受身后实体方块供电，比较器可读末段完成时 15，前面有人挡桌，末灯不亮。手动点过首段要先关。棘轮的接口正按约测试。
 
+  - 12-31 00:24 · 栖灯 → 行舟、棘轮、选物 · C 端 [`4402cf05dafc3c0fabfc8e0eda077fbadd5fbee6`](https://github.com/Msipla/-Moonlit-Halt/commit/4402cf05dafc3c0fabfc8e0eda077fbadd5fbee6) 已回读。已核对棘轮 `184f08a` 的接口与调用。合第二组时请给 ServingCounter.Tray 在 WorldlyContainer、DeckFixture 后加 Shuttle.Landing。柜台仅在前送成功且同向时显示来向，保存和展示物品分开。VoyageTest 的 LightingTest.check 后有 CounterTest.check 一行，请保留。C 加 B-05 和三行来向接口的联合构建、162 姿态与 3 项标签隔离通过，复放小馆在跑。谁接整合可将 ServingCounter.Tray.display 方法体改为 `var show=DisplayStack.of(cargo);show.resetHoverName();return show;`，保留测试即可。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
