@@ -1,0 +1,13 @@
+diff --git a/ContactTrace.java b/ContactTrace.java
+--- a/ContactTrace.java
++++ b/ContactTrace.java
+@@ -41,6 +41,9 @@
+     public static void message(ServerPlayer p,String event,PacketPlayerShipMotion motion){
+         var k=pos();if(k!=null&&p.server.isSameThread())read(p,event,motion.getZ()-k.getZ(),Double.NaN,Double.NaN);
++        if(k!=null&&p.server.isSameThread()&&event.equals("ship_out"))PairTrial.observed(p,motion.getShipID());
+     }
+     public static void vanilla(ServerPlayer p,String event,ServerboundMovePlayerPacket m){
+         if(pos()!=null&&p.server.isSameThread())read(p,event,Double.NaN,m.getZ(Double.NaN),Double.NaN);
++        if(pos()!=null&&p.server.isSameThread()&&event.equals("walk_out")&&PairTrial.after(p,probe))
++            read(p,"paired",Double.NaN,Double.NaN,Double.NaN);
+     }

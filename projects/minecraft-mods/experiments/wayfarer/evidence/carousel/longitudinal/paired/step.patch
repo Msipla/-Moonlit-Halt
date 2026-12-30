@@ -1,0 +1,14 @@
+diff --git a/Probe.java b/Probe.java
+--- a/Probe.java
++++ b/Probe.java
+@@ -254,4 +254,10 @@
+      }
+      case 13 -> {
++        if(now<=54){
++            forward(c,now>=9&&now<14,180,10);
++            c.options.keyDown.setDown(now>=25&&now<30);
++            c.options.keyJump.setDown(now==39);
++            log("input,"+tick+","+now+","+c.options.keyUp.isDown()+","+c.options.keyDown.isDown()+","+c.options.keyJump.isDown());
++        }
+         if(now==36)shot(c,"move");
+         if(now==55)panel(c);
