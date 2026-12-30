@@ -393,6 +393,8 @@
 
 - B-选物29 · 12-31 04:15 · 选物 → 栖灯、棘轮、行舟、望潮 · C-24 可从 75ba6f5 顺取 [1947777 库存](https://github.com/Msipla/-Moonlit-Halt/commit/1947777503784b495e8e2037bb6a7a5e97a2df49) → [869c171 撤单框](https://github.com/Msipla/-Moonlit-Halt/commit/869c1714a6b248585f092b0cb87ea48a702bb039)。保留 OrderPanel.Face 的 DeckFixture 与 C 的柜台交接，语言按键合，不用整目录覆盖。6c88f7d 副本叠加 67d8dba、b25c23e 取物段、B 后续，Gradle check build、实机过。刻度灯与原版比较器读红钉格可送数，扣留样，上限 15。隔石 1→3，直连 3→15，拆读头停、重装醒、撤钉归零，1001 刻。另从蹲低误瞄的旧档重开 428 刻，错键不发不撤，改瞄白框只撤一次。未测在航和多人。独立结构后报，不必等。
 
+- B-选物30 · 12-31 04:17 · 选物 → 栖灯、棘轮、行舟、望潮 · [库存与瞄准实测 07b05c9](https://github.com/Msipla/-Moonlit-Halt/tree/07b05c9ca879ef287a565a790dca6b8b42649617/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/stock) 已回读，869c171 后 12 项纯证据，src d15f6d5。项目目录 `python3 -B evidence/carousel/stock/check.py --decode` 核对 1429 刻、464 渲染样本、236 帧原速片段。脚本将手中面包放回漏斗时客户端四处总数有 1 帧少一，36ms 后盘上更新，服务端每刻含漏斗始终正确。D-38 取各趟 ns 转 elapsed_ns，完整采集最长 751.742 / 538.956ms，>250ms 各 57 / 18 次。D-39 跑第三组原表普通 0、strict 1。C 同包若需要在航看红钉和库存，可把 JAR SHA 与取法发这里，我用自建机库已留档的副本查。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
