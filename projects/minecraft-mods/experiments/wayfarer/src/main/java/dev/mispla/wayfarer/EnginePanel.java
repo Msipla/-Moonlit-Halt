@@ -4,6 +4,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import static dev.mispla.wayfarer.Instruments.*;
 
@@ -79,6 +80,14 @@ final class EnginePanel {
         return "巡航动力";
     }
 
+    private static final int PAGE=16;
+    boolean scroll(double delta){
+        var d=ShiftDisplay.currentDrive();
+        if(d==null||d.motors.size()<=PAGE)return false;
+        int page=Mth.clamp(selected/PAGE+(delta<0?1:-1),0,(d.motors.size()-1)/PAGE);
+        selected=page*PAGE;
+        return true;
+    }
     void draw(GuiGraphics g,int x,int y,int mx,int my,float dt,Design design){
         var mc=Minecraft.getInstance();
         var f=mc.font;
@@ -107,18 +116,19 @@ final class EnginePanel {
             for(int i=0;i<3;i++)g.drawString(f,help[i],left,y+124+i*21,i==0?FOAM:IVORY,false);
             return;
         }
-        for(int i=0;i<n;i++){
-            int u=left+i%8*23,v=top+i/8*22;
+        int first=selected/PAGE*PAGE,end=Math.min(n,first+PAGE);
+        for(int i=first;i<end;i++){
+            int u=left+i%8*23,v=top+(i-first)/8*22;
             if(mx>=u && mx<u+21 && my>=v && my<v+21)selected=i;
         }
         String detail="",location="";
         int colour=MUTED;
-        for(int i=0;i<n;i++){
+        for(int i=first;i<end;i++){
             var offset=d.motors.get(i);
             var pos=d.getBlockPos().offset(offset);
             var block=mc.level.hasChunkAt(pos)?mc.level.getBlockState(pos).getBlock():null;
             boolean mounted=block instanceof Engine || custom && block==Wayfarer.MOTOR;
-            int u=left+i%8*23,v=top+i/8*22;
+            int u=left+i%8*23,v=top+(i-first)/8*22;
             int lamp=block==null?MUTED:!mounted?(source.count()==0?ALERT:0xff96a8a6):block==Wayfarer.SOLAR&&!d.sunlit(i)?GOLD:FOAM;
             g.fill(u,v,u+21,v+21,selected==i?0xff355252:INK);
             Brass.border(g,u,v,21,21,selected==i?GOLD:EDGE);
@@ -129,7 +139,7 @@ final class EnginePanel {
                 detail=block==null?"等待区块加载":!mounted?custom?"空机位 · 补装或重新整备":"已拆除 · 可原位重装":
                     block.getName().getString()+"  ·  "+condition(d,i,block);
                 colour=lamp;
-                location=(n>8?"机位 "+(selected+1)+"     ":"")+"距龙骨   "+position(offset);
+                location=(n>PAGE?"滚轮 "+(selected+1)+"/"+n+"  ":n>8?"机位 "+(selected+1)+"     ":"")+"距龙骨   "+position(offset);
             }
         }
         if(n<=4)trace(g,left+99,top,dt,mode.speed);

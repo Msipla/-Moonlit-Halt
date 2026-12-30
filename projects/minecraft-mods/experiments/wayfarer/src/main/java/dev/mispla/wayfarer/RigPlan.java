@@ -15,7 +15,7 @@ import static dev.mispla.wayfarer.Hull.Mode;
 /** The sockets are real building materials. Only the moving parts outside their
  * faces are virtual. Their working space is shared by the drawing board and ship. */
 record RigPlan(List<Mount> mounts) {
-    static final int LIMIT=12, FIRST=104, LAST=111;
+    static final int FIRST=104, LAST=111;
     static final RigPlan AUTO=new RigPlan(List.of());
     enum Kind {
         ARM("轮桨摇臂",104), BELT("贴舷履带",106), FAN("折冠旋翼",108);
@@ -81,7 +81,6 @@ record RigPlan(List<Mount> mounts) {
         return list.isEmpty()?AUTO:new RigPlan(List.copyOf(list));
     }
     Fault inspect(Predicate<BlockPos> occupied,Mode from,Mode to){
-        if(mounts.size()>LIMIT)return new Fault(mounts.get(LIMIT),mounts.get(LIMIT).root,"超过 12 座，移除");
         var taken=new HashMap<BlockPos,Mount>();
         for(var m:mounts){
             if(m.kind!=Kind.FAN&&m.face.getAxis()!=Direction.Axis.X)return new Fault(m,m.root,"请转向左右舷");
@@ -102,23 +101,41 @@ record RigPlan(List<Mount> mounts) {
 
     // The list is a survey of installed hardware, never a second material store.
     void write(CompoundTag tag){
-        if(!manual())tag.remove("RigSockets");
-        else tag.putIntArray("RigSockets",mounts.stream().mapToInt(m->
-            (m.telescopic?TELESCOPIC:0)|(m.code()<<14)|((m.root.getX()+15)<<9)|((m.root.getZ()+15)<<4)|m.root.getY()).toArray());
+        tag.remove("RigSockets");
+        if(!manual()){tag.remove("RigLayout");return;}
+        var data=java.nio.ByteBuffer.allocate(mounts.size()*9);
+        for(var m:mounts)data.putLong(m.root.asLong()).put((byte)(m.code()|(m.telescopic?128:0)));
+        tag.putByteArray("RigLayout",data.array());
     }
     static RigPlan read(CompoundTag tag){
-        int[] data=tag.getIntArray("RigSockets");
-        if(data.length==0||data.length>LIMIT)return AUTO;
+        var saved=java.nio.ByteBuffer.wrap(tag.getByteArray("RigLayout"));
+        int[] old=tag.getIntArray("RigSockets");
+        if(saved.remaining()%9!=0)return AUTO;
+        boolean legacy=!saved.hasRemaining();
+        int n=legacy?old.length:saved.remaining()/9;
+        if(n==0)return AUTO;
         var list=new ArrayList<Mount>();
         var seen=new HashSet<BlockPos>();
-        for(int v:data){
-            boolean longArm=(v&TELESCOPIC)!=0;
-            int id=(v&~TELESCOPIC)>>>14;
-            var pos=new BlockPos(((v>>9)&31)-15,v&15,((v>>4)&31)-15);
+        for(int i=0;i<n;i++){
+            BlockPos pos;
+            int id;
+            boolean longArm;
+            if(legacy){
+                int v=old[i];
+                longArm=(v&TELESCOPIC)!=0;
+                id=(v&~TELESCOPIC)>>>14;
+                int x=(v>>9)&31,z=(v>>4)&31;
+                if(x==31||z==31)return AUTO;
+                pos=new BlockPos(x-15,v&15,z-15);
+            }else{
+                pos=BlockPos.of(saved.getLong());
+                int code=saved.get()&255;
+                longArm=(code&128)!=0;
+                id=code&127;
+            }
             var kind=Kind.of(id);
             if(id<FIRST||id>LAST||!Loft.fits(pos)||pos.equals(BlockPos.ZERO)||!seen.add(pos)
-                ||kind!=Kind.FAN&&pos.getY()!=0)return AUTO;
-            if(longArm&&kind!=Kind.FAN)return AUTO;
+                ||kind!=Kind.FAN&&(pos.getY()!=0||longArm))return AUTO;
             list.add(new Mount(pos,kind,kind.face(id),longArm));
         }
         return new RigPlan(List.copyOf(list));

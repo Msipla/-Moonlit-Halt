@@ -52,9 +52,8 @@ final class Engine extends Block {
         if(!w.dimensionType().hasSkyLight())return Light.NO_SKY;
         if(!w.isDay())return Light.DARK;
         var top=pos.mutable();
-        for(int i=0;i<32;i++){
+        while(top.getY()<w.getMaxBuildHeight()-1){
             top.move(0,1,0);
-            if(w.isOutsideBuildHeight(top))break;
             var s=w.getBlockState(top);
             if(!s.getFluidState().isEmpty())return Light.WET;
             if(!s.isAir() && s.getLightBlock(w,top)>0)return Light.ROOF;

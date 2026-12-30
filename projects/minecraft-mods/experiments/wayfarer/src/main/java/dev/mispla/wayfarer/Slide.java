@@ -66,24 +66,23 @@ final class Slide {
         if(!moving())return;
         tag.putLong("RailStart",start);
         if(returning())tag.putLong("RailBrake",brake);
-        byte[] stock=new byte[cargo.size()*4];
-        int i=0;
-        for(var e:cargo.entrySet()){
-            var p=e.getKey();
-            stock[i++]=(byte)p.getX();stock[i++]=(byte)p.getY();stock[i++]=(byte)p.getZ();stock[i++]=e.getValue().byteValue();
-        }
-        tag.putByteArray("RailStock",stock);
+        var stock=java.nio.ByteBuffer.allocate(cargo.size()*9);
+        cargo.forEach((p,id)->stock.putLong(p.asLong()).put(id.byteValue()));
+        tag.putByteArray("RailLoad",stock.array());
     }
     void read(CompoundTag tag,boolean client){
         plan=SlidePlan.decode(tag.getByteArray("Rail"));
         open=plan!=null&&tag.getBoolean("RailOpen");
         cargo=Map.of();fixed=Map.of();interrupted=false;brake=Long.MIN_VALUE;
-        var stock=tag.getByteArray("RailStock");
-        if(plan==null||stock.length==0||stock.length>4*SlidePlan.LIMIT||stock.length%4!=0)return;
+        boolean legacy=!tag.contains("RailLoad");
+        var bytes=tag.getByteArray(legacy?"RailStock":"RailLoad");
+        int stride=legacy?4:9;
+        if(plan==null||bytes.length==0||bytes.length>stride*SlidePlan.LIMIT||bytes.length%stride!=0)return;
+        var stock=java.nio.ByteBuffer.wrap(bytes);
         Map<BlockPos,Integer> saved=new LinkedHashMap<>();
-        for(int i=0;i<stock.length;i+=4){
-            var p=new BlockPos(stock[i],stock[i+1],stock[i+2]);
-            int id=stock[i+3];
+        while(stock.hasRemaining()){
+            var p=legacy?new BlockPos(stock.get(),stock.get(),stock.get()):BlockPos.of(stock.getLong());
+            int id=stock.get()&255;
             if(!plan.contains(p)||id<1||id>Loft.LAST||saved.put(p,id)!=null)return;
         }
         start=tag.getLong("RailStart");cargo=saved;

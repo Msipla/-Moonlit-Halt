@@ -65,20 +65,24 @@ final class Loft {
         if(id>=DESK)return Wayfarer.DESK.defaultBlockState().setValue(Interior.FRONT,Direction.from2DDataValue(id-DESK));
         return sample(slot(id)).defaultBlockState();
     }
+    // A local offset cannot exceed the entire VS chunk claim. Actual ownership,
+    // world height and neighbouring cells are checked again at the work site.
+    static final int SPAN=org.valkyrienskies.core.api.ships.properties.ChunkClaim.DIAMETER*16;
     static boolean fits(BlockPos pos){
-        return Math.abs(pos.getX())<=15 && Math.abs(pos.getZ())<=15 && pos.getY()>=0 && pos.getY()<=15;
+        return Math.abs((long)pos.getX())<SPAN && Math.abs((long)pos.getZ())<SPAN &&
+            pos.getY()>=0 && pos.getY()<=net.minecraft.world.level.dimension.DimensionType.MAX_Y;
     }
     static void write(FriendlyByteBuf buf,Map<BlockPos,BlockState> edit) {
         buf.writeByte(edit.size());
-        edit.forEach((p,s)->buf.writeByte(p.getX()).writeByte(p.getY()).writeByte(p.getZ()).writeByte(code(s)));
+        edit.forEach((p,s)->buf.writeBlockPos(p).writeByte(code(s)));
     }
     static Map<BlockPos,BlockState> read(FriendlyByteBuf buf) {
         if(!buf.isReadable())return null;
         int count=buf.readUnsignedByte();
-        if(count<1||count>LIMIT||buf.readableBytes()!=4*count)return null;
+        if(count<1||count>LIMIT||buf.readableBytes()!=9*count)return null;
         var edit=new LinkedHashMap<BlockPos,BlockState>();
         for(int i=0;i<count;i++){
-            var pos=new BlockPos(buf.readByte(),buf.readByte(),buf.readByte());
+            var pos=buf.readBlockPos();
             int id=buf.readUnsignedByte();
             if(!fits(pos)||pos.equals(BlockPos.ZERO)||id>LAST_SOCKET||id==31||id==32||edit.put(pos,material(id))!=null)return null;
         }
@@ -143,7 +147,7 @@ final class Loft {
         (forward?undo:redo).push(stroke);
     }
     String problem(){
-        if(model.size()<5||model.size()>Assembly.LIMIT)return "基地需要 5 至 2048 格";
+        if(model.size()<5)return "基地至少需要 5 格";
         var remaining=new HashSet<>(model.keySet());
         var q=new ArrayDeque<BlockPos>();
         if(remaining.remove(BlockPos.ZERO))q.add(BlockPos.ZERO);

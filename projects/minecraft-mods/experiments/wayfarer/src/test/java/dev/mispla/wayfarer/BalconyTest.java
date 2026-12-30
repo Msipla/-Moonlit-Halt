@@ -80,7 +80,7 @@ final class BalconyTest {
         deck.read(save, false);
         require(!deck.moving() && deck.out() == (motion == 0), "no phantom floor on reload");
         if (deck.out()) require(deck.root.equals(ROOT) && deck.facing == side, "reopened on other side");
-        data.putLong("Root", new BlockPos(-16, 0, 0).asLong());
+        data.putLong("Root", new BlockPos(-Loft.SPAN, 0, 0).asLong());
         deck.read(packet, true);
         require(!deck.out(), "invalid socket");
     }

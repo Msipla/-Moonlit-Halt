@@ -85,7 +85,8 @@ public final class Cockpit implements ClientModInitializer {
         return true;
     }
 
-    private static void survey(Minecraft client,net.minecraft.network.FriendlyByteBuf buf,
+    private final SurveyPages pages=new SurveyPages();
+    private void survey(Minecraft client,net.minecraft.network.FriendlyByteBuf buf,
                                Long receipt,boolean applied,String reason) {
         if(!buf.isReadable()){
             client.execute(()->{
@@ -94,10 +95,8 @@ public final class Cockpit implements ClientModInitializer {
             });
             return;
         }
-        var blocks=new java.util.LinkedHashMap<net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState>();
-        int n=buf.readVarInt();
-        if(n<1||n>Assembly.LIMIT)return;
-        for(int j=0;j<n;j++)blocks.put(buf.readBlockPos(),net.minecraft.world.level.block.Block.stateById(buf.readVarInt()));
+        var blocks=pages.read(buf);
+        if(blocks==null)return;
         int power=buf.readVarInt();
         boolean marked=buf.readBoolean();
         boolean surveyed=marked && buf.isReadable();
@@ -218,7 +217,7 @@ public final class Cockpit implements ClientModInitializer {
             var hull=Design.from(buf.readByte());
             var room=Room.read(buf);
             float dir=buf.readFloat(),target=buf.readFloat(),level=buf.readFloat();
-            int count=buf.readByte();
+            int count=buf.readVarInt();
             boolean owner=buf.readBoolean();
             var nav=Chart.Fix.decode(buf);
             var fault = !dry && m == Hull.Mode.DIVE.ordinal() && buf.isReadable() ? Room.Fault.read(buf) : null;
@@ -336,6 +335,10 @@ public final class Cockpit implements ClientModInitializer {
         private final BridgePanel desk=new BridgePanel();
         private boolean canDrive(){
             return station!=null&&station.equals(keel)&&ticks>0&&pilot&&!inspect&&!enginesOpen&&!deckOut()&&ShiftDisplay.current()==null&&ShiftDisplay.approach()==null;
+        }
+        @Override public boolean mouseScrolled(double mx,double my,double delta){
+            if(enginesOpen&&room.scroll(delta))return true;
+            return super.mouseScrolled(mx,my,delta);
         }
         @Override public boolean mouseClicked(double mx,double my,int button){
             if(button==0 && canDrive() && desk.begin(mx-x,my-y))return true;

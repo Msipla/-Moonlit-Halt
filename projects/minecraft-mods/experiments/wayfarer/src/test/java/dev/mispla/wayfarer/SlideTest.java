@@ -92,6 +92,7 @@ final class SlideTest {
                 var returning=new CompoundTag();restart.write(returning);
                 require(returning.getLong("RailBrake")==veto,"synchronise reversal");
             }
+            live.remove("RailLoad");
             for(int id=Loft.DESK;id<=Loft.LAST;id++){
                 live.putByteArray("RailStock",new byte[]{(byte)rail.getX(),1,(byte)rail.getZ(),(byte)id});
                 restart.read(live,false);
@@ -121,7 +122,7 @@ final class SlideTest {
         require(SlidePlan.decode(new byte[]{1,1,1,2,2,2,4,1})==null,"direction");
         require(SlidePlan.decode(new byte[]{1,1,1,12,6,12,1,1})==null,"volume");
         require(SlidePlan.decode(new byte[]{0,0,0,2,2,2,1,1})==null,"keel");
-        require(SlidePlan.decode(new byte[]{1,1,1,15,2,2,3,1})==null,"border");
+        require(SlidePlan.decode(new byte[]{1,1,1,15,2,2,3,1})!=null,"old border no longer blocks travel");
         require(SlidePlan.decode(new byte[]{1,1,1,2,2,2,1,7})==null,"travel");
         System.out.println("Slide checks passed: 24 tracks, return survey, bounds, obstacles, materials and recovery tags");
     }

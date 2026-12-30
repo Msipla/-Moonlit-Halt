@@ -20,7 +20,10 @@ final class RigTest {
             var z=m.space(Mode.LAND,Mode.AIR);
             check(z.contains(m.root().relative(m.face()))&&!z.contains(m.root()),"outboard");
         }
-        int id=tag.getIntArray("RigSockets")[0];
+        tag.remove("RigLayout");
+        int id=(LAST<<14)|(30<<4)|15;
+        tag.putIntArray("RigSockets",new int[]{id});
+        check(read(tag).mounts().get(0).root().equals(new BlockPos(-15,15,15)),"old packed survey");
         for(int[] bad:List.of(new int[]{id,id},new int[]{-1},new int[13],new int[]{id|31<<9})){
             tag.putIntArray("RigSockets",bad);
             check(!read(tag).manual(),"corrupt survey");

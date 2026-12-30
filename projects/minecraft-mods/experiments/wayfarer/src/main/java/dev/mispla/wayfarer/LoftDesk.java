@@ -402,7 +402,7 @@ final class LoftDesk extends Screen {
         if(rail!=null&&btn==0&&rail.drag(u))return true;
         if(!review&&drag==btn){
             if(btn==0||hasShiftDown()){
-                panX=Mth.clamp(panX+(float)dx,-w,w);panY=Mth.clamp(panY+(float)dy,-h,h);
+                panX=Mth.clamp(panX+(float)dx,-w*zoom,w*zoom);panY=Mth.clamp(panY+(float)dy,-h*zoom,h*zoom);
             }else camera.drag(dx,dy);
             return true;
         }
@@ -417,7 +417,8 @@ final class LoftDesk extends Screen {
         if(review||!inside(u,v))return super.mouseScrolled(u,v,n);
         if(hasShiftDown()){change(n>0?1:-1);return true;}
         float old=zoom;
-        zoom=Mth.clamp(zoom*(float)Math.pow(1.15,n),.6f,5);
+        float span=Math.max(bounds.spanX(),Math.max(bounds.spanZ(),bounds.high().getY()-bounds.low().getY()+1));
+        zoom=Mth.clamp(zoom*(float)Math.pow(1.15,n),.6f,Math.max(5,span*.24f));
         float dx=(float)(u-(l+r)*.5),dy=(float)(v-(t+b)*.5);
         panX=dx-(dx-panX)*zoom/old;panY=dy-(dy-panY)*zoom/old;return true;
     }

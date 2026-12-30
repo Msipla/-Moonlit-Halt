@@ -27,7 +27,7 @@ final class RigPreview {
         if(fault!=null)return "切换受阻  ·  "+fault.message();
         if(passage!=null)return form==Mode.AIR?"收舱可飞  ·  悬停时不能推出滑舱":
             "可以定程  ·  "+form.title+"停稳后仍不能推出滑舱";
-        return plan.manual()?"手装 "+plan.mounts().size()+" / 12  ·  "+form.title+"预演  ·  青框是机座":
+        return plan.manual()?"手装 "+plan.mounts().size()+" 座  ·  "+form.title+"预演  ·  青框是机座":
             "自动配装  ·  装上第一座后改为手装，拆完恢复自动";
     }
     Mode form;
@@ -72,7 +72,7 @@ final class RigPreview {
     // for a locked landing gear or a blocked room in a different mode.
     private BlockState turn(){
         var issue=issue();
-        if(issue==null||issue.mount().kind()!=RigPlan.Kind.FAN||plan.mounts().size()>RigPlan.LIMIT)return null;
+        if(issue==null||issue.mount().kind()!=RigPlan.Kind.FAN)return null;
         var mount=issue.mount();
         var candidate=layout.get(mount.root());
         var list=new java.util.ArrayList<>(plan.mounts());
@@ -111,10 +111,8 @@ final class RigPreview {
         var pose=RigMotion.sample(mode,change,t);
         float angle=blade.advance(tick,pose.clutch()*2.35);
         var painter=new RigRenderer(g.pose(),g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,true);
-        int count=0;
         for(var m:plan.mounts()){
             if(m.root().getY()>cut)continue;
-            if(++count>RigPlan.LIMIT)break;
             var s=layout.get(m.root());
             int lamp=s!=null&&s.hasProperty(Interior.LIGHT)?s.getValue(Interior.LIGHT):0;
             g.pose().pushPose();

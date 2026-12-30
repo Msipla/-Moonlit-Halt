@@ -11,12 +11,12 @@ import net.minecraft.world.level.block.piston.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import org.valkyrienskies.core.api.ships.LoadedServerShip;
 import org.valkyrienskies.mod.common.VSGameUtilsKt;
 import org.valkyrienskies.mod.common.assembly.ShipAssembler;
 import static dev.mispla.wayfarer.Wayfarer.*;
 
 final class Assembly {
-    static final int LIMIT=2048;
     record Plan(BlockPos origin, Map<BlockPos,BlockState> blocks, List<BlockPos> motors, Room room) {}
     private record Pending(String dimension,long until,long ticket,Plan plan) {}
     private static final Map<ServerPlayer,Pending> previews=new WeakHashMap<>();
@@ -25,97 +25,135 @@ final class Assembly {
         if(!ok)throw new IllegalArgumentException(reason);
     }
 
-    private static Plan scan(ServerPlayer p,BlockPos origin) {
-        var plan=surveySite(p,origin);
+    private static Plan clear(ServerPlayer p,Plan plan) {
         var w=p.serverLevel();
         var ends=ShipAssembler.findMinAndMax(plan.blocks.keySet());
-        var area=new AABB(ends.getFirst(),ends.getSecond().offset(1,2,1)).deflate(.01);
+        var a=ends.getFirst();var b=ends.getSecond();
+        require(b.getX()-a.getX()<Loft.SPAN && b.getZ()-a.getZ()<Loft.SPAN,
+            "这座基地横跨的区块超出 VS 单船船区，未移动任何方块");
+        var area=new AABB(a,b.offset(1,2,1)).deflate(.01);
         require(!VSGameUtilsKt.getShipsIntersecting(w,area).iterator().hasNext(),"其他载具占用装配区域");
         require(w.getEntities((net.minecraft.world.entity.Entity)null,area,e->!e.isSpectator()).isEmpty(),"请站在基地范围外，移走内部生物、物品和展示框");
         return plan;
     }
 
-    // Read geometry after a refusal even if the obstruction is still there.
-    // Both construction and launch must pass scan(), including clearance.
-    private static Plan surveySite(ServerPlayer p,BlockPos origin) {
+    private static void atSite(ServerPlayer p,BlockPos origin) {
         ServerLevel w=p.serverLevel();
         require(!p.isSpectator() && p.mayBuild() && p.getMainHandItem().is(KIT),"主手拿展开器，右击控制台预览自建基地");
         require(origin.above().closerToCenterThan(p.position(),6) && !VSGameUtilsKt.isBlockInShipyard(w,origin),"请靠近待装配的控制台");
         require(w.getBlockState(origin).is(Blocks.IRON_BLOCK) && w.getBlockState(origin.above()).is(HELM),"控制台下方需要一个铁块作为龙骨");
-        return layout(p,origin,null);
+    }
+
+    // A new neighbour after preview must abort immediately, even if someone
+    // has connected the quay in the meantime. Never chase beyond the order.
+    private static Plan scan(ServerPlayer p,Plan expected){
+        atSite(p,expected.origin);
+        var survey=new Survey(p,expected.origin);
+        survey.read(p,null,expected);
+        return clear(p,survey.plan(false));
     }
 
     // Only first assembly moves blocks. A refit reads the connected ship in place,
     // including its active containers, and never transfers or recreates a block entity.
-    static Plan layout(ServerPlayer p, BlockPos origin, org.valkyrienskies.core.api.ships.LoadedServerShip ship) {
-        var w = p.serverLevel();
-        boolean refit = ship != null;
-        var blocks=new LinkedHashMap<BlockPos,BlockState>();
-        var queue=new ArrayDeque<BlockPos>();
-        var seen=new HashSet<BlockPos>();
-        var lamps=new ArrayList<BlockPos>();
-        var motors=new ArrayList<BlockPos>();
-        queue.add(origin);
-        while(!queue.isEmpty()){
-            var pos=queue.removeFirst();
-            if(!seen.add(pos))continue;
-            if (w.isOutsideBuildHeight(pos) && refit) continue;
-            require(!w.isOutsideBuildHeight(pos) && w.hasChunkAt(pos) &&
-                (refit || w.getWorldBorder().isWithinBounds(pos)), "超出已加载的可建造区域");
-            var s=w.getBlockState(pos);
-            if(s.isAir())continue;
-            require(!s.is(SHOE),"请等待滑轨复位");
-            var rel=pos.subtract(origin);
-            if(rel.getY()<0 || Math.abs(rel.getX())>15 || Math.abs(rel.getZ())>15 || rel.getY()>15)
-                throw new IllegalArgumentException(refit ? "超出整备范围 · 龙骨左右前后各 15 格，向上 15 格"
-                    : "底盘须悬空，四周断开 · 检查 "+pos.toShortString());
-            if (refit) {
-                require(VSGameUtilsKt.getLoadedShipManagingPos(w,pos)==ship, "发现不属于本船的连接");
-                require(!s.is(CORE) || pos.equals(origin), "发现第二根龙骨");
-                require(!s.is(Wayfarer.STEP) && !s.is(Wayfarer.LEAF) && !s.is(Wayfarer.PANE) && !s.is(Wayfarer.WING), "请先收起甲板部件");
-            } else {
-                require(w.mayInteract(p,pos) && s.getDestroySpeed(w,pos)>=0 && s.getFluidState().isEmpty()
-                    && !s.is(Blocks.NETHER_PORTAL) && !s.is(Blocks.MOVING_PISTON) && !s.is(Blocks.FIRE)
-                    && !(s.getBlock() instanceof BedBlock) && !(s.getBlock() instanceof PistonBaseBlock)
-                    && !(s.getBlock() instanceof PistonHeadBlock),"请移走流体、床、活塞或受保护方块");
-                require(!CabinRest.busy(w,pos)&&!CabinStorage.busy(w,pos),"请先结束对舱内家具的使用");
-                if(s.hasBlockEntity()){
-                    var be=w.getBlockEntity(pos);
-                    if(be instanceof Galley.Oven oven)
-                        require(oven.isEmpty() && !s.getValue(Galley.LIT),"请先取出舷灯灶内的全部物品并等火熄灭，再装配");
-                    if (be instanceof ParlorDesk.Locker locker)
-                        require(locker.contents.isEmpty(),"请先取空舱内储物柜，再装配");
-                    require(be instanceof Furniture.Pivot && Furniture.ready(w,pos) || be instanceof Recorder.Unit || be instanceof Helm.Station || be instanceof ParlorDesk.Locker || be instanceof BarrelBlockEntity || be instanceof ChestBlockEntity || be instanceof AbstractFurnaceBlockEntity
-                        || be instanceof SignBlockEntity,"暂不支持这种方块实体 · "+pos.toShortString());
-                }
-            }
-            if(Engine.motor(s))motors.add(rel);
-            if(s.is(BEACON))lamps.add(rel);
-            blocks.put(pos,s);
-            require(blocks.size()<=LIMIT,"相连方块超过 2048，请检查支架、码头和主体");
-            for(var dir:Direction.values())queue.addLast(pos.relative(dir));
-        }
-        require(blocks.size()>=5,"先搭好甲板再装配");
-        require(!motors.isEmpty() && motors.size()<=16,"请在主体上装 1 至 16 台推进器、蒸汽机或日光电机");
-        if (refit) require(blocks.values().stream().anyMatch(s -> s.is(HELM)), "请在相连主体上安装控制台");
-        Room room=Room.OPEN;
-        if(!lamps.isEmpty()){
-            require(lamps.size()==2,"使用两盏舱界灯标出密封舱相对的两个角，或全部取下");
-            var bounds=ShipAssembler.findMinAndMax(new HashSet<>(lamps));
-            room=new Room(bounds.getFirst(),bounds.getSecond());
-            require(room.valid(),"舱界灯应位于长方体外壳的两个对角，外尺寸至少 3 × 4 × 3");
-        }
-        return new Plan(origin,blocks,List.copyOf(motors),room);
+    static Plan layout(ServerPlayer p,BlockPos origin,LoadedServerShip ship) {
+        var survey=new Survey(p,origin);
+        survey.read(p,ship,null);
+        return survey.plan(ship!=null);
     }
 
-    private static net.minecraft.network.FriendlyByteBuf preview(ServerPlayer p,Plan plan) {
+    // Allow for a second copy at confirmation, VS's voxel template and
+    // neighbour data. This is a live heap warning, never a truncated plan.
+    private static void reserve(int cells){
+        var jvm=Runtime.getRuntime();
+        long available=jvm.maxMemory()-jvm.totalMemory()+jvm.freeMemory();
+        require(available>cells*2048L,"可用内存不足以安全装配，请先检查地形连接或释放内存");
+    }
+
+    private static final Direction[] SIDES=Direction.values();
+    private static final class Survey {
+        final BlockPos origin;
+        final ServerLevel w;
+        Set<BlockPos> allowed,additions;
+        final Map<BlockPos,BlockState> blocks=new LinkedHashMap<>();
+        final ArrayDeque<BlockPos> queue=new ArrayDeque<>();
+        final it.unimi.dsi.fastutil.longs.LongOpenHashSet seen=new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
+        final List<BlockPos> lamps=new ArrayList<>(),motors=new ArrayList<>();
+
+        Survey(ServerPlayer p,BlockPos origin){
+            this.origin=origin.immutable();
+            w=p.serverLevel();
+            queue.add(this.origin);
+            seen.add(origin.asLong());
+        }
+
+        void read(ServerPlayer p,LoadedServerShip ship,Plan expected){
+            while(!queue.isEmpty())step(p,ship,expected);
+        }
+
+        void step(ServerPlayer p,LoadedServerShip ship,Plan expected){
+            boolean refit=ship!=null;
+            for(int n=0;n<1536&&!queue.isEmpty();n++){
+                var pos=queue.removeFirst();
+                if(w.isOutsideBuildHeight(pos))continue;
+                require(w.hasChunkAt(pos) &&
+                    (refit || w.getWorldBorder().isWithinBounds(pos)), "已到世界边界或未加载区块，请检查周围连接并加载整座基地");
+                var s=w.getBlockState(pos);
+                if(s.isAir())continue;
+                require(expected==null||expected.blocks.get(pos)==s,"主体已变化，请重新预览");
+                require(!s.is(SHOE),"请等待滑轨复位");
+                var rel=pos.subtract(origin);
+                require(allowed==null||allowed.contains(pos)||additions.contains(rel),"连接范围已改变，请重新测绘");
+                if(rel.getY()<0)throw new IllegalArgumentException("龙骨应在底层，请断开支架或地形 · "+pos.toShortString());
+                require(Loft.fits(rel),"超出 VS 船区可容纳的坐标范围");
+                if (refit) {
+                    require(VSGameUtilsKt.getLoadedShipManagingPos(w,pos)==ship, "发现不属于本船的连接");
+                    require(!s.is(CORE) || pos.equals(origin), "发现第二根龙骨");
+                    require(!s.is(Wayfarer.STEP) && !s.is(Wayfarer.LEAF) && !s.is(Wayfarer.PANE) && !s.is(Wayfarer.WING), "请先收起甲板部件");
+                } else {
+                    require(w.mayInteract(p,pos) && s.getDestroySpeed(w,pos)>=0 && s.getFluidState().isEmpty()
+                        && !s.is(Blocks.NETHER_PORTAL) && !s.is(Blocks.MOVING_PISTON) && !s.is(Blocks.FIRE)
+                        && !(s.getBlock() instanceof BedBlock) && !(s.getBlock() instanceof PistonBaseBlock)
+                        && !(s.getBlock() instanceof PistonHeadBlock),"请移走流体、床、活塞或受保护方块");
+                    require(!CabinRest.busy(w,pos)&&!CabinStorage.busy(w,pos),"请先结束对舱内家具的使用");
+                    if(s.hasBlockEntity()){
+                        var be=w.getBlockEntity(pos);
+                        if(be instanceof Galley.Oven oven)
+                            require(oven.isEmpty() && !s.getValue(Galley.LIT),"请先取出舷灯灶内的全部物品并等火熄灭，再装配");
+                        if (be instanceof ParlorDesk.Locker locker)
+                            require(locker.contents.isEmpty(),"请先取空舱内储物柜，再装配");
+                        require(be instanceof Furniture.Pivot && Furniture.ready(w,pos) || be instanceof Recorder.Unit || be instanceof Helm.Station || be instanceof ParlorDesk.Locker || be instanceof BarrelBlockEntity || be instanceof ChestBlockEntity || be instanceof AbstractFurnaceBlockEntity
+                            || be instanceof SignBlockEntity,"暂不支持这种方块实体 · "+pos.toShortString());
+                    }
+                }
+                if(Engine.motor(s))motors.add(rel);
+                if(s.is(BEACON))lamps.add(rel);
+                blocks.put(pos,s);
+                if((blocks.size()&1023)==0)reserve(blocks.size());
+                for(var dir:SIDES){
+                    var next=pos.relative(dir);
+                    if(!w.isOutsideBuildHeight(next)&&seen.add(next.asLong()))queue.addLast(next);
+                }
+            }
+        }
+
+        Plan plan(boolean refit){
+            require(blocks.size()>=5,"先搭好甲板再装配");
+            require(!motors.isEmpty(),"请在主体上至少装一台推进器、蒸汽机或日光电机");
+            if (refit) require(blocks.values().stream().anyMatch(s -> s.is(HELM)), "请在相连主体上安装控制台");
+            Room room=Room.OPEN;
+            if(!lamps.isEmpty()){
+                require(lamps.size()==2,"使用两盏舱界灯标出密封舱相对的两个角，或全部取下");
+                var bounds=ShipAssembler.findMinAndMax(new HashSet<>(lamps));
+                room=new Room(bounds.getFirst(),bounds.getSecond());
+                require(room.valid(),"舱界灯应位于长方体外壳的两个对角，外尺寸至少 3 × 4 × 3");
+            }
+            return new Plan(origin,blocks,List.copyOf(motors),room);
+        }
+    }
+
+    private static net.minecraft.network.FriendlyByteBuf preview(ServerPlayer p,Plan plan,long ticket) {
         var base=plan.origin;
-        var buf=PacketByteBufs.create();
-        buf.writeVarInt(plan.blocks.size());
-        plan.blocks.forEach((pos,state)->{
-            buf.writeBlockPos(pos.subtract(base));
-            buf.writeVarInt(Block.getId(state));
-        });
+        var buf=SurveyPages.write(plan,ticket,page->ServerPlayNetworking.send(p,PREVIEW,page));
         buf.writeVarInt(plan.motors.size());
         buf.writeBoolean(plan.room.valid());
         if (plan.room.valid()) {
@@ -127,12 +165,12 @@ final class Assembly {
     }
 
     record Revision(BlockPos keel, long ticket, int previousMotors, boolean hadRoom) {
-        static final int BYTES=2*Long.BYTES+2;
+        static final int BYTES=2*Long.BYTES+Integer.BYTES+1;
         void write(net.minecraft.network.FriendlyByteBuf buf) {
-            buf.writeBlockPos(keel).writeLong(ticket).writeByte(previousMotors).writeBoolean(hadRoom);
+            buf.writeBlockPos(keel).writeLong(ticket).writeInt(previousMotors).writeBoolean(hadRoom);
         }
         static Revision read(net.minecraft.network.FriendlyByteBuf buf) {
-            return new Revision(buf.readBlockPos(),buf.readLong(),buf.readUnsignedByte(),buf.readBoolean());
+            return new Revision(buf.readBlockPos(),buf.readLong(),buf.readInt(),buf.readBoolean());
         }
     }
     private record WorkOrder(java.lang.ref.WeakReference<Drive> drive, long expires, long ticket, Plan plan) {}
@@ -210,11 +248,39 @@ final class Assembly {
         } catch (IllegalArgumentException ex) {note(player,ex.getMessage());}
     }
 
+    // The initial walk is read-only. Switching tools or clicking again cancels it.
+    // Confirmation runs on the server thread against exactly the previewed set.
+    private static final Map<ServerPlayer,Survey> measuring=new WeakHashMap<>();
     static void inspect(ServerPlayer p,BlockPos base) {
         previews.remove(p);
-        try {
-            ServerPlayNetworking.send(p,PREVIEW,issue(p,scan(p,base),null));
-        } catch(IllegalArgumentException ex) {note(p,ex.getMessage());}
+        if(measuring.remove(p)!=null){note(p,"已取消测绘");return;}
+        measuring.put(p,new Survey(p,base));
+        advance(p);
+    }
+    static void tick(net.minecraft.server.MinecraftServer server){
+        if(!measuring.isEmpty())for(var p:server.getPlayerList().getPlayers())if(measuring.containsKey(p))advance(p);
+        if(server.getTickCount()%200==0){
+            previews.entrySet().removeIf(e->e.getKey().serverLevel().getGameTime()>e.getValue().until);
+            orders.entrySet().removeIf(e->e.getKey().serverLevel().getGameTime()>e.getValue().expires);
+        }
+    }
+    static void forget(ServerPlayer p){
+        measuring.remove(p);previews.remove(p);orders.remove(p);
+    }
+    private static void advance(ServerPlayer p){
+        var survey=measuring.remove(p);
+        try{
+            require(p.isAlive()&&p.serverLevel()==survey.w,"测绘已停止");
+            atSite(p,survey.origin);
+            survey.step(p,null,null);
+            if(!survey.queue.isEmpty()){
+                measuring.put(p,survey);
+                p.displayClientMessage(Component.literal("已测绘 "+survey.blocks.size()+" 格 · 换下展开器取消"),true);
+                return;
+            }
+            var plan=clear(p,survey.plan(false));
+            ServerPlayNetworking.send(p,PREVIEW,issue(p,plan,null));
+        }catch(IllegalArgumentException ex){note(p,ex.getMessage());}
     }
 
     // Every survey grants one fresh, player-bound ticket. A receipt travels
@@ -222,7 +288,7 @@ final class Assembly {
     private static net.minecraft.network.FriendlyByteBuf issue(ServerPlayer p,Plan plan,Drive drive){
         var w=p.serverLevel();
         long ticket=w.random.nextLong();
-        var buf=preview(p,plan);
+        var buf=preview(p,plan,ticket);
         if(drive==null){
             buf.writeLong(ticket);
             if(ServerPlayNetworking.canSend(p,BUILD))buf.writeBlockPos(plan.origin);
@@ -235,14 +301,23 @@ final class Assembly {
         return buf;
     }
 
+    private static Plan refresh(ServerPlayer p,Plan prior,Map<BlockPos,BlockState> edits){
+        atSite(p,prior.origin);
+        var survey=new Survey(p,prior.origin);
+        survey.allowed=prior.blocks.keySet();
+        survey.additions=edits.keySet();
+        survey.read(p,null,null);
+        return survey.plan(false);
+    }
+
     static void construct(ServerPlayer p,boolean aboard,long ticket,Map<BlockPos,BlockState> changes){
         var w=p.serverLevel();
         Drive drive=null;
         BlockPos origin=null;
+        Plan original=null;
         boolean applied=false;
         String why="";
         try{
-            Plan original;
             if(aboard){
                 var order=orders.get(p);
                 if(order==null||ticket!=order.ticket)return;
@@ -261,7 +336,7 @@ final class Assembly {
                 origin=original.origin;
                 require(pending.until>=w.getGameTime(),"预览已过期");
             }
-            require(original.equals(aboard?current(p,drive):scan(p,origin)),"主体已变化");
+            require(original.equals(aboard?current(p,drive):scan(p,original)),"主体已变化");
             Shipwright.build(p,original,changes,aboard);
             applied=true;
         }catch(IllegalArgumentException e){why=e.getMessage();}
@@ -269,7 +344,7 @@ final class Assembly {
         // Survey failures do not imply the preceding transaction rolled back.
         net.minecraft.network.FriendlyByteBuf next=null;
         if(origin!=null)try{
-            next=issue(p,aboard?current(p,drive):surveySite(p,origin),drive);
+            next=issue(p,aboard?current(p,drive):refresh(p,original,applied?changes:Map.of()),drive);
         }catch(IllegalArgumentException e){if(applied)why=e.getMessage();}
         if(ServerPlayNetworking.canSend(p,BUILD)){
             var reply=PacketByteBufs.create();
@@ -301,7 +376,7 @@ final class Assembly {
         Plan plan;
         RigPlan rig;
         try {
-            plan=scan(p,pending.plan.origin);
+            plan=scan(p,pending.plan);
             require(plan.equals(pending.plan),"主体已变化，请重新预览");
             rig=fitted(plan,Hull.Mode.LAND);
             rig.requireSpace(w,null,plan.origin,Hull.Mode.LAND,RigPlan.AUTO);
@@ -318,7 +393,7 @@ final class Assembly {
             var ship=ShipAssembler.assembleToShip(w,new HashSet<>(plan.blocks.keySet()),1.0);
             ship.setStatic(true);
             id=ship.getId();
-        } catch(RuntimeException ex){
+        } catch(RuntimeException | AssertionError ex){
             if(w.getBlockState(base).is(CORE))w.setBlock(base,Blocks.IRON_BLOCK.defaultBlockState(),Block.UPDATE_CLIENTS);
             org.slf4j.LoggerFactory.getLogger("wayfarer").error("Custom assembly failed",ex);
             note(p,"物理装配中断，请检查存档和日志");return null;

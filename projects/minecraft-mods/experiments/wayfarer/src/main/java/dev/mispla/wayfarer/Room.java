@@ -14,8 +14,7 @@ record Room(BlockPos min, BlockPos max) {
     }
     boolean valid() {
         return max.getX()-min.getX()>=2 && max.getY()-min.getY()>=3 && max.getZ()-min.getZ()>=2
-            && min.getX()>=-15 && max.getX()<=15 && min.getZ()>=-15 && max.getZ()<=15
-            && min.getY()>=0 && max.getY()<=15;
+            && Loft.fits(min) && Loft.fits(max);
     }
     boolean inside(double x,double y,double z) {
         return x>min.getX()+.95 && x<max.getX()+.05 && y>min.getY()+.72 && y<max.getY()+.05

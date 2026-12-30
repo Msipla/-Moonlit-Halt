@@ -76,11 +76,11 @@ final class ShiftTest {
             require(Math.abs(clock.sample(back,time+9)-back.position(time+9))<.0001,"off camera");
             paths++;
         }
-        var rows=Chassis.find((x,z)->x>=-4&&x<=5&&Math.abs(z)<=3);
+        var rows=Chassis.find(-30,31,-40,41,(x,z)->x>=-4&&x<=5&&Math.abs(z)<=3);
         require(rows.size()==2 && rows.get(0).equals(new Chassis.Row(-4,5,-2))
             && rows.get(1).equals(new Chassis.Row(-4,5,2)),"asymmetric chassis");
-        require(Chassis.find((x,z)->x==0).isEmpty(),"thin keel");
-        require(Chassis.find((x,z)->Math.abs(x)<2&&Math.abs(z)<2).size()==1,"compact base");
+        require(Chassis.find(-30,31,-40,41,(x,z)->x==0).isEmpty(),"thin keel");
+        require(Chassis.find(-30,31,-40,41,(x,z)->Math.abs(x)<2&&Math.abs(z)<2).size()==1,"compact base");
         System.out.println("Shift checks passed: "+paths+" paths, "+frames+" reversal samples, clock and old saves");
     }
 }

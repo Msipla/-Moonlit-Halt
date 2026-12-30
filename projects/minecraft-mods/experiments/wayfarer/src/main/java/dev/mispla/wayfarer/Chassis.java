@@ -17,7 +17,10 @@ final class Chassis {
         if(time<next && next-time<=40)return rows;
         next=time+40;
         var at=new BlockPos.MutableBlockPos();
-        rows=find((x,z)->{
+        var ship=org.valkyrienskies.mod.common.VSGameUtilsKt.getLoadedShipManagingPos(world,base);
+        var box=ship==null?null:ship.getShipAABB();
+        if(box==null)return rows=List.of();
+        rows=find(box.minX()-base.getX(),box.maxX()-base.getX(),box.minZ()-base.getZ(),box.maxZ()-base.getZ(),(x,z)->{
             at.setWithOffset(base,x,0,z);
             if(!world.hasChunkAt(at))return false;
             var s=world.getBlockState(at);
@@ -26,11 +29,11 @@ final class Chassis {
         });
         return rows;
     }
-    static List<Row> find(BiPredicate<Integer,Integer> floor){
+    static List<Row> find(int x0,int x1,int z0,int z1,BiPredicate<Integer,Integer> floor){
         var all=new ArrayList<Row>();
-        for(int z=-15;z<=15;z++){
-            int left=16,right=-16;
-            for(int x=-15;x<=15;x++)if(floor.test(x,z)){
+        for(int z=z0;z<z1;z++){
+            int left=x1,right=x0-1;
+            for(int x=x0;x<x1;x++)if(floor.test(x,z)){
                 left=Math.min(left,x);right=x;
             }
             if(right-left>=2)all.add(new Row(left,right,z));

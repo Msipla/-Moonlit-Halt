@@ -15,7 +15,6 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 
 /** A keel owns its designs. Unloaded or demolished sockets can still be stowed from the helm. */
 final class Wings {
-    static final int LIMIT=16;
     private final Map<BlockPos,WingPlan> designs=new LinkedHashMap<>();
     private final Map<BlockPos,Mount> open=new LinkedHashMap<>();
     private Edit edit;
@@ -85,7 +84,7 @@ final class Wings {
         designs.clear();open.clear();edit=null;motion=null;visible=List.of();raised.clear();
         if(client) {
             var panels=tag.getList("WingPanels",Tag.TAG_COMPOUND);
-            for(int i=0;i<Math.min(panels.size(),LIMIT);i++){
+            for(int i=0;i<panels.size();i++){
                 var m=unpack(panels.getCompound(i));
                 if(m!=null)open.put(m.root,m);
             }
@@ -101,7 +100,7 @@ final class Wings {
             return;
         }
         var list=tag.getList("WingPlans",Tag.TAG_COMPOUND);
-        for(int i=0;i<Math.min(list.size(),LIMIT);i++){
+        for(int i=0;i<list.size();i++){
             var t=list.getCompound(i);
             var m=unpack(t);
             if(m==null || designs.containsKey(m.root))continue;
@@ -137,12 +136,11 @@ final class Wings {
             else stow(d,p,ship,open.get(root));
             return;
         }
-        if(!designs.containsKey(root) && designs.size()>=LIMIT) {
+        if(!designs.containsKey(root)) {
             designs.keySet().removeIf(r->{
                 var at=d.getBlockPos().offset(r);
                 return !open.containsKey(r) && w.hasChunkAt(at) && !w.getBlockState(at).is(Wayfarer.SPINDLE);
             });
-            if(designs.size()>=LIMIT){d.say(p,"本船已记录 16 处枢轴，移除闲置枢轴后再试");return;}
         }
         var plan=design(root);
         if(editor) {

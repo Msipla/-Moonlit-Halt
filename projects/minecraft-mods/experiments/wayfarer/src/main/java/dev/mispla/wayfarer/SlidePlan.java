@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** One rigid room. All coordinates, including deployed contents, are recorded in its home frame. */
 record SlidePlan(BlockPos low,BlockPos high,Direction face,int travel) {
-    static final int BYTES=8, LIMIT=256;
+    static final int BYTES=18, LIMIT=256;
     static SlidePlan between(BlockPos a,BlockPos b,Direction face,int n){
         return new SlidePlan(new BlockPos(Math.min(a.getX(),b.getX()),Math.min(a.getY(),b.getY()),Math.min(a.getZ(),b.getZ())),
             new BlockPos(Math.max(a.getX(),b.getX()),Math.max(a.getY(),b.getY()),Math.max(a.getZ(),b.getZ())),face,n);
@@ -16,11 +16,11 @@ record SlidePlan(BlockPos low,BlockPos high,Direction face,int travel) {
         if(travel<1||travel>6||!face.getAxis().isHorizontal()||low.getY()<1||
            !Loft.fits(low)||!Loft.fits(high)||!Loft.fits(at(low,true))||!Loft.fits(at(high,true)))return false;
         int x=high.getX()-low.getX()+1,y=high.getY()-low.getY()+1,z=high.getZ()-low.getZ()+1;
-        return x>0&&y>0&&z>0&&x*y*z<=LIMIT;
+        return x>0&&y>0&&z>0&&(long)x*y*z<=LIMIT;
     }
     byte[] encode(){
-        return new byte[]{(byte)low.getX(),(byte)low.getY(),(byte)low.getZ(),(byte)high.getX(),(byte)high.getY(),
-            (byte)high.getZ(),(byte)face.get2DDataValue(),(byte)travel};
+        return java.nio.ByteBuffer.allocate(BYTES).putLong(low.asLong()).putLong(high.asLong())
+            .put((byte)face.get2DDataValue()).put((byte)travel).array();
     }
     // Fit an ordinary narrow room over one bearing. A short, explicit search
     // on request, never a per-frame scan. The exact two-corner tool is always
@@ -66,8 +66,13 @@ record SlidePlan(BlockPos low,BlockPos high,Direction face,int travel) {
         return false;
     }
     static SlidePlan decode(byte[] b){
-        if(b.length!=BYTES||b[6]<0||b[6]>3)return null;
-        var plan=new SlidePlan(new BlockPos(b[0],b[1],b[2]),new BlockPos(b[3],b[4],b[5]),Direction.from2DDataValue(b[6]),b[7]);
+        if(b.length!=BYTES && b.length!=8)return null;
+        int side=b[b.length-2];
+        if(side<0||side>3)return null;
+        var buf=java.nio.ByteBuffer.wrap(b);
+        var a=b.length==8?new BlockPos(b[0],b[1],b[2]):BlockPos.of(buf.getLong());
+        var z=b.length==8?new BlockPos(b[3],b[4],b[5]):BlockPos.of(buf.getLong());
+        var plan=new SlidePlan(a,z,Direction.from2DDataValue(side),b[b.length-1]);
         return plan.valid()?plan:null;
     }
     BlockPos at(BlockPos p,boolean open){return open?p.relative(face,travel):p;}

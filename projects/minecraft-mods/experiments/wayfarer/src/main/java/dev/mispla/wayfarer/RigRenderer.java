@@ -27,12 +27,13 @@ final class RigRenderer {
         private final Shaft fan=new Shaft();
         private double last=Double.NaN,run,turn;
         private RigPlan fitted=RigPlan.AUTO;
-        private final float[] springs=new float[RigPlan.LIMIT];
+        private float[] springs=new float[0];
         void draw(Drive d,Ship ship,double now,double speed,double load,RigMotion r,float spin,float roll,
                   PoseStack pose,MultiBufferSource out,int lit,int overlay,boolean near){
             double dt=Double.isFinite(last)?Math.max(0,Math.min(3,now-last))/20:0;
             float settle=fitted.equals(d.rig)?(float)(dt*20):40;
             fitted=d.rig;
+            if(springs.length!=fitted.mounts().size())springs=new float[fitted.mounts().size()];
             last=now;
             if(d.shift==null&&d.form()==Hull.Mode.LAND){
                 run+=speed*dt;

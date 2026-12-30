@@ -9,12 +9,13 @@ import static net.minecraft.world.level.block.Blocks.*;
 
 /** Drive-local work. A coupled engine has no block ticker or separate renderer. */
 final class EngineRenderer {
-    private final float[] leaves=new float[16];
+    private float[] leaves=new float[0];
     private double last=Double.NaN;
     void draw(Drive d,PoseStack p,MultiBufferSource out,double now,float rotation,int lit,int overlay){
         var world=d.getLevel();
         float dt=Double.isFinite(last)?Mth.clamp((float)(now-last),0,3):100;
         last=now;
+        if(leaves.length!=d.motors.size())leaves=new float[d.motors.size()];
         RigMesh mesh=null;
         for(int i=0;i<d.motors.size();i++){
             var off=d.motors.get(i);

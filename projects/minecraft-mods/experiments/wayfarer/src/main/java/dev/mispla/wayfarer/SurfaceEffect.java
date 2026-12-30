@@ -15,9 +15,13 @@ import static dev.mispla.wayfarer.Hull.Mode;
  * budget. A mode change on land never produces water or sets a wet timer. */
 final class SurfaceEffect {
     private static final WeakHashMap<Drive,SurfaceEffect> spray=new WeakHashMap<>();
-    private final long[] wetUntil=new long[RigPlan.LIMIT];
+    private final long[] wetUntil;
     private long contact,until,nextWave;
-    private RigPlan layout;
+    private final RigPlan layout;
+    private SurfaceEffect(RigPlan layout){
+        this.layout=layout;
+        wetUntil=new long[layout.mounts().size()];
+    }
 
     static int update(ClientLevel w,Drive d,Ship ship,int budget){
         var leg=d.approach;
@@ -29,7 +33,7 @@ final class SurfaceEffect {
             if(now>burst.until){spray.remove(d);return 0;}
         }
         if(burst==null||!burst.layout.equals(d.rig)){
-            burst=new SurfaceEffect();burst.layout=d.rig;spray.put(d,burst);
+            burst=new SurfaceEffect(d.rig);spray.put(d,burst);
         }
         int used=skim?burst.ripples(w,d,ship,Math.min(18,budget)):0;
         if(used<budget&&d.rig.manual())used+=burst.drips(w,d,ship,Math.min(6,budget-used));

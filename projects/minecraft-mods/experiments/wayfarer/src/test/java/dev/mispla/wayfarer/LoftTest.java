@@ -61,16 +61,16 @@ final class LoftTest {
             Loft.write(packet,d.changes());
             check(Loft.read(packet).equals(d.changes()),"wire");
             var single=Map.of(at,next);
-            for(int n=0;n<=6;n++){
+            for(int n=0;n<=11;n++){
                 packet.clear();Loft.write(packet,single);
-                if(n<5)packet.writerIndex(n);
-                if(n==5)packet.setByte(4,255);
-                if(n==6)packet.writeByte(0);
+                if(n<10)packet.writerIndex(n);
+                if(n==10)packet.setByte(9,255);
+                if(n==11)packet.writeByte(0);
                 check(Loft.read(packet)==null,"malformed "+n);
             }
-            packet.clear();packet.writeByte(2).writeInt(0x01000001).writeInt(0x01000002);
+            packet.clear();packet.writeByte(2);packet.writeBlockPos(at).writeByte(1);packet.writeBlockPos(at).writeByte(2);
             check(Loft.read(packet)==null,"duplicates");
-            packet.clear();packet.writeByte(1).writeInt(0x20000001);
+            packet.clear();packet.writeByte(1);packet.writeBlockPos(new BlockPos(Loft.SPAN,0,0)).writeByte(1);
             check(Loft.read(packet)==null,"out of bounds");
         } finally {packet.release();}
         var large=new LinkedHashMap<BlockPos,BlockState>();

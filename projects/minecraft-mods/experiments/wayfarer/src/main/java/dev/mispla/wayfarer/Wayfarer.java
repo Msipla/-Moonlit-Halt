@@ -84,6 +84,8 @@ public final class Wayfarer implements ModInitializer {
         Registry.register(BuiltInRegistries.ITEM,id(name),new BlockItem(block,new Item.Properties()));
     }
     public void onInitialize() {
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(Assembly::tick);
+        ServerPlayConnectionEvents.DISCONNECT.register((handler,server)->Assembly.forget(handler.player));
         ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->Boarding.join(handler.player));
         for(var sound:new SoundEvent[]{ENGINE,CLUTCH,BRAKE,SERVO,ROLL,WASH,DOWNWASH,BUBBLES,RELEASE,CHIME,JOIN,GLAZE,PAWL})
             Registry.register(BuiltInRegistries.SOUND_EVENT,sound.getLocation(),sound);
@@ -158,7 +160,7 @@ public final class Wayfarer implements ModInitializer {
             if(plan!=null&&act<=1)server.execute(()->Assembly.rail(player,ticket,plan,act==1));
         });
         ServerPlayNetworking.registerGlobalReceiver(BUILD,(server,player,handler,buf,sender)->{
-            if(buf.readableBytes()<14||buf.readableBytes()>10+Loft.LIMIT*4)return;
+            if(buf.readableBytes()<19||buf.readableBytes()>10+Loft.LIMIT*9)return;
             boolean aboard=buf.readBoolean();
             long ticket=buf.readLong();
             var changes=Loft.read(buf);

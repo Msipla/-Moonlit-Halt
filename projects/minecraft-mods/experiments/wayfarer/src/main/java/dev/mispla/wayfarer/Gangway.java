@@ -96,7 +96,7 @@ final class Gangway {
         }
 
         static boolean inReach(BlockPos base) {
-            return Math.abs(base.getX())<=15 && Math.abs(base.getZ())<=15 && base.getY()>=0 && base.getY()<=15;
+            return Loft.fits(base);
         }
 
         void deploy(Drive d,ServerPlayer player,LoadedServerShip ship,BlockPos pos,Direction side) {

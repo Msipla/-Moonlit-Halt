@@ -34,9 +34,9 @@ final class RefitTest {
                 buf.writeBlockPos(keel);
                 var command = Wayfarer.Control.decode(buf);
                 require(command.matches(keel) && !command.matches(keel.south()),"wrong ship");
-                var rev = new Assembly.Revision(keel,Long.MIN_VALUE,16,true);
+                var rev = new Assembly.Revision(keel,Long.MIN_VALUE,4097,true);
                 rev.write(buf);
-                require(buf.readableBytes()==18 && rev.equals(Assembly.Revision.read(buf)) && !buf.isReadable(),
+                require(buf.readableBytes()==Assembly.Revision.BYTES && rev.equals(Assembly.Revision.read(buf)) && !buf.isReadable(),
                     "revision packet");
             } finally { buf.release(); }
         }
@@ -100,7 +100,7 @@ final class RefitTest {
         span.write(saved,false);
         span.read(saved,false);
         require(span.length==3 && span.out() && !span.moving(),"full extension reload");
-        saved.getCompound("WayfarerGangway").putLong("Root",span.root.above().asLong());
+        saved.getCompound("WayfarerGangway").putLong("Root",span.root.below(16).asLong());
         span.read(saved,false);
         require(!span.out(),"invalid mount");
         System.out.println("Refit checks passed: bound controls, save interruptions, all tread directions");

@@ -13,7 +13,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import org.joml.Vector3d;
 import org.valkyrienskies.core.api.ships.*;
 import org.valkyrienskies.core.api.world.PhysLevel;
@@ -51,7 +50,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         equip(Design.CUSTOM);
         room=box;
         motors=List.copyOf(mounts);
-        exposure=0;
+        exposure=new long[(motors.size()+15)/16];
         sampleAt=Long.MIN_VALUE;
     }
     boolean ownedBy(ServerPlayer player) {return player.getUUID().equals(owner) && !player.isSpectator();}
@@ -60,7 +59,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     void refit(Room box,List<BlockPos> mounts) {
         room=box;
         motors=List.copyOf(mounts);
-        exposure=0;
+        exposure=new long[(motors.size()+15)/16];
         sampleAt=Long.MIN_VALUE;
         fault=room.inspect(level,worldPosition);
         inspected=true;
@@ -86,7 +85,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         writePlan(tag);
         tag.putBoolean("Sealed",sealed);
         // Transient, aligned to the same motor list on board and ashore.
-        if(exposure!=0)tag.putLong("CollectorLight",exposure);
+        if(exposure.length>0)tag.putLongArray("CollectorLight",exposure);
         tag.putString("Form",mode.name());
         if(shift!=null)shift.write(tag);
         if(approach!=null)approach.write(tag);
@@ -147,12 +146,12 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         rig=plan==Design.CUSTOM?RigPlan.read(tag):RigPlan.AUTO;
         if(plan==Design.CUSTOM){
             room=new Room(BlockPos.of(tag.getLong("RoomMin")),BlockPos.of(tag.getLong("RoomMax")));
-            motors=Arrays.stream(tag.getLongArray("Motors")).limit(16).mapToObj(BlockPos::of).toList();
+            motors=Arrays.stream(tag.getLongArray("Motors")).mapToObj(BlockPos::of).filter(Loft::fits).distinct().toList();
         }
-        else motors=Arrays.stream(tag.getLongArray("Auxiliary")).limit(16).mapToObj(BlockPos::of)
-            .filter(Drive::withinRack).distinct().toList();
+        else motors=Arrays.stream(tag.getLongArray("Auxiliary")).mapToObj(BlockPos::of)
+            .filter(Loft::fits).distinct().toList();
         sampleAt=Long.MIN_VALUE;
-        exposure=tag.getLong("CollectorLight");
+        exposure=tag.getLongArray("CollectorLight");
         sealed = tag.getBoolean("Sealed");
         owner = tag.hasUUID("Pilot") ? tag.getUUID("Pilot") : null;
         mode = plan.start;
@@ -178,15 +177,20 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(p.tickCount>100 || !p.level().getFluidState(BlockPos.containing(p.getEyePosition())).is(FluidTags.WATER))return false;
         var w=p.serverLevel();
         for(var ship:VSGameUtilsKt.getShipsIntersecting(w,p.getBoundingBox())) {
-            var v=ship.getWorldToShip().transformPosition(new Vector3d(p.getX(),p.getY(),p.getZ()));
-            var feet=BlockPos.containing(v.x,v.y+.05,v.z);
-            for(var pos:BlockPos.betweenClosed(feet.offset(-15,-15,-15),feet.offset(15,0,15))) {
-                if(!w.hasChunkAt(pos) || !w.getBlockState(pos).is(Wayfarer.CORE))continue;
-                if(w.getBlockEntity(pos) instanceof Drive drive && drive.inside(ship,p)) {
-                    drive.sealed=drive.room.sealed(w,pos);
-                    CREW.put(p,pos.immutable());
-                    return drive.sealed;
-                }
+            // Look up loaded block entities only, including a distant keel.
+            var chunks=w.getChunkSource();
+            var candidates=new ArrayList<Drive>();
+            ship.getActiveChunksSet().forEach((x,z)->{
+                var chunk=chunks.getChunkNow(x,z);
+                if(chunk!=null)for(var entity:chunk.getBlockEntities().values())
+                    if(entity instanceof Drive drive&&!drive.isRemoved())candidates.add(drive);
+            });
+            for(var drive:candidates)if(drive.inside(ship,p)){
+                var pos=drive.getBlockPos();
+                if(VSGameUtilsKt.getLoadedShipManagingPos(w,pos)!=ship)continue;
+                drive.sealed=drive.room.sealed(w,pos);
+                CREW.put(p,pos);
+                return drive.sealed;
             }
         }
         return false;
@@ -200,7 +204,6 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     boolean contains(Ship ship,Player p) {
         if((plan!=Design.CUSTOM || sealed) && inside(ship,p))return true;
         var feet=ship.getWorldToShip().transformPosition(new Vector3d(p.getX(),p.getY(),p.getZ()));
-        if(Math.abs(feet.x-worldPosition.getX())>21 || Math.abs(feet.z-worldPosition.getZ())>21)return false;
         for(var b:BlockPos.betweenClosed(BlockPos.containing(feet.x-.26,feet.y-1.65,feet.z-.26),
                                         BlockPos.containing(feet.x+.26,feet.y-.02,feet.z+.26))) {
             if(level.hasChunkAt(b) && !level.getBlockState(b).getCollisionShape(level,b).isEmpty()
@@ -293,39 +296,36 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         var v=ship.getTransform().getShipToWorldRotation().transform(new Vector3d(0,0,-1));
         return (Math.toDegrees(Math.atan2(v.x,-v.z))+360)%360;
     }
-    private static boolean withinRack(BlockPos pos){
-        return Math.abs((long)pos.getX())<=15 && Math.abs((long)pos.getZ())<=15 &&
-            pos.getY()>=0 && pos.getY()<=18;
-    }
     void connect(ServerPlayer p,BlockPos pos,LoadedServerShip ship){
         var offset=pos.subtract(worldPosition);
         if(!ownedBy(p)||!p.isAlive()||!p.mayBuild()||!(level.getBlockState(pos).getBlock() instanceof Engine))return;
-        if(!withinRack(offset)){say(p,"请把机组装在龙骨前后左右 15 格以内、上方 18 格以内");return;}
+        if(!Loft.fits(offset)){say(p,"请把机组装在本船龙骨层或上方");return;}
         if(!motors.contains(offset)){
             if(plan==Design.CUSTOM){say(p,"请在舵台整备主体，接入新机组");return;}
             if(active||shift!=null||!ship.isStatic()){say(p,"请停稳后空手右击机组接入");return;}
             var slots=new ArrayList<>(motors);
             slots.removeIf(o->!(level.getBlockState(worldPosition.offset(o)).getBlock() instanceof Engine));
-            if(slots.size()>=16){say(p,"附加机组已满 16 台");return;}
             slots.add(offset.immutable());
             motors=List.copyOf(slots);
-            exposure=0;
+            exposure=new long[(motors.size()+15)/16];
             syncHull();
         }
         sampleAt=Long.MIN_VALUE;
         say(p,"已接入  ·  "+power(ship).display(mode));
     }
     private long sampleAt=Long.MIN_VALUE;
-    private long exposure;
-    Power.Light light(int slot){return Power.Light.at(exposure,slot);}
+    private long[] exposure=new long[0];
+    Power.Light light(int slot){
+        return slot/16<exposure.length?Power.Light.at(exposure[slot/16],slot%16):Power.Light.PENDING;
+    }
     boolean sunlit(int slot){return light(slot)==Power.Light.SUNLIT;}
     private Power power(Ship ship){
         if(plan!=Design.CUSTOM && motors.isEmpty())return Power.FACTORY;
         int n=0,flags=0;
         long now=level.getGameTime();
         boolean sample=now>=sampleAt || sampleAt-now>8;
-        long previous=exposure;
-        if(sample){sampleAt=now+8;exposure=0;}
+        long[] previous=exposure;
+        if(sample){sampleAt=now+8;exposure=new long[(motors.size()+15)/16];}
         for(int i=0;i<motors.size();i++){
             var pos=worldPosition.offset(motors.get(i));
             if(!level.hasChunkAt(pos))continue;
@@ -334,7 +334,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 if(VSGameUtilsKt.getLoadedShipManagingPos(level,pos)!=ship)continue;
                 flags|=unit.kind;
                 if(unit.kind==Power.SOLAR){
-                    if(sample)exposure=Engine.exposure(level,ship,pos).set(exposure,i);
+                    if(sample)exposure[i/16]=Engine.exposure(level,ship,pos).set(exposure[i/16],i%16);
                     if(sunlit(i))flags|=Power.SUN;
                 }
                 n++;
@@ -342,7 +342,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         }
         // Client sky darkening can disagree with the server at night.
         // Only resend the keel when an individual leaf actually changes state.
-        if(previous!=exposure)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
+        if(!Arrays.equals(previous,exposure))level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
         return plan!=Design.CUSTOM && n==0?Power.FACTORY:new Power(n,plan==Design.CUSTOM?flags:flags|Power.BUILTIN);
     }
     void say(ServerPlayer p,String s) {
@@ -680,9 +680,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         // The entity section index can lag behind the moving deck as chunks
         // enter tracking range. Read the level's players directly and still
         // require actual support or a sealed cabin on every tick.
-        var nearby=new AABB(c.x-31,c.y-8,c.z-31,c.x+31,c.y+24,c.z+31);
         for(ServerPlayer p:w.players()) {
-            if(p.isRemoved()||p.isSpectator()||!nearby.intersects(p.getBoundingBox())||!contains(ship,p))continue;
+            if(p.isRemoved()||p.isSpectator()||!contains(ship,p))continue;
             CREW.put(p,worldPosition);
             if(owner==null)claim(p);
             if(p.isAlive() && ownedBy(p))pilot=p;
@@ -693,8 +692,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 data.writeBlockPos(worldPosition);
                 data.writeByte(plan.ordinal());
                 room.write(data);
-                data.writeFloat((float)heading(ship)).writeFloat((float)course).writeFloat((float)altitude)
-                    .writeByte(power.count()).writeBoolean(p.getUUID().equals(owner));
+                data.writeFloat((float)heading(ship)).writeFloat((float)course).writeFloat((float)altitude);
+                data.writeVarInt(power.count()).writeBoolean(p.getUUID().equals(owner));
                 var centre = ship.getTransform().getPositionInWorld();
                 trip.sync(data,centre.x(),centre.z(),w.getGameTime(), !active && ship.isStatic() && p.getUUID().equals(owner));
                 if (mode == Mode.DIVE && !sealed && fault != null) fault.write(data);
