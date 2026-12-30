@@ -157,8 +157,9 @@ final class PatternPress extends BaseEntityBlock {
         }
         private void tip(Player p,String s){p.displayClientMessage(Component.literal(s),true);}
         void touch(ServerPlayer p,int i){
-            if(!stowed()){tip(p,"压板正在动作");return;}
             ItemStack hand=p.getMainHandItem();
+            if(hand.is(Shuttle.RULE))Linkage.take(p);
+            if(!stowed()){tip(p,"压板正在动作");return;}
             if(hand.is(Shuttle.RULE)){
                 if(!taught()){tip(p,"先照配方摆好，空手点竖板记样");return;}
                 call=!call;sync();sound(Wayfarer.PAWL,call?1.36f:.88f);

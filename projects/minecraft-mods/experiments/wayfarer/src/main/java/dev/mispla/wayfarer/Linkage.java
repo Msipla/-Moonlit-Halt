@@ -1,5 +1,6 @@
 package dev.mispla.wayfarer;
 
+import java.lang.ref.WeakReference;
 import java.util.*;
 import java.util.function.IntPredicate;
 import net.minecraft.core.*;
@@ -7,7 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import static dev.mispla.wayfarer.Shuttle.Unit;
 
 /** Teach the idle pose by example, then play outward in order and home in reverse.
@@ -30,8 +31,24 @@ final class Linkage {
             return extended==rest?Job.BACK:Job.OUT;
         }
     }
-    private record Pick(Level level,BlockPos pos,long tick){}
+    // The ruler has just one starting point, even when changing tools mid-link.
+    // A replacement block at the same coordinates is never the original endpoint.
+    private record Pick(WeakReference<BlockEntity> source,long tick) {}
     private static final Map<ServerPlayer,Pick> picks=new WeakHashMap<>();
+
+    static void start(ServerPlayer p,BlockEntity from){
+        picks.put(p,new Pick(new WeakReference<>(from),p.serverLevel().getGameTime()));
+    }
+    static BlockEntity take(ServerPlayer p){
+        var pick=picks.remove(p);
+        if(pick==null)return null;
+        var w=p.serverLevel();
+        var start=pick.source.get();
+        long age=w.getGameTime()-pick.tick;
+        if(age<0||age>=1200||start==null||start.isRemoved()||start.getLevel()!=w)return null;
+        var pos=start.getBlockPos();
+        return w.hasChunkAt(pos)&&w.getBlockEntity(pos)==start?start:null;
+    }
 
     private static Unit neighbor(Unit u,boolean forward){
         var delta=forward?u.after:u.before;
@@ -68,21 +85,17 @@ final class Linkage {
         job(all.get(0),Job.PARK);
         return true;
     }
-    static boolean picking(ServerPlayer player){
-        var a=picks.get(player);
-        return a!=null&&a.level==player.serverLevel()&&a.level.getGameTime()-a.tick<=1200;
-    }
-    static void select(ServerPlayer p,Unit u){
+    static void select(ServerPlayer p,Unit u,BlockEntity origin){
         var w=u.getLevel();var pos=u.getBlockPos();
-        var a=picks.remove(p);
         if(p.isShiftKeyDown()){
             u.hint(p,u.requestStow(p)?"全组收妥后暂停进料 · 空手轻点恢复":"连接中断或受保护 · 请检查联动");return;
         }
-        if(a==null||a.level!=w||w.getGameTime()-a.tick>1200){
-            picks.put(p,new Pick(w,pos,w.getGameTime()));
+        if(!(origin instanceof Unit first)){
+            start(p,u);
             u.hint(p,"先动这一座 · 再点下一座，重复点这里解除连接");return;
         }
-        if(pos.equals(a.pos)){
+        var from=first.getBlockPos();
+        if(first==u){
             if(u.moving()){u.hint(p,"等机构停下再拆联动");return;}
             for(boolean forward:new boolean[]{true,false}){
                 var v=neighbor(u,forward);
@@ -95,8 +108,7 @@ final class Linkage {
             u.before=null;u.after=null;u.job=Job.IDLE;u.rest=false;u.block(null);u.latch(false);
             u.hint(p,"已解除这座的前后联动");return;
         }
-        if(pos.distSqr(a.pos)>16*16||!ShuttleSpace.local(w,pos,a.pos)||!w.mayInteract(p,a.pos)
-                ||!(w.getBlockEntity(a.pos) instanceof Unit first)){
+        if(pos.distSqr(from)>16*16||!ShuttleSpace.local(w,pos,from)||!w.mayInteract(p,from)){
             u.hint(p,"两座需在同一空间，相距不超过 16 格");return;
         }
         var left=chain(first);var right=chain(u);
@@ -107,7 +119,7 @@ final class Linkage {
         if(all.stream().anyMatch(v->!w.mayInteract(p,v.getBlockPos())||!v.gate()&&v.extended())){
             u.hint(p,"请先收回托盘，确认每座都能操作");return;
         }
-        first.after=pos.subtract(a.pos);u.before=a.pos.subtract(pos);
+        first.after=pos.subtract(from);u.before=from.subtract(pos);
         for(var v:all){v.rest=v.extended();v.latch(false);}
         u.hint(p,"已记住现在的位置 · 空手点任一座，依次动作、倒序复位");
     }

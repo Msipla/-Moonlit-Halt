@@ -264,7 +264,8 @@ final class Shuttle extends BaseEntityBlock {
             if(!p.mayBuild()||!Interior.inReach(p,at)||!level.mayInteract(p,at)||!level.mayInteract(p,worldPosition))return;
             var item=p.getMainHandItem();
             if(item.is(RULE)){
-                if(end&&extended()&&empty()&&!Linkage.picking(p)&&Linkage.idle(this)){
+                var origin=Linkage.take(p);
+                if(end&&extended()&&empty()&&!(origin instanceof Unit)&&Linkage.idle(this)){
                     if(gate()){
                         signal=signal.next();pending=false;hint(p,signal.hint());
                     }else{
@@ -272,7 +273,7 @@ final class Shuttle extends BaseEntityBlock {
                         hint(p,distribute?"沿途轮送 · 在盘下放容器，收回再给料":"定点递送 · 盘头前方、下方或手接");
                     }
                     changed();sound(Wayfarer.PAWL,1.4f);
-                }else Linkage.select(p,this);
+                }else Linkage.select(p,this,origin);
                 return;
             }
             if(sweep().stream().anyMatch(cell->!level.mayInteract(p,cell))){
