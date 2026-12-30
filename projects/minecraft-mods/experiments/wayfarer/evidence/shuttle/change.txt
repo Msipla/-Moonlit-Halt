@@ -1,0 +1,13 @@
+OK cold restart with both shutters, three recipes, four sticks and a plate
+tap 98 class_2338{x=-15, y=70, z=2} east true 0 air SUCCESS
+tap 129 class_2338{x=-15, y=70, z=2} up false 1 oak_planks SUCCESS
+tap 157 class_2338{x=-15, y=70, z=2} east false 0 air SUCCESS
+OK erased pressure plate, pressed one new button
+tap 222 net.minecraft.class_3965@2d026985 SUCCESS
+inventory tap 34 238
+OK second log 220
+OK same line, two new buttons, four new sticks 653
+tap 873 class_2338{x=-11, y=70, z=2} up false 0 air SUCCESS
+barrel take 1 898
+OK survival player retrieved all three buttons, left plate in barrel
+end rebuild 946 727 929
