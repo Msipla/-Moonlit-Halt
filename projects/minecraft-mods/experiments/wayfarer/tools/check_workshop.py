@@ -132,6 +132,37 @@ def crossing():
             "missing held signal, power cycle, resumption or withdrawal")
 
 
+def support():
+    rows = samples("edges.csv", 1)
+    fractions = [set(), set()]
+    waiting = []
+    outside = False
+    for r in rows:
+        for n, (seen, solid, limit) in enumerate((("span", "support", 3), ("gate", "barrier", 2))):
+            length = float(r[seen])
+            actual = float(r[solid])
+            require(0 <= length <= limit and abs(length - actual) < .00001, "unsupported or ghost step", r)
+            if 0 < length < limit and not length.is_integer():
+                fractions[n].add(length)
+        require(float(r["span"]) == 3 or float(r["gate"]) == 2, "gate opened too soon", r)
+        require(float(r["height"]) == 69 and r["ground"] == "true", "lost footing", r)
+        z = float(r["z"])
+        if z > 9.8:
+            outside = True
+            require(float(r["gate"]) == 0, "crossed closed doorway", r)
+        if 6 <= z <= 9:
+            require(float(r["support"]) == 3, "occupied bridge withdrew", r)
+        if r["blocked"] == "true":
+            require(outside and r["job"] == "BACK" and float(r["support"]) == 3
+                    and float(r["barrier"]) == 2, "occupied suspension", r)
+            waiting.append(int(r["sample_tick"]))
+    require(outside and len(waiting) >= 14 and waiting[-1] - waiting[0] + 1 == len(waiting)
+            and all(len(v) > 10 for v in fractions), "incomplete crossing")
+    require(float(rows[-1]["support"]) == 0 and float(rows[-1]["barrier"]) == 2
+            and float(rows[-1]["z"]) < 5.4 and rows[-1]["job"] == "IDLE", "did not close after crossing")
+    print("occupied wait", len(waiting), "ticks, distinct partial spans", *(len(v) for v in fractions))
+
+
 def works():
     rows = samples("factory.csv", 1)
     require(int(rows[0]["sample_tick"]) == 85, "baseline missing")
@@ -281,6 +312,7 @@ if __name__ == "__main__":
     restart()
     line()
     crossing()
+    support()
     works()
     saved("factory_saved.csv", 3)
     saved("reopened.csv", 5)
