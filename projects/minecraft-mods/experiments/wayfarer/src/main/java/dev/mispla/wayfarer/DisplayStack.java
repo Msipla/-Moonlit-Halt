@@ -4,6 +4,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /** Public display only. Inventory, crafting and disk saves always use the original. */
 final class DisplayStack {
@@ -13,7 +14,10 @@ final class DisplayStack {
         var icon=new ItemStack(source.getItem(),source.getCount());
         var data=source.getTag();
         if(data==null)return icon;
-        if(source.hasCustomHoverName())icon.setHoverName(Component.literal(source.getHoverName().getString(96)));
+        // Signing sets title, not display.Name. The normal hover name still honors anvil
+        // renaming, and a serving counter can strip either label with resetHoverName().
+        if(source.hasCustomHoverName()||source.is(Items.WRITTEN_BOOK)&&!data.getString("title").isBlank())
+            icon.setHoverName(Component.literal(source.getHoverName().getString(96)));
         if(source.isDamageableItem()||data.contains("Damage",Tag.TAG_INT))icon.setDamageValue(source.getDamageValue());
         if(data.contains("Potion",Tag.TAG_STRING))icon.getOrCreateTag().putString("Potion",data.getString("Potion"));
         for(var key:new String[]{"CustomPotionColor","CustomModelData"})

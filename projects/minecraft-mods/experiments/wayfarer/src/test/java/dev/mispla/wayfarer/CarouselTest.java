@@ -182,17 +182,35 @@ final class CarouselTest {
         var pages=new net.minecraft.nbt.ListTag();
         pages.add(net.minecraft.nbt.StringTag.valueOf("private-page"));
         book.getOrCreateTag().put("pages",pages);
+        book.getOrCreateTag().putString("title","Before renaming");
+        book.getOrCreateTag().putString("author","private-author");
+        var signed=book.copy();
+        signed.resetHoverName();
+        signed.getOrCreateTag().putString("title","船坞小记");
+        var signedOriginal=signed.copy();
+        require(!signed.hasCustomHoverName()&&signed.getHoverName().getString().equals("船坞小记"),"vanilla signed title");
         var box=new ItemStack(Items.BLUE_SHULKER_BOX);
         box.getOrCreateTagElement("BlockEntityTag").putString("CustomName","private-box");
         vault.setItem(0,book);
         vault.setItem(1,box);
         vault.setItem(2,sample.copy());
+        vault.setItem(3,signed);
         var shown=wheel(Direction.NORTH);
         shown.load(vault.getUpdateTag());
         require(!shown.getItem(0).getTag().contains("pages")&&shown.getItem(0).getHoverName().getString().equals("Log 14")
                 &&shown.getItem(1).getTagElement("BlockEntityTag")==null&&shown.getItem(2).getDamageValue()==17,"icon fields");
+        var title=shown.getItem(3);
+        require(title.getHoverName().getString().equals("船坞小记"),"show signed title without anvil");
+        require(title.hasCustomHoverName()&&title.getTag().getAllKeys().equals(java.util.Set.of("display"))
+                &&!shown.getItem(0).getTag().contains("author"),"title only, no author or pages");
+        title.resetHoverName();
+        require(!title.getHoverName().getString().equals("船坞小记"),"counter can still suppress titles");
+        var unsigned=new ItemStack(Items.WRITABLE_BOOK);
+        unsigned.getOrCreateTag().putString("title","private-draft");
+        require(!DisplayStack.of(unsigned).hasCustomHoverName(),"do not label drafts");
         var disk=wheel(Direction.NORTH);
         disk.load(vault.saveWithoutMetadata());
+        require(ItemStack.isSameItemSameTags(signedOriginal,disk.getItem(3)),"original signed book intact");
         require(ItemStack.isSameItemSameTags(book,disk.getItem(0))&&ItemStack.isSameItemSameTags(box,disk.getItem(1))
                 &&disk.getItem(0).getTag().contains("pages")&&disk.getItem(1).getTagElement("BlockEntityTag")!=null,"full disk payload");
         int cases=0;
