@@ -4,7 +4,34 @@ import static dev.mispla.wayfarer.Hull.Mode.*;
 
 final class RunLogTest {
     private static void check(boolean ok,String what){if(!ok)throw new AssertionError(what);}
+    private static void pendulums(){
+        var bell=new CabinSway();
+        var centre=new org.joml.Vector3d(-28_669_951.5,71.5,12_290_048.5);
+        var idle=new org.joml.Vector3d();
+        double x=centre.x,z=centre.z;
+        for(int n=0;n<16;n++){
+            var q=new org.joml.Quaterniond().rotationY(n*Math.PI/8);
+            var run=q.transform(new org.joml.Vector3d(0,0,-4));
+            bell.reset();
+            bell.sample(run,0,q,centre);
+            check(bell.pitch(x,z,1)==0,"no kick on joining a moving cabin");
+            for(int i=0;i<4;i++)bell.sample(idle,0,q,centre);
+            check(bell.pitch(x,z,1)>2&&Math.abs(bell.roll(x,z,1))<.001,"braking in local coordinates");
+            for(int i=0;i<115;i++)bell.sample(idle,0,q,centre);
+            check(Math.abs(bell.pitch(x,z,1))<.002,"settled");
+            bell.sample(idle,.5,q,centre);
+            check(bell.roll(x,z-8,1)>0&&bell.roll(x,z+8,1)<0,"opposite ends of a turning ship");
+            check(Math.abs(bell.roll(x,z,1))<.001,"no yaw arm through the centre");
+            float last=bell.roll(x,z-8,1);
+            bell.sample(idle,.5,q,centre);
+            check(last==bell.roll(x,z-8,0),"continuous tick boundary");
+            for(int i=0;i<110;i++)bell.sample(idle,.5,q,centre);
+            check(bell.roll(x+7,z,1)>3&&bell.roll(x-7,z,1)<-3,"outward deflection");
+            check(Math.abs(bell.roll(x+900,z,1))<=23,"long deck limit");
+        }
+    }
     static void check(){
+        pendulums();
         var dial=new RunLog();
         for(int i=-127;i<=127;i++)check(Math.abs(RunLog.decode((byte)RunLog.encode(i*.1))-i*.1)<.001,"speed byte");
         for(int i=0;i<=1440;i++){
