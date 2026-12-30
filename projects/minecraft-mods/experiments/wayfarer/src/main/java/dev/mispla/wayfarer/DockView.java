@@ -60,6 +60,16 @@ final class DockView {
     }
 
     void apply(PoseStack pose, Hull.Blueprint shape, int cut, BlockPos target, int width, int height, float zoom) {
+        project(pose,shape,cut,target,width,height,zoom,null,yaw,pitch,1,0);
+    }
+
+    void focus(PoseStack pose,Hull.Blueprint shape,int w,int h,float zoom,org.joml.Vector3f point,
+               float heading,float elevation,float extent,float fraction){
+        project(pose,shape,shape.high().getY(),null,w,h,zoom,point,
+            yaw+Mth.wrapDegrees(heading-yaw)*fraction,Mth.lerp(fraction,pitch,elevation),extent,fraction);
+    }
+    private static void project(PoseStack pose,Hull.Blueprint shape,int cut,BlockPos target,int width,int height,
+                                float zoom,org.joml.Vector3f point,float yaw,float pitch,float extent,float fraction){
         var low = shape.low();
         int high = Mth.clamp(cut, low.getY(), shape.high().getY());
         float sx = shape.spanX(), sy = high + 1 - low.getY(), sz = shape.spanZ();
@@ -78,6 +88,12 @@ final class DockView {
             z = Mth.lerp(focus, z, target.getZ() + .5f);
         }
         scale *= zoom;
+        if(point!=null){
+            scale=Mth.lerp(fraction,scale,Math.min(width,height)/extent);
+            x=Mth.lerp(fraction,x,point.x);
+            y=Mth.lerp(fraction,y,point.y);
+            z=Mth.lerp(fraction,z,point.z);
+        }
         pose.scale(scale, -scale, scale);
         pose.mulPose(rotation);
         pose.translate(-x, -y, -z);

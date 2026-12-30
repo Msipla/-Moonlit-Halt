@@ -101,7 +101,8 @@ final class RigPreview {
         return new Hull.Blueprint(hull.blocks(),new BlockPos(box.minX(),box.minY(),box.minZ()),
             new BlockPos(box.maxX(),box.maxY(),box.maxZ()));
     }
-    void draw(GuiGraphics g,int cut,boolean rail){
+    void draw(GuiGraphics g,int cut,boolean rail){draw(g,cut,rail,null,null,1);}
+    void draw(GuiGraphics g,int cut,boolean rail,Joinery play,Hull.Blueprint launching,float stroke){
         if(!plan.manual())return;
         double tick=Util.getMillis()/50.0;
         float t=Mth.clamp((float)((tick-started/50.0)/Shift.TICKS),0,1);
@@ -116,7 +117,10 @@ final class RigPreview {
             if(++count>RigPlan.LIMIT)break;
             var s=layout.get(m.root());
             int lamp=s!=null&&s.hasProperty(Interior.LIGHT)?s.getValue(Interior.LIGHT):0;
-            painter.draw(m,pose,angle,0,angle,0,0,lamp);
+            g.pose().pushPose();
+            if(launching!=null)Shipyard.seat(g.pose(),launching,m.root(),stroke);
+            if(play==null||play.mount(g.pose(),m.root()))painter.draw(m,pose,angle,0,angle,0,0,lamp);
+            g.pose().popPose();
         }
     }
     void outline(GuiGraphics g,Matrix4f frame,BlockPos at){

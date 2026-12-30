@@ -142,6 +142,7 @@ final class LoftDesk extends Screen {
                           BlockPos root,boolean aboard,Loft draft,long until){}
     private static Sketch sketch;
     private BlockPos root;
+    private Joinery film;
     private boolean waiting,closedOrder,success,rejected;
     void site(net.minecraft.client.multiplayer.ClientLevel world,BlockPos at,boolean reopen){
         root=at;
@@ -178,10 +179,14 @@ final class LoftDesk extends Screen {
         if(!applied){
             restore(old.draft,"未施工  ·  "+why);
         }else if(old.draft.changes().entrySet().stream().allMatch(e->draft.original(e.getKey())==e.getValue())){
-            complete(old.draft.changes().size());
+            film=new Joinery(old.draft,this);
         }else warn("已施工，复测有变化  ·  请检查实物");
     }
-    private void complete(int n){
+    private void finish(){
+        if(film==null)return;
+        int n=film.count();
+        film=null;
+        rebuild();
         message="施工完成  ·  "+n+" 格  ·  可继续修改或检查与"+(aboard?"整备":"装配");
         success=true;until=Util.getMillis()+3600;
     }
@@ -202,6 +207,10 @@ final class LoftDesk extends Screen {
         l=x+36;r=x+w-34;t=y+29;b=y+h-63;
         slot=Math.min(26,(w-120)/8);paletteX=x+(w-8*slot)/2;paletteY=b+6;
         if(waiting)return;
+        if(film!=null){
+            key(x+w-72,b+5,58,18,"略过",this::finish).accent=GOLD;
+            return;
+        }
         if(review){
             int sx=(width-sheetWidth())/2,sy=(height+sheetHeight())/2;
             key(sx+10,sy-26,62,18,"再改改",()->review(false));
@@ -365,6 +374,7 @@ final class LoftDesk extends Screen {
     }
     public boolean mouseClicked(double u,double v,int btn){
         if(waiting)return true;
+        if(film!=null)return super.mouseClicked(u,v,btn);
         if(review)return super.mouseClicked(u,v,btn);
         if(rail!=null&&btn==0&&rail.press(u,v))return true;
         int n=rail==null?swatch(u,v):-1;
@@ -378,7 +388,7 @@ final class LoftDesk extends Screen {
         return super.mouseClicked(u,v,btn);
     }
     public boolean mouseDragged(double u,double v,int btn,double dx,double dy){
-        if(waiting)return true;
+        if(waiting||film!=null)return true;
         if(rail!=null&&btn==0&&rail.drag(u))return true;
         if(!review&&drag==btn){
             if(btn==0||hasShiftDown()){
@@ -393,7 +403,7 @@ final class LoftDesk extends Screen {
         drag=-1;return super.mouseReleased(u,v,btn);
     }
     public boolean mouseScrolled(double u,double v,double n){
-        if(waiting)return true;
+        if(waiting||film!=null)return true;
         if(review||!inside(u,v))return super.mouseScrolled(u,v,n);
         if(hasShiftDown()){change(n>0?1:-1);return true;}
         float old=zoom;
@@ -402,6 +412,7 @@ final class LoftDesk extends Screen {
         panX=dx-(dx-panX)*zoom/old;panY=dy-(dy-panY)*zoom/old;return true;
     }
     public boolean keyPressed(int k,int sc,int mod){
+        if(film!=null){if(k==256)onClose();else if(k==32||k==257)finish();return true;}
         if(waiting){if(k==256)onClose();return true;}
         if(rail!=null){if(k==256){leaveRail();return true;}return super.keyPressed(k,sc,mod);}
         if(!review&&hasControlDown()&&(k==90||k==89)){history(k==89||hasShiftDown());return true;}
@@ -563,6 +574,14 @@ final class LoftDesk extends Screen {
             text(g,""+(cut+1),r+10,t+31,17,GOLD);
             rail.paint(g,mx,my,rail.picking()?pick(mx,my):null);
             super.render(g,mx,my,dt);return;
+        }
+        if(film!=null){
+            if(film.tick(Util.getMillis())){
+                film.draw(g,this,camera,panX,panY,zoom,l,t,r,b);
+                super.render(g,mx,my,dt);
+                return;
+            }
+            finish();
         }
         if(waiting){
             text(g,"建造台   /   "+(closedOrder?"需复测":"等待回执"),x+30,y+10,w-52,GOLD);

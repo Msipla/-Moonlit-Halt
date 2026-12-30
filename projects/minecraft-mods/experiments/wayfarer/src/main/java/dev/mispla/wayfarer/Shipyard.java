@@ -57,13 +57,14 @@ final class Shipyard extends Screen {
     }
     // VS retires the terrain mesh before the independent hull sections arrive.
     // Keep the actual plan interactive through the handoff. Esc always leaves.
-    private long ticket,deadline,firstFrame;
+    private long ticket,deadline,firstFrame,seating;
+    private int joint;
     private Long launched;
     public boolean isPauseScreen(){return deadline==0;}
     void accept(long ticket,Long ship){
         if(deadline==0||ticket!=this.ticket)return;
         if(ship==null)onClose();
-        else launched=ship;
+        else if(launched==null){launched=ship;seating=Util.getMillis();}
     }
     void drawn(long id){
         if(launched!=null&&launched==id&&firstFrame==0)firstFrame=Util.getMillis();
@@ -71,7 +72,14 @@ final class Shipyard extends Screen {
     public void tick(){
         if(deadline==0)return;
         long now=Util.getMillis();
-        if(now>=deadline||firstFrame!=0&&now-firstFrame>780)onClose();
+        if(seating!=0){
+            int index=now-seating<720?1:now-seating<1330?2:3;
+            if(index>joint){
+                joint=index;
+                Joinery.sound(index==3?Wayfarer.PAWL:Wayfarer.JOIN,index==1?.86f:1.06f,.46f);
+            }
+        }
+        if(now>=deadline||firstFrame!=0&&now-firstFrame>530&&now-seating>1850)onClose();
     }
     private void confirm() {
         if (revision==null){
@@ -180,6 +188,14 @@ final class Shipyard extends Screen {
             return true;
         }
         return super.mouseScrolled(x,y,delta);
+    }
+    // Exploded view of the accepted ship, rigid layer by rigid layer.
+    // A bearing and its moving mechanism get exactly the same translation.
+    static void seat(com.mojang.blaze3d.vertex.PoseStack pose,Hull.Blueprint hull,BlockPos pos,float stroke){
+        if(stroke>=1)return;
+        float layer=(pos.getY()-hull.low().getY())/(float)Math.max(1,hull.high().getY()-hull.low().getY());
+        float free=Joinery.ease(stroke/.18f)*(1-Joinery.ease((stroke-.16f-.53f*layer)/.27f));
+        pose.translate(pos.getX()*.15*free,layer*2.18*free,pos.getZ()*.15*free);
     }
     private boolean visible(Map.Entry<BlockPos,BlockState> entry) {
         var state=entry.getValue();
@@ -319,6 +335,7 @@ final class Shipyard extends Screen {
     }
     public void render(GuiGraphics g,int mx,int my,float delta) {
         long now=Util.getMillis();
+        float stroke=seating==0?1:Math.min(1,(now-seating)/1530f);
         g.fill(0,0,width,height,0x90061118);
         int bottom=top+h;
         Brass.base(g,left,top,w,h);
@@ -364,7 +381,8 @@ final class Shipyard extends Screen {
                 default -> "完整主体  /  "+Math.round(zoom*100)+"%";
             };
             if(deadline!=0){
-                subtitle=launched==null?"正在核对装配现场":firstFrame==0?"龙骨就位  ·  正在接合船体":"已接合  ·  可以登舱";
+                subtitle=launched==null?"正在核对装配现场":stroke<.37f?"龙骨就位  ·  承托甲板":stroke<.76f?
+                    "合拢舱壁  ·  安放内装":stroke<1?"锁合机座":firstFrame==0?"正在确认船体":"已接合  ·  可以登舱";
                 String[] help={"空手右击舵台","先点缓行，再点离开","制动停稳才能换形"};
                 for(int i=0;i<help.length;i++)g.drawString(font,help[i],split+11,top+111+i*16,Instruments.GOLD,false);
             }
@@ -397,10 +415,11 @@ final class Shipyard extends Screen {
             if(faultOnDeck() && pos.equals(fault.offset()))continue;
             pose.pushPose();
             pose.translate(pos.getX(),pos.getY(),pos.getZ());
+            seat(pose,preview,pos,stroke);
             FurnitureRenderer.display(entry.getValue(),0,pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
             pose.popPose();
         }
-        if(showRig)rigs.draw(g,cut,true);
+        if(showRig)rigs.draw(g,cut,true,null,preview,stroke);
         if (inspectMode==TRIAL) {
             if (parlor && obstruction==null)
                 ParlorRenderer.render(demo.root,demo.facing,inside?1:roomTravel,inside,

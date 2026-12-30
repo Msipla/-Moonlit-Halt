@@ -1,4 +1,22 @@
 {
+  "dovetail": {
+    "subtitle": "subtitles.wayfarer.dovetail",
+    "sounds": [
+      "wayfarer:dovetail"
+    ]
+  },
+  "glaze": {
+    "subtitle": "subtitles.wayfarer.glaze",
+    "sounds": [
+      "wayfarer:glaze"
+    ]
+  },
+  "pawl": {
+    "subtitle": "subtitles.wayfarer.pawl",
+    "sounds": [
+      "wayfarer:pawl"
+    ]
+  },
   "copper_chime": {
     "subtitle": "subtitles.wayfarer.copper_chime",
     "sounds": [

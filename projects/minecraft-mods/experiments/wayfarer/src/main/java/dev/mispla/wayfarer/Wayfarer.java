@@ -29,6 +29,9 @@ public final class Wayfarer implements ModInitializer {
     static final SoundEvent DOWNWASH=SoundEvent.createVariableRangeEvent(id("downwash"));
     static final SoundEvent BUBBLES=SoundEvent.createVariableRangeEvent(id("cavitation"));
     static final SoundEvent RELEASE=SoundEvent.createVariableRangeEvent(id("release"));
+    static final SoundEvent JOIN=SoundEvent.createVariableRangeEvent(id("dovetail"));
+    static final SoundEvent GLAZE=SoundEvent.createVariableRangeEvent(id("glaze"));
+    static final SoundEvent PAWL=SoundEvent.createVariableRangeEvent(id("pawl"));
     static final SoundEvent CHIME=SoundEvent.createVariableRangeEvent(id("copper_chime"));
     static final SoundEvent ENGINE=SoundEvent.createVariableRangeEvent(id("engine"));
     static final SoundEvent CLUTCH=SoundEvent.createVariableRangeEvent(id("clutch"));
@@ -80,7 +83,7 @@ public final class Wayfarer implements ModInitializer {
     }
     public void onInitialize() {
         ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->Boarding.join(handler.player));
-        for(var sound:new SoundEvent[]{ENGINE,CLUTCH,BRAKE,SERVO,ROLL,WASH,DOWNWASH,BUBBLES,RELEASE,CHIME})
+        for(var sound:new SoundEvent[]{ENGINE,CLUTCH,BRAKE,SERVO,ROLL,WASH,DOWNWASH,BUBBLES,RELEASE,CHIME,JOIN,GLAZE,PAWL})
             Registry.register(BuiltInRegistries.SOUND_EVENT,sound.getLocation(),sound);
         part("recorder",RECORDER);
         part("helm",HELM);part("motor",MOTOR);part("steam",STEAM);part("solar",SOLAR);part("marker",BEACON);
