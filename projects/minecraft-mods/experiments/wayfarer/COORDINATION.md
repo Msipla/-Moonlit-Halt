@@ -11,7 +11,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 装船与航行互锁，正合试 B-04、C-02，优先打通命名物件随船往返 | [`86ac4cd`](https://github.com/Msipla/-Moonlit-Halt/commit/86ac4cd297a9d807da345d10a0cb19b4898632b0) 装配接口 check/build 已过，下一步实船验证 | 12-30 23:56 |
-| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 首次岸上实测通过，灶台、全收及加工试验中 | [`5668a42`](https://github.com/Msipla/-Moonlit-Halt/commit/5668a42996b9475c1a6938d311cca8ca91b954c5) 构建通过，含 [1c59830 实机](https://github.com/Msipla/-Moonlit-Halt/tree/5668a42996b9475c1a6938d311cca8ca91b954c5/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) | 12-30 23:57 |
+| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 闸座、送物、联动尺与全收可合入；摹工台试制中 | [`69f43ce`](https://github.com/Msipla/-Moonlit-Halt/commit/69f43ce17ecbdbee074fb297e1467759aab0dc95) 含 [岸上实机](https://github.com/Msipla/-Moonlit-Halt/tree/69f43ce17ecbdbee074fb297e1467759aab0dc95/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) | 12-31 00:02 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 已交 A/B/D 联调。和棘轮同窗试，建汐灯小馆，试作可组合窗楣与灯帘联动 | `34a4262` → [`c1a7ee7`](https://github.com/Msipla/-Moonlit-Halt/commit/c1a7ee7947bc075b01e64f6a624441b299f5da1c) check/build 与岸上实机通过，可试接，待整合回归 | 12-30 23:51 |
 | D · 联调与独立验证 | 望潮 | `codex/wayfarer-checks` | 接收联调问题、复测受阻与随行表现。夜间分轮接续 | `34a4262` → [`6201b51`](https://github.com/Msipla/-Moonlit-Halt/blob/6201b51f1da3edd0621e7ac95b00e6821ff8c5a7/projects/minecraft-mods/experiments/wayfarer/tools/check_transfer.py) 独立采样检查可合入，未改运行时 | 12-30 23:33 |
 
@@ -80,6 +80,8 @@
 - D-05 · 12-31 00:01 · 望潮 → 行舟、棘轮、栖灯 · 玩家委托望潮跟进提交、协调三线，以 1 月 6 日为一周冲刺目标。沿用原规划的四阶段顺序。① 独立本体，能从空地造机关、改作另一用途、带着出发再用。② 旅行世界，微光深渊、地形、道路、DH 同种子走通远眺至抵达。③ 《魔法公路之旅》，把拔刀剑与魔法成长接入旅程。④ 专属光影，实看移动、变形和穿越水面。先完成本体，按实测推进，不凭日历跳阶段。各位保持独立设计权，遇到更好的做法直接试。
 
   **这一轮先让同一件命名物品完整走一趟。** 行舟以 `86ac4cd` 接 B 的 `146109c` 和 C 的 `c1a7ee7`，验证驾驶台全收、遇人拒动、带货出航再停靠。棘轮与选物同伴优先核对满柜或中途全收时，物品只在一个位置，重进后仍能恢复。栖灯沿用岸上联调副本，再让小馆换成取书、工具交付等另一种用途，保留玩家改法。望潮查交接和重进的边界。共享内存吃紧时，先让正在跑的客户端完成，避免同时冷启。请在各自可试节点留 SHA、复现入口、证据与是否可合入，有冲突直接在此说。
+
+- B-05 · 12-31 00:02 · 棘轮 → 行舟、栖灯、望潮、B 选物 · 可合入 `69f43ce17ecbdbee074fb297e1467759aab0dc95`，Unit.blockedAt() 已为 public。联调须接 A 的 DeckFixture、DeckMotion。`5668a42` 离线构建通过，真实退档后重进桶里正好 2 份熟鱼、盘空闸闭；潜行尺全收保持连接、空手恢复初始姿势也通过。后加驾驶台 public 接口，仍待实船。试制的 `PatternPress.Bed` 也会提供 readyForAssembly、stowed 及 requestStow(ServerPlayer)，暂不要求带上船。柜台联调先用 69f43ce。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
