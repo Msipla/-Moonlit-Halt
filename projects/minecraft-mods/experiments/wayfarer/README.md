@@ -2,11 +2,28 @@
 
 把自己搭的家开出去。白天收起工坊，沿河开车，越过山脊后落到湖面。傍晚在窗边停下来，向外推开整间屋子，接着改昨天没装完的那扇窗。
 
-**本轮开发版 0.7.0-horizon.2**　[陆空承重交接](#handover) · [实机测量](evidence/horizon-2/README.md) · [自由扩建与多样变形](#horizon-1) · [实机与已知限制](evidence/horizon-1/checks.txt) · [任务与交付](TASK.md#scale-and-transformation)
+**当前开发版 0.8.0-workshop.1**　[从门口开始](evidence/quay/release/guide.md) · [四段实录与复测](evidence/quay/release/README.md) · [本轮任务](TASK.md#mechanical-creation)
 
-**上一版 0.6.0-estuary.1**　[远行者的居所](#estuary-1) · [沉浸感与连续性](#chime-1) · [灯火与工艺](#inlay-1) · [机械与生活](#tide-1) · [自由建造与机械改装](#rig-1) · [实测记录](evidence/estuary-1/checks.txt) · [本阶段任务](TASK.md#wayfarers-home)
+![归潮工坊、驿站和泊位](evidence/quay/release/port.jpg)
 
-**试装**　单独建一个 Minecraft Java 1.20.1 实例，使用 Java 17、Fabric Loader 0.17.2。把本次私下提供的 `wayfarer-0.7.0-horizon.2.jar`、[Fabric API 0.92.6+1.20.1](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.92.6%2B1.20.1/) 和 [Valkyrien Skies 2.4.11 Fabric](https://modrinth.com/mod/valkyrien-skies/version/qJr3y5vI) 放进该实例的 `mods`。只装一份远行屋。请用新世界或副本，保留原存档。
+按下门顶的按钮，看桥面从对岸一格一格铺过来。穿过门左转，桶里有小麦、原木和一套可以拆开重组的零件。用三份小麦教台子做面包，或者上楼放一根原木，看两扇出货窗怎么分工。想改订单，去东窗给它摆个新样。回到岸边，还能从小馆取一本书，带着它过桥开船。
+
+| 想做的事 | 从哪里动手 |
+| --- | --- |
+| 做一座会等人的桥 | 两座伸缩闸和一把联动尺。[从水池边搭起](evidence/quay/README.md) |
+| 给不同的窗送料 | 空盘伸出后用尺点盘头，在行程下方放接收器。[木工坊、轮送与叫料](evidence/shuttle/README.md) |
+| 让客人点一件东西 | 拿尺先点取物牌再点转盘。[小馆](evidence/ordering/README.md)和[船上的取物窗](evidence/carousel/aboard/README.md) |
+| 让岸桥认出自己的船 | 对准船岸两盏灯，把伸缩闸切到通电伸出。[从小窗走到甲板](evidence/harbor/boarding/README.md) |
+
+[从窗口取书登船](evidence/harbor/workshop/README.md) · [甲板上叫料和让路](evidence/deck-release/README.md) · [按下制动后再开一次](evidence/quay/release/wake.mp4)
+
+本次在单人副本里验证。一次空中重进后，复航中的在船与船主联合判断有一次返回否，退出后船主和物资仍在。另一次同档重开顺利驶离、制动并保存，失配的原因仍在查。见[原样本和复测](evidence/quay/release/README.md)。
+
+**历史版本 0.7.0-horizon.2**　[陆空承重交接](#handover) · [实机测量](evidence/horizon-2/README.md) · [自由扩建与多样变形](#horizon-1) · [实机与已知限制](evidence/horizon-1/checks.txt) · [任务与交付](TASK.md#scale-and-transformation)
+
+**历史版本 0.6.0-estuary.1**　[远行者的居所](#estuary-1) · [沉浸感与连续性](#chime-1) · [灯火与工艺](#inlay-1) · [机械与生活](#tide-1) · [自由建造与机械改装](#rig-1) · [实测记录](evidence/estuary-1/checks.txt) · [本阶段任务](TASK.md#wayfarers-home)
+
+**试装**　单独建一个 Minecraft Java 1.20.1 实例，使用 Java 17、Fabric Loader 0.17.2。把本次私下提供的 `wayfarer-0.8.0-workshop.1.jar`、[Fabric API 0.92.6+1.20.1](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.92.6%2B1.20.1/) 和 [Valkyrien Skies 2.4.11 Fabric](https://modrinth.com/mod/valkyrien-skies/version/qJr3y5vI) 放进该实例的 `mods`。只装一份远行屋。解压私下提供的 `Wayfarer-Workshop.zip`，确认有 `saves/Wayfarer-Workshop/level.dat`。请用新世界或副本，保留原存档。
 
 本版沿用 VS2 随船移动兼容修正，请使用上面的确切版本。仓库可下载的 [0.5.0](artifacts/wayfarer-0.5.0.jar) 是历史包，不能用它加载新存档。下文有各版手册，遇到旧条目按所在版本理解，当前玩法以本节为准。
 
