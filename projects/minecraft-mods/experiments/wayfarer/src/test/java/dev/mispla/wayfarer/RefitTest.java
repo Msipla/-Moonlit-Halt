@@ -51,6 +51,16 @@ final class RefitTest {
         require(Boarding.supported(slab,empty,BlockPos.ZERO,low)&&!Boarding.supported(slab,empty,BlockPos.ZERO,high),"landing plane");
         require(!Boarding.supported(Blocks.AIR.defaultBlockState(),empty,BlockPos.ZERO,high)
             &&Boarding.supported(Blocks.SPRUCE_PLANKS.defaultBlockState(),empty,BlockPos.ZERO,high),"actual floor only");
+        var savedFeet=new Vector3d(-28669951.5,123.159984,12290053.5);
+        var deck=Boarding.footing(savedFeet);
+        var planks=Blocks.SPRUCE_PLANKS.defaultBlockState();
+        require(deck.equals(new BlockPos(-28669952,122,12290053))
+            &&Boarding.supported(planks,empty,deck,savedFeet),"legacy airborne login on a moving deck");
+        require(!Boarding.supported(planks,empty,deck,new Vector3d(savedFeet).add(0,.06,0))
+            &&!Boarding.supported(planks,empty,deck,new Vector3d(savedFeet).sub(0,.25,0))
+            &&!Boarding.supported(slab,empty,deck,savedFeet),"no landing in open air or through a step");
+        var half=new Vector3d(savedFeet).sub(0,.5,0);
+        require(Boarding.supported(slab,empty,Boarding.footing(half),half),"raised slab login");
         var stair=Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING,Direction.NORTH);
         require(Boarding.supported(stair,empty,BlockPos.ZERO,new Vector3d(.5,.5,.75))
             &&!Boarding.supported(stair,empty,BlockPos.ZERO,new Vector3d(.5,.5,.25)),"stair footprint");

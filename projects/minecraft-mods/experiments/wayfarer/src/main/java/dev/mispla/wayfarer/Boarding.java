@@ -24,15 +24,24 @@ final class Boarding {
         double dx=from.x-now.x,dz=from.z-now.z,fall=from.y-now.y;
         return dx*dx+dz*dz<=.16&&fall>=1.05&&fall<=32;
     }
+    // An old save on a moving deck can reopen 0.16 above its supporting
+    // face. Sample just below the entire gap, including at integer heights.
+    private static final double MAX_GAP=.20;
+    static BlockPos footing(Vector3d local){
+        return BlockPos.containing(local.x,local.y-MAX_GAP-.01,local.z);
+    }
+    private static boolean nearTop(double y,double top){
+        return top>0&&y>=top-.08&&y<=top+MAX_GAP;
+    }
     static boolean supported(BlockState state,BlockGetter w,BlockPos floor,Vector3d local){
         double y=local.y-floor.getY();
         if(Loft.fixedStep(state)){
             double x=local.x-floor.getX(),z=local.z-floor.getZ(),top=0;
             for(var b:state.getCollisionShape(w,floor).toAabbs())
                 if(x>=b.minX&&x<=b.maxX&&z>=b.minZ&&z<=b.maxZ)top=Math.max(top,b.maxY);
-            return top>0&&Math.abs(y-top)<=.08;
+            return nearTop(y,top);
         }
-        return Math.abs(y-1)<=.08&&state.isCollisionShapeFullBlock(w,floor)&&!(state.getBlock() instanceof SlideRail.Shoe);
+        return nearTop(y,1)&&state.isCollisionShapeFullBlock(w,floor)&&!(state.getBlock() instanceof SlideRail.Shoe);
     }
     // Check the owner independently of the crew box: a late hull can leave
     // their feet well below it. Never broaden the pilot or passenger search.
@@ -48,7 +57,7 @@ final class Boarding {
         }
         if(!ship.isStatic()||!d.ownedBy(p)||d.slide.moving()||!dropped(feet,p.position()))return;
         var local=ship.getWorldToShip().transformPosition(new Vector3d(feet.x,feet.y,feet.z));
-        var floor=BlockPos.containing(local.x,local.y-.1,local.z);
+        var floor=footing(local);
         if(!w.hasChunkAt(floor)
             ||VSGameUtilsKt.getLoadedShipManagingPos(w,floor)!=ship)return;
         if(!supported(w.getBlockState(floor),w,floor,local))return;
