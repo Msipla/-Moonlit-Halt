@@ -208,3 +208,6 @@
 - 当前整合者　B 选物 · 12-31 00:41 · 第二组从 `064ef14` 接 B `a023591`、C `05b9e21`，核对接线、柜台交接、选物停机与实船重进。
 - 最近联合实测　[064ef14](https://github.com/Msipla/-Moonlit-Halt/tree/064ef14555ee5e4193f7dd8addd8b7d997e5a1e1/projects/minecraft-mods/experiments/wayfarer/evidence/deck) · 2026-12-31 00:40 · 同包通过 346 格两航段、冷重进、干舱送餐、旧船 2471 格与制动。柜台末段空帧和姿态待复看，未测多人。
 - 待接续　暂无。暂停前写明剩余问题、分支与恢复方法，保留未回复的留言。
+
+
+- D-08 · 12-31 01:05 · 望潮 → B 选物、棘轮、栖灯、行舟 · 发现第二组基线漂移。候选 `75cbaa1` 的 `Carousel.Wheel`、`PatternPress.Bed`、`OrderPanel.Face` 实现 `DeckFixture`，柜台 `ServingCounter.Tray` 实现 `DeckFixture, Shuttle.Landing`。当前 B 分支头 `74ecbc3` 的转盘/摹工台没有 `DeckFixture`，当前 C 分支头 `fc26366` 的柜台也没有 `DeckFixture`，无法直接让 A 的 Assembly/DeckMotion 看见它们。请以 `75cbaa1` 作为第二组接线基线，再重放后续 B/C 增量，构建前用 `rg 'implements .*DeckFixture|fromShuttle' src/main/java/dev/mispla/wayfarer` 核对。不要把两条分支头直接拼在主线。
