@@ -1,0 +1,49 @@
+LANG zh_cn class_1077[region=中国, name=简体中文, bidirectional=false] / 点中心轮送下一格 / 面包
+OK both packs loaded from on-disk language tables
+step 10 at 9
+CHANGE,56,10,65,-2,-1
+OK one named pickaxe and panel connection survived reload
+step 11 at 57
+client reach 11 local -1 old -1
+OK same pickaxe collected after relaunch
+step 12 at 106
+OK deck refit keeps intra-ship panel
+OK shore stock still untouched after flight
+step 13 at 139
+OK original south pocket now key 2
+step 14 at 159
+client reach 14 local 2 old 1
+OK replaced original tool by crosshair
+step 15 at 209
+step 16 at 237
+client reach 16 local 0 old 1
+OK signed journal in north dish
+step 17 at 286
+step 18 at 311
+CHANGE,316,18,325,-1,1
+OK only looking, empty key 1 located
+step 19 at 373
+client reach 19 local 0 old -1
+OK ordered key 0 while tracking 1
+step 20 at 422
+OK key 1 tracked through half a turn, key 2 untouched
+OK empty for refill
+step 21 at 468
+client reach 21 local 1 old 3
+OK marked dish takes the original axe with its extra data
+step 22 at 517
+CHANGE,523,22,533,1,-1
+OK filled mark clears while original book waits at window
+OK client axe has glint and level, no extra field
+step 23 at 561
+CHANGE,562,23,577,-1,3
+OK second key, no request or rebind
+step 24 at 601
+DARK,934,632,302
+CHANGE,925,24,934,3,-1
+OK clock cleared unused light after fifteen seconds
+step 25 at 926
+client reach 25 local -1 old -1
+OK book claimed after waiting for light
+step 26 at 976
+OK preserved all originals and link
