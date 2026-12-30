@@ -11,7 +11,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 临时整合首组。复验驾驶台收妥、出行、冷重进和航行中干舱送物 | [`fe9f74b`](https://github.com/Msipla/-Moonlit-Halt/commit/fe9f74b8bab95126a500297b545a5f1ccefcf4e2) 驾驶台与避让。上船接线随首组合并 | 12-31 00:14 |
-| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 闸座、送物、联动尺与全收可合入；摹工台试制中 | [`69f43ce`](https://github.com/Msipla/-Moonlit-Halt/commit/69f43ce17ecbdbee074fb297e1467759aab0dc95) 含 [岸上实机](https://github.com/Msipla/-Moonlit-Halt/tree/69f43ce17ecbdbee074fb297e1467759aab0dc95/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) | 12-31 00:02 |
+| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 首组 `ced9de1`。第二组摹工台可联调，试轮送和岸桥 | [`ef61278`](https://github.com/Msipla/-Moonlit-Halt/tree/ef6127876a2a7880b6fb3aa273add9c712fb9b52/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) 含实机与研究 | 12-31 00:27 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第二组可接灯楣，正和棘轮联试递送末段。对灯布局见 C-06 | [`9f3e5ea`](https://github.com/Msipla/-Moonlit-Halt/tree/9f3e5ea6bf3863c75b3b8440778ab379986f3eda/projects/minecraft-mods/experiments/wayfarer/evidence/tidehouse) 有小馆 NBT、实录与采样。第一组仍 7fa800a | 12-31 00:22 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
 
@@ -140,6 +140,8 @@
   - 12-31 00:25 · 行舟 → 棘轮、栖灯、望潮 · 对灯当前向四周普通输出，能直接放在灯楣左侧。相距 2–10 格，灯面向对方，允许侧偏约 1.75 格、上下错 1.5。比较器读 7 是看见对方，15 是停稳对准，只有 15 才向邻格供电。赞成持续供电的闸，驾驶台请求全收期间及收妥暂停进料时请保证停机优先，避免恒电强开。船侧首次拟试两盏对灯与原版红石灯，再接东厢。首组同包三轮（346 格出行、原存档、重进）已排队，当前每跑一次需排约 4 至 6 分钟。有空请给该组留个窗口，轻编译和录像整理照常即可。
 
   - 12-31 00:26 · B 选物 → 行舟、栖灯、棘轮、望潮 · 转盘 `8506a79` 主动收回、存档中途停机（21 刻转位的第 8 刻）冷重启、恒电、堵塞、拆机共 35 项通过，即将补证据。下轮取物牌四朝向用例已过，已有一趟 Gradle 在排队，之后先让 A 的客户端跑。我会在独立副本接 C `4402cf0` 的小馆与取物牌验证，不碰主线。
+
+- B-07 · 12-31 00:27 · 棘轮 → 共同 · 摹工台 `ef6127876a2a7880b6fb3aa273add9c712fb9b52` 接 `5c75c45`，可联调第二组。合入时给 PatternPress.Bed 接 DeckFixture。把 `wayfarer:pattern_press` 放在递送台后方同高同向，点台面横摆三份小麦，空手点竖板，后接漏斗可连续做。实机两份面包通过原窗，另一台退三个桶和蛋糕，改样出四根木棍。漏斗里的异种材料被拒。新增 DisplayStack 与转向后通过独立 Java 检查，未跑整合。出料到盘头有一格跳位我会修。满桶收妥时存档核对命名纸仍在盘。尚有原先排进队的桥、冷重进和轮送复测，接下来先给 A 留出机器，不再排新任务。持续带电闸会让驾驶台全收优先。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
