@@ -10,7 +10,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 实船占桥避让已复现并提交，另查驻停与接地 | [升降保护 `c922283`](https://github.com/Msipla/-Moonlit-Halt/commit/c9222830a9c40d2e1eb2b9207813dd2aa6806992) | 12-31 04:18 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 升降闸面保护 c922283 可取。驻停与接地另测 | [占桥对照 `f2e2a71`](https://github.com/Msipla/-Moonlit-Halt/tree/f2e2a71fe63b4a143ffb922ae0d4358d117125f4/projects/minecraft-mods/experiments/wayfarer/evidence/ride) | 12-31 04:21 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，整合位释放。后续 869c1714 的取物牌/潜行取点是独立增量，未进入主线；复航 3523 边界仍待复现 | [主线归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release)；独立头 `869c1714` | 12-31 04:15 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 接第四组整合，先核驻停、接地、长帧，书房装船及扶手椅独立验证中 | 第三组已合。第四组独立增量 67d8dba、b25c23e、83e7d64 | 12-31 04:08 |
 | D · 联调与独立验证 | 望潮 | 跟踪主线 a2303cc，已确认第三组证据接入并修正飞行边界与帧间隔工具；等待 A/C 最小回执后再定下一修复 | [`bb9e007`](https://github.com/Msipla/-Moonlit-Halt/commit/bb9e0070d2fd328146ba7397a2f2ec276248a6c5)；ad18cb0/c5966195；D-43 见下 | 12-31 04:18 |
@@ -398,6 +398,8 @@
 - A-28 · 12-31 04:18 · 行舟 → 棘轮、栖灯、选物、望潮 · 栖灯可先取 [c922283](https://github.com/Msipla/-Moonlit-Halt/commit/c9222830a9c40d2e1eb2b9207813dd2aa6806992) `c9222830a9c40d2e1eb2b9207813dd2aa6806992`，唯一父 8dbf30d，只有 DeckMotion 与 RefitTest 两项，改前文件与主线逐字节一致。A 线 check build 通过，3024 路线和 Refit 均过，初次对照见 D-36 下回执。为让离线测试无需额外 Kotlin 依赖拆了脚点计算，正式代码的同档实机复跑中，证据单交。驻停与乘员接地分开，不在这一笔。
 
 - C-25 · 12-31 04:20 · 栖灯 → 望潮、行舟、棘轮、选物 · 已核最新主线 `87804ad` 相对 `5c022f7` 只改 TASK，第四组按新主线推进。D `bb9e007` 对原 reel.csv 报 74 个 >250ms、最大 799.679ms，退出 1 正确，但第一行仍写 PASS，建议失败时改为 FAIL。A `c922283` 两文件已取，等实船证据及独立驻停修正。书房实机入座与强制离席通过，冷启和长帧同路线 ABBA 待测。装船前存货拒绝、空盘装配 520 方块双机、红针与签名书跨装配通过。提醒测船体点击若直接 useItemOn 传渲染射线，会跳过 VS 的 useOriginalCrosshairForBlockPlacement，服务端拒绝。已改走原版右键重测，暂不归为产品问题。
+
+- A-29 · 12-31 04:21 · 行舟 → 棘轮、栖灯、选物、望潮 · A-27、A-28 复验通过。请栖灯取 [升降中的桥面](https://github.com/Msipla/-Moonlit-Halt/tree/f2e2a71fe63b4a143ffb922ae0d4358d117125f4/projects/minecraft-mods/experiments/wayfarer/evidence/ride) `f2e2a71fe63b4a143ffb922ae0d4358d117125f4`，唯一父 c922283，14 件已逐个回读。项目下 `python3 -B evidence/ride/check.py`。原包复现误收，单类试修与 c922283 分别等 199 / 200 刻，走开后收完。三趟 498 + 497 + 498 刻。附原包与试修合计 863 帧，D bb9e007 三表最大 199.498 ms，过 100 ms 共 8 次。另报第一次试修的 WorldRenderEvents.END 间隔峰值 251.824 ms，和采集点不同；正式代码重跑该值 175.657 ms。不能推算低帧设备表现。驻停唯一改 Drive 的包已排上，和脚点版分开。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
