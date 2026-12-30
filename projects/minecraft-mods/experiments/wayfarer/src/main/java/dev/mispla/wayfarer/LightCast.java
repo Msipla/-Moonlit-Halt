@@ -160,7 +160,8 @@ final class LightCast {
         return Math.min(1,aperture*(.31f+.69f*Mth.sqrt(dot))*1.35f/(1+.34f*d2))*through(a,b,c);
     }
     /** Each face stores just one grid of scalar irradiance, shared corners included. */
-    record Face(Direction normal,float a,float b,float c,float du,float dv,int n,float[] values,boolean furniture){
+    private int receiver;
+    record Face(int receiver,Direction normal,float a,float b,float c,float du,float dv,int n,float[] values,boolean furniture){
         float px(int i){return normal.getAxis()==Direction.Axis.X?a:a+du*i;}
         float py(int i,int j){return switch(normal.getAxis()){case X->b+du*i;case Z->b+dv*j;default->b;};}
         float pz(int j){return normal.getAxis()==Direction.Axis.Z?c:c+dv*j;}
@@ -172,7 +173,7 @@ final class LightCast {
         float d2=(a-x)*(a-x)+(b-y)*(b-y)+(c-z)*(c-z);
         if(d2>27)return;
         int n=moving?MAX_GRID:lines&&d2<10?9:d2<2?7:d2<7?4:3;
-        var f=new Face(side,a,b,c,width/n,height/n,n,new float[(n+1)*(n+1)],moving);
+        var f=new Face(receiver,side,a,b,c,width/n,height/n,n,new float[(n+1)*(n+1)],moving);
         boolean any=false;
         for(int j=0;j<=n;j++)for(int i=0;i<=n;i++){
             // Move the sample (never the vertices) away from a shared cell seam.
@@ -208,7 +209,7 @@ final class LightCast {
             float band=s<0?0:.947f;
             float offset=vertical?band:0,height=vertical?.894f:.053f,width=vertical?.053f:1;
             float du=east?height:width,dv=east?width:height;
-            var f=new Face(side,a+(east?0:offset),j+(vertical?.053f:band),c+(east?offset:0),
+            var f=new Face(receiver,side,a+(east?0:offset),j+(vertical?.053f:band),c+(east?offset:0),
                 du/3,dv/3,3,new float[16],false);
             boolean lit=false;
             for(int q=0;q<16;q++){
@@ -231,6 +232,7 @@ final class LightCast {
             int slot=index(i,j,k);
             var s=grid[slot];
             if(s==null||s.isAir()||exclude!=null&&!exclude[slot].isAir())continue;
+            receiver=slot;
             switch(media[slot]){
                 case GLAZING -> rim(i,j,k);
                 case WOOD,LOW,HIGH -> {

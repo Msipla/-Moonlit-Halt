@@ -157,7 +157,7 @@ final class Lamplight {
             return false;
         }
         void draw(VertexConsumer out,float intensity,double time){
-            project(out,model,cast,intensity,ex,ez);
+            project(out,model,cast,intensity,ex,ez,carriage?null:pos,time);
             if(!carriage)return;
             // The light inside rides on the carriage. On the fixed deck,
             // interpolate fields on the two sides of the current rail cell.
@@ -165,10 +165,10 @@ final class Lamplight {
             float distance=Mth.clamp(slide.position(time),0,slide.plan.travel());
             int first=Mth.floor(distance);
             float fraction=distance-first;
-            landing(out,intensity*(1-fraction),first,-fraction);
-            if(fraction>0)landing(out,intensity*fraction,first+1,1-fraction);
+            landing(out,intensity*(1-fraction),first,-fraction,time);
+            if(fraction>0)landing(out,intensity*fraction,first+1,1-fraction,time);
         }
-        private void landing(VertexConsumer out,float strength,int stop,float offset){
+        private void landing(VertexConsumer out,float strength,int stop,float offset,double time){
             if(strength<.005f)return;
             var axis=drive.slide.plan.face();
             if(stops[stop]==null||drive.getLevel().getGameTime()>=refresh[stop]){
@@ -189,7 +189,7 @@ final class Lamplight {
                 stops[stop].bake(grid);
             }
             float x=offset*axis.getStepX(),z=offset*axis.getStepZ();
-            project(out,new Matrix4f(model).translate(x,0,z),stops[stop],strength,ex-x,ez-z);
+            project(out,new Matrix4f(model).translate(x,0,z),stops[stop],strength,ex-x,ez-z,pos.relative(axis,stop),time);
         }
         // Virtual image of the bulb below a polished top. A broad lobe
         // follows the eye, bounded by the same occluded diffuse samples.
@@ -208,22 +208,48 @@ final class Lamplight {
             }
             return reflection;
         }
-        private void project(VertexConsumer out,Matrix4f model,LightCast cast,float strength,float ex,float ez){
+        private void project(VertexConsumer out,Matrix4f model,LightCast cast,float strength,float ex,float ez,BlockPos source,double time){
             if(strength<.004f)return;
+            var t=drive==null||source==null?null:drive.terrace;
+            var bay=t==null?null:t.bay;
+            var origin=bay==null?null:source.subtract(drive.getBlockPos());
+            float phase=bay==null?0:t.progress(time);
+            Matrix4f[] turns=null;
             frustum.set(clip.set(RenderSystem.getProjectionMatrix()).mul(RenderSystem.getModelViewMatrix()).mul(model));
             for(var f:cast.faces){
                 var dir=f.normal();
-                if((ex-f.a())*dir.getStepX()+(ey-f.b())*dir.getStepY()+(ez-f.c())*dir.getStepZ()<=0)continue;
+                var frame=model;
+                float gain=strength;
+                if(bay!=null){
+                    int q=f.receiver();
+                    int leaf=bay.leaf(origin.getX()+q%SIDE-R,origin.getY()+q/(SIDE*SIDE)-R,origin.getZ()+q/SIDE%SIDE-R);
+                    if(leaf>=0&&phase!=(leaf>=2?1:0)){
+                        boolean upper=(leaf&1)!=0;
+                        float angle=Terrace.angle(phase,upper)-Terrace.angle(leaf>=2?1:0,upper);
+                        // Old incident light vanishes edge-on. Never project an
+                        // obsolete receiver across the opening, even on a cache hit.
+                        if(Math.abs(angle)>=89.99f)continue;
+                        if(angle!=0){
+                            if(turns==null)turns=new Matrix4f[4];
+                            if(turns[leaf]==null)turns[leaf]=TerraceRenderer.receiver(model,bay,origin,upper,angle);
+                            frame=turns[leaf];
+                            gain*=Mth.cos(angle*Mth.DEG_TO_RAD);
+                        }
+                    }
+                }
                 int n=f.n(),stride=n+1;
-                if(!frustum.testAab(f.a(),f.b(),f.c(),f.px(n),f.py(n,n),f.pz(n)))continue;
+                if(frame==model){
+                    if((ex-f.a())*dir.getStepX()+(ey-f.b())*dir.getStepY()+(ez-f.c())*dir.getStepZ()<=0)continue;
+                    if(!frustum.testAab(f.a(),f.b(),f.c(),f.px(n),f.py(n,n),f.pz(n)))continue;
+                }
                 float[] a=polish(f,cast,ex,ez);
                 for(int j=0;j<n;j++)for(int i=0;i<n;i++){
                     int q=i+stride*j;
-                    if((a[q]+a[q+1]+a[q+stride]+a[q+stride+1])*strength<.014f)continue;
-                    vertex(out,model,f,i,j,a[q]*strength);
-                    vertex(out,model,f,i+1,j,a[q+1]*strength);
-                    vertex(out,model,f,i+1,j+1,a[q+stride+1]*strength);
-                    vertex(out,model,f,i,j+1,a[q+stride]*strength);
+                    if((a[q]+a[q+1]+a[q+stride]+a[q+stride+1])*gain<.014f)continue;
+                    vertex(out,frame,f,i,j,a[q]*gain);
+                    vertex(out,frame,f,i+1,j,a[q+1]*gain);
+                    vertex(out,frame,f,i+1,j+1,a[q+stride+1]*gain);
+                    vertex(out,frame,f,i,j+1,a[q+stride]*gain);
                 }
             }
         }

@@ -2,6 +2,8 @@ package dev.mispla.wayfarer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;
 import net.minecraft.core.BlockPos;
@@ -76,6 +78,18 @@ final class TerraceRenderer implements BlockAndTintGetter {
         if(!w.hasChunkAt(pos))return Loft.EMPTY;
         var s=w.getBlockState(pos);
         return Terrace.material(s)==0?Loft.EMPTY:s;
+    }
+    // Same pivot as turn(), expressed in the light source's frame.
+    static Matrix4f receiver(Matrix4f model,Terrace.Bay bay,BlockPos source,boolean upper,float angle){
+        var right=bay.face().getClockWise();
+        var hinge=bay.root().subtract(source);
+        float x=hinge.getX()+.5f+.5f*bay.face().getStepX();
+        float y=hinge.getY()+(upper?5:1);
+        float z=hinge.getZ()+.5f+.5f*bay.face().getStepZ();
+        // Use a half-angle rotation like the leaf itself. Deriving cos from
+        // a float sin near 90 degrees loses the last fraction of the stroke.
+        var turn=new Quaternionf().rotationAxis((float)Math.toRadians(angle),right.getStepX(),0,right.getStepZ());
+        return new Matrix4f(model).translate(x,y,z).rotate(turn).translate(-x,-y,-z);
     }
     static void turn(PoseStack p,int row,float f){
         boolean top=row>=2;

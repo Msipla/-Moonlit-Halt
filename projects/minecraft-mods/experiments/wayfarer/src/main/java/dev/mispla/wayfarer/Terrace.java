@@ -31,6 +31,15 @@ final class Terrace {
             int across=v.getZ()*face.getStepX()-v.getX()*face.getStepZ();
             return Math.abs(across)<=2&&along>0&&along<=3&&v.getY()>=0&&v.getY()<=5;
         }
+        // A cached pool of reflected light may outlive a lock by several
+        // frames. Identify the original receiver from either physical stop.
+        int leaf(int x,int y,int z){
+            x-=root.getX();y-=root.getY();z-=root.getZ();
+            int depth=x*face.getStepX()+z*face.getStepZ();
+            if(depth<1||depth>2||Math.abs(z*face.getStepX()-x*face.getStepZ())>2)return -1;
+            if(y==0||y==5)return y==0?2:3;
+            return depth==1&&y>0&&y<5?(y<3?0:1):-1;
+        }
         boolean isolated(SlidePlan slide,Room room){
             if(slide!=null)for(var c:slide.sweep())if(covers(c)||covers(c.below()))return false;
             if(room.valid())for(int x=-2;x<=2;x++)for(int z=1;z<=3;z++){

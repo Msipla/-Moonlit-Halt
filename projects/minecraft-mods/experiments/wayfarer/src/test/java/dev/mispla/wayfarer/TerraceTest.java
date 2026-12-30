@@ -18,6 +18,23 @@ final class TerraceTest {
             for(int i=0;i<Terrace.COUNT;i++)for(boolean open:new boolean[]{false,true}){
                 var q=b.at(i,open);
                 require(cells.add(q)&&b.covers(q),"duplicate or outside swept cells");
+                int leaf=b.leaf(q.getX(),q.getY(),q.getZ());
+                boolean upper=i>=10;
+                require(leaf==(open?2:0)+(upper?1:0),"receiver at either stop");
+                var lamp=new BlockPos(-2,4,-1);
+                for(float phase:new float[]{0,.23f,.57f,1}){
+                    float angle=Terrace.angle(phase,upper)-Terrace.angle(open?1:0,upper);
+                    var frame=TerraceRenderer.receiver(new org.joml.Matrix4f(),b,lamp,upper,angle);
+                    var lit=frame.transformPosition(new Vector3f(q.getX()+.5f-lamp.getX(),q.getY()+.5f-lamp.getY(),q.getZ()+.5f-lamp.getZ()));
+                    var leafPose=new PoseStack();
+                    ParlorRenderer.orient(b.root(),side,leafPose);
+                    leafPose.translate(0,1,-.5);
+                    TerraceRenderer.turn(leafPose,i/5,phase);
+                    var actual=leafPose.last().pose().transformPosition(new Vector3f(i%5-2,i/5+.5f,-.5f));
+                    lit.add(lamp.getX(),lamp.getY(),lamp.getZ());
+                    require(lit.distance(actual)<.00001f,
+                        "light receiver "+side+" "+i+" "+open+" "+phase+" d="+lit.distance(actual));
+                }
                 var p=new PoseStack();
                 ParlorRenderer.orient(b.root(),side,p);
                 p.translate(0,1,-.5);
