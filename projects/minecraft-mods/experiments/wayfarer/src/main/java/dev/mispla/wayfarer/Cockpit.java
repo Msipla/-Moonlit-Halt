@@ -174,7 +174,7 @@ public final class Cockpit implements ClientModInitializer {
                     if(client.screen instanceof Panel panel)panel.inspect=true;
                     return;
                 }
-                if(client.screen instanceof Panel || client.screen instanceof Chart){notice=msg;noticeTicks=45;}
+                if(client.screen instanceof Panel || client.screen instanceof Chart||client.screen instanceof RoomPanel){notice=msg;noticeTicks=45;}
                 else if(client.player!=null)client.player.displayClientMessage(Component.literal(msg),true);
             });
         });
@@ -358,6 +358,9 @@ public final class Cockpit implements ClientModInitializer {
         }
         private void railAction(){
             if(!pilot||station==null||!station.equals(keel)||ticks<=0)return;
+            if(roomsMenu()&&!hasShiftDown()){
+                minecraft.setScreen(new RoomPanel(this,station));return;
+            }
             if(terraceReady&&!(patio==7&&hasShiftDown())){releaseUntil=0;send(14);return;}
             if(patio==7){
                 long now=net.minecraft.Util.getMillis();
@@ -365,6 +368,10 @@ public final class Cockpit implements ClientModInitializer {
                 if(releaseUntil-now>3500)return;
                 releaseUntil=0;send(15);
             }else if(railReady&&!deckOut()&&!running&&mode!=3)send(14);
+        }
+        private boolean roomsMenu(){
+            var d=ShiftDisplay.currentDrive();
+            return d!=null&&d.slide.rooms.multiple();
         }
         private int shownAction=-1;
         private boolean railReturning(){
@@ -506,7 +513,9 @@ public final class Cockpit implements ClientModInitializer {
             leave.setX(x+(railSlot?260:242));leave.setWidth(railSlot?38:56);
             if(patio!=7)releaseUntil=0;
             boolean confirm=releaseUntil>net.minecraft.Util.getMillis();
-            String caption=terraceReady&&!(patio==7&&hasShiftDown())?"展开露台":confirm?"确认原地固定":patio==7?"原地固定…":"展开滑舱";
+            var drive=ShiftDisplay.currentDrive();
+            String extend=drive!=null&&drive.slide.plan!=null&&drive.slide.plan.vertical()?drive.slide.plan.title():"展开滑舱";
+            String caption=roomsMenu()&&!hasShiftDown()?"停驻布局":terraceReady&&!(patio==7&&hasShiftDown())?"展开露台":confirm?"确认原地固定":patio==7?"原地固定…":extend;
             if(!rail.getMessage().getString().equals(caption))rail.setMessage(Component.literal(caption));
             rail.accent=confirm?ALERT:FOAM;
             boolean pair=bridge!=0 && patio!=0;

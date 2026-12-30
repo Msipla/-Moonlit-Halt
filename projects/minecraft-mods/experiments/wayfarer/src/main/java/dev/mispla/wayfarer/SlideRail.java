@@ -27,9 +27,9 @@ final class SlideRail extends Block {
         if(hand!=InteractionHand.MAIN_HAND||!p.getMainHandItem().isEmpty())return InteractionResult.PASS;
         if(p instanceof ServerPlayer sp){
             var d=Drive.aboard(sp);
-            if(d!=null&&d.ownedBy(sp)&&d.slide.plan!=null&&d.slide.plan.contains(pos.above().subtract(d.getBlockPos()))
-                &&pos.getY()+1==d.getBlockPos().getY()+d.slide.plan.low().getY())
-                d.slide.toggle(d,sp);
+            var plan=d==null?null:d.slide.rooms.at(pos.subtract(d.getBlockPos()));
+            if(plan!=null&&d.ownedBy(sp))
+                d.slide.rooms.order(d,sp,plan,Cabins.TOGGLE);
             else sp.displayClientMessage(Component.literal("请在「基地整备」中选「滑轨」，框出滑轨座上方的房间"),true);
         }
         return InteractionResult.sidedSuccess(w.isClientSide);

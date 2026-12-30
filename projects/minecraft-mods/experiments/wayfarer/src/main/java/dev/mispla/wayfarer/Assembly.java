@@ -211,7 +211,8 @@ final class Assembly {
             require(order.plan.equals(live),"主体已变化，请重读蓝图");
             var survey=plan.survey(relative(live),false);
             require(survey.error()==null,survey.error());
-            d.slide.plan=plan;d.syncHull();
+            require(!plan.crosses(d.room)&&!plan.crosses(live.room()),"行程穿过密封舱，请调整舱界");
+            d.slide.rooms.fit(plan,survey.rail());d.syncHull();
             if(deploy)d.slide.toggle(d,p);
             else d.say(p,"滑轨已定程 · 空手操作滑轨座或从蓝图展开");
         }catch(IllegalArgumentException ex){note(p,ex.getMessage());}

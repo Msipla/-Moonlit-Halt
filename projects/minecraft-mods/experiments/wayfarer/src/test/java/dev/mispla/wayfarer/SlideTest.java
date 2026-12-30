@@ -12,6 +12,7 @@ final class SlideTest {
     }
     static void check(){
         sky();
+        rooms();
         for(int id=1;id<=32;id++)require(SlidePlan.code(SlidePlan.material(id))==id,"shoe material "+id);
         require(SlidePlan.code(BARREL.defaultBlockState())<0,"container");
         for(var step:List.of(SPRUCE_SLAB,SPRUCE_STAIRS)){
@@ -160,5 +161,26 @@ final class SlideTest {
             model.remove(new BlockPos(0,3,0));
             require(plan.survey(model,false,IRON_BLOCK).error()!=null,"no unsupported roof");
         }
+    }
+
+    private static void rooms(){
+        var controller=new Slide();
+        var group=controller.rooms;
+        var lift=new SlidePlan(new BlockPos(20,1,0),new BlockPos(23,4,6),Direction.UP,4,true);
+        var study=new SlidePlan(new BlockPos(-10,2,12),new BlockPos(-4,5,17),Direction.WEST,3);
+        group.fit(lift,lift.low().below());
+        group.fit(study,study.low().below());
+        require(group.multiple()&&group.at(lift.low().below()).equals(lift),"independent controls");
+        controller.open=true;
+        var tag=new CompoundTag();
+        controller.write(tag);
+        var copy=new Slide();
+        copy.read(tag,false);
+        require(copy.rooms.open(study)&&!copy.rooms.open(lift)&&copy.out(),"multiple room save");
+        copy.rooms.remove(study);
+        require(!copy.out()&&!copy.rooms.multiple()&&copy.plan.equals(lift),"remove preserves neighbours");
+        var retuned=new SlidePlan(lift.low(),lift.high(),Direction.UP,2,false);
+        copy.rooms.fit(retuned,lift.low().below());
+        require(copy.plan.equals(retuned)&&!copy.rooms.known(lift),"retune existing bearing");
     }
 }

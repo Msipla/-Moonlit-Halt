@@ -135,7 +135,8 @@ final class Terrace {
         var mount=k.offset(bay.root);
         var s=w.getBlockState(mount);
         if(!open&&(!s.is(Wayfarer.SILL)||s.getValue(DeckMount.FACING)!=bay.face))return "翻舷座已变化，请整备";
-        if(!bay.isolated(d.slide.plan,d.room))return "舷墙与滑轨或密封舱相交";
+        if(!bay.isolated(null,d.room))return "舷墙与密封舱相交";
+        for(var plan:d.slide.rooms.plans())if(!bay.isolated(plan,Room.OPEN))return "舷墙与"+plan.title()+"相交";
         for(int i=0;i<COUNT;i++){
             var pos=k.offset(bay.at(i,open));
             if(!w.hasChunkAt(pos))return "舷墙尚未加载";

@@ -46,7 +46,7 @@ public final class Wayfarer implements ModInitializer {
     static BlockEntityType<Furniture.Pivot> PIVOT_TYPE;
     static final Block RISER=new SlideRail.Riser(), RAIL=new SlideRail(), SHOE=new SlideRail.Shoe();
     static final ResourceLocation ROAD=id("road");
-    static final ResourceLocation SLIDE=id("slide"), LAUNCH=id("launch");
+    static final ResourceLocation SLIDE=id("slide"), CABINS=id("cabins"), LAUNCH=id("launch");
     static final ResourceLocation BUILD=id("loft_build");
     static final ResourceLocation NAV=id("nav"), REFIT=id("refit");
     static final ResourceLocation CONTROL = id("control"), STATUS = id("status");
@@ -151,6 +151,18 @@ public final class Wayfarer implements ModInitializer {
             server.execute(()->{
                 var d=Drive.aboard(player);
                 if(d!=null&&keel.equals(d.getBlockPos()))d.cut(player,id,cell);
+            });
+        });
+        ServerPlayNetworking.registerGlobalReceiver(CABINS,(server,player,handler,buf,sender)->{
+            if(buf.readableBytes()!=9+SlidePlan.BYTES)return;
+            var keel=buf.readBlockPos();
+            int action=buf.readUnsignedByte();
+            byte[] bytes=new byte[SlidePlan.BYTES];buf.readBytes(bytes);
+            var plan=SlidePlan.decode(bytes);
+            if(plan==null||action>Cabins.FORGET)return;
+            server.execute(()->{
+                var d=Drive.aboard(player);
+                if(d!=null&&keel.equals(d.getBlockPos()))d.slide.rooms.order(d,player,plan,action);
             });
         });
         ServerPlayNetworking.registerGlobalReceiver(SLIDE,(server,player,handler,buf,sender)->{

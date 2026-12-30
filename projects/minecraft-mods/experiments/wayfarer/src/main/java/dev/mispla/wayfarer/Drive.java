@@ -550,7 +550,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         }
         if(a==15){
             if(slide.open&&!slide.moving()&&docked()&&ship.isStatic()&&p.isAlive()&&p.mayBuild()&&aboard(p)==this){
-                slide.open=false;slide.plan=null;syncHull();
+                slide.rooms.stop();slide.rooms.remove(slide.plan);syncHull();
                 say(p,"已解除滑轨定程，舱体留在原处 · 请重新整备");
             }
             return;
@@ -756,6 +756,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             terrace.tick(this,w,ship,pilot);
             patio.tick(this,w,ship,pilot);
             wings.tick(this,w,ship,pilot);
+            slide.rooms.advance(this,pilot);
             slide.tick(this,w,ship,pilot);
             return;
         }
