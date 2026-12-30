@@ -17,6 +17,10 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.chunk.ChunkStatus;
+import org.joml.Vector3d;
+import org.valkyrienskies.mod.common.VSGameUtilsKt;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.*;
 import static dev.mispla.wayfarer.Interior.LIGHT;
@@ -26,6 +30,7 @@ import static dev.mispla.wayfarer.Furniture.FOLDED;
  * left to right. No index of buildings, hidden wires or stored coordinates. */
 final class Valance extends HorizontalDirectionalBlock {
     private static final BooleanProperty SWITCH=BooleanProperty.create("latched");
+    private static final BooleanProperty REVERSE=BooleanProperty.create("reverse");
     private static final IntegerProperty STAGE=IntegerProperty.create("stage",0,3);
     private static final int REST=0, OPEN=1, RUN=2, STOP=3;
     private static final VoxelShape[] SHAPES={box(0,10,0,16,16,6),box(10,10,0,16,16,16),
@@ -35,9 +40,10 @@ final class Valance extends HorizontalDirectionalBlock {
         super(Properties.of().strength(1.8f).sound(SoundType.WOOD).noOcclusion()
             .pushReaction(PushReaction.BLOCK).lightLevel(s->switch(s.getValue(STAGE)){
                 case OPEN->10;case STOP->6;case RUN->4;default->0;}));
-        registerDefaultState(defaultBlockState().setValue(FACING,Direction.SOUTH).setValue(SWITCH,false).setValue(STAGE,REST));
+        registerDefaultState(defaultBlockState().setValue(FACING,Direction.SOUTH).setValue(SWITCH,false)
+            .setValue(REVERSE,false).setValue(STAGE,REST));
     }
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FACING,SWITCH,STAGE);}
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FACING,SWITCH,REVERSE,STAGE);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext c){
         var side=c.getClickedFace();
         var support=c.getLevel().getBlockState(c.getClickedPos().relative(side.getOpposite()));
@@ -53,6 +59,8 @@ final class Valance extends HorizontalDirectionalBlock {
     @Override public void appendHoverText(ItemStack stack,BlockGetter w,List<Component> lines,TooltipFlag flags){
         lines.add(Component.translatable("tooltip.wayfarer.valance").withStyle(ChatFormatting.AQUA));
         lines.add(Component.translatable("tooltip.wayfarer.valance.meal").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("tooltip.wayfarer.valance.clock").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("tooltip.wayfarer.valance.reverse").withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable("tooltip.wayfarer.valance.flow").withStyle(ChatFormatting.GOLD));
     }
     @Override public boolean hasAnalogOutputSignal(BlockState s){return true;}
@@ -62,10 +70,37 @@ final class Valance extends HorizontalDirectionalBlock {
     private boolean follows(BlockState s,BlockState prev){
         return prev.is(this)&&prev.getValue(FACING)==s.getValue(FACING);
     }
-    private static boolean automatic(Level w,BlockPos p,BlockState s){
-        var lower=w.getBlockState(p.below());
-        return (lower.is(Wayfarer.COUNTER)&&lower.getValue(FACING)==s.getValue(FACING)
-            &&lower.getValue(BlockStateProperties.LIT))||w.hasNeighborSignal(p);
+    private static boolean above(BlockState s,BlockState lower,Block block){
+        return lower.is(block)&&lower.getValue(FACING)==s.getValue(FACING);
+    }
+    private static boolean automatic(Level w,BlockPos p,BlockState s,BlockState lower){
+        return w.hasNeighborSignal(p)
+            ||(above(s,lower,Wayfarer.COUNTER)&&lower.getValue(BlockStateProperties.LIT))
+            ||(above(s,lower,Blocks.LECTERN)&&lower.getValue(LecternBlock.HAS_BOOK))
+            ||(above(s,lower,Furnishing.CLOCK.block())&&eveningOrRain(w,p));
+    }
+    // The clock reads the local weather even under a roof. Never sample the
+    // ship storage biome, or request a terrain chunk for a clock.
+    private static boolean eveningOrRain(Level w,BlockPos p){
+        if(!w.dimensionType().natural()||!w.dimensionType().hasSkyLight())return false;
+        if(Math.floorMod(w.getDayTime(),24000L)>=12000L)return true;
+        if(!w.getLevelData().isRaining())return false;
+        if(VSGameUtilsKt.isBlockInShipyard(w,p)){
+            var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,p);
+            if(ship==null)return false;
+            var at=ship.getShipToWorld().transformPosition(new Vector3d(p.getX()+.5,p.getY()+.5,p.getZ()+.5));
+            p=BlockPos.containing(at.x,at.y,at.z);
+        }
+        var chunk=w.getChunk(p.getX()>>4,p.getZ()>>4,ChunkStatus.FULL,false);
+        if(chunk==null)return false;
+        var biome=chunk.getNoiseBiome(QuartPos.fromBlock(p.getX()),QuartPos.fromBlock(p.getY()),QuartPos.fromBlock(p.getZ()));
+        return biome.value().getPrecipitationAt(p)!=Biome.Precipitation.NONE;
+    }
+    private static boolean lamp(BlockState s){
+        return s.is(Wayfarer.LAMP)||s.is(Furnishing.SCONCE.block())||s.is(Furnishing.PENDANT.block());
+    }
+    private static boolean hinge(BlockState s){
+        return s.is(Furnishing.BLIND.block())||s.is(Furnishing.TABLE.block());
     }
     @Override public void onPlace(BlockState s,Level w,BlockPos p,BlockState old,boolean moved){
         if(!w.isClientSide&&!old.is(this))w.scheduleTick(p,this,2);
@@ -78,11 +113,24 @@ final class Valance extends HorizontalDirectionalBlock {
         if(player instanceof ServerPlayer sp){
             if(!sp.mayBuild()||!w.mayInteract(sp,p)||!w.mayInteract(sp,p.below())||!Interior.inReach(sp,p))
                 return InteractionResult.FAIL;
+            var lower=w.getBlockState(p.below());
             var left=previous(s,p);
-            if(!w.hasChunkAt(left)||follows(s,w.getBlockState(left)))
+            if(player.isShiftKeyDown()&&(hinge(lower)||lamp(lower))
+                    &&(!lower.hasProperty(FACING)||lower.getValue(FACING)==s.getValue(FACING))){
+                var next=s.cycle(REVERSE);
+                w.setBlock(p,next,Block.UPDATE_ALL);
+                w.scheduleTick(p,this,1);
+                sp.displayClientMessage(Component.translatable("message.wayfarer.valance."+
+                    (next.getValue(REVERSE)?"reverse":"normal")),true);
+                w.playSound(null,p,Wayfarer.PAWL,SoundSource.BLOCKS,.23f,next.getValue(REVERSE)?.9f:1.2f);
+            }else if(!w.hasChunkAt(left)||follows(s,w.getBlockState(left)))
                 sp.displayClientMessage(Component.translatable("message.wayfarer.valance."+
                     (s.getValue(STAGE)==STOP?"blocked":"left")),true);
-            else if(automatic(w,p,s))
+            else if(above(s,lower,Furnishing.CLOCK.block()))
+                sp.displayClientMessage(Component.translatable("message.wayfarer.valance.clock"),true);
+            else if(above(s,lower,Blocks.LECTERN))
+                sp.displayClientMessage(Component.translatable("message.wayfarer.valance.book"),true);
+            else if(automatic(w,p,s,lower))
                 sp.displayClientMessage(Component.translatable("message.wayfarer.valance.power"),true);
             else{
                 w.setBlock(p,s.cycle(SWITCH),Block.UPDATE_ALL);
@@ -101,20 +149,24 @@ final class Valance extends HorizontalDirectionalBlock {
         var prev=w.getBlockState(left);
         boolean follower=follows(s,prev);
         if(follower&&prev.getValue(STAGE)>=RUN)return;
-        boolean open=follower?prev.getValue(STAGE)==OPEN:s.getValue(SWITCH)||automatic(w,p,s);
-        int next=operate(w,p.below(),s.getValue(FACING),open);
+        var lower=w.getBlockState(p.below());
+        boolean timed=!follower&&above(s,lower,Furnishing.CLOCK.block());
+        boolean manual=!timed&&!above(s,lower,Blocks.LECTERN)&&s.getValue(SWITCH);
+        boolean active=follower?prev.getValue(STAGE)==OPEN:manual||automatic(w,p,s,lower);
+        int next=operate(w,p.below(),lower,s.getValue(FACING),active,s.getValue(REVERSE));
         if(next!=s.getValue(STAGE)){
             w.setBlock(p,s.setValue(STAGE,next),Block.UPDATE_ALL);
             if(next==STOP)w.playSound(null,p,SoundEvents.CHAIN_HIT,SoundSource.BLOCKS,.26f,.66f);
         }
         if(next==RUN||next==STOP)w.scheduleTick(p,this,next==STOP?8:2);
+        else if(timed)w.scheduleTick(p,this,10);
     }
 
-    private static int operate(ServerLevel w,BlockPos pos,Direction facing,boolean open){
-        var s=w.getBlockState(pos);
-        int done=open?OPEN:REST;
+    private static int operate(ServerLevel w,BlockPos pos,BlockState s,Direction facing,boolean active,boolean reverse){
+        int done=active?OPEN:REST;
+        boolean open=active!=reverse;
         if(s.hasProperty(FACING)&&s.getValue(FACING)!=facing)return done;
-        if(s.is(Furnishing.BLIND.block())||s.is(Furnishing.TABLE.block())){
+        if(hinge(s)){
             if(!Furniture.ready(w,pos))return RUN;
             boolean fold=s.is(Furnishing.BLIND.block())==open;
             if(s.getValue(FOLDED)==fold)return done;
@@ -123,7 +175,7 @@ final class Valance extends HorizontalDirectionalBlock {
             w.playSound(null,pos,Wayfarer.JOIN,SoundSource.BLOCKS,.12f,fold?1.26f:.96f);
             return RUN;
         }
-        if(s.is(Wayfarer.LAMP)||s.is(Furnishing.SCONCE.block())||s.is(Furnishing.PENDANT.block())){
+        if(lamp(s)){
             int light=open?2:0;
             if(s.getValue(LIGHT)!=light&&!w.setBlock(pos,s.setValue(LIGHT,light),Block.UPDATE_ALL))return STOP;
         }
