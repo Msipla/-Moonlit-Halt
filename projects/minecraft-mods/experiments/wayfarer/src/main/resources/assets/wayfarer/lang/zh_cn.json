@@ -1,4 +1,10 @@
 {
+  "block.wayfarer.serving_counter": "回澜递物台",
+  "tooltip.wayfarer.serving_counter": "右击放一件，灯亮后空手取走。装船前取空并等盘归位。",
+  "tooltip.wayfarer.serving_counter.feed": "背面或上方进货，盘到位时比较器亮起，底部可接漏斗。",
+  "message.wayfarer.counter.empty": "手持一件物品右击，也可以接入漏斗",
+  "message.wayfarer.counter.take": "空手取走  ·  %s",
+  "message.wayfarer.counter.wait": "托盘正在移动，请稍候",
   "block.wayfarer.promenade_rail": "舷边扶栏",
   "block.wayfarer.landing_sill": "翻舷座",
   "tooltip.wayfarer.landing_sill.place": "面朝舷外嵌入地板，外一格立五宽四高的木墙或玻璃窗。",

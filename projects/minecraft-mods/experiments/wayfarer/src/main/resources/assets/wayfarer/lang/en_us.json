@@ -1,4 +1,10 @@
 {
+  "block.wayfarer.serving_counter": "Tideway Serving Counter",
+  "tooltip.wayfarer.serving_counter": "Use to set down one item. Take it empty-handed when lit. Empty and retract before assembly.",
+  "tooltip.wayfarer.serving_counter.feed": "Feed from behind or above. When lit, read with a comparator or collect from below.",
+  "message.wayfarer.counter.empty": "Use with an item or connect a hopper",
+  "message.wayfarer.counter.take": "Take with an empty hand  ·  %s",
+  "message.wayfarer.counter.wait": "Wait for the plate to stop",
   "block.wayfarer.promenade_rail": "Promenade Rail",
   "block.wayfarer.landing_sill": "Folding bulwark hinge",
   "tooltip.wayfarer.landing_sill.place": "Face out. Inset in floor. Build a 5×4 wall of planks or glass one cell out.",
