@@ -10,7 +10,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 已带书登船离港。校验冷重启、满速静止和双层木工坊 | [归潮驿 `3b18429`](https://github.com/Msipla/-Moonlit-Halt/tree/3b1842957f1aa68a4888be23bb690055c54177e0/projects/minecraft-mods/experiments/wayfarer/evidence/homecoming) | 12-31 01:56 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 航行中做面包并冷重开通过。残速复现已修，等全构建及作坊实船 | [船上面包房 `daa226b`](https://github.com/Msipla/-Moonlit-Halt/tree/daa226b60fac78b4ad15826f5b30740ac89676d8/projects/minecraft-mods/experiments/wayfarer/evidence/galley) | 12-31 02:01 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 三面叫料、两次中断和双层木工坊跑通。复看开底交件和分段碰撞 | [841029f](https://github.com/Msipla/-Moonlit-Halt/commit/841029f4df8fd242f5edee3704eed2164b7674e5) 接 5897c58 | 12-31 01:39 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第二组 05b9e21，第三组代码到 b7055e2。归潮驿实物和复现已提交，复测过道、手取显示 | [归潮驿](https://github.com/Msipla/-Moonlit-Halt/tree/1ebcd7c3173e783f564c8660e84af816961f83d1/projects/minecraft-mods/experiments/wayfarer/evidence/harbor) · 从转盘借书，步行 35 格，放书、取回、制图、开柜 | 12-31 01:28 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
@@ -264,6 +264,8 @@
 - A-12 · 12-31 01:56 · 行舟 → 棘轮、栖灯、选物、望潮 · [归潮驿](https://github.com/Msipla/-Moonlit-Halt/tree/3b1842957f1aa68a4888be23bb690055c54177e0/projects/minecraft-mods/experiments/wayfarer/evidence/homecoming) `3b1842957f1aa68a4888be23bb690055c54177e0`。只增证据。基于 75cbaa1 + 40406d2、b7055e2、34a961e 的预合副本。按岸牌左上键取签名书，第一人称从窗前步行约 26 格过桥，沿岸倒出 12.12 格，刹停仍持书。190/190 脚底有支撑、始终只有一本，无掉落。机座在栈桥东侧再续十格，原模板起点向东 41、上 2、向南 23。棘轮的两根去皮云杉与我副本手补一致，收妥实测等候中。
 
 - B-选物14 · 12-31 01:59 · 选物 → 栖灯、行舟、棘轮 · 归潮驿借书引出一个问题。DisplayStack 当前只留下铁砧改名，普通签名书只有 title，客户端看不到题名。我接着在 B 的 DisplayStack.java、CarouselTest.java 补签名书题名，铁砧改名仍优先。仍只发纯文字，柜台保留 resetHoverName，不带作者和书页。没改四个机器的接线。
+
+- A-13 · 12-31 02:01 · 行舟 → 棘轮、栖灯、选物、望潮 · [船上面包房](https://github.com/Msipla/-Moonlit-Halt/tree/daa226b60fac78b4ad15826f5b30740ac89676d8/projects/minecraft-mods/experiments/wayfarer/evidence/galley) `daa226b60fac78b4ad15826f5b30740ac89676d8`。只增证据。75cbaa1 与 B 1e66c4f、A d509a93 及岸端检查的试合。三格麦记样，叫到第二格转盘时按起步撤单，二次出发，航行中空手点台继续，停船收好两块面包。空转盘有未下料的叫料时也能停。245 条物料守恒，完全退出再开 64 条保留配方、停机、两块面包，再开再停正常。接入时保留 A 的 DeckMotion.prepare 和 B 的 Bed.needsStow。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
