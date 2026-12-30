@@ -38,6 +38,10 @@ final class RigTest {
         var arm=new Mount(root,Kind.ARM,Direction.EAST);
         var belt=new Mount(root,Kind.BELT,Direction.EAST);
         var aft=new Mount(root.south(4).above(2),Kind.FAN,Direction.SOUTH);
+        var reinforced=new Mount(root.above(5),Kind.FAN,Direction.EAST,true);
+        var high=new RigPlan(List.of(reinforced));
+        high.write(tag);check(high.equals(read(tag)),"long boom save");
+        check(high.inspect(root.above(5).east(8)::equals,Mode.LAND,Mode.AIR)!=null,"long boom tip");
         var rig=new RigPlan(List.of(arm,aft));
         var low=new RigPlan(List.of(belt,aft));
         var path=root.above().east(2);
@@ -74,6 +78,10 @@ final class RigTest {
                 check(r.reach()-edge>.5,"hinged blade clears cabin");
                 if(r.fan()==0)check(edge<.46,"folded lantern fits one cell");
                 check(r.reach()+edge<4.5,"tip inside reserved span");
+                double far=Math.hypot(knee+(.85+3*r.spar())*Math.cos(tipTilt)+.08,.25);
+                check(r.reach()+r.boom()+far<8.5&&far<4.5,"long tip in envelope");
+                check(r.reach()+r.boom()-far>.5,"long tip clear");
+                check(r.height()+.2+.58*Math.sin(rootTilt)+(.85+3*r.spar())*Math.sin(tipTilt)<3.5,"tip height");
                 check(r.clutch()==0||r.fan()>.95,"blade before clutch");
             }
         }

@@ -43,7 +43,7 @@ public final class Wayfarer implements ModInitializer {
         FAN=new RigSocket.Crown();
     static final Block CABINET=new CabinStorage();
     static BlockEntityType<Furniture.Pivot> PIVOT_TYPE;
-    static final Block RAIL=new SlideRail(), SHOE=new SlideRail.Shoe();
+    static final Block RISER=new SlideRail.Riser(), RAIL=new SlideRail(), SHOE=new SlideRail.Shoe();
     static final ResourceLocation ROAD=id("road");
     static final ResourceLocation SLIDE=id("slide"), LAUNCH=id("launch");
     static final ResourceLocation BUILD=id("loft_build");
@@ -54,6 +54,7 @@ public final class Wayfarer implements ModInitializer {
     static final ResourceLocation WING_EDIT=id("wing_edit"), WING_SAVE=id("wing_save");
     static final Block SPINDLE=new WingPanel.Spindle(), WING=new WingPanel();
     static final Block GANGWAY=new DeckMount(), STEP=new Gangway.Tread();
+    static final Block GUARD=new PromenadeRail();
     static final Block SILL=new DeckMount();
     static final Block BALCONY=new DeckMount(), LEAF=new Balcony.Leaf();
     static final Block PARLOR=new ParlorDesk.Socket(), PANE=new Parlor.Panel();
@@ -105,6 +106,7 @@ public final class Wayfarer implements ModInitializer {
         part("parlor",PARLOR);
         part("spindle",SPINDLE);
         part("rail",RAIL);
+        part("promenade_rail",GUARD);
         part("writing_desk",DESK);part("reading_lamp",LAMP);
         for(var k:Furnishing.ALL)part(k.name,k.block());
         part("fitted_locker",CABINET);
@@ -113,6 +115,7 @@ public final class Wayfarer implements ModInitializer {
             FabricBlockEntityTypeBuilder.create(Furniture.Pivot::new,Furnishing.TABLE.block(),
                 Furnishing.CLOCK.block(),Furnishing.BLIND.block(),Furnishing.PENDANT.block()).build());
         CabinRest.init();
+        Registry.register(BuiltInRegistries.BLOCK,id("level_floor"),RISER);
         Registry.register(BuiltInRegistries.BLOCK,id("slide_shoe"),SHOE);
         Registry.register(BuiltInRegistries.BLOCK,id("wing"),WING);
         Registry.register(BuiltInRegistries.BLOCK,id("parlor_panel"),PANE);
@@ -125,7 +128,7 @@ public final class Wayfarer implements ModInitializer {
             FabricBlockEntityTypeBuilder.create(ParlorDesk.Locker::new,PARLOR,CABINET).build());
         GALLEY_TYPE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,id("galley"),
             FabricBlockEntityTypeBuilder.create(Galley.Oven::new,GALLEY).build());
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(RECORDER);e.accept(MOTOR);e.accept(STEAM);e.accept(SOLAR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(SILL);e.accept(PARLOR);e.accept(SPINDLE);e.accept(RAIL);e.accept(DESK);e.accept(LAMP);for(var b:FITTINGS)e.accept(b);e.accept(CABINET);e.accept(ARM);e.accept(BELT);e.accept(FAN);});
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {e.accept(KIT);e.accept(HELM);e.accept(RECORDER);e.accept(MOTOR);e.accept(STEAM);e.accept(SOLAR);e.accept(BEACON);e.accept(GALLEY);e.accept(GANGWAY);e.accept(BALCONY);e.accept(SILL);e.accept(GUARD);e.accept(PARLOR);e.accept(SPINDLE);e.accept(RAIL);e.accept(DESK);e.accept(LAMP);for(var b:FITTINGS)e.accept(b);e.accept(CABINET);e.accept(ARM);e.accept(BELT);e.accept(FAN);});
         ServerPlayNetworking.registerGlobalReceiver(WING_SAVE,(server,player,handler,buf,sender)->{
             if(buf.readableBytes()!=16+WingPlan.BYTES)return;
             var keel=buf.readBlockPos();
@@ -199,7 +202,7 @@ public final class Wayfarer implements ModInitializer {
                 if(action>=50 && action<50+Design.CONFIGURATIONS && player.getMainHandItem().is(KIT) && player.mayBuild()) {
                     var kit=player.getMainHandItem();
                     kit.getOrCreateTag().putInt("Blueprint",action-50);
-                    player.displayClientMessage(Component.literal(Design.chosen(kit).title+" · 方案已装入展开器"),true);
+                    player.displayClientMessage(Component.literal(Design.title(Design.settings(kit))+" · 方案已装入展开器"),true);
                     return;
                 }
                 Drive drive = Drive.aboard(player);
@@ -251,8 +254,8 @@ public final class Wayfarer implements ModInitializer {
         }
         public void appendHoverText(ItemStack kit, Level world, java.util.List<Component> lines, TooltipFlag flag) {
             lines.add(Component.translatable("tooltip.wayfarer.free").withStyle(net.minecraft.ChatFormatting.GREEN));
-            var d=Design.chosen(kit);
-            lines.add(Component.literal(d.title+" · "+d.purpose+"  /  对空右击选配"));
+            int n=Design.settings(kit);
+            lines.add(Component.literal(Design.title(n)+" · "+(n==Estuary.ID?Estuary.PURPOSE:Design.setting(n).purpose)+"  /  对空右击选配"));
             lines.add(Component.translatable("tooltip.wayfarer.kit.survey").withStyle(net.minecraft.ChatFormatting.AQUA));
             lines.add(Component.translatable("tooltip.wayfarer.kit.launch").withStyle(net.minecraft.ChatFormatting.GOLD));
         }

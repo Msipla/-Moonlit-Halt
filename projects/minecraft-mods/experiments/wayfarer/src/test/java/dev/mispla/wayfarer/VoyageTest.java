@@ -281,6 +281,7 @@ public final class VoyageTest {
         RigTest.check();
         LoftTest.check();
         SlideTest.check();
+        if(!dev.mispla.wayfarer.Estuary.SALON.vacated(new BlockPos(-3,1,3)))throw new AssertionError("inboard floor");
         TerraceTest.check();
         LightingTest.check();
         ShiftTest.check();

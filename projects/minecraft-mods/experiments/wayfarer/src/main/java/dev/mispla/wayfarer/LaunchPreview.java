@@ -40,7 +40,7 @@ final class LaunchPreview {
         }
         if (site != null && anchor.equals(hit.getBlockPos()) && --refresh > 0) return;
         anchor = hit.getBlockPos().immutable();
-        site = Hull.survey(mc.level, anchor, p, Design.from(options % 3), plan);
+        site = Hull.survey(mc.level, anchor, p, Design.setting(options), plan);
         refresh = 5;
     }
 
@@ -48,7 +48,7 @@ final class LaunchPreview {
         if (site == null) return false;
         int cx = g.guiWidth()/2;
         g.fill(cx-131, 6, cx+131, 36, 0xdd0c191d);
-        String title = Design.from(options % 3).title + "    " + plan.size() + "    向北展开";
+        String title = Design.title(options) + "    " + plan.size() + "    向北展开";
         g.drawCenteredString(font, title, cx, 10, Instruments.IVORY);
         String line = site.clear() ? "预计可放置  ·  南端登舱  ·  右击直接展开" : site.reason();
         g.drawCenteredString(font, Instruments.fit(font, line, 250), cx, 23,

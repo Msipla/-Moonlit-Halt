@@ -1,4 +1,5 @@
 {
+  "block.wayfarer.promenade_rail": "舷边扶栏",
   "block.wayfarer.landing_sill": "翻舷座",
   "tooltip.wayfarer.landing_sill.place": "面朝舷外嵌入地板，外一格立五宽四高的木墙或玻璃窗。",
   "tooltip.wayfarer.landing_sill.use": "空手右击翻开露台，上两排做檐，下两排铺地。",
@@ -80,7 +81,8 @@
   "tooltip.wayfarer.spindle.edit": "面朝外嵌入自建基地甲板。装配后，双手空空潜行右击改图。",
   "tooltip.wayfarer.spindle.use": "基地主人停稳后空手右击收放。主手持刷子，副手持材料给面板换色。",
   "block.wayfarer.rail": "滑轨座",
-  "tooltip.wayfarer.rail.place": "嵌入活动地板下方的固定甲板。",
+  "block.wayfarer.level_floor": "滑舱升降地板",
+  "tooltip.wayfarer.rail.place": "嵌入活动地板下方。在滑舱让出的内侧加铺轨座，可升起齐平地板。",
   "tooltip.wayfarer.rail.use": "基地蓝图中选「滑轨」定程，空手右击收放。",
   "block.wayfarer.slide_shoe": "滑舱传动中",
   "block.wayfarer.writing_desk": "折页书桌",

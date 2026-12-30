@@ -64,6 +64,7 @@ final class RailView {
         }
     }
     private final Map<BlockPos,Ambient> deckLight=new java.util.HashMap<>();
+    private final java.util.List<BlockPos> risers=new java.util.ArrayList<>();
     private final Map<BlockPos,BlockState> fixed=new java.util.LinkedHashMap<>();
     private final class Carriage implements BlockAndTintGetter {
         final Level w;
@@ -146,7 +147,7 @@ final class RailView {
         if(!s.plan.equals(plan)){taps.clear();ambient.clear();deckLight.clear();arrival=Long.MIN_VALUE;bell.reset();fill=Map.of();cells=Map.of();}
         plan=s.plan;
         travelling=s.moving();wasOpen=s.open;
-        surveyed.clear();fixed.clear();
+        surveyed.clear();fixed.clear();risers.clear();
         if(travelling)surveyed.putAll(s.cargo());
         var world=drive.getLevel();
         for(var p:plan.sweep()){
@@ -157,6 +158,11 @@ final class RailView {
                 if(MovingSurfaces.decking(deck))fixed.put(p.below(),deck);
             }
             var state=world.getBlockState(at);
+            if(state.is(Wayfarer.RISER))risers.add(p.immutable());
+            else if(travelling&&plan.vacated(p)&&world.getBlockState(at.below()).is(Wayfarer.RAIL)){
+                var id=s.cargo().get(p);
+                if(id!=null&&SlidePlan.material(id).isCollisionShapeFullBlock(world,at))risers.add(p.immutable());
+            }
             if(travelling&&state.is(Wayfarer.SHOE))continue;
             int id;
             if(state.is(Wayfarer.SHOE))id=state.getValue(SlideRail.Shoe.ID);
@@ -201,12 +207,19 @@ final class RailView {
         survey(d,w.getGameTime());
         var face=plan.face();
         float step=travelling?slide.position(now):slide.open?plan.travel():0;
-        float folded=travelling?slide.leaf(now)/40:0;
+        float lift=slide.floor(now);
         float swing=bell.sample(now,step);
         boolean aboard=HelmRenderer.linked(d);
         float mode=aboard?FurnitureRenderer.dial(now):-1;
         var moving=new Carriage(d,step,now,false);
         var renderer=net.minecraft.client.Minecraft.getInstance().getBlockRenderer();
+        if(lift>0)for(var pos:risers){
+            pose.pushPose();
+            pose.translate(pos.getX(),pos.getY()-1+lift,pos.getZ());
+            var light=LevelRenderer.getLightColor(w,d.getBlockPos().offset(pos).above());
+            renderer.renderSingleBlock(Wayfarer.RISER.defaultBlockState(),pose,buffers,light,overlay);
+            pose.popPose();
+        }
         if(!fixed.isEmpty()){
             // The exposed planks below the bay stay attached to the hull.
             // Never let their light follow a discrete section mesh upload.
@@ -238,7 +251,7 @@ final class RailView {
                             -face.getStepZ()*swing,face.getStepX()*swing,(float)(now-w.getGameTime()),
                             pose,buffers,moving.light(pos),overlay);
                     }else if(f.kind.moving()||f.kind==Furnishing.BUNK){
-                        float fold=state.hasProperty(Furniture.FOLDED)&&state.getValue(Furniture.FOLDED)?1:folded;
+                        float fold=state.hasProperty(Furniture.FOLDED)&&state.getValue(Furniture.FOLDED)?1:0;
                         if(!travelling&&w.getBlockEntity(at) instanceof Furniture.Pivot pivot)fold=pivot.pose(now);
                         FurnitureRenderer.hinges(state,fold,mode,pose,buffers,moving.light(pos),overlay);
                     }

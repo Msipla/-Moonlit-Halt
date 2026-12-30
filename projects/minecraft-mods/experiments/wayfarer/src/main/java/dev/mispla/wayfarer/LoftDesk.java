@@ -66,7 +66,7 @@ final class LoftDesk extends Screen {
         String hint=s.hasProperty(Interior.FRONT)?"  再点转向":"";
         if(s.hasProperty(Interior.LIGHT))hint+=hint.isEmpty()?"  再点调光":"  右键调光";
         if(s.getBlock() instanceof RigSocket socket)
-            return hint+(socket.kind==RigPlan.Kind.FAN?"  ·  收桨作灯，背后六格联动":"  ·  龙骨层朝左或右");
+            return hint+(socket.kind==RigPlan.Kind.FAN?"  ·  背靠切制铜块可装长桨":"  ·  龙骨层朝左或右");
         if(s.hasProperty(Furniture.FOLDED))hint+="  右键开合";
         return hint;
     }

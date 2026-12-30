@@ -105,7 +105,7 @@ public final class MovingSurfaces {
         for(var a:mask.rooms){
             if(!a.column(pos))continue;
             if(pos.getY()==a.min.getY()-1&&decking(actual))return Loft.EMPTY;
-            if(a.contains(pos)&&(actual.is(Wayfarer.SHOE)||carries(actual)))return Loft.EMPTY;
+            if(a.contains(pos)&&(actual.is(Wayfarer.SHOE)||actual.is(Wayfarer.RISER)||carries(actual)))return Loft.EMPTY;
         }
         return actual;
     }

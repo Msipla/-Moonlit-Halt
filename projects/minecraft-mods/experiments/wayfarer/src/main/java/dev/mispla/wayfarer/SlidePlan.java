@@ -71,6 +71,11 @@ record SlidePlan(BlockPos low,BlockPos high,Direction face,int travel) {
         return plan.valid()?plan:null;
     }
     BlockPos at(BlockPos p,boolean open){return open?p.relative(face,travel):p;}
+    // The strip swept clear at the inboard end. A rail under a travelling
+    // floor in this strip doubles as a lift. Outside it all rails stay put.
+    boolean vacated(BlockPos p){
+        return p.getY()==low.getY()&&contains(p)&&!contains(p.relative(face,-travel));
+    }
     boolean contains(BlockPos p){
         return p.getX()>=low.getX()&&p.getX()<=high.getX()&&p.getY()>=low.getY()&&p.getY()<=high.getY()&&
                p.getZ()>=low.getZ()&&p.getZ()<=high.getZ();
@@ -112,6 +117,8 @@ record SlidePlan(BlockPos low,BlockPos high,Direction face,int travel) {
         for(var p:sweep()){
             var state=model.get(p);
             if(state==null)continue;
+            if(open&&vacated(p)&&state.getBlock() instanceof SlideRail.Riser&&
+                model.getOrDefault(p.below(),Loft.EMPTY).is(bearing))continue;
             var home=open?p.relative(face,-travel):p.immutable();
             if(!contains(home))return Survey.fail("滑道受阻",p.immutable());
             int id=code(state);

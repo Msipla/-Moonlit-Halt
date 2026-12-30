@@ -1,7 +1,6 @@
 package dev.mispla.wayfarer;
 
-/** Travel is measured in ticks, the fittings in model pixels. The rail cannot
- * start until the table has folded and cannot unlock before the carriage stops. */
+/** Keep the two end dwells clear for the locks and rising floor. */
 final class CabinMotion {
     static final int LOCK=12;
     static int duration(int travel){return 2*LOCK+12+9*travel;}

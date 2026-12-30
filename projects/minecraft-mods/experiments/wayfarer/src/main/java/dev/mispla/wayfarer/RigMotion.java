@@ -22,6 +22,10 @@ record RigMotion(Shift.Rig arm,float stowed,float reach,float height,float fan,f
         }
         return Math.min(1,peak);
     }
+    // A copper heel takes three sliding box sections. The inner blade
+    // spars only unnest once the knuckle has straightened above the roofline.
+    float boom(){return (reach-1.04f)*(2.04f/1.39f);}
+    float spar(){return .56f*Shift.cam(fan,.67f,1);}
     static float rootAngle(float fan){return 77*(1-fan);}
     static float elbowAngle(float fan){return 20*(1-Shift.cam(fan,0,.70f));}
     static RigMotion sample(Mode locked,Shift shift,float t){

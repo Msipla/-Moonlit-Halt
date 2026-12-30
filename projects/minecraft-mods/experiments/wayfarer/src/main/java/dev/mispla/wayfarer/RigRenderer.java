@@ -72,7 +72,7 @@ final class RigRenderer {
             case BELT -> track(mount.side(),r,distance,drop);
             case FAN -> {
                 p.mulPose(Axis.YP.rotationDegrees(270-mount.face().toYRot()));
-                crown(r,fan*mount.side(),light);
+                crown(r,fan*mount.side(),light,mount.telescopic());
             }
         }
         p.popPose();
@@ -109,7 +109,23 @@ final class RigRenderer {
         box(r.arm().bolt()>.5f?SHROOMLIGHT:SEA_LANTERN,.69f*side,0,-.87f,.05f,.12f,.28f);
         p.popPose();
     }
-    private void crown(RigMotion r,float rotation,int light){
+    private void spar(RigMotion r){
+        // Each next section fits under the previous cuff, even at full stroke.
+        for(int i=0;i<3;i++){
+            float x=i*r.boom()/3f;
+            float chord=1.01f-.14f*i;
+            box(i==1?DARK:ENAMEL,.86f+x,0,0,.97f,.52f-.045f*i,chord);
+            box(RIM,1.30f+x,0,0,.084f,.55f-.045f*i,chord+.045f);
+            for(int side:new int[]{-1,1})
+                box(STEEL,.9f+x,.064f,side*chord*.5f,.77f,.145f,.053f);
+        }
+    }
+    private void crown(RigMotion r,float rotation,int light,boolean telescopic){
+        p.pushPose();
+        if(telescopic){
+            spar(r);
+            p.translate(r.boom(),0,0);
+        }
         // Nested square sleeves. Stroke never exceeds the combined overlap.
         float extension=r.reach()-1.04f;
         box(DARK,.73f,0,0,.98f,.39f,.59f);
@@ -153,6 +169,15 @@ final class RigRenderer {
             p.translate(.58,0,0);
             box(RIM,0,0,0,.084f,.122f,.347f);
             p.mulPose(Axis.ZP.rotationDegrees(RigMotion.elbowAngle(open)));
+            if(telescopic){
+                for(int j=0;j<3;j++){
+                    float chord=.475f-.04f*j;
+                    box(j==1?DARK:OXIDE,.355f,0,0,.73f,.145f-.016f*j,chord);
+                    box(ENAMEL,.366f,.063f-.007f*j,-.05f,.68f,.038f,chord-.11f);
+                    box(RIM,.69f,0,0,.054f,.158f-.015f*j,chord+.017f);
+                    p.translate(r.spar(),0,0);
+                }
+            }
             box(OXIDE,.351f,0,0,.718f,.092f,.351f);
             box(ENAMEL,.386f,.036f,.026f,.664f,.061f,.261f);
             inlay(light,open,.343f,.567f,.26f,true);
@@ -167,6 +192,7 @@ final class RigRenderer {
             p.popPose();
             p.mulPose(Axis.YP.rotationDegrees(90));
         }
+        p.popPose();
         p.popPose();
     }
     private void inlay(int light,float open,float x,float length,float width,boolean longSpan){

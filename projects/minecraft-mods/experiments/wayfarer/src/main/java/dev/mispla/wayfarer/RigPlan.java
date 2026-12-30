@@ -28,7 +28,14 @@ record RigPlan(List<Mount> mounts) {
             return this==FAN?Direction.from2DDataValue(id-first):id==first?Direction.EAST:Direction.WEST;
         }
     }
-    record Mount(BlockPos root, Kind kind, Direction face) {
+    private static final int TELESCOPIC=1<<21;
+    record Mount(BlockPos root, Kind kind, Direction face,boolean telescopic) {
+        Mount(BlockPos root,Kind kind,Direction face){this(root,kind,face,false);}
+        static Mount fit(Map<BlockPos,BlockState> model,BlockPos root,Kind kind,Direction face){
+            var heel=model.get(root.relative(face.getOpposite()));
+            boolean reinforced=kind==Kind.FAN&&heel!=null&&heel.is(net.minecraft.world.level.block.Blocks.CUT_COPPER);
+            return new Mount(root.immutable(),kind,face,reinforced);
+        }
         int code(){return kind.code(face);}
         int side(){return face.getAxisDirection().getStep();}
         boolean matches(BlockState s){
@@ -42,7 +49,7 @@ record RigPlan(List<Mount> mounts) {
             boolean land=from==Mode.LAND||to==Mode.LAND;
             int reach,half,up;
             switch(kind){
-                case FAN -> {reach=lifting?4:1;half=lifting?2:0;up=lifting?3:2;}
+                case FAN -> {reach=lifting?(telescopic?8:4):1;half=lifting?(telescopic?4:2):0;up=lifting?3:2;}
                 case BELT -> {reach=2;half=1;up=0;}
                 default -> {reach=lifting?5:changing?4:land?3:4;half=1;up=lifting||changing?2:1;}
             }
@@ -50,7 +57,7 @@ record RigPlan(List<Mount> mounts) {
             var b=root.relative(face,reach).relative(face.getCounterClockWise(),half).above(up);
             return new Zone(new BlockPos(Math.min(a.getX(),b.getX()),a.getY(),Math.min(a.getZ(),b.getZ())),
                 new BlockPos(Math.max(a.getX(),b.getX()),b.getY(),Math.max(a.getZ(),b.getZ())),
-                kind==Kind.FAN?0:land?1.03:kind==Kind.BELT?.18:.86);
+                kind==Kind.FAN?0:land?1.0:kind==Kind.BELT?.18:.86);
         }
     }
     record Zone(BlockPos low,BlockPos high,double below){
@@ -68,7 +75,7 @@ record RigPlan(List<Mount> mounts) {
         var list=new ArrayList<Mount>();
         model.forEach((pos,s)->{
             if(s.getBlock() instanceof RigSocket socket)
-                list.add(new Mount(pos.immutable(),socket.kind,s.getValue(Interior.FRONT)));
+                list.add(Mount.fit(model,pos,socket.kind,s.getValue(Interior.FRONT)));
         });
         list.sort(Comparator.comparing(Mount::root));
         return list.isEmpty()?AUTO:new RigPlan(List.copyOf(list));
@@ -97,7 +104,7 @@ record RigPlan(List<Mount> mounts) {
     void write(CompoundTag tag){
         if(!manual())tag.remove("RigSockets");
         else tag.putIntArray("RigSockets",mounts.stream().mapToInt(m->
-            (m.code()<<14)|((m.root.getX()+15)<<9)|((m.root.getZ()+15)<<4)|m.root.getY()).toArray());
+            (m.telescopic?TELESCOPIC:0)|(m.code()<<14)|((m.root.getX()+15)<<9)|((m.root.getZ()+15)<<4)|m.root.getY()).toArray());
     }
     static RigPlan read(CompoundTag tag){
         int[] data=tag.getIntArray("RigSockets");
@@ -105,12 +112,14 @@ record RigPlan(List<Mount> mounts) {
         var list=new ArrayList<Mount>();
         var seen=new HashSet<BlockPos>();
         for(int v:data){
-            int id=v>>>14;
+            boolean longArm=(v&TELESCOPIC)!=0;
+            int id=(v&~TELESCOPIC)>>>14;
             var pos=new BlockPos(((v>>9)&31)-15,v&15,((v>>4)&31)-15);
             var kind=Kind.of(id);
             if(id<FIRST||id>LAST||!Loft.fits(pos)||pos.equals(BlockPos.ZERO)||!seen.add(pos)
                 ||kind!=Kind.FAN&&pos.getY()!=0)return AUTO;
-            list.add(new Mount(pos,kind,kind.face(id)));
+            if(longArm&&kind!=Kind.FAN)return AUTO;
+            list.add(new Mount(pos,kind,kind.face(id),longArm));
         }
         return new RigPlan(List.copyOf(list));
     }
@@ -171,7 +180,9 @@ record RigPlan(List<Mount> mounts) {
         var high=base.offset(zone.high);
         // Empty approaches are common. Ask VS about neighbours and passengers
         // once for the whole rack. Resolve an exact cell only for a possible hit.
-        double down=tr==null?Math.min(1,zone.below):zone.below;
+        // The suspension compresses on the one-block launch gap. Include
+        // the wheel, but never claim the surface it is standing on.
+        double down=zone.below;
         if(w.hasChunksAt(low,high)){
             var bounds=new AABBd(low.getX()+.02,low.getY()-down,low.getZ()+.02,
                 high.getX()+.98,high.getY()+.98,high.getZ()+.98);

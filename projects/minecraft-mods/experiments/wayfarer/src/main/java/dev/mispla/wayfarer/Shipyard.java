@@ -107,11 +107,11 @@ final class Shipyard extends Screen {
     private Instruments.Key deckDown,deckUp;
     Shipyard(int settings) {
         super(Component.literal("远行屋 · 工坊"));
-        type=settings%3;
+        type=settings==Estuary.ID?3:settings%3;
         color=settings/3%3;
-        fit=settings/9;
+        fit=settings/9%3;
     }
-    private int settings(){return type+3*color+9*fit;}
+    private int settings(){return type==3?Estuary.ID:type+3*color+9*fit;}
     private Instruments.Key option(int x,int y,int size,String text,Runnable action) {
         return addRenderableWidget(new Brass.Key(x,y,size,19,text,action));
     }
@@ -288,13 +288,13 @@ final class Shipyard extends Screen {
             }).accent=Instruments.GOLD;
             return;
         }
-        for(int i=0;i<3;i++) {
+        for(int i=0;i<4;i++) {
             int n=i;
             var d=Design.from(i);
-            option(row,top+37+i*22,112,d.title+"  ·  "+d.purpose,()->select(n)).selected=type==i;
+            option(row,top+29+i*20,112,i==3?Estuary.TITLE+"  ·  "+Estuary.PURPOSE:d.title+"  ·  "+d.purpose,()->select(n)).selected=type==i;
         }
-        option(row,top+112,112,"涂装    "+COLORS[color],()->{color=(color+1)%3;rebuildWidgets();});
-        option(row,top+135,112,FIT[fit],()->{fit=(fit+1)%FIT.length;rebuildWidgets();});
+        if(type!=3)option(row,top+112,112,"涂装    "+COLORS[color],()->{color=(color+1)%3;rebuildWidgets();});
+        if(type!=3)option(row,top+135,112,FIT[fit],()->{fit=(fit+1)%FIT.length;rebuildWidgets();});
         option(row,top+158,112,open?"返回外观":"俯看舱内",()->{
             open=!open;
             resetView();
@@ -341,7 +341,7 @@ final class Shipyard extends Screen {
         Brass.base(g,left,top,w,h);
         Brass.chart(g,left+7,viewTop(),split-left-8,bottom-36-viewTop());
         g.drawString(font,"远行屋    /    工坊",left+30,top+10,Instruments.IVORY,false);
-        g.drawString(font,guideOpen?"自建  /  "+(lesson+1)+"  ·  4":revision!=null?"自建基地   /   整备":motors>0?"自建基地   /   预览":"0"+(type+1)+"   "+Design.from(type).title,split+11,top+10,0xffffd794);
+        g.drawString(font,guideOpen?"自建  /  "+(lesson+1)+"  ·  4":revision!=null?"自建基地   /   整备":motors>0?"自建基地   /   预览":"0"+(type+1)+"   "+Design.title(settings()),split+11,top+10,0xffffd794);
         float roomTravel=net.minecraft.util.Mth.clamp((now-started-300)/(Parlor.TICKS*50f),0,1);
         String guide = guideOpen?"示例可旋转 · 不消耗展开器":inspectMode==TRIAL ?
             parlor ? obstruction!=null?"橙框标出受阻位置":interior?"合成  /  制图  /  储物":
@@ -390,8 +390,12 @@ final class Shipyard extends Screen {
             g.drawString(font,Instruments.fit(font,subtitle,split-left-19),left+13,top+27,
                 rigs.installation==null?0xffa7cfce:Instruments.ALERT);
         } else {
-            if(h>=252)g.drawString(font,type==0?"初次出发  ·  四栖房车":type==1?"浮航  /  潜航":"飞行  /  观景甲板",split+12,top+188,0xffaaf2dc);
-            g.drawString(font,fit==2?"未封舱 · 无法隔水":type==1?"从码头北缘下水":"潜行看净空，右击地面",split+12,top+(h>=252?202:183),0xffb7c5c7);
+            if(type==3){
+                g.drawString(font,"客厅左侧  ·  滑舱",split+12,top+115,0xffffd794);
+                g.drawString(font,"右侧  ·  临水露台",split+12,top+136,0xffaaf2dc);
+            }
+            if(h>=252)g.drawString(font,type==3?"双层  ·  可自由整备":type==0?"初次出发  ·  四栖房车":type==1?"浮航  /  潜航":"飞行  /  观景甲板",split+12,top+188,0xffaaf2dc);
+            g.drawString(font,type!=3&&fit==2?"未封舱 · 无法隔水":type==1?"从码头北缘下水":"潜行看净空，右击地面",split+12,top+(h>=252?202:183),0xffb7c5c7);
         }
         g.flush();
         g.enableScissor(left,viewTop(),split,bottom-36);

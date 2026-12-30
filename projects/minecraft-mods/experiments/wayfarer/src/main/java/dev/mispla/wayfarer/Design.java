@@ -9,7 +9,7 @@ enum Design {
     AURORA("极光号", "远航飞艇", 2,7,Mode.AIR,18,Mode.AIR),
     CUSTOM("自建基地","自由建造",0,0,Mode.LAND,17,Mode.values());
 
-    static final int CONFIGURATIONS=27; // 3 designs × 3 finishes × 3 interiors
+    static final int CONFIGURATIONS=Estuary.ID+1; // 27 legacy combinations and one owner-refittable flagship
     final String title, purpose;
     final int width, length, ceiling;
     final Mode start;
@@ -28,5 +28,6 @@ enum Design {
         int v=s.hasTag()?s.getTag().getInt("Blueprint"):0;
         return v>=0 && v<CONFIGURATIONS?v:0;
     }
-    static Design chosen(ItemStack kit) {return from(settings(kit)%3);}
+    static Design setting(int n){return n==Estuary.ID?CUSTOM:from(n%3);}
+    static String title(int n){return n==Estuary.ID?Estuary.TITLE:setting(n).title;}
 }

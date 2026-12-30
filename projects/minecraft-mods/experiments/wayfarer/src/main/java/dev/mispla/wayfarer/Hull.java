@@ -87,6 +87,7 @@ final class Hull {
     }
 
     static Blueprint build(int options) {
+        if(options==Estuary.ID)return Estuary.build();
         var d=Design.from(options%3);
         var h=new Hull();
         if(d==Design.ROVER)h.cabin();
@@ -349,7 +350,7 @@ final class Hull {
     }
 
     static String launch(ServerLevel w, BlockPos click, Player player,int options) {
-        Design plan=Design.from(options%3);
+        Design plan=Design.setting(options);
         var kit=build(options);
         var site=survey(w, click, player, plan, kit);
         if (!site.clear()) return site.reason();
@@ -363,7 +364,8 @@ final class Hull {
             });
             var drive=(Drive)w.getBlockEntity(origin);
             drive.claim(player);
-            drive.equip(plan);
+            if(options==Estuary.ID)Estuary.fit(drive,kit.blocks);
+            else drive.equip(plan);
             ServerShip ship = ShipAssembler.assembleToShip(w, selection, 1.0);
             ship.setStatic(true);
             return null;

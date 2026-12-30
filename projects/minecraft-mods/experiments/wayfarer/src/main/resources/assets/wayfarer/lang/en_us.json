@@ -1,4 +1,5 @@
 {
+  "block.wayfarer.promenade_rail": "Promenade Rail",
   "block.wayfarer.landing_sill": "Folding bulwark hinge",
   "tooltip.wayfarer.landing_sill.place": "Face out. Inset in floor. Build a 5×4 wall of planks or glass one cell out.",
   "tooltip.wayfarer.landing_sill.use": "Use empty-handed to fold the lower rows into a deck and raise the awning.",
@@ -80,6 +81,7 @@
   "tooltip.wayfarer.spindle.edit": "Place facing out from your deck. Sneak and use with empty hands to draw after assembly.",
   "tooltip.wayfarer.spindle.use": "Empty hand to fold. Use a brush with a sample block in your off hand to change the finish.",
   "block.wayfarer.rail": "Slide Rail",
+  "block.wayfarer.level_floor": "Rail lift floor",
   "tooltip.wayfarer.rail.place": "Set into the fixed deck under a moving floor.",
   "tooltip.wayfarer.rail.use": "Set travel in the docked blueprint. Use empty-handed to move.",
   "block.wayfarer.slide_shoe": "Sliding Room in Transit",

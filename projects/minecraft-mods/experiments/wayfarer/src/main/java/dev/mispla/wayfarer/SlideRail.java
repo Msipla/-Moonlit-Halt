@@ -35,6 +35,16 @@ final class SlideRail extends Block {
         return InteractionResult.sidedSuccess(w.isClientSide);
     }
 
+    /** Captive top of a rail jack, with no inventory item of its own. */
+    static final class Riser extends Block {
+        Riser(){super(Properties.of().strength(2).noLootTable().sound(SoundType.WOOD).pushReaction(PushReaction.BLOCK));}
+        public BlockState updateShape(BlockState state,net.minecraft.core.Direction side,BlockState neighbor,
+                                      LevelAccessor w,BlockPos p,BlockPos n){
+            if(side==net.minecraft.core.Direction.DOWN&&!neighbor.is(Wayfarer.RAIL))return Loft.EMPTY;
+            return state;
+        }
+    }
+
     /** Retain a solid source, its exact material and no item drop while the renderer moves.
      * Even if the controller is broken or unloaded, the block itself can recover. */
     static final class Shoe extends Block {

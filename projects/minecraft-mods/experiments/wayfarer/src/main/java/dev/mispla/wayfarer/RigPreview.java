@@ -79,7 +79,7 @@ final class RigPreview {
         int slot=list.indexOf(mount);
         for(int i=0;i<3;i++){
             candidate=RigSocket.turn(candidate);
-            list.set(slot,new RigPlan.Mount(mount.root(),mount.kind(),candidate.getValue(Interior.FRONT)));
+            list.set(slot,RigPlan.Mount.fit(layout,mount.root(),mount.kind(),candidate.getValue(Interior.FRONT)));
             var test=new RigPlan(list);
             if(test.inspect(layout::containsKey,source,form)!=null)continue;
             boolean fits=true;

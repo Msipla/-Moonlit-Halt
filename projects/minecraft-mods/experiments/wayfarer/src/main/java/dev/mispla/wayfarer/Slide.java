@@ -40,7 +40,12 @@ final class Slide {
         float f=CabinMotion.travel(clock(now),plan.duration());
         return (open?1-f:f)*plan.travel();
     }
-    // Lift before the main stroke, and lower onto the stops on approach.
+    float floor(double now){
+        if(!moving())return open?1:0;
+        double t=clock(now);
+        return SlidePlan.ease((open?CabinMotion.LOCK-t:t-plan.duration()+CabinMotion.LOCK)/CabinMotion.LOCK);
+    }
+    // Latch stroke. Fittings keep their own selected pose.
     float leaf(double now){
         if(!moving())return 0;
         return 40*CabinMotion.fold(clock(now),plan.duration());
@@ -99,6 +104,8 @@ final class Slide {
                 !w.mayInteract(p,pos))return "滑道越过基地边界";
             var id=cargo.get(home(cell));
             var expected=id==null?Loft.EMPTY:underway?shoe(id):SlidePlan.material(id);
+            if(open&&plan.vacated(cell)&&w.getBlockState(pos).is(Wayfarer.RISER)&&w.getBlockState(pos.below()).is(Wayfarer.RAIL))
+                expected=Wayfarer.RISER.defaultBlockState();
             if(CabinRest.busy(w,pos)||CabinStorage.busy(w,pos))return "请先离开座椅、卧铺或关闭储物柜";
             if(w.getBlockState(pos)!=expected||!Furniture.ready(w,pos))return "滑道有变化 · "+cell.toShortString();
             if(!underway&&expected.getBlock() instanceof Interior.Desk&&ParlorDesk.occupied(w,pos))
@@ -211,6 +218,20 @@ final class Slide {
         var after=new LinkedHashMap<BlockPos,BlockState>();
         cargo.forEach((cell,id)->after.put(d.getBlockPos().offset(plan.at(cell,open)),Loft.EMPTY));
         cargo.forEach((cell,id)->after.put(d.getBlockPos().offset(plan.at(cell,!open)),SlidePlan.material(id)));
+        // Include the captive heads in the same rollback as the room.
+        // Only a real rail can lift, and only under a vacated solid plank.
+        if(!open)for(var e:cargo.entrySet()){
+            var cell=e.getKey();
+            if(!plan.vacated(cell))continue;
+            var pos=d.getBlockPos().offset(cell);
+            if(fixed.getOrDefault(pos.below(),Loft.EMPTY).is(Wayfarer.RAIL)&&
+                SlidePlan.material(e.getValue()).isCollisionShapeFullBlock(w,pos))
+                after.put(pos,Wayfarer.RISER.defaultBlockState());
+        }
+        if(open)for(var cell:plan.sweep())if(plan.vacated(cell)){
+            var pos=d.getBlockPos().offset(cell);
+            if(w.getBlockState(pos).is(Wayfarer.RISER))after.putIfAbsent(pos,Loft.EMPTY);
+        }
         if(!replace(w,after)){reverse(d,ship,pilot,"未能锁定");return;}
         open=!open;
         clear(d);
