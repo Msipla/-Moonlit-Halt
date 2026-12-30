@@ -8,6 +8,8 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 
 /** Shared scale, keycaps and moving compass card for the helm and chart table. */
 final class Instruments {
@@ -284,6 +286,19 @@ final class Instruments {
         right(g, f, action, x + 231, y + 4, GOLD);
         g.drawString(f, fit(f, view.landscape().getString(), 225 - f.width(action) - left + x),
             left, y + 4, IVORY, false);
+    }
+
+    // VS keeps a world hit point for display, but addresses the block in shipyard
+    // space. Pick sub-block controls with the same local ray as the Use action.
+    static BlockHitResult localHit(Minecraft mc, BlockHitResult display) {
+        return mc instanceof org.valkyrienskies.mod.mixinducks.client.MinecraftDuck vs
+                ? blockContact(display, vs.vs$getOriginalCrosshairTarget()) : display;
+    }
+
+    static BlockHitResult blockContact(BlockHitResult display, HitResult original) {
+        return original instanceof BlockHitResult local && local.getType() == HitResult.Type.BLOCK
+                && display.getType() == HitResult.Type.BLOCK && local.getBlockPos().equals(display.getBlockPos())
+                ? local : display;
     }
 
     private static void benchHint(GuiGraphics g, Minecraft mc) {

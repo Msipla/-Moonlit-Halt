@@ -18,7 +18,9 @@ final class OrderPanelRenderer implements BlockEntityRenderer<OrderPanel.Face> {
         var mc=Minecraft.getInstance();
         var mesh=new RigMesh(buffers,overlay);
         boolean fitting=mc.player!=null&&mc.player.getMainHandItem().is(Shuttle.RULE);
-        int aim=!mc.options.hideGui&&mc.hitResult instanceof BlockHitResult hit?panel.key(hit):-1;
+        int aim=!mc.options.hideGui&&mc.hitResult instanceof BlockHitResult hit
+                &&hit.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK&&hit.getBlockPos().equals(panel.getBlockPos())
+                ?panel.key(Instruments.localHit(mc,hit)):-1;
         pose.pushPose();
         pose.translate(.5,.5,.5);
         pose.mulPose(Axis.YP.rotationDegrees(-panel.facing().toYRot()));

@@ -37,13 +37,7 @@ final class HelmRenderer implements BlockEntityRenderer<Helm.Station> {
         if(!(mc.level.getBlockEntity(hit.getBlockPos()) instanceof Helm.Station desk)||!linked(desk))return false;
         String use=mc.options.keyUse.getTranslatedKeyMessage().getString();
         String label=use+"  驾驶台";
-        // Match the exact ship-local ray which VS gives to useItemOn. The
-        // display ray keeps a world location but a shipyard block position.
-        var contact=hit;
-        if(mc instanceof org.valkyrienskies.mod.mixinducks.client.MinecraftDuck vs
-            && vs.vs$getOriginalCrosshairTarget() instanceof net.minecraft.world.phys.BlockHitResult local
-            && local.getBlockPos().equals(hit.getBlockPos()))contact=local;
-        var part=Helm.pick(contact);
+        var part=Helm.pick(Instruments.localHit(mc,hit));
         if(part!=null && Cockpit.pilot && part.available(Hull.Mode.values()[Cockpit.mode])){
             String action=part.title;
             if(part!=Telegraph.Control.BRAKE && (Cockpit.deckOut()||ShiftDisplay.current()!=null||ShiftDisplay.approach()!=null))action="动力锁定";

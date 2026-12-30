@@ -20,6 +20,7 @@ final class PocketHint {
     static void draw(GuiGraphics g,Minecraft mc){
         if(mc.player==null||mc.level==null||mc.player.isSpectator()||!mc.player.mayBuild()
                 ||!(mc.hitResult instanceof BlockHitResult hit)||hit.getType()!=HitResult.Type.BLOCK)return;
+        hit=localHit(mc,hit);
         var pos=hit.getBlockPos();
         var state=mc.level.getBlockState(pos);
         if(!state.is(Carousel.BLOCK)&&!state.is(OrderPanel.BLOCK))return;

@@ -30,7 +30,13 @@ final class CarouselTest {
         };
         for(int i=0;i<4;i++){
             var point=center.relative(right,(i%2==0?-.21875:.21875)).add(0,i<2?.21875:-.21875,0);
-            require(panel.key(new BlockHitResult(point,face,origin,false))==i,"panel aim "+face+" "+i);
+            var local=new BlockHitResult(point,face,origin,false);
+            var display=new BlockHitResult(point.add(28669954,-54,-12290046),face,origin,false);
+            require(panel.key(local)==i,"panel aim "+face+" "+i);
+            require(panel.key(display)==-1&&panel.key(Instruments.blockContact(display,local))==i,"ship-local key");
+            require(Instruments.blockContact(local,null)==local,"shore key");
+            require(Instruments.blockContact(display,local.withPosition(origin.above()))==display,"other block");
+            require(Instruments.blockContact(display,BlockHitResult.miss(point,face,origin))==display,"stale target");
             require(panel.key(new BlockHitResult(point,face.getOpposite(),origin,false))==-1,"back of panel");
             require(panel.key(new BlockHitResult(point,face,origin.above(),false))==-1,"other block");
         }
