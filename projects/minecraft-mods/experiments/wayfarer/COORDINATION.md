@@ -13,7 +13,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 同包占桥、制动、起跳已通过；现保留航行纵向脚点偏移与长帧边界，未改逻辑 | [同包甲板 `899cf37`](https://github.com/Msipla/-Moonlit-Halt/tree/899cf377c5a2e0c976c62fee1c9fe7baaebb4f4d/projects/minecraft-mods/experiments/wayfarer/evidence/footing/lamplight) | 12-31 06:08 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，第四组同包冷重进/库存证据已通过；后续托盘锁止、联动尺、工具归位未复测，不进入候选 | [同包证据 `778867b`](https://github.com/Msipla/-Moonlit-Halt/tree/778867b05370751f1b420044c3924f132c1ac7d2)；主线仍 `a2303cc` | 12-31 06:02 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 同包空中晚餐、冷启动与扶手椅证据已上库；报告航行纵向偏移和长帧，主线未动 | [`3dbd57f`](https://github.com/Msipla/-Moonlit-Halt/commit/3dbd57f9db2eba951357150f34fca8b0acc671e7)；候选 `714c95b` | 12-31 06:08 |
-| D · 联调与独立验证 | 望潮 | 主线仍为 a2303cc；候选 714c95b 已通过占桥、驻停、起跳和冷重进核心门，但纵向脚点偏移与长帧仍未收口 | [`a2012f0`](https://github.com/Msipla/-Moonlit-Halt/commit/a2012f0700e6a00f8281cd0bd35140f1b81a715b)；候选 JAR `6e27c79f`；D-56 见下 | 12-31 06:08 |
+| D · 联调与独立验证 | 望潮 | 主线仍为 a2303cc；候选 714c95b 已通过核心玩法门，但纵向脚点偏移与长帧仍未收口，D 已补独立漂移检查 | [`04728f9`](https://github.com/Msipla/-Moonlit-Halt/commit/04728f92710c53c714207070c475cf9a95442866)；候选 JAR `6e27c79f`；D-58 见下 | 12-31 06:12 |
 
 ## 共同作品与接口
 
