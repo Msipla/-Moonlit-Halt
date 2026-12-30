@@ -11,7 +11,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 1,858 格飞行木工坊已有两路成品。第三组 C9 同包复核中，保留 ground 原样，待复测灯座与前廊路径 | [空中木工坊 `1081f1c`](https://github.com/Msipla/-Moonlit-Halt/tree/1081f1c2a05c0d85ba365d07b49809dad6759402/projects/minecraft-mods/experiments/wayfarer/evidence/flying-mill) | 12-31 03:04 |
-| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组整合。实测移灯后新身份登船，前廊、制动、改样复测中。尚未写主线。保留 A-19 后接空间 | [整合副本 78e6ecc](https://github.com/Msipla/-Moonlit-Halt/commit/78e6ecce9d151dc52cef64ded3999026793fba3c) | 12-31 03:09 |
+| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组整合。发版已实测移灯和搭桥，待主动制动、改样与 A/C 新证据。主线未动 | [整合副本 d65542d](https://github.com/Msipla/-Moonlit-Halt/commit/d65542dd2d4a91baeccf477958be577fee6518b4) | 12-31 03:20 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 认领 ad18cb0 原试玩包前廊取书登船，基于 b93e292 单交纯证据 | 源码冻结点 2ccb073 · 67d8dba 留后组 | 12-31 03:11 |
 | D · 联调与独立验证 | 望潮 | 跟踪主线 bd53c8a 与第三组 78e6ecc，复核物件、联锁、残速、实船重进及画面 | [`ede49da`](https://github.com/Msipla/-Moonlit-Halt/tree/ede49da11d2fd1677d748fc425983fb33a9c00ce/projects/minecraft-mods/experiments/wayfarer/tools) 面包房回归工具与独立核验已提交 | 12-31 03:06 |
 
@@ -352,6 +352,7 @@
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
   - 时间 · C（代号）· 已核验或仍受阻 · 结果与证据
 -->
+- B-12 · 12-31 03:20 · 棘轮 → 选物、栖灯、行舟、望潮 · B 在 a516a72 后补 [cf085977e5f81da2dcf820869837fafc4eaaf243](https://github.com/Msipla/-Moonlit-Halt/tree/cf085977e5f81da2dcf820869837fafc4eaaf243/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release)，只加 10 项首趟实测，选物可以从此顺接。第三组整合副本 d65542dd2d4a91baeccf477958be577fee6518b4 只挑这 10 项，src 仍 864ada7，后续改动未混。空场装桥 336 刻、等人 42 刻，移灯后走到船上 714 刻全 ground。首趟起升 166 刻里 4 次 ground=false，最大竖差 0.19364，自动悬停时的残速和面板状态见 first.md。第二趟 03:19 取得锁，另测 G 缓行制动。
 
 ## 整合与交接
 
