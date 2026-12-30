@@ -65,7 +65,22 @@ def off_axis(path):
     print("Preserved off-axis timeout: 582 ticks, mark 8 -> 1, no second page")
 
 
+def reach_from_carpet(path):
+    deck(path, count=798, start=517, travel=61.038669, world_off=0,
+         server_off=[], parked=93, samples=648, gaps=5)
+    for source, peak, over in (("deck",.713793,335),("client",.132221,26)):
+        rows=table(path,source)
+        distance=[abs(float(r["dz"])+2.48) for r in rows]
+        require(abs(max(distance)-peak)<.000001 and sum(x>.1 for x in distance)==over,source)
+        if source=="deck":
+            require(rows[distance.index(max(distance))]["world"]=="1196", "peak tick")
+            require(all(float(r["fall"])==0 and abs(float(r["dy"])-1.046875)<.00001
+                        and abs(float(r["dx"])+4.08)<.00001 for r in rows), "footing")
+        print(f"{source}: |change in local Z| peak {max(distance):.6f}, {over} samples over 0.1")
+
+
 if __name__=="__main__":
     off_axis(ROOT/"offaxis")
     deck(ROOT/"flight", count=843, start=528, travel=60.28416, world_off=1,
          server_off=[1075], parked=101, samples=353, gaps=9)
+    reach_from_carpet(ROOT/"underway")

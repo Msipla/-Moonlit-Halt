@@ -1,0 +1,48 @@
+server OK same static supper template
+server expected 请先收回机构并取出物品 · 3, 1, -4
+server OK loaded carousel refused
+server OK book in barrel preflight
+server layout 520 engines 2 Room[min=class_2339{x=-8, y=0, z=-9}, max=class_2339{x=4, y=5, z=-1}] seal null
+server OK connected and sealed
+server OK empty paired preflight
+client RMB 118 0, 76, 17 south held=1 kit
+client press 625 23 基地蓝图 true
+client press 566 354 远行屋 · 工坊 true
+server OK on own ship
+server OK book and relative pairing survived assembly
+server OK returned original stock
+server event 517 0 1 0 0 8 0 0 15 0 0 1 1 1 0
+server OK stopped sealed book cabin
+client command 230 12  in 0
+client command 294 1  in 0
+client RMB 365 -28669955, 127, 12290047 south held=1 written_book
+server event 716 1 1 0 1 8 0 0 15 0 0 1 1 1 0
+server event 726 1 1 0 1 8 0 0 15 0 0 0 1 1 0
+server event 754 1 1 0 1 8 0 0 15 0 0 0 0 1 0
+server read write level 1 state 1 0 1 8 0 0 15 0 0 0 0 1 0 hand 0 air at 786
+server OK write
+client RMB 472 -28669955, 127, 12290047 south held=0 air
+client page 493 2
+server event 843 8 1 0 0 8 0 1 15 0 0 0 0 1 0
+server event 844 8 1 0 0 8 0 1 15 0 0 0 0 0 0
+server event 854 8 1 0 0 8 0 1 15 0 0 1 0 0 0
+server event 882 8 1 0 0 8 0 1 15 0 0 1 1 0 0
+server read dine level 8 state 1 0 0 8 0 1 15 0 0 1 1 0 0 hand 0 air at 960
+server OK dine
+server OK supper under way
+client RMB 653 -28669951, 126, 12290047 up held=0 air
+client RMB 701 -28669955, 127, 12290047 south held=0 air
+client page 724 2
+server event 1075 15 1 0 0 8 0 0 15 0 1 1 1 0 1
+server event 1076 15 1 0 0 8 0 0 15 0 1 1 1 1 1
+server read wait level 15 state 1 0 0 8 0 0 15 0 1 1 1 1 1 hand 0 air at 1126
+server OK wait
+client RMB 792 -28669955, 127, 12290047 south held=0 air
+client page 797 3
+server event 1148 0 1 0 0 8 0 0 15 0 0 1 1 1 1
+server event 1152 0 1 0 0 8 0 0 15 0 0 1 1 1 0
+client command 844 0  in 2
+server read rest level 0 state 1 0 0 8 0 0 15 0 0 1 1 1 0 hand 0 air at 1314
+server OK rest
+server OK whole passage
+server sailed 61.03866944089532 samples 798
