@@ -4,11 +4,44 @@
 
 [下载 0.5.0 本体](artifacts/wayfarer-0.5.0.jar) · [实机画面与采样](evidence/life-at-sea/README.md) · [任务与交付](TASK.md)
 
-**开发分支 0.6.0-inlay.1**　[灯火与工艺](#inlay-1) · [机械与生活](#tide-1) · [自由建造与机械改装](#rig-1) · [实测记录](evidence/inlay-1/checks.txt) · [本阶段任务](TASK.md#lamplight-and-craft)
+**开发分支 0.6.0-chime.1**　[沉浸感与连续性](#chime-1) · [灯火与工艺](#inlay-1) · [机械与生活](#tide-1) · [自由建造与机械改装](#rig-1) · [实测记录](evidence/chime-1/checks.txt) · [本阶段任务](TASK.md#immersion-and-continuity)
 
-**试装**　单独建一个 Minecraft Java 1.20.1 实例，使用 Java 17、Fabric Loader 0.17.2。把本次私下提供的 `wayfarer-0.6.0-inlay.1.jar`、[Fabric API 0.92.6+1.20.1](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.92.6%2B1.20.1/) 和 [Valkyrien Skies 2.4.11 Fabric](https://modrinth.com/mod/valkyrien-skies/version/qJr3y5vI) 放进该实例的 `mods`。只装一份远行屋。请用新世界或副本，保留原存档。
+**试装**　单独建一个 Minecraft Java 1.20.1 实例，使用 Java 17、Fabric Loader 0.17.2。把本次私下提供的 `wayfarer-0.6.0-chime.1.jar`、[Fabric API 0.92.6+1.20.1](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.92.6%2B1.20.1/) 和 [Valkyrien Skies 2.4.11 Fabric](https://modrinth.com/mod/valkyrien-skies/version/qJr3y5vI) 放进该实例的 `mods`。只装一份远行屋。请用新世界或副本，保留原存档。
 
 本版对 VS2 的随船移动做了兼容修正，请使用上面的确切版本。仓库可下载的旧包仍为 **0.5.0**，缺少新机座和家具，请勿用它加载本轮试航屋。
+
+<a id="chime-1"></a>
+
+## 沉浸感与连续性 · 慢一拍的风铃
+
+在船中央找个看得到书桌的位置。点「展开滑舱」，桌板先被撑杆托起。窗框移到水面上方，吊灯下的铜叶随着刹车向外多摆一下。等桌板落下、地图重新摊平，就能进去了。
+
+![从过道看右舷书房，先折起桌面，向外滑出两格，在窗前摊开地图，再收回](evidence/chime-1/passage.jpg)
+
+### 从松汀湾出发
+
+解压私下提供的 `Wayfarer-Chime.zip`，让存档位于 `saves/Wayfarer-Chime/level.dat`。选择「远行屋 · 慢一拍的风铃」。和平生存，关闭命令，固定暮色，湾区之外是超平坦世界。已经有船，直接上船即可。
+
+1. 读右边讲台上的信。想换窗就从左边木桶取玻璃，选一个空的快捷栏。沿台阶直走上船，空手右击面前的舵台。登船后也可以按 G 打开驾驶面板。
+2. **缓行**离开码头七八格，制动。选「飞行」，展开后点上升，再向前。到两座浮灯之间制动，选「浮航」。等船降到湖面，收好旋翼。
+3. 站在舵台前的固定台阶上，右边留空。选「展开滑舱」，按 Esc，向右看。也可以留在驾驶面板，滑动中点「中止滑动」，看书房沿原路退回。关好柜门，让出滑道和舱顶再试。
+4. 等锁好再走进去。书房柜门通往左舷的同一只嵌墙柜，里面放着九个面包和一封信。收舱前先回到中间。要出发就点「收起滑舱」。「原地固定」会解除定程，留在展开位置，想再次滑动需要重新整备。
+
+### 给湖风留个座位
+
+书房收好后，在湖心停稳，面向船尾。上船台阶的左手边嵌了一块金属枢轴。站在固定甲板上，空手右击枢轴。等地板、窗和回檐依次锁好，再走出去。可以在舵台收回，或空手再点一次枢轴。潜行空手点已收起的枢轴可改图。这条五格宽的回廊正好避开两侧的折冠，扩宽时留意旋翼通道。
+
+![松汀湾船尾的折翼从枢轴依次展开再收回](evidence/chime-1/wing.jpg)
+
+### 近看变形
+
+- 滑舱停在两端时，模型从实际方块读取窗材、灯档与家具状态。滑动中，沿用同一套绘制和局部投光。铜叶受加减速牵动，折桌、丝杠和锁扣各有自己的节奏。
+- [房车翼梁](evidence/chime-1/rack.jpg)从舷侧伸出，翼尖叶轮跟着升力轴转。[白鲸号的双色潜舵](evidence/chime-1/fin.jpg)绕同一根轴翻转。自制折翼在关节处检测到障碍会[沿原路收回](evidence/chime-1/turnback.jpg)。
+- 滑舱仍需清场，不能搭便车。[中止或途中占道](evidence/chime-1/stop.jpg)时会退回。退出世界、失去驾驶员或结构被破坏时优先恢复幸存的起点占位。保留完整存档副本再更新。
+
+[驾驶面板三个动作](evidence/chime-1/helm.jpg) · [第一人称](evidence/chime-1/aboard.jpg) · [铜铃近景](evidence/chime-1/chime.jpg) · [连续交接帧](evidence/chime-1/joins.jpg)
+
+[同机位对照、测试条件、性能与限制](evidence/chime-1/checks.txt) · [本轮任务与恢复方法](TASK.md#immersion-and-continuity)
 
 <a id="inlay-1"></a>
 
@@ -534,7 +567,7 @@ WASD 行走，右击控制台或龙骨操纵。G 是默认面板快捷键。前�
 
 ## 工程和前置
 
-使用 JDK 17、Gradle 8.12、Fabric Loom 1.10.5。在模组目录执行 `gradle check build`。其中 `pilotageCheck` 和 `voyageCheck` 运行导航与船体回归测试。成功构建后在 `build/libs/` 中取与 `build.gradle` 版本一致的重映射 JAR。客户端与服务端需相同版本的模组和前置。本轮已通过构建和回归，见[试验条件及校验值](evidence/keel-1/checks.txt)。
+使用 JDK 17、Gradle 8.12、Fabric Loom 1.10.5。在模组目录执行 `gradle check build`。其中 `pilotageCheck` 和 `voyageCheck` 运行导航与船体回归测试。成功构建后在 `build/libs/` 中取与 `build.gradle` 版本一致的重映射 JAR。客户端与服务端需相同版本的模组和前置。本轮已通过构建和回归，见[试验条件及校验值](evidence/chime-1/checks.txt)。
 
 - [Fabric API 0.92.6+1.20.1](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.92.6+1.20.1/fabric-api-0.92.6+1.20.1.jar)
 - [Valkyrien Skies 2.4.11 Fabric](https://modrinth.com/mod/valkyrien-skies/version/qJr3y5vI) 负责连续刚体、碰撞、移动方块和乘员随动。远行屋负责车体、推力与姿态控制、驾驶台、变形、密封判断和舱内水环境。无需 Create、Eureka、Trackwork、Numen 或联网服务。
