@@ -47,8 +47,30 @@ final class WingPlanTest {
         check(w.status()==5 && !w.moving(),"cold open");
         var saved=new CompoundTag();w.write(saved,false);w.read(saved,false);
         check(w.design(new BlockPos(-2,0,1)).equals(arch)&&w.out(),"design lost");
+        var view=new CompoundTag();w.write(view,true);
+        var client=new Wings();client.read(view,true);
+        check(client.visible().size()==1&&!client.moving(),"locked wing missing from client");
+        var visible=client.visible().get(0);
+        check(client.tiles(visible).equals(arch.layout()),"locked layout changed");
+        check(!view.contains("WingPlans"),"draft sent to client");
+        client.read(new CompoundTag(),true);
+        check(client.visible().isEmpty(),"stale wing after stowing");
+        // On the stern the two folded crowns reserve one lane each.
+        var bay=new WingPlan("0011111"+"0021112"+"0021512"+"0043334"+"0043334"+"0024542"+"0004440",3,2,3,21);
+        check(bay.issue()==null,"stern joints");
+        motion(bay);
+        var root=new BlockPos(1,1,2);
+        for(int x:new int[]{-3,3}){
+            var fan=new RigPlan.Mount(new BlockPos(x,2,2),RigPlan.Kind.FAN,Direction.SOUTH);
+            var swept=fan.space(Hull.Mode.SEA,Hull.Mode.SEA);
+            for(var column:bay.envelope()){
+                var at=Parlor.cell(root,Direction.SOUTH,column.x(),column.depth());
+                for(int y=column.min();y<=column.max();y++)check(!swept.contains(at.above(y)),"fan lane");
+            }
+        }
         t.putLong("Start",220);t.putBoolean("Deploy",false);data.put("WingMotion",t);
         w.read(data,true);check(w.status()==6 && w.animation().tick(227)==arch.ticks()-7,"reverse");
+        check(w.visible().equals(List.of(w.animation().mount())),"retracting wing not masked");
         var disk=new CompoundTag();w.write(disk,false);w.read(disk,false);check(!w.out(),"motion survived on disk");
         System.out.println("Wing checks passed: "+count+" full layouts, three cutouts, clearance, four bearings, editing and NBT");
     }

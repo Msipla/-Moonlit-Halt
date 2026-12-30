@@ -12,6 +12,32 @@ import net.minecraft.util.Mth;
 /** All rotations use the actual seam between the locked plates. Scrubbing and stowing
  * sample the very same path as deployment, including the pauses between strokes. */
 final class WingRenderer {
+    static void render(Drive d,double now,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
+        var stroke=d.wings.animation();
+        for(var m:d.wings.visible()){
+            if(stroke!=null&&stroke.mount().root().equals(m.root())){
+                draw(pose,buffers,light,overlay,m.root(),m.face(),m.plan(),stroke.tiles(),stroke.tick(now));
+                continue;
+            }
+            var root=d.getBlockPos().offset(m.root());
+            pose.pushPose();
+            ParlorRenderer.orient(m.root(),m.face(),pose);
+            var renderer=Minecraft.getInstance().getBlockRenderer();
+            for(var tile:d.wings.tiles(m)){
+                var pos=tile.pos(root,m.face());
+                var w=d.getLevel();
+                if(!w.hasChunkAt(pos))continue;
+                var actual=w.getBlockState(pos);
+                if(!actual.is(Wayfarer.WING))continue;
+                pose.pushPose();
+                position(pose,m.plan(),tile,m.plan().ticks());
+                var s=actual.setValue(WingPanel.FACING,Direction.NORTH);
+                renderer.renderSingleBlock(s,pose,buffers,light,overlay);
+                pose.popPose();
+            }
+            pose.popPose();
+        }
+    }
     static void draw(PoseStack pose,MultiBufferSource buffers,int light,int overlay,BlockPos root,Direction face,
                      WingPlan plan,List<WingPlan.Tile> tiles,float tick) {
         var renderer=Minecraft.getInstance().getBlockRenderer();

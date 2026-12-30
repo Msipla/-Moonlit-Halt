@@ -87,12 +87,7 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         if(Minecraft.getInstance().screen instanceof Shipyard yard)yard.drawn(ship.getId());
         var spin=shafts.computeIfAbsent(drive,k->new Motion());
         spin.rail.draw(drive,world.getGameTime()+(double)partial,pose,buffers,overlay);
-        var stroke=drive.wings.animation();
-        if(stroke!=null) {
-            var wing=stroke.mount();
-            WingRenderer.draw(pose,buffers,light,overlay,wing.root(),wing.face(),wing.plan(),stroke.tiles(),
-                stroke.tick(world.getGameTime()+(double)partial));
-        }
+        WingRenderer.render(drive,world.getGameTime()+(double)partial,pose,buffers,light,overlay);
         if (drive.patio.moving()) {
             var annex=drive.patio;
             float progress=annex.progress(world.getGameTime()+(double)partial);
@@ -127,11 +122,9 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
         boolean near = viewer != null && viewer.distanceToSqr(center.x(), center.y(), center.z()) < 32 * 32;
         int lit=LightTexture.pack(Math.max(6,LightTexture.block(light)),Math.max(10,LightTexture.sky(light)));
         if(!drive.motors.isEmpty())spin.plant.draw(drive,pose,buffers,now,onboard?Cockpit.log.rotation(partial):angle,lit,overlay);
-        if(drive.shift==null||drive.plan()==Design.CUSTOM){
-            if(spin.frame!=null&&!spin.frame.hold(drive.form(),now,pose,buffers,lit,overlay))spin.frame=null;
-        }else{
-            if(spin.frame==null||!drive.shift.equals(spin.frame.change))spin.frame=new FrameMotion(drive.shift,drive.plan());
-            spin.frame.render(drive,progress,pose,buffers,lit,overlay);
+        if(drive.plan()==Design.ROVER||drive.plan()==Design.BELUGA){
+            if(spin.frame==null||!spin.frame.matches(drive))spin.frame=new FrameMotion(drive);
+            spin.frame.render(drive,progress,angle,pose,buffers,lit,overlay);
         }
         if(modular){
             float roll=spin.travel(now,drive.form()==Hull.Mode.LAND?velocity:0);

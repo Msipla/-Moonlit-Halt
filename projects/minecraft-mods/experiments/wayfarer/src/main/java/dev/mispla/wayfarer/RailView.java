@@ -19,6 +19,7 @@ final class RailView {
     private final Map<BlockPos,Integer> surveyed=new java.util.TreeMap<>();
     private long sampleTick=Long.MIN_VALUE;
     private boolean travelling,wasOpen;
+    private long arrival=Long.MIN_VALUE;
 
     // Ambient light travels through the local columns. A cabin lamp travels
     // with its contents. Flood the little room once, never once per frame.
@@ -62,13 +63,20 @@ final class RailView {
             return LightTexture.pack(Math.max((int)Math.round(block),local),(int)Math.round(sky));
         }
     }
+    private final Map<BlockPos,Ambient> deckLight=new java.util.HashMap<>();
+    private final Map<BlockPos,BlockState> fixed=new java.util.LinkedHashMap<>();
     private final class Carriage implements BlockAndTintGetter {
         final Level w;
         final BlockPos base;
         final float partial;
         final Map<BlockPos,Integer> samples=new java.util.HashMap<>();
         final double now;
-        Carriage(Drive drive,float step,double time){
+        final boolean stationary;
+        final float distance;
+        Carriage(Drive drive,float step,double time,boolean anchored){
+            stationary=anchored;
+            distance=step;
+            if(anchored)step=0;
             now=time;
             w=drive.getLevel();
             int whole=(int)step;
@@ -76,6 +84,10 @@ final class RailView {
             partial=step-whole;
         }
         public BlockState getBlockState(BlockPos p){
+            if(stationary){
+                var at=base.offset(p);
+                return MovingSurfaces.managed(at)||!w.hasChunkAt(at)?Loft.EMPTY:w.getBlockState(at);
+            }
             var id=cells.get(p);
             return id==null?Loft.EMPTY:SlidePlan.material(id);
         }
@@ -91,13 +103,30 @@ final class RailView {
             Integer cached=samples.get(cell);
             if(cached!=null)return cached;
             var at=base.offset(cell);
+            // The sky over the well and the light spilling off its moving
+            // floor are independent of the source cell's physical placeholder.
+            boolean well=stationary&&cell.getY()==plan.low().getY()&&MovingSurfaces.managed(at);
+            if(well)at=at.above(plan.high().getY()-cell.getY()+1);
             int lo=sample(at),hi=partial==0?lo:sample(at.relative(plan.face()));
             float sky=net.minecraft.util.Mth.lerp(partial,LightTexture.sky(lo),LightTexture.sky(hi));
             float block=net.minecraft.util.Mth.lerp(partial,LightTexture.block(lo),LightTexture.block(hi));
-            int packed=ambient.computeIfAbsent(cell.immutable(),p->new Ambient())
-                .expose(now,sky,block,fill.getOrDefault(cell,0));
+            if(well){
+                int stop=(int)distance;
+                var p=cell.relative(plan.face(),-stop);
+                int a=spill(p),b=spill(p.relative(plan.face(),-1));
+                block=Math.max(block,net.minecraft.util.Mth.lerp(distance-stop,a,b));
+            }
+            int packed=(stationary?deckLight:ambient).computeIfAbsent(cell.immutable(),p->new Ambient())
+                .expose(now,sky,block,stationary?0:fill.getOrDefault(cell,0));
             samples.put(cell.immutable(),packed);
             return packed;
+        }
+        private int spill(BlockPos p){
+            var a=plan.low();var b=plan.high();
+            int x=Math.max(a.getX(),Math.min(b.getX(),p.getX()));
+            int z=Math.max(a.getZ(),Math.min(b.getZ(),p.getZ()));
+            int light=fill.getOrDefault(new BlockPos(x,p.getY(),z),0);
+            return Math.max(0,light-Math.abs(x-p.getX())-Math.abs(z-p.getZ()));
         }
         public int getBrightness(LightLayer layer,BlockPos p){
             int color=light(p);
@@ -112,28 +141,51 @@ final class RailView {
     private void survey(Drive drive,long tick){
         var s=drive.slide;
         if(plan==s.plan&&sampleTick==tick&&travelling==s.moving()&&wasOpen==s.open)return;
+        if(travelling&&!s.moving()&&s.plan.equals(plan))arrival=tick;
         sampleTick=tick;
-        if(!s.plan.equals(plan)){taps.clear();ambient.clear();bell.reset();fill=Map.of();cells=Map.of();}
+        if(!s.plan.equals(plan)){taps.clear();ambient.clear();deckLight.clear();arrival=Long.MIN_VALUE;bell.reset();fill=Map.of();cells=Map.of();}
         plan=s.plan;
         travelling=s.moving();wasOpen=s.open;
-        surveyed.clear();
-        if(travelling){
-            surveyed.putAll(s.cargo());
-        }else{
-            var world=drive.getLevel();
-            for(var p:plan.sweep()){
-                var at=drive.getBlockPos().offset(p);
-                if(!world.hasChunkAt(at))continue;
-                var state=world.getBlockState(at);
-                int id;
-                if(state.is(Wayfarer.SHOE))id=state.getValue(SlideRail.Shoe.ID);
-                else if(MovingSurfaces.carries(state))id=SlidePlan.code(state);
-                else continue;
-                var home=s.open?p.relative(plan.face(),-plan.travel()):p.immutable();
-                surveyed.put(home,id);
-                if(state.is(Furnishing.PENDANT.block())&&world.getBlockEntity(at) instanceof Furniture.Pivot pivot
-                    &&tick-pivot.tap<28)taps.put(home,pivot.tap);
+        surveyed.clear();fixed.clear();
+        if(travelling)surveyed.putAll(s.cargo());
+        var world=drive.getLevel();
+        for(var p:plan.sweep()){
+            var at=drive.getBlockPos().offset(p);
+            if(!world.hasChunkAt(at))continue;
+            if(p.getY()==plan.low().getY()){
+                var deck=world.getBlockState(at.below());
+                if(MovingSurfaces.decking(deck))fixed.put(p.below(),deck);
             }
+            var state=world.getBlockState(at);
+            if(travelling&&state.is(Wayfarer.SHOE))continue;
+            int id;
+            if(state.is(Wayfarer.SHOE))id=state.getValue(SlideRail.Shoe.ID);
+            else if(MovingSurfaces.carries(state))id=SlidePlan.code(state);
+            else continue;
+            var home=s.open?p.relative(plan.face(),-plan.travel()):p.immutable();
+            if(travelling){
+                // A late obstruction stays where it was placed. Ignore real
+                // cargo that arrived just before the corresponding drive packet.
+                var other=s.open?p:p.relative(plan.face(),-plan.travel());
+                if(s.cargo().getOrDefault(home,-1)!=id&&s.cargo().getOrDefault(other,-1)!=id)
+                    fixed.put(p.immutable(),state);
+                continue;
+            }
+            surveyed.put(home,id);
+            if(state.is(Furnishing.PENDANT.block())&&world.getBlockEntity(at) instanceof Furniture.Pivot pivot
+                &&tick-pivot.tap<28)taps.put(home,pivot.tap);
+        }
+        // Server BE and section packets may straddle a client tick. Retain
+        // the just-landed model only while its source still has a shoe or
+        // its landing cells have not yet arrived. Edits win thereafter.
+        if(!travelling&&arrival!=Long.MIN_VALUE){
+            boolean waiting=tick>=arrival&&tick-arrival<3&&cells.entrySet().stream().anyMatch(e->{
+                var pos=drive.getBlockPos().offset(plan.at(e.getKey(),wasOpen));
+                var actual=world.getBlockState(pos);
+                return actual.isAir()||actual.is(Wayfarer.SHOE);
+            });
+            if(waiting)return;
+            arrival=Long.MIN_VALUE;
         }
         if(!surveyed.equals(cells)){
             cells=new java.util.LinkedHashMap<>(surveyed);
@@ -153,8 +205,20 @@ final class RailView {
         float swing=bell.sample(now,step);
         boolean aboard=HelmRenderer.linked(d);
         float mode=aboard?FurnitureRenderer.dial(now):-1;
-        var moving=new Carriage(d,step,now);
+        var moving=new Carriage(d,step,now,false);
         var renderer=net.minecraft.client.Minecraft.getInstance().getBlockRenderer();
+        if(!fixed.isEmpty()){
+            // The exposed planks below the bay stay attached to the hull.
+            // Never let their light follow a discrete section mesh upload.
+            var deck=new Carriage(d,step,now,true);
+            fixed.forEach((p,state)->{
+                pose.pushPose();
+                pose.translate(p.getX(),p.getY(),p.getZ());
+                renderer.renderBatched(state,p,deck,pose,
+                    buffers.getBuffer(ItemBlockRenderTypes.getMovingBlockRenderType(state)),true,random);
+                pose.popPose();
+            });
+        }
         pose.pushPose();
         pose.translate(face.getStepX()*step,0,face.getStepZ()*step);
         for(var cell:cells.entrySet()){

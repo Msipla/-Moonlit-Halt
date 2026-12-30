@@ -20,6 +20,10 @@ final class Wings {
     private final Map<BlockPos,Mount> open=new LinkedHashMap<>();
     private Edit edit;
     private Stroke motion;
+    private List<Mount> visible=List.of();
+    private final Map<Mount,List<WingPlan.Tile>> raised=new HashMap<>();
+    List<WingPlan.Tile> tiles(Mount m){return raised.get(m);}
+    List<Mount> visible(){return visible;}
 
     private record Edit(BlockPos root,Direction face,long ticket,long expires) {}
     record Mount(BlockPos root,Direction face,WingPlan plan) {}
@@ -51,10 +55,15 @@ final class Wings {
         return new Mount(root,Direction.from2DDataValue(side),plan);
     }
 
-    // Only moving geometry needs client sync. On disk the authoritative state is
-    // the last atomically placed set of tiles. Loading never replays a half stroke.
+    // Sync only exposed tiles and the current stroke, never stored drafts.
+    // A save still contains only the atomically placed sets and their plans.
     void write(CompoundTag tag,boolean client) {
         if(client) {
+            if(!open.isEmpty()){
+                var panels=new ListTag();
+                for(var m:open.values())panels.add(pack(m));
+                tag.put("WingPanels",panels);
+            }
             if(motion!=null) {
                 var t=pack(motion.mount);
                 t.putLong("Start",motion.start);
@@ -73,13 +82,22 @@ final class Wings {
         tag.put("WingPlans",list);
     }
     void read(CompoundTag tag,boolean client) {
-        designs.clear();open.clear();edit=null;motion=null;
+        designs.clear();open.clear();edit=null;motion=null;visible=List.of();raised.clear();
         if(client) {
+            var panels=tag.getList("WingPanels",Tag.TAG_COMPOUND);
+            for(int i=0;i<Math.min(panels.size(),LIMIT);i++){
+                var m=unpack(panels.getCompound(i));
+                if(m!=null)open.put(m.root,m);
+            }
             if(tag.contains("WingMotion",Tag.TAG_COMPOUND)) {
                 var t=tag.getCompound("WingMotion");
                 var m=unpack(t);
                 if(m!=null)motion=new Stroke(m,t.getBoolean("Deploy"),t.getLong("Start"));
             }
+            var drawn=new ArrayList<>(open.values());
+            for(var m:drawn)raised.put(m,m.plan.layout());
+            if(motion!=null&&!open.containsKey(motion.mount.root))drawn.add(motion.mount);
+            visible=List.copyOf(drawn);
             return;
         }
         var list=tag.getList("WingPlans",Tag.TAG_COMPOUND);
@@ -237,7 +255,7 @@ final class Wings {
                 if(!w.setBlock(pos,expected.setValue(WingPanel.INK,ink),net.minecraft.world.level.block.Block.UPDATE_CLIENTS))return;
                 designs.put(mount.root,next);
                 open.put(mount.root,new Mount(mount.root,mount.face,next));
-                d.setChanged();
+                d.syncHull();
                 d.say(p,"折翼图已同步  ·  第 "+(tile.row()+1)+" 排");
                 return;
             }
@@ -281,6 +299,15 @@ final class Wings {
         }
         if(!done && issue==null) {
             if(seam)sound(d,ship,SoundEvents.WOODEN_TRAPDOOR_OPEN,1.08f);
+            return;
+        }
+        if(issue!=null&&motion.deploy&&elapsed>0){
+            // No tiles have been committed yet. Retrace the exact hinge
+            // sequence up to this seam, including a veto at the final latch.
+            motion=new Stroke(m,false,w.getGameTime()-total+Math.min(elapsed,total));
+            sound(d,ship,Wayfarer.BRAKE,1.14f);
+            if(owner!=null)d.say(owner,issue+" · 折翼正在退回");
+            d.syncHull();
             return;
         }
         if(issue==null && motion.deploy && !change(d,m,true))issue="面板落位失败，请检查空间";

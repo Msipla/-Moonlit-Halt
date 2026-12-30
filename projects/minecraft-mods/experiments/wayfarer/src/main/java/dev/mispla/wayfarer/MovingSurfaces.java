@@ -11,55 +11,94 @@ import net.minecraft.world.level.block.state.BlockState;
  * Selection, skylight, physics and server state still see the actual blocks. */
 public final class MovingSurfaces {
     private MovingSurfaces(){}
-    private static final Area[] NONE=new Area[0];
-    private static volatile Area[] areas=NONE;
+    private record Mask(List<Area> rooms,Set<BlockPos> plates,Set<BlockPos> wings){}
+    private static final Mask EMPTY=new Mask(List.of(),Set.of(),Set.of());
+    private static volatile Mask current=EMPTY;
+    private record Shell(Design design,SlidePlan rail,List<Wings.Mount> mounts){
+        Shell(Drive d){this(d.plan(),d.slide.plan,d.wings.visible());}
+        boolean matches(Drive d){return design==d.plan()&&Objects.equals(rail,d.slide.plan)&&mounts.equals(d.wings.visible());}
+    }
+    private static final Map<BlockPos,Shell> hulls=new HashMap<>();
     private record Area(BlockPos keel,SlidePlan plan,BlockPos min,BlockPos max) {
         Area(BlockPos k,SlidePlan p){
             this(k,p,k.offset(p.low()).relative(p.face(),p.face().getAxisDirection().getStep()<0?p.travel():0),
                 k.offset(p.high()).relative(p.face(),p.face().getAxisDirection().getStep()>0?p.travel():0));
         }
+        boolean column(BlockPos p){
+            return p.getX()>=min.getX()&&p.getX()<=max.getX()&&p.getZ()>=min.getZ()&&p.getZ()<=max.getZ();
+        }
         boolean contains(BlockPos p){
-            return p.getX()>=min.getX()&&p.getX()<=max.getX()&&p.getZ()>=min.getZ()&&p.getZ()<=max.getZ()
-                &&p.getY()>=min.getY()&&p.getY()<=max.getY();
+            return column(p)&&p.getY()>=min.getY()&&p.getY()<=max.getY();
         }
         void invalidate(LevelRenderer r){
             r.setBlocksDirty(min.getX()-1,min.getY()-1,min.getZ()-1,max.getX()+1,max.getY()+1,max.getZ()+1);
         }
     }
-    static void clear(){areas=NONE;}
+    static void clear(){current=EMPTY;hulls.clear();}
     static void update(){
-        var world=Minecraft.getInstance().level;
+        var mc=Minecraft.getInstance();
         int count=0;
         for(var d:Waterline.visible){
-            if(d.isRemoved()||d.getLevel()!=world||d.slide.plan==null)continue;
-            if(count>=areas.length||!areas[count].keel.equals(d.getBlockPos())||
-                !areas[count].plan.equals(d.slide.plan)){rebuild();return;}
+            if(d.isRemoved()||d.getLevel()!=mc.level)continue;
+            var shell=hulls.get(d.getBlockPos());
+            if(shell==null||!shell.matches(d)){rebuild(mc);return;}
             count++;
         }
-        if(count!=areas.length)rebuild();
+        if(count!=hulls.size())rebuild(mc);
     }
-    private static void rebuild(){
-        var mc=Minecraft.getInstance();
-        var next=new ArrayList<Area>();
+    private static void rebuild(Minecraft mc){
+        hulls.clear();
+        var rooms=new ArrayList<Area>();
+        var plates=new HashSet<BlockPos>();
+        var wings=new HashSet<BlockPos>();
         for(var d:Waterline.visible){
-            if(!d.isRemoved()&&d.getLevel()==mc.level&&d.slide.plan!=null)
-                next.add(new Area(d.getBlockPos(),d.slide.plan));
+            if(d.isRemoved()||d.getLevel()!=mc.level)continue;
+            var k=d.getBlockPos();
+            hulls.put(k,new Shell(d));
+            if(d.slide.plan!=null)rooms.add(new Area(k,d.slide.plan));
+            for(var p:FrameMotion.slots(d.plan()))plates.add(k.offset(p));
+            for(var wing:d.wings.visible()){
+                var root=k.offset(wing.root());
+                for(var tile:wing.plan().layout())wings.add(tile.pos(root,wing.face()));
+            }
         }
-        var old=Arrays.asList(areas);
-        areas=next.toArray(Area[]::new);
-        for(var a:old)if(!next.contains(a))a.invalidate(mc.levelRenderer);
-        for(var a:next)if(!old.contains(a))a.invalidate(mc.levelRenderer);
+        var old=current;
+        current=new Mask(List.copyOf(rooms),Set.copyOf(plates),Set.copyOf(wings));
+        for(var a:old.rooms)if(!rooms.contains(a))a.invalidate(mc.levelRenderer);
+        for(var a:rooms)if(!old.rooms.contains(a))a.invalidate(mc.levelRenderer);
+        refresh(mc.levelRenderer,old.plates,plates);
+        refresh(mc.levelRenderer,old.wings,wings);
+    }
+    private static void refresh(LevelRenderer r,Set<BlockPos> before,Set<BlockPos> after){
+        if(before.equals(after))return;
+        var sections=new HashSet<net.minecraft.core.SectionPos>();
+        for(var p:before)if(!after.contains(p))sections.add(net.minecraft.core.SectionPos.of(p));
+        for(var p:after)if(!before.contains(p))sections.add(net.minecraft.core.SectionPos.of(p));
+        for(var s:sections)r.setBlocksDirty(s.minBlockX()-1,s.minBlockY()-1,s.minBlockZ()-1,
+            s.maxBlockX()+1,s.maxBlockY()+1,s.maxBlockZ()+1);
     }
 
     static boolean carries(BlockState s){
         return !s.isAir()&&SlidePlan.code(s)>0&&(!s.hasBlockEntity()||s.getBlock() instanceof Furniture);
     }
+    static boolean decking(BlockState s){
+        return !s.hasBlockEntity()&&s.getLightEmission()==0&&s.isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE,BlockPos.ZERO)
+            &&SlidePlan.code(s)>0;
+    }
     static boolean managed(BlockPos pos){
-        for(var area:areas)if(area.contains(pos))return true;
+        for(var area:current.rooms)if(area.contains(pos))return true;
         return false;
     }
     public static BlockState terrain(BlockPos pos,BlockState actual){
-        if(areas.length==0||actual.isAir()||!managed(pos))return actual;
-        return actual.is(Wayfarer.SHOE)||carries(actual)?Loft.EMPTY:actual;
+        if(actual.isAir())return actual;
+        var mask=current;
+        if(actual.getBlock() instanceof FramePlate&&mask.plates.contains(pos))return Loft.EMPTY;
+        if(actual.is(Wayfarer.WING)&&mask.wings.contains(pos))return Loft.EMPTY;
+        for(var a:mask.rooms){
+            if(!a.column(pos))continue;
+            if(pos.getY()==a.min.getY()-1&&decking(actual))return Loft.EMPTY;
+            if(a.contains(pos)&&(actual.is(Wayfarer.SHOE)||carries(actual)))return Loft.EMPTY;
+        }
+        return actual;
     }
 }
