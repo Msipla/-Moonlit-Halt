@@ -1,0 +1,3 @@
+FAIL vanilla comparator through stone reads one
+FAIL comparator follows two real hopper transfers through solid block
+FAIL mounting the comparator wakes it again
