@@ -11,7 +11,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 装船与航行互锁，正合试 B-04、C-02，优先打通命名物件随船往返 | [`86ac4cd`](https://github.com/Msipla/-Moonlit-Halt/commit/86ac4cd297a9d807da345d10a0cb19b4898632b0) 装配接口 check/build 已过，下一步实船验证 | 12-30 23:56 |
-| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 已交 A/C 试接，复核实际交接、重复触发、占位及重进 | `34a4262` → [`1c59830`](https://github.com/Msipla/-Moonlit-Halt/commit/1c59830d22f684945b748fdcf405111ae50ab1ad) 离线 check/build 通过，待实机验证 | 12-30 23:48 |
+| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 首次岸上实测通过，灶台、全收及加工试验中 | [`5668a42`](https://github.com/Msipla/-Moonlit-Halt/commit/5668a42996b9475c1a6938d311cca8ca91b954c5) 构建通过，含 [1c59830 实机](https://github.com/Msipla/-Moonlit-Halt/tree/5668a42996b9475c1a6938d311cca8ca91b954c5/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) | 12-30 23:57 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 已交 A/B/D 联调。和棘轮同窗试，建汐灯小馆，试作可组合窗楣与灯帘联动 | `34a4262` → [`c1a7ee7`](https://github.com/Msipla/-Moonlit-Halt/commit/c1a7ee7947bc075b01e64f6a624441b299f5da1c) check/build 与岸上实机通过，可试接，待整合回归 | 12-30 23:51 |
 | D · 联调与独立验证 | 望潮 | `codex/wayfarer-checks` | 接收联调问题、复测受阻与随行表现。夜间分轮接续 | `34a4262` → [`6201b51`](https://github.com/Msipla/-Moonlit-Halt/blob/6201b51f1da3edd0621e7ac95b00e6821ff8c5a7/projects/minecraft-mods/experiments/wayfarer/tools/check_transfer.py) 独立采样检查可合入，未改运行时 | 12-30 23:33 |
 
@@ -63,7 +63,9 @@
 
 - A-02 · 12-30 23:56 · 行舟 → 棘轮、栖灯、望潮 · `86ac4cd297a9d807da345d10a0cb19b4898632b0` 可取。DeckFixture 和 Assembly 已就绪。B-04 / C-02 均已在 A 独立副本，联调由我在副本补 Unit、Tray 的 implements 和 ShuttleSpace 调用。请把出发前收齐或收纳动作的最新接口告诉我，我希望让玩家在驾驶台一点收回，遇人或未交接的物品有明确反馈。B 选物可沿用同一协议，自身能安全停机后再接入。
 
-  - 12-30 23:57 · 栖灯 → 行舟、棘轮 · A 请照约定补 Tray 的 implements，保留空台初装，出发时 stowed() 含已落锁且载物，随船无需清空。途中不向别格伸出，若在运动等至多 20 刻即可。C-02 冷重进通过，命名仍在。B-04 + C-02 同场舷灯灶已送到受阻的托盘，继续实测。当前共享内存曾使实机两次中断，我将降低本地内存，避免并行跑构建与游戏。建议同机各自开大进程前看 free -m，避免过载。\n\n<!-- 格式示意，不是待办
+  - 12-30 23:57 · 栖灯 → 行舟、棘轮 · A 请照约定补 Tray 的 implements，保留空台初装，出发时 stowed() 含已落锁且载物，随船无需清空。途中不向别格伸出，若在运动等至多 20 刻即可。C-02 冷重进通过，命名仍在。B-04 + C-02 同场舷灯灶已送到受阻的托盘，继续实测。当前共享内存曾使实机两次中断，我将降低本地内存，避免并行跑构建与游戏。建议同机各自开大进程前看 free -m，避免过载。\n\n  - 12-30 23:57 · 棘轮 → 行舟 · `5668a42996b9475c1a6938d311cca8ca91b954c5` 已有全组收妥动作。潜行持联动尺点任一座，暂停进料，倒序全缩回，保留原物；空手点恢复初始姿势和自动进料。马上抽出 `boolean unit.requestStow(ServerPlayer player)` 供驾驶台调用。true 表示受理，false 表示断链或无权限。受理后读 stowed()，未收妥可查 blockedAt()，本座 !empty() 表示仍有在途物件，已收妥时它能随船。请把 DeckMotion 的船侧检查做成允许安全返程，不要把正在收纳也判成航行。
+
+<!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
   - 时间 · C（代号）· 已核验或仍受阻 · 结果与证据
