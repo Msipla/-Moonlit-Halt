@@ -25,11 +25,15 @@ final class HelmRenderer implements BlockEntityRenderer<Helm.Station> {
             ||hit.getType()!=net.minecraft.world.phys.HitResult.Type.BLOCK)return false;
         var s=mc.level.getBlockState(hit.getBlockPos());
         if(s.is(Wayfarer.FAN)){
-            String action=Cockpit.mode==2||Cockpit.running||ShiftDisplay.current()!=null?"收桨停稳后可以调光":
+            var ship=VSGameUtilsKt.getLoadedShipManagingPos(mc.level,hit.getBlockPos());
+            boolean here=ship!=null&&Cockpit.ticks>0&&Cockpit.keel!=null&&
+                ship==VSGameUtilsKt.getLoadedShipManagingPos(mc.level,Cockpit.keel);
+            String action=ship==null?"空手调光  ·  装船后可联动":!here||!Cockpit.pilot?"由船上驾驶员调光":
+                Cockpit.mode>=2||Cockpit.running||ShiftDisplay.current()!=null?"收桨停稳后可以调光":
                 mc.player.isShiftKeyDown()?"单独调光":"调节灯组  ·  潜行只调本灯";
             return caption(g,mc,"折冠旋翼  /  "+action);
         }
-        if(s.is(Furnishing.PENDANT.block()))return caption(g,mc,"月白吊灯  /  空手调光  ·  放下卷帘可挡风");
+        if(s.is(Furnishing.PENDANT.block()))return caption(g,mc,"月白吊灯  /  空手调光  ·  潜行试铃看风路");
         if(!(mc.level.getBlockEntity(hit.getBlockPos()) instanceof Helm.Station desk)||!linked(desk))return false;
         String use=mc.options.keyUse.getTranslatedKeyMessage().getString();
         String label=use+"  驾驶台";
@@ -53,7 +57,7 @@ final class HelmRenderer implements BlockEntityRenderer<Helm.Station> {
     }
     private static boolean caption(net.minecraft.client.gui.GuiGraphics g,net.minecraft.client.Minecraft mc,String label){
         label=Instruments.fit(mc.font,label,g.guiWidth()-24);
-        int x=g.guiWidth()/2,y=g.guiHeight()-69,r=mc.font.width(label)/2+6;
+        int x=g.guiWidth()/2,y=g.guiHeight()-98,r=mc.font.width(label)/2+6;
         g.fill(x-r,y,x+r,y+15,0xda0c1b1f);
         g.drawCenteredString(mc.font,label,x,y+3,mc.player.isShiftKeyDown()?Instruments.GOLD:Instruments.FOAM);
         return true;

@@ -358,8 +358,11 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if((next==Mode.SEA||next==Mode.DIVE)&&!Double.isFinite(water(w,at(ship,0,0)))){
             say(p,"请先飞至水面上方 10 格以内");return false;
         }
-        if(next==Mode.LAND&&!Double.isFinite(ground(w,ship))){
-            say(p,"请靠近陆地再变形");return false;
+        if(next==Mode.LAND){
+            double floor=ground(w,ship);
+            if(!Double.isFinite(floor)||flooded(floor,water(w,at(ship,0,0)))){
+                say(p,"请靠近浅滩或平地再落轮");return false;
+            }
         }
         return report(p,plan==Design.CUSTOM?rig.check(w,ship,worldPosition,mode,next):
             Hull.change(w,ship,worldPosition,mode,next,plan,apply));
@@ -387,7 +390,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(!plan.modes.contains(next)||next==mode||!ownedBy(p)||!p.isAlive()||aboard(p)!=this)return;
         var w=p.serverLevel();
         var c=at(ship,0,0);
-        boolean touchdown=mode==Mode.AIR&&next==Mode.LAND;
+        if(mode==Mode.DIVE&&next==Mode.LAND){say(p,"先选浮航上浮，再到浅滩落轮");return;}
+        boolean touchdown=next==Mode.LAND;
         boolean waterEntry=(mode==Mode.AIR||mode==Mode.LAND)&&(next==Mode.SEA||next==Mode.DIVE);
         boolean surface=mode==Mode.DIVE&&(next==Mode.SEA||next==Mode.AIR);
         if(touchdown||waterEntry||surface){
@@ -396,8 +400,10 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             double target;
             if(touchdown){
                 var ground=ground(w,ship);
+                if(flooded(ground,water(w,c))){
+                    say(p,mode==Mode.SEA?"深水不能落轮，驶到浅滩或选飞行":"下方是深水，请选浮航");return;
+                }
                 if(!Double.isFinite(ground)){say(p,"先降至地面上方 8 格以内");return;}
-                if(flooded(ground,water(w,c))){say(p,"下方是深水，请选浮航");return;}
                 target=ground+Approach.GROUND;
                 if(target>c.y+.3){say(p,"附近有高地，请升高后移至平地");return;}
             }else{
@@ -458,7 +464,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             }
             if(leg.land()){
                 double floor=ground(w,ship);
-                if(!Double.isFinite(floor)||Math.abs(floor+Approach.GROUND-leg.goal())>.1){
+                if(!Double.isFinite(floor)||flooded(floor,water(w,c))||Math.abs(floor+Approach.GROUND-leg.goal())>.1){
                     park(ship);say(pilot,"落点有变，已悬停");return;
                 }
             }else if(!leg.lift(mode)){
@@ -653,10 +659,14 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         var power=power(ship);
         Boarding.check(this,ship,w,owner);
         ServerPlayer pilot=null;
-        for(ServerPlayer p:w.getEntitiesOfClass(ServerPlayer.class,new AABB(c.x-31,c.y-8,c.z-31,c.x+31,c.y+24,c.z+31))) {
-            if(!contains(ship,p))continue;
+        // The entity section index can lag behind the moving deck as chunks
+        // enter tracking range. Read the level's players directly and still
+        // require actual support or a sealed cabin on every tick.
+        var nearby=new AABB(c.x-31,c.y-8,c.z-31,c.x+31,c.y+24,c.z+31);
+        for(ServerPlayer p:w.players()) {
+            if(p.isRemoved()||p.isSpectator()||!nearby.intersects(p.getBoundingBox())||!contains(ship,p))continue;
             CREW.put(p,worldPosition);
-            if(owner==null && !p.isSpectator())claim(p);
+            if(owner==null)claim(p);
             if(p.isAlive() && ownedBy(p))pilot=p;
             if(w.getGameTime()%3==0) {
                 var data=PacketByteBufs.create();

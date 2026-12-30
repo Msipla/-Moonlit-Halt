@@ -72,11 +72,16 @@ final class CabinBell {
     }
 
     static void draw(Furniture.Pivot lamp,float dt,PoseStack p,MultiBufferSource out,int light,int overlay){
-        if(aboard==null||!HelmRenderer.linked(lamp))return;
-        float tilt=Mth.lerp(dt,last,angle);
+        boolean here=aboard!=null&&HelmRenderer.linked(lamp);
+        float tilt=here?Mth.lerp(dt,last,angle):0;
+        float elapsed=lamp.getLevel().getGameTime()-lamp.tap+dt;
+        if(elapsed>=0&&elapsed<28){
+            float fall=1-elapsed/28;
+            tilt+=23*fall*fall*Mth.sin(elapsed*.75f);
+        }
         long phase=Math.floorMod(lamp.getLevel().getGameTime(),2400);
         float beat=(float)((phase+dt)*Math.PI/12+lamp.getBlockPos().getX()%17);
-        float gust=exposed.contains(lamp.getBlockPos())?Mth.lerp(dt,oldWind,wind):0;
+        float gust=here&&exposed.contains(lamp.getBlockPos())?Mth.lerp(dt,oldWind,wind):0;
         var mesh=new RigMesh(out,overlay);
         p.pushPose();
         p.translate(.5,5.07/16,.5);

@@ -3,6 +3,7 @@ package dev.mispla.wayfarer;
 import java.util.LinkedHashMap;
 import java.util.function.Function;
 import java.util.function.Consumer;
+import java.util.function.BiConsumer;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,25 +22,68 @@ final class LanternLine {
     }
     static void trace(BlockPos root,Direction face,Function<BlockPos,BlockState> read,
                       boolean wind,Consumer<BlockPos> receive){
+        for(int row=-1;row<=1;row++)
+            row(root,face,row,LENGTH,read,(at,path)->{if(!wind||path==Path.OPEN)receive.accept(at);});
+    }
+
+    enum Path {
+        OPEN("风路通畅  ·  开桨会响，熄灯可静音"),
+        GLASS("隔窗可调光  ·  玻璃挡风"),
+        BLIND("帘子挡住了  ·  卷起再试"),
+        WALL("中间有隔断  ·  留一条空隙"),
+        NONE("移到折冠背后六格内  ·  可高低一格");
+        final String tip;
+        Path(String tip){this.tip=tip;}
+    }
+
+    // The same walk drives group dimming, wind and a hand test. Glass
+    // changes the rest of this ray, never the rows above or below it.
+    private static Path row(BlockPos root,Direction face,int height,int length,Function<BlockPos,BlockState> read,
+                            BiConsumer<BlockPos,Path> receive){
         var back=face.getOpposite();
-        for(int row=-1;row<=1;row++){
-            var p=root.above(row);
-            for(int n=1;n<=LENGTH;n++){
-                p=p.relative(back);
-                var s=read.apply(p);
-                if(s==null)break;
-                if(s.isAir())continue;
-                if(s.getBlock() instanceof Furniture f&&f.kind==Furnishing.BLIND){
-                    if(s.getValue(Furniture.FOLDED))continue;
-                    break;
-                }
-                if(lamp(s)){receive.accept(p);continue;}
-                if(!wind&&s.getBlock() instanceof AbstractGlassBlock)continue;
-                if(!wind&&row==0&&s.getBlock() instanceof RigSocket socket&&socket.kind==RigPlan.Kind.FAN
-                    &&s.getValue(FRONT)==back)receive.accept(p);
-                break;
+        var p=root.above(height);
+        Path path=Path.OPEN;
+        for(int n=1;n<=length;n++){
+            p=p.relative(back);
+            var s=read.apply(p);
+            if(s==null)return Path.WALL;
+            if(s.isAir())continue;
+            if(s.getBlock() instanceof Furniture f&&f.kind==Furnishing.BLIND){
+                if(s.getValue(Furniture.FOLDED))continue;
+                return Path.BLIND;
             }
+            if(lamp(s)){receive.accept(p,path);continue;}
+            if(s.getBlock() instanceof AbstractGlassBlock){path=Path.GLASS;continue;}
+            if(height==0&&s.getBlock() instanceof RigSocket socket&&socket.kind==RigPlan.Kind.FAN
+                &&s.getValue(FRONT)==back)receive.accept(p,path);
+            return Path.WALL;
         }
+        return path;
+    }
+
+    static int aligned(BlockPos root,Direction face,BlockPos bell){
+        int delta=bell.getY()-root.getY();
+        if(Math.abs(delta)>1)return 0;
+        int steps=Math.abs(bell.getX()-root.getX())+Math.abs(bell.getZ()-root.getZ());
+        return steps<=LENGTH&&root.above(delta).relative(face.getOpposite(),steps).equals(bell)?steps:0;
+    }
+
+    static Path path(Drive d,BlockPos bell){
+        var w=d.getLevel();
+        Path best=Path.NONE;
+        for(var m:d.rig.mounts()){
+            if(m.kind()!=RigPlan.Kind.FAN)continue;
+            var root=d.getBlockPos().offset(m.root());
+            int steps=aligned(root,m.face(),bell);
+            if(steps==0||!w.hasChunkAt(root)||!m.matches(w.getBlockState(root)))continue;
+            // Stop at the lamp itself so the far side cannot veto a connection.
+            var result=row(root,m.face(),bell.getY()-root.getY(),steps-1,at->
+                !w.hasChunkAt(at)?null:w.getBlockState(at),
+                (at,path)->{});
+            if(result.ordinal()<best.ordinal())best=result;
+            if(best==Path.OPEN)break;
+        }
+        return best;
     }
     static void dim(ServerPlayer p,BlockPos pos,BlockState state,Drive d){
         var w=p.serverLevel();

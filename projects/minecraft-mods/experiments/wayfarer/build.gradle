@@ -37,3 +37,19 @@ def voyageCheck = tasks.register('voyageCheck', JavaExec) {
     mainClass = 'dev.mispla.wayfarer.VoyageTest'
 }
 tasks.named('check') { dependsOn voyageCheck }
+
+def resourceCheck = tasks.register('resourceCheck') {
+    group = 'verification'
+    description = 'Parse packaged JSON before a bad entry disables a whole language or model.'
+    dependsOn tasks.named('processResources')
+    def files = fileTree(layout.buildDirectory.dir('resources/main')) { include '**/*.json' }
+    inputs.files(files)
+    doLast {
+        files.each { file ->
+            try { new groovy.json.JsonSlurper().parse(file, 'UTF-8') }
+            catch (Exception e) { throw new GradleException("Invalid resource " + file.name, e) }
+        }
+        logger.lifecycle("Parsed " + files.files.size() + " JSON resources")
+    }
+}
+tasks.named('check') { dependsOn resourceCheck }

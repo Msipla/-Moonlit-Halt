@@ -1,1 +1,1 @@
-{"required":true,"package":"dev.mispla.wayfarer.mixin","compatibilityLevel":"JAVA_17","mixins":["WaterMixin","ShipMotionMixin"],"client":["CameraMixin","CabinParticlesMixin","WaterProgramMixin","WaterUniformMixin"],"injectors":{"defaultRequire":1}}
+{"required":true,"package":"dev.mispla.wayfarer.mixin","compatibilityLevel":"JAVA_17","mixins":["WaterMixin","ShipMotionMixin"],"client":["ClientShipMotionMixin","CameraMixin","CabinParticlesMixin","WaterProgramMixin","WaterUniformMixin"],"injectors":{"defaultRequire":1}}

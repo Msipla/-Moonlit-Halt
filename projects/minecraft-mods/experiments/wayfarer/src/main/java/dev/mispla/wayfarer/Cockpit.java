@@ -530,8 +530,9 @@ public final class Cockpit implements ClientModInitializer {
                 var form=Hull.Mode.values()[n];
                 tip=!design.modes.contains(form)?"当前预设不支持这种形态":running?"请先制动停稳":
                     deckOut()?"请先收起停驻部件":n==mode&&design!=Design.AURORA?"查看变形机构 · 再点一次返回驾驶":switch(form){
-                        case LAND -> mode==2?"平地上方 8 格内慢降，停稳后落轮":"陆巡  ·  靠近地面后切换，行驶中跟随地势";
-                        case SEA -> mode==3?"先上浮，接近水面再切浮航":"水面上方 32 格内减速入水  ·  接水后换形";
+                        case LAND -> mode==2?"平地上方 8 格内慢降，停稳后落轮":mode==3?"先浮航上浮，再到浅滩落轮":
+                            mode==1?"靠近一格深的浅滩再落轮":"陆巡  ·  行驶中跟随地势";
+                        case SEA -> mode==3?"自动上浮，到水面再换形  ·  制动可中止":"水面上方 32 格内减速入水  ·  接水后换形";
                         case AIR -> mode==1||mode==3?"水面展桨后自动升 3 格  ·  制动可中止":"先展桨，再点上升  ·  制动可悬停";
                         case DIVE -> "密封后在深水上方切换  ·  接水后按下降潜入";
                     };

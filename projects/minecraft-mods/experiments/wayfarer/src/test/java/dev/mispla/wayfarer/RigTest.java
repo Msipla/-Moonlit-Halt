@@ -77,6 +77,13 @@ final class RigTest {
                 check(r.clutch()==0||r.fan()>.95,"blade before clutch");
             }
         }
+        for(var face:Direction.Plane.HORIZONTAL)for(int length=1;length<=7;length++){
+            var pos=root.relative(face.getOpposite(),length);
+            for(int y=-2;y<=2;y++)
+                check(LanternLine.aligned(root,face,pos.above(y))==(length<=6&&Math.abs(y)<=1?length:0),"lamp corridor");
+            check(LanternLine.aligned(root,face,pos.relative(face.getClockWise()))==0,"beside lamp");
+            check(LanternLine.aligned(root,face.getOpposite(),pos)==0,"front of bearing");
+        }
         System.out.println("Rig checks passed: 8 orientations, NBT limits, dock and flight clearance, 12 changes and reversal");
     }
 }

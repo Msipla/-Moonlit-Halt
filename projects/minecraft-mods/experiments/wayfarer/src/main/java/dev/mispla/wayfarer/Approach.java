@@ -20,6 +20,8 @@ record Approach(Mode target, double goal, long start) {
     String label(Mode current,double y){
         if(lift(current))return "离水爬升";
         if(current==Mode.DIVE)return "上浮交接";
+        if(land()&&current==Mode.SEA)return "浅滩落轮";
+        if(!land()&&current==Mode.LAND)return "缓降入水";
         return land()?"缓降着陆":y-goal>2?"旋翼托降":"接水减速";
     }
     void write(CompoundTag tag){

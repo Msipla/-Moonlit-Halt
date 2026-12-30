@@ -89,7 +89,7 @@
   "block.wayfarer.pantry_hatch": "联动柜门",
   "tooltip.wayfarer.pantry_hatch": "空手打开同船 12 格内最近的嵌墙柜，柜门可装在滑舱。",
   "block.wayfarer.pendant": "月白吊灯",
-  "tooltip.wayfarer.pendant": "空手调光。折冠背后见风会响，卷帘或熄灯可静音。",
+  "tooltip.wayfarer.pendant": "空手调光，潜行试铃看风路。放下卷帘或熄灯可静音",
   "block.wayfarer.cabin_sconce": "舷边壁灯",
   "tooltip.wayfarer.cabin_sconce": "靠墙放置，空手调光。",
   "block.wayfarer.roller_blind": "百叶帘",

@@ -83,6 +83,7 @@ class Furniture extends Block {
         private float from;
         private double start=Double.NEGATIVE_INFINITY;
         private boolean target;
+        long tap=-100;
         Pivot(BlockPos p,BlockState s){super(Wayfarer.PIVOT_TYPE,p,s);target=s.hasProperty(FOLDED)&&s.getValue(FOLDED);}
         float pose(double now){
             float end=target?1:0;
@@ -127,6 +128,24 @@ class Furniture extends Block {
     }
     public InteractionResult use(BlockState s,Level w,BlockPos pos,Player user,InteractionHand hand,BlockHitResult hit){
         if(hand!=InteractionHand.MAIN_HAND||!user.getMainHandItem().isEmpty())return InteractionResult.PASS;
+        if(kind==Furnishing.PENDANT&&user.isShiftKeyDown()&&!user.isSpectator()){
+            if(!(w.getBlockEntity(pos) instanceof Pivot pivot))return InteractionResult.PASS;
+            long now=w.getGameTime();
+            if(now>=pivot.tap&&now-pivot.tap<14)return InteractionResult.CONSUME;
+            if(w.isClientSide)pivot.tap=now;
+            else if(user instanceof ServerPlayer p&&inReach(p,pos)){
+                pivot.tap=now;
+                var d=Drive.aboard(p);
+                var path=d==null||!org.valkyrienskies.mod.common.VSGameUtilsKt.isBlockInShipyard(w,pos)?
+                    LanternLine.Path.NONE:LanternLine.path(d,pos);
+                boolean off=s.getValue(LIGHT)==0;
+                String tip=path==LanternLine.Path.OPEN&&off?"风路通畅  ·  点亮后随风响":path.tip;
+                p.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,.31f,
+                    path==LanternLine.Path.OPEN?1.32f:path==LanternLine.Path.GLASS?1:.68f);
+                p.displayClientMessage(Component.literal("试铃  /  "+tip),true);
+            }
+            return InteractionResult.sidedSuccess(w.isClientSide);
+        }
         if(s.hasProperty(LIGHT))return Interior.dim(s,w,pos,user);
         if(kind==Furnishing.TABLE||kind==Furnishing.BLIND){
             if(!user.mayBuild()||user.isSpectator()||!w.mayInteract(user,pos))return InteractionResult.FAIL;

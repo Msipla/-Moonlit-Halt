@@ -89,7 +89,7 @@
   "block.wayfarer.pantry_hatch": "Pantry Hatch",
   "tooltip.wayfarer.pantry_hatch": "Opens the nearest fitted locker within 12 blocks on board. Safe on rails.",
   "block.wayfarer.pendant": "Opal Pendant",
-  "tooltip.wayfarer.pendant": "Use to dim. Behind a rotor, close a blind or turn off to mute the bell.",
+  "tooltip.wayfarer.pendant": "Use empty-handed to dim. Sneak-use to test airflow. Lower a blind or switch off for quiet.",
   "block.wayfarer.cabin_sconce": "Berth Sconce",
   "tooltip.wayfarer.cabin_sconce": "Mount against a wall. Use empty-handed to dim.",
   "block.wayfarer.roller_blind": "Venetian Blind",
