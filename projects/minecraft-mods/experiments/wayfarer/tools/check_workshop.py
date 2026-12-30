@@ -132,6 +132,37 @@ def crossing():
             "missing held signal, power cycle, resumption or withdrawal")
 
 
+def support():
+    rows = samples("edges.csv", 1)
+    fractions = [set(), set()]
+    waiting = []
+    outside = False
+    for r in rows:
+        for n, (seen, solid, limit) in enumerate((("span", "support", 3), ("gate", "barrier", 2))):
+            length = float(r[seen])
+            actual = float(r[solid])
+            require(0 <= length <= limit and abs(length - actual) < .00001, "unsupported or ghost step", r)
+            if 0 < length < limit and not length.is_integer():
+                fractions[n].add(length)
+        require(float(r["span"]) == 3 or float(r["gate"]) == 2, "gate opened too soon", r)
+        require(float(r["height"]) == 69 and r["ground"] == "true", "lost footing", r)
+        z = float(r["z"])
+        if z > 9.8:
+            outside = True
+            require(float(r["gate"]) == 0, "crossed closed doorway", r)
+        if 6 <= z <= 9:
+            require(float(r["support"]) == 3, "occupied bridge withdrew", r)
+        if r["blocked"] == "true":
+            require(outside and r["job"] == "BACK" and float(r["support"]) == 3
+                    and float(r["barrier"]) == 2, "occupied suspension", r)
+            waiting.append(int(r["sample_tick"]))
+    require(outside and len(waiting) >= 14 and waiting[-1] - waiting[0] + 1 == len(waiting)
+            and all(len(v) > 10 for v in fractions), "incomplete crossing")
+    require(float(rows[-1]["support"]) == 0 and float(rows[-1]["barrier"]) == 2
+            and float(rows[-1]["z"]) < 5.4 and rows[-1]["job"] == "IDLE", "did not close after crossing")
+    print("occupied wait", len(waiting), "ticks, distinct partial spans", *(len(v) for v in fractions))
+
+
 def works():
     rows = samples("factory.csv", 1)
     require(int(rows[0]["sample_tick"]) == 85, "baseline missing")
@@ -216,22 +247,103 @@ def cakes():
             and int(rows[-1]["returned"]) == 6, "supply, interruptions or service incomplete")
 
 
-def mill():
-    rows = samples("mill.csv", 2)
-    stops, loaded = set(), False
+def mill(filename="mill.csv", first=18):
+    rows = samples(filename, 2)
+    ports = []
+    previous = (0, 0, 0, 0)
     for r in rows:
         wood, top, a, b, sticks, plates, left, right = (int(r[k]) for k in
             ("log", "upper_planks", "west_planks", "east_planks", "sticks", "plates", "in_west", "in_east"))
         require(8 * wood + 2 * (top + a + b) + sticks + 4 * plates ==
-                (8 if int(r["sample_tick"]) >= 18 else 0), "wood balance", r)
-        require(0 <= left <= sticks <= 4 and 0 <= right <= plates <= 1, "mixed cargo", r)
-        loaded |= a + b > 0
+                (8 if int(r["sample_tick"]) >= first else 0), "wood balance", r)
+        require(wood in (0, 1) and top >= 0 and 0 <= a <= 2 and 0 <= b <= 2
+                and 0 <= left <= sticks <= 4 and 0 <= right <= plates <= 1, "invalid stock", r)
+        require(sticks in (0, 4), "incomplete batch", r)
+        # Cumulative receipts include the planks already pressed in each lane.
+        west, east = a + sticks // 2, b + plates * 2
         position = float(r["distributor"])
-        if position in (1, 3):
-            stops.add(int(position))
+        require(0 <= position <= 3, "distributor range", r)
+        for i, lane in enumerate(("west", "east")):
+            door, tray = window({"gate_blocks": r[lane + "_gate"], "tray_blocks": r[lane + "_tray"]})
+            received = (west, east)[i] - previous[i]
+            sent = (left, right)[i] - previous[2 + i]
+            require(received in (0, 1) and sent in (0, 1), "not a single handoff", r)
+            if received:
+                port = (1, 3)[i]
+                require(position == port, "received from a different port", r)
+                ports.append(port)
+            if sent:
+                require(tray == 2 and door == 0, "delivery through closed window", r)
+        previous = west, east, left, right
+    require(ports == [1, 3, 1, 3] and previous == (2, 2, 4, 1), "sawmill routing")
+    require(position == 0 and all(float(r[k+"_gate"]) == 1 and float(r[k+"_tray"]) == 0
+                                 for k in ("west", "east")), "window left open", r)
+
+
+def openings(name, wide):
+    with (ROOT / name).open(encoding="utf-8", newline="") as f:
+        frames = list(csv.DictReader(f))
+    phases = []
+    last = -1
+    for r in frames:
+        stamp = int(r["pts_us"])
+        require(stamp > last, "out-of-order drop frame", r)
+        last = stamp
         for lane in ("west", "east"):
-            window({"gate_blocks": r[lane + "_gate"], "tray_blocks": r[lane + "_tray"]})
-    require(loaded and stops == {1, 3} and (left, right) == (4, 1), "sawmill routing")
+            q, gap, stock = (float(r[lane + "_" + k]) for k in ("progress", "gap", "planks"))
+            require(0 <= q <= 1 and 0 <= gap < .212 and (q < 1 or gap == 0), "drop pose", r)
+            if q == 1:
+                continue
+            require(stock in (1, 2) and r["on_tray"] == "0", "handoff ownership", r)
+            if not phases or phases[-1][0] != lane:
+                phases.append((lane, []))
+            phases[-1][1].append((q, gap))
+    require([p for p, _ in phases] == ["west", "east", "west", "east"], "missing arrival")
+    for (_, path), full in zip(phases, wide):
+        require(all(a[0] <= b[0] for a, b in zip(path, path[1:]))
+                and (max(g for q, g in path) > .2) == full,
+                "reversed or occluded drop")
+    print(name, len(frames), "frames, moving parts", *(len(p) for name, p in phases))
+
+
+def recut():
+    rows = samples("recut.csv", 2)
+    phases, ports = [], []
+    previous = (0, 0, 4, 0, 0)
+    for r in rows:
+        log, spare, top, west, east, sticks, buttons, left, right, plates, bag = (int(r[k]) for k in
+            ("log", "spare", "upper_planks", "west_planks", "east_planks", "sticks",
+             "buttons", "in_west", "in_east", "plates", "bag"))
+        require(log in (0, 1) and spare in (0, 1) and 0 <= top <= 4 and 0 <= west <= 2 and east in (0, 1)
+                and sticks in (4, 8) and 4 <= left <= sticks and 0 <= right <= buttons <= 3
+                and plates == 1 and bag in (0, 3), "invalid stock on restart", r)
+        require(8 * log + 2 * (spare + top + west + east + buttons + bag) + sticks + 4 * plates == 18,
+                "wood balance on restart", r)
+        require(r["linked"] == "true", "unlinked", r)
+        if not phases or phases[-1] != r["taught"]:
+            phases.append(r["taught"])
+        if len(phases) < 3:
+            require(log == 1 and buttons == 0, "unexpected production during change", r)
+        position = float(r["distributor"])
+        # Omit the single demonstration plank at the east press and the four sticks from last night.
+        amounts = (west + (sticks - 4) // 2, east + buttons + bag + spare - 1, left, right + bag, bag)
+        require(0 <= position <= 3 and bag >= previous[4] and (not bag or previous[3] == 3),
+                "unexpected retrieval or distributor position", r)
+        for i, lane in enumerate(("west", "east")):
+            door, tray = window({"gate_blocks": r[lane + "_gate"], "tray_blocks": r[lane + "_tray"]})
+            received, sent = (amounts[j] - previous[j] for j in (i, i + 2))
+            require(received in (0, 1) and sent in (0, 1), "handoff during change", r)
+            if received:
+                port = (1, 3)[i]
+                require(position == port, "wrong receiver", r)
+                ports.append(port)
+            if sent:
+                require(tray == 2 and door == 0, "closed delivery after change", r)
+        previous = amounts
+    require(phases == ["true", "false", "true"] and ports == [1, 3, 1, 3]
+            and previous == (2, 2, 8, 3, 3) and position == 0
+            and all(float(r[k+"_gate"]) == 1 and float(r[k+"_tray"]) == 0 for k in ("west", "east")),
+            "incomplete change")
 
 
 def detail():
@@ -281,6 +393,7 @@ if __name__ == "__main__":
     restart()
     line()
     crossing()
+    support()
     works()
     saved("factory_saved.csv", 3)
     saved("reopened.csv", 5)
@@ -288,4 +401,9 @@ if __name__ == "__main__":
     cakes()
     handoff()
     mill()
+    mill("gallery.csv", 1)
+    # The first run missed the peak of the first drop under load. The second caught all four.
+    openings("drop.csv", (False, True, True, True))
+    openings("fall.csv", (True,) * 4)
+    recut()
     print("Workshop samples consistent")
