@@ -75,6 +75,7 @@ final class Assembly {
         final ServerLevel w;
         Set<BlockPos> allowed,additions;
         final Map<BlockPos,BlockState> blocks=new LinkedHashMap<>();
+        final Map<BlockPos,DeckFixture> fixtures=new HashMap<>();
         final ArrayDeque<BlockPos> queue=new ArrayDeque<>();
         final it.unimi.dsi.fastutil.longs.LongOpenHashSet seen=new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
         final List<BlockPos> lamps=new ArrayList<>(),motors=new ArrayList<>();
@@ -105,6 +106,12 @@ final class Assembly {
                 require(allowed==null||allowed.contains(pos)||additions.contains(rel),"连接范围已改变，请重新测绘");
                 if(rel.getY()<0)throw new IllegalArgumentException("龙骨应在底层，请断开支架或地形 · "+pos.toShortString());
                 require(Loft.fits(rel),"超出 VS 船区可容纳的坐标范围");
+                var be=s.hasBlockEntity()?w.getBlockEntity(pos):null;
+                if(be instanceof DeckFixture fixture){
+                    require(refit ? fixture.stowed() : fixture.readyForAssembly(),
+                        (refit ? "请先收回机构" : "请先收回机构并取出物品")+" · "+rel.toShortString());
+                    fixtures.put(pos,fixture);
+                }
                 if (refit) {
                     require(VSGameUtilsKt.getLoadedShipManagingPos(w,pos)==ship, "发现不属于本船的连接");
                     require(!s.is(CORE) || pos.equals(origin), "发现第二根龙骨");
@@ -115,8 +122,7 @@ final class Assembly {
                         && !(s.getBlock() instanceof BedBlock) && !(s.getBlock() instanceof PistonBaseBlock)
                         && !(s.getBlock() instanceof PistonHeadBlock),"请移走流体、床、活塞或受保护方块");
                     require(!CabinRest.busy(w,pos)&&!CabinStorage.busy(w,pos),"请先结束对舱内家具的使用");
-                    if(s.hasBlockEntity()){
-                        var be=w.getBlockEntity(pos);
+                    if(s.hasBlockEntity() && !(be instanceof DeckFixture)){
                         if(be instanceof Galley.Oven oven)
                             require(oven.isEmpty() && !s.getValue(Galley.LIT),"请先取出舷灯灶内的全部物品并等火熄灭，再装配");
                         if (be instanceof ParlorDesk.Locker locker)
@@ -140,6 +146,10 @@ final class Assembly {
             require(blocks.size()>=5,"先搭好甲板再装配");
             require(!motors.isEmpty(),"请在主体上至少装一台推进器、蒸汽机或日光电机");
             if (refit) require(blocks.values().stream().anyMatch(s -> s.is(HELM)), "请在相连主体上安装控制台");
+            // A link is not a structural joint. Never pull a detached target into the scan.
+            for(var entry:fixtures.entrySet())
+                for(var target:entry.getValue().links())
+                    require(fixtures.containsKey(target),"联动另一端未接入本船，请连接主体或解除联动 · "+entry.getKey().subtract(origin).toShortString());
             Room room=Room.OPEN;
             if(!lamps.isEmpty()){
                 require(lamps.size()==2,"使用两盏舱界灯标出密封舱相对的两个角，或全部取下");
