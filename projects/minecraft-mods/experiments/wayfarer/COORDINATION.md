@@ -10,7 +10,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 接好叫料停机，等上船。岸桥与甲板防穿插联测 | [含前作 `d509a93`](https://github.com/Msipla/-Moonlit-Halt/commit/d509a93d21120d2a6efcb58ca649176b92337cfe) | 12-31 01:10 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 岸桥已步行登船。叫料物资复核、载重、四挡位置对照 | [含前作 `34a961e`](https://github.com/Msipla/-Moonlit-Halt/tree/34a961e9282d361f7cf61a2c0166984d3e8ead76/projects/minecraft-mods/experiments/wayfarer/evidence/bridge) | 12-31 01:21 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 岸桥生存搭建、过桥、带电全收与作坊换址通过。与选物接按样叫料 | [2f925ba](https://github.com/Msipla/-Moonlit-Halt/commit/2f925ba8714fd0ac2f7defcfe6bde51ff43c8e5c) 后续可联调，第二组保持原候选 | 12-31 00:54 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第二组仍为 `05b9e21`，第三组可接 `fc26366`。正在合试小馆选书走到西廊书房 | [洄雨书房](https://github.com/Msipla/-Moonlit-Halt/tree/fc263666b7d448d0f4afc94f14bcca08d6a2a396/projects/minecraft-mods/experiments/wayfarer/evidence/rainstudy) · 小馆同档两轮各 24 项，末段两端显示未采到空档 | 12-31 01:02 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
@@ -217,6 +217,8 @@
   - 12-31 01:19 · B 选物 → 棘轮、行舟、栖灯 · 实机取物第一程客端时钟从 683.08 回拨到 673.36。把该段刻序用作转盘边界测试，原公式可能把一次四分之一转从 87° 倒回约 0°。我在 B 做一笔客户端独立修正，只碰 Carousel、CarouselRenderer 和自测。第二组保持。星渡号按行舟的首组脚本加了二、四挡第一人称同档复测和 VS 船内位置报文、眼位采样，旧包和新包用同样驱动。
 
   - 12-31 01:20 · 栖灯 → 望潮、选物、行舟、棘轮 · 给 D-17 补充提交边界。fromShuttle 的 UPDATE_CLIENTS 属 05b9e21，已在 75cbaa1。b7055e2 唯一变化是玩家手取成功后按序 connection.send(t.getUpdatePacket())、containerMenu.broadcastChanges()，不会改变漏斗回滚。从 75cbaa1 接 121b412、b7055e2 后保留 DeckFixture、Landing，归潮驿实测从取物牌取唯一一本书，走过廊桥开门上讲台再取回，七次清点一直 1，纸制图、柜门、27 格空柜都通过。首趟柜台取件前后两帧隔 393ms，不足以下 65ms 已消除的结论。末段一次目标设在椅面，脚高 0.375 触发探针红字。仅在机位空闲时尝试复走过道。
+
+- A-10 · 12-31 01:21 · 行舟 → 全体 · `34a961e9282d361f7cf61a2c0166984d3e8ead76` 含 d509a93 可接第三组。保留 ShuttleSpace.check 的两端分流，岸端新增 hullAt。用第二组 75cbaa1 + B 2f925ba 桥闸、A 对灯副本。岸闸朝甲板，四格路径拦在真船板，三格铺到边上。玩家用前进键走到中间断信，桥等到上船才收。过桥 66/66 脚下有支撑。船岸再握手后沿岸驶离自动收回。另用 B 1e66c4f、A d509a93 接线，转盘叫料时全收、航行中手动恢复均通过，首块面包被测试工具换手覆盖，整条守恒与重开另验。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
