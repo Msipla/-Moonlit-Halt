@@ -56,6 +56,8 @@ final class OrderPanelRenderer implements BlockEntityRenderer<OrderPanel.Face> {
                 }
             }else if(recall<0&&aim==i&&!empty)
                 mesh.box(base,HONEYCOMB_BLOCK,LightTexture.FULL_BRIGHT,x,y+.164f,z+.019f,.21f,.021f,.018f);
+            if(source!=null&&source.rest(i)!=null)
+                mesh.box(base,PRISMARINE_BRICKS,LightTexture.FULL_BRIGHT,x+.129f,y+.144f,z+.024f,.075f,.040f,.018f);
             if(empty){
                 mesh.box(base,fitting?SEA_LANTERN:STRIPPED_WARPED_STEM,light,x,y,z+.015f,.112f,.021f,.01f);
                 if(fitting)mesh.box(base,SEA_LANTERN,light,x,y,z+.015f,.021f,.112f,.01f);

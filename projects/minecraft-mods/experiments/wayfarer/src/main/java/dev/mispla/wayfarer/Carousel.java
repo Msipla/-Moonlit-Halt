@@ -89,6 +89,7 @@ final class Carousel extends BaseEntityBlock {
         private int front, target=-1, ticks;
         // Each clip holds the last real item. No filter inventory or duplicated stack.
         private int clips;
+        private final ToolRest[] rests=new ToolRest[4];
         private boolean powered, waiting, stopping, forPress;
         // Clients count their own short strokes. Server clock corrections may jump
         // across an entire turn. Neither display field is a second inventory or job.
@@ -148,6 +149,15 @@ final class Carousel extends BaseEntityBlock {
             setChanged();
             return true;
         }
+        ToolRest rest(int slot){return rests[slot];}
+        boolean toggleRest(int slot){
+            if(!stowed())return false;
+            var mark=rests[slot]==null?ToolRest.mark(getItem(slot)):null;
+            if(mark==null&&rests[slot]==null)return false;
+            rests[slot]=mark;
+            setChanged();
+            return true;
+        }
         int next() {
             for(int n=1;n<=4;n++)if(available((front+n)&3)>0)return (front+n)&3;
             return -1;
@@ -163,7 +173,14 @@ final class Carousel extends BaseEntityBlock {
             if(!stowed()){say(p,waiting?"wait":"busy");return;}
             int slot=at(hit);
             if(held.is(Shuttle.RULE)){
-                if(slot<0||getItem(slot).isEmpty()){say(p,"clip_aim");return;}
+                if(slot<0){say(p,"clip_aim");return;}
+                var before=rest(slot);
+                if(toggleRest(slot)){
+                    sound(Wayfarer.PAWL,before==null?1.42f:.89f);
+                    say(p,before==null?"mark_rest":"free_rest",(before==null?rest(slot):before).label());
+                    return;
+                }
+                if(getItem(slot).isEmpty()){say(p,"clip_aim");return;}
                 if(!clip(slot)){say(p,"single");return;}
                 sound(Wayfarer.PAWL,clipped(slot)?1.42f:.89f);
                 say(p,clipped(slot)?"pin":"unpin",getItem(slot).getHoverName(),available(slot));
@@ -171,6 +188,7 @@ final class Carousel extends BaseEntityBlock {
             }
             if(!held.isEmpty()){
                 if(slot<0){say(p,"edge");return;}
+                if(rest(slot)!=null&&!rest(slot).fits(held)){say(p,"reserved",rest(slot).label());return;}
                 var old=getItem(slot);
                 int space=held.getMaxStackSize()-old.getCount();
                 if(space<=0||!old.isEmpty()&&!ItemStack.isSameItemSameTags(held,old)){say(p,"occupied");return;}
@@ -309,6 +327,10 @@ final class Carousel extends BaseEntityBlock {
         }
         @Override public boolean canPlaceItem(int i,ItemStack stack) {
             if(!stowed()||stack.isEmpty())return false;
+            // Automated returns go to marked places even if an earlier dish is empty.
+            // A player can still deliberately put a tool on an unmarked dish.
+            if(rest(i)!=null)return getItem(i).isEmpty()&&rest(i).fits(stack);
+            for(var mark:rests)if(mark!=null&&mark.fits(stack))return false;
             if(clips!=0)for(int n=0;n<items.size();n++)
                 if(clipped(n)&&ItemStack.isSameItemSameTags(getItem(n),stack))
                     return clipped(i)&&ItemStack.isSameItemSameTags(getItem(i),stack);
@@ -335,10 +357,16 @@ final class Carousel extends BaseEntityBlock {
         }
         @Override public void setItem(int i,ItemStack item){
             if(!ItemStack.isSameItemSameTags(item,getItem(i)))clips&=~(1<<i);
+            if(!item.isEmpty()&&rest(i)!=null&&!rest(i).fits(item))rests[i]=null;
             items.set(i,item);
             setChanged();
         }
-        @Override public void clearContent(){clips=0;items.clear();setChanged();}
+        @Override public void clearContent(){
+            clips=0;
+            java.util.Arrays.fill(rests,null);
+            items.clear();
+            setChanged();
+        }
 
         @Override protected void saveAdditional(CompoundTag n) {
             super.saveAdditional(n);
@@ -347,6 +375,7 @@ final class Carousel extends BaseEntityBlock {
         private void writeState(CompoundTag n,boolean display){
             ContainerHelper.saveAllItems(n,display?DisplayStack.of(items):items);
             if(clips!=0)n.putByte("Clips",(byte)clips);
+            for(int i=0;i<rests.length;i++)if(rests[i]!=null)n.put("ToolRest"+i,rests[i].save());
             n.putInt("Front",front);
             n.putInt("Selection",target);
             n.putInt("Ticks",ticks);
@@ -366,6 +395,11 @@ final class Carousel extends BaseEntityBlock {
             clips=n.getByte("Clips")&15;
             for(int i=0;i<items.size();i++)
                 if(getItem(i).isEmpty()||getItem(i).getMaxStackSize()<2)clips&=~(1<<i);
+            for(int i=0;i<rests.length;i++){
+                String key="ToolRest"+i;
+                var mark=n.contains(key)?ToolRest.read(n.getCompound(key)):null;
+                rests[i]=mark!=null&&!getItem(i).isEmpty()&&!mark.fits(getItem(i))?null:mark;
+            }
             front=n.getInt("Front")&3;
             target=n.contains("Selection")?Mth.clamp(n.getInt("Selection"),-1,3):-1;
             ticks=stowed()?0:Mth.clamp(n.getInt("Ticks"),0,duration());

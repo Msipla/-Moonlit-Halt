@@ -134,6 +134,8 @@ final class PocketHint {
                 blocked(g,mc,stock,true);
             }else if(holding(stock,slot)){
                 label(g,mc,slot,GOLD,text("cargo_held"));
+            }else if(stock.rest(slot)!=null&&stock.getItem(slot).isEmpty()){
+                label(g,mc,slot,GOLD,text("away",stock.rest(slot).label().getString()));
             }else if(stock.clipped(slot)&&stock.available(slot)==0){
                 label(g,mc,slot,GOLD,text("reserve"));
             }
@@ -152,6 +154,16 @@ final class PocketHint {
             return;
         }
         var item=wheel.getItem(slot);
+        var rest=wheel.rest(slot);
+        if(rest!=null){
+            String name=fit(mc.font,rest.label().getString(),85);
+            label(g,mc,slot,item.isEmpty()?GOLD:FOAM,text(ruler?"release":item.isEmpty()?"away":"here",name));
+            return;
+        }
+        if(ruler&&ToolRest.mark(item)!=null){
+            label(g,mc,slot,FOAM,text("mark"));
+            return;
+        }
         if(item.isEmpty()){
             label(g,mc,slot,GOLD,text("empty"));
             return;

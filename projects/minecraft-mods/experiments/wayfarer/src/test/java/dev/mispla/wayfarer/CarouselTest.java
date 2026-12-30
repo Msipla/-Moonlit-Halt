@@ -216,6 +216,55 @@ final class CarouselTest {
         require(w.push(.5)==0&&w.index(.5)==1&&w.getItem(1).getCount()==4,"reverse from displayed pose");
         require(w.saveWithoutMetadata().getInt("Ticks")==14,"display never advances authoritative time");
     }
+    private static void toolRest(Direction face){
+        var w=wheel(face);
+        var a=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("Wind"));
+        var b=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("Wave"));
+        b.enchant(Enchantments.UNBREAKING,2);
+        b.getOrCreateTag().putString("Note","do not copy");
+        w.setItem(0,a);w.setItem(2,b);
+        require(!w.toggleRest(1)&&w.toggleRest(2)&&w.toggleRest(0),"mark actual tools");
+        require(w.available(2)==1&&w.next()==2&&!w.clipped(2),"rest never holds the last tool");
+        var b1=w.removeItem(2,1);var a1=w.removeItemNoUpdate(0);
+        require(w.isEmpty()&&w.readyForAssembly()&&w.next()==-1&&!w.pulse(0),"rest is not an item");
+        var saved=w.saveWithoutMetadata();
+        require(saved.getCompound("ToolRest2").getAllKeys().equals(java.util.Set.of("Type","Name"))
+                &&!saved.toString().contains("do not copy"),"only the label survives checkout");
+        var cold=wheel(face);
+        cold.load(saved);
+        require(!cold.canPlaceItem(0,b1)&&!cold.canPlaceItem(2,a1)&&cold.canPlaceItem(1,new ItemStack(Items.BREAD)),
+                "honour different names, keep free places");
+        require(!cold.canPlaceItem(0,new ItemStack(Items.STONE_PICKAXE).setHoverName(Component.literal("Wind")))
+                &&!cold.canPlaceItem(0,new ItemStack(Items.IRON_PICKAXE)),"type and inscription must match");
+        b1.setDamageValue(7);a1.setDamageValue(19);
+        require(!Linkage.deposit(cold,b1,face)&&Linkage.deposit(cold,b1,face.getOpposite())
+                &&cold.getItem(1).isEmpty()&&ItemStack.isSameItemSameTags(cold.getItem(2),b1),"worn tool goes home");
+        require(!Linkage.deposit(cold,b1,Direction.UP)&&Linkage.deposit(cold,a1,Direction.UP)
+                &&ItemStack.isSameItemSameTags(cold.getItem(0),a1),"no automatic spill into a spare slot");
+        var view=wheel(face);
+        view.load(cold.getUpdateTag());
+        require(view.rest(2).equals(cold.rest(2))&&!view.getItem(2).getTag().contains("Note"),"public view");
+        var moving=cold.saveWithoutMetadata();
+        moving.putInt("Selection",0);
+        cold.load(moving);
+        require(!cold.stowed()&&!cold.toggleRest(2),"no edits in motion");
+        view.removeItem(0,1);
+        require(view.toggleRest(0)&&view.canPlaceItem(0,new ItemStack(Items.BREAD)),"free while empty");
+        view.setItem(2,new ItemStack(Items.POTION));
+        require(view.rest(2)==null&&!view.toggleRest(2),"no rest for non-tools");
+        view.setItem(1,new ItemStack(Items.IRON_AXE));
+        require(view.toggleRest(1)&&view.rest(1).name()==null,"unnamed tool");
+        view.setItem(3,new ItemStack(Items.IRON_AXE).setHoverName(Component.literal("x".repeat(97))));
+        require(!view.toggleRest(3),"never truncate different names into one key");
+        view.clearContent();
+        require(view.rest(1)==null&&!view.getUpdateTag().contains("ToolRest1"),"cleared");
+        saved.getCompound("ToolRest0").putString("Type","minecraft:air");
+        saved.getCompound("ToolRest2").putInt("Name",6);
+        view.load(saved);
+        require(view.rest(0)==null&&view.rest(2)==null,"ignore broken labels");
+        view.load(wheel(face).saveWithoutMetadata());
+        require(view.rest(2)==null&&view.isEmpty(),"old save");
+    }
     private static void clips(Direction face) {
         var wheel=wheel(face);
         var food=new ItemStack(Items.COOKED_SALMON);
@@ -319,6 +368,7 @@ final class CarouselTest {
             checkPanel(face);
             blockedOutlet(face);
             clips(face);
+            toolRest(face);
             pressOrders(face);
             adjustedClock(face);
             var a=wheel(face);
