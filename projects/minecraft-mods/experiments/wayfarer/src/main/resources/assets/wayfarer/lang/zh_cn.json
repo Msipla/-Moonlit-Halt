@@ -190,7 +190,7 @@
   "hint.wayfarer.pocket.teach": "先教摹工台配方",
   "hint.wayfarer.pocket.take": "先取走摹工台成品",
   "hint.wayfarer.pocket.check_bin": "检查出口空位与进料面",
-  "hint.wayfarer.pocket.cancel_key": "%s · 潜行点亮格撤单",
+  "hint.wayfarer.pocket.cancel_key": "%s · 先潜行，再对准金框撤单",
   "hint.wayfarer.pocket.cancel_wheel": "%s · 潜行空手撤单",
   "hint.wayfarer.pocket.reserve": "只剩样品 · 等待补货",
   "hint.wayfarer.pocket.next": "点中心轮送下一格",
@@ -223,5 +223,7 @@
   "message.wayfarer.order_panel.bell": "已钉上红钉 · 给牌通电一次，送这一格一件",
   "message.wayfarer.order_panel.forget": "已取下红钉 · 仍可手动点单",
   "hint.wayfarer.pocket.bell": "点一下钉住这格 · 来电送一件",
-  "hint.wayfarer.pocket.forget": "再点这格取下红钉"
+  "hint.wayfarer.pocket.forget": "再点这格取下红钉",
+  "hint.wayfarer.pocket.aim_recall": "对准金框，撤回「%s」",
+  "hint.wayfarer.pocket.recall": "右键撤回「%s」"
 }

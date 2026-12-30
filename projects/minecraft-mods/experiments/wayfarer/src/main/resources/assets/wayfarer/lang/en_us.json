@@ -190,7 +190,7 @@
   "hint.wayfarer.pocket.teach": "Teach the press a recipe",
   "hint.wayfarer.pocket.take": "Collect press output",
   "hint.wayfarer.pocket.check_bin": "Check space and inlet",
-  "hint.wayfarer.pocket.cancel_key": "%s · Sneak-use lit key to cancel",
+  "hint.wayfarer.pocket.cancel_key": "%s · Sneak, then aim at the framed key",
   "hint.wayfarer.pocket.cancel_wheel": "%s · Sneak-use empty-handed to cancel",
   "hint.wayfarer.pocket.reserve": "Sample only · awaiting refill",
   "hint.wayfarer.pocket.next": "Use the hub to send the next item",
@@ -223,5 +223,7 @@
   "message.wayfarer.order_panel.bell": "Red stud set · pulse the panel to send one from this key",
   "message.wayfarer.order_panel.forget": "Red stud removed · hand orders still work",
   "hint.wayfarer.pocket.bell": "Mark this key · one item per pulse",
-  "hint.wayfarer.pocket.forget": "Tap again to remove the red stud"
+  "hint.wayfarer.pocket.forget": "Tap again to remove the red stud",
+  "hint.wayfarer.pocket.aim_recall": "Aim at the gold frame to recall %s",
+  "hint.wayfarer.pocket.recall": "Use to recall %s"
 }

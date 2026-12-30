@@ -88,8 +88,16 @@ final class PocketHint {
         if(at instanceof OrderPanel.Face panel){
             int slot=panel.key(hit);
             boolean dust=held.is(net.minecraft.world.item.Items.REDSTONE);
-            if(slot<0||!held.isEmpty()&&!ruler&&!dust)return;
+            if(!held.isEmpty()&&!ruler&&!dust)return;
             var stock=panel.source();
+            if(held.isEmpty()&&mc.player.isShiftKeyDown()&&hit.getDirection()==panel.facing()
+                    &&stock!=null&&stock.recallKey()>=0){
+                int target=stock.recallKey();
+                String name=fit(mc.font,stock.getItem(target).getHoverName().getString(),82);
+                label(g,mc,target,slot==target?FOAM:GOLD,text(slot==target?"recall":"aim_recall",name));
+                return;
+            }
+            if(slot<0)return;
             if(dust&&panel.bellKey()==slot){
                 label(g,mc,slot,ALERT,text("forget"));
             }else if(stock==null){

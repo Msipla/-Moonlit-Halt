@@ -194,8 +194,9 @@ final class Carousel extends BaseEntityBlock {
             return level==p.serverLevel()&&p.mayBuild()&&!p.isSpectator()&&slot>=0&&slot<items.size()
                     &&level.mayInteract(p,worldPosition)&&level.mayInteract(p,worldPosition.relative(outlet()));
         }
+        int recallKey(){return stopping||forPress?-1:target;}
         boolean withdraw(int slot) {
-            if(stowed()||slot!=target||stopping||forPress)return false;
+            if(slot<0||slot!=recallKey())return false;
             cancel();
             return true;
         }

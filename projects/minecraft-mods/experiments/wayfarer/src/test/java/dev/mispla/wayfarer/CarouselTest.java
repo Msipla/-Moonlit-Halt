@@ -166,14 +166,19 @@ final class CarouselTest {
         wheel.load(order);
         require(wheel.selectFor(bed)==-1&&wheel.saveWithoutMetadata().getBoolean("ForPress")
                 &&wheel.available(2)==1,"only one pending feed across restart");
-        require(!wheel.withdraw(2),"panel cannot cancel automatic supply");
+        require(wheel.recallKey()<0&&!wheel.withdraw(2),"panel cannot cancel automatic supply");
         order.putInt("Selection",-1);wheel.load(order);
         require(!wheel.saveWithoutMetadata().getBoolean("ForPress"),"idle clears obsolete order");
-        require(!wheel.withdraw(2)&&!wheel.withdraw(-1)&&wheel.stowed(),"never reorder on a late cancellation");
+        require(wheel.recallKey()<0&&!wheel.withdraw(2)&&!wheel.withdraw(-1)&&wheel.stowed(),"never reorder on a late cancellation");
         order.putInt("Selection",2);order.putBoolean("ForPress",false);
         order.putInt("Ticks",28);order.putBoolean("Waiting",true);wheel.load(order);
-        require(wheel.waiting()&&!wheel.withdraw(0)&&wheel.waiting(),"wrong button leaves blocked order alone");
+        require(wheel.recallKey()==2&&wheel.waiting()&&!wheel.withdraw(0)&&wheel.waiting(),"wrong button leaves blocked order alone");
+        var shown=wheel(face);
+        shown.load(wheel.getUpdateTag());
+        require(shown.recallKey()==2,"view points to the only cancellable key");
         require(wheel.withdraw(2)&&!wheel.waiting()&&!wheel.withdraw(2)&&wheel.available(2)==1,"recall only once");
+        shown.load(wheel.getUpdateTag());
+        require(shown.recallKey()<0,"no stale frame while retracting");
         var cold=wheel(face);cold.load(wheel.saveWithoutMetadata());
         for(int tick=0;tick<40;tick++)cold.animate();
         require(cold.push(0)==0&&!cold.waiting()&&cold.clipped(2)&&cold.countItem(Items.WHEAT)==2,
