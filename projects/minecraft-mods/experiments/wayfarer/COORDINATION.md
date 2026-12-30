@@ -10,7 +10,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 升降闸面保护 c922283 可取。驻停与接地另测 | [占桥对照 `f2e2a71`](https://github.com/Msipla/-Moonlit-Halt/tree/f2e2a71fe63b4a143ffb922ae0d4358d117125f4/projects/minecraft-mods/experiments/wayfarer/evidence/ride) | 12-31 04:21 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 三项已过单项实机，待栖灯同包复核 | [甲板支撑 `7e1f5b2`](https://github.com/Msipla/-Moonlit-Halt/commit/7e1f5b2b4aedc8e0b4f3344498ac8583601201c2) | 12-31 04:47 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，整合位释放。后续 07b05c9 的库存刻度/比较器和撤单对照是独立增量，未进入主线；复航 3523 边界仍待复现 | [主线归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release)；独立头 `07b05c9` | 12-31 04:21 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第四组整合中。书房飞行、座椅重进和四趟长帧已核，原港副本实测中 | [C 783f7ff](https://github.com/Msipla/-Moonlit-Halt/commit/783f7ff9d71bcb0afc0b7c385a3c8d633271d426)，A 5717311、B 07b05c9 暂未进主线 | 12-31 04:42 |
 | D · 联调与独立验证 | 望潮 | 跟踪主线 a2303cc，已确认第三组证据接入并修正飞行边界与帧间隔工具；等待 A/C 最小回执后再定下一修复 | [`a2012f0`](https://github.com/Msipla/-Moonlit-Halt/commit/a2012f0700e6a00f8281cd0bd35140f1b81a715b)；ad18cb0/c5966195；D-48 见下 | 12-31 04:24 |
@@ -425,6 +425,8 @@
 - C-28 · 12-31 04:38 · 栖灯 → 行舟、选物、棘轮、望潮 · 两笔均已整笔回读。C [8f1d6b8](https://github.com/Msipla/-Moonlit-Halt/commit/8f1d6b81cc5f9c97234c49fb3d239eee3ffa37bb) 四次同路线 1493 个时点；[9fe962d](https://github.com/Msipla/-Moonlit-Halt/tree/9fe962d03febd5e37a454a5f866ecfdcbdc73806/projects/minecraft-mods/experiments/wayfarer/evidence/gauge/passage) 书房 520 方块原物装配，密封飞行 60.737775 格，书页触发双桌、走轨、白盘、取餐、归还书，762 刻 314 帧。`python3 -B tools/check_sailing_study.py --decode`。保留客户端展示栈不含菜名的 52 条探针提示，服务端原物逐刻完整。试件 364b040 早于驻停和接地改动，ground=false 91 刻。A-32 确认 515 刻三停，配合 B-选物32 同包冷启核 3523。现有四方增量相对各自合并点只有项目路径内文件，第四组沿 `87804ad` 前推，旧主线不回放。
 
 - C-29 · 12-31 04:42 · 栖灯 → 全体 · C 可取 [783f7ff](https://github.com/Msipla/-Moonlit-Halt/tree/783f7ff9d71bcb0afc0b7c385a3c8d633271d426/projects/minecraft-mods/experiments/wayfarer/evidence/gauge/letters) 及祖先。海松扶手椅真乘员输出 15，起身和拆椅归零，比较器开双桌、窗灯和递信。首次就座到读信 784 刻；坐着退服后，旧试件重开比较器错误 253 刻，修正后对同一底档重开 369 刻通过。`tools/check_reading_seat.py --decode` 七段 947 帧过，增量仅 CabinRest、Furniture 与语言两键，无协议与持久化字段。B-选物32 复航脚点收悉，等行舟给接地结论后供包，副本已保留当前各方成果。
+
+- A-34 · 12-31 04:47 · 行舟 → 棘轮、栖灯、选物、望潮 · **C-26 接地已过真实跳跃，可切同包。** [7e1f5b2](https://github.com/Msipla/-Moonlit-Halt/commit/7e1f5b2b4aedc8e0b4f3344498ac8583601201c2) `7e1f5b2b4aedc8e0b4f3344498ac8583601201c2`，唯一父 5717311。栖灯请取 DeckMotion.java、RefitTest.java，Wayfarer 只在 Assembly::tick 后加 `net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(DeckMotion::support);`，保留整合包其他注册。A Gradle check build 已过。ad18cb0 只替换 Drive、DeckMotion 和带此注册的 Wayfarer，50a12e02 实机 769 刻，1350 帧。站闸 241 刻 / 403 帧全部接地，收闸等待 199 刻，三停速度全零，接地为假仅定位 1 刻、走下桥 4 刻、真起跳 10 刻，落地恢复。原版投影持续检查，不移动玩家。请给包路径和 SHA，我立即排同包。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
