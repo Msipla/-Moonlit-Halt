@@ -48,6 +48,7 @@ final class Carousel extends BaseEntityBlock {
     @Override public void appendHoverText(ItemStack stack,BlockGetter w,List<Component> lines,TooltipFlag flags) {
         lines.add(Component.translatable("tooltip.wayfarer.carousel").withStyle(ChatFormatting.AQUA));
         lines.add(Component.translatable("tooltip.wayfarer.carousel.pulse").withStyle(ChatFormatting.GOLD));
+        lines.add(Component.translatable("tooltip.wayfarer.carousel.clip").withStyle(ChatFormatting.YELLOW));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FRONT);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext c) {
@@ -85,7 +86,9 @@ final class Carousel extends BaseEntityBlock {
         private static final int[] NONE={}, ALL={0,1,2,3};
         private final NonNullList<ItemStack> items=NonNullList.withSize(4,ItemStack.EMPTY);
         private int front, target=-1, ticks;
-        private boolean powered, waiting, stopping;
+        // Each clip holds the last real item. No filter inventory or duplicated stack.
+        private int clips;
+        private boolean powered, waiting, stopping, forPress;
         private long stamp;
         // Visual transition on the client only. Never persisted, never an inventory.
         private long lastDispatch=-1;
@@ -134,13 +137,22 @@ final class Carousel extends BaseEntityBlock {
             Direction side=Direction.getNearest(d.x,0,d.z);
             return (front+side.get2DDataValue()-outlet().get2DDataValue())&3;
         }
+        boolean clipped(int slot){return (clips&(1<<slot))!=0;}
+        int available(int slot){return getItem(slot).getCount()-(clipped(slot)?1:0);}
+        boolean clip(int slot) {
+            var stack=getItem(slot);
+            if(!stowed()||stack.isEmpty()||stack.getMaxStackSize()<2)return false;
+            clips^=1<<slot;
+            setChanged();
+            return true;
+        }
         int next() {
-            for(int n=1;n<=4;n++)if(!getItem((front+n)&3).isEmpty())return (front+n)&3;
+            for(int n=1;n<=4;n++)if(available((front+n)&3)>0)return (front+n)&3;
             return -1;
         }
         private void tap(ServerPlayer p,Vec3 hit) {
             var held=p.getMainHandItem();
-            if(held.is(Shuttle.RULE)){OrderPanel.bind(p,this);return;}
+            if(held.is(Shuttle.RULE)&&OrderPanel.tryBind(p,this))return;
             if(!stowed()&&!stopping&&held.isEmpty()&&p.isShiftKeyDown()){
                 cancel();
                 say(p,"cancel");
@@ -148,6 +160,13 @@ final class Carousel extends BaseEntityBlock {
             }
             if(!stowed()){say(p,waiting?"wait":"busy");return;}
             int slot=at(hit);
+            if(held.is(Shuttle.RULE)){
+                if(slot<0||getItem(slot).isEmpty()){say(p,"clip_aim");return;}
+                if(!clip(slot)){say(p,"single");return;}
+                sound(Wayfarer.PAWL,clipped(slot)?1.42f:.89f);
+                say(p,clipped(slot)?"pin":"unpin",getItem(slot).getHoverName(),available(slot));
+                return;
+            }
             if(!held.isEmpty()){
                 if(slot<0){say(p,"edge");return;}
                 var old=getItem(slot);
@@ -174,6 +193,7 @@ final class Carousel extends BaseEntityBlock {
                     ||!level.mayInteract(p,worldPosition)||!level.mayInteract(p,worldPosition.relative(outlet())))return false;
             if(!stowed()){say(p,waiting?"wait":"busy");return false;}
             if(getItem(slot).isEmpty())return false;
+            if(available(slot)<=0){say(p,"restock",getItem(slot).getHoverName());return false;}
             request(slot);
             say(p,"send",getItem(slot).getHoverName());
             return true;
@@ -188,7 +208,32 @@ final class Carousel extends BaseEntityBlock {
             if(powered==now)return;
             powered=now;
             setChanged();
-            if(now&&stowed()&&!isEmpty())request(next());
+            if(now&&stowed()){
+                int slot=next();
+                if(slot>=0)request(slot);
+            }
+        }
+        // A press only asks for material at its two sides or back. Recheck the port
+        // before handing over, since another feeder may fill the last space in flight.
+        private boolean feeds(PatternPress.Bed bed) {
+            return bed.taught()&&bed.stowed()&&bed.getBlockState().getValue(PatternPress.FRONT)!=outlet().getOpposite();
+        }
+        int selectFor(PatternPress.Bed bed) {
+            if(!stowed()||!feeds(bed))return -1;
+            for(int i=0;i<9;i++)for(int slot=0;slot<items.size();slot++)
+                if(available(slot)>0&&bed.canPlaceItemThroughFace(i,getItem(slot),outlet().getOpposite()))return slot;
+            return -1;
+        }
+        boolean offerTo(PatternPress.Bed bed) {
+            if(level==null||level.isClientSide||isRemoved()||bed==null||bed.isRemoved()||bed.getLevel()!=level)return false;
+            var dest=worldPosition.relative(outlet());
+            if(!dest.equals(bed.getBlockPos())||!ShuttleSpace.local(level,worldPosition,dest)
+                    ||level.getBlockEntity(dest)!=bed)return false;
+            int slot=selectFor(bed);
+            if(slot<0)return false;
+            forPress=true;
+            request(slot);
+            return true;
         }
         private void request(int slot) {
             target=slot;
@@ -200,7 +245,7 @@ final class Carousel extends BaseEntityBlock {
             front=target;
             target=-1;
             ticks=0;
-            waiting=stopping=false;
+            waiting=stopping=forPress=false;
             setChanged();
             sound(Wayfarer.PAWL,1.08f);
         }
@@ -219,14 +264,16 @@ final class Carousel extends BaseEntityBlock {
                 if(ticks<duration())return;
             }else if(level.getGameTime()%8!=0)return;
             var stack=getItem(target);
-            if(stack.isEmpty()){finish();return;}
+            if(available(target)<=0){finish();return;}
             var dest=worldPosition.relative(outlet());
             // Keep the selected stack in its own pocket until one real item is accepted.
-            if(ShuttleSpace.local(level,worldPosition,dest)&&level.getBlockEntity(dest) instanceof Container box
+            var receiver=ShuttleSpace.local(level,worldPosition,dest)?level.getBlockEntity(dest):null;
+            if(receiver instanceof Container box&&(!forPress||box instanceof PatternPress.Bed bed&&feeds(bed))
                     &&Linkage.deposit(box,stack.copyWithCount(1),outlet().getOpposite())) {
                 stack.shrink(1);
                 finish();
-            }else if(!waiting){
+            }else if(forPress)cancel();
+            else if(!waiting){
                 waiting=true;
                 setChanged();
                 sound(SoundEvents.CHAIN_HIT,.65f);
@@ -246,6 +293,9 @@ final class Carousel extends BaseEntityBlock {
         }
         @Override public boolean canPlaceItem(int i,ItemStack stack) {
             if(!stowed()||stack.isEmpty())return false;
+            if(clips!=0)for(int n=0;n<items.size();n++)
+                if(clipped(n)&&ItemStack.isSameItemSameTags(getItem(n),stack))
+                    return clipped(i)&&ItemStack.isSameItemSameTags(getItem(i),stack);
             var old=getItem(i);
             if(!old.isEmpty())return ItemStack.isSameItemSameTags(old,stack);
             for(var other:items)
@@ -259,12 +309,20 @@ final class Carousel extends BaseEntityBlock {
         @Override public ItemStack getItem(int i){return items.get(i);}
         @Override public ItemStack removeItem(int i,int count) {
             var result=ContainerHelper.removeItem(items,i,count);
+            if(getItem(i).isEmpty())clips&=~(1<<i);
             if(!result.isEmpty())setChanged();
             return result;
         }
-        @Override public ItemStack removeItemNoUpdate(int i){return ContainerHelper.takeItem(items,i);}
-        @Override public void setItem(int i,ItemStack item){items.set(i,item);setChanged();}
-        @Override public void clearContent(){items.clear();setChanged();}
+        @Override public ItemStack removeItemNoUpdate(int i){
+            clips&=~(1<<i);
+            return ContainerHelper.takeItem(items,i);
+        }
+        @Override public void setItem(int i,ItemStack item){
+            if(!ItemStack.isSameItemSameTags(item,getItem(i)))clips&=~(1<<i);
+            items.set(i,item);
+            setChanged();
+        }
+        @Override public void clearContent(){clips=0;items.clear();setChanged();}
 
         @Override protected void saveAdditional(CompoundTag n) {
             super.saveAdditional(n);
@@ -272,9 +330,11 @@ final class Carousel extends BaseEntityBlock {
         }
         private void writeState(CompoundTag n,boolean display){
             ContainerHelper.saveAllItems(n,display?DisplayStack.of(items):items);
+            if(clips!=0)n.putByte("Clips",(byte)clips);
             n.putInt("Front",front);
             n.putInt("Selection",target);
             n.putInt("Ticks",ticks);
+            if(forPress)n.putBoolean("ForPress",true);
             n.putBoolean("Powered",powered);
             n.putBoolean("Waiting",waiting);
             n.putBoolean("Stopping",stopping);
@@ -286,11 +346,15 @@ final class Carousel extends BaseEntityBlock {
             int stock=previous<0?0:getItem(previous).getCount();
             items.clear();
             ContainerHelper.loadAllItems(n,items);
+            clips=n.getByte("Clips")&15;
+            for(int i=0;i<items.size();i++)
+                if(getItem(i).isEmpty()||getItem(i).getMaxStackSize()<2)clips&=~(1<<i);
             front=n.getInt("Front")&3;
             target=n.contains("Selection")?Mth.clamp(n.getInt("Selection"),-1,3):-1;
             ticks=stowed()?0:Mth.clamp(n.getInt("Ticks"),0,duration());
             stopping=!stowed()&&n.getBoolean("Stopping");
             waiting=!stopping&&ticks==duration()&&n.getBoolean("Waiting");
+            forPress=!stowed()&&n.getBoolean("ForPress");
             powered=n.getBoolean("Powered");
             stamp=n.getLong("Clock");
             if(level!=null&&level.isClientSide&&previous==front&&stowed()

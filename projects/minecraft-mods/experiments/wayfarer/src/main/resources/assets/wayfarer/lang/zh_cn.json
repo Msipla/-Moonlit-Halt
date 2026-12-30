@@ -162,5 +162,11 @@
   "message.wayfarer.order_panel.reset": "已断开 · 实物仍在原转盘",
   "message.wayfarer.order_panel.missing": "未找到转盘 · 检查同一空间内 16 格范围与加载状态",
   "message.wayfarer.order_panel.aim": "请瞄准牌子正面的四块按键",
-  "message.wayfarer.order_panel.empty": "这格暂时没有存货"
+  "message.wayfarer.order_panel.empty": "这格暂时没有存货",
+  "tooltip.wayfarer.carousel.clip": "联动尺点可堆叠的货物 · 夹住一件留样，再点松开",
+  "message.wayfarer.carousel.clip_aim": "用尺点一碟可堆叠的货物留样，或先点取物牌配对",
+  "message.wayfarer.carousel.single": "这件物品不能堆叠，留样后没有位置补货",
+  "message.wayfarer.carousel.pin": "已留一件 %s · 可送 %s 件",
+  "message.wayfarer.carousel.unpin": "已松开 %s · 可送 %s 件",
+  "message.wayfarer.carousel.restock": "%s 正在等补货 · 盘中最后一件是样品"
 }

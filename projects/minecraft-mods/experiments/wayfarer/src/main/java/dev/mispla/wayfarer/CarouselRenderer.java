@@ -41,6 +41,10 @@ final class CarouselRenderer implements BlockEntityRenderer<Carousel.Wheel> {
             mesh.box(head,BIRCH_PLANKS,light,0,.506f,.321f,.28f,.022f,.269f);
             for(int side:new int[]{-1,1})
                 mesh.box(head,CUT_COPPER,light,side*.151f,.515f,.321f,.022f,.04f,.242f);
+            if(wheel.clipped(i)){
+                mesh.box(head,CUT_COPPER,light,.144f,.56f,.317f,.029f,.075f,.089f);
+                mesh.box(head,GOLD_BLOCK,light,.107f,.596f,.317f,.099f,.023f,.062f);
+            }
             float slide=i==wheel.target()?push:i==wheel.front()?wheel.handoff(clock):0;
             mesh.box(head,STRIPPED_DARK_OAK_WOOD,light,0,.54f,.195f+.121f*slide,.181f,.055f,.046f);
             pose.popPose();

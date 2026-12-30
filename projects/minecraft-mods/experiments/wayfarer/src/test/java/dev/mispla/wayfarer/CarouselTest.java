@@ -48,6 +48,78 @@ final class CarouselTest {
         relocated.load(n);
         require(relocated.links().isEmpty()&&relocated.getUpdateTag().isEmpty(),"out of range");
     }
+    private static void pressOrders(Direction face) {
+        var wheel=wheel(face);
+        var pos=wheel.getBlockPos().relative(face);
+        var state=Blocks.FURNACE.defaultBlockState().setValue(PatternPress.FRONT,face);
+        var bed=new PatternPress.Bed(pos,state);
+        wheel.setItem(0,new ItemStack(Items.SUGAR,3));
+        wheel.setItem(2,new ItemStack(Items.WHEAT));
+        wheel.setItem(3,new ItemStack(Items.EGG,2));
+        require(wheel.clip(2)&&wheel.selectFor(bed)==-1,"never feed an untaught bed");
+        var pattern=new net.minecraft.nbt.ListTag();
+        for(var item:java.util.List.of("wheat","egg","sugar","air","air","air","air","air","air"))
+            pattern.add(net.minecraft.nbt.StringTag.valueOf("minecraft:"+item));
+        var data=bed.saveWithoutMetadata();
+        data.putString("Recipe","test:pastry");
+        data.put("Pattern",pattern);
+        bed.load(data);
+        require(wheel.selectFor(bed)==3,"first usable ingredient skips the sample");
+        require(Linkage.deposit(wheel,new ItemStack(Items.WHEAT),Direction.UP)&&wheel.selectFor(bed)==2,
+                "judge in pattern order, not carousel order");
+        for(var front:Direction.Plane.HORIZONTAL){
+            var side=new PatternPress.Bed(pos,state.setValue(PatternPress.FRONT,front));
+            side.load(data);
+            require(wheel.selectFor(side)==(front==face.getOpposite()?-1:2),"no intake at output "+front);
+        }
+        require(Linkage.deposit(bed,new ItemStack(Items.WHEAT),Direction.UP)&&wheel.selectFor(bed)==3,"someone else supplied wheat");
+        require(Linkage.deposit(bed,new ItemStack(Items.EGG),Direction.UP)&&wheel.selectFor(bed)==0,"sugar last");
+        require(Linkage.deposit(bed,new ItemStack(Items.SUGAR),Direction.UP)&&wheel.selectFor(bed)==-1,"no empty target");
+        data.putBoolean("Parked",true);bed.load(data);
+        require(wheel.selectFor(bed)==-1,"parked press");
+        data.putBoolean("Parked",false);bed.load(data);
+        var order=wheel.saveWithoutMetadata();
+        order.putInt("Selection",2);order.putBoolean("ForPress",true);order.putInt("Ticks",6);
+        wheel.load(order);
+        require(wheel.selectFor(bed)==-1&&wheel.saveWithoutMetadata().getBoolean("ForPress")
+                &&wheel.available(2)==1,"only one pending feed across restart");
+        order.putInt("Selection",-1);wheel.load(order);
+        require(!wheel.saveWithoutMetadata().getBoolean("ForPress"),"idle clears obsolete order");
+    }
+    private static void clips(Direction face) {
+        var wheel=wheel(face);
+        var food=new ItemStack(Items.COOKED_SALMON);
+        wheel.setItem(2,food.copy());
+        wheel.setItem(3,new ItemStack(Items.IRON_PICKAXE));
+        require(!wheel.clip(0)&&!wheel.clip(3)&&wheel.clip(2),"only stackable stock");
+        require(wheel.available(2)==0&&wheel.next()==3&&!wheel.readyForAssembly(),"reserve last real fish");
+        wheel.removeItemNoUpdate(3);
+        require(wheel.next()==-1&&wheel.countItem(Items.COOKED_SALMON)==1,"redstone skips last sample");
+        require(Linkage.deposit(wheel,food,Direction.UP)&&wheel.getItem(0).isEmpty()&&wheel.available(2)==1,"fill pinned even with earlier openings");
+        var display=wheel(face);display.load(wheel.getUpdateTag());
+        require(display.clipped(2)&&display.available(2)==1&&display.next()==2,"menu discounts held item");
+        var cold=wheel(face);cold.load(wheel.saveWithoutMetadata());
+        require(cold.available(2)==1&&cold.getItem(2).getCount()==2&&cold.clipped(2),"reload sample");
+        cold.removeItem(2,1);
+        require(cold.next()==-1&&cold.available(2)==0,"sample survives partial withdrawal");
+        cold.setItem(2,new ItemStack(Items.COOKED_SALMON,64));
+        require(!Linkage.deposit(cold,food,Direction.UP)&&cold.countItem(Items.COOKED_SALMON)==64,
+            "full reserved stock must not take a new key");
+        var named=food.copy().setHoverName(Component.literal("Salt-smoked"));
+        require(Linkage.deposit(cold,named,Direction.UP)&&cold.getItem(0).hasCustomHoverName(),"named variant separate");
+        require(cold.clip(2)&&!cold.clipped(2)&&cold.available(2)==64,"let last one go");
+        require(Linkage.deposit(cold,food,Direction.UP)&&cold.getItem(1).is(Items.COOKED_SALMON),"unclipped overflow restored");
+        require(cold.clip(2)&&cold.removeItem(2,64).getCount()==64&&!cold.clipped(2),"withdraw all and release clip");
+        require(cold.clip(1),"reserve again");
+        cold.setItem(1,new ItemStack(Items.BREAD));
+        require(!cold.clipped(1),"other stack clears reservation");
+        var n=cold.saveWithoutMetadata();
+        n.putByte("Clips",(byte)255);
+        cold.load(n);
+        require(!cold.clipped(2)&&!cold.clipped(3)&&cold.available(2)==0,"empty pocket ignores invalid bits");
+        cold.clearContent();
+        require(!cold.getUpdateTag().contains("Clips")&&cold.readyForAssembly(),"no hidden sample");
+    }
     static void check(){
         var sample=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("West-Pit"));
         sample.setDamageValue(17);
@@ -73,6 +145,8 @@ final class CarouselTest {
         int cases=0;
         for(var face:Direction.Plane.HORIZONTAL){
             checkPanel(face);
+            clips(face);
+            pressOrders(face);
             var a=wheel(face);
             var pos=Vec3.atCenterOf(a.getBlockPos());
             require(a.readyForAssembly()&&a.next()==-1&&a.at(pos)==-1,"empty");

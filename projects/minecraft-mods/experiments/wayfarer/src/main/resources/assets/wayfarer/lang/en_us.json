@@ -162,5 +162,11 @@
   "message.wayfarer.order_panel.reset": "Unlinked. The items remain in the carousel.",
   "message.wayfarer.order_panel.missing": "Cannot reach stock. Check the link, distance and loading.",
   "message.wayfarer.order_panel.aim": "Aim at the face of a display key.",
-  "message.wayfarer.order_panel.empty": "That pocket is empty."
+  "message.wayfarer.order_panel.empty": "That pocket is empty.",
+  "tooltip.wayfarer.carousel.clip": "Tap stackable stock with a Link Rule to hold one sample. Tap again to release.",
+  "message.wayfarer.carousel.clip_aim": "Tap stackable stock to hold a sample, or tap a panel first to link it.",
+  "message.wayfarer.carousel.single": "This item does not stack. A sample would leave no room to refill.",
+  "message.wayfarer.carousel.pin": "Holding one %s as a sample · %s available",
+  "message.wayfarer.carousel.unpin": "Released %s · %s available",
+  "message.wayfarer.carousel.restock": "Waiting for more %s. The last one is a sample."
 }

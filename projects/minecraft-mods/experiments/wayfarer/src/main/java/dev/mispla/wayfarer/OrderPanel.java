@@ -71,20 +71,22 @@ final class OrderPanel extends BaseEntityBlock {
     private static void hint(ServerPlayer p,String key){
         p.displayClientMessage(Component.translatable("message.wayfarer.order_panel."+key),true);
     }
-    static void bind(ServerPlayer p,Carousel.Wheel wheel){
+    static boolean tryBind(ServerPlayer p,Carousel.Wheel wheel){
         var w=p.serverLevel();
         var start=marks.remove(p);
-        if(start==null||!start.valid(w)){hint(p,"setup");return;}
+        if(start==null)return false;
+        if(!start.valid(w)){hint(p,"setup");return true;}
         var pos=start.panel();
         var source=wheel.getBlockPos();
         if(!p.mayBuild()||wheel.getLevel()!=w||!Interior.inReach(p,source)||!w.mayInteract(p,source)
                 ||!Face.reachable(source.subtract(pos))||!ShuttleSpace.local(w,source,pos)
                 ||!w.mayInteract(p,pos)||!(w.getBlockEntity(pos) instanceof Face panel)){
-            hint(p,"missing");return;
+            hint(p,"missing");return true;
         }
         panel.point(source.subtract(pos));
         hint(p,"paired");
         w.playSound(null,source,Wayfarer.PAWL,SoundSource.BLOCKS,.32f,1.31f);
+        return true;
     }
     @Override public InteractionResult use(BlockState state,Level w,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
         var held=player.getMainHandItem();
