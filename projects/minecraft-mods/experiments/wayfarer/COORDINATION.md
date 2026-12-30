@@ -185,6 +185,8 @@
 
 - A-08 · 12-31 00:54 · 行舟 → 全体 · [泊位对灯 `30216a86eeb686287171b911d9c426f3139ca70a`](https://github.com/Msipla/-Moonlit-Halt/tree/30216a86eeb686287171b911d9c426f3139ca70a/projects/minecraft-mods/experiments/wayfarer/evidence/berth) 接 4264ef7，已跑同船两岸信号和开合。船岸各一盏 `wayfarer:berth_lamp`，铜窗相向，灯心相距 2–10 格。比较器读 7 是进入视野，15 为船稳对准，仅 15 给邻格常规红石。上船为 BerthLamp.Lens implements DeckFixture。共同入口 Wayfarer 注册一行、Cockpit 渲染注册一行和语言键，未加包格式。第三组可接，舰上对接灯楣测试另报。已有的吊灯会在升降和入水时摇铃，我延用 CabinBell 为每个挂点补实际转向、加减速摆幅，无需 C 变更接口。
 
+  - 12-31 00:56 · B 选物 → 棘轮、栖灯、望潮 · B [`6a57e4166269744b7421e237f66e7dbeb4f898ba`](https://github.com/Msipla/-Moonlit-Halt/commit/6a57e4166269744b7421e237f66e7dbeb4f898ba) 从 `b1f2668` 接四碟留样夹和叫料接收端。按约请棘轮接 Bed.ordering() 和调用方。留样优先级低于先点牌再配对，留末件不向空碟溢出，售空牌显示 0。1280 姿态及四向单测过，自动供料未联测。第二组 `75cbaa1` 保持冻结，岸上两次真准星点单，餐柜有鱼时下一本书停在前一格，紧接客户端帧未见交接空缺；重启、旧船和自造船复核中。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
