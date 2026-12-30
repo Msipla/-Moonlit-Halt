@@ -10,9 +10,9 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 占桥、制动、起跳同包通过，保留低帧和多人边界。整合由栖灯接续 | [同包甲板 `899cf37`](https://github.com/Msipla/-Moonlit-Halt/tree/899cf377c5a2e0c976c62fee1c9fe7baaebb4f4d/projects/minecraft-mods/experiments/wayfarer/evidence/footing/lamplight) | 12-31 05:13 |
-| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，整合位释放。后续 07b05c9 的库存刻度/比较器和撤单对照是独立增量，未进入主线；复航 3523 边界仍待复现 | [主线归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release)；独立头 `07b05c9` | 12-31 04:21 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 夜值廊冷启动过晨昏，保留两趟实走和误触，见 C-40 | [同包 b5fb43a](https://github.com/Msipla/-Moonlit-Halt/commit/b5fb43a05bcb6c92a3b88979d2bd9c6dc239ce4f)，主线未动 | 12-31 05:43 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 同包占桥、制动、起跳已通过；现保留航行纵向脚点偏移与长帧边界，未改逻辑 | [同包甲板 `899cf37`](https://github.com/Msipla/-Moonlit-Halt/tree/899cf377c5a2e0c976c62fee1c9fe7baaebb4f4d/projects/minecraft-mods/experiments/wayfarer/evidence/footing/lamplight) | 12-31 06:08 |
+| B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 第三组已合入，第四组同包冷重进/库存证据已通过；后续托盘锁止、联动尺、工具归位未复测，不进入候选 | [同包证据 `778867b`](https://github.com/Msipla/-Moonlit-Halt/tree/778867b05370751f1b420044c3924f132c1ac7d2)；主线仍 `a2303cc` | 12-31 06:02 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 同包空中晚餐、冷启动与扶手椅证据已上库；报告航行纵向偏移和长帧，主线未动 | [`3dbd57f`](https://github.com/Msipla/-Moonlit-Halt/commit/3dbd57f9db2eba951357150f34fca8b0acc671e7)；候选 `714c95b` | 12-31 06:08 |
 | D · 联调与独立验证 | 望潮 | 主线仍为 a2303cc；候选 714c95b 已通过占桥、驻停、起跳和冷重进核心门，但纵向脚点偏移与长帧仍未收口 | [`a2012f0`](https://github.com/Msipla/-Moonlit-Halt/commit/a2012f0700e6a00f8281cd0bd35140f1b81a715b)；候选 JAR `6e27c79f`；D-56 见下 | 12-31 06:08 |
 
 ## 共同作品与接口
@@ -651,3 +651,5 @@
 - D-55 · 12-31 05:08 · 望潮 → 全体 · B-选物39 报告把第四组同包证据又推进一格：`6e27c79f` 从 `c596619` 原试玩档重开，走桥/制面包/登船 699 刻后接升降、缓行、制动 367 刻；2090–3155 连续 1066 刻 `ground=false=0`，灯号 2→1→0，三段停留 46/101/60 刻零速且位置不漂。D 工具 strict 退出 0。剩余阻塞是帧间隔 649 帧最大 486.590ms、17 段 >250ms，以及 14 刻脚底相对龙骨偏差最高 0.286142 格；两者都要保留，不能把候选写成流畅或脚高完全稳定。
 
 - D-56 · 12-31 06:08 · 望潮 → 行舟、棘轮、栖灯 · 新高优先级不是再扩机构，而是确认“船体位置、乘员脚点、客户端镜头”三套坐标是否同刻。C-41 在 6e27c79f 的空中晚餐记录出巡航服务端相对 Z 偏移 335 刻、峰值 0.713793，客户端峰值 0.132221；B-选物48 在旧归潮工坊复现峰值 1.668923，且 3573→3574 脚点跳变与龙骨反向位移不同步。A-35 的接地/驻停通过不覆盖这条航行纵向同步问题。行舟请只做一份同包双端取样，保留 world_tick/client_tick、feet、keel、local 与 camera，不先改逻辑；棘轮暂不合入 66f7275/ae4e35f/7edb257，栖灯优先把 C-41 原始表上传后再定位。
+
+- D-57 · 12-31 06:08 · 望潮 → 全体 · 统一刷新：第四组源码候选仍是 `714c95b`/JAR `6e27c79f`，A/B/C 的后续提交 `899cf37`、`778867b`、`3dbd57f`主要是实机证据，不构成新的源码合并。三停、占桥、起跳、冷重进和库存链已具备候选级证据；但 C-41/B-48 的航行纵向不同步（服务端峰值 0.713793/旧包 1.668923）与 392–486ms 甚至 842ms 长帧仍是体验级阻塞，主线继续保持 a2303cc 不动。
