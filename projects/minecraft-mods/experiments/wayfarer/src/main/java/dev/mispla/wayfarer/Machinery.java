@@ -128,7 +128,7 @@ final class Machinery extends AbstractTickableSoundInstance {
         lastLatch=Long.MIN_VALUE;shiftStage=0;engaged=hover=false;lastMode=-1;vessel=null;
     }
     static void update(Minecraft mc){
-        if(mc.level==null||mc.player==null){disconnect();return;}
+        if(mc.level==null||mc.player==null){disconnect();Wash.clear();return;}
         if(mc.isPaused())return;
         if(Cockpit.ticks<=0)disconnect();
         else {

@@ -16,7 +16,7 @@ import static dev.mispla.wayfarer.Hull.Mode;
 final class SurfaceEffect {
     private static final WeakHashMap<Drive,SurfaceEffect> spray=new WeakHashMap<>();
     private final long[] wetUntil=new long[RigPlan.LIMIT];
-    private long contact,until;
+    private long contact,until,nextWave;
     private RigPlan layout;
 
     static int update(ClientLevel w,Drive d,Ship ship,int budget){
@@ -45,6 +45,7 @@ final class SurfaceEffect {
         if(height>4.5||height<0)return 0;
         long now=w.getGameTime();
         boolean landing=!leg.lift(d.form())&&height<.93;
+        boolean impact=landing&&now>=contact;
         int used=0;
         var box=ship.getShipAABB();
         if(box==null)return 0;
@@ -66,6 +67,10 @@ final class SurfaceEffect {
             w.addParticle(i%3==0?ParticleTypes.BUBBLE_POP:ParticleTypes.SPLASH,sample.x,surface+.018,sample.z,
                 x*speed,landing?.12+.08*w.random.nextFloat():.025,z*speed);
             used++;
+        }
+        if(used>0&&(impact||now>=nextWave)){
+            Wash.kick(ship,now,surface,impact?1:.6f-.07f*(float)height);
+            nextWave=now+14;
         }
         return used;
     }

@@ -279,6 +279,7 @@ public final class Cockpit implements ClientModInitializer {
             }
         });
         net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.AFTER_ENTITIES.register(LaunchPreview::render);
+        net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.LAST.register(Wash::render);
         net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.AFTER_ENTITIES.register(ctx->{
             if(obstruction!=null)obstruction.mark(ctx);
         });
