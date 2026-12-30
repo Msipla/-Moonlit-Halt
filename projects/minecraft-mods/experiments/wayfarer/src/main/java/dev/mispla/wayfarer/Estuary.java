@@ -11,7 +11,7 @@ import static dev.mispla.wayfarer.Furnishing.*;
 
 /** The long-distance tender. A kit is just a starting arrangement of real
  * building materials. After launching it uses the normal owner's refit path. */
-final class Estuary {
+final class Estuary extends Yacht {
     static final int ID=27;
     static final String TITLE="长汐号", PURPOSE="四栖行宫";
     static final Room WATCH=new Room(new BlockPos(-3,1,-10),new BlockPos(3,5,-4));
@@ -19,38 +19,17 @@ final class Estuary {
     static final Terrace.Bay LANDING=new Terrace.Bay(new BlockPos(4,1,4),EAST);
     private static final Block TEAL=DARK_PRISMARINE, WHITE=SMOOTH_QUARTZ, GLINT=WAXED_CUT_COPPER,
         SMOKE=CYAN_STAINED_GLASS, SHADE=POLISHED_DEEPSLATE, RIM=SMOOTH_QUARTZ_SLAB;
-    private final Map<BlockPos,BlockState> stock=new LinkedHashMap<>();
 
     static Hull.Blueprint build(){
         var s=new Estuary();
         s.hull();s.observatory();s.saloon();s.landing();s.flybridge();s.plant();
-        var ends=org.valkyrienskies.mod.common.assembly.ShipAssembler.findMinAndMax(s.stock.keySet());
-        return new Hull.Blueprint(s.stock,ends.getFirst(),ends.getSecond());
+        return s.finish();
     }
     static void fit(Drive d,Map<BlockPos,BlockState> stock){
-        var motors=stock.entrySet().stream().filter(e->Engine.motor(e.getValue())).map(Map.Entry::getKey).toList();
-        d.custom(WATCH,motors);
-        d.rig=RigPlan.survey(stock);
+        equip(d,WATCH,stock);
         d.slide.plan=SALON;
         d.terrace.bay=LANDING;
     }
-    private void put(int x,int y,int z,BlockState s){stock.put(new BlockPos(x,y,z),s);}
-    private void put(int x,int y,int z,Block b){put(x,y,z,b.defaultBlockState());}
-    private void put(int x,int y,int z,Furnishing b){put(x,y,z,b.block());}
-    private void place(int x,int y,int z,Furnishing part,Direction face){
-        put(x,y,z,part.state(part.start+face.get2DDataValue()+(part==SCONCE?8:0)));
-    }
-    private void box(int x,int y,int z,Direction face){
-        put(x,y,z,Wayfarer.CABINET.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING,face));
-    }
-    private void guard(int x,int y,int z,Direction face){
-        put(x,y,z,Wayfarer.GUARD.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING,face));
-    }
-    private void stair(int x,int y,int z,Block wood,Direction side){
-        put(x,y,z,wood.defaultBlockState().setValue(StairBlock.FACING,side));
-    }
-    private void light(int x,int y,int z){put(x,y,z,PENDANT.state(62));}
-
     // Two chines, a raised prow, a stepped bathing platform and a single
     // clear strip down the middle from the transom to the pressure door.
     private void hull(){

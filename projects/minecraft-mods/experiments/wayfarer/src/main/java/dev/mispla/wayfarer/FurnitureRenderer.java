@@ -93,6 +93,12 @@ final class FurnitureRenderer implements BlockEntityRenderer<Furniture.Pivot> {
         double now=pivot.getLevel().getGameTime()+(double)partial;
         float mode=f.kind==CLOCK&&HelmRenderer.linked(pivot)?dial(now):-1;
         new Draw(s,pose,buffers,light,overlay).render(f.kind,pivot.pose(now),mode);
+        if(f.kind==CLOCK){
+            var at=pivot.getBlockPos();
+            var w=pivot.getLevel();
+            if(w.getBlockState(at.below()).is(net.minecraft.world.level.block.Blocks.CARTOGRAPHY_TABLE))
+                Armillary.draw(s,at,pose,buffers,light,overlay,w.isEmptyBlock(at.above())?1:0,partial);
+        }
     }
     static float dial(double now){
         var drive=ShiftDisplay.currentDrive();

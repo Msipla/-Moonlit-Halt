@@ -104,7 +104,7 @@
   "block.wayfarer.roller_blind": "百叶帘",
   "tooltip.wayfarer.roller_blind": "贴窗安装。空手开合，滑动前自动提帘。",
   "block.wayfarer.tide_clock": "航海挂钟",
-  "tooltip.wayfarer.tide_clock": "空手报时。下方铜框随形态移动，依次是陆、水、空、潜。",
+  "tooltip.wayfarer.tide_clock": "空手报时。放在制图台上组成星仪，红标指北，白针指向世界出生点。",
   "block.wayfarer.herb_box": "香草花箱",
   "block.wayfarer.cup_rail": "随行杯架",
   "block.wayfarer.log_shelf": "航志书架",

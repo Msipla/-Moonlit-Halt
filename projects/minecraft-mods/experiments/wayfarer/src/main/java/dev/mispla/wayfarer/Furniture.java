@@ -171,7 +171,21 @@ class Furniture extends Block {
                         var d=Drive.aboard(p);
                         String mode=d==null||!org.valkyrienskies.mod.common.VSGameUtilsKt.isBlockInShipyard(w,pos)?"":
                             "  ·  "+(d.shift==null?d.form().title:d.shift.from().title+" → "+d.shift.to().title);
-                        p.displayClientMessage(Component.literal(String.format(java.util.Locale.ROOT,"船钟  %02d:%02d",time/1000,time%1000*60/1000)+mode),true);
+                        String label=String.format(java.util.Locale.ROOT,"船钟  %02d:%02d",time/1000,time%1000*60/1000);
+                        if(w.dimensionType().natural()&&w.getBlockState(pos.below()).is(Blocks.CARTOGRAPHY_TABLE)){
+                            String phase=switch(w.getMoonPhase()){
+                                case 0->"满月";case 1->"亏凸月";case 2->"下弦月";case 3->"残月";
+                                case 4->"新月";case 5->"蛾眉月";case 6->"上弦月";default->"盈凸月";
+                            };
+                            var a=new org.joml.Vector3d(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5);
+                            var ship=org.valkyrienskies.mod.common.VSGameUtilsKt.getLoadedShipManagingPos(p.serverLevel(),pos);
+                            if(ship!=null)ship.getShipToWorld().transformPosition(a);
+                            var home=w.getSharedSpawnPos();
+                            double dx=home.getX()+.5-a.x,dz=home.getZ()+.5-a.z;
+                            mode=" · "+phase+" · 出生点 "+Math.round(Pilotage.azimuth(dx,dz))%360+"° / "+Math.round(Math.hypot(dx,dz))+" 格";
+                            p.playNotifySound(Wayfarer.CHIME,SoundSource.BLOCKS,.24f,1.32f);
+                        }
+                        p.displayClientMessage(Component.literal(label+mode),true);
                     }
                     default -> {}
                 }

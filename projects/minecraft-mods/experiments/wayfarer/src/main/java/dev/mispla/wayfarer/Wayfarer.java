@@ -271,7 +271,7 @@ public final class Wayfarer implements ModInitializer {
         public void appendHoverText(ItemStack kit, Level world, java.util.List<Component> lines, TooltipFlag flag) {
             lines.add(Component.translatable("tooltip.wayfarer.free").withStyle(net.minecraft.ChatFormatting.GREEN));
             int n=Design.settings(kit);
-            lines.add(Component.literal(Design.title(n)+" · "+(n==Estuary.ID?Estuary.PURPOSE:Design.setting(n).purpose)+"  /  对空右击选配"));
+            lines.add(Component.literal(Design.title(n)+" · "+Design.purpose(n)+"  /  对空右击选配"));
             lines.add(Component.translatable("tooltip.wayfarer.kit.survey").withStyle(net.minecraft.ChatFormatting.AQUA));
             lines.add(Component.translatable("tooltip.wayfarer.kit.launch").withStyle(net.minecraft.ChatFormatting.GOLD));
         }

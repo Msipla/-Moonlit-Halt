@@ -279,6 +279,12 @@ final class RailView {
                         float fold=state.hasProperty(Furniture.FOLDED)&&state.getValue(Furniture.FOLDED)?1:0;
                         if(!travelling&&w.getBlockEntity(at) instanceof Furniture.Pivot pivot)fold=pivot.pose(now);
                         FurnitureRenderer.hinges(state,fold,mode,pose,buffers,moving.light(pos),overlay);
+                        if(f.kind==Furnishing.CLOCK&&SlidePlan.material(cells.getOrDefault(pos.below(),0))
+                            .is(net.minecraft.world.level.block.Blocks.CARTOGRAPHY_TABLE)){
+                            float rise=cells.containsKey(pos.above())?0:1-CabinMotion.fold(
+                                plan.duration()*(double)step/plan.travel(),plan.duration());
+                            Armillary.draw(state,at,pose,buffers,moving.light(pos),overlay,rise,(float)(now-w.getGameTime()));
+                        }
                     }
                 }
             }

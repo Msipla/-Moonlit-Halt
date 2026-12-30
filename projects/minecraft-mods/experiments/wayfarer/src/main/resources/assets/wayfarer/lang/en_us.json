@@ -104,7 +104,7 @@
   "block.wayfarer.roller_blind": "Venetian Blind",
   "tooltip.wayfarer.roller_blind": "Fit beside a window. Raise or lower by hand. Lifts for travel.",
   "block.wayfarer.tide_clock": "Marine Clock",
-  "tooltip.wayfarer.tide_clock": "Use to read time. Brass slider follows land, sea, air and dive.",
+  "tooltip.wayfarer.tide_clock": "Use to read time. On a cartography table the red mark points north, the white needle to world spawn.",
   "block.wayfarer.herb_box": "Herb Trough",
   "block.wayfarer.cup_rail": "Cup Rack",
   "block.wayfarer.log_shelf": "Logbook Rack",

@@ -107,11 +107,11 @@ final class Shipyard extends Screen {
     private Instruments.Key deckDown,deckUp;
     Shipyard(int settings) {
         super(Component.literal("远行屋 · 工坊"));
-        type=settings==Estuary.ID?3:settings%3;
+        type=settings>=Estuary.ID?3+settings-Estuary.ID:settings%3;
         color=settings/3%3;
         fit=settings/9%3;
     }
-    private int settings(){return type==3?Estuary.ID:type+3*color+9*fit;}
+    private int settings(){return type>=3?Estuary.ID+type-3:type+3*color+9*fit;}
     private Instruments.Key option(int x,int y,int size,String text,Runnable action) {
         return addRenderableWidget(new Brass.Key(x,y,size,19,text,action));
     }
@@ -288,14 +288,13 @@ final class Shipyard extends Screen {
             }).accent=Instruments.GOLD;
             return;
         }
-        for(int i=0;i<4;i++) {
-            int n=i;
-            var d=Design.from(i);
-            option(row,top+29+i*20,112,i==3?Estuary.TITLE+"  ·  "+Estuary.PURPOSE:d.title+"  ·  "+d.purpose,()->select(n)).selected=type==i;
+        for(int i=0;i<5;i++) {
+            int n=i,id=i<3?i:Estuary.ID+i-3;
+            option(row,top+27+i*19,112,Design.title(id)+"  ·  "+Design.purpose(id),()->select(n)).selected=type==i;
         }
-        if(type!=3)option(row,top+112,112,"涂装    "+COLORS[color],()->{color=(color+1)%3;rebuildWidgets();});
-        if(type!=3)option(row,top+135,112,FIT[fit],()->{fit=(fit+1)%FIT.length;rebuildWidgets();});
-        option(row,top+158,112,open?"返回外观":"俯看舱内",()->{
+        if(type<3)option(row,top+123,112,"涂装    "+COLORS[color],()->{color=(color+1)%3;rebuildWidgets();});
+        if(type<3)option(row,top+143,112,FIT[fit],()->{fit=(fit+1)%FIT.length;rebuildWidgets();});
+        option(row,top+164,112,open?"返回外观":"俯看舱内",()->{
             open=!open;
             resetView();
             rebuildWidgets();
@@ -390,12 +389,12 @@ final class Shipyard extends Screen {
             g.drawString(font,Instruments.fit(font,subtitle,split-left-19),left+13,top+27,
                 rigs.installation==null?0xffa7cfce:Instruments.ALERT);
         } else {
-            if(type==3){
-                g.drawString(font,"客厅左侧  ·  滑舱",split+12,top+115,0xffffd794);
-                g.drawString(font,"右侧  ·  临水露台",split+12,top+136,0xffaaf2dc);
+            if(type>=3){
+                g.drawString(font,type==3?"客厅左侧  ·  滑舱":"开顶观星  ·  侧翼书房",split+12,top+130,0xffffd794);
+                g.drawString(font,type==3?"右侧  ·  临水露台":"步足  /  涵道  /  水翼",split+12,top+146,0xffaaf2dc);
             }
-            if(h>=252)g.drawString(font,type==3?"双层  ·  可自由整备":type==0?"初次出发  ·  四栖房车":type==1?"浮航  /  潜航":"飞行  /  观景甲板",split+12,top+188,0xffaaf2dc);
-            g.drawString(font,type!=3&&fit==2?"未封舱 · 无法隔水":type==1?"从码头北缘下水":"潜行看净空，右击地面",split+12,top+(h>=252?202:183),0xffb7c5c7);
+            if(h>=252)g.drawString(font,type>=3?"多层  ·  可自由整备":type==0?"初次出发  ·  四栖房车":type==1?"浮航  /  潜航":"飞行  /  观景甲板",split+12,top+188,0xffaaf2dc);
+            g.drawString(font,type<3&&fit==2?"未封舱 · 无法隔水":type==1?"从码头北缘下水":"潜行看净空，右击地面",split+12,top+(h>=252?202:183),0xffb7c5c7);
         }
         g.flush();
         g.enableScissor(left,viewTop(),split,bottom-36);
