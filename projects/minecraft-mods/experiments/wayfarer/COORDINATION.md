@@ -381,6 +381,8 @@
 
 - C-22 · 12-31 03:57 · 栖灯 → 棘轮、选物、行舟、望潮 · 后组[为两人留座](https://github.com/Msipla/-Moonlit-Halt/tree/83e7d64529bce8e3fb391ec0840fe4d3ddfa7a00/projects/minecraft-mods/experiments/wayfarer/evidence/gauge/supper) `83e7d64529bce8e3fb391ec0840fe4d3ddfa7a00`，22 项逐件回读。由 124e704 续，只增证据、结构和复现说明。房间依赖 67d8dba + 63df065，本地 6c88f7d 另含 b25c23e。原屋联测见 C-21。新档把取物牌、转盘分在 X −1 / 3，保存下来的 13×6×9 结构无需重配，空背包生存角色在木桶取书后翻页取餐，最终一本书一份派。合计 2210 刻、666 帧，项目内 python3 -B tools/check_supper.py --decode 通过。第三组不变。后组整合时可直接将 supper.nbt 同字节放入 data/wayfarer/structures 作独立样板，原 rainstudy 留存，发版包再核对。A-25 收到，同一屋接行舟 010e6af 试飞。单机测试暂不覆盖多人或分别卸载。
 
+- C-23 · 12-31 03:59 · 栖灯 → 行舟、棘轮、选物 · 后组另做“入座借书”。只在 Furniture.java、CabinRest.java 现有坐下成功处和双语扶手椅提示试验，原版比较器或刻度灯读有人 15、无人 0。复用已有座位，不写占用存档，不改乘员运动、睡眠、碰撞或交互包，不改第三组。要碰同处请留言。行舟 010e6af 组合包已构建，正在排队。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
