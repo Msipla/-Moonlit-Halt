@@ -76,6 +76,19 @@ final class SlideTest {
             }
             for(int t=0;t<=p.duration();t++)
                 require(Math.abs(motion.leaf(t)-motion.leaf(p.duration()-t))<.001,"symmetric lift");
+            for(int veto=1;veto<=p.duration();veto++){
+                var interrupted=live.copy();interrupted.putLong("RailBrake",veto);
+                restart.read(interrupted,true);
+                require(restart.returning()&&motion.position(veto)==restart.position(veto)
+                    &&motion.leaf(veto)==restart.leaf(veto),"reverse at the same pose");
+                for(double t=veto;t<2*veto+3;t+=.25){
+                    require(restart.position(t)>=restart.position(t-.25)||t==veto,"no movement into obstruction");
+                    require(restart.position(t)==n||restart.position(t)==0||restart.leaf(t)==40,"secure cargo reversing");
+                }
+                require(restart.position(2*veto+2)==n&&restart.leaf(2*veto+2)==0,"reverse completes");
+                var returning=new CompoundTag();restart.write(returning);
+                require(returning.getLong("RailBrake")==veto,"synchronise reversal");
+            }
             for(int id=Loft.DESK;id<=Loft.LAST;id++){
                 live.putByteArray("RailStock",new byte[]{(byte)rail.getX(),1,(byte)rail.getZ(),(byte)id});
                 restart.read(live,false);

@@ -527,6 +527,10 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             }
             return;
         }
+        if(a==0&&slide.moving()){
+            if(aboard(p)==this)slide.reverse(this,ship,p,"滑舱制动");
+            return;
+        }
         if (a==37) {Assembly.refit(p,this);return;}
         if(a==16){road.inspect(this,p);return;}
         if(a==14){if(readyForWork()&&slide.plan!=null)slide.toggle(this,p);return;}

@@ -56,6 +56,54 @@ final class Machinery extends AbstractTickableSoundInstance {
             pitch=Mth.lerp(.33f,pitch,(motion.returning()?.58f:.68f)+effort*.48f);
         }
     }
+    // The rail moves across the listener, even while the vessel is moored.
+    // One spatial loop per stroke. Cabinet hinges and the main screw run at
+    // different speeds, and only a moving pendant can sound at the stop.
+    private static final java.util.Set<Drive> rolling=java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+    private static final class Screw extends AbstractTickableSoundInstance {
+        final Drive drive;
+        final BlockPos pendant;
+        boolean loaded,rang;
+        Screw(Drive d,Ship ship){
+            super(Wayfarer.SERVO,SoundSource.BLOCKS,RandomSource.create());
+            drive=d;looping=true;volume=.01f;
+            locate(ship,d.slide.position(d.getLevel().getGameTime()));
+            pendant=d.slide.cargo().entrySet().stream()
+                .filter(e->SlidePlan.material(e.getValue()).is(Furnishing.PENDANT.block()))
+                .map(java.util.Map.Entry::getKey).findFirst().orElse(null);
+        }
+        void locate(Ship ship,float step){
+            var plan=drive.slide.plan;
+            var p=drive.getBlockPos().offset(plan.low());
+            double dx=(plan.high().getX()-plan.low().getX()+1)*.5;
+            double dz=(plan.high().getZ()-plan.low().getZ()+1)*.5;
+            var v=ship.getShipToWorld().transformPosition(new Vector3d(
+                p.getX()+dx+step*plan.face().getStepX(),p.getY(),p.getZ()+dz+step*plan.face().getStepZ()));
+            x=v.x;y=v.y;z=v.z;
+        }
+        public void tick(){
+            var s=drive.slide;
+            var w=Minecraft.getInstance().level;
+            if(w==null||drive.isRemoved()||drive.getLevel()!=w||!s.moving()){stop();return;}
+            var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,drive.getBlockPos());
+            if(ship==null){stop();return;}
+            double t=w.getGameTime();
+            float at=s.position(t);
+            locate(ship,at);
+            float speed=Math.min(1,Math.abs(at-s.position(t-1))*7);
+            float hinge=Math.min(1,Math.abs(s.leaf(t)-s.leaf(t-1))*.16f);
+            volume=Mth.lerp(.5f,volume,.009f+.14f*speed+.055f*hinge);
+            pitch=Mth.lerp(.42f,pitch,.52f+.69f*speed+.23f*hinge);
+            if(speed>.48f)loaded=true;
+            if(pendant!=null&&loaded&&!rang&&speed<.24f){
+                rang=true;
+                var p=drive.getBlockPos().offset(pendant);
+                var v=ship.getShipToWorld().transformPosition(new Vector3d(
+                    p.getX()+.5+at*s.plan.face().getStepX(),p.getY()+.25,p.getZ()+.5+at*s.plan.face().getStepZ()));
+                w.playLocalSound(v.x,v.y,v.z,Wayfarer.CHIME,SoundSource.BLOCKS,.099f,s.open?1.14f:.96f,false);
+            }
+        }
+    }
     private static int lastMode=-1;
     private static final class Channel {
         private Machinery loop;
@@ -172,10 +220,18 @@ final class Machinery extends AbstractTickableSoundInstance {
             lastMode=Cockpit.mode;
         }
         if (mc.level.getGameTime() % 2 != 0) return;
+        rolling.removeIf(d->d.isRemoved()||d.getLevel()!=mc.level||!d.slide.moving());
         int budget = 42;
         for (var drive : Waterline.visible) {
             if (drive.isRemoved() || drive.getLevel() != mc.level) continue;
             boolean aboard=Cockpit.ticks>0&&drive.getBlockPos().equals(Cockpit.keel);
+            if(drive.slide.moving()&&!rolling.contains(drive)){
+                var vessel=VSGameUtilsKt.getLoadedShipManagingPos(mc.level,drive.getBlockPos());
+                if(vessel!=null){
+                    rolling.add(drive);
+                    mc.getSoundManager().play(new Screw(drive,vessel));
+                }
+            }
             if(aboard&&!Cockpit.running&&drive.shift==null&&drive.approach==null)continue;
             var ship = VSGameUtilsKt.getLoadedShipManagingPos(mc.level, drive.getBlockPos());
             if (ship == null) continue;

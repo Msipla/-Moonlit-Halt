@@ -359,7 +359,12 @@ public final class Cockpit implements ClientModInitializer {
             }else if(railReady&&!deckOut()&&!running&&mode!=3)send(14);
         }
         private int shownAction=-1;
+        private boolean railReturning(){
+            var d=ShiftDisplay.currentDrive();
+            return d!=null&&d.slide.returning();
+        }
         private int dockAction() {
+            if(patio==8)return railReturning()?-1:0;
             if(ShiftDisplay.current()!=null||ShiftDisplay.approach()!=null)return 0;
             if (running) return 0;
             if (deckOut()) return deckBusy() || bridge!=0 && patio!=0 ? -1 : stowAction();
@@ -501,7 +506,7 @@ public final class Cockpit implements ClientModInitializer {
             stowBridge.visible=stowPatio.visible=pair;
             stowBridge.active=stowPatio.active=pair && pilot && !deckBusy();
             brake.visible=!pair;
-            String action=!free?"中止升降":shift!=null?shift.returning()?"正在复位":"取消变形":inspect?"返回驾驶":running?"制动驻停":patio==8?"滑动中":folding()?"折叠中":patio!=0?"收起"+annex():bridge==4?"伸缩中":
+            String action=!free?"中止升降":shift!=null?shift.returning()?"正在复位":"取消变形":inspect?"返回驾驶":running?"制动驻停":patio==8?railReturning()?"正在退回":"中止滑动":folding()?"折叠中":patio!=0?"收起"+annex():bridge==4?"伸缩中":
                 bridge>0?"收回舷桥":design==Design.CUSTOM?"基地整备":"制动驻停";
             if (!brake.getMessage().getString().equals(action)) brake.setMessage(Component.literal(action));
             brake.accent=running||!free ? ALERT : GOLD;
@@ -538,7 +543,8 @@ public final class Cockpit implements ClientModInitializer {
                 return;
             }
             desk.render(g,x,y,mx,my,dt);
-            String tip=folding()?annex()+"正在变形，请等待锁定":
+            String tip=patio==8?(railReturning()?"滑舱正沿原路退回  ·  请留在固定甲板":"请留在固定甲板  ·  中止后沿原路退回"):
+                folding()?annex()+"正在变形，请等待锁定":
                 pair && bridge!=4?annex()+"和舷桥已展开  ·  离港前分别收起":
                 patio==7?"滑舱已锁定  ·  收回前请清空滑道":
                 patio==5?"折翼已锁定  ·  驾驶台按展开的逆序收回":

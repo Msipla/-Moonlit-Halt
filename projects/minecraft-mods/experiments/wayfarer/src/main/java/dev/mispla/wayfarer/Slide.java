@@ -15,7 +15,7 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 final class Slide {
     SlidePlan plan;
     boolean open;
-    private long start;
+    private long start,brake=Long.MIN_VALUE;
     private Map<BlockPos,Integer> cargo=Map.of();
     private boolean interrupted;
     private Map<BlockPos,BlockState> fixed=Map.of();
@@ -25,20 +25,30 @@ final class Slide {
     boolean moving(){return !cargo.isEmpty();}
     boolean out(){return open||moving();}
     Map<BlockPos,Integer> cargo(){return cargo;}
+    boolean returning(){return brake!=Long.MIN_VALUE;}
+    private int timeout(){return (returning()?2:1)*plan.duration()+12;}
+    // On a veto freeze at the last authorised pose. Ease into reverse
+    // without taking one more step into the occupied space.
+    private double clock(double now){
+        if(!returning()||now<=brake)return now-start;
+        double back=now-brake;
+        double rewind=back<4?back*back/8:back-2;
+        return Math.max(0,Math.min(brake-start,plan.duration())-rewind);
+    }
     float position(double now){
         if(!moving())return open?plan.travel():0;
-        float f=CabinMotion.travel(now-start,plan.duration());
+        float f=CabinMotion.travel(clock(now),plan.duration());
         return (open?1-f:f)*plan.travel();
     }
     // Lift before the main stroke, and lower onto the stops on approach.
     float leaf(double now){
         if(!moving())return 0;
-        return 40*CabinMotion.fold(now-start,plan.duration());
+        return 40*CabinMotion.fold(clock(now),plan.duration());
     }
     static boolean busy(ServerLevel level,BlockPos pos){
         for(var d:running){
             var s=d.slide;
-            if(d.isRemoved()||d.getLevel()!=level||!s.moving()||level.getGameTime()-s.start>s.plan.duration()+12)continue;
+            if(d.isRemoved()||d.getLevel()!=level||!s.moving()||level.getGameTime()-s.start>s.timeout())continue;
             var rel=pos.subtract(d.getBlockPos());
             if(s.cargo.containsKey(s.open?rel.relative(s.plan.face(),-s.plan.travel()):rel))return true;
         }
@@ -50,6 +60,7 @@ final class Slide {
         tag.putBoolean("RailOpen",open);
         if(!moving())return;
         tag.putLong("RailStart",start);
+        if(returning())tag.putLong("RailBrake",brake);
         byte[] stock=new byte[cargo.size()*4];
         int i=0;
         for(var e:cargo.entrySet()){
@@ -61,7 +72,7 @@ final class Slide {
     void read(CompoundTag tag,boolean client){
         plan=SlidePlan.decode(tag.getByteArray("Rail"));
         open=plan!=null&&tag.getBoolean("RailOpen");
-        cargo=Map.of();fixed=Map.of();interrupted=false;
+        cargo=Map.of();fixed=Map.of();interrupted=false;brake=Long.MIN_VALUE;
         var stock=tag.getByteArray("RailStock");
         if(plan==null||stock.length==0||stock.length>4*SlidePlan.LIMIT||stock.length%4!=0)return;
         Map<BlockPos,Integer> saved=new LinkedHashMap<>();
@@ -71,6 +82,8 @@ final class Slide {
             if(!plan.contains(p)||id<1||id>Loft.LAST||saved.put(p,id)!=null)return;
         }
         start=tag.getLong("RailStart");cargo=saved;
+        long stop=tag.getLong("RailBrake");
+        if(tag.contains("RailBrake")&&stop>=start&&stop-start<=plan.duration()+12)brake=stop;
         // After a server restart restore only surviving shoes. Never spawn cargo from a tag.
         interrupted=!client;
     }
@@ -101,7 +114,8 @@ final class Slide {
                         return "请移走舱外附着物 · "+n.subtract(keel).toShortString();
                 }
             }
-            String reason=DeckMount.outside(p,ship,pos,full,"请清空滑道和舱顶",0,1.12);
+            String reason=DeckMount.outside(p,ship,pos,full,"滑道占用",0,1.12);
+            if("滑道占用".equals(reason))return "请让开滑道和舱顶 · "+cell.toShortString()+" · 退到固定甲板";
             if(reason!=null)return reason;
         }
         return null;
@@ -126,13 +140,13 @@ final class Slide {
         if(fault!=null){cargo=Map.of();d.say(p,fault);return;}
         fixed=new HashMap<>(hull.blocks());
         for(var cell:cargo.keySet())fixed.remove(d.getBlockPos().offset(plan.at(cell,open)));
-        start=w.getGameTime();running.add(d);
+        start=w.getGameTime();brake=Long.MIN_VALUE;running.add(d);
         var reserve=new LinkedHashMap<BlockPos,BlockState>();
         cargo.forEach((cell,id)->reserve.put(d.getBlockPos().offset(plan.at(cell,open)),shoe(id)));
         if(!replace(w,reserve)){
             cancel(d,w);d.say(p,"滑轨未能锁定");return;
         }
-        sound(d,ship,open?SoundEvents.PISTON_CONTRACT:SoundEvents.PISTON_EXTEND,.7f);
+        sound(d,ship,Wayfarer.PAWL,open?.86f:1.02f);
         d.syncHull();
     }
     static boolean replace(ServerLevel w,Map<BlockPos,BlockState> targets){
@@ -154,7 +168,7 @@ final class Slide {
         }
     }
     private void clear(Drive d){
-        running.remove(d);cargo=Map.of();fixed=Map.of();interrupted=false;d.syncHull();
+        running.remove(d);cargo=Map.of();fixed=Map.of();interrupted=false;brake=Long.MIN_VALUE;d.syncHull();
     }
     private void cancel(Drive d,ServerLevel w){
         cargo.forEach((cell,id)->{
@@ -163,26 +177,40 @@ final class Slide {
         });
         clear(d);
     }
+    void reverse(Drive d,LoadedServerShip ship,ServerPlayer pilot,String cause){
+        if(!moving()||returning())return;
+        brake=d.getLevel().getGameTime();
+        d.syncHull();
+        sound(d,ship,Wayfarer.BRAKE,1.21f);
+        d.say(pilot,cause+" · 正在退回");
+    }
     void tick(Drive d,ServerLevel w,LoadedServerShip ship,ServerPlayer pilot){
         if(!moving())return;
         long elapsed=w.getGameTime()-start;
         boolean end=elapsed>=plan.duration();
-        if(interrupted||pilot==null||!pilot.mayBuild()||!d.docked()||elapsed<0||elapsed>plan.duration()+12){
+        if(interrupted||pilot==null||!pilot.mayBuild()||!d.docked()||elapsed<0||elapsed>timeout()){
             cancel(d,w);return;
+        }
+        if(returning()){
+            if(clock(w.getGameTime())>0)return;
+            cancel(d,w);
+            sound(d,ship,Wayfarer.CLUTCH,.89f);
+            d.say(pilot,"已退回原位 · 让出滑道后可重试");
+            return;
         }
         if(!end&&elapsed%3!=0)return;
         var fault=clearance(d,pilot,ship,true,end);
-        if(fault!=null){cancel(d,w);d.say(pilot,fault+"，已停回原位");return;}
+        if(fault!=null){reverse(d,ship,pilot,fault);return;}
         if(!end)return;
         for(var e:fixed.entrySet()){
             if(!w.hasChunkAt(e.getKey())||w.getBlockState(e.getKey())!=e.getValue()){
-                cancel(d,w);d.say(pilot,"滑轨或固定结构发生变化，已停回原位");return;
+                reverse(d,ship,pilot,"滑轨或固定结构发生变化");return;
             }
         }
         var after=new LinkedHashMap<BlockPos,BlockState>();
         cargo.forEach((cell,id)->after.put(d.getBlockPos().offset(plan.at(cell,open)),Loft.EMPTY));
         cargo.forEach((cell,id)->after.put(d.getBlockPos().offset(plan.at(cell,!open)),SlidePlan.material(id)));
-        if(!replace(w,after)){cancel(d,w);d.say(pilot,"未能锁定，已停回原位");return;}
+        if(!replace(w,after)){reverse(d,ship,pilot,"未能锁定");return;}
         open=!open;
         clear(d);
         for(var pos:after.keySet()){
@@ -194,7 +222,12 @@ final class Slide {
     }
     private void sound(Drive d,LoadedServerShip ship,SoundEvent sound,float pitch){
         var pos=d.getBlockPos().offset(plan.low());
-        var v=ship.getShipToWorld().transformPosition(new Vector3d(pos.getX()+.5,pos.getY(),pos.getZ()+.5));
+        var high=d.getBlockPos().offset(plan.high());
+        var side=plan.face();
+        var step=position(d.getLevel().getGameTime());
+        var v=ship.getShipToWorld().transformPosition(new Vector3d(
+            .5*(pos.getX()+high.getX()+1)+side.getStepX()*step,pos.getY(),
+            .5*(pos.getZ()+high.getZ()+1)+side.getStepZ()*step));
         d.getLevel().playSound(null,v.x,v.y,v.z,sound,SoundSource.BLOCKS,sound==Wayfarer.CLUTCH?.25f:.17f,pitch);
     }
 }
