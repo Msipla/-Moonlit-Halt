@@ -81,7 +81,8 @@ final class Shuttle extends BaseEntityBlock {
     }
     @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){return new Unit(p,s);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level w,BlockState s,BlockEntityType<T> t){
-        return w.isClientSide?null:createTickerHelper(t,TYPE,(world,pos,state,u)->u.tick((ServerLevel)world));
+        return w.isClientSide?createTickerHelper(t,TYPE,(world,pos,state,u)->u.animate())
+                :createTickerHelper(t,TYPE,(world,pos,state,u)->u.tick((ServerLevel)world));
     }
     @Override public void onRemove(BlockState s,Level w,BlockPos pos,BlockState next,boolean moving){
         if(!next.is(this)&&!w.isClientSide&&w.getBlockEntity(pos) instanceof Unit u){
@@ -111,8 +112,19 @@ final class Shuttle extends BaseEntityBlock {
         return InteractionResult.sidedSuccess(w.isClientSide);
     }
 
+    // The cursor is independent of the world clock and never written to the save.
+    static final class StrokeClock {
+        private int pose;
+        void read(int step,int direction){
+            pose=direction==0?step:direction>0?Math.max(step,pose):Math.min(step,pose);
+        }
+        void tick(int motion,int duration){pose=Mth.clamp(pose+motion,0,duration);}
+        double at(int motion,double time){return pose+motion*(time-Math.floor(time));}
+    }
+
     static final class Unit extends BlockEntity implements WorldlyContainer {
         private int length,step;
+        private final StrokeClock cursor=new StrokeClock();
         private long stamp;
         private int motion;
         private boolean powered,feed,distribute;
@@ -156,9 +168,12 @@ final class Shuttle extends BaseEntityBlock {
         int length(){return length;}
         int duration(){return 10+reach()*9;}
         boolean moving(){return motion!=0;}
+        // Client movement is local. The server alone decides when a path stops or clears.
+        void animate(){
+            if(moving()&&obstruction==null)cursor.tick(motion,duration());
+        }
         float distance(double time){
-            double pose=step;
-            if(level!=null&&level.isClientSide&&obstruction==null)pose+=motion*Math.max(0,time-stamp);
+            double pose=level!=null&&level.isClientSide?cursor.at(obstruction==null?motion:0,time):step;
             return reach()*SlidePlan.ease(pose/duration());
         }
         private void changed(){
@@ -367,6 +382,8 @@ final class Shuttle extends BaseEntityBlock {
         }
         @Override public void load(CompoundTag n){
             super.load(n);
+            int previous=motion,span=reach();
+            boolean clear=obstruction==null;
             length=Mth.clamp(n.getInt("Travel"),1,MAX);
             distribute=!gate()&&n.getBoolean("Distribute");
             lastStop=distribute?Mth.clamp(n.getInt("LastStop"),0,length):0;
@@ -385,6 +402,7 @@ final class Shuttle extends BaseEntityBlock {
             try{job=Linkage.Job.valueOf(n.getString("Job"));}catch(IllegalArgumentException e){job=Linkage.Job.IDLE;}
             load=ItemStack.of(n.getCompound("Cargo"));
             before=offset(n,"Before");after=offset(n,"After");obstruction=offset(n,"Stop");
+            cursor.read(step,clear&&obstruction==null&&previous==motion&&span==reach()?motion:0);
         }
         private static BlockPos offset(CompoundTag n,String name){
             return n.contains(name)?BlockPos.of(n.getLong(name)):null;

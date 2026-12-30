@@ -114,15 +114,17 @@ final class PatternPress extends BaseEntityBlock {
         private final NonNullList<ItemStack> stock=NonNullList.withSize(19,ItemStack.EMPTY);
         private final NonNullList<Item> pattern=NonNullList.withSize(9,Items.AIR);
         private ResourceLocation recipe;
-        private int step;
+        private int step,visual;
         private boolean parked,call;
-        private long time;
         // Visual event only, never written into the saved inventory.
         private long handoff=-1,arrival=-1;
         private int incoming=-1;
         private Direction source=Direction.UP;
         private final Cue lift=new Cue(),supply=new Cue();
-        void animate(){lift.tick();supply.tick();}
+        void animate(){
+            lift.tick();supply.tick();
+            if(step>0&&visual<(step<PRESS?PRESS:END))visual++;
+        }
         Bed(BlockPos pos,BlockState s){super(TYPE,pos,s);}
         boolean taught(){return recipe!=null;}
         boolean callsForParts(){return call&&taught();}
@@ -271,7 +273,8 @@ final class PatternPress extends BaseEntityBlock {
         }
         float closed(double now){
             if(step==0)return 0;
-            double at=step+Math.max(0,now-time);
+            // Wait at the bottom for the actual recipe result, even on a slow server.
+            double at=Math.min(step<PRESS?PRESS:END,visual+(now-Math.floor(now)));
             return SlidePlan.ease((at-1)/13)*SlidePlan.ease((END-at)/13);
         }
         @Override public int[] getSlotsForFace(Direction dir){return dir==Direction.DOWN?OUTPUT:INPUT;}
@@ -317,7 +320,10 @@ final class PatternPress extends BaseEntityBlock {
         @Override public void load(CompoundTag n){
             super.load(n);
             stock.clear();ContainerHelper.loadAllItems(n,stock);
-            parked=n.getBoolean("Parked");step=Math.max(0,Math.min(END-1,n.getInt("Step")));time=n.getLong("Time");
+            int previous=step;
+            parked=n.getBoolean("Parked");step=Math.max(0,Math.min(END-1,n.getInt("Step")));
+            long time=n.getLong("Time");
+            visual=step>0&&previous>0&&previous<=step?Math.max(step,visual):step;
             call=n.getBoolean("Call");
             handoff=arrival=-1;
             lift.read(n.contains("Handoff")?n.getLong("Handoff"):-1,time);

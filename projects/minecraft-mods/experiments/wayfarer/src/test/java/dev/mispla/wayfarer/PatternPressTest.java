@@ -32,6 +32,23 @@ final class PatternPressTest {
         check(cue.elapsed(300.5)==3.5,"late arrival starts partway through");
         cue.read(-1,117);
         check(cue.elapsed(117)==11,"no replay on reload");
+        var clamp=bed();
+        var state=clamp.getUpdateTag();
+        state.putInt("Step",1);
+        clamp.load(state);
+        for(int i=0;i<30;i++){
+            if(i==8)clamp.load(state);
+            double stamp=(i%2==0?683.08:673.08);
+            check(Math.abs(clamp.closed(stamp)-SlidePlan.ease((i+.08)/13))<1e-5,"closing under clock jump");
+            clamp.animate();
+        }
+        check(clamp.closed(3001)==1,"cannot open ahead of recipe");
+        state.putInt("Step",16);clamp.load(state);
+        for(int i=0;i<18;i++){
+            if(i==10)clamp.load(state);
+            check(Math.abs(clamp.closed(666.75)-SlidePlan.ease((16-i-.75)/13))<1e-5,"release after strike");
+            clamp.animate();
+        }
         var original=bed();
         var journal=new ItemStack(Items.WRITTEN_BOOK).setHoverName(Component.literal("Instructions"));
         var pages=new ListTag();pages.add(StringTag.valueOf("unshared"));

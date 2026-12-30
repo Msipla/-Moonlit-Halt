@@ -25,7 +25,7 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
     @Override public void render(Shuttle.Unit u,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
         if(u.getLevel()==null)return;
         var d=u.face();
-        float travel=u.distance(u.getLevel().getGameTime()+partial);
+        float travel=u.distance(partial);
         var mesh=new RigMesh(buffers,overlay);
         var player=Minecraft.getInstance().player;
         boolean rule=player!=null&&player.getMainHandItem().is(Shuttle.RULE);

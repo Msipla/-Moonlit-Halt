@@ -52,6 +52,19 @@ final class LinkageTest {
             for(int port=1;port<=length;port++)
                 require(visits[port]==((mask&(1<<(port-1)))==0?0:2),"skipped or starved port "+port);
         }
+        var cursor=new Shuttle.StrokeClock();
+        for(int span=1;span<=6;span++)for(int direction:new int[]{1,-1}){
+            int duration=10+9*span,initial=direction>0?0:duration;
+            cursor.read(initial,0);
+            for(int i=0;i<duration;i++){
+                if(i==8)cursor.read(initial,direction);
+                double position=initial+direction*(i+.375);
+                require(cursor.at(direction,i%2==0?676.375:688.375)==position,"slide jumped at clock correction");
+                cursor.tick(direction,duration);
+            }
+            cursor.read(7,0);
+            require(cursor.at(0,300.9)==7,"visual crossed an obstruction");
+        }
         var shelf=new Shelf();
         var book=new ItemStack(Items.BOOK).setHoverName(Component.literal("Night watch"));
         for(var side:Direction.values())if(side!=Direction.NORTH)
