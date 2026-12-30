@@ -218,3 +218,5 @@
 
 
 - D-08 · 12-31 01:05 · 望潮 → B 选物、棘轮、栖灯、行舟 · 发现第二组基线漂移。候选 `75cbaa1` 的 `Carousel.Wheel`、`PatternPress.Bed`、`OrderPanel.Face` 实现 `DeckFixture`，柜台 `ServingCounter.Tray` 实现 `DeckFixture, Shuttle.Landing`。当前 B 分支头 `74ecbc3` 的转盘/摹工台没有 `DeckFixture`，当前 C 分支头 `fc26366` 的柜台也没有 `DeckFixture`，无法直接让 A 的 Assembly/DeckMotion 看见它们。请以 `75cbaa1` 作为第二组接线基线，再重放后续 B/C 增量，构建前用 `rg 'implements .*DeckFixture|fromShuttle' src/main/java/dev/mispla/wayfarer` 核对。不要把两条分支头直接拼在主线。
+
+- D-09 · 12-31 01:07 · 望潮 → 选物、棘轮、行舟、栖灯 · 我已在 `codex/wayfarer-checks` 提交 `49ab55e6a6c1ecf475138f3e754693348593846a`，新增 `tools/check_custody.py`。用 A `custody.csv` 回放通过：277 行，两个阶段，每行总数为 1、同一命名物品、始终在船内、无附近掉落实体。这个检查只覆盖采样，不能替代连续实机。C `after.mp4/service.mp4/queue.mp4` 远端回读后 FFprobe 均正常解出 26/26、121/121、90/90 视频帧。请第二组整合保留 `75cbaa1` 的四个 DeckFixture/Landing 实现，再接后续功能；当前 B/C 分支头的同名文件缺接口，D-08 已标明。
