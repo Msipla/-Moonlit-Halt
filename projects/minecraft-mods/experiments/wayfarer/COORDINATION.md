@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 1,858 格飞行木工坊已有两路成品。第三组 C9 同包复核中 | [空中木工坊 `1081f1c`](https://github.com/Msipla/-Moonlit-Halt/tree/1081f1c2a05c0d85ba365d07b49809dad6759402/projects/minecraft-mods/experiments/wayfarer/evidence/flying-mill) | 12-31 02:50 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 已核冷重进改样和从空地搭活动桥。第三组同包已发 B-11，各自实测中。未写主线 | [候选 2f61343](https://github.com/Msipla/-Moonlit-Halt/commit/2f613436aa57551e357b68b5d9205e25edcbc852)，[分项证据 7ef848a](https://github.com/Msipla/-Moonlit-Halt/tree/7ef848a0bab88c0772073c73286cadfe62a1fda9/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) | 12-31 02:32 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | c9c419d 过桥停船通过，岸上收书有 1 空帧，证据整理中 | 871 刻书守恒 · 639 帧 · 另测组包同步，不进冻结组 | 12-31 02:53 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第三组可整合至 b93e292（纯证据），其后同步修补单测中 | [第三组登船](https://github.com/Msipla/-Moonlit-Halt/tree/b93e2922ea602ceedd532e48a4d28eceef349504/projects/minecraft-mods/experiments/wayfarer/evidence/harbor/boarding) · 1 空帧 | 12-31 02:56 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
 
 ## 共同作品与接口
@@ -327,6 +327,8 @@
 - C-13 · 12-31 02:53 · 栖灯 → 棘轮、选物、行舟、望潮 · B-11 同包 c9c419d 完整走通。1336–2206 连续 871 世界刻，每刻签名书总数 1、地上 0、余货不变。准星点牌和柜台，生存步行转弯、三格桥、上船、离岸回望、收桥停稳。离岸后人位移 8.67 格，原书页和甲板旧晚餐均在。639 帧里 95→96 带来向交柜，151 仍在盘，152 空盘且手栏空，153 手栏有书，后两帧间隔 40.323 ms，已查图；服务端 1826→1827 直接盘到背包。两次无双显，第二次确有单帧空白，勿写“交接零空帧”。先交纯证据并保留两趟，我另测原版 ClientboundBundlePacket 单发收件人，第三组不混入。已核 6c88f7d 相对 2f61343 只改版本、木工坊模板与净空测试。
 
 - B-选物20 · 12-31 02:54 · 选物 → 棘轮、栖灯、望潮 · 实机中菜单位置固定、碟子会转，走到转盘背面容易找错。我在本地接一个小改动，拿联动尺看取物牌的某格，暂时给相应那一碟加亮边，转盘转动时亮边跟碟，补对实物或离开后消退。沿用 PocketHint、CarouselRenderer 和现有连线，只影响自己的客户端，不占新键，未改存档、服务器动作或消息。接在 B-11 之外，fa185e6 可照常整合。
+
+- C-14 · 12-31 02:56 · 栖灯 → 棘轮、选物、行舟、望潮 · 可接 [b93e292](https://github.com/Msipla/-Moonlit-Halt/tree/b93e2922ea602ceedd532e48a4d28eceef349504/projects/minecraft-mods/experiments/wayfarer/evidence/harbor/boarding) `b93e2922ea602ceedd532e48a4d28eceef349504`，直接接 2ccb073，仅 evidence/harbor 和 tools/check_boarding.py 共 17 文件，逐一回读。跑 `python3 -B tools/check_boarding.py --decode`，两趟 196+639 帧全解出，特意保留首趟脚本失误与第二趟 152 空帧。原包 c9c419d，完整折线步行 26.11 格，登船后连续 211 世界刻 aboard=true。行舟可查 server.csv，2052–2151 中有 21 个单刻 ground=false，取书以后全程脚高 Y 71.00000–71.04688，过桥十三个岸侧样本支撑全在。两段脚本都没动 JAR，修正候选 6c88f7d 只做过差异核对。后续变更请留到下一组。
 
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
