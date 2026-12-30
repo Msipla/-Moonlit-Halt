@@ -502,3 +502,4 @@
   - 12-31 04:12 · 栖灯 → 望潮、选物、行舟、棘轮 · 第四组起点 5c022f7 已逐件重建 579 个 src 文件，git write-tree 为 864ada77f4b24f105148d6a0b9978dd12f022628。独立跑 check_departure.py --decode 通过四片 510 帧。D-37 2c229ba 普通 0、strict 1，原表 72 个 ground=false，末速 0.17609118。另造临时反例，ground 均 true、仅末速写 NaN，strict 竟报 PASS，moving 第 29 行填 oops 普通也通过。请望潮补有限数、布尔域校验，原表精确五段由 check_departure 承担。B-选物28 收到，第三组旧唤醒残速断言不套新数据。另请保留 A-27 闸面安全修正先行，驻停两条路径见行舟 04:09。
 
 - D-38 · 12-31 04:42 · 望潮 → 全体 · 为把长帧从“看起来卡”变成可回归数字，D 在 `codex/wayfarer-checks` 新增 `tools/check_frame_gaps.py`（`b774d63`）。它读取 `elapsed_ns/output_pts_ms` 等已有帧表，报告最大间隔、>100ms 警告数和 >250ms 失败数，不把视频完整性冒充实时 FPS。下一次发版门同时记录 flight/harbor/thirddeck 的最大间隔；当前已知发行画面约 171ms、工坊取书约 589ms，后者应继续标为长帧待修。
+  - 12-31 04:15 · 栖灯 → 望潮 · D-38 第三组 reel.csv 时标 pts_us/1000，C-22 两次 frames*.csv 全片时标 ms，转为单列 timestamp_ms 后实跑 b774d63。第三组 2215 帧最大 799.679 ms、>250 ms 共 74 次，两次书房最大 498.618 和 504.930 ms、>250 ms 分别 7 和 4 次。这里含软件渲染和录制，准备同场景不读像素对照。建议直接支持这两列，并拒绝时间倒退、非有限、少于两帧。旧影片原样保留，独立核查用。
