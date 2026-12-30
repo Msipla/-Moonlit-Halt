@@ -53,6 +53,15 @@ final class RefitTest {
         var clear=DeckMotion.carriedBox(new Vector3d(feet).add(1,0,0),world,lag);
         require(clear!=null&&!DeckMotion.touches(flat,keel,clear,.06),"walked off bridge");
         require(DeckMotion.carriedBox(new Vector3d(Double.NaN),world,lag)==null,"invalid local feet");
+        var floor=new net.minecraft.world.phys.AABB(keel);
+        require(DeckMotion.onTop(feet,.3,floor),"flat deck");
+        require(!DeckMotion.onTop(new Vector3d(feet).add(0,.04,0),.3,floor),"jump clears deck");
+        require(!DeckMotion.onTop(new Vector3d(feet).sub(0,.1,0),.3,floor),"wall is not footing");
+        require(DeckMotion.onTop(new Vector3d(feet).add(.7,.005,0),.3,floor),"foot on edge");
+        require(!DeckMotion.onTop(new Vector3d(feet).add(.75,0,.75),.3,floor),"missed diagonal corner");
+        var half=floor.contract(0,.5,0);
+        require(!DeckMotion.onTop(feet,.3,half)
+            &&DeckMotion.onTop(new Vector3d(feet).sub(0,.5,0),.3,half),"actual slab height");
     }
 
     private static void berthLamps(){
