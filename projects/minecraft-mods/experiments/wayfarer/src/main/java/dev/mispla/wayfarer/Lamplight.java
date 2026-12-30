@@ -47,7 +47,7 @@ final class Lamplight {
             contents=cargo;plan=current;
             last=center;next=w.getGameTime()+6;
             var found=new LinkedHashMap<BlockPos,Pool>();
-            int lowY=d==null?center.getY()-12:center.getY();
+            int lowY=center.getY()-15;
             int highY=center.getY()+15;
             int x=center.getX(),z=center.getZ();
             // Skip every section whose palette has no fittings, as well as
@@ -70,7 +70,7 @@ final class Lamplight {
                 }
             }
             contents.forEach((at,id)->{
-                if(lamp(SlidePlan.material(id)))add(found,center.offset(at),true);
+                if(lamp(SlidePlan.material(id)))add(found,d.getBlockPos().offset(at),true);
             });
             lamps=found;
         }
@@ -81,18 +81,18 @@ final class Lamplight {
         }
         void gather(WorldRenderContext ctx,Drive d,Matrix4d frame,Vector3d eye){
             var w=ctx.world();
-            locate(w,d==null?BlockPos.containing(eye.x,eye.y,eye.z):d.getBlockPos(),d);
-            float mx=0,mz=0;
+            locate(w,BlockPos.containing(eye.x,eye.y,eye.z),d);
+            float mx=0,my=0,mz=0;
             if(plan!=null){
                 var slide=d.slide;
                 float step=slide.position(w.getGameTime()+(double)ctx.tickDelta());
-                mx=step*slide.plan.face().getStepX();mz=step*slide.plan.face().getStepZ();
+                mx=step*slide.plan.face().getStepX();my=step*slide.plan.face().getStepY();mz=step*slide.plan.face().getStepZ();
             }
             for(var pool:lamps.values()){
                 var pos=pool.pos;
-                float u=pool.carriage?mx:0,v=pool.carriage?mz:0;
+                float u=pool.carriage?mx:0,h=pool.carriage?my:0,v=pool.carriage?mz:0;
                 pool.ex=(float)(eye.x-pos.getX())-u;
-                pool.ey=(float)(eye.y-pos.getY());
+                pool.ey=(float)(eye.y-pos.getY())-h;
                 pool.ez=(float)(eye.z-pos.getZ())-v;
                 float d2=pool.ex*pool.ex+pool.ey*pool.ey+pool.ez*pool.ez;
                 if(d2>=144)continue;
@@ -108,7 +108,7 @@ final class Lamplight {
                 pool.distance=d2;
                 pool.gain=gain*Joinery.ease((144-d2)/80);
                 pool.model=new Matrix4f(ctx.matrixStack().last().pose()).mul(
-                    new Matrix4f(new Matrix4d(frame).translate(pos.getX()+(double)u,pos.getY(),pos.getZ()+(double)v)));
+                    new Matrix4f(new Matrix4d(frame).translate(pos.getX()+(double)u,pos.getY()+(double)h,pos.getZ()+(double)v)));
                 pool.drive=d;
                 nearby.add(pool);
             }
@@ -189,7 +189,7 @@ final class Lamplight {
                 stops[stop].bake(grid);
             }
             float x=offset*axis.getStepX(),z=offset*axis.getStepZ();
-            project(out,new Matrix4f(model).translate(x,0,z),stops[stop],strength,ex-x,ez-z,pos.relative(axis,stop),time);
+            project(out,new Matrix4f(model).translate(x,offset*axis.getStepY(),z),stops[stop],strength,ex-x,ez-z,pos.relative(axis,stop),time);
         }
         // Virtual image of the bulb below a polished top. A broad lobe
         // follows the eye, bounded by the same occluded diffuse samples.

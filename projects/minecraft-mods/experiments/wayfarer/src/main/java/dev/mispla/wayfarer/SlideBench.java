@@ -25,19 +25,20 @@ final class SlideBench {
     private SlidePlan.Survey survey;
     private RigPlan.Fault clash;
     private Hull.Blueprint frame;
-    private float stop,progress,lift;
+    private float stop,progress,lift,roof;
+    private boolean split;
     private long play;
     private int x,y,w,h,left,right,bar;
     private boolean dragging,miss;
     private Brass.Key test,save,deploy;
-    private static final String[] LABELS={"后侧","右侧","前侧","左侧"};
-    private static final Direction[] SIDES={Direction.SOUTH,Direction.EAST,Direction.NORTH,Direction.WEST};
+    private static final String[] LABELS={"后侧","右侧","前侧","左侧","升降","开顶"};
+    private static final Direction[] SIDES={Direction.SOUTH,Direction.EAST,Direction.NORTH,Direction.WEST,Direction.UP,Direction.UP};
 
     SlideBench(LoftDesk desk,long ticket){
         this.desk=desk;this.ticket=ticket;
         rails=desk.draft.model.entrySet().stream().filter(e->e.getValue().is(Wayfarer.RAIL)).map(Map.Entry::getKey).toList();
         plan=desk.saved;
-        if(plan!=null){direction=plan.face();travel=plan.travel();}
+        if(plan!=null){direction=plan.face();travel=plan.travel();split=plan.split();}
         update();
     }
     private void update(){
@@ -47,7 +48,7 @@ final class SlideBench {
         frame=desk.bounds;
         if(ready()){
             var box=net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(frame.low(),frame.high());
-            box.encapsulate(plan.at(plan.low(),true));box.encapsulate(plan.at(plan.high(),true));
+            for(var cell:plan.sweep())box.encapsulate(cell);
             frame=new Hull.Blueprint(frame.blocks(),new BlockPos(box.minX(),box.minY(),box.minZ()),
                 new BlockPos(box.maxX(),box.maxY(),box.maxZ()));
         }
@@ -67,14 +68,15 @@ final class SlideBench {
         miss=false;
         if(first==null)first=hit.at();
         else{
-            plan=SlidePlan.between(first,hit.at(),direction,travel);
+            var selection=SlidePlan.between(first,hit.at(),direction,travel);
+            plan=new SlidePlan(selection.low(),selection.high(),direction,travel,split);
             first=null;
             update();desk.rebuild();
         }
     }
     private void adjust(Direction side,int length){
         direction=side;travel=length;miss=false;
-        if(plan!=null)plan=new SlidePlan(plan.low(),plan.high(),direction,travel);
+        if(plan!=null)plan=new SlidePlan(plan.low(),plan.high(),direction,travel,split);
         update();desk.rebuild();
     }
     void init(int x,int y,int w,int h){
@@ -82,17 +84,18 @@ final class SlideBench {
         bar=y+h-46;left=x+89;right=x+w-113;
         desk.key(x+w-69,y+5,60,17,"回到建造台",desk::leaveRail);
         desk.key(x+w-118,y+5,44,17,"重选",()->{plan=null;first=null;update();desk.rebuild();});
-        if(plan==null&&rails.size()==1&&w>=309)
+        if(plan==null&&rails.size()==1&&w>=309&&direction!=Direction.UP)
             desk.key(x+w-183,y+5,60,17,"试框房间",this::suggest).accent=GOLD;
-        for(int i=0;i<4;i++){
+        int gap=Math.min(23,(h-91)/LABELS.length);
+        for(int i=0;i<LABELS.length;i++){
             int k=i;
-            var side=desk.key(x+8,y+32+i*23,25,20,LABELS[i],()->adjust(SIDES[k],travel));
-            side.selected=direction==SIDES[i];
+            var side=desk.key(x+8,y+32+i*gap,25,gap-2,LABELS[i],()->{split=k==5;adjust(SIDES[k],travel);});
+            side.selected=direction==SIDES[i]&&split==(i==5);
             side.accent=side.selected?GOLD:FOAM;
         }
         desk.key(x+10,bar-9,18,18,"短",()->adjust(direction,travel-1)).active=travel>1;
         desk.key(x+61,bar-9,18,18,"长",()->adjust(direction,travel+1)).active=travel<6;
-        test=desk.key(x+w-103,bar-9,43,18,"试推",()->{
+        test=desk.key(x+w-103,bar-9,43,18,"试动",()->{
             play=Util.getMillis();stop=0;
         });
         save=desk.key(x+w-56,bar-9,45,18,"定程",()->send(false));
@@ -120,7 +123,7 @@ final class SlideBench {
     boolean picking(){return plan==null;}
     Hull.Blueprint view(){
         progress=stop;
-        lift=0;
+        lift=roof=0;
         if(plan!=null){
             double cursor=stop;
             if(play!=0){
@@ -128,16 +131,29 @@ final class SlideBench {
                 cursor=Math.max(0,Math.min(time,Math.min(1,2.45-time)));
                 if(time>=2.45){play=0;stop=0;}
             }
-            progress=CabinMotion.travel(cursor*plan.duration(),plan.duration());
+            progress=plan.stroke(cursor*plan.duration());
+            roof=plan.roof(cursor*plan.duration());
             lift=CabinMotion.floor(cursor*plan.duration(),plan.duration());
         }
         return frame;
     }
     float lift(BlockPos cell){
-        if(lift<=0||!ready()||!plan.vacated(cell)||!rails.contains(cell.below()))return 0;
+        if(direction==Direction.UP||lift<=0||!ready()||!plan.vacated(cell)||!rails.contains(cell.below()))return 0;
         return desk.draft.model.get(cell).isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE,cell)?lift:0;
     }
-    float offset(BlockPos cell){return ready()&&plan.contains(cell)?travel*progress:0;}
+    void transform(BlockPos p,GuiGraphics g){
+        if(!ready()||!plan.contains(p))return;
+        var pose=g.pose();
+        if(plan.lid(p)){
+            pose.translate(plan.throwX(p)*roof,0,0);
+            return;
+        }
+        if(plan.vertical()&&plan.vacated(p)&&rails.contains(p.below()))
+            LiftPost.draw(pose,g.bufferSource(),net.minecraft.client.renderer.LightTexture.FULL_BRIGHT,
+                net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,BlockPos.ZERO,travel*progress,travel);
+        float amount=travel*progress;
+        pose.translate(amount*dx(),amount*direction.getStepY(),amount*dz());
+    }
     int dx(){return direction.getStepX();}
     int dz(){return direction.getStepZ();}
     void overlay(GuiGraphics g,Matrix4f matrix,BlockPick hit,int cut){
@@ -154,12 +170,12 @@ final class SlideBench {
             return;
         }
         var lo=outline.low();var hi=outline.high();
-        float x0=lo.getX(),x1=hi.getX()+1,y0=lo.getY(),y1=hi.getY()+1,z0=lo.getZ(),z1=hi.getZ()+1;
+        float x0=lo.getX(),x1=hi.getX()+1,y0=lo.getY(),y1=hi.getY()+(split?0:1),z0=lo.getZ(),z1=hi.getZ()+1;
         var pts=new Vector3f[8];
         int shade=ready()?FOAM:plan==null?GOLD:ALERT;
         for(int i=0;i<8;i++){
             float a=(i&1)==0?x0:x1,b=(i&2)==0?y0:y1,c=(i&4)==0?z0:z1;
-            var pos=matrix.transformPosition(a+dx()*progress*travel,b,c+dz()*progress*travel,new Vector3f());
+            var pos=matrix.transformPosition(a+dx()*progress*travel,b+direction.getStepY()*progress*travel,c+dz()*progress*travel,new Vector3f());
             pts[i]=pos;
             for(int bit=1;bit<8;bit*=2)if((i&bit)!=0)
                 LoftDesk.line(g,pts[i-bit],pos,(bit==2?0x70000000:0xa5000000)|(shade&0xffffff));
@@ -168,7 +184,7 @@ final class SlideBench {
         float a=(dx()==0?(x0+x1)/2:dx()>0?x1:x0), c=(dz()==0?(z0+z1)/2:dz()>0?z1:z0);
         var last=matrix.transformPosition(a,y1,c,new Vector3f());
         for(int i=0;i<=travel;i++){
-            var dot=matrix.transformPosition(a+dx()*i,y1,c+dz()*i,new Vector3f());
+            var dot=matrix.transformPosition(a+dx()*i,y1+direction.getStepY()*i,c+dz()*i,new Vector3f());
             LoftDesk.line(g,last,dot,GOLD);
             int u=Math.round(dot.x),v=Math.round(dot.y);
             g.fill(u-2,v-2,u+3,v+3,INK);g.fill(u-1,v-1,u+2,v+2,i==travel?IVORY:GOLD);
@@ -178,7 +194,7 @@ final class SlideBench {
     void paint(GuiGraphics g,int mx,int my,BlockPick hit){
         String count=plan==null?"选择对角":(plan.high().getX()-plan.low().getX()+1)+" × "+
             (plan.high().getY()-plan.low().getY()+1)+" × "+(plan.high().getZ()-plan.low().getZ()+1);
-        desk.text(g,"滑舱图纸",x+30,y+10,43,IVORY);
+        desk.text(g,split?"开顶升舱":direction==Direction.UP?"升降图纸":"滑舱图纸",x+30,y+10,43,IVORY);
         desk.text(g,count+(ready()?"   /   "+survey.cargo().size()+" 块":""),x+82,y+10,w-(plan==null?267:204),GOLD);
         desk.text(g,travel+" 格",x+34,bar-4,26,IVORY);
         Brass.patch(g,left-5,bar-8,right-left+10,17,0,320,192,32);
@@ -194,6 +210,7 @@ final class SlideBench {
         g.fill(head,bar-4,head+1,bar+5,IVORY);
         String hint=rails.isEmpty()?"先把滑轨座嵌在地板下方的固定甲板里":
             miss?"没有合适的房间  ·  换方向或点选两个对角":
+            plan==null&&first==null&&direction==Direction.UP?(split?"从地板框到最上层 · 顶层向两侧分开，下方升起":"框选升降台 · 在地板下嵌滑轨座"):
             plan==null&&first==null&&rails.size()==1?"选推出方向，点「试框房间」或手选两个对角":
             plan==null?(first==null?"点选房间一角":"点选另一对角")+(hit==null?"  ·  右拖旋转，Shift 滚轮切层":"   "+hit.at().toShortString()):
             clash!=null?clash.mount().kind().title+"占道 "+clash.cell().toShortString()+
@@ -201,7 +218,7 @@ final class SlideBench {
             !ready()?survey.error():test.isMouseOver(mx,my)?"查看往返动作，不改变实船":
             save.isMouseOver(mx,my)?"保存行程，空手右击滑轨座收放":
             deploy.isMouseOver(mx,my)?"保存并展开实船，驾驶台可收回":
-            "拖动标尺预演   ·   "+Math.round(progress*100)+"%    "+(plan.equals(desk.saved)?"已定程":"待定程");
+            "拖动标尺预演   ·   "+Math.round((split?.4f*roof+.6f*progress:progress)*100)+"%    "+(plan.equals(desk.saved)?"已定程":"待定程");
         g.renderItem(mount,x+9,y+h-25);
         desk.text(g,hint,x+29,y+h-21,w-112,plan!=null&&!ready()||rails.isEmpty()?ALERT:FOAM);
     }

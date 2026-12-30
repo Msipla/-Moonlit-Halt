@@ -11,6 +11,7 @@ final class SlideTest {
         if(!value)throw new AssertionError(desc);
     }
     static void check(){
+        sky();
         for(int id=1;id<=32;id++)require(SlidePlan.code(SlidePlan.material(id))==id,"shoe material "+id);
         require(SlidePlan.code(BARREL.defaultBlockState())<0,"container");
         for(var step:List.of(SPRUCE_SLAB,SPRUCE_STAIRS)){
@@ -125,5 +126,39 @@ final class SlideTest {
         require(SlidePlan.decode(new byte[]{1,1,1,15,2,2,3,1})!=null,"old border no longer blocks travel");
         require(SlidePlan.decode(new byte[]{1,1,1,2,2,2,1,7})==null,"travel");
         System.out.println("Slide checks passed: 24 tracks, return survey, bounds, obstacles, materials and recovery tags");
+    }
+
+    private static void sky(){
+        for(int width:new int[]{3,4,9})for(int travel=1;travel<=6;travel++){
+            var plan=new SlidePlan(new BlockPos(1,1,0),new BlockPos(width,4,7),Direction.UP,travel,true);
+            require(plan.equals(SlidePlan.decode(plan.encode())),"roof plan");
+            var model=new HashMap<BlockPos,BlockState>();
+            for(int x=0;x<=width+1;x++){
+                model.put(new BlockPos(x,0,0),(x==1?IRON_BLOCK:STONE).defaultBlockState());
+                if(x==0||x==width+1)for(int y=1;y<=3;y++)
+                    model.put(new BlockPos(x,y,0),STONE.defaultBlockState());
+                else for(int z=0;z<=7;z++){
+                    model.put(new BlockPos(x,1,z),SPRUCE_PLANKS.defaultBlockState());
+                    model.put(new BlockPos(x,4,z),GLASS.defaultBlockState());
+                }
+            }
+            var result=plan.survey(model,false,IRON_BLOCK);
+            require(result.error()==null&&result.cargo().size()==16*width,"roof survey "+result.error());
+            var swept=new HashSet<BlockPos>();
+            for(var pos:plan.sweep())require(swept.add(pos.immutable()),"overlap in sweep");
+            var target=new HashSet<BlockPos>();
+            for(var pos:result.cargo().keySet()){
+                var to=plan.at(pos,true);
+                require(swept.contains(to)&&target.add(to)&&plan.home(to,true).equals(pos),"roof bijection");
+            }
+            for(double t=0;t<=plan.duration();t+=.25)
+                require(plan.roof(t)==1||plan.stroke(t)==0,"roof before lift");
+            var stop=plan.at(plan.high(),true);
+            model.put(stop,STONE.defaultBlockState());
+            require(stop.equals(plan.survey(model,false,IRON_BLOCK).fault()),"rain canopy obstruction");
+            model.remove(stop);
+            model.remove(new BlockPos(0,3,0));
+            require(plan.survey(model,false,IRON_BLOCK).error()!=null,"no unsupported roof");
+        }
     }
 }

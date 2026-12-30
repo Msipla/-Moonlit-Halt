@@ -28,10 +28,12 @@ public final class MovingSurfaces {
             return p.getX()>=min.getX()&&p.getX()<=max.getX()&&p.getZ()>=min.getZ()&&p.getZ()<=max.getZ();
         }
         boolean contains(BlockPos p){
-            return column(p)&&p.getY()>=min.getY()&&p.getY()<=max.getY();
+            return column(p)&&p.getY()>=min.getY()&&p.getY()<=max.getY()-(plan.split()?1:0)
+                ||plan.split()&&plan.roofPath(p.subtract(keel));
         }
         void invalidate(LevelRenderer r){
-            r.setBlocksDirty(min.getX()-1,min.getY()-1,min.getZ()-1,max.getX()+1,max.getY()+1,max.getZ()+1);
+            r.setBlocksDirty(min.getX()-1-(plan.split()?plan.left():0),min.getY()-1,min.getZ()-1,
+                max.getX()+1+(plan.split()?plan.right():0),max.getY()+1,max.getZ()+1);
         }
     }
     static void clear(){current=EMPTY;hulls.clear();}
@@ -103,8 +105,7 @@ public final class MovingSurfaces {
         if(actual.getBlock() instanceof FramePlate&&mask.plates.contains(pos))return Loft.EMPTY;
         if(actual.is(Wayfarer.WING)&&mask.wings.contains(pos))return Loft.EMPTY;
         for(var a:mask.rooms){
-            if(!a.column(pos))continue;
-            if(pos.getY()==a.min.getY()-1&&decking(actual))return Loft.EMPTY;
+            if(pos.getY()==a.min.getY()-1&&a.column(pos)&&decking(actual))return Loft.EMPTY;
             if(a.contains(pos)&&(actual.is(Wayfarer.SHOE)||actual.is(Wayfarer.RISER)||carries(actual)))return Loft.EMPTY;
         }
         return actual;

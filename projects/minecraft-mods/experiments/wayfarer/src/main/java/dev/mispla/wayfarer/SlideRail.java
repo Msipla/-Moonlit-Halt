@@ -40,7 +40,7 @@ final class SlideRail extends Block {
         Riser(){super(Properties.of().strength(2).noLootTable().sound(SoundType.WOOD).pushReaction(PushReaction.BLOCK));}
         public BlockState updateShape(BlockState state,net.minecraft.core.Direction side,BlockState neighbor,
                                       LevelAccessor w,BlockPos p,BlockPos n){
-            if(side==net.minecraft.core.Direction.DOWN&&!neighbor.is(Wayfarer.RAIL))return Loft.EMPTY;
+            if(side==net.minecraft.core.Direction.DOWN&&!neighbor.is(Wayfarer.RAIL)&&!neighbor.is(this))return Loft.EMPTY;
             return state;
         }
     }

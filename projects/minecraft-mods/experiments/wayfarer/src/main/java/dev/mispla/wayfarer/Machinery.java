@@ -78,7 +78,7 @@ final class Machinery extends AbstractTickableSoundInstance {
             double dx=(plan.high().getX()-plan.low().getX()+1)*.5;
             double dz=(plan.high().getZ()-plan.low().getZ()+1)*.5;
             var v=ship.getShipToWorld().transformPosition(new Vector3d(
-                p.getX()+dx+step*plan.face().getStepX(),p.getY(),p.getZ()+dz+step*plan.face().getStepZ()));
+                p.getX()+dx+step*plan.face().getStepX(),p.getY()+step*plan.face().getStepY(),p.getZ()+dz+step*plan.face().getStepZ()));
             x=v.x;y=v.y;z=v.z;
         }
         public void tick(){

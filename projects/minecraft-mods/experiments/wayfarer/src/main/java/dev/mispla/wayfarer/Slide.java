@@ -37,9 +37,10 @@ final class Slide {
     }
     float position(double now){
         if(!moving())return open?plan.travel():0;
-        float f=CabinMotion.travel(clock(now),plan.duration());
-        return (open?1-f:f)*plan.travel();
+        return plan.stroke(openingTime(now))*plan.travel();
     }
+    private double openingTime(double now){return open?plan.duration()-clock(now):clock(now);}
+    float roof(double now){return moving()?plan.roof(openingTime(now)):open?1:0;}
     float floor(double now){
         if(!moving())return open?1:0;
         double t=clock(now);
@@ -55,7 +56,7 @@ final class Slide {
             var s=d.slide;
             if(d.isRemoved()||d.getLevel()!=level||!s.moving()||level.getGameTime()-s.start>s.timeout())continue;
             var rel=pos.subtract(d.getBlockPos());
-            if(s.cargo.containsKey(s.open?rel.relative(s.plan.face(),-s.plan.travel()):rel))return true;
+            if(s.cargo.containsKey(s.plan.home(rel,s.open)))return true;
         }
         return false;
     }
@@ -94,7 +95,7 @@ final class Slide {
     private BlockState shoe(int id){
         return Wayfarer.SHOE.defaultBlockState().setValue(SlideRail.Shoe.ID,id);
     }
-    private BlockPos home(BlockPos p){return open?p.relative(plan.face(),-plan.travel()):p;}
+    private BlockPos home(BlockPos p){return plan.home(p,open);}
     private String clearance(Drive d,ServerPlayer p,LoadedServerShip ship,boolean underway,boolean full){
         var w=p.serverLevel();var keel=d.getBlockPos();
         for(var cell:plan.sweep()){
@@ -103,7 +104,8 @@ final class Slide {
                 !w.mayInteract(p,pos))return "滑道越过基地边界";
             var id=cargo.get(home(cell));
             var expected=id==null?Loft.EMPTY:underway?shoe(id):SlidePlan.material(id);
-            if(open&&plan.vacated(cell)&&w.getBlockState(pos).is(Wayfarer.RISER)&&w.getBlockState(pos.below()).is(Wayfarer.RAIL))
+            if(open&&plan.jack(cell)&&w.getBlockState(pos).is(Wayfarer.RISER)&&
+                w.getBlockState(keel.offset(plan.foot(cell)).below()).is(Wayfarer.RAIL))
                 expected=Wayfarer.RISER.defaultBlockState();
             if(CabinRest.busy(w,pos)||CabinStorage.busy(w,pos))return "请先离开座椅、卧铺或关闭储物柜";
             if(w.getBlockState(pos)!=expected||!Furniture.ready(w,pos))return "滑道有变化 · "+cell.toShortString();
@@ -225,9 +227,10 @@ final class Slide {
             var pos=d.getBlockPos().offset(cell);
             if(fixed.getOrDefault(pos.below(),Loft.EMPTY).is(Wayfarer.RAIL)&&
                 SlidePlan.material(e.getValue()).isCollisionShapeFullBlock(w,pos))
-                after.put(pos,Wayfarer.RISER.defaultBlockState());
+                for(int i=0;i<(plan.vertical()?plan.travel():1);i++)
+                    after.put(pos.above(i),Wayfarer.RISER.defaultBlockState());
         }
-        if(open)for(var cell:plan.sweep())if(plan.vacated(cell)){
+        if(open)for(var cell:plan.sweep())if(plan.jack(cell)){
             var pos=d.getBlockPos().offset(cell);
             if(w.getBlockState(pos).is(Wayfarer.RISER))after.putIfAbsent(pos,Loft.EMPTY);
         }
@@ -239,7 +242,7 @@ final class Slide {
             w.getBlockState(pos).updateNeighbourShapes(w,pos,Block.UPDATE_CLIENTS);
         }
         sound(d,ship,Wayfarer.CLUTCH,1.12f);
-        d.say(pilot,open?"滑舱已展开 · 现在可以入舱":"滑舱已归位");
+        d.say(pilot,plan.title()+(open?"已展开 · 现在可以入舱":"已归位"));
     }
     private void sound(Drive d,LoadedServerShip ship,SoundEvent sound,float pitch){
         var pos=d.getBlockPos().offset(plan.low());
@@ -247,7 +250,7 @@ final class Slide {
         var side=plan.face();
         var step=position(d.getLevel().getGameTime());
         var v=ship.getShipToWorld().transformPosition(new Vector3d(
-            .5*(pos.getX()+high.getX()+1)+side.getStepX()*step,pos.getY(),
+            .5*(pos.getX()+high.getX()+1)+side.getStepX()*step,pos.getY()+side.getStepY()*step,
             .5*(pos.getZ()+high.getZ()+1)+side.getStepZ()*step));
         d.getLevel().playSound(null,v.x,v.y,v.z,sound,SoundSource.BLOCKS,sound==Wayfarer.CLUTCH?.25f:.17f,pitch);
     }

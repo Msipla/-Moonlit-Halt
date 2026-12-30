@@ -89,6 +89,7 @@ final class RailView {
                 var at=base.offset(p);
                 return MovingSurfaces.managed(at)||!w.hasChunkAt(at)?Loft.EMPTY:w.getBlockState(at);
             }
+            if(plan.lid(p))return Loft.EMPTY;
             var id=cells.get(p);
             return id==null?Loft.EMPTY:SlidePlan.material(id);
         }
@@ -158,7 +159,7 @@ final class RailView {
                 if(MovingSurfaces.decking(deck))fixed.put(p.below(),deck);
             }
             var state=world.getBlockState(at);
-            if(state.is(Wayfarer.RISER))risers.add(p.immutable());
+            if(state.is(Wayfarer.RISER)){if(p.getY()==plan.low().getY())risers.add(p.immutable());}
             else if(travelling&&plan.vacated(p)&&world.getBlockState(at.below()).is(Wayfarer.RAIL)){
                 var id=s.cargo().get(p);
                 if(id!=null&&SlidePlan.material(id).isCollisionShapeFullBlock(world,at))risers.add(p.immutable());
@@ -168,15 +169,16 @@ final class RailView {
             if(state.is(Wayfarer.SHOE))id=state.getValue(SlideRail.Shoe.ID);
             else if(MovingSurfaces.carries(state))id=SlidePlan.code(state);
             else continue;
-            var home=s.open?p.relative(plan.face(),-plan.travel()):p.immutable();
+            var home=plan.home(p,s.open);
             if(travelling){
                 // A late obstruction stays where it was placed. Ignore real
                 // cargo that arrived just before the corresponding drive packet.
-                var other=s.open?p:p.relative(plan.face(),-plan.travel());
+                var other=plan.home(p,!s.open);
                 if(s.cargo().getOrDefault(home,-1)!=id&&s.cargo().getOrDefault(other,-1)!=id)
                     fixed.put(p.immutable(),state);
                 continue;
             }
+            if(!plan.port(p,s.open)){fixed.put(p.immutable(),state);continue;}
             surveyed.put(home,id);
             if(state.is(Furnishing.PENDANT.block())&&world.getBlockEntity(at) instanceof Furniture.Pivot pivot
                 &&tick-pivot.tap<28)taps.put(home,pivot.tap);
@@ -200,6 +202,19 @@ final class RailView {
         taps.values().removeIf(t->tick-t>=28);
     }
 
+    // Never probe inside a newly locked wall or jack. Its light can be zero
+    // even when all the exposed faces are in daylight.
+    private static int exposed(Level w,BlockPos at){
+        int b=0,s=0;
+        for(var face:Direction.values()){
+            var pos=at.relative(face);
+            if(!w.hasChunkAt(pos))continue;
+            int n=LevelRenderer.getLightColor(w,pos);
+            b=Math.max(b,LightTexture.block(n));s=Math.max(s,LightTexture.sky(n));
+        }
+        return LightTexture.pack(b,s);
+    }
+
     void draw(Drive d,double now,PoseStack pose,MultiBufferSource buffers,int overlay){
         var w=d.getLevel();
         var slide=d.slide;
@@ -213,7 +228,12 @@ final class RailView {
         float mode=aboard?FurnitureRenderer.dial(now):-1;
         var moving=new Carriage(d,step,now,false);
         var renderer=net.minecraft.client.Minecraft.getInstance().getBlockRenderer();
-        if(lift>0)for(var pos:risers){
+        if(plan.vertical()){
+            for(var pos:risers){
+                var light=exposed(w,d.getBlockPos().offset(pos));
+                LiftPost.draw(pose,buffers,light,overlay,pos,step,plan.travel());
+            }
+        }else if(lift>0)for(var pos:risers){
             pose.pushPose();
             pose.translate(pos.getX(),pos.getY()-1+lift,pos.getZ());
             var light=LevelRenderer.getLightColor(w,d.getBlockPos().offset(pos).above());
@@ -233,13 +253,18 @@ final class RailView {
             });
         }
         pose.pushPose();
-        pose.translate(face.getStepX()*step,0,face.getStepZ()*step);
+        pose.translate(face.getStepX()*step,face.getStepY()*step,face.getStepZ()*step);
         for(var cell:cells.entrySet()){
             var pos=cell.getKey();
             var state=SlidePlan.material(cell.getValue());
             pose.pushPose();
             pose.translate(pos.getX(),pos.getY(),pos.getZ());
-            if(state.is(Wayfarer.DESK)){
+            if(plan.lid(pos)){
+                float sweep=plan.throwX(pos)*slide.roof(now);
+                pose.translate(sweep,-step,0);
+                int light=exposed(w,d.getBlockPos().offset(pos).offset(Math.round(sweep),0,0));
+                renderer.renderSingleBlock(state,pose,buffers,light,overlay);
+            }else if(state.is(Wayfarer.DESK)){
                 RotorRenderer.desk(state,0,pose,buffers,moving.light(pos),overlay);
             }else{
                 if(!state.is(Furnishing.BUNK.block()))renderer.renderBatched(state,pos,moving,pose,

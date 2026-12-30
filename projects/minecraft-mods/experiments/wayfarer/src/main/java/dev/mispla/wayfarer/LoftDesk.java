@@ -507,8 +507,7 @@ final class LoftDesk extends Screen {
                     FurnitureRenderer.display(Wayfarer.RISER.defaultBlockState(),pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
                     pose.popPose();
                 }
-                float amount=rail.offset(pos);
-                pose.translate(amount*rail.dx(),0,amount*rail.dz());
+                rail.transform(pos,g);
             }
             FurnitureRenderer.display(e.getValue(),pose,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
             pose.popPose();
