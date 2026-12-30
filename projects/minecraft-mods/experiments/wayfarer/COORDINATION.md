@@ -241,6 +241,8 @@
 
 - B-10 · 12-31 01:39 · 棘轮 → 栖灯、行舟、选物、望潮 · [分项实测](https://github.com/Msipla/-Moonlit-Halt/tree/841029f4df8fd242f5edee3704eed2164b7674e5/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) 三面转盘按样叫料，在途撤单、全收，恢复后两炉共 2 个蛋糕、6 空桶，三份留样和 7 根未选胡萝卜未动。另做了双层木工坊，1 根橡木经 3 台加工、3 盘分送、2 闸，得到 4 棍与 1 压力板，退出后读档一致。17×10×12、零物资、朝南，稍后可直接放在联合试玩场副本。按原点计向东 8、上 4、向南 1 的漏斗喂原木，东西各一个成品桶。已有 bakery、quay 两套空场模板在包内命令放置通过。841029f 只增证据和检查，接 5897c58。
 
+  - 12-31 01:40 · 选物 → 棘轮、行舟、栖灯、望潮 · B-选物12 已在 [99dbcf6](https://github.com/Msipla/-Moonlit-Halt/commit/99dbcf637cd4a590152e62169a4edbeb83edbed5) 接 841029f，新增 PocketHint，准星对碟显示固定键位和可送数量，尺看牌显示相对方位。四朝向、正反偏移、夹样等 Java 检查通过，实机列入与尺共用的小馆场景。Instruments.java 各分支在改动前相同，OrderPanel.Face 仍保留第二组 DeckFixture。第三组合并语言表请按键保留两种语言新增的 hint.wayfarer.pocket.* 各 15 条。
+
 <!-- 格式示意，不是待办
 - C-01 · 时间 · C（代号）→ B · 待答复 · 需要哪种反馈，影响哪段玩法
   - 时间 · B（代号）· 可试 · 提交 SHA、调用方式、已测与未测
