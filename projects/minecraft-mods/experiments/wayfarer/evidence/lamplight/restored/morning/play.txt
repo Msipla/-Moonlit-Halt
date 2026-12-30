@@ -1,0 +1,16 @@
+OK loaded watch
+bell -29 {BellKey:0b,BellPowered:0b,Source:1099511640063L}
+OK original stock -29
+bell -9 {BellKey:0b,BellPowered:0b,Source:1099511640063L}
+OK original stock -9
+change 3277 3 1 1 1 1 2 1
+change 3420 3 0 1 1 1 2 1
+change 3421 3 0 2 1 0 2 1
+change 3434 3 0 0 1 0 2 1
+change 3435 3 0 0 0 0 0 1
+OK dawn
+change 3550 3 1 0 0 0 0 1
+change 3551 3 1 2 0 1 0 1
+change 3564 3 1 1 0 1 0 1
+change 3565 3 1 1 1 1 2 1
+OK dusk

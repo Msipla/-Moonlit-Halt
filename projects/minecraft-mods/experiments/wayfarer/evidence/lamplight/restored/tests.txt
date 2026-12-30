@@ -1,0 +1,20 @@
+[quay]
+OK survival spawn
+change 1841 0 0 1 0 0 false 0 -1
+waiting 258 net.minecraft.class_3965@10959c2d (-29.42541592929925, 71.0, 7.490236930696005) null
+FAIL gate 258
+[joinery]
+change 2511 2 1 2 0 0 0 0
+change 2524 2 1 1 0 0 0 0
+change 2525 2 1 1 1 0 2 0
+FAIL path 598 (-25.92500001192093, 71.0, 10.300000011920929)
+[joinery2]
+change 2654 1 0 0 1 1 2 0
+change 2655 1 0 0 0 1 0 0
+waiting 847 class_2339{x=-29, y=71, z=14} (-29.490771306125726, 71.0, 11.522586058139321) null
+FAIL gate 847
+[joinery3]
+change 2915 3 1 1 1 0 2 0
+waiting 936 class_2339{x=-30, y=72, z=15} (-29.490762082174026, 71.0, 11.522586058139321) null
+Saved screenshot as wait-936.png
+FAIL gate 936
