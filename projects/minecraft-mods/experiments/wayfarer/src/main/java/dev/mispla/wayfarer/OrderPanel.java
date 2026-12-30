@@ -137,6 +137,8 @@ final class OrderPanel extends BaseEntityBlock {
             if(wheel==null){hint(p,offset==null?"setup":"missing");return;}
             int slot=key(hit);
             if(slot<0){hint(p,"aim");return;}
+            // A late withdrawal must never turn into a second order.
+            if(p.isShiftKeyDown()){wheel.recall(p,slot);return;}
             if(wheel.getItem(slot).isEmpty()){hint(p,"empty");return;}
             if(wheel.sendOne(p,slot))level.playSound(null,worldPosition,Wayfarer.PAWL,SoundSource.BLOCKS,.36f,1.18f+slot*.11f);
         }

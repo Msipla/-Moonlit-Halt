@@ -188,9 +188,20 @@ final class Carousel extends BaseEntityBlock {
                 sound(Wayfarer.PAWL,1.35f);
             }else sendOne(p,slot);
         }
+        private boolean canOperate(ServerPlayer p,int slot) {
+            return level==p.serverLevel()&&p.mayBuild()&&!p.isSpectator()&&slot>=0&&slot<items.size()
+                    &&level.mayInteract(p,worldPosition)&&level.mayInteract(p,worldPosition.relative(outlet()));
+        }
+        boolean withdraw(int slot) {
+            if(stowed()||slot!=target||stopping||forPress)return false;
+            cancel();
+            return true;
+        }
+        void recall(ServerPlayer p,int slot) {
+            if(canOperate(p,slot))say(p,withdraw(slot)?"cancel":"not_pending");
+        }
         boolean sendOne(ServerPlayer p,int slot) {
-            if(level!=p.serverLevel()||!p.mayBuild()||p.isSpectator()||slot<0||slot>=items.size()
-                    ||!level.mayInteract(p,worldPosition)||!level.mayInteract(p,worldPosition.relative(outlet())))return false;
+            if(!canOperate(p,slot))return false;
             if(!stowed()){say(p,waiting?"wait":"busy");return false;}
             if(getItem(slot).isEmpty())return false;
             if(available(slot)<=0){say(p,"restock",getItem(slot).getHoverName());return false;}

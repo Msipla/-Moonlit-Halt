@@ -86,8 +86,17 @@ final class CarouselTest {
         wheel.load(order);
         require(wheel.selectFor(bed)==-1&&wheel.saveWithoutMetadata().getBoolean("ForPress")
                 &&wheel.available(2)==1,"only one pending feed across restart");
+        require(!wheel.withdraw(2),"panel cannot cancel automatic supply");
         order.putInt("Selection",-1);wheel.load(order);
         require(!wheel.saveWithoutMetadata().getBoolean("ForPress"),"idle clears obsolete order");
+        require(!wheel.withdraw(2)&&!wheel.withdraw(-1)&&wheel.stowed(),"never reorder on a late cancellation");
+        order.putInt("Selection",2);order.putBoolean("ForPress",false);
+        order.putInt("Ticks",28);order.putBoolean("Waiting",true);wheel.load(order);
+        require(wheel.waiting()&&!wheel.withdraw(0)&&wheel.waiting(),"wrong button leaves blocked order alone");
+        require(wheel.withdraw(2)&&!wheel.waiting()&&!wheel.withdraw(2)&&wheel.available(2)==1,"recall only once");
+        var cold=wheel(face);cold.load(wheel.saveWithoutMetadata());
+        require(cold.push(40)==0&&!cold.waiting()&&cold.clipped(2)&&cold.countItem(Items.WHEAT)==2,
+                "retract without dispensing after restart");
     }
     private static void clips(Direction face) {
         var wheel=wheel(face);

@@ -40,6 +40,15 @@ final class OrderPanelRenderer implements BlockEntityRenderer<OrderPanel.Face> {
                 if(fitting)mesh.box(base,SEA_LANTERN,light,x,y,z+.015f,.021f,.112f,.01f);
             }
         }
+        // Keep the backing in the solid batch, behind the lettering. The font's
+        // translucent background otherwise covers the glyphs on a south-facing sign.
+        boolean caption=source!=null&&aim>=0&&!source.getItem(aim).isEmpty();
+        if(caption){
+            mesh.box(base,STRIPPED_DARK_OAK_WOOD,light,0,.438f,-.22f,.973f,.118f,.068f);
+            mesh.box(base,POLISHED_BLACKSTONE,light,0,.438f,-.18f,.918f,.1f,.024f);
+            for(int side:new int[]{-1,1})
+                mesh.box(base,CUT_COPPER,light,side*.468f,.438f,-.177f,.034f,.085f,.03f);
+        }
         if(source!=null)for(int i=0;i<4;i++){
             var item=source.getItem(i);
             if(item.isEmpty())continue;
@@ -66,14 +75,15 @@ final class OrderPanelRenderer implements BlockEntityRenderer<OrderPanel.Face> {
                 buffers,Font.DisplayMode.NORMAL,0,LightTexture.FULL_BRIGHT);
             pose.popPose();
         }
-        if(source!=null&&aim>=0&&!source.getItem(aim).isEmpty()){
+        if(caption){
             // Keep identically shaped tools and books distinguishable before ordering.
-            String name=mc.font.plainSubstrByWidth(source.getItem(aim).getHoverName().getString(),92);
+            String name=source.getItem(aim).getHoverName().getString();
+            if(mc.font.width(name)>87)name=mc.font.plainSubstrByWidth(name,87-mc.font.width("…"))+"…";
             pose.pushPose();
-            pose.translate(0,.54,-.191);
-            pose.scale(.0115f,-.0115f,.0115f);
+            pose.translate(0,.478,-.158);
+            pose.scale(.01f,-.01f,.01f);
             mc.font.drawInBatch(name,-mc.font.width(name)*.5f,0,0xfff9edcd,false,pose.last().pose(),
-                buffers,Font.DisplayMode.NORMAL,0xd1162529,LightTexture.FULL_BRIGHT);
+                buffers,Font.DisplayMode.NORMAL,0,LightTexture.FULL_BRIGHT);
             pose.popPose();
         }
         pose.popPose();

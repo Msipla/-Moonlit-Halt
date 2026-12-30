@@ -156,7 +156,7 @@
   "tooltip.wayfarer.pattern_feed": "上方或侧面进料 · 正前方交件，潜行空手忘样",
   "block.wayfarer.order_panel": "取物牌",
   "tooltip.wayfarer.order_panel": "手持联动尺先点牌，再点选物转盘",
-  "tooltip.wayfarer.order_panel.use": "空手点现货送一件 · 联动尺连点牌子解绑",
+  "tooltip.wayfarer.order_panel.use": "空手点一件 · 潜行点按下的键撤单 · 尺连点解绑",
   "message.wayfarer.order_panel.setup": "请用联动尺先点取物牌，再点选物转盘",
   "message.wayfarer.order_panel.pick": "再点 16 格内的转盘 · 重复点本牌可解绑",
   "message.wayfarer.order_panel.paired": "已连接 · 空手点选牌上物品送出一件",
@@ -169,5 +169,6 @@
   "message.wayfarer.carousel.single": "这件物品不能堆叠，留样后没有位置补货",
   "message.wayfarer.carousel.pin": "已留一件 %s · 可送 %s 件",
   "message.wayfarer.carousel.unpin": "已松开 %s · 可送 %s 件",
-  "message.wayfarer.carousel.restock": "%s 正在等补货 · 盘中最后一件是样品"
+  "message.wayfarer.carousel.restock": "%s 正在等补货 · 盘中最后一件是样品",
+  "message.wayfarer.carousel.not_pending": "这格没有待撤订单 · 已离盘的货请到终点取"
 }
