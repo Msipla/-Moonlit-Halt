@@ -59,6 +59,44 @@ def check(lines):
     return len(states), len(rows)
 
 
+def handoff(root, run):
+    """Compare two block entities at each observed frame, from first load to pickup."""
+    log = (root / (run + ".txt")).read_text(encoding="utf8").splitlines()
+    require(not any(s.startswith("FAIL") for s in log), run + " failed checks")
+    for key in ("cold full pass holds both names", "original pages returned", "book view",
+                "two distinct originals exactly once", "no delayed movement after cancel",
+                "hopper delivery bypasses rail animation", "hopper removed one"):
+        require("OK " + key in log, run + " missing " + key)
+    with (root / (run + ".csv")).open(encoding="utf8") as f:
+        frames = list(csv.DictReader(f))
+    require(all(i == int(r["frame"]) for i, r in enumerate(frames)), "frame order")
+    require(all(float(b["ms"]) > float(a["ms"]) for a, b in zip(frames, frames[1:])), "frame time")
+    for item in ("written_book", "pumpkin_pie", "iron_pickaxe", "golden_apple", "amethyst_block"):
+        section = [r for r in frames if r["segment"] == item]
+        loaded = [i for i, r in enumerate(section) if r["shuttle"] == item]
+        received = [i for i, r in enumerate(section) if r["plate"] == item]
+        require(received, run + " no display " + item)
+        if item == "pumpkin_pie":
+            require(not loaded and all(section[i]["from_rail"] == "0" for i in received), "hopper as rail")
+            continue
+        require(loaded and loaded[-1] + 1 == received[0], run + " gap or overlap " + item)
+        require(loaded + received == list(range(loaded[0], received[-1] + 1)), run + " interrupted " + item)
+        if item != "written_book":
+            for event in ("rail presentation ", "collect ", "idle after "):
+                require("OK " + event + item in log, event + item)
+        arc = [section[i] for i in received if float(section[i]["step"]) < 10]
+        require(all(r["from_rail"] == "1" for r in arc), run + " missing direction " + item)
+        a, b = section[loaded[-1]], section[received[0]]
+        print(f'{run} {item}: {a["frame"]} -> {b["frame"]}, {len(arc)} samples before step 10')
+    if "--decode" in sys.argv:
+        clips = [(run, 616, 707)]
+        if run == "before":
+            clips.append(("read", 62, 234))
+        for clip, lo, hi in clips:
+            t = [float(r["ms"]) for r in frames if lo <= int(r["tick"]) <= hi]
+            decode(root, clip, [x - t[0] for x in t])
+
+
 def decode(root, clip, times):
     output = subprocess.check_output([
         "ffprobe", "-v", "error", "-threads", "1", "-select_streams", "v:0",
@@ -90,3 +128,4 @@ if __name__ == "__main__":
         print(f"{clip}: {len(times)} frames, longest interval {max(gaps):.1f} ms")
         if "--decode" in sys.argv:
             decode(root, clip, times)
+    handoff(root, "before")
