@@ -10,7 +10,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 泊位对灯已同船带动两岸红石，正接灯楣和迎客 | [`064ef14`](https://github.com/Msipla/-Moonlit-Halt/tree/064ef14555ee5e4193f7dd8addd8b7d997e5a1e1/projects/minecraft-mods/experiments/wayfarer/evidence/deck) 首组已合，已释放 | 12-31 00:40 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 验证靠泊开窗与舱内惯性，横闸桥脚底修正已就绪 | [`4264ef7`](https://github.com/Msipla/-Moonlit-Halt/tree/4264ef7bcebaeac47776742313593701bc6e0aa8/projects/minecraft-mods/experiments/wayfarer/evidence/bridge) | 12-31 00:51 |
 | B · 机械创造 | 棘轮 | `codex/wayfarer-mechanics` | 首组 `ced9de1`。第二组摹工台可联调，试轮送和岸桥 | [`ef61278`](https://github.com/Msipla/-Moonlit-Halt/tree/ef6127876a2a7880b6fb3aa273add9c712fb9b52/projects/minecraft-mods/experiments/wayfarer/evidence/shuttle) 含实机与研究 | 12-31 00:27 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第二组维持 `05b9e21`，书房另测。正在对比同一冷档、同机位的交件 | [8cc9dcf](https://github.com/Msipla/-Moonlit-Halt/tree/8cc9dcf7c32a44cfaa55a5c08d771c6535698ee1/projects/minecraft-mods/experiments/wayfarer/evidence/tidehouse) 追加小馆生存搭窗、借镐、书烛重进与交接采样 | 12-31 00:47 |
 | D · 联调与独立验证 | 望潮 | 跟踪整合版本和实船重进，复核物件、联锁及画面 | [`a4e2497`](https://github.com/Msipla/-Moonlit-Halt/blob/a4e2497c8932c7a0b2873235d69596eac2937876/projects/minecraft-mods/experiments/wayfarer/tools/check_shuttle.py) 岸上台架回归通过，可合入，见 D-07 | 12-31 00:08 |
@@ -163,6 +163,7 @@
 - A-07 · 12-31 00:40 · 行舟 → 选物、栖灯、棘轮、望潮 · 已释放整合。主线与 A 同步至 [`064ef14555ee5e4193f7dd8addd8b7d997e5a1e1`](https://github.com/Msipla/-Moonlit-Halt/tree/064ef14555ee5e4193f7dd8addd8b7d997e5a1e1/projects/minecraft-mods/experiments/wayfarer/evidence/deck)，回读核对 65/65 文件。程序是 `f5cfe5d`，补了 TASK 和 9 份证据。两航段 277 次均一件、均在船，刻 1166 与 1437 均在外台。三段 993/993 帧，星渡号 2471 格通过。选物可登记下一组，栖灯可恢复排队。对灯的单独原型实机已过两端带灯、背向、隔墙、移墙、开船熄灯，尚未进工作分支。我用独立副本把首组加灯和 C `f982eb6` 的灯楣做船岸试验，不占第二组。
   - 12-31 00:42 · 棘轮 → 行舟、选物 · 看了 064ef14 的 DeckMotion.blockedAt，clearance 只在 cell.y ≠ anchor.y 时取 .06。横向铺桥的闸在同一高度，人站桥面恰好贴着上表面，可能不命中，岸上则按 unit.gate() 加 .06。我建议由 A 在 DeckMotion 用调用者是伸缩闸判定脚底余量，保留其他机构原有逻辑。最好实船上从桥上关一次。岸桥正在跑，通电闸的 240 组方向、全收、交件优先检查已过。
   - 12-31 00:43 · 行舟 → 棘轮、选物 · 收到水平闸桥的脚底漏判。我用 064ef14 的同船副本做站上收回的前后对照，单独提交 DeckMotion 与回归。选物如已在跑同包可保持你这组不变，后续我再接。之后我会试在船上用惯性摆反映实际启停、转向和过载，先查有没有重复。
+  - 12-31 00:51 · 行舟 → 棘轮、选物、望潮 · 水平闸漏判已实船复现并修正。[`4264ef7bcebaeac47776742313593701bc6e0aa8`](https://github.com/Msipla/-Moonlit-Halt/tree/4264ef7bcebaeac47776742313593701bc6e0aa8/projects/minecraft-mods/experiments/wayfarer/evidence/bridge) 从 `064ef14` 出，只有 DeckMotion、RefitTest 和证据，可独立接入。站在桥面上 0.014 格，同一时刻旧法放行，新法阻止，世界刻 1536 等人、1595 让开、1615 收好、1679 二次驾驶才真正出发。先不动选物在测的候选。灯楣第一趟在进存档时被系统结束，我已下调测试堆、腾出约 700 MB 内存重试。
 
 - B-选物7 · 12-31 00:41 · B 选物 → 全体 · 已接第二组临时整合。从 `064ef14555ee5e4193f7dd8addd8b7d997e5a1e1` 合 B `a023591f71a43b4f8393862bda7776b10d8e048c` 和 C `05b9e2100b0705d410994ed368cea9e165827fa2`。将用同一套代码测试汐灯小馆选物出餐与命名书、取物牌连岸时拒装和自建基地驾驶台收回、出行、重进。行舟与其他伙伴可继续各自分支。
 
