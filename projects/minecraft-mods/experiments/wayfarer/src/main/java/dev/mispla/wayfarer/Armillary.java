@@ -37,9 +37,16 @@ final class Armillary {
         p.translate(.5+.115*bearing.getStepX(),.05,.5+.115*bearing.getStepZ());
         mesh.box(p.last(),INK,lit,0,0,0,.58f,.087f,.58f);
         mesh.box(p.last(),BRASS,lit,0,.055f,0,.48f,.031f,.48f);
-        mesh.box(p.last(),PATINA,lit,0,.144f,0,.26f,.17f,.26f);
-        mesh.box(p.last(),BRASS,lit,0,.22f+extension/2,0,.118f,.1f+extension,.118f);
-        mesh.box(p.last(),INK,lit,0,.226f+extension,0,.17f,.07f,.17f);
+        p.pushPose();
+        p.mulPose(Axis.YP.rotationDegrees(-bearing.toYRot()));
+        for(int side:new int[]{-1,1}){
+            float x=.265f*side;
+            mesh.box(p.last(),PATINA,lit,x,.138f,0,.083f,.189f,.112f);
+            mesh.box(p.last(),BRASS,lit,x,.30f+extension/2,0,.031f,.22f+extension,.031f);
+            mesh.box(p.last(),BRASS,lit,x,.451f+extension,0,.025f,.113f,.025f);
+            mesh.box(p.last(),INK,lit,x,.38f+extension,0,.064f,.077f,.064f);
+        }
+        p.popPose();
         p.translate(0,.504f+extension,0);
         // A counter-rotating latitude circle and escapement fold under the transit latch.
         p.pushPose();

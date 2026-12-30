@@ -25,7 +25,7 @@ final class RefitTest {
             Wayfarer.Control.current(i,1,0,false),"fresh orders only");
         require(!Drive.flooded(65,Double.NaN)&&!Drive.flooded(65,66)&&!Drive.flooded(66,65),"road and ford");
         require(Drive.flooded(65,67)&&Drive.flooded(Double.NEGATIVE_INFINITY,67),"deep water");
-        for (int action : new int[]{14,15,16,37,38,39}) {
+        for (int action : new int[]{14,15,16,17,18,37,38,39}) {
             var buf = new FriendlyByteBuf(Unpooled.buffer());
             try {
                 buf.writeByte(action);

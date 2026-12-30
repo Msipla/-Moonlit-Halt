@@ -41,7 +41,7 @@ public final class Wayfarer implements ModInitializer {
     static final Block[] FITTINGS=java.util.Arrays.stream(Furnishing.ALL).map(Furniture::create).toArray(Block[]::new);
     static final RigSocket ARM=new RigSocket(RigPlan.Kind.ARM), BELT=new RigSocket(RigPlan.Kind.BELT),
         FAN=new RigSocket.Crown(), DUCT=new RigSocket(RigPlan.Kind.DUCT),
-        FOIL=new RigSocket(RigPlan.Kind.FOIL), WALK=new RigSocket(RigPlan.Kind.WALK);
+        FOIL=new RigSocket.Foil(), WALK=new RigSocket(RigPlan.Kind.WALK);
     static final Block CABINET=new CabinStorage();
     static BlockEntityType<Furniture.Pivot> PIVOT_TYPE;
     static final Block RISER=new SlideRail.Riser(), RAIL=new SlideRail(), SHOE=new SlideRail.Shoe();
@@ -235,7 +235,7 @@ public final class Wayfarer implements ModInitializer {
             int size = packet.readableBytes();
             if (size != 1 && size != 9) return null;
             int action = packet.readUnsignedByte();
-            if (size == 9 && action >= 40 || size == 1 && (action>=14 && action<=16 || action >= 37 && action <= 39)) return null;
+            if (size == 9 && action >= 40 || size == 1 && (action>=14 && action<=18 || action >= 37 && action <= 39)) return null;
             return new Control(action, size == 9 ? packet.readBlockPos() : null);
         }
 

@@ -8,10 +8,11 @@ record RigMotion(Shift.Rig arm,float stowed,float reach,float height,float fan,f
     // not double the cabin volume. Use the same cam derivatives on the way back.
     static float work(RigPlan plan,Shift shift,float t){
         float half=.5f/Shift.TICKS;
-        var a=sample(shift.from(),shift,t-half);
-        var b=sample(shift.from(),shift,t+half);
+        var start=sample(shift.from(),shift,t-half);
+        var end=sample(shift.from(),shift,t+half);
         float peak=0;
         for(var mount:plan.mounts()){
+            var a=start.linked(mount.link());var b=end.linked(mount.link());
             float effort=switch(mount.kind()){
                 case ARM -> shift.load(t,false);
                 case BELT -> 12*Math.abs(a.stowed-b.stowed);
@@ -36,6 +37,10 @@ record RigMotion(Shift.Rig arm,float stowed,float reach,float height,float fan,f
     float tray(){return Shift.cam(air,.04f,.43f);}
     float tilt(){return Shift.cam(air,.32f,.68f);}
     float louvre(){return Shift.cam(air,.60f,.83f);}
+    RigMotion linked(RigPlan.Link link){
+        return link==RigPlan.Link.BOTH?this:new RigMotion(arm,stowed,reach,height,fan,clutch,air,
+            link.sea()?sea:0,link.dive()?dive:0);
+    }
     float floatArm(){return Shift.cam(sea+dive,.08f,.56f);}
     float sword(){return Shift.cam(sea,.57f,.91f);}
     float plane(){return Shift.cam(dive,.55f,.91f);}

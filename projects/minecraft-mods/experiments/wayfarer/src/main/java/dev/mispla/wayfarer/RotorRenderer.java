@@ -78,6 +78,21 @@ final class RotorRenderer implements BlockEntityRenderer<Drive> {
     }
 
     @Override public int getViewDistance(){return 256;}
+    @Override public boolean shouldRender(Drive d,net.minecraft.world.phys.Vec3 camera){
+        if(BlockEntityRenderer.super.shouldRender(d,camera))return true;
+        // A remote keel still owns the visible deck. Compare the world camera
+        // to the transformed hull, even if the dispatcher supplied local eyes.
+        var mc=Minecraft.getInstance();
+        if(mc.level==null||mc.level!=d.getLevel())return false;
+        var ship=VSGameUtilsKt.getLoadedShipManagingPos(mc.level,d.getBlockPos());
+        if(ship==null)return false;
+        var b=ship.getWorldAABB();
+        var eye=mc.gameRenderer.getMainCamera().getPosition();
+        double x=Math.max(0,Math.max(b.minX()-eye.x,eye.x-b.maxX()));
+        double y=Math.max(0,Math.max(b.minY()-eye.y,eye.y-b.maxY()));
+        double z=Math.max(0,Math.max(b.minZ()-eye.z,eye.z-b.maxZ()));
+        return x*x+y*y+z*z<=getViewDistance()*getViewDistance();
+    }
     public boolean shouldRenderOffScreen(Drive drive) {return true;}
     public void render(Drive drive,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
         if(drive.getLevel()==null)return;

@@ -20,7 +20,7 @@ final class Loft {
     private static final List<Block> HOME=List.of(CRAFTING_TABLE,BOOKSHELF,CARTOGRAPHY_TABLE,SMITHING_TABLE,WHITE_WOOL,RED_WOOL);
     // The old four crown IDs remain bright. Append dim and dark variants
     // only to construction packets. Rig and rail saves keep their old bounds.
-    static final int LAST_SOCKET=RigPlan.LAST;
+    static final int LAST_SOCKET=RigPlan.LAST_LINK;
     static final int RIG=32+Furnishing.ALL.length, SLOTS=RIG+RigPlan.Kind.values().length, DESK=33, LAMP=37, LAST=Furnishing.LAST;
     static int slot(int id){
         if(id>=RigPlan.FIRST)return RIG+RigPlan.Kind.of(id).ordinal();
@@ -44,6 +44,7 @@ final class Loft {
         if(s==EMPTY)return 0;
         if(s.getBlock() instanceof RigSocket socket){
             int facing=socket.kind.code(s.getValue(Interior.FRONT));
+            if(socket.kind==RigPlan.Kind.FOIL)return RigSocket.link(s).code(facing);
             return socket.kind==RigPlan.Kind.FAN?facing+4*(2-s.getValue(Interior.LIGHT)):facing;
         }
         if(s.getBlock() instanceof Furniture f)return f.kind.encode(s);
@@ -60,6 +61,7 @@ final class Loft {
             var kind=RigPlan.Kind.of(id);
             int shade=kind==RigPlan.Kind.FAN?(id-kind.first)/4:0;
             var s=sample(slot(id)).defaultBlockState().setValue(Interior.FRONT,kind.face(id-4*shade));
+            if(kind==RigPlan.Kind.FOIL)return s.setValue(RigSocket.LINK,RigPlan.Link.of(id).ordinal());
             return shade==0?s:s.setValue(Interior.LIGHT,2-shade);
         }
         if(id>=Furnishing.FIRST)return Furnishing.of(id).state(id);

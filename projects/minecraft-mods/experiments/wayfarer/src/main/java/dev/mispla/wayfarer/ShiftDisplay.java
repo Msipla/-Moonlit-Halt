@@ -73,7 +73,7 @@ final class ShiftDisplay {
             boolean lifting=change.to()==Mode.AIR;
             if((lifting||change.from()==Mode.AIR)&&drive.rig.has(RigPlan.Kind.DUCT))
                 phase=lifting?(t<.35?"推出风箱":t<.66?"涵道转平":"开启百叶"):(t<.39?"合拢百叶":"收回风箱");
-            else if(drive.rig.has(RigPlan.Kind.FOIL)&&(change.to()==Mode.SEA||change.to()==Mode.DIVE))
+            else if(drive.rig.foils(change.to()))
                 phase=t<.48?"转移支承":change.to()==Mode.DIVE?"展开潜舵":"放下水翼";
             else if(drive.rig.has(RigPlan.Kind.WALK)&&(change.to()==Mode.LAND||change.from()==Mode.LAND))
                 phase=change.to()==Mode.LAND?"落足支承":"并足收膝";

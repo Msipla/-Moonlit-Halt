@@ -543,6 +543,12 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         }
         if (a==37) {Assembly.refit(p,this);return;}
         if(a==16){road.inspect(this,p);return;}
+        if(a==17||a==18){
+            if(terrace.bay==null||!p.isAlive()||!p.mayBuild()||aboard(p)!=this)return;
+            if(a==17)terrace.toggle(this,p,ship,terrace.bay);
+            else terrace.cycle(this,p,ship,terrace.bay);
+            return;
+        }
         if(a==14){
             if(terrace.bay!=null&&(slide.open||slide.plan==null))terrace.toggle(this,p,ship,terrace.bay);
             else if(readyForWork()&&slide.plan!=null)slide.toggle(this,p);
@@ -648,7 +654,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     }
     private boolean foils(ServerLevel w){
         int sides=0;
-        for(var m:rig.mounts())if(m.kind()==RigPlan.Kind.FOIL){
+        for(var m:rig.mounts())if(m.kind()==RigPlan.Kind.FOIL&&m.link().sea()){
             var anchor=worldPosition.offset(m.root());
             if(w.hasChunkAt(anchor)&&m.matches(w.getBlockState(anchor)))sides|=m.side()>0?1:2;
             if(sides==3)return true;

@@ -268,7 +268,9 @@ final class Horizon extends Yacht {
         for(int i:new int[]{-1,1}){
             var side=i>0?EAST:WEST;
             for(int z:new int[]{-14,-2,11})put(i*7,0,z,Loft.material(RigPlan.Kind.WALK.code(side)));
-            for(int z:new int[]{-8,15})put(i*7,0,z,Loft.material(RigPlan.Kind.FOIL.code(side)));
+            var foil=Loft.material(RigPlan.Kind.FOIL.code(side));
+            put(i*7,0,-8,foil.setValue(RigSocket.LINK,RigPlan.Link.SURFACE.ordinal()));
+            put(i*7,0,15,foil.setValue(RigSocket.LINK,RigPlan.Link.DEPTH.ordinal()));
             for(int z:new int[]{-12,-7,12}){
                 for(int n=-1;n<=1;n++){
                     put(i*6,5,z+n,BLUE);

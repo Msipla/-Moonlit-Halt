@@ -23,6 +23,15 @@ class RigSocket extends Block {
         this.kind=kind;
         registerDefaultState(defaultBlockState().setValue(Interior.FRONT,Direction.EAST));
     }
+    static final net.minecraft.world.level.block.state.properties.IntegerProperty LINK=
+        net.minecraft.world.level.block.state.properties.IntegerProperty.create("link",0,3);
+    static RigPlan.Link link(BlockState s){
+        return s.hasProperty(LINK)?RigPlan.Link.values()[s.getValue(LINK)]:RigPlan.Link.BOTH;
+    }
+    static final class Foil extends RigSocket {
+        Foil(){super(RigPlan.Kind.FOIL);registerDefaultState(defaultBlockState().setValue(LINK,0));}
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(Interior.FRONT,LINK);}
+    }
     static final class Crown extends RigSocket {
         Crown(){super(RigPlan.Kind.FAN);registerDefaultState(defaultBlockState().setValue(Interior.LIGHT,2));}
         protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(Interior.FRONT,Interior.LIGHT);}
@@ -59,7 +68,7 @@ class RigSocket extends Block {
                 .anyMatch(m->m.root().equals(pos.subtract(d.getBlockPos()))&&m.matches(s))?"已接合":"请在舵台确认整备";
             sp.displayClientMessage(Component.literal(kind.title+" · 朝"+switch(face){
                 case EAST->"右";case WEST->"左";case SOUTH->"后";default->"前";
-            }+" · "+status+" · 蓝图「机械」中换向"),true);
+            }+" · "+status+(s.hasProperty(LINK)?" · "+link(s).title+" · 蓝图右击图标换联动":" · 蓝图「机械」中换向")),true);
         }
         return InteractionResult.sidedSuccess(w.isClientSide);
     }

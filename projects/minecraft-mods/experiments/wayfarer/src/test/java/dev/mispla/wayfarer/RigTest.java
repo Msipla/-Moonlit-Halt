@@ -21,6 +21,16 @@ final class RigTest {
             var z=m.space(Mode.LAND,Mode.AIR);
             check(z.contains(m.root().relative(m.face()))&&!z.contains(m.root()),"outboard");
         }
+        for(var side:List.of(Direction.EAST,Direction.WEST))for(var link:Link.values()){
+            var socket=new Mount(new BlockPos(8,0,2),Kind.FOIL,side,false,link);
+            var rig=new RigPlan(List.of(socket));
+            rig.write(tag);
+            check(read(tag).equals(rig)&&Kind.of(socket.code())==Kind.FOIL,"per-side link");
+            check(socket.space(Mode.LAND,Mode.SEA).contains(socket.root().relative(side,3))==link.sea(),"surface path");
+            check(socket.space(Mode.DIVE,Mode.LAND).contains(socket.root().relative(side,4))==link.dive(),"depth path");
+            check(RigMotion.sample(Mode.SEA,null,0).linked(link).sword()==(link.sea()?1:0),"surface slide");
+            check(RigMotion.sample(Mode.DIVE,null,0).linked(link).plane()==(link.dive()?1:0),"depth slide");
+        }
         tag.remove("RigLayout");
         int id=(CROWN_END<<14)|(30<<4)|15;
         tag.putIntArray("RigSockets",new int[]{id});

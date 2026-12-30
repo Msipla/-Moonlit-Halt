@@ -17,6 +17,18 @@ import static dev.mispla.wayfarer.Hull.Mode;
 record RigPlan(List<Mount> mounts) {
     static final int FIRST=104, CROWN_END=111, LAST=127;
     static final RigPlan AUTO=new RigPlan(List.of());
+    // The high bit on a crown is already a legacy telescopic flag. The
+    // unused 128..133 range stores the three additional two-sided settings.
+    static final int FIRST_LINK=128, LAST_LINK=133;
+    enum Link {
+        BOTH("海潜联动"), SURFACE("只放水翼"), DEPTH("只放潜舵"), PARK("保持收拢");
+        final String title;
+        Link(String title){this.title=title;}
+        boolean sea(){return this==BOTH||this==SURFACE;}
+        boolean dive(){return this==BOTH||this==DEPTH;}
+        static Link of(int code){return code<FIRST_LINK?BOTH:values()[1+(code-FIRST_LINK)/2];}
+        int code(int base){return this==BOTH?base:FIRST_LINK+(ordinal()-1)*2+base-Kind.FOIL.first;}
+    }
     enum Kind {
         ARM("轮桨摇臂",104), BELT("贴舷履带",106), FAN("折冠旋翼",108),
         DUCT("百叶涵道",120), FOIL("浮梭水翼",124), WALK("鹭足行架",126);
@@ -24,25 +36,28 @@ record RigPlan(List<Mount> mounts) {
         final int first;
         Kind(String title,int first){this.title=title;this.first=first;}
         // 112..119 are the two dimmed crown palettes, never an installed rig ID.
-        static Kind of(int id){return id<106?ARM:id<108?BELT:id<120?FAN:id<124?DUCT:id<126?FOIL:WALK;}
+        static Kind of(int id){return id<106?ARM:id<108?BELT:id<120?FAN:id<124?DUCT:id<126||id>=FIRST_LINK?FOIL:WALK;}
         boolean elevated(){return this==FAN||this==DUCT;}
         int code(Direction face){return first+(elevated()?face.get2DDataValue():face==Direction.WEST?1:0);}
         Direction face(int id){
+            if(id>=FIRST_LINK)return (id&1)==0?Direction.EAST:Direction.WEST;
             return elevated()?Direction.from2DDataValue(id-first):id==first?Direction.EAST:Direction.WEST;
         }
     }
     private static final int TELESCOPIC=1<<21;
-    record Mount(BlockPos root, Kind kind, Direction face,boolean telescopic) {
+    record Mount(BlockPos root, Kind kind, Direction face,boolean telescopic,Link link) {
+        Mount(BlockPos root,Kind kind,Direction face,boolean telescopic){this(root,kind,face,telescopic,Link.BOTH);}
         Mount(BlockPos root,Kind kind,Direction face){this(root,kind,face,false);}
         static Mount fit(Map<BlockPos,BlockState> model,BlockPos root,Kind kind,Direction face){
             var heel=model.get(root.relative(face.getOpposite()));
             boolean reinforced=kind==Kind.FAN&&heel!=null&&heel.is(net.minecraft.world.level.block.Blocks.CUT_COPPER);
-            return new Mount(root.immutable(),kind,face,reinforced);
+            var link=kind==Kind.FOIL?RigSocket.link(model.get(root)):Link.BOTH;
+            return new Mount(root.immutable(),kind,face,reinforced,link);
         }
-        int code(){return kind.code(face);}
+        int code(){return link.code(kind.code(face));}
         int side(){return face.getAxisDirection().getStep();}
         boolean matches(BlockState s){
-            return s.getBlock() instanceof RigSocket socket && socket.kind==kind && s.getValue(Interior.FRONT)==face;
+            return s.getBlock() instanceof RigSocket socket && socket.kind==kind && s.getValue(Interior.FRONT)==face&&RigSocket.link(s)==link;
         }
         // Inclusive cells, measured from the outward face. Reserve the full
         // passage of the gimbal, even if neither locked pose fills the gap.
@@ -50,12 +65,14 @@ record RigPlan(List<Mount> mounts) {
             boolean lifting=from==Mode.AIR || to==Mode.AIR;
             boolean changing=from!=to;
             boolean land=from==Mode.LAND||to==Mode.LAND;
+            boolean foil=link.sea()&&(from==Mode.SEA||to==Mode.SEA);
+            boolean fin=link.dive()&&(from==Mode.DIVE||to==Mode.DIVE);
             int reach,half,up;
             switch(kind){
                 case FAN -> {reach=lifting?(telescopic?8:4):1;half=lifting?(telescopic?4:2):0;up=lifting?3:2;}
                 case BELT -> {reach=2;half=1;up=0;}
                 case DUCT -> {reach=lifting?3:1;half=1;up=1;}
-                case FOIL -> {reach=from==Mode.DIVE||to==Mode.DIVE?4:from==Mode.SEA||to==Mode.SEA?3:1;half=2;up=0;}
+                case FOIL -> {reach=fin?4:foil?3:1;half=2;up=0;}
                 case WALK -> {reach=land?3:2;half=1;up=1;}
                 default -> {reach=lifting?5:changing?4:land?3:4;half=1;up=lifting||changing?2:1;}
             }
@@ -67,7 +84,7 @@ record RigPlan(List<Mount> mounts) {
                     case FAN, DUCT -> 0;
                     case BELT -> land?1:.18;
                     case WALK -> land?1:0;
-                    case FOIL -> from==Mode.SEA||to==Mode.SEA?1:0;
+                    case FOIL -> foil?1:0;
                     case ARM -> land?1:.86;
                 });
         }
@@ -81,6 +98,10 @@ record RigPlan(List<Mount> mounts) {
     }
     record Fault(Mount mount,BlockPos cell,String reason){
         String message(){return mount.kind.title+" "+mount.root.toShortString()+" · "+reason+" "+cell.toShortString();}
+    }
+    boolean foils(Mode mode){
+        for(var m:mounts)if(m.kind==Kind.FOIL&&(mode==Mode.SEA&&m.link.sea()||mode==Mode.DIVE&&m.link.dive()))return true;
+        return false;
     }
     boolean has(Kind kind){
         for(var m:mounts)if(m.kind==kind)return true;
@@ -146,14 +167,15 @@ record RigPlan(List<Mount> mounts) {
             }else{
                 pos=BlockPos.of(saved.getLong());
                 int code=saved.get()&255;
-                longArm=(code&128)!=0;
-                id=code&127;
+                boolean linked=code>=FIRST_LINK&&code<=LAST_LINK;
+                longArm=!linked&&(code&128)!=0;
+                id=linked?code:code&127;
             }
             var kind=Kind.of(id);
-            if(id<FIRST||id>LAST||id>CROWN_END&&(legacy||id<Kind.DUCT.first)
+            if(id<FIRST||id>LAST_LINK||id>CROWN_END&&(legacy||id<Kind.DUCT.first)
                 ||!Loft.fits(pos)||pos.equals(BlockPos.ZERO)||!seen.add(pos)
                 ||!kind.elevated()&&pos.getY()!=0||kind!=Kind.FAN&&longArm)return AUTO;
-            list.add(new Mount(pos,kind,kind.face(id),longArm));
+            list.add(new Mount(pos,kind,kind.face(id),longArm,Link.of(id)));
         }
         return new RigPlan(List.copyOf(list));
     }

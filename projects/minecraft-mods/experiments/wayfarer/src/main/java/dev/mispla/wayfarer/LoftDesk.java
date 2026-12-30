@@ -57,6 +57,8 @@ final class LoftDesk extends Screen {
     private String swatchName(int index){
         String label=swatches[index].getHoverName().getString();
         var state=samples[index];
+        if(state.getBlock() instanceof RigSocket socket)label=socket.kind.title;
+        if(state.hasProperty(RigSocket.LINK))label+=" · "+RigSocket.link(state).title;
         if(state.hasProperty(Interior.FRONT))
             label+=" · 朝"+switch(state.getValue(Interior.FRONT)){case EAST->"东";case WEST->"西";case NORTH->"北";default->"南";};
         if(state.hasProperty(Interior.LIGHT))
@@ -73,7 +75,7 @@ final class LoftDesk extends Screen {
                 case FAN -> "背靠切制铜块可装长桨";
                 case DUCT -> "任意外墙 · 飞行时转平开百叶";
                 case WALK -> "龙骨两侧 · 交替迈步，收腿护舷";
-                case FOIL -> "龙骨两侧 · 成对装，浮航抬升，潜水转舵";
+                case FOIL -> "右键换联动 · 两侧配对抬升";
                 default -> "龙骨层朝左或右";
             };
         if(s.hasProperty(Furniture.FOLDED))hint+="  右键开合";
@@ -83,7 +85,8 @@ final class LoftDesk extends Screen {
         cancelMove();
         var s=samples[n];
         if(n==repeat||secondary){
-            if(s.getBlock() instanceof RigSocket&&(!secondary||!s.hasProperty(Interior.LIGHT)))s=RigSocket.turn(s);
+            if(secondary&&s.hasProperty(RigSocket.LINK))s=s.cycle(RigSocket.LINK);
+            else if(s.getBlock() instanceof RigSocket&&(!secondary||!s.hasProperty(Interior.LIGHT)))s=RigSocket.turn(s);
             else if(secondary&&s.hasProperty(Furniture.FOLDED))s=s.cycle(Furniture.FOLDED);
             else if(s.hasProperty(Interior.LIGHT)&&(secondary||!s.hasProperty(Interior.FRONT)))
                 s=s.setValue(Interior.LIGHT,(s.getValue(Interior.LIGHT)+2)%3);
@@ -588,9 +591,10 @@ final class LoftDesk extends Screen {
                 String change=draft.original(pos).getBlock().getName().getString()+" → "+after.getBlock().getName().getString();
                 if(after.getBlock() instanceof RigSocket&&after.getBlock()==draft.original(pos).getBlock()){
                     var side=after.getValue(Interior.FRONT);
-                    change=after.getBlock().getName().getString()+"  ·  朝"+switch(side){
+                    change=((RigSocket)after.getBlock()).kind.title+"  ·  朝"+switch(side){
                         case NORTH->"船头";case SOUTH->"船尾";case WEST->"左舷";default->"右舷";
                     };
+                    if(after.hasProperty(RigSocket.LINK))change+=" · "+RigSocket.link(after).title;
                 }
                 text(g,pos.toShortString()+"    "+change,a+14,z+dy,sw-32,Brass.BROWN);
                 dy+=13;

@@ -79,7 +79,7 @@ final class RigRenderer {
                 var tools=new CoastalGear(p,mesh,lit,detail);
                 switch(mount.kind()){
                     case DUCT -> tools.duct(r,fan*mount.side());
-                    case FOIL -> tools.foil(r);
+                    case FOIL -> tools.foil(r.linked(mount.link()));
                     case WALK -> tools.stride(r,mount.side(),distance,drop,walking);
                 }
             }

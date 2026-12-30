@@ -14,10 +14,10 @@ final class RoomPanel extends Screen {
     private final Screen helm;
     private final BlockPos keel;
     private int x,y,page;
-    private static final int ROWS=4;
+    private int rows=4;
     private List<SlidePlan> plans=List.of();
     private SlidePlan forget;
-    private final Brass.Key[] toggles=new Brass.Key[ROWS],erase=new Brass.Key[ROWS];
+    private final Brass.Key[] toggles=new Brass.Key[4],erase=new Brass.Key[4];
     private Brass.Key all,stow;
     RoomPanel(Screen helm,BlockPos keel){
         super(Component.literal("停驻布局"));
@@ -42,11 +42,16 @@ final class RoomPanel extends Screen {
         x=(width-308)/2;y=(height-226)/2;
         plans=d.slide.rooms.plans();
         if(plans.isEmpty())return;
-        page=Math.min(page,(plans.size()-1)/ROWS);
+        rows=d.terrace.bay==null?4:3;
+        if(rows==3){
+            key(198,137,50,"翻开",()->{Cockpit.send(17);onClose();});
+            key(252,137,38,"换用",()->Cockpit.send(18));
+        }
+        page=Math.min(page,(plans.size()-1)/rows);
         key(239,6,25,"<",()->{page--;forget=null;rebuildWidgets();}).active=page>0;
-        key(270,6,25,">",()->{page++;forget=null;rebuildWidgets();}).active=(page+1)*ROWS<plans.size();
-        for(int i=0;i<ROWS&&page*ROWS+i<plans.size();i++){
-            var plan=plans.get(page*ROWS+i);
+        key(270,6,25,">",()->{page++;forget=null;rebuildWidgets();}).active=(page+1)*rows<plans.size();
+        for(int i=0;i<rows&&page*rows+i<plans.size();i++){
+            var plan=plans.get(page*rows+i);
             int top=41+i*32;
             toggles[i]=key(198,top,50,"展开",()->order(plan,Cabins.TOGGLE));
             erase[i]=key(252,top,38,"撤销",()->order(plan,Cabins.FORGET));
@@ -68,10 +73,10 @@ final class RoomPanel extends Screen {
         g.fill(0,0,width,height,0x90041318);
         Brass.base(g,x,y,308,226);
         g.drawString(font,"停驻布局   /   "+plans.size()+" 间",x+30,y+11,IVORY,false);
-        right(g,font,(page+1)+" / "+((plans.size()-1)/ROWS+1),x+229,y+11,GOLD);
+        right(g,font,(page+1)+" / "+((plans.size()-1)/rows+1),x+229,y+11,GOLD);
         Brass.chart(g,x+11,y+31,286,138);
-        for(int i=0;i<ROWS&&page*ROWS+i<plans.size();i++){
-            var p=plans.get(page*ROWS+i);
+        for(int i=0;i<rows&&page*rows+i<plans.size();i++){
+            var p=plans.get(page*rows+i);
             int v=y+36+i*32;
             boolean open=rooms.open(p);
             g.fill(x+15,v,x+293,v+29,open?0xff154143:0xff0c2026);
@@ -105,9 +110,20 @@ final class RoomPanel extends Screen {
             erase[i].setMessage(Component.literal(forget==p?"确认":"撤销"));
             erase[i].accent=forget==p?ALERT:MUTED;
         }
+        if(rows==3&&d.terrace.bay!=null){
+            var bay=d.terrace.bay;
+            int v=y+132;
+            g.fill(x+15,v,x+293,v+29,0xff183233);
+            g.fill(x+15,v,x+17,v+29,GOLD);
+            g.fill(x+21,v+6,x+24,v+24,MUTED);
+            if(bay.style()!=Terrace.Style.PIER)g.fill(x+24,v+6,x+24+bay.style().reach*4,v+9,GOLD);
+            if(bay.style()!=Terrace.Style.SHADE)g.fill(x+24,v+21,x+24+bay.style().reach*4,v+24,FOAM);
+            g.drawString(font,"独立翻舷 · "+bay.style().title,x+48,v+4,GOLD,false);
+            g.drawString(font,bay.style()==Terrace.Style.SHADE?"外留 5 格 · 下方临空":"外留 "+bay.space()+" 格 · 无护栏",x+48,v+16,MUTED,false);
+        }
         stow.active=plans.stream().anyMatch(rooms::open);
         all.active=plans.stream().anyMatch(p->!rooms.open(p));
-        String hint=forget!=null?"再次确认只撤销该定程，保留实物":"先到固定甲板 · 受阻时停止，已就位的房间保持";
+        String hint=forget!=null?"再次确认只撤销该定程，保留实物":"先到固定甲板 · 按序只操作房间，受阻即停";
         g.drawString(font,fit(font,hint,280),x+14,y+176,forget!=null?GOLD:FOAM,false);
         super.render(g,mx,my,dt);
     }

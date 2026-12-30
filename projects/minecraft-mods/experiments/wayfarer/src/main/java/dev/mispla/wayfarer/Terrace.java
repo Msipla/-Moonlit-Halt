@@ -133,11 +133,14 @@ final class Terrace {
     void use(Drive d,ServerPlayer p,LoadedServerShip ship,BlockPos root,Direction face){
         var choice=bay!=null&&bay.root.equals(root)&&bay.face==face?bay:new Bay(root,face);
         if(!p.isShiftKeyDown()){toggle(d,p,ship,choice);return;}
+        cycle(d,p,ship,choice);
+    }
+    void cycle(Drive d,ServerPlayer p,LoadedServerShip ship,Bay choice){
         if(out()||!d.docked()||!ship.isStatic()||d.slide.moving()){
             d.say(p,"请停稳并合拢舷墙再选用途");return;
         }
         var styles=Style.values();
-        var next=new Bay(root,face,styles[(choice.style.ordinal()+1)%styles.length]);
+        var next=new Bay(choice.root,choice.face,styles[(choice.style.ordinal()+1)%styles.length]);
         if(!next.valid()){d.say(p,"翻舷超出整备边界");return;}
         bay=next;d.syncHull();
         d.say(p,"翻舷 · "+bay.style.title+"  /  留 "+bay.space()+" 格净空 · 松开潜行右击展开");

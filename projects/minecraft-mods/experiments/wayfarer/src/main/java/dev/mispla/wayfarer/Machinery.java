@@ -159,7 +159,7 @@ final class Machinery extends AbstractTickableSoundInstance {
             if(d!=null){
                 if(form==Hull.Mode.AIR&&d.rig.has(RigPlan.Kind.DUCT)){frequency*=1.32f;gain*=.70f;}
                 if(form==Hull.Mode.LAND&&d.rig.has(RigPlan.Kind.WALK))gain*=.54f;
-                if(form==Hull.Mode.SEA&&d.rig.has(RigPlan.Kind.FOIL))frequency+=.18f*flow;
+                if(form==Hull.Mode.SEA&&d.rig.foils(form))frequency+=.18f*flow;
             }
         }else{
             gain=.074f+.13f*work+.053f*flow;
