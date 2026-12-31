@@ -41,6 +41,18 @@ public final class Cockpit implements ClientModInitializer {
     static float speed, height,heading,course,altitude;
     static boolean pilot;
     private static boolean waitForRelease;
+
+    // A saved pilot can be playable before the first keel status arrives.
+    // Remember only the request to look at the panel, never a driving input.
+    private record PanelRequest(net.minecraft.client.player.LocalPlayer player,
+                                net.minecraft.world.phys.Vec3 feet, net.minecraft.world.item.Item held, long start) {
+        boolean valid(Minecraft mc) {
+            return mc.player==player && player.isAlive() && mc.screen==null && !mc.isPaused()
+                && !player.isShiftKeyDown() && player.getMainHandItem().is(held)
+                && player.distanceToSqr(feet)<.25 && net.minecraft.Util.getMillis()-start<3000;
+        }
+    }
+    private PanelRequest opening;
     private static int brakeTicks;
     static boolean railReady,terraceReady;
     static Power power=Power.FACTORY;
@@ -294,6 +306,16 @@ public final class Cockpit implements ClientModInitializer {
             boolean ready=ticks>0 && mc.screen==null;
             boolean ahead = pressed(faster), astern = pressed(slower), stop = pressed(brake);
             boolean open = pressed(panel);
+            if (opening!=null && (!opening.valid(mc) || stop || open))opening=null;
+            if (opening!=null && ready) {
+                var drive=ShiftDisplay.currentDrive();
+                var ship=drive==null?null:VSGameUtilsKt.getLoadedShipManagingPos(mc.level,keel);
+                if (ship!=null && drive.contains(ship,mc.player)) {
+                    opening=null;
+                    mc.setScreen(new Panel());
+                    return;
+                }
+            }
             if (mc.screen==null && pilot && stop) { send(0); return; }
             if (open && mc.screen==null && mc.player!=null) {
                 var held=mc.player.getMainHandItem();
@@ -303,6 +325,8 @@ public final class Cockpit implements ClientModInitializer {
                 }
                 if(ready)mc.setScreen(new Panel());
                 else if(held.is(Wayfarer.KIT))mc.setScreen(new Shipyard(Design.settings(held)));
+                else if(keel==null && mc.player.tickCount<=100 && !mc.player.isShiftKeyDown())
+                    opening=new PanelRequest(mc.player,mc.player.position(),held.getItem(),net.minecraft.Util.getMillis());
             }
             // Braking takes priority even if a turn or lift key remains held.
             if(ShiftDisplay.current()!=null||ShiftDisplay.approach()!=null){waitForRelease=true;return;}
