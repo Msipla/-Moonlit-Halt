@@ -242,7 +242,7 @@
   "hint.wayfarer.workshop.adjust": "行程 %s 格 · 再点加一格，最多六格",
   "hint.wayfarer.workshop.back": "已伸出 %s 格 · 空手点一下收回",
   "hint.wayfarer.workshop.deliver": "装好 %s · 空手点一下送出",
-  "hint.wayfarer.workshop.bin": "盘下没有合适空位 · 腾出一格",
+  "hint.wayfarer.workshop.bin": "沿途接不了货 · 核对留样和容器空位",
   "hint.wayfarer.workshop.base": "暂时锁止 · 等基地停稳，检查安装位置",
   "hint.wayfarer.workshop.wait": "第 %s 格受阻 · 清障后继续",
   "hint.wayfarer.workshop.full": "出口暂时接不了 · 检查容器或空手接走",
