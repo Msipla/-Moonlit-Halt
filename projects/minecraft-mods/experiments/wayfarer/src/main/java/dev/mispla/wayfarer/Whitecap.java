@@ -20,6 +20,7 @@ final class Whitecap extends Yacht {
     static final Terrace.Bay PORCH=new Terrace.Bay(new BlockPos(-8,1,5),WEST);
     static final BlockPos FREIGHT=new BlockPos(9,2,16);
     static final BlockPos BERTH=FREIGHT.north(3);
+    static final BlockPos LANDING=FREIGHT.south().below();
     private static final Block WHITE=SMOOTH_QUARTZ, LIP=SMOOTH_QUARTZ_SLAB, KEEL=POLISHED_DEEPSLATE,
         SEA=DARK_PRISMARINE, GLINT=SEA_LANTERN, WARM=OCHRE_FROGLIGHT, STRIPE=WARPED_PLANKS,
         INK=BLACK_STAINED_GLASS, SKY=LIGHT_BLUE_STAINED_GLASS, GLASS_BAND=CYAN_STAINED_GLASS,
@@ -92,6 +93,8 @@ final class Whitecap extends Yacht {
         }
         stock.put(BERTH,BerthLamp.LAMP.defaultBlockState().setValue(BerthLamp.FACING,EAST));
         stock.put(FREIGHT,BARREL.defaultBlockState().setValue(BarrelBlock.FACING,EAST));
+        // The step lane is aft of the freight line. The gangway itself checks each span against shore.
+        stock.put(LANDING,Wayfarer.GANGWAY.defaultBlockState().setValue(DeckMount.FACING,EAST));
     }
 
     private void wheelhouse(){
