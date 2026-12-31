@@ -56,6 +56,26 @@ def gaps(data, field):
     return stats(dt)
 
 
+def pairs(s, ticks):
+    # A walk_out follows the ship-local packet, including during deliberate movement.
+    # Never substitute a different packet just because it has the same step or world.
+    order = ["ship_in", "ship_out", "walk_in", "walk_out"]
+    events = [r for r in s if r["event"] in order]
+    require(len(events)>=400 and [r["event"] for r in events]==order*(len(events)//4), "packet order")
+    errors = []
+    queued = 0
+    for ship, dispatched, walk, result in zip(*(events[i::4] for i in range(4))):
+        z = float(ship["packet_ship_local_z"])
+        require(z==float(dispatched["packet_ship_local_z"]) and
+                int(ship["elapsed_ns"])<=int(dispatched["elapsed_ns"])<=int(walk["elapsed_ns"])<=int(result["elapsed_ns"]),
+                "packet or time mismatch")
+        queued += math.isfinite(float(dispatched["queued_z"]))
+        errors.append(abs(float(result["local_z"])-z))
+    at_end = [abs(float(r["local_z"])-float(r["contact_z"])) for r in ticks]
+    require(all(map(math.isfinite, errors+at_end)), "missing local position")
+    return errors, at_end, queued
+
+
 def report(folder):
     s, c, q = (rows(folder, name) for name in ("server", "client", "voyage"))
     ticks = [r for r in s if r["event"] == "server_end"]
@@ -88,22 +108,7 @@ def report(folder):
     require(float(q[-1]["travel"]) > (9 if reverse else 10) and q[-1]["moving"]=="false"
             and float(q[-1]["speed"])==0, "did not travel and stop")
     require(all(r["first_person"] == "true" for r in frames), "camera")
-    # A walk_out follows the ship-local packet, including during deliberate movement.
-    # Never substitute a different packet just because it has the same step or world.
-    order = ["ship_in", "ship_out", "walk_in", "walk_out"]
-    events = [r for r in s if r["event"] in order]
-    require(len(events)>=400 and [r["event"] for r in events]==order*(len(events)//4), "packet order")
-    errors = []
-    queued = 0
-    for ship, dispatched, walk, result in zip(*(events[i::4] for i in range(4))):
-        z = float(ship["packet_ship_local_z"])
-        require(z==float(dispatched["packet_ship_local_z"]) and
-                int(ship["elapsed_ns"])<=int(dispatched["elapsed_ns"])<=int(walk["elapsed_ns"])<=int(result["elapsed_ns"]),
-                "packet or time mismatch")
-        queued += math.isfinite(float(dispatched["queued_z"]))
-        errors.append(abs(float(result["local_z"])-z))
-    at_end = [abs(float(r["local_z"])-float(r["contact_z"])) for r in ticks]
-    require(all(map(math.isfinite, errors+at_end)), "missing local position")
+    errors, at_end, queued = pairs(s, ticks)
     print(folder.name, len(ticks), "ticks,", len(errors), "pairs,", queued, "queued")
     for name, values in [("post-move vs reported Z",errors),("end vs last contact Z",at_end)]:
         print(f"  {name} max {max(values):.9f}, >0.1 {sum(x>.1 for x in values)}")

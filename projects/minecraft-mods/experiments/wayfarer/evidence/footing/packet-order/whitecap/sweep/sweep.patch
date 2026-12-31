@@ -1,0 +1,77 @@
+--- a/Probe.java
++++ b/Probe.java
+@@ -36 +36,2 @@
+- public void onInitializeClient(){ContactTrace.listen(this);ClientTickEvents.END_CLIENT_TICK.register(this::run);net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(this::sample);
++ public void onInitializeClient(){net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.START.register(ctx->boxes=0);
++ net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.END.register(ctx->draw(Minecraft.getInstance()));ClientTickEvents.END_CLIENT_TICK.register(this::run);net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(this::sample);
+@@ -85,3 +86 @@
+- volatile boolean live,finished;
+- volatile int phase;
+- int atSea;
++
+@@ -96,2 +94,0 @@
+-    live=true;
+-    d.input(p,11);
+@@ -99,17 +96,17 @@
+- int sea,wait;
+- void sample(net.minecraft.server.MinecraftServer srv){
+-    if(!live||srv.getPlayerList().getPlayers().isEmpty())return;
+-    var p=srv.getPlayerList().getPlayers().get(0);
+-    var sh=ship(p);
+-    var a=at(p,.5,.5,.5);
+-    var mat=sh.getShipToWorld();
+-    var time=p.serverLevel().getGameTime();
+-    log("sea,"+time+","+phase+","+d.form()+","+(d.shift!=null)+","+sh.isStatic()+","+d.ownedBy(p)+","+(Drive.aboard(p)==d)+","+a.x+","+a.y+","+a.z+","+Math.toDegrees(Math.atan2(mat.m20(),mat.m22()))+","+sh.getVelocity().length()+","+p.gameMode.getGameModeForPlayer()+","+p.getFoodData().getFoodLevel());
+-    if(++wait>680){live=false;log("FAIL time");finished=true;return;}
+-    if(phase==10&&d.form()==Hull.Mode.SEA&&d.shift==null&&sh.isStatic())phase=11;
+-    if(phase<11)return;
+-    switch(++sea){
+-      case 45->{d.input(p,34);phase=12;}
+-      case 75->{d.input(p,23);phase=13;}
+-      case 215->{d.input(p,0);phase=14;}
+-      case 340->{live=false;log("end "+p.position()+" "+sh.isStatic());finished=true;}
++ public static int boxes;
++ int frame;
++ volatile int phase;
++ volatile boolean live,finished;
++ void sample(net.minecraft.server.MinecraftServer srv){}
++ void draw(Minecraft c){
++    if(phase!=10||c.player==null)return;
++    int n=frame++;
++    int v=n/14, i=n%14;
++    if(v>=6){finished=true;return;}
++    if(i==0)switch(v){
++        case 0 -> follow(c,.5,3.61,14.5,.5,3.61,-14);
++        case 1 -> follow(c,.5,3.61,14.5,.5,3.61,28);
++        case 2 -> follow(c,-16,11,-9,-6,11,-10);
++        case 3 -> follow(c,18,5,13,5,2,9);
++        case 4 -> follow(c,.5,20,1,.5,11,-12);
++        case 5 -> follow(c,.5,3.61,14.5,.5,3.61,-14);
+@@ -116,0 +114,2 @@
++    if(i>=8)log("mesh,"+v+","+i+","+boxes);
++    if(i==12)shot(c,"view"+v);
+@@ -126,2 +125,2 @@
+-      case 148->view(c,39,89,14,0,75,-29);
+-      case 185->shot(c,"stern");
++
++
+@@ -129,2 +128,2 @@
+-      case 210->view(c,-41,83,-75,0,75,-36);
+-      case 232->shot(c,"bow");
++
++
+@@ -133,9 +131,0 @@
+-    }
+-    if(phase==13){
+-        int t=++atSea;
+-        if(t==1)log("wall "+System.currentTimeMillis()+" "+tick);
+-        c.options.keyUp.setDown(t>=9&&t<14);
+-        c.options.keyDown.setDown(t>=25&&t<30);
+-        c.options.keyJump.setDown(t==39);
+-        if(t<=54)log("input,"+tick+","+t+","+c.options.keyUp.isDown()+","+c.options.keyDown.isDown()+","+c.options.keyJump.isDown());
+-        if(t==88)shot(c,"aboard");
+--- a/contact.mixins.json
++++ b/contact.mixins.json
+@@ -5 +5 @@
+-  "mixins": ["MotionHooks", "PlayerHooks", "PositionHooks"],
++  "mixins": ["MotionHooks", "PlayerHooks", "PositionHooks", "BoxHooks"],

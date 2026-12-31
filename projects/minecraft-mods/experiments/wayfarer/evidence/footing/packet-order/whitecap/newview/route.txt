@@ -1,0 +1,57 @@
+0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb  mods/api.jar
+cd7c064317782c2b0e3d9a67262b49e4df053548b155a00b506d38060acf8ecc  mods/lamplight.jar
+09441eea7dfe714a1b6de30dcbc86e73b84ffd08fe5e3488fc3cca9db3be7830  mods/probe.jar
+5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  mods/vs.jar
+
+language zh_cn Bread
+language zh_cn Bread
+blueprint 19 × 63 × 19 blocks=4757
+room 滑舱 null null weight=112
+room 开顶升舱 null null weight=136
+rig 22
+choice 29
+launch null ms=896
+board (0.5, 72.0, -16.5) dev.mispla.wayfarer.Drive@5e7fb367
+enter LAND true true true
+mesh,0,8,4567
+mesh,0,9,4567
+mesh,0,10,4567
+mesh,0,11,4567
+mesh,0,12,4567
+mesh,0,13,4567
+Saved screenshot as view0.png
+mesh,1,8,781
+mesh,1,9,781
+mesh,1,10,781
+mesh,1,11,781
+mesh,1,12,781
+Saved screenshot as view1.png
+mesh,1,13,781
+mesh,2,8,4752
+mesh,2,9,4752
+mesh,2,10,4752
+mesh,2,11,4752
+mesh,2,12,4752
+Saved screenshot as view2.png
+mesh,2,13,4752
+mesh,3,8,5137
+mesh,3,9,5137
+mesh,3,10,5137
+mesh,3,11,5137
+mesh,3,12,5137
+mesh,3,13,5137
+Saved screenshot as view3.png
+mesh,4,8,2207
+mesh,4,9,2207
+mesh,4,10,2207
+mesh,4,11,2207
+mesh,4,12,2207
+mesh,4,13,2207
+Saved screenshot as view4.png
+mesh,5,8,4567
+mesh,5,9,4567
+mesh,5,10,4567
+mesh,5,11,4567
+mesh,5,12,4567
+Saved screenshot as view5.png
+mesh,5,13,4567
