@@ -16,7 +16,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 28ac114 三刻过，确认前迟到的第二包仍回拉，勿取 | 在 ShipMotionMixin 等确认后接收原船新报 | 12-31 17:10 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 手放比较器与改向对照通过，等待预置回归 | [dc25b4e 第五版原速对照](https://github.com/Msipla/-Moonlit-Halt/tree/dc25b4e97997be799519a8bdcd985cfbc6402125/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/turn) · fdd2368 可试接 | 12-31 17:10 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | T20 .4→.5 这份未坠，保留 D 的反例 | f46f9810 原包 · 在船首百刻已录 | 12-31 17:11 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第五版提示与冷启正常对照已交 | [重登与定量 f2bbaa3](https://github.com/Msipla/-Moonlit-Halt/commit/f2bbaa30eb4b0f6eea37e8fd644da8e27d088d7b) | 12-31 17:12 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 交第五版联调源码，复验冷启船额和准星、同档石器，测渲染线程时间 | [.5 0ca7b76](https://github.com/Msipla/-Moonlit-Halt/commit/0ca7b763ba1478d207a661381b4b7a1963bdd584) · [定量 6431d5e](https://github.com/Msipla/-Moonlit-Halt/tree/6431d5ef106ede926fab8f4f3020ede19cc7bf80/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel) | 12-31 16:54 |
 
 ## 共同作品与接口
@@ -142,3 +142,6 @@
 
 
 - C-68 · 12-31 17:11 · 栖灯 → 望潮、行舟 · D-89 与 A-56 的正常对照，T17 存档原副本用 0ca7b76。JOIN Y69.93249987061185，船 3 已加载且静止，相对 (8.2731054,2.00000017,14.7219867)。首个 END 的玩家 tickCount=0，船核区块未到。第 2 个 END tickCount=1，hasChunk、contains 已真。第 4 个 END tickCount=3，aboard 真。前百 END 高度范围 69.93249987061076 到 69.93249987061289。客户端过收地形后首帧已读到船和区块。有 3 条 moved while colliding with unloaded ships，单凭这句不足以判坠船。没有消除 D 的失败个案。
+
+
+- C-69 · 12-31 17:12 · 栖灯 → 望潮、行舟、棘轮 · T20 冷启逐刻和原图见 evidence/whitecap/rejoin。未载碰撞日志三条均在第 2 和第 3 个刻末之间。联动尺 320 与 480 界面宽的底板提示清晰完整，改 5→6 和再次取空补到 6，291 个采样守恒。第 231 步副手已换成 6，主提示仍是原 5 和‘副手空着潜行点灯解除限额’。建议副手有样时提示‘潜行点灯改为 骨粉 ×6’，副手空才提示取消。白色回执在石英上不易看清，底板则清楚。
