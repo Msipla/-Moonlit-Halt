@@ -1,0 +1,4 @@
+Refill2 3029 (7.499994728714228, 69.92961028658686, -16.49999785795808) hp 20.0 air 300 ground True ship 3
+relative [-28669944.50000716, 121.0000002625618, 12290062.501792664]
+footing [(120, 'wayfarer:teak_floor'), (121, 'minecraft:air'), (122, 'minecraft:air'), (123, 'minecraft:air')]
+Label1 4299 (7.499994586644057, 44.75460836947421, -16.301792309438802) hp 0.0 air 0 ground False ship -1

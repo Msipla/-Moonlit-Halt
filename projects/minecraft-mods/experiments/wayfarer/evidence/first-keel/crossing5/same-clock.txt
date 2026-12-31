@@ -1,0 +1,6 @@
+lifefinal
+render 1020 p50/95/99/max 48.363 84.974 139.973 381.334 >250 3
+tick 1078 p50/95/99/max 8.2 22.373 72.097 246.957 >250 0
+gap 381.33 ms, client steps 1133 1135 world 2895 2897 server overlap / max ms 3 299.36 246.96
+gap 254.21 ms, client steps 1190 1194 world 2952 2956 server overlap / max ms 7 242.38 210.84
+gap 289.75 ms, client steps 1237 1239 world 2998 3000 server overlap / max ms 3 245.5 160.08
