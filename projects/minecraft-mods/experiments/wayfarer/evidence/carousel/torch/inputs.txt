@@ -1,0 +1,71 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 28 cmd tp @a 36.5 75 55.5 180 36
+47 8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+55 4 cmd time set 5000
+59 4 cmd clear @a
+63 4 cmd item replace entity @a hotbar.0 with wayfarer:carousel
+67 4 cmd item replace entity @a hotbar.1 with wayfarer:pattern_press
+71 4 cmd item replace entity @a hotbar.2 with minecraft:barrel
+75 4 cmd item replace entity @a hotbar.3 with minecraft:coal 2
+79 4 cmd item replace entity @a hotbar.4 with minecraft:stick 2
+83 4 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+87 10 cmd tp @a 34.05 71.05 53.48 -115 36
+97 94 cmd gamemode survival @a
+191 12 rec build
+203 12 aim 0 35.5 70.995 52.5
+215 22 tap
+215 RAY class_2339{x=35, y=70, z=52} (35.495704439819114, 71.0, 52.502945294623345) up 1 carousel SUCCESS
+237 12 cmd tp @a 38.55 71 53.45 110 32
+249 12 aim 1 36.5 70.995 52.5
+261 21 tap
+261 RAY class_2339{x=36, y=70, z=52} (36.506129741716585, 71.0, 52.50291147060314) up 1 pattern_press SUCCESS
+282 12 aim 2 37.5 70.995 52.5
+294 18 tap
+294 RAY class_2339{x=37, y=70, z=52} (37.502985699252825, 71.0, 52.5028684012432) up 1 barrel SUCCESS
+312 4 get
+312 bag 3.coal=2|4.stick=2|5.link_rule=1| eye (38.55, 72.62000000476837, 53.45) hit (38.0, 71.76900876043985, 52.95246870654537)
+316 6 supply
+322 12 cmd tp @a 36.48 71 53.66 180 48
+334 8 mark teach
+342 12 aim 3 36.28 71.25 52.5
+354 18 tap
+354 RAY class_2339{x=36, y=71, z=52} (36.27996767356875, 71.25, 52.499923464584214) up 2 coal SUCCESS
+372 12 aim 4 36.55 71.25 52.5
+384 18 tap
+384 RAY class_2339{x=36, y=71, z=52} (36.550044030487946, 71.25, 52.49990480906002) up 2 stick SUCCESS
+402 12 aim 7 36.07 71.68 52.6
+414 10 shot recipe
+415 已将截图保存为recipe.png
+424 75 tap
+424 RAY class_2339{x=36, y=71, z=52} (36.08125, 71.70603589919227, 52.62922370228309) east 0 air SUCCESS
+499 8 get
+499 bag 3.coal=1|4.stick=1|5.link_rule=1| eye (36.48, 72.62000000476837, 53.66) hit (36.08125, 71.70603589919227, 52.62922370228309)
+507 4 shot press
+508 已将截图保存为press.png
+577 6 mark feeder
+583 12 cmd tp @a 35.87 71 53.85 180 44
+595 15 aim 3 35.81 71.56 52.5
+610 22 tap
+610 RAY class_2339{x=35, y=71, z=52} (35.81003627715923, 71.5625, 52.5029488969346) up 1 coal SUCCESS
+632 12 aim 5 36.52 71.25 52.52
+644 8 tap
+644 RAY class_2339{x=36, y=71, z=52} (36.52011994653658, 71.25, 52.51992019633591) up 1 link_rule SUCCESS
+652 48 aim 7 36.45 71.25 52.52
+700 10 shot missing
+701 已将截图保存为missing.png
+710 4 get
+710 bag 4.stick=1|5.link_rule=1| eye (35.87, 72.62000000476837, 53.85) hit (36.450175798935426, 71.25, 52.51985845327813)
+714 30 aim 7 36.45 71.25 52.52
+744 4 mark add
+748 15 aim 4 35.5 71.56 52.79
+763 10 tap
+763 RAY class_2339{x=35, y=71, z=52} (35.50083407191962, 71.5625, 52.79242956997207) up 1 stick SUCCESS
+773 110 aim 7 36.45 71.25 52.52
+883 6 shot full
+884 已将截图保存为full.png
+889 4 get
+889 bag 5.link_rule=1| eye (35.87, 72.62000000476837, 53.85) hit (36.450175798935426, 71.25, 52.51985845327813)
+893 6 end
