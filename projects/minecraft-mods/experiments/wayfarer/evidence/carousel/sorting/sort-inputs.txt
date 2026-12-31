@@ -1,0 +1,58 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 30 cmd tp @a 35.5 75 55.5 180 36
+49 8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+57 4 cmd time set 5000
+61 4 cmd clear @a
+65 4 cmd setblock 35 71 52 wayfarer:carousel[facing=east]
+69 4 cmd setblock 36 71 52 wayfarer:carousel[facing=east]
+73 4 cmd setblock 34 72 52 wayfarer:shuttle[facing=east]{Travel:2,Distribute:1b}
+77 4 cmd setblock 32 72 52 minecraft:redstone_block
+81 4 cmd setblock 33 72 52 minecraft:hopper[facing=east]
+85 4 cmd item replace block 33 72 52 container.0 with minecraft:stick
+89 4 cmd item replace block 33 72 52 container.1 with minecraft:coal
+93 4 cmd item replace block 33 72 52 container.2 with minecraft:stick
+97 4 cmd item replace block 33 72 52 container.3 with minecraft:coal
+101 4 cmd item replace block 33 72 52 container.4 with minecraft:quartz
+105 4 cmd item replace entity @a hotbar.0 with minecraft:coal
+109 4 cmd item replace entity @a hotbar.1 with minecraft:stick
+113 4 cmd item replace entity @a hotbar.2 with minecraft:quartz
+117 4 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+121 10 cmd tp @a 35.37 71 54.7 180 31
+131 97 cmd gamemode survival @a
+228 15 rec samples
+243 12 aim 0 35.5 71.5625 52.8
+255 15 tap
+255 RAY class_2339{x=35, y=71, z=52} (35.50008366077623, 71.5625, 52.79998902926343) up 1 coal SUCCESS
+270 12 aim 1 36.5 71.5625 52.8
+282 16 tap
+282 RAY class_2339{x=36, y=71, z=52} (36.50039461209708, 71.5625, 52.799618049951) up 1 stick SUCCESS
+298 15 aim 5 35.5 71.5625 52.8
+313 12 tap
+313 RAY class_2339{x=35, y=71, z=52} (35.50008366077623, 71.5625, 52.79998902926343) up 1 link_rule SUCCESS
+325 20 aim 5 35.5 71.5625 52.5
+345 5 shot center
+347 已将截图保存为center.png
+350 19 tap
+350 RAY class_2339{x=35, y=71, z=52} (35.50009474071492, 71.5625, 52.499741319921284) up 1 link_rule SUCCESS
+369 16 aim 5 36.5 71.5625 52.8
+385 14 tap
+385 RAY class_2339{x=36, y=71, z=52} (36.50039461209708, 71.5625, 52.799618049951) up 1 link_rule SUCCESS
+399 13 aim 5 36.5 71.5625 52.5
+412 21 tap
+412 RAY class_2339{x=36, y=71, z=52} (36.50029547922384, 71.5625, 52.49984812706771) up 1 link_rule SUCCESS
+433 6 shot blue
+433 已将截图保存为blue.png
+439 12 aim 7 35.05 72.02 52.53
+451 6 mark dispatch
+457 343 cmd setblock 32 72 52 air
+800 6 get
+800 bag 2.quartz=1|5.link_rule=1| eye (35.37, 72.62000000476837, 54.7) hit (34.73638712882995, 71.4331040084362, 50.4058399617672)
+806 14 aim 7 34.7 72.52 52.58
+820 5 shot check
+821 已将截图保存为check.png
+825 5 get
+825 bag 2.quartz=1|5.link_rule=1| eye (35.37, 72.62000000476837, 54.7) hit (34.83269764418234, 72.53994993372515, 53.0)
+830 9 end
