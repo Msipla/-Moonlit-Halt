@@ -1,0 +1,18 @@
+	- wayfarer 0.9.0-crossing.4
+[16:40:37] [Render thread/INFO]: [STDOUT]: TRAIL start (-51.5, 82.0, -255.5) mode=SURVIVAL empty=true cheat=false seed=20261231 bonus=false
+[16:40:37] [Render thread/INFO]: [STDOUT]: TRAIL stage 1 step=40 ms=2007
+[16:40:37] [IO-Worker-4/INFO]: [STDOUT]: TRAIL Saved screenshot as Trail01-start.png
+[16:40:38] [Render thread/INFO]: [STDOUT]: TRAIL tree=class_2338{x=-52, y=80, z=-264}
+[16:40:38] [Render thread/INFO]: [STDOUT]: TRAIL stage 2 step=55 ms=2796
+[16:40:38] [Render thread/INFO]: [STDOUT]: TRAIL at 60 (-51.5, 82.0, -256.1269063862485) hit=class_2338{x=-52, y=83, z=-261} stage=2
+[16:40:41] [Render thread/INFO]: [STDOUT]: TRAIL at 120 (-51.5, 78.0, -262.58099020274346) hit=class_2339{x=-52, y=80, z=-264} stage=2
+[16:40:43] [Render thread/INFO]: [STDOUT]: TRAIL stage 3 step=157 ms=7808
+[16:40:44] [Render thread/INFO]: [STDOUT]: TRAIL picked 1 birch_log
+[16:40:44] [Render thread/INFO]: [STDOUT]: TRAIL stage 4 step=167 ms=8331
+[16:40:44] [Render thread/INFO]: [STDOUT]: TRAIL craft 4 birch_planks
+[16:40:44] [Render thread/INFO]: [STDOUT]: TRAIL stage 5 step=171 ms=8542
+[16:40:44] [Render thread/INFO]: [STDOUT]: TRAIL at 180 (-51.5, 78.0, -262.69999998807907) hit=class_2339{x=-52, y=79, z=-264} stage=5
+[16:40:45] [Render thread/INFO]: [STDOUT]: TRAIL planks 4 birch_planks
+[16:40:45] [Render thread/INFO]: [STDOUT]: TRAIL stage 9 step=190 ms=9426
+[16:40:45] [IO-Worker-7/INFO]: [STDOUT]: TRAIL Saved screenshot as Trail01-wood.png
+[16:40:48] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
