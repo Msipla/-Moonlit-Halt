@@ -36,6 +36,11 @@ def check(name):
     print(name,"signal history",changes)
     assert changes==([0] if name=="unprimed" else [0,2,1] if original else [0,2,1,0])
     taps=(ROOT/(name+"-inputs.txt")).read_text(encoding="utf-8").splitlines()
+    if name in ("control", "turn"):
+        script=(ROOT/"actions.txt").read_text(encoding="utf-8").splitlines()
+        actual=[line.split(" ",1)[1] for line in taps if re.match(r"^\d+ \d+ ",line)]
+        assert actual==script
+        assert any("comparator SUCCESS" in line for line in taps)
     hits=[int(line.split()[0]) for line in taps if "RAY" in line and "link_rule" in line]
     assert len(hits)==5
     mid=next(r for r in rows if int(r["step"])>=hits[-2])
@@ -68,3 +73,4 @@ def switched(data,expect_signal):
 
 switched(check("unprimed"),"0")
 check("control")
+switched(check("turn"),"1")
