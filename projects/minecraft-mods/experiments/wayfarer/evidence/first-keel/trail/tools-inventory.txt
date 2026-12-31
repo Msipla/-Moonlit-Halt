@@ -1,0 +1,6 @@
+seed 20261231 difficulty 2 time 489
+pos (-51.5, 78.0, -263.56) health 20.0 food 20
+inventory [('minecraft:stick', 2), ('minecraft:wooden_pickaxe', 1), ('minecraft:birch_planks', 3)]
+mined {'minecraft:birch_log': 3}
+picked_up {'minecraft:birch_log': 3}
+crafted {'minecraft:birch_planks': 12, 'minecraft:crafting_table': 1, 'minecraft:stick': 4, 'minecraft:wooden_pickaxe': 1}

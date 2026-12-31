@@ -1,0 +1,2 @@
+{'minecraft:torch (named)': 3, 'minecraft:torch': 5} {'minecraft:torch (named)': 64, 'minecraft:torch': 11, 'minecraft:cobblestone': 1600}
+request Compound({'id': String('minecraft:torch'), 'Count': Byte(11)}) minimum 4
