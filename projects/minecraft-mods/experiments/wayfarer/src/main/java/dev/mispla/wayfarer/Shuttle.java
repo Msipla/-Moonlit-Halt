@@ -38,7 +38,12 @@ final class Shuttle extends BaseEntityBlock {
     static final Item RULE=new Item(new Item.Properties().stacksTo(1)){
         @Override public InteractionResult useOn(UseOnContext ctx){
             var w=ctx.getLevel();var pos=ctx.getClickedPos();
-            if(!ctx.isSecondaryUseActive()||!(w.getBlockEntity(pos) instanceof Unit u))return InteractionResult.PASS;
+            if(!ctx.isSecondaryUseActive())return InteractionResult.PASS;
+            if(ctx.getHand()==InteractionHand.MAIN_HAND&&w.getBlockEntity(pos) instanceof Carousel.Wheel wheel){
+                if(ctx.getPlayer() instanceof ServerPlayer p)wheel.redirect(p,ctx.getClickLocation());
+                return InteractionResult.sidedSuccess(w.isClientSide);
+            }
+            if(!(w.getBlockEntity(pos) instanceof Unit u))return InteractionResult.PASS;
             if(ctx.getPlayer() instanceof ServerPlayer p)u.use(p,false);
             return InteractionResult.sidedSuccess(w.isClientSide);
         }

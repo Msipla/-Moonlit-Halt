@@ -50,6 +50,7 @@ final class Carousel extends BaseEntityBlock {
         lines.add(Component.translatable("tooltip.wayfarer.carousel.pulse").withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable("tooltip.wayfarer.carousel.clip").withStyle(ChatFormatting.YELLOW));
         lines.add(Component.translatable("tooltip.wayfarer.carousel.filter").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("tooltip.wayfarer.carousel.turn").withStyle(ChatFormatting.GOLD));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FRONT);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext c) {
@@ -136,11 +137,34 @@ final class Carousel extends BaseEntityBlock {
         float index(double partial){return front+turns()*SlidePlan.ease(phase(partial)/turnTime());}
         float push(double partial){return stowed()?0:SlidePlan.ease((phase(partial)-turnTime())/7);}
 
-        int at(Vec3 hit) {
+        private Direction rim(Vec3 hit) {
             var d=hit.subtract(Vec3.atCenterOf(worldPosition));
-            if(Math.max(Math.abs(d.x),Math.abs(d.z))<.115)return -1;
-            Direction side=Direction.getNearest(d.x,0,d.z);
-            return (front+side.get2DDataValue()-outlet().get2DDataValue())&3;
+            double r=Math.max(Math.abs(d.x),Math.abs(d.z));
+            return r<.115||r>.501?null:Direction.getNearest(d.x,0,d.z);
+        }
+        int at(Vec3 hit) {
+            Direction side=rim(hit);
+            return side==null?-1:(front+side.get2DDataValue()-outlet().get2DDataValue())&3;
+        }
+        void redirect(ServerPlayer p,Vec3 hit){
+            if(level!=p.serverLevel()||!p.mayBuild()||p.isSpectator()||!Interior.inReach(p,worldPosition)
+                    ||!level.mayInteract(p,worldPosition))return;
+            if(!stowed()){say(p,waiting?"wait":"busy");return;}
+            var side=rim(hit);
+            if(side==null){say(p,"aim_rim");return;}
+            if(side==outlet()){say(p,"same");return;}
+            var dest=worldPosition.relative(side);
+            if(!ShuttleSpace.local(level,worldPosition,dest)||!level.mayInteract(p,dest)){
+                say(p,"unavailable");return;
+            }
+            // Move only the spout. The dish under the pointer becomes the front,
+            // keeping every world position, panel binding and filter in place.
+            int newFront=at(hit);
+            if(!level.setBlock(worldPosition,getBlockState().setValue(FRONT,side),Block.UPDATE_CLIENTS))return;
+            front=newFront;
+            setChanged();
+            sound(Wayfarer.PAWL,1.17f);
+            say(p,"turned");
         }
         boolean clipped(int slot){return (clips&(1<<slot))!=0;}
         int available(int slot){return getItem(slot).getCount()-(clipped(slot)?1:0);}
@@ -434,6 +458,7 @@ final class Carousel extends BaseEntityBlock {
             // A power edge or identical packet should not turn a running dial back.
             if(previous!=target||originalFront!=front||stowed()||waiting)pose=ticks;
             else if(!stopping)pose=Math.max(pose,ticks);
+            if(previous<0&&originalFront!=front)sinceDispatch=8;
             if(level!=null&&level.isClientSide&&previous==front&&stowed()
                     &&stock==getItem(front).getCount()+1&&!n.getBoolean("Stopping"))
                 sinceDispatch=0;

@@ -153,6 +153,10 @@ final class PocketHint {
         }
         if(!wheel.stowed())return;
         int slot=wheel.at(hit.getLocation());
+        if(ruler&&mc.player.isShiftKeyDown()){
+            label(g,mc,slot,GOLD,text(slot<0?"aim_rim":slot==wheel.front()?"same":"turn"));
+            return;
+        }
         if(slot<0){
             if(ruler){
                 label(g,mc,-1,FOAM,text(wheel.filtered()?"open":wheel.hasMarks()?"sort":"mark_first"));
