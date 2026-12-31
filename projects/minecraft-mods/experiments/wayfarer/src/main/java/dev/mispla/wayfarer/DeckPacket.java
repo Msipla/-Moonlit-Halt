@@ -16,6 +16,7 @@ import org.valkyrienskies.mod.mixinducks.world.entity.PlayerDuck;
 public record DeckPacket(ServerPlayer rider, ServerLevel level, LoadedServerShip ship, int tick,
                          int teleport, Vec3 queued, Vector3dc feet) {
     public interface Receiver {
+        boolean wayfarer$inTransit(long ship);
         void wayfarer$shipMotion(long ship);
     }
 
@@ -32,6 +33,13 @@ public record DeckPacket(ServerPlayer rider, ServerLevel level, LoadedServerShip
         if(drive==null)return null;
         var hull=VSGameUtilsKt.getLoadedShipManagingPos(p.serverLevel(),drive.getBlockPos());
         return hull!=null&&hull.getId()==id?hull:null;
+    }
+
+    public static long departure(ServerPlayer p){
+        var drive=Drive.aboard(p);
+        if(drive==null)return -1;
+        var hull=VSGameUtilsKt.getLoadedShipManagingPos(p.serverLevel(),drive.getBlockPos());
+        return hull==null?-1:hull.getId();
     }
 
     private static Vector3dc contact(ServerPlayer p){

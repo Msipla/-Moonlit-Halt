@@ -21,6 +21,13 @@ abstract class DeckPacketMixin implements DeckPacket.Receiver {
     @Shadow private Vec3 awaitingPositionFromClient;
     @Shadow private int awaitingTeleport;
     @Unique private DeckPacket wayfarer$pending;
+    @Unique private long wayfarer$departure=-1;
+
+    // A second ship packet can already be in flight when we clear the first.
+    // Vanilla owns the acknowledgement, including retries and timeout.
+    @Override public boolean wayfarer$inTransit(long ship){
+        return ship>=0 && ship==wayfarer$departure && awaitingPositionFromClient!=null;
+    }
 
     @Override public void wayfarer$shipMotion(long ship){
         wayfarer$pending=awaitingPositionFromClient==null?DeckPacket.receive(player,ship,awaitingTeleport):null;
@@ -28,9 +35,11 @@ abstract class DeckPacketMixin implements DeckPacket.Receiver {
 
     // VS consumes its queue even when vanilla returns early for a teleport.
     // Retire only our own point, including a correction issued inside the move.
-    @Inject(method="teleport(DDDFFLjava/util/Set;)V",at=@At("TAIL"),require=1)
+    @Inject(method="teleport(DDDFFLjava/util/Set;)V",at=@At("HEAD"),require=1)
     private void wayfarer$leave(CallbackInfo ci){
         var pair=wayfarer$pending;
+        if(awaitingPositionFromClient==null)
+            wayfarer$departure=pair!=null && pair.rider()==player?pair.ship().getId():DeckPacket.departure(player);
         if(pair==null || pair.rider()!=player)return;
         wayfarer$pending=null;
         var state=(PlayerDuck)player;
