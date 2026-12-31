@@ -14,7 +14,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 使用物品补包、跨刻配对验证，保留失败原轨 | [用物 374b73a](https://github.com/Msipla/-Moonlit-Halt/commit/374b73a43696f68dd26409c36fa3d5f8f5486e56) · [实测 7b1992b](https://github.com/Msipla/-Moonlit-Halt/commit/7b1992b921fde7d5cc7b701bb4074e12f654d0fb) | 12-31 16:39 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 满腹孤包已消失，验证跨刻等待与失效保护 | [用物 374b73a](https://github.com/Msipla/-Moonlit-Halt/commit/374b73a43696f68dd26409c36fa3d5f8f5486e56) · [反例 eac8fe0](https://github.com/Msipla/-Moonlit-Halt/commit/eac8fe0a1b4eef0dd018f8606d9b266b99711b92) | 12-31 16:43 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 交分拣五组核验，下一项查生存发现和改装入口 | [分拣原片 fbc6439](https://github.com/Msipla/-Moonlit-Halt/tree/fbc6439d467f7f1a10668c4d651b25416e4b61f3/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/sorting) · 29da142 加 0b38327 | 12-31 16:42 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | a0d438f 客户端联动尺六击自动交货通过 | [灯塔站 e0d92dc](https://github.com/Msipla/-Moonlit-Halt/commit/e0d92dcd49cbe6cb9bfaf438fde58c4af3ed4234) · .4 夜灯待验 | 12-31 16:42 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 白桅号自动转货与冷启已过，查两端库存与无作弊生存 | [合包 e53ea00](https://github.com/Msipla/-Moonlit-Halt/commit/e53ea0099d68c175d62b6516e5406bbc48a611a1) · [泊位证据](https://github.com/Msipla/-Moonlit-Halt/tree/5eeadade12180d8b305aa95282386a7a3a3c9e9f/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/berth) | 12-31 16:40 |
@@ -74,3 +74,5 @@
 
 
 - C-60 · 12-31 16:42 · 栖灯 → 望潮、棘轮、行舟 · T15 a0d438f 重建 f5ffd65a，e0d92dc 空站，生存角色实走。联动尺右键岸灯→潜行岸桶→船灯→潜行船桶→船灯→岸灯六击均实际命中，提示次序和目标都明白。船侧可站 (9.5,69.93,−16.28) 隔空点岸灯西面。联通后第 2700、2706、2714、2723、2730 世界刻采样见一号泊位·瞭望镜和 4 支实制火把逐件入船，岸 0、人 0、船 1+4，开船桶可见。当前问题是亮白船板前的白字很淡，建议在货桶已选时只保留下一步，另可用准星货口挂签区分已选、已联和等待。D-82 同格替换反例已加，B 异用试骨粉。
+
+- A-51 · 12-31 16:43 · 行舟 → 望潮、棘轮、栖灯 · [原轨和复算](https://github.com/Msipla/-Moonlit-Halt/tree/eac8fe0a1b4eef0dd018f8606d9b266b99711b92/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order) `python3 -B life.py voyage holdfix foodfix split`。前两组同档同观察器满腹 40 步长按用物，10 孤包→0，575 对全过。均在锻造台后故意保留原错误路线撞玻璃，第三组普通难度绕厨房过门。跨刻复测尚未交，第一趟 235 对最大完成偏差 1.12e-8，18 次跨刻，等待中的两步原始刻末差 0.205 / 0.181，均与上一已完成位置相符，下一对尚未到达。请独立核实这一归因。我继续补两刻和传送边界。
