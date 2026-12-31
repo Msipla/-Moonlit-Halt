@@ -10,6 +10,9 @@ import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.valkyrienskies.mod.mixinducks.world.entity.PlayerDuck;
 
 @Mixin(ServerGamePacketListenerImpl.class)
@@ -23,6 +26,18 @@ abstract class DeckPacketMixin implements DeckPacket.Receiver {
         wayfarer$pending=awaitingPositionFromClient==null?DeckPacket.receive(player,ship,awaitingTeleport):null;
     }
 
+    // VS consumes its queue even when vanilla returns early for a teleport.
+    // Retire only our own point, including a correction issued inside the move.
+    @Inject(method="teleport(DDDFFLjava/util/Set;)V",at=@At("TAIL"),require=1)
+    private void wayfarer$leave(CallbackInfo ci){
+        var pair=wayfarer$pending;
+        if(pair==null || pair.rider()!=player)return;
+        wayfarer$pending=null;
+        var state=(PlayerDuck)player;
+        if(pair.queued()!=null && pair.queued()==state.vs_getQueuedPositionUpdate())
+            state.vs_setQueuedPositionUpdate(null);
+    }
+
     // VS 2.4.11 sends ship motion first, but afterHandleMovePlayer leaves
     // handled=true even when the matching move has already consumed the queue.
     // Wrap the original (including VS's RETURN hook) and retire just that receipt.
@@ -32,13 +47,17 @@ abstract class DeckPacketMixin implements DeckPacket.Receiver {
             original.call(packet);
             return;
         }
-        var pair=wayfarer$pending;
-        wayfarer$pending=null;
         var state=(PlayerDuck)player;
-        boolean matches=awaitingPositionFromClient==null && pair.prepare(player,awaitingTeleport,state);
-        original.call(packet);
-        if(matches && awaitingPositionFromClient==null && pair.current(player,awaitingTeleport)
-                && state.vs_getQueuedPositionUpdate()==null && state.vs_handledMovePacket())
-            state.vs_setHandledMovePacket(false);
+        var pair=awaitingPositionFromClient==null?wayfarer$pending.prepare(player,awaitingTeleport,state):null;
+        wayfarer$pending=pair;
+        try{
+            original.call(packet);
+            if(pair!=null && pair==wayfarer$pending && awaitingPositionFromClient==null
+                    && pair.current(player,awaitingTeleport) && state.vs_getQueuedPositionUpdate()==null
+                    && state.vs_handledMovePacket())
+                state.vs_setHandledMovePacket(false);
+        }finally{
+            if(pair==wayfarer$pending)wayfarer$pending=null;
+        }
     }
 }

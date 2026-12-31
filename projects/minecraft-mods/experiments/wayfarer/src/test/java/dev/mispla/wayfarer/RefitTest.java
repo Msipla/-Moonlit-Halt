@@ -56,6 +56,10 @@ final class RefitTest {
             "late deck receipt uses the new rotated pose and feet, not the body centre");
         require(DeckPacket.project(feet,turn,lag.move(3,0,0))==null
             &&DeckPacket.project(new Vector3d(Double.NaN),turn,lag)==null,"late receipt outside contact range");
+        int lifetime=org.valkyrienskies.mod.common.util.EntityDraggingInformation.TICKS_TO_DRAG_ENTITIES;
+        require(DeckPacket.fresh(0,null)&&!DeckPacket.fresh(1,null)
+            && DeckPacket.fresh(3,delayed)&&DeckPacket.fresh(lifetime-1,delayed)
+            && !DeckPacket.fresh(lifetime,delayed)&&!DeckPacket.fresh(-1,delayed),"pending VS receipt lifetime");
         var clear=DeckMotion.carriedBox(new Vector3d(feet).add(1,0,0),world,lag);
         require(clear!=null&&!DeckMotion.touches(flat,keel,clear,.06),"walked off bridge");
         require(DeckMotion.carriedBox(new Vector3d(Double.NaN),world,lag)==null,"invalid local feet");
