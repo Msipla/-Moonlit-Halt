@@ -24,11 +24,36 @@ def bounds(data, field):
     return min(values) - values[0], max(values) - values[0], values[-1] - values[0]
 
 
+def stats(values):
+    values = sorted(values)
+    require(values and values[0]>0, "non-positive elapsed time")
+    mid, p95, p99 = (values[math.ceil(q * len(values))-1] for q in (.5, .95, .99))
+    return (f"n={len(values)} p50={mid:.3f} p95={p95:.3f} p99={p99:.3f}"
+            f" max={values[-1]:.3f}ms >250ms={sum(v>250 for v in values)}")
+
+
+def server_times(events):
+    # A recording can begin or end inside a tick. Only measure complete spans.
+    start = None
+    times = []
+    for r in events:
+        if r["event"]=="server_start":
+            require(start is None, "missing tick end")
+            start = int(r["elapsed_ns"])
+        elif r["event"]=="server_end":
+            if start is not None:
+                times.append((int(r["elapsed_ns"])-start)/1e6)
+            else:
+                require(not times, "missing tick start")
+            start = None
+    return stats(times)
+
+
 def gaps(data, field):
     times = [int(row[field]) for row in data]
     dt = [(b-a)/1e6 for a, b in zip(times, times[1:])]
     require(dt and min(dt) > 0, field)
-    return f"{len(times)} frames, max {max(dt):.3f} ms, >250 ms {sum(x>250 for x in dt)}"
+    return stats(dt)
 
 
 def report(folder):
@@ -81,11 +106,22 @@ def report(folder):
             require(jump<len(seq)-5 and all(r["ground"]=="true" and abs(float(r["local_y"])-y0)<.02 and
                     abs(float(r["local_z"])-z0)<.05 for r in seq[-5:]), "did not land at rest")
     print("  render",gaps(frames,"elapsed_ns"))
+    print("  server tick",server_times(s))
     if (folder/"frames.csv.gz").exists():
         print("  capture",gaps(rows(folder,"frames"),"ns"))
-    return max(errors + at_end)
+    worst = max(errors + at_end)
+    if folder.name.startswith("stand"):
+        worst = max(worst, *(abs(v) for v in bounds(ticks, "local_z")))
+    return worst
 
 
 if __name__ == "__main__":
-    for label in sys.argv[1:] or ("stand","standpair","walk","walkpair"):
-        report(ROOT / label)
+    import argparse
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--strict", action="store_true", help="fail above 0.1 block horizontal Z error")
+    cli.add_argument("runs", nargs="*")
+    opts = cli.parse_args()
+    worst = max(report(ROOT / label) for label in
+                (opts.runs or ["stand","standpair","walk","walkpair","walkpairair","standfix","walkfix"]))
+    if opts.strict and worst > .1:
+        sys.exit("Z residual exceeds 0.1 blocks")

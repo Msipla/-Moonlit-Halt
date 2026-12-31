@@ -1,0 +1,113 @@
+0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb  mods/api.jar
+6e27c79f62da603b2a865431a6504a46ad439e46336a8bdd86934286f7df1ae0  mods/lamplight.jar
+5c41c530b87b8b900321c41c866ca1a137f121b06d1e3676f2cbb2ec4d87e159  mods/probe.jar
+5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  mods/vs.jar
+
+language zh_cn Bread
+language zh_cn Bread
+Saved screenshot as approach.png
+Saved screenshot as bay.png
+READY (-19.5, 71.0, -16.5)
+OK new arrival
+Saved screenshot as new.png
+tap 321 class_2338{x=-23, y=73, z=-17} east false 0 air SUCCESS
+phase 1 (-19.5, 71.0, -16.5) t389 w108
+Saved screenshot as open.png
+phase 2 (-29.385774714072735, 71.0, -16.5) t437 w155
+phase 3 (-29.517059199196176, 71.0, -14.388500808732177) t457 w176
+Saved screenshot as supplies.png
+tap 487 class_2338{x=-28, y=71, z=-13} north false 0 air SUCCESS
+Saved screenshot as wheat.png
+phase 4 (-29.50633591360773, 71.0, -14.133429091204595) t522 w240
+tap 558 class_2338{x=-30, y=71, z=-13} up false 15 wheat SUCCESS
+tap 582 class_2338{x=-30, y=71, z=-13} up false 14 wheat SUCCESS
+tap 606 class_2338{x=-30, y=71, z=-13} up false 13 wheat SUCCESS
+tap 632 class_2338{x=-30, y=71, z=-13} north false 0 air SUCCESS
+Saved screenshot as press.png
+Saved screenshot as loaf.png
+tap 708 class_2338{x=-30, y=71, z=-13} up false 0 air SUCCESS
+phase 5 (-29.50633591360773, 71.0, -14.133429091204595) t728 w447
+phase 6 (-29.502333386250946, 71.0, -16.248597095403284) t758 w477
+phase 7 (-20.695857912833976, 71.0, -16.50087832314659) t809 w527
+phase 8 (-19.580767602257616, 71.0, -15.586005398132592) t825 w545
+Saved screenshot as to-ship.png
+OK trained, crossed and claimed
+owner of class_2338{x=-28669952, y=126, z=12290056} AIR (-3.0496519599037115, 71.00108848933702, -15.47890084318149)
+phase 9 (-2.6182486522354367, 71.0010884933512, -15.487738921849157) t925 w644
+Saved screenshot as aboard.png
+end trip 702 981
+phase 10 (-2.362635999917984, 71.00108849333716, -15.487738601863384) t981 w702
+Saved screenshot as panel.png
+press 357 202 航行控制台 true
+click 1025 上升
+phase 11 (-2.3626365400850773, 71.05829740582072, -15.487738141790032) t1030 w702
+Saved screenshot as rising.png
+Saved screenshot as aloft.png
+phase 12 (-2.362637884914875, 73.9958261812304, -15.487739065662026) t1124 w702
+Saved screenshot as prepare.png
+press 315 160 航行控制台 true
+click 1167 缓行
+phase 13 (-2.3626386672258377, 73.9958392841848, -16.045975109562278) t1177 w702
+input,1178,1,false,false,false
+input,1179,2,false,false,false
+input,1180,3,false,false,false
+input,1181,4,false,false,false
+input,1182,5,false,false,false
+input,1183,6,false,false,false
+input,1184,7,false,false,false
+input,1185,8,false,false,false
+input,1186,9,true,false,false
+input,1187,10,true,false,false
+input,1188,11,true,false,false
+input,1189,12,true,false,false
+input,1190,13,true,false,false
+input,1191,14,false,false,false
+input,1192,15,false,false,false
+input,1193,16,false,false,false
+input,1194,17,false,false,false
+input,1195,18,false,false,false
+input,1196,19,false,false,false
+input,1197,20,false,false,false
+input,1198,21,false,false,false
+input,1199,22,false,false,false
+input,1200,23,false,false,false
+input,1201,24,false,false,false
+input,1202,25,false,true,false
+input,1203,26,false,true,false
+input,1204,27,false,true,false
+input,1205,28,false,true,false
+input,1206,29,false,true,false
+input,1207,30,false,false,false
+input,1208,31,false,false,false
+input,1209,32,false,false,false
+input,1210,33,false,false,false
+input,1211,34,false,false,false
+input,1212,35,false,false,false
+input,1213,36,false,false,false
+input,1214,37,false,false,false
+input,1215,38,false,false,false
+input,1216,39,false,false,true
+input,1217,40,false,false,false
+Saved screenshot as move.png
+input,1218,41,false,false,false
+input,1219,42,false,false,false
+input,1220,43,false,false,false
+input,1221,44,false,false,false
+input,1222,45,false,false,false
+input,1223,46,false,false,false
+input,1224,47,false,false,false
+input,1225,48,false,false,false
+input,1226,49,false,false,false
+input,1227,50,false,false,false
+input,1228,51,false,false,false
+input,1229,52,false,false,false
+input,1230,53,false,false,false
+input,1231,54,false,false,false
+Saved screenshot as brake.png
+press 157 254 航行控制台 true
+click 1260 制动驻停
+phase 14 (-2.3626213632524014, 73.99580962375543, -34.4859639313072) t1288 w702
+Saved screenshot as safe.png
+Saved screenshot as lookback.png
+OK held above dock with bread and dinner 362 rise 2.994719165268492 travel 19.000384390355915
+observed 161 render samples
