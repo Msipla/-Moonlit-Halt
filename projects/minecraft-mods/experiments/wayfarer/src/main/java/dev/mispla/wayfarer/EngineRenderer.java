@@ -9,6 +9,7 @@ import static net.minecraft.world.level.block.Blocks.*;
 
 /** Drive-local work. A coupled engine has no block ticker or separate renderer. */
 final class EngineRenderer {
+    private final MachineView view=new MachineView();
     private float[] leaves=new float[0];
     private double last=Double.NaN;
     void draw(Drive d,PoseStack p,MultiBufferSource out,double now,float rotation,int lit,int overlay){
@@ -16,21 +17,23 @@ final class EngineRenderer {
         float dt=Double.isFinite(last)?Mth.clamp((float)(now-last),0,3):100;
         last=now;
         if(leaves.length!=d.motors.size())leaves=new float[d.motors.size()];
+        view.update(p);
+        float blend=1-(float)Math.exp(-dt*.20f);
         RigMesh mesh=null;
         for(int i=0;i<d.motors.size();i++){
             var off=d.motors.get(i);
             var pos=d.getBlockPos().offset(off);
             if(!world.hasChunkAt(pos)||!(world.getBlockState(pos).getBlock() instanceof Engine unit))continue;
+            boolean sun=unit.kind!=Power.STEAM&&d.sunlit(i);
+            if(unit.kind!=Power.STEAM)
+                leaves[i]=Mth.lerp(blend,leaves[i],sun?1:0);
+            if(!view.visible(off,1))continue;
             if(mesh==null)mesh=new RigMesh(out,overlay);
             p.pushPose();
             p.translate(off.getX()+.5,off.getY(),off.getZ()+.5);
             p.scale(.0625f,.0625f,.0625f);
             if(unit.kind==Power.STEAM)steam(p,mesh,lit,rotation);
-            else{
-                boolean sun=d.sunlit(i);
-                float open=leaves[i]=Mth.lerp(1-(float)Math.exp(-dt*.20f),leaves[i],sun?1:0);
-                solar(p,mesh,lit,open,sun);
-            }
+            else solar(p,mesh,lit,leaves[i],sun);
             p.popPose();
         }
     }

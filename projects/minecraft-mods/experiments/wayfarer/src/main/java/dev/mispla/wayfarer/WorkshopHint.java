@@ -36,11 +36,21 @@ final class WorkshopHint {
         if(held.is(Shuttle.RULE)&&bed.taught())title=text(bed.callsForParts()?"cancel":"request");
         else if(bed.paused()){title=text("restore");tint=GOLD;}
         else if(held.isEmpty()&&mc.player.isShiftKeyDown()&&bed.taught())title=text("wipe");
+        else if(aim==PatternPress.LID&&bed.sample(held))
+            title=text(held.getCount()==bed.minimum()?"unset":"set",held.getCount());
+        else if(bed.jammed()){tint=ALERT;title=text("jam");}
         else if(bed.output()>=0)title=text("take",bed.getItem(bed.output()).getHoverName().getString());
+        else if(bed.waiting()){
+            int n=bed.reading();
+            tint=n<0?ALERT:FOAM;
+            title=text(n==PatternPress.Bed.NO_BARREL?"barrel":n==PatternPress.Bed.NO_ROOM?"room":
+                    n==PatternPress.Bed.NO_RECIPE?"lost":"enough",bed.minimum());
+        }
         else if(!bed.taught())title=text(bed.isEmpty()?"fill":"start");
         else if(missing!=Items.AIR){
             tint=GOLD;
             title=text(bed.ordering()?"calling":"need",missing.getDescription().getString(),bed.missing(missing));
+            if(bed.minimum()>0)title=text("progress",bed.reading(),bed.minimum(),title);
         }else return;
         int x=PocketHint.card(g,mc,tint,title),y=g.guiHeight()/2+21;
         for(int i=0;i<9;i++){

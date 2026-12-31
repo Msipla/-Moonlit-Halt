@@ -3,12 +3,33 @@ package dev.mispla.wayfarer;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
+import org.joml.Matrix4f;
 import static dev.mispla.wayfarer.RigPlan.*;
 import static dev.mispla.wayfarer.Hull.Mode;
 
 final class RigTest {
     private static void check(boolean ok,String part){if(!ok)throw new AssertionError(part);}
+    private static void camera(){
+        var view=new MachineView();
+        var lens=new Matrix4f().perspective((float)Math.toRadians(70),1.6f,.05f,128);
+        var eyes=new Matrix4f();
+        var keel=new Matrix4f().translation(-.5f,-.5f,-.5f);
+        var front=new BlockPos(0,0,-16);
+        view.update(lens,eyes,keel);
+        check(view.visible(front,1)&&!view.visible(front.south(32),1),"engine fore and aft");
+        check(view.visible(BlockPos.ZERO,1),"eye inside engine bound");
+        check(!view.visible(front.north(140),1),"far clip");
+        var root=new BlockPos(0,0,7);
+        check(!view.visible(root,1)&&view.visible(new Mount(root,Kind.FAN,Direction.NORTH,true)),
+              "extended crown reaches past the camera");
+        view.update(lens,eyes.rotationY((float)Math.PI),keel);
+        check(!view.visible(front,1)&&view.visible(front.south(32),1),"look astern");
+        view.update(lens,eyes.identity(),keel.translation(0,0,32));
+        check(!view.visible(front,1),"separate hull transform");
+    }
+
     static void check(){
+        camera();
         var tag=new CompoundTag();
         check(read(tag).equals(AUTO),"unmodified hull");
         for(int i=FIRST;i<=LAST;i++){

@@ -26,6 +26,7 @@ final class RigRenderer {
         arm=new Outrigger(p,out,light,overlay,detail);
     }
     static final class Travel {
+        private final MachineView view=new MachineView();
         private final Shaft fan=new Shaft();
         float angle(){return fan.angle();}
         Stride.Pad[] pads(int index){return index>=0&&index<pads.length?pads[index]:null;}
@@ -48,6 +49,7 @@ final class RigRenderer {
                 turn+=ship.getAngularVelocity().y()*dt;
             }
             float rotation=fan.advance(now,r.clutch()*(2.35+Math.abs(load)*.38));
+            view.update(pose);
             var renderer=new RigRenderer(pose,out,lit,overlay,near);
             renderer.walking=Math.min(1,(float)(Math.abs(speed)*2+Math.abs(ship.getAngularVelocity().y())*3));
             for(int i=0;i<fitted.mounts().size();i++){
@@ -73,6 +75,8 @@ final class RigRenderer {
                     if(wheel)drop*=1-Shift.cam(r.arm().shoulder(),-35,0);
                     else drop=Math.min(.34f,drop); // respect both .8-block links
                 }
+                // Suspension and stride history must advance even behind the camera.
+                if(!view.visible(m))continue;
                 // Axles on the outside of a turn cover more ground. Keep the
                 // extra phase through folding, even with the road wheels idle.
                 float bias=wheel?(float)(Math.toDegrees(-turn*x/.73)%360):0;
