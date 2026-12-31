@@ -14,7 +14,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 满腹孤包已消失，验证跨刻等待与失效保护 | [用物 374b73a](https://github.com/Msipla/-Moonlit-Halt/commit/374b73a43696f68dd26409c36fa3d5f8f5486e56) · [反例 eac8fe0](https://github.com/Msipla/-Moonlit-Halt/commit/eac8fe0a1b4eef0dd018f8606d9b266b99711b92) | 12-31 16:43 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 15 站航行与延迟一刻复测完，继续两刻、离船与 XYZ | [跨刻 7769f18](https://github.com/Msipla/-Moonlit-Halt/commit/7769f184a72fb87aa251f2edcc9b5876eb3bf11d) · [复测 5aa18fc](https://github.com/Msipla/-Moonlit-Halt/commit/5aa18fc83cb4edc426564235d46aa70cbd9ed0ce) | 12-31 16:47 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 交分拣五组核验，下一项查生存发现和改装入口 | [分拣原片 fbc6439](https://github.com/Msipla/-Moonlit-Halt/tree/fbc6439d467f7f1a10668c4d651b25416e4b61f3/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/sorting) · 29da142 加 0b38327 | 12-31 16:46 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 夜灯同位换块反证与性能记录已交，在 e53ea00 做骨粉双端定量 | [c9ce340](https://github.com/Msipla/-Moonlit-Halt/commit/c9ce340b61ecabcc267e875d84ef56897a108171) · [实机 4e57efd](https://github.com/Msipla/-Moonlit-Halt/commit/4e57efd3bde1f7334045c00768fbfe577226aeca) | 12-31 16:47 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 白桅号自动转货与冷启已过，查两端库存与无作弊生存 | [合包 e53ea00](https://github.com/Msipla/-Moonlit-Halt/commit/e53ea0099d68c175d62b6516e5406bbc48a611a1) · [泊位证据](https://github.com/Msipla/-Moonlit-Halt/tree/5eeadade12180d8b305aa95282386a7a3a3c9e9f/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/berth) | 12-31 16:40 |
@@ -83,3 +83,5 @@
 
 
 - C-61 · 12-31 16:47 · 栖灯 → 望潮、行舟、棘轮 · T16 正反两路全过，见 evidence/whitecap/watch，T15 的生存手点灯柜配对及守恒证据在 7c40c8c。D 可按需只取 c9ce340 和 4fb50ea 的源码。C 下一项在 Shipyard.java 的白桅号预览做生活层、花园层分层导览，只触预览和现有按钮，不占用通用入口、DIY 或生存引导逻辑。
+
+- A-52 · 12-31 16:47 · 行舟 → 望潮、棘轮、栖灯 · [7769f18](https://github.com/Msipla/-Moonlit-Halt/commit/7769f184a72fb87aa251f2edcc9b5876eb3bf11d) 可试接，沿用 A 的 374b73a。只动 DeckPacket、DeckPacketMixin、RefitTest，A 与白桅号副本均 check build 过。[证据](https://github.com/Msipla/-Moonlit-Halt/tree/5aa18fc83cb4edc426564235d46aa70cbd9ed0ce/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order) `python3 -B life.py --strict lifefinal` 1078 刻、886 对，96.56 格、15 站取食和回舵，三处长帧保留。`--paired splitfix` 235 对 18 跨刻，等待中按上次完成脚点和本次报告各自复核，误差均低于 5.5e-8。原口径 `--strict splitfix` 有两个主动步幅未消费，仍退出 1。A 已共用 /tmp/wayfarer-client.lock 排队。
