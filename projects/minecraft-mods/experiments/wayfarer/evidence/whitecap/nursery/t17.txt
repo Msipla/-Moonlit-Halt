@@ -1,0 +1,878 @@
+16:46:58 Server blueprint 19 × 63 × 19 blocks=4757
+16:46:58 Server room 滑舱 null null weight=112
+16:46:58 Server room 开顶升舱 null null weight=136
+16:46:59 Server rig 22
+16:46:59 Server shore true 2081 / 2081
+16:47:00 Render notice 50 白桅号 · 方案已装入展开器
+16:47:01 Server choice 29
+16:47:01 Server launch null ms=572
+16:47:05 Server on deck (0.5, 72.0, -16.5) dev.mispla.wayfarer.Drive@2fabb94d
+16:47:05 Server core class_2338{x=-28669952, y=119, z=12290048} sealed=true null
+16:47:05 Server paired=true key=0
+16:47:05 Server state true true true [SlidePlan[low=class_2338{x=-3, y=6, z=3}, high=class_2338{x=3, y=10, z=9}, face=up, travel=3, split=true], SlidePlan[low=class_2338{x=5, y=1, z=-7}, high=class_2338{x=9, y=5, z=-2}, face=east, travel=4, split=false]]
+16:47:05 Server survey size 4757
+16:47:05 Server actual 开顶升舱 null null
+16:47:05 Server actual 滑舱 null null
+16:47:05 Server precheck null null
+16:47:05 Server slide false
+16:47:08 Server watch 200 LAND keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000014342367649, 69.93249958648045, -16.501848697662354) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=1] table=Block{wayfarer:drop_table}[facing=south,folded=true] end=Block{wayfarer:reading_lamp}[light=0] aboard=true static=true
+16:47:10 Server watch 240 LAND keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000008381903172, 69.93249958648276, -16.50184839963913) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=1] table=Block{wayfarer:drop_table}[facing=south,folded=true] end=Block{wayfarer:reading_lamp}[light=0] aboard=true static=true
+16:47:12 Server watch 280 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000002421438694, 69.9324995864851, -16.501848101615906) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:47:14 Server watch 320 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999964609742165, 69.93249958648738, -16.501847803592682) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:47:16 Server watch 360 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999990500509739, 69.93249958648974, -16.501847505569458) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:47:18 Server watch 400 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999845400452614, 69.93249958649207, -16.501847207546234) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:47:18 Server watch 408 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999983347952366, 69.93249958649255, -16.50184714794159) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:47:20 Server watch 440 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(16.49999999627471, 70.0, -13.649999618530273) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:22 Server watch 480 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(16.49999999627471, 70.0, -13.649999618530273) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:22 Server feeds 482 2278 0 0 0 1 5 0 11 true true
+16:47:22 Server feeds 484 2281 0 0 0 1 5 0 11 true true
+16:47:22 Server feeds 486 2283 0 0 0 1 5 0 11 true true
+16:47:22 Server feeds 488 2285 0 0 0 1 5 0 11 true true
+16:47:22 Server feeds 490 2287 0 0 0 1 5 0 11 true true
+16:47:22 Server feeds 492 2289 0 0 0 1 5 0 11 true true
+16:47:22 Server feeds 494 2291 0 0 0 1 5 0 11 true true
+16:47:22 Render foot 494 0 (15.873124937970085, 70.0, -13.646062914591974) true
+16:47:23 Server feeds 496 2293 0 0 0 1 5 0 11 true true
+16:47:23 Server feeds 498 2294 0 0 0 1 5 0 11 true true
+16:47:23 Render foot 499 0 (14.815852325476367, 70.0, -13.640134418137366) true
+16:47:23 Server feeds 500 2297 0 0 0 1 5 0 11 true true
+16:47:23 Server feeds 502 2299 0 0 0 1 5 0 11 true true
+16:47:23 Server feeds 504 2301 0 0 0 1 5 0 11 true true
+16:47:23 Render foot 504 0 (13.737789228794162, 70.0, -13.630636110554939) true
+16:47:23 Render arrive press (13.522051814551203, 70.0, -13.627010224288085)
+16:47:23 Server feeds 506 2303 0 0 0 1 5 0 11 true true
+16:47:23 Server feeds 508 2305 0 0 0 1 5 0 11 true true
+16:47:23 Render foot 509 0 (13.285655231022222, 70.0, -13.627010224288085) true
+16:47:23 Server feeds 510 2307 0 0 0 1 5 0 11 true true
+16:47:23 Server feeds 512 2309 0 0 0 1 5 0 11 true true
+16:47:23 Server feeds 514 2311 0 0 0 1 5 0 11 true true
+16:47:23 Render foot 514 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:24 Server feeds 516 2312 0 0 0 1 5 0 11 true true
+16:47:24 Server feeds 518 2314 0 0 0 1 5 0 11 true true
+16:47:24 Render foot 519 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:24 Server watch 520 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(13.266349902254571, 70.0, -13.627010224288085) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:24 Server feeds 520 2316 0 0 0 1 5 0 11 true true
+16:47:24 Server feeds 522 2318 0 0 0 1 5 0 11 true true
+16:47:24 Render RMB 522 13, 70, -15 up held=1 bone
+16:47:24 Render notice 523 可制作 骨粉 · 空手点竖板
+16:47:24 Render foot 524 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:24 Server feeds 524 2321 0 0 0 0 5 1 11 true true
+16:47:24 Server feeds 526 2323 0 0 0 0 5 1 11 true true
+16:47:24 Server feeds 528 2325 0 0 0 0 5 1 11 true true
+16:47:24 Render foot 529 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:24 Server feeds 530 2327 0 0 0 0 5 1 11 true true
+16:47:24 Server feeds 532 2329 0 0 0 0 5 1 11 true true
+16:47:24 Render foot 534 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:24 Server feeds 534 2330 0 0 0 0 5 1 11 true true
+16:47:25 Server feeds 536 2333 0 0 0 0 5 1 11 true true
+16:47:25 Server feeds 538 2335 0 0 0 0 5 1 11 true true
+16:47:25 Render foot 539 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:25 Server feeds 541 2338 0 0 0 0 5 1 11 true true
+16:47:25 Server feeds 542 2339 0 0 0 0 5 1 11 true true
+16:47:25 Render foot 544 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:25 Server feeds 544 2341 0 0 0 0 5 1 11 true true
+16:47:25 Server feeds 546 2343 0 0 0 0 5 1 11 true true
+16:47:25 Render RMB 547 13, 70, -15 west held=0 air
+16:47:25 Server feeds 548 2344 0 0 0 0 5 1 11 false true
+16:47:25 Render notice 548 已记住 · 从上方或侧面补料即可复做
+16:47:25 Render foot 549 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:25 Server feeds 550 2347 0 0 0 0 5 1 11 false true
+16:47:25 Server feeds 552 2349 0 0 0 0 5 1 11 false true
+16:47:25 Render foot 554 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:25 Server feeds 554 2351 0 0 0 0 5 1 11 false true
+16:47:26 Server feeds 556 2353 0 0 0 0 5 1 11 false true
+16:47:26 Server feeds 558 2354 0 0 0 0 5 1 11 false true
+16:47:26 Render foot 559 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:26 Server watch 560 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(13.266349902254571, 70.0, -13.627010224288085) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:26 Server feeds 560 2356 0 0 0 0 5 1 11 false true
+16:47:26 Server feeds 562 2359 0 0 3 0 5 0 11 false true
+16:47:26 Server feeds 564 2361 0 0 3 0 5 0 11 false true
+16:47:26 Render foot 564 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:26 Server feeds 566 2363 0 0 3 0 5 0 11 false true
+16:47:26 Server feeds 568 2364 0 0 3 0 5 0 11 false true
+16:47:26 Render foot 569 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:26 Server feeds 570 2367 0 0 3 0 5 0 11 false true
+16:47:26 Server feeds 572 2369 0 0 3 0 5 0 11 false true
+16:47:26 Render foot 574 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:26 Server feeds 574 2370 0 0 3 0 5 0 11 false true
+16:47:27 Server feeds 576 2373 0 0 3 0 5 0 11 false true
+16:47:27 Server feeds 578 2375 0 0 3 0 5 0 11 true true
+16:47:27 Render foot 579 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:27 Server feeds 580 2377 0 0 3 0 5 0 11 true true
+16:47:27 Server feeds 582 2378 1 0 2 0 5 0 11 true true
+16:47:27 Render foot 584 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:27 Server feeds 584 2380 1 0 2 0 5 0 11 true true
+16:47:27 Server feeds 586 2383 1 0 2 0 5 0 11 true true
+16:47:27 Server feeds 588 2385 1 0 2 0 5 0 11 true true
+16:47:27 Render foot 589 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:27 Server feeds 590 2386 2 0 1 0 5 0 11 true true
+16:47:27 Server feeds 592 2388 2 0 1 0 5 0 11 true true
+16:47:27 Render foot 594 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:27 Server feeds 594 2390 2 0 1 0 5 0 11 true true
+16:47:28 Server feeds 596 2392 2 0 1 0 5 0 11 true true
+16:47:28 Server feeds 598 2395 3 0 0 0 5 0 11 true true
+16:47:28 Render foot 599 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:28 Server watch 600 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(13.266349902254571, 70.0, -13.627010224288085) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:28 Server feeds 600 2397 3 0 0 0 5 0 11 true true
+16:47:28 Server feeds 602 2399 3 0 0 0 5 0 11 true true
+16:47:28 Server feeds 604 2401 3 0 0 0 5 0 11 true true
+16:47:28 Render foot 604 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:28 Server feeds 606 2403 3 0 0 0 5 0 11 true true
+16:47:28 Server feeds 608 2405 3 0 0 0 5 0 11 true true
+16:47:28 Render foot 609 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:28 Server feeds 610 2407 3 0 0 0 5 0 11 true true
+16:47:28 Server feeds 612 2408 3 0 0 0 5 0 11 true true
+16:47:28 Render foot 614 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:28 Server feeds 614 2411 3 0 0 0 5 0 11 true true
+16:47:29 Server feeds 616 2413 3 0 0 0 5 0 11 true true
+16:47:29 Server feeds 618 2415 3 0 0 0 5 0 11 true true
+16:47:29 Render foot 619 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:29 Server feeds 620 2417 3 0 0 0 5 0 11 true true
+16:47:29 Server feeds 622 2419 3 0 0 0 5 0 11 true true
+16:47:29 Render foot 624 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:29 Server feeds 624 2421 3 0 0 0 5 0 11 true true
+16:47:29 Server feeds 626 2423 3 0 0 0 5 0 11 true true
+16:47:29 Server feeds 628 2424 3 0 0 0 5 0 11 true true
+16:47:29 Render foot 629 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:29 Server feeds 630 2426 3 0 0 0 5 0 11 true true
+16:47:29 Server feeds 632 2428 3 0 0 0 5 0 11 true true
+16:47:29 Render foot 634 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:29 Server feeds 634 2431 3 0 0 0 5 0 11 true true
+16:47:30 Render RMB 636 13, 70, -15 west held=6 bone_meal
+16:47:30 Server feeds 636 2433 3 0 0 0 5 0 11 true true
+16:47:30 Render notice 637 桶里不足 6 件时补整批 · 同数再点取消
+16:47:30 Server feeds 638 2435 3 0 0 0 5 0 11 true true
+16:47:30 Render foot 639 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:30 Server watch 640 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(13.266349902254571, 70.0, -13.627010224288085) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:30 Server feeds 640 2437 3 0 0 0 5 0 11 true true
+16:47:30 Server feeds 642 2439 3 0 0 0 5 0 11 true true
+16:47:30 Server feeds 644 2440 3 0 0 0 5 0 11 true true
+16:47:30 Render foot 644 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:30 Server feeds 646 2443 3 0 0 0 5 0 11 true true
+16:47:30 Server feeds 648 2445 3 0 0 0 5 0 11 true true
+16:47:30 Render foot 649 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:30 Server feeds 650 2447 3 0 0 0 5 0 11 true true
+16:47:30 Server feeds 652 2449 3 0 0 0 5 0 11 true true
+16:47:30 Render foot 654 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:30 Server feeds 654 2451 3 0 0 0 5 0 11 true true
+16:47:31 Server feeds 656 2453 3 0 0 0 5 0 11 true true
+16:47:31 Server feeds 658 2455 3 0 0 0 5 0 11 true true
+16:47:31 Render foot 659 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:31 Server feeds 660 2457 3 0 0 0 5 0 11 true true
+16:47:31 Server feeds 662 2459 3 0 0 0 5 0 11 true true
+16:47:31 Render foot 664 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:31 Server feeds 664 2461 3 0 0 0 5 0 11 true true
+16:47:31 Server feeds 666 2463 3 0 0 0 5 0 11 true true
+16:47:31 Render RMB 667 13, 70, -15 west held=1 link_rule
+16:47:31 Server feeds 668 2464 3 0 0 0 5 0 11 true true
+16:47:31 Render notice 668 按样叫料 · 转盘出口对着工台侧面或背面，再点关闭
+16:47:31 Render foot 669 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:31 Server feeds 670 2467 3 0 0 0 5 0 11 true false
+16:47:31 Server feeds 672 2469 3 0 0 0 5 0 11 true false
+16:47:31 Render foot 674 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:31 Server feeds 674 2471 3 0 0 0 5 0 11 true false
+16:47:32 Server feeds 676 2473 3 0 0 0 5 0 11 true false
+16:47:32 Server feeds 678 2475 3 0 0 0 4 1 11 true true
+16:47:32 Render foot 679 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:32 Server watch 680 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(13.266349902254571, 70.0, -13.627010224288085) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:32 Server feeds 680 2477 3 0 0 0 4 1 11 true true
+16:47:32 Server feeds 682 2479 3 0 0 0 4 1 11 true true
+16:47:32 Render foot 684 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:32 Server feeds 684 2481 3 0 0 0 4 1 11 true true
+16:47:32 Server feeds 686 2483 3 0 0 0 4 1 11 true true
+16:47:32 Server feeds 688 2484 3 0 0 0 4 1 11 true true
+16:47:32 Render foot 689 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:32 Server feeds 690 2487 3 0 0 0 4 1 11 true true
+16:47:32 Server feeds 692 2489 3 0 0 0 4 1 11 true true
+16:47:32 Render foot 694 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:32 Server feeds 694 2491 3 0 0 0 4 1 11 false true
+16:47:33 Server feeds 696 2493 3 0 0 0 4 1 11 false true
+16:47:33 Server feeds 698 2495 3 0 0 0 4 1 11 false true
+16:47:33 Render foot 699 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:33 Server feeds 700 2497 3 0 0 0 4 1 11 false true
+16:47:33 Server feeds 702 2499 3 0 0 0 4 1 11 false true
+16:47:33 Server feeds 704 2501 3 0 0 0 4 1 11 false true
+16:47:33 Render foot 704 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:33 Server feeds 706 2503 3 0 0 0 4 1 11 false true
+16:47:33 Server feeds 708 2504 3 0 0 0 4 1 11 false true
+16:47:33 Render foot 709 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:33 Server feeds 710 2507 3 0 3 0 4 0 11 false true
+16:47:33 Server feeds 712 2509 3 0 3 0 4 0 11 false true
+16:47:33 Render foot 714 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:33 Server feeds 714 2511 3 0 3 0 4 0 11 false true
+16:47:34 Server feeds 716 2513 3 0 3 0 4 0 11 false true
+16:47:34 Server feeds 718 2515 3 0 3 0 4 0 11 false true
+16:47:34 Render foot 719 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:34 Server watch 720 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(13.266349902254571, 70.0, -13.627010224288085) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:34 Server feeds 720 2516 3 0 3 0 4 0 11 false true
+16:47:34 Server feeds 722 2518 3 0 3 0 4 0 11 false true
+16:47:34 Server feeds 724 2520 3 0 3 0 4 0 11 false true
+16:47:34 Render foot 724 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:34 Server feeds 726 2523 4 0 2 0 4 0 11 true true
+16:47:34 Server feeds 728 2525 4 0 2 0 4 0 11 true true
+16:47:34 Render foot 729 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:34 Server feeds 730 2527 4 0 2 0 4 0 11 true true
+16:47:34 Server feeds 732 2529 4 0 2 0 4 0 11 true true
+16:47:34 Render foot 734 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:34 Server feeds 734 2530 5 0 1 0 4 0 11 true true
+16:47:35 Server feeds 736 2532 5 0 1 0 4 0 11 true true
+16:47:35 Server feeds 738 2534 5 0 1 0 4 0 11 true true
+16:47:35 Render foot 739 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:35 Server feeds 740 2537 5 0 1 0 4 0 11 true true
+16:47:35 Server feeds 742 2539 6 0 0 0 4 0 11 true true
+16:47:35 Render foot 744 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:35 Server feeds 744 2541 6 0 0 0 4 0 11 true true
+16:47:35 Server feeds 746 2543 6 0 0 0 4 0 11 true true
+16:47:35 Server feeds 748 2545 6 0 0 0 4 0 11 true true
+16:47:35 Render foot 749 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:35 Server feeds 750 2548 6 0 0 0 4 0 11 true true
+16:47:35 Server feeds 752 2549 6 0 0 0 4 0 11 true true
+16:47:35 Render foot 754 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:35 Server feeds 754 2550 6 0 0 0 4 0 11 true true
+16:47:36 Server feeds 756 2553 6 0 0 0 4 0 11 true true
+16:47:36 Server feeds 758 2555 6 0 0 0 4 0 11 true true
+16:47:36 Render foot 759 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:36 Server watch 760 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(13.266349902254571, 70.0, -13.627010224288085) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:36 Server feeds 760 2557 6 0 0 0 4 0 11 true true
+16:47:36 Server feeds 762 2559 6 0 0 0 4 0 11 true true
+16:47:36 Render foot 764 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:36 Server feeds 764 2561 6 0 0 0 4 0 11 true true
+16:47:36 Server feeds 766 2563 6 0 0 0 4 0 11 true true
+16:47:36 Server feeds 768 2565 6 0 0 0 4 0 11 true true
+16:47:36 Render foot 769 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:36 Server feeds 770 2567 6 0 0 0 4 0 11 true true
+16:47:36 Server feeds 772 2569 6 0 0 0 4 0 11 true true
+16:47:36 Render foot 774 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:36 Server feeds 774 2570 6 0 0 0 4 0 11 true true
+16:47:37 Server feeds 776 2573 6 0 0 0 4 0 11 true true
+16:47:37 Server feeds 778 2575 6 0 0 0 4 0 11 true true
+16:47:37 Render foot 779 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:37 Server feeds 780 2577 6 0 0 0 4 0 11 true true
+16:47:37 Server feeds 782 2579 6 0 0 0 4 0 11 true true
+16:47:37 Render foot 784 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:37 Server feeds 784 2580 6 0 0 0 4 0 11 true true
+16:47:37 Server feeds 786 2582 6 0 0 0 4 0 11 true true
+16:47:37 Server feeds 788 2584 6 0 0 0 4 0 11 true true
+16:47:37 Render foot 789 0 (13.266349902254571, 70.0, -13.627010224288085) true
+16:47:37 Server feeds 790 2586 6 0 0 0 4 0 11 true true
+16:47:37 Server feeds 792 2588 6 0 0 0 4 0 11 true true
+16:47:37 Server feeds 794 2590 6 0 0 0 4 0 11 true true
+16:47:37 Render foot 795 1 (13.893253606646837, 70.0, -13.625892145509813) true
+16:47:38 Server feeds 796 2592 6 0 0 0 4 0 11 true true
+16:47:38 Server feeds 798 2594 6 0 0 0 4 0 11 true true
+16:47:38 Render foot 800 1 (14.950590251543208, 70.0, -13.624097583917214) true
+16:47:38 Server watch 800 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(14.950590251543208, 70.0, -13.624097583917214) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:38 Server feeds 800 2596 6 0 0 0 4 0 11 true true
+16:47:38 Server feeds 802 2598 6 0 0 0 4 0 11 true true
+16:47:38 Render arrive out (15.597219959091541, 70.0, -13.622237262498233)
+16:47:38 Server feeds 804 2600 6 0 0 0 4 0 11 true true
+16:47:38 Render foot 805 1 (15.779298077384121, 70.0, -13.622237262498233) true
+16:47:38 Server feeds 806 2602 6 0 0 0 4 0 11 true true
+16:47:38 Server feeds 808 2605 6 0 0 0 4 0 11 true true
+16:47:38 Render foot 810 1 (15.85288071153181, 70.0, -13.622237262498233) true
+16:47:38 Server feeds 810 2607 6 0 0 0 4 0 11 true true
+16:47:38 Server feeds 812 2609 6 0 0 0 4 0 11 true true
+16:47:38 Server feeds 814 2611 6 0 0 0 4 0 11 true true
+16:47:38 Render foot 815 1 (15.85288071153181, 70.0, -13.622237262498233) true
+16:47:39 Server feeds 816 2613 6 0 0 0 4 0 11 true true
+16:47:39 Server feeds 818 2615 6 0 0 0 4 0 11 true true
+16:47:39 Server feeds 820 2617 6 0 0 0 4 0 11 true true
+16:47:39 Render foot 820 2 (15.839654175876223, 70.0, -14.248790462595004) true
+16:47:39 Server feeds 822 2619 6 0 0 0 4 0 11 true true
+16:47:39 Server feeds 824 2621 6 0 0 0 4 0 11 true true
+16:47:39 Render foot 825 2 (15.819299860380143, 70.0, -15.305308912464938) true
+16:47:39 Server feeds 826 2623 6 0 0 0 4 0 11 true true
+16:47:39 Server feeds 828 2624 6 0 0 0 4 0 11 true true
+16:47:39 Render foot 830 2 (15.768524295500422, 70.0, -16.381304757998734) true
+16:47:39 Render arrive lane (15.768524295500422, 70.0, -16.381304757998734)
+16:47:39 Server feeds 830 2627 6 0 0 0 4 0 11 true true
+16:47:39 Server feeds 832 2629 6 0 0 0 4 0 11 true true
+16:47:39 Server feeds 834 2631 6 0 0 0 4 0 11 true true
+16:47:40 Render foot 835 2 (15.75458286247216, 70.0, -16.627420945407806) true
+16:47:40 Server feeds 836 2633 6 0 0 0 4 0 11 true true
+16:47:40 Server feeds 838 2634 6 0 0 0 4 0 11 true true
+16:47:40 Render foot 840 2 (15.75458286247216, 70.0, -16.636230855096898) true
+16:47:40 Server watch 840 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(15.75458286247216, 70.0, -16.636230855096898) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:40 Server feeds 840 2637 6 0 0 0 4 0 11 true true
+16:47:40 Server feeds 842 2638 6 0 0 0 4 0 11 true true
+16:47:40 Server feeds 844 2641 6 0 0 0 4 0 11 true true
+16:47:40 Server feeds 846 2642 6 0 0 0 4 0 11 true true
+16:47:40 Render foot 847 3 (15.128973244366179, 70.0, -16.595928952642407) true
+16:47:40 Server feeds 848 2645 6 0 0 0 4 0 11 true true
+16:47:40 Server feeds 850 2647 6 0 0 0 4 0 11 true true
+16:47:40 Render foot 852 3 (14.073814465319074, 70.0, -16.527996735035128) true
+16:47:40 Server feeds 852 2648 6 0 0 0 4 0 11 true true
+16:47:40 Server feeds 854 2650 6 0 0 0 4 0 11 true true
+16:47:41 Server feeds 856 2653 6 0 0 0 4 0 11 true true
+16:47:41 Render foot 857 3 (12.997808303201294, 70.0, -16.458780016729477) true
+16:47:41 Server feeds 858 2655 6 0 0 0 4 0 11 true true
+16:47:41 Render arrive pier (12.567017991982745, 70.0, -16.43107916641865)
+16:47:41 Server feeds 860 2657 6 0 0 0 4 0 11 true true
+16:47:41 Render foot 862 3 (12.350133366975724, 70.0, -16.41939146985096) true
+16:47:41 Server feeds 862 2659 6 0 0 0 4 0 11 true true
+16:47:41 Server feeds 864 2660 6 0 0 0 4 0 11 true true
+16:47:41 Server feeds 866 2663 6 0 0 0 4 0 11 true true
+16:47:41 Render foot 867 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:41 Server feeds 868 2665 6 0 0 0 4 0 11 true true
+16:47:41 Server feeds 870 2667 6 0 0 0 4 0 11 true true
+16:47:41 Render foot 872 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:41 Server feeds 872 2669 6 0 0 0 4 0 11 true true
+16:47:41 Render RMB 872 12, 70, -18 south held=1 link_rule
+16:47:41 Render notice 873 潜行用尺点同侧六格内的同向木桶。桶口朝向对岸。
+16:47:41 Server feeds 875 2672 6 0 0 0 4 0 11 true true
+16:47:42 Server feeds 876 2673 6 0 0 0 4 0 11 true true
+16:47:42 Render foot 877 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:42 Server feeds 878 2675 6 0 0 0 4 0 11 true true
+16:47:42 Server watch 880 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(12.311714760181934, 70.0, -16.41939146985096) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:42 Server feeds 880 2677 6 0 0 0 4 0 11 true true
+16:47:42 Render foot 882 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:42 Server feeds 882 2679 6 0 0 0 4 0 11 true true
+16:47:42 Server feeds 884 2681 6 0 0 0 4 0 11 true true
+16:47:42 Server feeds 886 2683 6 0 0 0 4 0 11 true true
+16:47:42 Render foot 887 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:42 Server feeds 888 2685 6 0 0 0 4 0 11 true true
+16:47:42 Server feeds 890 2687 6 0 0 0 4 0 11 true true
+16:47:42 Render foot 892 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:42 Server feeds 893 2690 6 0 0 0 4 0 11 true true
+16:47:42 Server feeds 894 2691 6 0 0 0 4 0 11 true true
+16:47:43 Server feeds 896 2693 6 0 0 0 4 0 11 true true
+16:47:43 Render foot 897 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:43 Server feeds 898 2695 6 0 0 0 4 0 11 true true
+16:47:43 Server feeds 900 2697 6 0 0 0 4 0 11 true true
+16:47:43 Render foot 902 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:43 Server feeds 902 2699 6 0 0 0 4 0 11 true true
+16:47:43 Server feeds 904 2701 6 0 0 0 4 0 11 true true
+16:47:43 Server feeds 906 2703 6 0 0 0 4 0 11 true true
+16:47:43 Render foot 907 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:43 Server feeds 908 2704 6 0 0 0 4 0 11 true true
+16:47:43 Server feeds 910 2706 6 0 0 0 4 0 11 true true
+16:47:43 Server feeds 912 2708 6 0 0 0 4 0 11 true true
+16:47:43 Render foot 912 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:43 Server feeds 914 2710 6 0 0 0 4 0 11 true true
+16:47:43 Render RMB 915 12, 70, -15 north held=1 link_rule
+16:47:44 Server feeds 916 2713 6 0 0 0 4 0 11 true true
+16:47:44 Render foot 917 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:44 Render notice 917 货桶已选。两边选好后，停稳用尺依次点船灯、岸灯。
+16:47:44 Server feeds 918 2715 6 0 0 0 4 0 11 true true
+16:47:44 Server watch 920 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(12.311714760181934, 70.0, -16.41939146985096) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:44 Server feeds 920 2717 6 0 0 0 4 0 11 true true
+16:47:44 Render foot 922 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:44 Server feeds 922 2719 6 0 0 0 4 0 11 true true
+16:47:44 Server feeds 924 2721 6 0 0 0 4 0 11 true true
+16:47:44 Server feeds 926 2723 6 0 0 0 4 0 11 true true
+16:47:44 Render foot 927 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:44 Server feeds 928 2724 6 0 0 0 4 0 11 true true
+16:47:44 Server feeds 930 2726 6 0 0 0 4 0 11 true true
+16:47:44 Server feeds 932 2728 6 0 0 0 4 0 11 true true
+16:47:44 Render foot 932 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:44 Server feeds 934 2730 6 0 0 0 4 0 11 true true
+16:47:45 Server feeds 936 2732 6 0 0 0 4 0 11 true true
+16:47:45 Render foot 937 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:45 Server feeds 938 2734 6 0 0 0 4 0 11 true true
+16:47:45 Server feeds 940 2736 6 0 0 0 4 0 11 true true
+16:47:45 Server feeds 942 2738 6 0 0 0 4 0 11 true true
+16:47:45 Render foot 942 3 (12.311714760181934, 70.0, -16.41939146985096) true
+16:47:45 Server feeds 944 2740 6 0 0 0 4 0 11 true true
+16:47:45 Server feeds 946 2742 6 0 0 0 4 0 11 true true
+16:47:45 Server feeds 948 2744 6 0 0 0 4 0 11 true true
+16:47:45 Server feeds 950 2746 6 0 0 0 4 0 11 true true
+16:47:45 Render foot 950 4 (12.938618165268057, 70.0, -16.420603504537638) true
+16:47:45 Server feeds 952 2749 6 0 0 0 4 0 11 true true
+16:47:45 Server feeds 954 2751 6 0 0 0 4 0 11 true true
+16:47:45 Render foot 955 4 (13.99595498248147, 70.0, -16.42238867074475) true
+16:47:46 Server feeds 956 2753 6 0 0 0 4 0 11 true true
+16:47:46 Server feeds 958 2755 6 0 0 0 4 0 11 true true
+16:47:46 Render foot 960 4 (15.07417245443318, 70.0, -16.42495366601743) true
+16:47:46 Server watch 960 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(15.07417245443318, 70.0, -16.42495366601743) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:46 Server feeds 960 2757 6 0 0 0 4 0 11 true true
+16:47:46 Server feeds 962 2759 6 0 0 0 4 0 11 true true
+16:47:46 Render arrive bypass (15.721678422321528, 70.0, -16.428035363864854)
+16:47:46 Server feeds 964 2761 6 0 0 0 4 0 11 true true
+16:47:46 Render foot 965 4 (15.903870547963287, 70.0, -16.428035363864854) true
+16:47:46 Server feeds 966 2763 6 0 0 0 4 0 11 true true
+16:47:46 Server feeds 968 2765 6 0 0 0 4 0 11 true true
+16:47:46 Render foot 970 4 (15.977499255527942, 70.0, -16.428035363864854) true
+16:47:46 Server feeds 970 2767 6 0 0 0 4 0 11 true true
+16:47:46 Server feeds 972 2769 6 0 0 0 4 0 11 true true
+16:47:46 Server feeds 974 2771 6 0 0 0 4 0 11 true true
+16:47:47 Render foot 975 4 (15.977499255527942, 70.0, -16.428035363864854) true
+16:47:47 Server feeds 976 2773 6 0 0 0 4 0 11 true true
+16:47:47 Server feeds 978 2774 6 0 0 0 4 0 11 true true
+16:47:47 Render foot 980 5 (15.925988252765771, 70.0, -15.803248818369363) true
+16:47:47 Server feeds 980 2776 6 0 0 0 4 0 11 true true
+16:47:47 Server feeds 982 2778 6 0 0 0 4 0 11 true true
+16:47:47 Server feeds 984 2780 6 0 0 0 4 0 11 true true
+16:47:47 Render foot 985 5 (15.839049648908945, 70.0, -14.749487427095868) true
+16:47:47 Server feeds 986 2782 6 0 0 0 4 0 11 true true
+16:47:47 Server feeds 988 2784 6 0 0 0 4 0 11 true true
+16:47:47 Server feeds 990 2786 6 0 0 0 4 0 11 true true
+16:47:47 Render foot 990 5 (15.750344342357915, 70.0, -13.674912439259591) true
+16:47:47 Render arrive dock (15.750344342357915, 70.0, -13.674912439259591)
+16:47:47 Server feeds 992 2788 6 0 0 0 4 0 11 true true
+16:47:47 Server feeds 994 2790 6 0 0 0 4 0 11 true true
+16:47:47 Render foot 995 5 (15.73535058078798, 70.0, -13.428797611574119) true
+16:47:48 Server feeds 996 2792 6 0 0 0 4 0 11 true true
+16:47:48 Server feeds 998 2794 6 0 0 0 4 0 11 true true
+16:47:48 Render foot 1000 5 (15.73535058078798, 70.0, -13.419987750557334) true
+16:47:48 Server watch 1000 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(15.73535058078798, 70.0, -13.419987750557334) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:47:48 Server feeds 1000 2797 6 0 0 0 4 0 11 true true
+16:47:48 Server feeds 1002 2799 6 0 0 0 4 0 11 true true
+16:47:48 Server feeds 1004 2801 6 0 0 0 4 0 11 true true
+16:47:48 Server feeds 1006 2803 6 0 0 0 4 0 11 true true
+16:47:48 Render foot 1007 6 (15.108545880024764, 70.0, -13.427062277862918) true
+16:47:48 Server feeds 1008 2805 6 0 0 0 4 0 11 true true
+16:47:48 Server feeds 1010 2806 6 0 0 0 4 0 11 true true
+16:47:48 Render foot 1012 6 (14.051391946099441, 70.0, -13.436485515365211) true
+16:47:48 Server feeds 1012 2809 6 0 0 0 4 0 11 true true
+16:47:48 Server feeds 1014 2811 6 0 0 0 4 0 11 true true
+16:47:49 Server feeds 1016 2813 6 0 0 0 4 0 11 true true
+16:47:49 Render foot 1017 6 (12.973395931843784, 70.0, -13.446951451636844) true
+16:47:49 Server feeds 1018 2815 6 0 0 0 4 0 11 true true
+16:47:49 Server feeds 1020 2817 6 0 0 0 4 0 11 true true
+16:47:49 Server feeds 1022 2819 6 0 0 0 4 0 11 true true
+16:47:49 Render foot 1022 6 (11.894453910795729, 70.0, -13.458892112497779) true
+16:47:49 Server feeds 1024 2821 6 0 0 0 4 0 11 true true
+16:47:49 Server feeds 1026 2823 6 0 0 0 4 0 11 true true
+16:47:49 Render foot 1027 6 (10.815580414641541, 70.0, -13.47310569052867) true
+16:47:49 Server feeds 1028 2824 6 0 0 0 4 0 11 true true
+16:47:49 Server feeds 1030 2827 6 0 0 0 4 0 11 true true
+16:47:49 Server feeds 1032 2829 6 0 0 0 4 0 11 true true
+16:47:49 Render foot 1032 6 (9.736966121108889, 70.0, -13.491544849318824) true
+16:47:49 Server feeds 1034 2830 6 0 0 0 4 0 11 true true
+16:47:50 Server feeds 1036 2833 6 0 0 0 4 0 11 true true
+16:47:50 Render foot 1037 6 (8.659458764511848, 69.93250139048035, -13.531611203353352) true
+16:47:50 Render arrive ship (8.659458764511848, 69.93250139048035, -13.531611203353352)
+16:47:50 Server feeds 1038 2835 6 0 0 0 4 0 11 true true
+16:47:50 Server watch 1040 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.442715488374233, 69.93250138403938, -13.543496664613485) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:47:50 Server feeds 1040 2837 6 0 0 0 4 0 11 true true
+16:47:50 Server feeds 1042 2838 6 0 0 0 4 0 11 true true
+16:47:50 Render foot 1042 6 (8.413139117865311, 69.93250138405736, -13.54349666647613) true
+16:47:50 Server feeds 1044 2840 6 0 0 0 4 0 11 true true
+16:47:50 Server feeds 1046 2842 6 0 0 0 4 0 11 true true
+16:47:50 Render foot 1047 6 (8.404321923851967, 69.93250138406272, -13.543496668338776) true
+16:47:50 Server feeds 1048 2845 6 0 0 0 4 0 11 true true
+16:47:50 Server feeds 1050 2847 6 0 0 0 4 0 11 true true
+16:47:50 Server feeds 1052 2849 6 0 0 0 4 0 11 true true
+16:47:50 Render foot 1054 7 (8.418309040575355, 69.93250103752054, -14.170008041735908) true
+16:47:50 Server feeds 1054 2851 6 0 0 0 4 0 11 true true
+16:47:51 Server feeds 1056 2853 6 0 0 0 4 0 11 true true
+16:47:51 Server feeds 1058 2856 6 0 0 0 4 0 11 true true
+16:47:51 Render foot 1059 7 (8.440015009748938, 69.93250045319022, -15.226416960247823) true
+16:47:51 Server feeds 1060 2857 6 0 0 0 4 0 11 true true
+16:47:51 Server feeds 1062 2858 6 0 0 0 4 0 11 true true
+16:47:51 Render arrive deck (8.481692901360326, 69.93249997707356, -16.087160175290258)
+16:47:51 Render foot 1064 7 (8.489620592335031, 69.93249991207418, -16.20466622452528) true
+16:47:51 Server feeds 1064 2861 6 0 0 0 4 0 11 true true
+16:47:51 Server feeds 1066 2862 6 0 0 0 4 0 11 true true
+16:47:51 Server feeds 1068 2864 6 0 0 0 4 0 11 true true
+16:47:51 Render foot 1069 7 (8.493949100375175, 69.93249983769924, -16.339126692882694) true
+16:47:51 Server feeds 1070 2866 6 0 0 0 4 0 11 true true
+16:47:51 Server feeds 1072 2869 6 0 0 0 4 0 11 true true
+16:47:51 Render foot 1074 7 (8.493949089199305, 69.93249983597721, -16.3422399610281) true
+16:47:51 Server feeds 1074 2871 6 0 0 0 4 0 11 true true
+16:47:52 Render RMB 1076 -28669943, 121, 12290061 south held=1 link_rule
+16:47:52 Server feeds 1076 2873 6 0 0 0 4 0 11 true true
+16:47:52 Server feeds 1078 2874 6 0 0 0 4 0 11 true true
+16:47:52 Render notice 1078 潜行用尺点同侧六格内的同向木桶。桶口朝向对岸。
+16:47:52 Render foot 1079 7 (8.493949070572853, 69.93249983597721, -16.3422399610281) true
+16:47:52 Server watch 1080 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.493948929011822, 69.93249983597788, -16.342239893972874) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:47:52 Server feeds 1080 2876 6 0 0 0 4 0 11 true true
+16:47:52 Server feeds 1082 2879 6 0 0 0 4 0 11 true true
+16:47:52 Render foot 1084 7 (8.493949051946402, 69.93249983597721, -16.3422399610281) true
+16:47:52 Server feeds 1084 2881 6 0 0 0 4 0 11 true true
+16:47:52 Server feeds 1086 2883 6 0 0 0 4 0 11 true true
+16:47:52 Server feeds 1088 2885 6 0 0 0 4 0 11 true true
+16:47:52 Render foot 1089 7 (8.49394903331995, 69.93249983597721, -16.3422399610281) true
+16:47:52 Server feeds 1090 2887 6 0 0 0 4 0 11 true true
+16:47:52 Server feeds 1092 2889 6 0 0 0 4 0 11 true true
+16:47:52 Render foot 1094 7 (8.493949014693499, 69.93249983597721, -16.3422399610281) true
+16:47:52 Server feeds 1094 2891 6 0 0 0 4 0 11 true true
+16:47:53 Server feeds 1096 2892 6 0 0 0 4 0 11 true true
+16:47:53 Server feeds 1098 2894 6 0 0 0 4 0 11 true true
+16:47:53 Render foot 1099 7 (8.493948996067047, 69.93249983597721, -16.3422399610281) true
+16:47:53 Server feeds 1100 2897 6 0 0 0 4 0 11 true true
+16:47:53 Server feeds 1102 2899 6 0 0 0 4 0 11 true true
+16:47:53 Render foot 1104 7 (8.493948977440596, 69.93249983597721, -16.3422399610281) true
+16:47:53 Server feeds 1104 2901 6 0 0 0 4 0 11 true true
+16:47:53 Server feeds 1106 2902 6 0 0 0 4 0 11 true true
+16:47:53 Server feeds 1108 2904 6 0 0 0 4 0 11 true true
+16:47:53 Render foot 1109 7 (8.493948958814144, 69.93249983597721, -16.3422399610281) true
+16:47:53 Server feeds 1110 2906 6 0 0 0 4 0 11 true true
+16:47:53 Server feeds 1112 2908 6 0 0 0 4 0 11 true true
+16:47:53 Render foot 1114 7 (8.493948940187693, 69.93249983597721, -16.3422399610281) true
+16:47:53 Server feeds 1114 2910 6 0 0 0 4 0 11 true true
+16:47:54 Server feeds 1116 2913 6 0 0 0 4 0 11 true true
+16:47:54 Server feeds 1118 2915 6 0 0 0 4 0 11 true true
+16:47:54 Render foot 1119 7 (8.493948921561241, 69.93249983597721, -16.3422399610281) true
+16:47:54 Render RMB 1119 -28669943, 121, 12290064 north held=1 link_rule
+16:47:54 Server watch 1120 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.49394877627492, 69.93249983597788, -16.342239893972874) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:47:54 Server feeds 1120 2917 6 0 0 0 4 0 11 true true
+16:47:54 Render notice 1120 货桶已选。两边选好后，停稳用尺依次点船灯、岸灯。
+16:47:54 Server feeds 1122 2919 6 0 0 0 4 0 11 true true
+16:47:54 Server feeds 1124 2921 6 0 0 0 4 0 11 true true
+16:47:54 Render foot 1124 7 (8.49394890293479, 69.93249983597721, -16.3422399610281) true
+16:47:54 Server feeds 1126 2923 6 0 0 0 4 0 11 true true
+16:47:54 Server feeds 1128 2925 6 0 0 0 4 0 11 true true
+16:47:54 Render foot 1129 7 (8.493948884308338, 69.93249983597721, -16.3422399610281) true
+16:47:54 Server feeds 1130 2927 6 0 0 0 4 0 11 true true
+16:47:54 Server feeds 1132 2929 6 0 0 0 4 0 11 true true
+16:47:54 Server feeds 1134 2931 6 0 0 0 4 0 11 true true
+16:47:54 Render foot 1134 7 (8.493948865681887, 69.93249983597721, -16.3422399610281) true
+16:47:55 Server feeds 1136 2933 6 0 0 0 4 0 11 true true
+16:47:55 Server feeds 1138 2935 6 0 0 0 4 0 11 true true
+16:47:55 Render foot 1139 7 (8.493948847055435, 69.93249983597721, -16.3422399610281) true
+16:47:55 Server feeds 1140 2937 6 0 0 0 4 0 11 true true
+16:47:55 Server feeds 1142 2939 6 0 0 0 4 0 11 true true
+16:47:55 Render foot 1144 7 (8.493948828428984, 69.93249983597721, -16.3422399610281) true
+16:47:55 Server feeds 1144 2941 6 0 0 0 4 0 11 true true
+16:47:55 Server feeds 1146 2943 6 0 0 0 4 0 11 true true
+16:47:55 Server feeds 1148 2945 6 0 0 0 4 0 11 true true
+16:47:55 Render foot 1149 7 (8.493948809802532, 69.93249983597721, -16.3422399610281) true
+16:47:55 Server feeds 1150 2947 6 0 0 0 4 0 11 true true
+16:47:55 Server feeds 1152 2949 6 0 0 0 4 0 11 true true
+16:47:55 Render foot 1154 8 (9.119631936731885, 69.93249985721123, -16.30315654292579) true
+16:47:55 Server feeds 1154 2951 6 0 0 0 4 0 11 true true
+16:47:56 Render arrive pair (9.324615401095272, 69.93249986417077, -16.29034685866916)
+16:47:56 Server feeds 1156 2953 6 0 0 0 4 0 11 true true
+16:47:56 Server feeds 1158 2955 6 0 0 0 4 0 11 true true
+16:47:56 Render foot 1159 8 (9.549228223414222, 69.93249987001379, -16.279533999040723) true
+16:47:56 Server watch 1160 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(9.559174992144108, 69.93249987000782, -16.279534002766013) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:47:56 Server feeds 1160 2957 6 0 0 0 4 0 11 true true
+16:47:56 Server feeds 1162 2958 6 0 0 0 4 0 11 true true
+16:47:56 Render foot 1164 8 (9.564605936408043, 69.93249987000429, -16.279534002766013) true
+16:47:56 Server feeds 1164 2961 6 0 0 0 4 0 11 true true
+16:47:56 Server feeds 1166 2963 6 0 0 0 4 0 11 true true
+16:47:56 Server feeds 1168 2964 6 0 0 0 4 0 11 true true
+16:47:56 Render foot 1169 8 (9.564605936408043, 69.93249987000415, -16.279534002766013) true
+16:47:56 Server feeds 1170 2966 6 0 0 0 4 0 11 true true
+16:47:56 Server feeds 1172 2969 6 0 0 0 4 0 11 true true
+16:47:56 Render foot 1174 8 (9.564605936408043, 69.93249987000401, -16.279534002766013) true
+16:47:56 Server feeds 1174 2971 6 0 0 0 4 0 11 true true
+16:47:57 Server feeds 1176 2973 6 0 0 0 4 0 11 true true
+16:47:57 Render RMB 1176 -28669943, 121, 12290061 south held=1 link_rule
+16:47:57 Server feeds 1178 2974 6 0 0 0 4 0 11 true true
+16:47:57 Render notice 1178 只收 骨粉 · 船桶补到 5 件就停，副手样品保留。
+16:47:57 Render foot 1179 8 (9.564605936408043, 69.93249987000387, -16.279534002766013) true
+16:47:57 Server feeds 1180 2977 6 0 0 0 4 0 11 true true
+16:47:57 Server feeds 1182 2979 6 0 0 0 4 0 11 true true
+16:47:57 Render foot 1184 8 (9.564605936408043, 69.93249987000372, -16.279534002766013) true
+16:47:57 Server feeds 1184 2981 6 0 0 0 4 0 11 true true
+16:47:57 Server feeds 1186 2983 6 0 0 0 4 0 11 true true
+16:47:57 Server feeds 1188 2985 6 0 0 0 4 0 11 true true
+16:47:57 Render foot 1189 8 (9.564605936408043, 69.93249987000358, -16.279534002766013) true
+16:47:57 Server feeds 1190 2987 6 0 0 0 4 0 11 true true
+16:47:57 Server feeds 1192 2988 6 0 0 0 4 0 11 true true
+16:47:57 Render foot 1194 8 (9.564605936408043, 69.93249987000344, -16.279534002766013) true
+16:47:57 Server feeds 1194 2991 6 0 0 0 4 0 11 true true
+16:47:58 Server feeds 1196 2993 6 0 0 0 4 0 11 true true
+16:47:58 Server feeds 1198 2995 6 0 0 0 4 0 11 true true
+16:47:58 Render foot 1199 8 (9.564605936408043, 69.9324998700033, -16.279534002766013) true
+16:47:58 Server watch 1200 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(9.56460578367114, 69.93249987000392, -16.27953394316137) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:47:58 Server feeds 1200 2997 6 0 0 0 4 0 11 true true
+16:47:58 Server feeds 1202 2999 6 0 0 0 4 0 11 true true
+16:47:58 Server feeds 1204 3001 6 0 0 0 4 0 11 true true
+16:47:58 Render foot 1204 8 (9.564605936408043, 69.93249987000316, -16.279534002766013) true
+16:47:58 Server feeds 1206 3003 6 0 0 0 4 0 11 true true
+16:47:58 Server feeds 1208 3005 6 0 0 0 4 0 11 true true
+16:47:58 Render foot 1209 8 (9.564605936408043, 69.93249987000301, -16.279534002766013) true
+16:47:58 Server feeds 1210 3007 6 0 0 0 4 0 11 true true
+16:47:58 Server feeds 1212 3009 6 0 0 0 4 0 11 true true
+16:47:58 Render foot 1214 8 (9.564605936408043, 69.93249987000287, -16.279534002766013) true
+16:47:58 Server feeds 1214 3010 6 0 0 0 4 0 11 true true
+16:47:59 Server feeds 1216 3012 6 0 0 0 4 0 11 true true
+16:47:59 Server feeds 1218 3015 6 0 0 0 4 0 11 true true
+16:47:59 Render foot 1219 8 (9.564605936408043, 69.93249987000273, -16.279534002766013) true
+16:47:59 Server feeds 1220 3017 6 0 0 0 4 0 11 true true
+16:47:59 Server feeds 1222 3019 6 0 0 0 4 0 11 true true
+16:47:59 Render foot 1224 8 (9.564605936408043, 69.93249987000259, -16.279534002766013) true
+16:47:59 Server feeds 1224 3021 6 0 0 0 4 0 11 true true
+16:47:59 Server feeds 1226 3023 6 0 0 0 4 0 11 true true
+16:47:59 Server feeds 1228 3025 6 0 0 0 4 0 11 true true
+16:47:59 Render foot 1229 8 (9.564605936408043, 69.93249987000245, -16.279534002766013) true
+16:47:59 Server feeds 1230 3027 6 0 0 0 4 0 11 true true
+16:47:59 Server feeds 1232 3028 6 0 0 0 4 0 11 true true
+16:47:59 Server feeds 1234 3031 6 0 0 0 4 0 11 true true
+16:47:59 Render foot 1234 8 (9.564605936408043, 69.9324998700023, -16.279534002766013) true
+16:48:00 Server feeds 1236 3033 6 0 0 0 4 0 11 true true
+16:48:00 Server feeds 1238 3035 6 0 0 0 4 0 11 true true
+16:48:00 Render RMB 1238 -28669943, 121, 12290061 south held=1 link_rule
+16:48:00 Render foot 1239 8 (9.564605936408043, 69.93249987000216, -16.279534002766013) true
+16:48:00 Render notice 1239 点对岸灯开启岸到船补货，连点本灯解除，潜行点桶改选。
+16:48:00 Server watch 1240 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(9.564605578780174, 69.93249987000367, -16.279533861204982) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:48:00 Server feeds 1240 3037 6 0 0 0 4 0 11 true true
+16:48:00 Server feeds 1242 3039 6 0 0 0 4 0 11 true true
+16:48:00 Render foot 1244 8 (9.564605936408043, 69.93249987000202, -16.279534002766013) true
+16:48:00 Server feeds 1244 3041 6 0 0 0 4 0 11 true true
+16:48:00 Server feeds 1246 3043 6 0 0 0 4 0 11 true true
+16:48:00 Server feeds 1248 3045 6 0 0 0 4 0 11 true true
+16:48:00 Render foot 1249 8 (9.564605936408043, 69.93249987000188, -16.279534002766013) true
+16:48:00 Server feeds 1250 3047 6 0 0 0 4 0 11 true true
+16:48:00 Server feeds 1252 3049 6 0 0 0 4 0 11 true true
+16:48:00 Render foot 1254 8 (9.564605936408043, 69.93249987000173, -16.279534002766013) true
+16:48:00 Server feeds 1254 3050 6 0 0 0 4 0 11 true true
+16:48:01 Server feeds 1256 3052 6 0 0 0 4 0 11 true true
+16:48:01 Server feeds 1258 3055 6 0 0 0 4 0 11 true true
+16:48:01 Render foot 1259 8 (9.564605936408043, 69.93249987000159, -16.279534002766013) true
+16:48:01 Server feeds 1260 3057 6 0 0 0 4 0 11 true true
+16:48:01 Server feeds 1262 3059 6 0 0 0 4 0 11 true true
+16:48:01 Server feeds 1264 3061 6 0 0 0 4 0 11 true true
+16:48:01 Render foot 1264 8 (9.564605936408043, 69.93249987000145, -16.279534002766013) true
+16:48:01 Server feeds 1266 3063 6 0 0 0 4 0 11 true true
+16:48:01 Server feeds 1268 3065 6 0 0 0 4 0 11 true true
+16:48:01 Render foot 1269 8 (9.564605936408043, 69.93249987000131, -16.279534002766013) true
+16:48:01 Server feeds 1270 3066 6 0 0 0 4 0 11 true true
+16:48:01 Server feeds 1272 3069 6 0 0 0 4 0 11 true true
+16:48:01 Render foot 1274 8 (9.564605936408043, 69.93249987000117, -16.279534002766013) true
+16:48:01 Server feeds 1274 3071 6 0 0 0 4 0 11 true true
+16:48:02 Server feeds 1276 3073 6 0 0 0 4 0 11 true true
+16:48:02 Render RMB 1278 12, 70, -18 west held=1 link_rule
+16:48:02 Server feeds 1278 3075 6 0 0 0 4 0 11 true true
+16:48:02 Render foot 1279 8 (9.564605936408043, 69.93249987000102, -16.279534002766013) true
+16:48:02 Render notice 1279 已开启岸到船补货。桶口对齐，通道留空，船主在附近时逐件送达。
+16:48:02 Server watch 1280 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(9.564605671912432, 69.93249987000216, -16.279533898457885) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:48:02 Server feeds 1280 3077 6 0 0 0 4 0 11 true true
+16:48:02 Server feeds 1282 3078 6 0 0 0 4 0 11 true true
+16:48:02 Server feeds 1284 3081 6 0 0 0 4 0 11 true true
+16:48:02 Render foot 1284 8 (9.564605936408043, 69.93249987000088, -16.279534002766013) true
+16:48:02 Server feeds 1286 3083 5 1 0 0 4 0 11 true true
+16:48:02 Server feeds 1288 3084 5 1 0 0 4 0 11 true true
+16:48:02 Render foot 1289 8 (9.564605936408043, 69.93249987000074, -16.279534002766013) true
+16:48:02 Server feeds 1290 3086 5 1 0 0 4 0 11 true true
+16:48:02 Server feeds 1292 3089 5 1 0 0 4 0 11 true true
+16:48:02 Server feeds 1294 3091 4 2 0 0 4 0 11 true false
+16:48:02 Render foot 1294 8 (9.564605936408043, 69.9324998700006, -16.279534002766013) true
+16:48:03 Server feeds 1296 3093 4 2 0 0 4 0 11 true false
+16:48:03 Server feeds 1298 3095 4 2 0 0 4 0 11 true false
+16:48:03 Render foot 1299 8 (9.564605936408043, 69.93249987000046, -16.279534002766013) true
+16:48:03 Server feeds 1300 3097 4 2 0 0 4 0 11 true false
+16:48:03 Server feeds 1302 3099 3 3 0 0 3 1 11 true true
+16:48:03 Render foot 1304 8 (9.564605936408043, 69.93249987000031, -16.279534002766013) true
+16:48:03 Server feeds 1304 3101 3 3 0 0 3 1 11 true true
+16:48:03 Server feeds 1306 3102 3 3 0 0 3 1 11 true true
+16:48:03 Server feeds 1308 3105 3 3 0 0 3 1 11 true true
+16:48:03 Render foot 1309 8 (9.564605936408043, 69.93249987000017, -16.279534002766013) true
+16:48:03 Server feeds 1310 3107 2 4 0 0 3 1 11 true true
+16:48:03 Server feeds 1312 3109 2 4 0 0 3 1 11 true true
+16:48:03 Render foot 1314 8 (9.564605936408043, 69.93249987000003, -16.279534002766013) true
+16:48:03 Server feeds 1314 3111 2 4 0 0 3 1 11 true true
+16:48:04 Server feeds 1316 3112 2 4 0 0 3 1 11 true true
+16:48:04 Server feeds 1318 3115 1 5 0 0 3 1 11 false true
+16:48:04 Render foot 1319 8 (9.564605936408043, 69.93249986999989, -16.279534002766013) true
+16:48:04 Server watch 1320 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(9.564605578780174, 69.9324998700014, -16.279533861204982) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:48:04 Server feeds 1320 3117 1 5 0 0 3 1 11 false true
+16:48:04 Server feeds 1322 3119 1 5 0 0 3 1 11 false true
+16:48:04 Render foot 1324 8 (9.564605936408043, 69.93249986999975, -16.279534002766013) true
+16:48:04 Server feeds 1324 3121 1 5 0 0 3 1 11 false true
+16:48:04 Server feeds 1326 3122 1 5 0 0 3 1 11 false true
+16:48:04 Server feeds 1328 3125 1 5 0 0 3 1 11 false true
+16:48:04 Render foot 1329 8 (9.564605936408043, 69.9324998699996, -16.279534002766013) true
+16:48:04 Server feeds 1330 3127 1 5 0 0 3 1 11 false true
+16:48:04 Server feeds 1332 3129 1 5 3 0 3 0 11 false true
+16:48:04 Render foot 1334 8 (9.564605936408043, 69.93249986999946, -16.279534002766013) true
+16:48:04 Server feeds 1334 3130 1 5 3 0 3 0 11 false true
+16:48:05 Server feeds 1336 3132 1 5 3 0 3 0 11 false true
+16:48:05 Server feeds 1338 3134 1 5 3 0 3 0 11 false true
+16:48:05 Render foot 1339 8 (9.564605936408043, 69.93249986999932, -16.279534002766013) true
+16:48:05 Server feeds 1340 3137 1 5 3 0 3 0 11 false true
+16:48:05 Server feeds 1342 3138 1 5 3 0 3 0 11 false true
+16:48:05 Render foot 1344 8 (9.564605936408043, 69.93249986999918, -16.279534002766013) true
+16:48:05 Server feeds 1344 3140 1 5 3 0 3 0 11 false true
+16:48:05 Server feeds 1346 3143 1 5 3 0 3 0 11 false true
+16:48:05 Server feeds 1348 3145 1 5 3 0 3 0 11 true true
+16:48:05 Render foot 1349 8 (9.564605936408043, 69.93249986999903, -16.279534002766013) true
+16:48:05 Server feeds 1350 3147 2 5 2 0 3 0 11 true true
+16:48:05 Server feeds 1352 3149 2 5 2 0 3 0 11 true true
+16:48:05 Render foot 1354 8 (9.564605936408043, 69.93249986999889, -16.279534002766013) true
+16:48:05 Server feeds 1354 3151 2 5 2 0 3 0 11 true true
+16:48:06 Server feeds 1356 3153 2 5 2 0 3 0 11 true true
+16:48:06 Server feeds 1358 3155 3 5 1 0 3 0 11 true true
+16:48:06 Server watch 1360 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(9.31509793177247, 69.93249987011592, -16.279609167948365) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:48:06 Server feeds 1360 3157 3 5 1 0 3 0 11 true true
+16:48:06 Render foot 1362 9 (8.937699601404994, 69.93249987029526, -16.27970312427319) true
+16:48:06 Server feeds 1362 3158 3 5 1 0 3 0 11 true true
+16:48:06 Render arrive check (8.522175155814201, 69.93249987046173, -16.27986285295479)
+16:48:06 Server feeds 1364 3161 3 5 1 0 3 0 11 true true
+16:48:06 Server feeds 1366 3163 4 5 0 0 3 0 11 true true
+16:48:06 Render foot 1367 9 (8.310587889945547, 69.93249987059149, -16.27986285276711) true
+16:48:06 Server feeds 1368 3165 4 5 0 0 3 0 11 true true
+16:48:06 Server feeds 1370 3167 4 5 0 0 3 0 11 true true
+16:48:06 Render foot 1372 9 (8.273107642676175, 69.93249987061445, -16.2798628564924) true
+16:48:06 Server feeds 1372 3169 4 5 0 0 3 0 11 true true
+16:48:06 Server feeds 1374 3171 4 5 0 0 3 0 11 true false
+16:48:07 Server feeds 1376 3173 4 5 0 0 3 0 11 true false
+16:48:07 Render foot 1377 9 (8.273107640445232, 69.93249987061431, -16.279862865805626) true
+16:48:07 Server feeds 1378 3175 4 5 0 0 3 0 11 true false
+16:48:07 Server feeds 1380 3177 4 5 0 0 3 0 11 true false
+16:48:07 Server feeds 1382 3179 4 5 0 0 2 1 11 true true
+16:48:07 Render foot 1382 9 (8.273107640445232, 69.93249987061428, -16.27986287511885) true
+16:48:07 Server feeds 1384 3181 4 5 0 0 2 1 11 true true
+16:48:07 Server feeds 1386 3183 4 5 0 0 2 1 11 true true
+16:48:07 Render foot 1387 9 (8.273107640445232, 69.93249987061418, -16.279862884432077) true
+16:48:07 Server feeds 1388 3185 4 5 0 0 2 1 11 true true
+16:48:07 Server feeds 1390 3187 4 5 0 0 2 1 11 true true
+16:48:07 Render foot 1392 9 (8.273107640445232, 69.93249987061407, -16.279862893745303) true
+16:48:07 Server feeds 1392 3189 4 5 0 0 2 1 11 true true
+16:48:07 Server feeds 1394 3191 4 5 0 0 2 1 11 true true
+16:48:08 Server feeds 1396 3193 4 5 0 0 2 1 11 true true
+16:48:08 Render foot 1397 9 (8.273107640445232, 69.93249987061407, -16.27986290305853) true
+16:48:08 Server feeds 1398 3195 4 5 0 0 2 1 11 false true
+16:48:08 Server watch 1400 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.273107469081879, 69.93249987061472, -16.279862843453884) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:48:08 Server feeds 1400 3197 4 5 0 0 2 1 11 false true
+16:48:08 Render foot 1402 9 (8.273107640445232, 69.93249987061397, -16.279862912371755) true
+16:48:08 Server feeds 1402 3199 4 5 0 0 2 1 11 false true
+16:48:08 Server feeds 1404 3201 4 5 0 0 2 1 11 false true
+16:48:08 Server feeds 1406 3203 4 5 0 0 2 1 11 false true
+16:48:08 Render foot 1407 9 (8.273107640445232, 69.93249987061388, -16.27986292168498) true
+16:48:08 Server feeds 1408 3205 4 5 0 0 2 1 11 false true
+16:48:08 Server feeds 1410 3207 4 5 0 0 2 1 11 false true
+16:48:08 Server feeds 1412 3209 4 5 3 0 2 0 11 false true
+16:48:08 Render foot 1412 9 (8.273107640445232, 69.93249987061387, -16.279862930998206) true
+16:48:08 Server feeds 1414 3211 4 5 3 0 2 0 11 false true
+16:48:09 Server feeds 1416 3213 4 5 3 0 2 0 11 false true
+16:48:09 Render foot 1417 9 (8.273107640445232, 69.93249987061373, -16.279862940311432) true
+16:48:09 Server feeds 1418 3215 4 5 3 0 2 0 11 false true
+16:48:09 Server feeds 1420 3217 4 5 3 0 2 0 11 false true
+16:48:09 Render foot 1422 9 (8.273107640445232, 69.93249987061367, -16.279862949624658) true
+16:48:09 Server feeds 1422 3219 4 5 3 0 2 0 11 false true
+16:48:09 Server feeds 1424 3221 4 5 3 0 2 0 11 false true
+16:48:09 Server feeds 1426 3223 4 5 3 0 2 0 11 false true
+16:48:09 Render foot 1427 9 (8.273107640445232, 69.93249987061365, -16.279862958937883) true
+16:48:09 Server feeds 1428 3225 4 5 3 0 2 0 11 true true
+16:48:09 Server feeds 1430 3227 5 5 2 0 2 0 11 true true
+16:48:09 Server feeds 1432 3228 5 5 2 0 2 0 11 true true
+16:48:09 Render foot 1432 9 (8.273107640445232, 69.93249987061351, -16.27986296825111) true
+16:48:09 Server feeds 1434 3230 5 5 2 0 2 0 11 true true
+16:48:10 Server feeds 1436 3232 5 5 2 0 2 0 11 true true
+16:48:10 Render foot 1437 9 (8.273107640445232, 69.93249987061348, -16.279862977564335) true
+16:48:10 Server feeds 1438 3234 6 5 1 0 2 0 11 true true
+16:48:10 Server watch 1440 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.273107469081879, 69.93249987061417, -16.27986291795969) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:48:10 Server feeds 1440 3236 6 5 1 0 2 0 11 true true
+16:48:10 Server feeds 1442 3238 6 5 1 0 2 0 11 true true
+16:48:10 Render foot 1442 9 (8.273107640445232, 69.93249987061338, -16.27986298687756) true
+16:48:10 Server feeds 1444 3240 6 5 1 0 2 0 11 true true
+16:48:10 Server feeds 1446 3242 7 5 0 0 2 0 11 true true
+16:48:10 Render foot 1447 9 (8.273107640445232, 69.93249987061324, -16.279862996190786) true
+16:48:10 Server feeds 1448 3244 7 5 0 0 2 0 11 true true
+16:48:10 Server feeds 1450 3246 7 5 0 0 2 0 11 true true
+16:48:10 Render foot 1452 9 (8.273107640445232, 69.93249987061324, -16.279863005504012) true
+16:48:10 Server feeds 1452 3248 7 5 0 0 2 0 11 true true
+16:48:10 Server feeds 1454 3250 7 5 0 0 2 0 11 true true
+16:48:11 Server feeds 1456 3252 7 5 0 0 2 0 11 true true
+16:48:11 Render foot 1457 9 (8.273107640445232, 69.93249987061314, -16.279863014817238) true
+16:48:11 Server feeds 1458 3254 7 5 0 0 2 0 11 true true
+16:48:11 Server feeds 1460 3256 7 5 0 0 2 0 11 true true
+16:48:11 Render foot 1462 9 (8.273107640445232, 69.93249987061306, -16.279863024130464) true
+16:48:11 Server feeds 1462 3258 7 5 0 0 2 0 11 true true
+16:48:11 Server feeds 1464 3260 7 5 0 0 2 0 11 true true
+16:48:11 Server feeds 1466 3262 7 5 0 0 2 0 11 true true
+16:48:11 Render foot 1467 9 (8.273107640445232, 69.93249987061304, -16.27986303344369) true
+16:48:11 Server feeds 1468 3264 7 5 0 0 2 0 11 true true
+16:48:11 Server feeds 1470 3267 7 5 0 0 2 0 11 true true
+16:48:11 Render foot 1472 9 (8.273107640445232, 69.9324998706129, -16.279863042756915) true
+16:48:11 Server feeds 1472 3269 7 5 0 0 2 0 11 true true
+16:48:11 Server feeds 1474 3271 7 5 0 0 2 0 11 true true
+16:48:12 Server feeds 1476 3273 7 5 0 0 2 0 11 true true
+16:48:12 Render foot 1477 9 (8.273107640445232, 69.93249987061284, -16.27986305207014) true
+16:48:12 Server feeds 1478 3275 7 5 0 0 2 0 11 true true
+16:48:12 Server watch 1480 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.273107469081879, 69.93249987061358, -16.279862992465496) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:48:12 Server feeds 1480 3277 7 5 0 0 2 0 11 true true
+16:48:12 Render foot 1482 9 (8.273107640445232, 69.93249987061283, -16.279863061383367) true
+16:48:12 Server feeds 1482 3279 7 5 0 0 2 0 11 true true
+16:48:12 Server feeds 1484 3281 7 5 0 0 2 0 11 true true
+16:48:12 Server feeds 1486 3283 7 5 0 0 2 0 11 true true
+16:48:12 Render foot 1487 9 (8.273107640445232, 69.93249987061269, -16.279863070696592) true
+16:48:12 Server feeds 1488 3285 7 5 0 0 2 0 11 true true
+16:48:12 Server feeds 1490 3287 7 5 0 0 2 0 11 true true
+16:48:12 Server feeds 1492 3289 7 5 0 0 2 0 11 true true
+16:48:12 Render foot 1492 9 (8.273107640445232, 69.93249987061266, -16.279863080009818) true
+16:48:12 Server feeds 1494 3291 7 5 0 0 2 0 11 true true
+16:48:13 Server feeds 1496 3293 7 5 0 0 2 0 11 true true
+16:48:13 Render foot 1497 9 (8.273107640445232, 69.93249987061259, -16.279863089323044) true
+16:48:13 Server feeds 1498 3295 7 5 0 0 2 0 11 true true
+16:48:13 Server feeds 1500 3297 7 5 0 0 2 0 11 true true
+16:48:13 Server feeds 1502 3299 7 5 0 0 2 0 11 true true
+16:48:13 Render foot 1502 9 (8.273107640445232, 69.93249987061245, -16.27986309863627) true
+16:48:13 Server feeds 1504 3301 7 5 0 0 2 0 11 true true
+16:48:13 Server feeds 1506 3303 7 5 0 0 2 0 11 true true
+16:48:13 Render foot 1507 9 (8.273107640445232, 69.93249987061245, -16.279863107949495) true
+16:48:13 Server feeds 1508 3305 7 5 0 0 2 0 11 true true
+16:48:13 Server feeds 1510 3307 7 5 0 0 2 0 11 true true
+16:48:13 Render foot 1512 9 (8.273107640445232, 69.93249987061235, -16.27986311726272) true
+16:48:13 Server feeds 1512 3309 7 5 0 0 2 0 11 true true
+16:48:13 Server feeds 1514 3311 7 5 0 0 2 0 11 true true
+16:48:14 Server feeds 1516 3313 7 5 0 0 2 0 11 true true
+16:48:14 Render foot 1517 9 (8.273107640445232, 69.93249987061226, -16.279863126575947) true
+16:48:14 Server feeds 1518 3315 7 5 0 0 2 0 11 true true
+16:48:14 Server watch 1520 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.273107469081879, 69.93249987061301, -16.279863066971302) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:48:14 Server feeds 1520 3317 7 5 0 0 2 0 11 true true
+16:48:14 Render foot 1522 9 (8.273107640445232, 69.93249987061225, -16.279863135889173) true
+16:48:14 Server feeds 1522 3319 7 5 0 0 2 0 11 true true
+16:48:14 Server feeds 1524 3321 7 5 0 0 2 0 11 true true
+16:48:14 Server feeds 1526 3323 7 5 0 0 2 0 11 true true
+16:48:14 Render foot 1527 9 (8.273107640445232, 69.9324998706121, -16.2798631452024) true
+16:48:14 Server feeds 1528 3325 7 5 0 0 2 0 11 true true
+16:48:14 Server feeds 1530 3327 7 5 0 0 2 0 11 true true
+16:48:14 Server feeds 1532 3329 7 5 0 0 2 0 11 true true
+16:48:14 Render foot 1532 9 (8.273107640445232, 69.93249987061205, -16.279863154515624) true
+16:48:14 Server feeds 1534 3331 7 5 0 0 2 0 11 true true
+16:48:15 Server feeds 1536 3333 7 5 0 0 2 0 11 true true
+16:48:15 Render foot 1537 9 (8.273107640445232, 69.93249987061203, -16.27986316382885) true
+16:48:15 Server feeds 1538 3335 7 5 0 0 2 0 11 true true
+16:48:15 Server feeds 1541 3338 7 5 0 0 2 0 11 true true
+16:48:15 Render foot 1542 9 (8.273107640445232, 69.93249987061189, -16.279863173142076) true
+16:48:15 Server feeds 1542 3339 7 5 0 0 2 0 11 true true
+16:48:15 Server feeds 1544 3340 7 5 0 0 2 0 11 true true
+16:48:15 Server feeds 1546 3342 7 5 0 0 2 0 11 true true
+16:48:15 Render foot 1547 9 (8.273107640445232, 69.93249987061186, -16.2798631824553) true
+16:48:15 Server feeds 1548 3344 7 5 0 0 2 0 11 true true
+16:48:15 Server feeds 1550 3346 7 5 0 0 2 0 11 true true
+16:48:15 Server feeds 1552 3348 7 5 0 0 2 0 11 true true
+16:48:15 Render foot 1552 9 (8.273107640445232, 69.93249987061179, -16.279863191768527) true
+16:48:15 Server feeds 1554 3350 7 5 0 0 2 0 11 true true
+16:48:16 Server feeds 1556 3352 7 5 0 0 2 0 11 true true
+16:48:16 Render foot 1557 9 (8.273107640445232, 69.93249987061165, -16.279863201081753) true
+16:48:16 Server feeds 1558 3355 7 5 0 0 2 0 11 true true
+16:48:16 Render RMB 1559 -28669943, 121, 12290064 north held=0 air
+16:48:16 Server watch 1560 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.273107543587685, 69.9324998706121, -16.279863173142076) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:48:16 Server feeds 1560 3357 7 5 0 0 2 0 11 true true
+16:48:16 Render foot 1562 9 (8.273107640445232, 69.93249987061165, -16.27986321039498) true
+16:48:16 Server feeds 1562 3359 7 5 0 0 2 0 11 true true
+16:48:16 Server feeds 1564 3360 7 5 0 0 2 0 11 true true
+16:48:16 Server feeds 1566 3362 7 5 0 0 2 0 11 true true
+16:48:16 Render foot 1567 9 (8.273107640445232, 69.93249987061155, -16.279863219708204) true
+16:48:16 Server feeds 1568 3364 7 5 0 0 2 0 11 true true
+16:48:16 Server feeds 1570 3366 7 5 0 0 2 0 11 true true
+16:48:16 Render foot 1572 9 (8.273107640445232, 69.93249987061144, -16.27986322902143) true
+16:48:16 Server feeds 1572 3368 7 5 0 0 2 0 11 true true
+16:48:16 Server feeds 1574 3370 7 5 0 0 2 0 11 true true
+16:48:17 Server feeds 1576 3372 7 5 0 0 2 0 11 true true
+16:48:17 Render screen 木桶
+16:48:17 Render foot 1577 9 (8.273107640445232, 69.93249987061142, -16.279863238334656) true
+16:48:17 Server feeds 1578 3374 7 5 0 0 2 0 11 true true
+16:48:17 Server feeds 1580 3377 7 5 0 0 2 0 11 true true
+16:48:17 Render foot 1582 9 (8.273107640445232, 69.93249987061128, -16.27986324764788) true
+16:48:17 Server feeds 1582 3379 7 5 0 0 2 0 11 true true
+16:48:17 Server feeds 1584 3381 7 5 0 0 2 0 11 true true
+16:48:17 Server feeds 1586 3383 7 5 0 0 2 0 11 true true
+16:48:17 Render foot 1587 9 (8.273107640445232, 69.93249987061122, -16.279863256961107) true
+16:48:17 Server feeds 1588 3385 7 5 0 0 2 0 11 true true
+16:48:17 Server feeds 1590 3386 7 5 0 0 2 0 11 true true
+16:48:17 Render foot 1592 9 (8.273107640445232, 69.93249987061121, -16.279863266274333) true
+16:48:17 Server feeds 1592 3389 7 5 0 0 2 0 11 true true
+16:48:17 Server feeds 1594 3391 7 5 0 0 2 0 11 true true
+16:48:18 Server feeds 1596 3393 7 5 0 0 2 0 11 true true
+16:48:18 Server feeds 1598 3395 7 5 0 0 2 0 11 true true
+16:48:18 Server watch 1600 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.273107450455427, 69.93249987061193, -16.27986321039498) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:48:18 Server feeds 1600 3397 7 5 0 0 2 0 11 true true
+16:48:18 Server feeds 1602 3399 7 5 0 0 2 0 11 true true
+16:48:18 Server feeds 1604 3401 7 5 0 0 2 0 11 true true
+16:48:18 Server feeds 1606 3403 7 5 0 0 2 0 11 true true
+16:48:18 Server feeds 1608 3405 7 5 0 0 2 0 11 true true
+16:48:18 Server feeds 1610 3407 7 5 0 0 2 0 11 true true
+16:48:18 Server feeds 1612 3409 7 5 0 0 2 0 11 true true
+16:48:18 Server feeds 1614 3411 7 5 0 0 2 0 11 true true
+16:48:19 Server feeds 1616 3413 7 5 0 0 2 0 11 true true
+16:48:19 Server feeds 1618 3415 7 5 0 0 2 0 11 true true
+16:48:19 Server feeds 1620 3417 7 5 0 0 2 0 11 true true
+16:48:19 Server feeds 1622 3420 7 5 0 0 2 0 11 true true
+16:48:19 Server feeds 1624 3421 7 5 0 0 2 0 11 true true
