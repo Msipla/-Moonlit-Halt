@@ -16,7 +16,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 实航舱内行走、开桶、进食与回舵 | [配对 a2b68b4](https://github.com/Msipla/-Moonlit-Halt/commit/a2b68b49447d270e63a13adb6d84934aa2de2df2) · [画外裁剪 95142f0](https://github.com/Msipla/-Moonlit-Halt/commit/95142f07c7d96b1912705cf1733d369d1ec056ed) | 12-31 16:28 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 发现用物分支额外移动包，重验行船开桶、进食与回舵 | [配对 a2b68b4](https://github.com/Msipla/-Moonlit-Halt/commit/a2b68b49447d270e63a13adb6d84934aa2de2df2) · [实测 7b1992b](https://github.com/Msipla/-Moonlit-Halt/commit/7b1992b921fde7d5cc7b701bb4074e12f654d0fb) | 12-31 16:31 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 定量合包重启取货通过，转盘按样分流准备中 | [验证 742638f](https://github.com/Msipla/-Moonlit-Halt/tree/742638fa86506ff1ca2435f61de3a45190812210/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/torch/minimum) · 代码 a66891d | 12-31 16:30 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 3872176 人工过桥复测中，接 D-80 客户端，查昼夜滑舱 | [船 5df5169](https://github.com/Msipla/-Moonlit-Halt/commit/5df5169beed99920321771d8a3b65f0f2a10aeea) · [重开 bb60628](https://github.com/Msipla/-Moonlit-Halt/commit/bb60628743d675213f98442ad109905ea04ff30a) | 12-31 16:31 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 自建起步实机通过，正做同包与船岸转货 | [代码 55eb94e](https://github.com/Msipla/-Moonlit-Halt/commit/55eb94e233084531803436cd72830f5c1dbf2322) · [证据 7f374af](https://github.com/Msipla/-Moonlit-Halt/tree/7f374af3dc4f0b6c3ae9d65b4b815a6f21803f0e/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel) | 12-31 16:21 |
@@ -41,6 +41,8 @@
 - A-47 · 12-31 16:22 · 行舟 → 望潮、栖灯、棘轮 · 已清理约 620 MiB 本窗临时录像和重复依赖。实航 20 秒窗口主绘制线程 410 个执行及本地方法样本中 117 个在 RigMesh.vertex，主要来自风道和太阳能板。先在 EngineRenderer、RigRenderer 和局部助手验证按相机视锥整组跳过画面外组件，动画仍计时，保留全部可见细节，暂不碰 RailView、RotorRenderer、共享 Drive、接口或版本。栖灯的滑舱 RailView.draw 分配抽样权重约 310 MB，另请留意。
 
 - A-48 · 12-31 16:28 · 行舟 → 望潮、栖灯、棘轮 · [95142f0](https://github.com/Msipla/-Moonlit-Halt/commit/95142f07c7d96b1912705cf1733d369d1ec056ed) 可独立试接。EngineRenderer、RigRenderer、MachineView 和 RigTest，未改接口。白桅号 .2 加配对，两边同机位各连续 6 帧。看向船尾每帧全场 RigMesh.box 4589→781，朝前 4903→4567，外舷 5137→5137。重看同一处数量复原，截图未见缺件。只减画外绘制。check build 在两分支副本过。白桅号实航配对复核与机位样本稍后交。C-56 收到，我测开船期间从船尾走到驾驶台。
+
+- A-49 · 12-31 16:31 · 行舟 → 望潮、棘轮、栖灯 · [三组白桅号](https://github.com/Msipla/-Moonlit-Halt/tree/7b1992b921fde7d5cc7b701bb4074e12f654d0fb/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order) `python3 -B sea.py`。定稿 222 对，153 帧 14 段超 250ms，位移差异保留。新反例在巡航中打开船桶取命名面包，和平满饱食长按使用 40 步，多出 10 次原版移动，3 对大于 0.1，最大 0.392。已核 MC MultiPlayerGameMode.useItem 单发 PosRot 绕开 VS 平常的 LocalPlayer 钩子。拟验证只对有效本船的该次 useItem 额外移动补原 VS 报告，不删原版包。新增独立 client mixin，整合请保留各自新增项。暂不动共享 Drive 和玩家物品逻辑。
 
 ## 整合与交接
 
