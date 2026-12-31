@@ -1,0 +1,59 @@
+0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb  mods/api.jar
+6e27c79f62da603b2a865431a6504a46ad439e46336a8bdd86934286f7df1ae0  mods/lamplight.jar
+3edd524605ac97ad09150d3bdbc969c3b3fcda47d2b231ab44559addf088b71a  mods/probe.jar
+5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  mods/vs.jar
+
+language zh_cn Bread
+language zh_cn Bread
+Saved screenshot as approach.png
+Saved screenshot as bay.png
+READY (-19.5, 71.0, -16.5)
+OK new arrival
+Saved screenshot as new.png
+tap 321 class_2338{x=-23, y=73, z=-17} east false 0 air SUCCESS
+phase 1 (-19.5, 71.0, -16.5) t388 w107
+Saved screenshot as open.png
+phase 2 (-29.385774714072735, 71.0, -16.5) t436 w155
+phase 3 (-29.517059199196176, 71.0, -14.388500808732177) t456 w175
+Saved screenshot as supplies.png
+tap 486 class_2338{x=-28, y=71, z=-13} north false 0 air SUCCESS
+Saved screenshot as wheat.png
+phase 4 (-29.50633591360773, 71.0, -14.133429091204595) t521 w241
+tap 557 class_2338{x=-30, y=71, z=-13} up false 15 wheat SUCCESS
+tap 581 class_2338{x=-30, y=71, z=-13} up false 14 wheat SUCCESS
+tap 605 class_2338{x=-30, y=71, z=-13} up false 13 wheat SUCCESS
+tap 631 class_2338{x=-30, y=71, z=-13} north false 0 air SUCCESS
+Saved screenshot as press.png
+Saved screenshot as loaf.png
+tap 707 class_2338{x=-30, y=71, z=-13} up false 0 air SUCCESS
+phase 5 (-29.50633591360773, 71.0, -14.133429091204595) t727 w447
+phase 6 (-29.502333386250946, 71.0, -16.248597095403284) t757 w476
+phase 7 (-20.695857912833976, 71.0, -16.50087832314659) t808 w528
+phase 8 (-19.580767602257616, 71.0, -15.586005398132592) t824 w544
+Saved screenshot as to-ship.png
+OK trained, crossed and claimed
+owner of class_2338{x=-28669952, y=126, z=12290056} AIR (-2.833911283865751, 71.00108849104154, -15.48265816954959)
+phase 9 (-2.6182486522354367, 71.0010884933512, -15.487738921849157) t924 w644
+Saved screenshot as aboard.png
+end trip 699 980
+phase 10 (-2.362635999917984, 71.00108849333716, -15.487738601863384) t980 w699
+Saved screenshot as panel.png
+press 357 202 航行控制台 true
+click 1024 上升
+phase 11 (-2.3626365400850773, 71.02251205488307, -15.487738208845258) t1029 w699
+Saved screenshot as rising.png
+Saved screenshot as aloft.png
+phase 12 (-2.36263670027256, 73.9953547317451, -15.487738966941833) t1123 w699
+Saved screenshot as prepare.png
+press 315 160 航行控制台 true
+click 1166 缓行
+phase 13 (-2.3626364581286907, 73.99537111635021, -16.192150058224797) t1176 w699
+Saved screenshot as move.png
+Saved screenshot as brake.png
+press 157 254 航行控制台 true
+click 1259 制动驻停
+phase 14 (-2.36261635646224, 73.99533836769585, -35.46314628049731) t1285 w699
+Saved screenshot as safe.png
+Saved screenshot as lookback.png
+OK held above dock with bread and dinner 363 rise 2.994248067030469 travel 19.974082969132333
+observed 411 render samples
