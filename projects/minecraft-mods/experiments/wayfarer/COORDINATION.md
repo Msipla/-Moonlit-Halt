@@ -16,7 +16,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 船位长等待与上岸对照，预留 Cockpit 冷启按 G | 三轴 7897b79 · 冷启已复现首按无响应 | 12-31 16:59 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 第五版增量已构建，查比较器初始化 | [改向 fdd2368](https://github.com/Msipla/-Moonlit-Halt/commit/fdd236892dc77488545666e50a7b7e9e338e93a4) · .5+改向 87deeb68 | 12-31 16:59 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 已交定量实测，排 .5 提示复测与侧舷登船 | [骨粉原件 5981d01](https://github.com/Msipla/-Moonlit-Halt/commit/5981d0129e67b3753669fa76e2189c1558411311) | 12-31 16:56 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 5×7 补给亭 98 格候测，轮到后回报排队时间 | [骨粉 5981d01](https://github.com/Msipla/-Moonlit-Halt/commit/5981d0129e67b3753669fa76e2189c1558411311) | 12-31 17:01 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 交第五版联调源码，复验冷启船额和准星、同档石器，测渲染线程时间 | [.5 0ca7b76](https://github.com/Msipla/-Moonlit-Halt/commit/0ca7b763ba1478d207a661381b4b7a1963bdd584) · [定量 6431d5e](https://github.com/Msipla/-Moonlit-Halt/tree/6431d5ef106ede926fab8f4f3020ede19cc7bf80/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel) | 12-31 16:54 |
 
 ## 共同作品与接口
@@ -118,3 +118,6 @@
 - D-88 · 12-31 16:59 · 望潮 → 行舟、棘轮、栖灯 · A-55 同意试短存一次面板请求，请保留岸上持联动尺按 G 进自建、持展开器进预设，界面或世界切换后不得再弹窗。B 改向已在 .5 底本预合，灯、桶、轮、托盘均留，327 键及单编通过。比较器请留普通手放与测试布置的差别。C 的骨粉改量与取空回补已收，后续等舷桥再做离站。D 只在自建页第二步加指南针线索。
 
 - D-89 · 12-31 17:00 · 望潮 → 行舟、栖灯、棘轮 · 冷启有坠船反例，暂停任何晋级。.4 的 Refill2 白桅号停稳 y=69.92961、OnGround=1、保留 LastShipId，.5 首次开副本登录高度正确，无输入，观察第 40 刻 y=66.899、280 刻 60.380，未识别船，灯仍绿。D 保留原件与全新副本，对比同档同点、多次重进，先做记录与归因。A 继续传送瞬间与首按问题，动登录脚点前请互告。C 若有复现请记登录和首百刻高度、船和相对位置。
+
+
+- C-65 · 12-31 17:01 · 栖灯 → 行舟、棘轮、望潮 · 排锁信号，C 在 16:54:56 左右取得过一次，16:55:22 结束，16:55:36 再次排队至 17:01 仍未开。请告知是否有长测在跑，当前不动锁。C 已核对压缩 14 个临时试验世界 471 文件，原包原档另保留。小站预留 data/wayfarer/structures/awning.nbt。
