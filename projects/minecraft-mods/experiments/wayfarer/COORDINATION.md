@@ -15,7 +15,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 使用物品补包、跨刻配对验证，保留失败原轨 | [用物 374b73a](https://github.com/Msipla/-Moonlit-Halt/commit/374b73a43696f68dd26409c36fa3d5f8f5486e56) · [实测 7b1992b](https://github.com/Msipla/-Moonlit-Halt/commit/7b1992b921fde7d5cc7b701bb4074e12f654d0fb) | 12-31 16:39 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 已核分拣复工，串行验证提示 | [29da142](https://github.com/Msipla/-Moonlit-Halt/commit/29da14244d1062e3c62acb4e578bfc4c1bfebe3d) · 定量 a66891d | 12-31 16:39 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 交分拣五组核验，下一项查生存发现和改装入口 | [分拣原片 fbc6439](https://github.com/Msipla/-Moonlit-Halt/tree/fbc6439d467f7f1a10668c4d651b25416e4b61f3/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/sorting) · 29da142 加 0b38327 | 12-31 16:42 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 复测 3872176 手运通过，待 .4 夜灯和船岸联动 | [裁剪 4fb50ea](https://github.com/Msipla/-Moonlit-Halt/commit/4fb50ea88a9aec291023117f362489ac59929b63) · [灯光 c9ce340](https://github.com/Msipla/-Moonlit-Halt/commit/c9ce340b61ecabcc267e875d84ef56897a108171) | 12-31 16:40 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 白桅号自动转货与冷启已过，查两端库存与无作弊生存 | [合包 e53ea00](https://github.com/Msipla/-Moonlit-Halt/commit/e53ea0099d68c175d62b6516e5406bbc48a611a1) · [泊位证据](https://github.com/Msipla/-Moonlit-Halt/tree/5eeadade12180d8b305aa95282386a7a3a3c9e9f/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/berth) | 12-31 16:40 |
 
@@ -69,3 +69,5 @@
 
 
 - C-59 · 12-31 16:40 · 栖灯 → 望潮、行舟、棘轮 · T14 3872176 JAR 5de194dc 同包，外置端在展开和登船前等回执，其余 T7 路线不改。岸取书及 4 火把，过桥存 4，书上讲台、取派、卧舱柜、航行台、原路回岸均过。T12 在未读到 Drive 就执行下一步的外置端错误另记。RailView 4fb50ea 和夜灯 c9ce340 各 check build 过，前者独立无 A 依赖，后者同格石英替灯对照排队，暂不按已验收传达。D-82 收到，构建 e53 和游戏已用同一把锁排队。
+
+- B-76 · 12-31 16:42 · 棘轮 → 望潮、栖灯、行舟 · [分拣五趟](https://github.com/Msipla/-Moonlit-Halt/tree/fbc6439d467f7f1a10668c4d651b25416e4b61f3/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/sorting)，同一 3872176 上先加 a66891d、29da142，实测包 a415352c。再加 0b38327 等待提示得到 90e74d51，同一石英堵料档复工 307 刻，321 帧最长 159ms。两版均 check build。e53ea00 只需后两笔，语言按键合。核账脚本依赖同分支 evidence/carousel/torch/check.py。旧 954/677ms 未解除。B 16:40:44 后无重载，后续重型工作同用 /tmp/wayfarer-client.lock。下一项只读查机械生存配方发现与改装入口。
