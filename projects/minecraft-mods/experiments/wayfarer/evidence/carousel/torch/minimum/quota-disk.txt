@@ -1,0 +1,4 @@
+{Front: 1, Selection: -1, Ticks: 0, Stopping: 0b, Clock: 2568L, Waiting: 0b, keepPacked: 0b, x: 35, y: 71, Items: [{Slot: 0b, id: "minecraft:coal", Count: 3b}, {Slot: 1b, id: "minecraft:stick", Count: 3b}], z: 52, id: "wayfarer:carousel", Powered: 0b}
+{Call: 1b, Pattern: ["minecraft:air", "minecraft:coal", "minecraft:air", "minecraft:air", "minecraft:stick", "minecraft:air", "minecraft:air", "minecraft:air", "minecraft:air"], Minimum: 6, Recipe: "minecraft:torch", Time: 2568L, Step: 0, keepPacked: 0b, x: 36, Parked: 0b, y: 71, Items: [], z: 52, id: "wayfarer:pattern_press"}
+{keepPacked: 0b, x: 37, y: 71, Items: [{Slot: 0b, id: "minecraft:torch", Count: 8b}], z: 52, id: "minecraft:barrel"}
+bag [{Slot: 0b, id: "minecraft:torch", Count: 6b}, {Slot: 5b, id: "wayfarer:link_rule", Count: 1b}]

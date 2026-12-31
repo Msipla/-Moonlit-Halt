@@ -10,8 +10,8 @@ import sys
 ROOT = Path(__file__).parent
 
 
-def rows(name):
-    with (ROOT / name).open(encoding="utf-8", newline="") as data:
+def rows(name, root=ROOT):
+    with (root / name).open(encoding="utf-8", newline="") as data:
         return list(csv.DictReader(data))
 
 
@@ -54,8 +54,8 @@ def check():
     films("cold-frames.csv", 98, [("resume", 0, 97)])
 
 
-def films(csv_name, length, cuts):
-    frames = rows(csv_name)
+def films(csv_name, length, cuts, root=ROOT):
+    frames = rows(csv_name, root)
     times = [int(r["ns"]) for r in frames]
     assert len(times) == length and [int(r["frame"]) for r in frames] == list(range(length))
     gaps = sorted((b-a)/1e6 for a,b in zip(times, times[1:]))
@@ -63,7 +63,7 @@ def films(csv_name, length, cuts):
     print(csv_name, length, ">250ms", sum(g > 250 for g in gaps),
           "p50/95/99/max ms", [round(gaps[math.ceil(q * len(gaps)) - 1], 3) for q in (.50, .95, .99, 1)])
     for name, start, end in cuts:
-        file = ROOT / (name + ".mp4")
+        file = root / (name + ".mp4")
         pts = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
             "-show_entries", "frame=pts_time", "-of", "csv=p=0", file], text=True)
         stamps = [float(v.split(",")[0]) for v in pts.splitlines() if v.strip()]

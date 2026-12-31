@@ -1,0 +1,47 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 30 cmd tp @a 36.5 75 55.5 180 36
+49 8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+57 4 cmd time set 5000
+61 4 cmd clear @a
+65 8 cmd place template minecraft:torch 35 71 52
+73 4 cmd item replace entity @a hotbar.0 with minecraft:torch 6
+77 4 cmd item replace entity @a hotbar.3 with minecraft:coal 5
+81 4 cmd item replace entity @a hotbar.4 with minecraft:stick 5
+85 4 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+89 10 cmd tp @a 35.87 71 53.85 180 44
+99 105 cmd gamemode survival @a
+204 18 rec target
+222 24 aim 0 36.07 71.68 52.6
+246 5 shot setting
+247 已将截图保存为setting.png
+251 26 tap
+251 RAY class_2339{x=36, y=71, z=52} (36.00601382686488, 71.98080939957218, 53.0) south 6 torch SUCCESS
+277 7 get
+277 bag 0.torch=6|3.coal=5|4.stick=5|5.link_rule=1| eye (35.87, 72.62000000476837, 53.85) hit (36.00601382686488, 71.98080939957218, 53.0)
+284 12 aim 3 35.81 71.56 52.5
+296 35 tap
+296 RAY class_2339{x=35, y=71, z=52} (35.81003627715923, 71.5625, 52.5029488969346) up 5 coal SUCCESS
+331 14 aim 7 36.45 71.25 52.52
+345 6 shot one
+346 已将截图保存为one.png
+351 18 aim 4 35.5 71.56 52.79
+369 12 tap
+369 RAY class_2339{x=35, y=71, z=52} (35.50083407191962, 71.5625, 52.79242956997207) up 5 stick SUCCESS
+381 5 mark first
+386 276 aim 7 36.45 71.25 52.52
+662 8 shot done
+663 已将截图保存为done.png
+670 12 get
+670 bag 0.torch=6|5.link_rule=1| eye (35.87, 72.62000000476837, 53.85) hit (36.450175798935426, 71.25, 52.51985845327813)
+682 6 mark stock
+688 14 aim 7 37.5 71.85 52.52
+702 3 see
+705 12 tap
+705 RAY class_2339{x=37, y=71, z=52} (37.1827796105899, 72.0, 52.77893364414239) up 0 air SUCCESS
+717 20 aim 7 36.45 71.25 52.52
+737 4 get
+737 bag 0.torch=6|5.link_rule=1| eye (35.87, 72.62000000476837, 53.85) hit (36.450175798935426, 71.25, 52.51985845327813)
+741 5 end

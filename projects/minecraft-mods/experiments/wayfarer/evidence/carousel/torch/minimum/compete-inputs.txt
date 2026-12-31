@@ -1,0 +1,51 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 30 cmd tp @a 36.5 75 55.5 180 36
+49 8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+57 4 cmd time set 5000
+61 4 cmd clear @a
+65 8 cmd place template minecraft:torch 35 71 52
+73 5 cmd item replace block 37 71 52 container.0 with minecraft:torch 5
+78 5 cmd setblock 38 72 52 minecraft:redstone_block
+83 5 cmd setblock 37 72 52 minecraft:hopper[facing=down]
+88 5 cmd item replace block 37 72 52 container.0 with minecraft:torch
+93 4 cmd item replace entity @a hotbar.0 with minecraft:torch 6
+97 4 cmd item replace entity @a hotbar.3 with minecraft:coal 2
+101 4 cmd item replace entity @a hotbar.4 with minecraft:stick 2
+105 4 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+109 10 cmd tp @a 35.87 71 53.85 180 44
+119 105 cmd gamemode survival @a
+224 12 rec competing
+236 15 aim 0 36.07 71.68 52.6
+251 18 tap
+251 RAY class_2339{x=36, y=71, z=52} (36.00601382686488, 71.98080939957218, 53.0) south 6 torch SUCCESS
+269 12 aim 3 35.81 71.56 52.5
+281 36 tap
+281 RAY class_2339{x=35, y=71, z=52} (35.81003627715923, 71.5625, 52.5029488969346) up 2 coal SUCCESS
+317 8 aim 7 36.45 71.25 52.52
+325 1 race
+326 16 aim 4 35.5 71.56 52.79
+342 10 tap
+342 RAY class_2339{x=35, y=71, z=52} (35.50083407191962, 71.5625, 52.79242956997207) up 2 stick SUCCESS
+352 132 aim 7 36.45 71.25 52.52
+378 enable hopper 2171
+484 6 shot competing
+485 已将截图保存为competing.png
+490 4 get
+490 bag 0.torch=6|5.link_rule=1| eye (35.87, 72.62000000476837, 53.85) hit (36.450175798935426, 71.25, 52.51985845327813)
+494 12 aim 7 37.54 71.7 52.97
+506 5 get
+506 bag 0.torch=6|5.link_rule=1| eye (35.87, 72.62000000476837, 53.85) hit (37.48323144589613, 71.7313207162754, 53.0)
+511 3 pull
+514 10 tap
+514 RAY class_2339{x=37, y=71, z=52} (37.48323144589613, 71.7313207162754, 53.0) south 0 air SUCCESS
+514 take 6 torch
+524 4 mark after
+528 203 aim 7 36.45 71.25 52.52
+731 6 shot counted
+732 已将截图保存为counted.png
+737 4 get
+737 bag 0.torch=12|5.link_rule=1| eye (35.87, 72.62000000476837, 53.85) hit (36.450175798935426, 71.25, 52.51985845327813)
+741 6 end
