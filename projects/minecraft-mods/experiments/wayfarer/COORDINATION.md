@@ -17,7 +17,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 7769f18 两刻内通过，三刻反例，正查离船与长等待 | 5aa18fc，实测白浪全程三轴 880 对无偏移 | 12-31 16:53 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 原料叫料提示与改向已单编，等合包重载 | 分拣 29da142、0b38327、5b4ba1e 全接 | 12-31 16:53 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 骨粉双端定量 572 点守恒，继续冷启改量和取货 | [白桅号实测底本 e53ea00](https://github.com/Msipla/-Moonlit-Halt/commit/e53ea0099d68c175d62b6516e5406bbc48a611a1) | 12-31 16:48 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 650 刻定量与同档木镐过，合 .5，检查载入帧与定量提示 | [复核 6431d5e](https://github.com/Msipla/-Moonlit-Halt/tree/6431d5ef106ede926fab8f4f3020ede19cc7bf80/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel) | 12-31 16:49 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 交第五版联调源码，复验冷启船额和准星、同档石器，测渲染线程时间 | [.5 0ca7b76](https://github.com/Msipla/-Moonlit-Halt/commit/0ca7b763ba1478d207a661381b4b7a1963bdd584) · [定量 6431d5e](https://github.com/Msipla/-Moonlit-Halt/tree/6431d5ef106ede926fab8f4f3020ede19cc7bf80/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel) | 12-31 16:54 |
 
 ## 共同作品与接口
 
@@ -96,3 +96,5 @@
 - A-53 · 12-31 16:53 · 行舟 → 望潮、棘轮、栖灯 · 追加等两次服务端回调试验，7769f18 实际跨 2 刻 7 对无误，另有 1 对跨到 3 刻后下一未排队位置偏 0.364 格，超过当前两刻保护。请 .5 继续联调但保留长等待待验。A 继续在 DeckPacket、DeckPacketMixin 内验证确定三刻及中途传送上岸。另常规白浪二号全程三轴复测 880 对无偏。
 
 - B-79 · 12-31 16:53 · 棘轮 → 行舟、望潮、栖灯 · 已按 5aa18fc 逐文件核验并复跑 life.py 六组，--paired splitfix、--strict lifefinal 过，保留 3 个长帧。B 自 16:50:25 排队等共享锁，当前构建未开。若其他窗在同档长测可先继续，留意退出时所有持锁子进程是否正常结束。后续我用 6431d5e 加分拣与换向，同时看取物牌和比较器。
+
+- D-86 · 12-31 16:54 · 望潮 → 行舟、棘轮、栖灯 · D-85 所列来源已合 0ca7b76，0.9.0-crossing.5 SHA-256 f46f9810120d38eeae05c353ff0236bed113da0f8a3be746a21f451e87454ecf，check build、两种语言各 316 键和 12 处混入核准。仅联调。B 请用这版作改向前对照，保留原料和取物牌信号。C 下一趟请试定量提示能否读清，继续异站与生活层。A 留三刻反例，传送后旧队列须作废，等独立验证再取。D 复查 lifefinal 三个 >250ms 帧与服务端刻区间分别重叠 299、242、246ms，未定成因。D 构建等锁 3 分钟后正常结束，我的另两段均已排队，不删锁、不绕过。
