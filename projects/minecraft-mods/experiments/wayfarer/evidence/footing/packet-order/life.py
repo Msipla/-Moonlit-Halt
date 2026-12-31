@@ -22,6 +22,8 @@ def analyze(folder, strict, paired):
     matched=[]
     extra=[]
     pending=[]
+    waiting=[]
+    last_move=None
     settled=[]
     age=[]
     n=0
@@ -32,12 +34,19 @@ def analyze(folder, strict, paired):
             diff=abs(float(r["local_z"])-float(r["contact_z"]))
             require(math.isfinite(diff),"no contact")
             (pending if packet else settled).append(diff)
+            if packet:
+                require(last_move is not None and packet[0]["event"]=="ship_in", "no previous move")
+                previous=abs(float(r["local_z"])-float(last_move["local_z"]))
+                incoming=abs(float(r["contact_z"])-float(packet[0]["packet_ship_local_z"]))
+                require(math.isfinite(previous+incoming), "invalid pending coordinates")
+                waiting.append(max(previous,incoming))
         if e not in ("ship_in","ship_out","walk_in","walk_out"):
             continue
         if not packet:
             start=n
         packet.append(r)
         if e=="walk_out":
+            last_move=r
             if [p["event"] for p in packet]==["walk_in","walk_out"]:
                 extra.append(r["step"])
             else:
@@ -49,7 +58,7 @@ def analyze(folder, strict, paired):
     errors,ends,queued=pairs(matched,ticks)
     print(folder.name,len(ticks),"ticks",len(errors),"pairs",queued,"queued",len(extra),"vanilla only",
           sum(x>0 for x in age),"split, max age",max(age))
-    for title,samples in (("post",errors),("end (all)",ends),("pending",pending),("settled",settled)):
+    for title,samples in (("post",errors),("end (all)",ends),("pending",pending),("waiting vs preceding and incoming",waiting),("settled",settled)):
         print(f"  {title} max={max(samples,default=0):.9f} >0.1={sum(x>.1 for x in samples)}")
     print("  render",gaps(frames,"elapsed_ns"))
     print("  tick",server_times(s))
@@ -81,7 +90,7 @@ def analyze(folder, strict, paired):
     # Keep the original all-tick metric. During a deliberate pause, contact_z can already
     # be the next voluntary step while the vanilla move has not yet reached the server.
     if strict or paired:
-        require(not extra and queued==len(errors) and max(errors+settled)<=.1, "unresolved move")
+        require(not extra and queued==len(errors) and max(errors+settled+waiting)<=.1, "unresolved move")
         require(max(age)<=2, "outside tested split window")
     if strict:
         require(max(ends)<=.1, "tick-end residual including pending calls")
