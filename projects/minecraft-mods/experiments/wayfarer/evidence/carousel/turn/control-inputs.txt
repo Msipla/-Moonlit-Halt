@@ -1,0 +1,63 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 30 cmd tp @a 36.5 75 55.5 180 36
+49 8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+57 4 cmd time set 5000
+61 4 cmd clear @a
+65 8 cmd place template minecraft:torch 35 71 52
+73 4 cmd setblock 35 71 52 wayfarer:carousel[facing=north]
+77 4 cmd setblock 35 71 51 minecraft:barrel
+81 4 cmd setblock 34 71 52 wayfarer:order_panel[facing=south]{Source:274877906944L,Watched:6b,BellKey:1b}
+85 4 cmd item replace entity @a hotbar.0 with minecraft:comparator
+89 4 cmd item replace entity @a hotbar.3 with minecraft:coal 3
+93 4 cmd item replace entity @a hotbar.4 with minecraft:stick 2
+97 4 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+101 12 cmd tp @a 34.5 71.02 52.625 0 58
+113 40 cmd gamemode survival @a
+153 13 aim 0 34.5 70.998 53.6
+166 18 tap
+166 RAY class_2339{x=34, y=70, z=53} (34.5, 71.0, 53.598948594075374) up 1 comparator SUCCESS
+184 48 cmd tp @a 35.87 71 53.85 180 44
+232 12 rec setup
+244 25 aim 7 36.45 71.25 52.52
+269 4 shot outlet
+270 已将截图保存为outlet.png
+273 10 aim 3 35.81 71.5625 52.5
+283 15 tap
+283 RAY class_2339{x=35, y=71, z=52} (35.80989399499297, 71.5625, 52.49975272210324) up 3 coal SUCCESS
+298 12 aim 4 35.5 71.5625 52.79
+310 14 tap
+310 RAY class_2339{x=35, y=71, z=52} (35.499982185519656, 71.5625, 52.78998917015796) up 2 stick SUCCESS
+324 12 aim 5 35.5 71.5625 52.79
+336 14 tap
+336 RAY class_2339{x=35, y=71, z=52} (35.499982185519656, 71.5625, 52.78998917015796) up 1 link_rule SUCCESS
+350 12 aim 5 35.81 71.5625 52.5
+362 14 tap
+362 RAY class_2339{x=35, y=71, z=52} (35.80989399499297, 71.5625, 52.49975272210324) up 1 link_rule SUCCESS
+376 12 aim 5 35.5 71.5625 52.5
+388 18 tap
+388 RAY class_2339{x=35, y=71, z=52} (35.49986457772745, 71.5625, 52.49992217674167) up 1 link_rule SUCCESS
+406 11 aim 7 35.81 71.5625 52.5
+417 3 tap
+417 RAY class_2339{x=35, y=71, z=52} (35.80989399499297, 71.5625, 52.49975272210324) up 0 air SUCCESS
+420 5 shift on
+425 3 aim 5 35.81 71.5625 52.5
+428 22 tap
+428 RAY class_2339{x=35, y=71, z=52} (35.80989494045974, 71.5625, 52.499773964683584) up 1 link_rule PASS
+450 10 shot locked
+450 已将截图保存为locked.png
+460 15 aim 5 35.81 71.5625 52.5
+475 5 shot rim
+475 已将截图保存为rim.png
+480 7 mark change
+487 14 tap
+487 RAY class_2339{x=35, y=71, z=52} (35.80989494045974, 71.5625, 52.499773964683584) up 1 link_rule PASS
+501 5 shift off
+506 162 aim 7 36.45 71.25 52.52
+668 8 shot restock
+669 已将截图保存为restock.png
+676 6 get
+676 bag 5.link_rule=1| eye (35.87, 72.62000000476837, 53.85) hit (36.450175798935426, 71.25, 52.51985845327813)
+682 5 end

@@ -1,0 +1,7 @@
+{keepPacked: 0b, x: 34, y: 71, z: 53, id: "minecraft:comparator", OutputSignal: 1}
+{BellKey: 1b, keepPacked: 0b, BellPowered: 0b, x: 34, y: 71, z: 52, Watched: 6b, id: "wayfarer:order_panel", Source: 274877906944L}
+{Clips: 6b, Front: 1, Selection: -1, Ticks: 0, Filtered: 1b, Stopping: 0b, Clock: 2392L, Waiting: 0b, keepPacked: 0b, x: 35, y: 71, Items: [{Slot: 1b, id: "minecraft:coal", Count: 2b}, {Slot: 2b, id: "minecraft:stick", Count: 2b}], z: 52, id: "wayfarer:carousel", Powered: 0b}
+{keepPacked: 0b, x: 35, y: 71, Items: [{Slot: 0b, id: "minecraft:coal", Count: 1b}], z: 51, id: "minecraft:barrel"}
+{Call: 1b, Pattern: ["minecraft:air", "minecraft:coal", "minecraft:air", "minecraft:air", "minecraft:stick", "minecraft:air", "minecraft:air", "minecraft:air", "minecraft:air"], Recipe: "minecraft:torch", keepPacked: 0b, x: 36, Parked: 0b, y: 71, Items: [], Time: 2392L, z: 52, Step: 0, id: "wayfarer:pattern_press"}
+{keepPacked: 0b, x: 37, y: 71, Items: [], z: 52, id: "minecraft:barrel"}
+bag [{Slot: 5b, id: "wayfarer:link_rule", Count: 1b}]
