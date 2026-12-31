@@ -1,0 +1,317 @@
+16:30:27 Server blueprint 19 × 63 × 19 blocks=4757
+16:30:27 Server room 滑舱 null null weight=112
+16:30:27 Server room 开顶升舱 null null weight=136
+16:30:27 Server rig 22
+16:30:28 Server shore true 2081 / 2081
+16:30:28 Render notice 50 白桅号 · 方案已装入展开器
+16:30:30 Server choice 29
+16:30:31 Server launch null ms=1544
+16:30:33 Server on deck (0.5, 71.99999991445989, -16.5) dev.mispla.wayfarer.Drive@180dda2f
+16:30:33 Server core class_2338{x=-28669952, y=119, z=12290048} sealed=true null
+16:30:33 Server paired=true key=0
+16:30:33 Server state true true true [SlidePlan[low=class_2338{x=-3, y=6, z=3}, high=class_2338{x=3, y=10, z=9}, face=up, travel=3, split=true], SlidePlan[low=class_2338{x=5, y=1, z=-7}, high=class_2338{x=9, y=5, z=-2}, face=east, travel=4, split=false]]
+16:30:33 Server survey size 4757
+16:30:33 Server actual 开顶升舱 null null
+16:30:33 Server actual 滑舱 null null
+16:30:33 Server precheck null null
+16:30:33 Server slide false
+16:30:36 Server watch 200 LAND keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000001862645149, 70.13241584169289, -16.500824159011245) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=1] table=Block{wayfarer:drop_table}[facing=south,folded=true] end=Block{wayfarer:reading_lamp}[light=0] aboard=true static=true
+16:30:36 Server locks 200 false false false false false
+16:30:37 Server watch 220 LAND keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.500000037252903, 70.13241584169235, -16.50082423351705) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=1] table=Block{wayfarer:drop_table}[facing=south,folded=true] end=Block{wayfarer:reading_lamp}[light=0] aboard=true static=true
+16:30:37 Server locks 220 false false false false false
+16:30:38 Server watch 240 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999988824129105, 70.1324158416918, -16.500824308022857) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=1] table=Block{wayfarer:drop_table}[facing=south,folded=true] end=Block{wayfarer:reading_lamp}[light=0] aboard=true static=true
+16:30:38 Server locks 240 false false false false false
+16:30:39 Server watch 260 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999997317790985, 70.1324158416912, -16.500824386253953) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=0] aboard=true static=true
+16:30:39 Server locks 260 false false false false false
+16:30:40 Server watch 280 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999995827674866, 70.13241584169067, -16.50082446075976) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:40 Server locks 280 false false false false false
+16:30:41 Server watch 300 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999943375587463, 70.1324158416901, -16.500824535265565) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:41 Server locks 300 false false false false false
+16:30:41 Render notice 307 露台展开中  ·  请等落锁
+16:30:42 Server watch 320 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999992847442627, 70.13241584168956, -16.50082460977137) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:42 Server locks 320 false false false false true
+16:30:43 Server watch 340 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999913573265076, 70.13241584168901, -16.500824684277177) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:43 Server locks 340 false false false false true
+16:30:44 Server watch 361 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999989792704582, 70.13241584168844, -16.500824762508273) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:44 Server locks 361 false false false false true
+16:30:44 Render notice 371 露台已锁定 · 临水侧无栏杆
+16:30:45 Server watch 380 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999988377094269, 70.13241584168794, -16.50082483328879) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:45 Server locks 380 false false false true false
+16:30:46 Server watch 400 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999869614839554, 70.1324158416874, -16.500824904069304) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:46 Server locks 400 false false false true false
+16:30:46 Render notice 405 露台回收中  ·  请留在内侧
+16:30:47 Server watch 420 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.499998539686203, 70.13241584168682, -16.5008249823004) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:47 Server locks 420 false false false true true
+16:30:48 Server watch 440 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999838322401047, 70.13241584168622, -16.500825060531497) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:48 Server locks 440 false false false true true
+16:30:49 Server watch 460 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999982416629791, 70.1324158416857, -16.500825131312013) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:49 Server locks 460 false false false true true
+16:30:49 Render notice 469 舷墙已合拢
+16:30:50 Server watch 480 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999981001019478, 70.1324158416852, -16.50082520209253) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:50 Server locks 480 false false false false false
+16:30:50 Server room-open false false
+16:30:51 Server watch 501 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999792873859406, 70.13241584168455, -16.500825287774205) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:51 Server locks 501 false false true false false
+16:30:52 Server watch 520 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999977797269821, 70.13241584168398, -16.50082536228001) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:52 Server locks 520 false false true false false
+16:30:53 Server watch 540 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999764561653137, 70.13241584168347, -16.500825429335237) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:53 Server locks 540 false false true false false
+16:30:54 Server watch 560 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999749660491943, 70.1324158416829, -16.500825503841043) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:54 Server locks 560 false false true false false
+16:30:54 Render notice 566 滑舱已展开 · 现在可以入舱
+16:30:55 Server terrace false
+16:30:55 Server watch 580 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999973401427269, 70.1324158416823, -16.50082558207214) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:55 Server locks 580 true false true false false
+16:30:56 Server watch 600 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999718368053436, 70.1324158416817, -16.500825660303235) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:56 Server locks 600 true false true false false
+16:30:57 Server watch 620 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999970495700836, 70.1324158416812, -16.50082572735846) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:57 Server locks 620 true false true false false
+16:30:58 Server watch 640 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999969005584717, 70.13241584168063, -16.500825801864266) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:58 Server locks 640 true false true false false
+16:30:59 Server watch 660 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999675899744034, 70.13241584168009, -16.500825872644782) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:30:59 Server locks 660 true false true false false
+16:30:59 Render notice 665 滑轨或固定结构发生变化 · 正在退回
+16:31:00 Server watch 680 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999966025352478, 70.13241584167949, -16.50082595087588) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:00 Server locks 680 true false true false false
+16:31:01 Server watch 700 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999644607305527, 70.13241584167841, -16.500826029106975) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:01 Server locks 700 true false true false false
+16:31:02 Server watch 720 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999963045120239, 70.13241584167744, -16.50082609988749) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:02 Server locks 720 true false true false false
+16:31:02 Server terrace-back false false
+16:31:03 Server watch 740 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999961629509926, 70.13241584167645, -16.500826170668006) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:03 Server locks 740 true false true false false
+16:31:04 Server watch 760 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999601393938065, 70.13241584167545, -16.500826245173812) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:04 Server locks 760 true false true false false
+16:31:04 Render notice 768 已退回原位 · 让出滑道后可重试
+16:31:05 Server watch 780 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999958574771881, 70.13241584167433, -16.500826325267553) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:05 Server locks 780 true false false false false
+16:31:06 Server watch 800 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999570846557617, 70.13241584167325, -16.50082639977336) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:06 Server locks 800 true false false false false
+16:31:07 Server watch 820 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999555945396423, 70.13241584167216, -16.500826474279165) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:07 Server locks 820 true false false false false
+16:31:08 Server watch 840 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999954178929329, 70.13241584167113, -16.50082654505968) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:08 Server locks 840 true false false false false
+16:31:09 Server watch 860 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999526143074036, 70.13241584167, -16.500826623290777) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:09 Server locks 860 true false false false false
+16:31:10 Server watch 880 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999951124191284, 70.1324158416689, -16.500826697796583) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:10 Server locks 880 true false false false false
+16:31:11 Server watch 901 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999949559569359, 70.13241584166776, -16.50082677602768) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:11 Server locks 901 true false false false false
+16:31:12 Server watch 921 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999481439590454, 70.13241584166673, -16.500826846808195) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:12 Server locks 921 true false false false false
+16:31:13 Server watch 940 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.4999946653842926, 70.13241584166565, -16.500826921314) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:13 Server locks 940 true false false false false
+16:31:14 Server watch 967 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999452382326126, 70.13241584166461, -16.500826992094517) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:14 Server locks 967 true false false false false
+16:31:15 Server watch 980 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999433010816574, 70.1324158416632, -16.500827088952065) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:15 Server locks 980 true false false false false
+16:31:15 Server room-back true false false
+16:31:15 Server watch 980 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.49999433010816574, 70.1324158416632, -16.500827088952065) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:31:16 Server watch 1000 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(16.49999998509884, 70.0, -13.649999612942338) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:16 Server locks 1000 true false false false false
+16:31:17 Server watch 1020 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(16.49999998509884, 70.0, -13.649999612942338) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:17 Server locks 1020 true false false false false
+16:31:17 Render foot 1024 0 (16.49999998509884, 70.0, -13.023093226693874) true
+16:31:17 Render arrive start (16.49999998509884, 70.0, -12.60756868480859)
+16:31:17 Render foot 1029 0 (16.49999998509884, 70.0, -12.395981355682636) true
+16:31:18 Render foot 1034 0 (16.49999998509884, 70.0, -12.358501103682407) true
+16:31:18 Render foot 1039 0 (16.49999998509884, 70.0, -12.358501103682407) true
+16:31:18 Server watch 1040 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(16.49999998509884, 70.0, -12.358501103682407) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:18 Server locks 1040 true false false false false
+16:31:18 Render foot 1044 1 (17.126884864218088, 70.0, -12.361751955432734) true
+16:31:18 Render foot 1049 1 (18.18419028947834, 70.0, -12.365923566004106) true
+16:31:19 Render foot 1054 1 (19.262378892499036, 70.0, -12.370264291506258) true
+16:31:19 Render foot 1059 1 (20.341577516909133, 70.0, -12.374783526685786) true
+16:31:19 Server watch 1060 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(20.557425884892204, 70.0, -12.375713680344697) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:19 Server locks 1060 true false false false false
+16:31:19 Render foot 1064 1 (21.420820896984573, 70.0, -12.379528247009794) true
+16:31:19 Render foot 1069 1 (22.500061621486516, 70.0, -12.384507846585995) true
+16:31:20 Render foot 1074 1 (23.579296876993634, 70.0, -12.389741114359959) true
+16:31:20 Render foot 1079 1 (24.65852480402864, 70.0, -12.395293814196751) true
+16:31:20 Server watch 1080 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(24.65852480402864, 70.0, -12.395293814196751) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:20 Server locks 1080 true false false false false
+16:31:20 Render foot 1084 1 (25.73774334373993, 70.0, -12.401231708592393) true
+16:31:20 Render foot 1089 1 (26.816949690511876, 70.0, -12.407639347163084) true
+16:31:21 Render foot 1094 1 (27.896139112003034, 70.0, -12.414648249607229) true
+16:31:21 Render foot 1099 1 (28.975304669394, 70.0, -12.42243689995544) true
+16:31:21 Server watch 1100 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(29.191133968526938, 70.0, -12.424109241333571) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:21 Server locks 1100 true false false false false
+16:31:21 Render foot 1104 1 (30.05443359820599, 70.0, -12.431305890122713) true
+16:31:21 Render foot 1109 1 (31.13349812200943, 70.0, -12.441846968486209) true
+16:31:22 Render foot 1114 1 (32.21242203110566, 70.0, -12.455450053551399) true
+16:31:22 Render foot 1119 1 (33.29075603041205, 70.0, -12.478384299680036) true
+16:31:22 Render arrive tower (33.29075603041205, 70.0, -12.478384299680036)
+16:31:22 Server watch 1120 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(33.40843284229872, 70.0, -12.481911191710052) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:22 Server locks 1120 true false false false false
+16:31:22 Render foot 1124 1 (33.5373784699647, 70.0, -12.481911191710052) true
+16:31:22 Render foot 1129 1 (33.54620650132109, 70.0, -12.481911191710052) true
+16:31:23 Render foot 1137 2 (33.53685873594159, 70.0, -13.10864193046375) true
+16:31:23 Server watch 1140 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(33.52812210916905, 70.0, -13.736660319817448) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:23 Server locks 1140 true false false false false
+16:31:23 Render foot 1142 2 (33.51989402373349, 70.0, -14.165448798542602) true
+16:31:23 Render arrive entry (33.513706420598545, 70.0, -14.380510608461273)
+16:31:23 Render foot 1147 2 (33.510327988894446, 70.0, -14.616166891312043) true
+16:31:23 Render foot 1152 2 (33.510327988894446, 70.0, -14.635411763419253) true
+16:31:24 Server watch 1160 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(33.26156270336826, 70.0, -14.616174243428715) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:24 Server locks 1160 true false false false false
+16:31:24 Render foot 1161 3 (32.88528776201009, 70.0, -14.58707614523143) true
+16:31:24 Render foot 1166 3 (31.83109196219795, 70.0, -14.505553063222894) true
+16:31:24 Render arrive west (31.61638149359605, 70.0, -14.488958494661997)
+16:31:24 Render foot 1171 3 (31.38111019675816, 70.0, -14.474950751624991) true
+16:31:25 Render foot 1176 3 (31.36189676453658, 70.0, -14.474950751624991) true
+16:31:25 Server watch 1180 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(31.36189676453658, 70.0, -14.474950751624991) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:25 Server locks 1180 true false false false false
+16:31:25 Render foot 1185 4 (31.37552707733599, 70.5, -15.101480805755399) true
+16:31:25 Render foot 1190 4 (31.394877002110803, 71.5, -16.15805039481488) true
+16:31:26 Render foot 1195 4 (31.41978321115402, 73.0, -17.235035229680896) true
+16:31:26 Render foot 1200 4 (31.48418748968245, 73.0, -18.31189309514578) true
+16:31:26 Render arrive north (31.48418748968245, 73.0, -18.31189309514578)
+16:31:26 Server watch 1200 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(31.468648712946717, 73.0, -18.09662100967814) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:26 Server locks 1200 true false false false false
+16:31:26 Render foot 1205 4 (31.49730402180709, 73.0, -18.558225817640448) true
+16:31:26 Render foot 1210 4 (31.49730402180709, 73.0, -18.56704347836196) true
+16:31:27 Render foot 1218 5 (32.12412031780247, 73.5, -18.560410478590924) true
+16:31:27 Server watch 1220 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(32.53957920183762, 74.0, -18.556859124004745) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:27 Server locks 1220 true false false false false
+16:31:27 Render foot 1223 5 (33.18127808828813, 74.5, -18.550977851818214) true
+16:31:27 Render foot 1228 5 (34.25920703335258, 76.0, -18.538764826908942) true
+16:31:28 Render foot 1233 5 (35.33763308119118, 76.0, -18.517585678691773) true
+16:31:28 Render arrive east (35.33763308119118, 76.0, -18.517585678691773)
+16:31:28 Render foot 1238 5 (35.584297622820756, 76.0, -18.514237966175237) true
+16:31:28 Server watch 1240 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(35.59312716125191, 76.0, -18.514237966175237) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:28 Server locks 1240 true false false false false
+16:31:28 Render foot 1243 5 (35.59312716125191, 76.0, -18.514237966175237) true
+16:31:28 Render foot 1251 6 (35.583939074802714, 76.5, -17.887502481523352) true
+16:31:29 Render foot 1256 6 (35.57087131323048, 77.5, -16.83051190832931) true
+16:31:29 Server watch 1260 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(35.55785139482557, 78.5, -15.968521857691758) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:29 Server locks 1260 true false false false false
+16:31:29 Render foot 1261 6 (35.55400017738607, 79.0, -15.752852272035513) true
+16:31:29 Render foot 1266 6 (35.52150127735634, 79.0, -14.675138589246458) true
+16:31:29 Render arrive south (35.52150127735634, 79.0, -14.675138589246458)
+16:31:29 Render foot 1271 6 (35.51152377148608, 79.0, -14.428761075252133) true
+16:31:30 Render foot 1276 6 (35.51152377148608, 79.0, -14.419941811185993) true
+16:31:30 Server watch 1280 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(35.51152377148608, 79.0, -14.419941811185993) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:30 Server locks 1280 true false false false false
+16:31:30 Render foot 1284 7 (34.884744247762505, 79.5, -14.427852396462669) true
+16:31:31 Render foot 1289 7 (33.82766159164614, 80.5, -14.43908857910632) true
+16:31:31 Render foot 1294 7 (32.749853581052555, 82.0, -14.453602653401653) true
+16:31:31 Render foot 1299 7 (31.671749657921048, 83.0, -14.481667634338054) true
+16:31:31 Render arrive lamp (31.671749657921048, 83.0, -14.481667634338054)
+16:31:31 Server watch 1300 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(31.554114317523503, 83.0, -14.487247717178784) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:31 Server locks 1300 true false false false false
+16:31:31 Render foot 1304 7 (31.425214132686154, 83.0, -14.490294442763707) true
+16:31:31 Render foot 1309 7 (31.416389212491605, 83.0, -14.490294442763707) true
+16:31:32 Render foot 1317 8 (31.433164670033047, 83.0, -15.116635179310963) true
+16:31:32 Server watch 1320 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(31.44881963752143, 83.0, -15.744116037121353) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:32 Server locks 1320 true false false false false
+16:31:32 Render foot 1322 8 (31.471397490564154, 83.0, -16.172305910716254) true
+16:31:32 Render arrive top (31.486919778391787, 83.0, -16.38701196542228)
+16:31:32 Render foot 1327 8 (31.50002239196309, 83.0, -16.622278425686467) true
+16:31:32 Render foot 1332 8 (31.50002239196309, 83.0, -16.641491462929217) true
+16:31:33 Render foot 1337 8 (31.50002239196309, 83.0, -16.641491462929217) true
+16:31:33 Server watch 1340 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(31.50002239196309, 83.0, -16.641491462929217) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:33 Server locks 1340 true false false false false
+16:31:33 Render foot 1342 8 (31.50002239196309, 83.0, -16.641491462929217) true
+16:31:33 Render foot 1347 8 (31.50002239196309, 83.0, -16.641491462929217) true
+16:31:34 Render foot 1352 8 (31.50002239196309, 83.0, -16.641491462929217) true
+16:31:34 Render foot 1358 9 (31.50002239196309, 83.0, -16.014585076680753) true
+16:31:34 Server watch 1360 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(31.50002239196309, 83.0, -15.59906053479547) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:34 Server locks 1360 true false false false false
+16:31:34 Render foot 1363 9 (31.50002239196309, 83.0, -14.95724180366801) true
+16:31:34 Render arrive down (31.50002239196309, 83.0, -14.52630945728532)
+16:31:34 Render foot 1368 9 (31.50002239196309, 83.0, -14.30924308268071) true
+16:31:35 Render foot 1373 9 (31.50002239196309, 83.0, -14.270792281044503) true
+16:31:35 Render foot 1378 9 (31.50002239196309, 83.0, -14.270792281044503) true
+16:31:35 Server watch 1380 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(31.5978619126802, 83.0, -14.276398411665765) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:35 Server locks 1380 true false false false false
+16:31:35 Render foot 1383 10 (32.125902170098755, 83.0, -14.30665471949184) true
+16:31:35 Render foot 1388 10 (32.90071128772266, 82.0, -14.351050696578671) true
+16:31:36 Render foot 1393 10 (33.76777350374181, 81.0, -14.400732706508151) true
+16:31:36 Render foot 1398 10 (34.70983894313093, 80.23152379758702, -14.454712344473274) false
+16:31:36 Server watch 1400 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(35.12176960784039, 79.92159999847412, -14.478315660355626) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:36 Render arrive down1 (35.27646435979514, 79.76636799395752, -14.487179552773798)
+16:31:36 Server locks 1401 true false false false false
+16:31:36 Render foot 1403 10 (35.54533931960852, 79.23152379758702, -14.50258588484137) false
+16:31:37 Render foot 1408 10 (35.69999998807907, 79.0, -14.51866268220976) true
+16:31:37 Render foot 1413 10 (35.69999998807907, 79.0, -14.51866268220976) true
+16:31:37 Render foot 1419 11 (35.6800616729188, 79.0, -15.144763377958576) true
+16:31:37 Server watch 1420 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(35.674802646121265, 79.0, -15.34986500049286) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:37 Server locks 1420 true false false false false
+16:31:37 Render foot 1424 11 (35.6438420340811, 78.92159999847412, -16.20045244974889) false
+16:31:37 Render foot 1429 11 (35.597281254014256, 78.0, -17.028534464960238) true
+16:31:38 Render foot 1434 11 (35.54354630503736, 77.0, -17.872777431841698) true
+16:31:38 Render arrive down2 (35.51685439811157, 76.76636799395752, -18.27207663747204)
+16:31:38 Render foot 1439 11 (35.491120691985856, 76.0, -18.654962052317515) true
+16:31:38 Server watch 1440 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(35.491120691985856, 76.0, -18.654962052317515) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:38 Server locks 1440 true false false false false
+16:31:38 Render foot 1444 11 (35.48017138223284, 76.0, -18.69999998807907) true
+16:31:38 Render foot 1449 11 (35.48017138223284, 76.0, -18.69999998807907) true
+16:31:39 Render foot 1454 12 (34.85407142699169, 76.0, -18.680052289307095) true
+16:31:39 Render foot 1459 12 (33.79838265446031, 75.92159999847412, -18.643832650469403) false
+16:31:39 Server watch 1461 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(33.661677695454586, 75.76636799395752, -18.636645875079314) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:39 Server locks 1461 true false false false false
+16:31:39 Render foot 1464 12 (32.97030160780242, 75.0, -18.59725736000252) true
+16:31:39 Render foot 1469 12 (32.12606036705317, 74.0, -18.543496353445683) true
+16:31:39 Render arrive down3 (31.72676283355004, 73.76636799395752, -18.516780042999244)
+16:31:40 Render foot 1474 12 (31.34387910479254, 73.0, -18.491021841399697) true
+16:31:40 Render foot 1479 12 (31.30000001192093, 73.0, -18.480062109186374) true
+16:31:40 Server watch 1480 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(31.30000001192093, 73.0, -18.480062109186374) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:40 Server locks 1480 true false false false false
+16:31:40 Render foot 1484 12 (31.30000001192093, 73.0, -18.480062109186374) true
+16:31:40 Render foot 1489 13 (31.319910176246093, 73.0, -17.85396215394522) true
+16:31:41 Render foot 1494 13 (31.356069875968352, 72.92159999847412, -16.798273381413836) false
+16:31:41 Render foot 1499 13 (31.4025912082219, 72.0, -15.970193464607581) true
+16:31:41 Server watch 1500 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(31.41694446002416, 71.92159999847412, -15.74121914536885) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:41 Server locks 1500 true false false false false
+16:31:41 Render foot 1504 13 (31.45635371870926, 71.0, -15.125957547228897) true
+16:31:41 Render arrive down4 (31.483105322979124, 70.76636799395752, -14.726665050992743)
+16:31:42 Render foot 1509 13 (31.508900624369968, 70.0, -14.343786404526464) true
+16:31:42 Render foot 1514 13 (31.519876141993468, 70.0, -14.300000011920929) true
+16:31:42 Render foot 1519 13 (31.519876141993468, 70.0, -14.300000011920929) true
+16:31:42 Server watch 1520 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(31.519876141993468, 70.0, -14.300000011920929) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:42 Server locks 1520 true false false false false
+16:31:42 Render foot 1524 14 (32.143612333848594, 70.0, -14.362966568660744) true
+16:31:42 Render foot 1529 14 (33.19560309485163, 70.0, -14.469222048325163) true
+16:31:42 Render arrive down5 (33.40986269898545, 70.0, -14.49087350922189)
+16:31:43 Render foot 1534 14 (33.64463995625092, 70.0, -14.512674095105321) true
+16:31:43 Render foot 1539 14 (33.663813042727114, 70.0, -14.512674095105321) true
+16:31:43 Server watch 1540 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(33.663813042727114, 70.0, -14.512674095105321) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:43 Server locks 1540 true false false false false
+16:31:43 Render foot 1548 15 (33.612960975410786, 70.0, -13.887833554970427) true
+16:31:44 Render foot 1553 15 (33.52719363841257, 70.0, -12.833974547773407) true
+16:31:44 Render arrive out (33.50972526773771, 70.0, -12.619333398577657)
+16:31:44 Render foot 1558 15 (33.49497993423954, 70.0, -12.384138059221888) true
+16:31:44 Server watch 1561 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(33.49497993423954, 70.0, -12.368035831730412) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:44 Server locks 1561 true false false false false
+16:31:44 Render foot 1563 15 (33.49497993423954, 70.0, -12.364930830068657) true
+16:31:44 Render foot 1572 16 (32.86809309718877, 70.0, -12.368031356563938) true
+16:31:45 Render foot 1577 16 (31.81078430332785, 70.0, -12.372015060885948) true
+16:31:45 Server watch 1580 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(31.164166690194445, 70.0, -12.37447668793423) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:45 Server locks 1580 true false false false false
+16:31:45 Render foot 1582 16 (30.732591986288647, 70.0, -12.37615848557468) true
+16:31:45 Render foot 1587 16 (29.653389407084852, 70.0, -12.380471025285457) true
+16:31:45 Render foot 1592 16 (28.57414129921134, 70.0, -12.38498086526204) true
+16:31:46 Render foot 1597 16 (27.49489551796233, 70.0, -12.38972558558605) true
+16:31:46 Server watch 1600 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(26.847350390592435, 70.0, -12.392685159850714) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:46 Server locks 1600 true false false false false
+16:31:46 Render foot 1602 16 (26.415654920734635, 70.0, -12.394723975385599) true
+16:31:46 Render foot 1607 16 (25.336421179103187, 70.0, -12.400032403870425) true
+16:31:46 Render foot 1612 16 (24.2571959819997, 70.0, -12.40570723897249) true
+16:31:47 Render foot 1617 16 (23.177981959276995, 70.0, -12.41183303167704) true
+16:31:47 Server watch 1620 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(22.74630038832733, 70.0, -12.414435545333085) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:47 Server locks 1620 true false false false false
+16:31:47 Render foot 1622 16 (22.098783189172128, 70.0, -12.418522513832134) true
+16:31:47 Render foot 1627 16 (21.0196062778513, 70.0, -12.42596356786577) true
+16:31:47 Render foot 1632 16 (19.940463120667037, 70.0, -12.434447397882844) true
+16:31:48 Render foot 1637 16 (18.86137891534413, 70.0, -12.444528193353431) true
+16:31:48 Server watch 1640 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(18.21398077939168, 70.0, -12.451818451910963) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:48 Server locks 1640 true false false false false
+16:31:48 Render foot 1642 16 (17.78242324064171, 70.0, -12.457539576041356) true
+16:31:48 Render foot 1647 16 (16.704012258740022, 70.0, -12.479544787294026) true
+16:31:48 Render arrive home (16.704012258740022, 70.0, -12.479544787294026)
+16:31:49 Render foot 1652 16 (16.4573605676536, 70.0, -12.482938578392572) true
+16:31:49 Render foot 1657 16 (16.44853148921708, 70.0, -12.482938578392572) true
+16:31:49 Server watch 1660 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(16.44853148921708, 70.0, -12.482938578392572) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:49 Server locks 1660 true false false false false
+16:31:50 Server watch 1680 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(16.44853148921708, 70.0, -12.482938578392572) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:31:50 Server locks 1680 true false false false false
