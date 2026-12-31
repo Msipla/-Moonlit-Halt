@@ -87,7 +87,7 @@ def report(folder):
     require(all(float(r["health"]) == 20 and r["same"] == "true" for r in ticks), "rider lost")
     require(all(r["owner"] == r["dinner"] == "true" and r["bread"] == "1" for r in q), "cargo")
     route = (folder/"route.txt").read_text().splitlines()
-    reverse = folder.name == "rejoin"
+    reverse = folder.name=="rejoin" or folder.name.startswith("early")
     if reverse:
         cold = [line.split(",") for line in route if line.startswith("cold,")]
         require(len(cold) >= 80 and all(int(b[1]) == int(a[1])+1 for a,b in zip(cold,cold[1:])),
@@ -101,6 +101,23 @@ def report(folder):
                 float(ticks[-1]["keel_z"])-float(ticks[0]["keel_z"]) > 9, "did not reverse")
         print("  restart",len(cold),"ticks, not aboard",sum(r[7]=="false" for r in cold),
               "not grounded",sum(r[9]=="false" for r in cold))
+    if folder.name.startswith("early"):
+        ui=[r.split(",") for r in route if r.startswith("screen,")]
+        load=[r.split(",") for r in route if r.startswith("load,")]
+        require([int(r[1]) for r in ui]==list(range(1,131)), "startup coverage")
+        require(ui[0][3]=="0" and ui[0][-1]=="game", "status already present")
+        ready=next(int(r[1]) for r in ui if int(r[3])>0)
+        crew=next(r for r in load if r[-1]=="true")
+        panels=[int(r[1]) for r in ui if r[-1]=="Panel"]
+        require(any(90<i<=110 for i in panels), "no panel during late observation")
+        require(all(ui[i-1][4:6]==["true","true"] for i in panels), "panel without helm")
+        print("  on board at player tick",crew[2],"client status",ready,"panel",panels[0])
+        if folder.name=="earlyfix":
+            require(ready<=panels[0]<90, "first press lost")
+        if folder.name=="earlycancel":
+            require(panels[0]>90 and ui[5][-1]!="game", "reopened after another screen")
+            require([r.split()[3] for r in route if r.startswith("dock ") and "Shipyard" in r]==["link_rule","kit"]
+                    and not any(r.startswith("FAIL") for r in route), "shore shortcuts")
     if folder.name == "walkturn":
         yaw = [line.split(",") for line in route if line.startswith("heading,")]
         require([y[1] for y in yaw]==[t["world"] for t in ticks], "heading coverage")

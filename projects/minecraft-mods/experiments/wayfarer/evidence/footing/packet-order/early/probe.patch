@@ -1,0 +1,14 @@
+--- a/Probe.java
++++ b/Probe.java
+@@ -127,0 +128 @@
++    log("load,"+w.getGameTime()+","+p.tickCount+","+tick+","+drive.contains(hull,p)+","+aboard);
+@@ -151,0 +153,6 @@
++     if(tick<=130){
++        log("screen,"+tick+","+c.level.getGameTime()+","+Cockpit.ticks+","+Cockpit.pilot+","+(ShiftDisplay.currentDrive()!=null)+","+(c.screen==null?"game":c.screen.getClass().getSimpleName()));
++        if(tick==1||tick==90)panel(c);
++        if(tick==9||tick==100)shot(c,"panel"+tick);
++        if((tick==14||tick==110)&&c.screen!=null)c.screen.onClose();
++     }
+@@ -155 +162 @@
+-     phase=10;live=record=true;pov(c,false);
++     phase=10;live=true;record=false;pov(c,false);

@@ -1,0 +1,41 @@
+--- a/Probe.java
++++ b/Probe.java
+@@ -149,0 +150,31 @@
++ int shore;
++ volatile int slot=-1;
++ void ports(Minecraft c){
++    int n=++shore;
++    if(n==1)server(c,p->{
++        var w=p.serverLevel();
++        var at=w.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,span);
++        var inv=p.getInventory();
++        int free=inv.getFreeSlot();
++        log("land "+at+" "+w.getBlockState(at.below())+" slot "+free);
++        if(at.getY()<65||free<0||free>=9){log("FAIL setup");abort=true;return;}
++        p.connection.teleport(at.getX()+.5,at.getY()+.04,at.getZ()+.5,0,0);
++        inv.setItem(free,new ItemStack(Shuttle.RULE));
++        slot=free;
++    });
++    if(abort){end(c);return;}
++    if(n>=21&&slot>=0)c.player.getInventory().selected=slot;
++    if(n==43||n==83)panel(c);
++    if(n==51||n==91) {
++        log("dock "+n+" "+c.player.getMainHandItem()+" "+Cockpit.ticks+" "+c.screen);
++        if(!(c.screen instanceof Shipyard)||Cockpit.ticks>0)log("FAIL shore panel");
++        shot(c,n==51?"guide":"kit");
++    }
++    if((n==60||n==100)&&c.screen!=null)c.screen.onClose();
++    if(n==63||n==103)server(c,p->{
++        var inv=p.getInventory();
++        if(Drive.aboard(p)!=null||slot<0||!inv.getItem(slot).is(n==63?Shuttle.RULE:KIT))log("FAIL test item");
++        else inv.setItem(slot,n==63?new ItemStack(KIT):ItemStack.EMPTY);
++    });
++    if(n==117)end(c);
++ }
+@@ -151,0 +183 @@
++   if(phase==15){ports(c);return;}
+@@ -155,0 +188 @@
++        if(tick==3&&c.screen==null)c.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player));
+@@ -195 +228 @@
+-           log("OK held above dock with bread and dinner "+air+" rise "+altitude+" travel "+travel);live=false;end(c);
++           log("OK held above dock with bread and dinner "+air+" rise "+altitude+" travel "+travel);live=false;phase=15;
