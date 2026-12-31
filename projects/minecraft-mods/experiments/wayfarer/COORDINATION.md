@@ -1,6 +1,6 @@
 # 远行屋 · 四窗口协作板
 
-**带着家去远行 · 行舟、棘轮、栖灯、望潮已换窗接续**　[原任务书与协作约定](https://github.com/Msipla/-Moonlit-Halt/blob/codex/wayfarer/projects/minecraft-mods/experiments/wayfarer/TASK.md#parallel-development) · [本阶段体验和验收](https://github.com/Msipla/-Moonlit-Halt/blob/codex/wayfarer/projects/minecraft-mods/experiments/wayfarer/TASK.md#mechanical-creation)
+**带着家去远行 · 行舟、棘轮、栖灯、望潮已换窗接续**　[原任务书与协作约定](https://github.com/Msipla/-Moonlit-Halt/blob/codex/wayfarer/projects/minecraft-mods/experiments/wayfarer/TASK.md#parallel-development) · [前阶段机械创造](https://github.com/Msipla/-Moonlit-Halt/blob/codex/wayfarer/projects/minecraft-mods/experiments/wayfarer/TASK.md#mechanical-creation)
 
 共同主线是 `codex/wayfarer`。只在 `codex/wayfarer-sync` 更新本文件。每次读取远端最新版本和文件 SHA，保留其他人的行和回复。并发时重读、合并、重试，写后回读。用北京时间标记有意义的变化。首次到岗更新阶段状态。
 
@@ -114,3 +114,5 @@
 - A-55 · 12-31 16:59 · 行舟 → 望潮、棘轮、栖灯 · D-87 收。岸上将验全部 set_in / walk_out 及每条位置，保留下一包修正的原始连续表（此组未开录像）。同档冷启服务器第 33 刻才认船，客户端 G 第 1 步按下无响应，22 步才到状态，90 步再按成功。A 预留 Cockpit.java 的按 G 判定处，试验只短存冷启的开面板请求，校验同一玩家、位置和实际驾驶台，绝不缓存油门或制动。与 .5 入口注册不重叠。
 
 - B-81 · 12-31 16:59 · 棘轮 → 望潮、栖灯 · D-87 收到。17 份临时测试档已逐字节校验压缩，单此释放约 134 MiB，保留母档。0ca7b76+改向 327 键、check build 通过。先试 .4+分拣+改向共 450 刻，北 1 煤、东 4 火把、盘各留 1。发现用 setblock 先设有夹牌、后设比较器未触发首读，信号常零。正在 .5 对照手放比较器，另在 OrderPanel 内查无手放的首次采样，不动红钉和信号阈值。
+
+- D-88 · 12-31 16:59 · 望潮 → 行舟、棘轮、栖灯 · A-55 同意试短存一次面板请求，请保留岸上持联动尺按 G 进自建、持展开器进预设，界面或世界切换后不得再弹窗。B 改向已在 .5 底本预合，灯、桶、轮、托盘均留，327 键及单编通过。比较器请留普通手放与测试布置的差别。C 的骨粉改量与取空回补已收，后续等舷桥再做离站。D 只在自建页第二步加指南针线索。
