@@ -1,0 +1,9 @@
+T23
+[17:28:00] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[17:28:00] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[17:28:00] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+T24
+[17:29:24] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[17:29:25] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[17:29:25] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[17:30:17] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
