@@ -1,0 +1,256 @@
+[16:27:07] [Server thread/INFO]: [STDOUT]: FREIGHT stage=1 at=25
+[16:27:07] [Server thread/INFO]: [STDOUT]: FREIGHT status 1 40 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+[16:27:09] [Server thread/INFO]: [STDOUT]: FREIGHT PASS launch null
+[16:27:09] [Server thread/INFO]: [STDOUT]: FREIGHT stage=2 at=50
+[16:27:09] [Server thread/INFO]: [STDOUT]: FREIGHT status 2 80 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+[16:27:11] [Server thread/INFO]: [STDOUT]: FREIGHT stage=3 at=108
+[16:27:11] [Server thread/INFO]: [STDOUT]: FREIGHT status 3 120 (0.5, 72.0, -16.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+[16:27:12] [Server thread/INFO]: [STDOUT]: FREIGHT id class_2338{x=-28669952, y=119, z=12290048} owner=true berth=class_2338{x=-28669943, y=121, z=12290061} hold=class_2338{x=-28669943, y=121, z=12290064}
+[16:27:12] [Server thread/INFO]: [STDOUT]: FREIGHT stage=4 at=138
+[16:27:13] [Server thread/INFO]: [STDOUT]: FREIGHT status 4 160 (0.5000000074505806, 70.57127004374627, -16.499995900318027) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+[16:27:15] [Server thread/INFO]: [STDOUT]: FREIGHT status 4 200 (0.5000013001263142, 69.92961003819471, -16.501789363101125) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+[16:27:17] [Server thread/INFO]: [STDOUT]: FREIGHT status 4 240 (0.500000536441803, 69.92961003819795, -16.50178905762732) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+[16:27:17] [Server thread/INFO]: [STDOUT]: FREIGHT stage=5 at=244
+[16:27:17] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2027 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2028 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2029 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2030 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2031 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2032 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2033 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2034 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2035 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2036 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2037 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2038 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2039 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2040 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2041 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2042 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2043 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2044 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2045 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2046 5 4 0
+[16:27:18] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2047 5 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2048 5 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2049 5 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2050 5 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2051 5 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2052 5 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2053 5 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2054 5 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2055 5 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2056 5 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT PASS two green lights idle t=2056 shore=4 deck=0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT PASS select class_2338{x=-28669943, y=121, z=12290061} and class_2338{x=-28669943, y=121, z=12290064} at (7.499999534338713, 69.92961028656754, -16.499999813735485)
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT stage=6 at=274
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2057 6 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2058 6 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2059 6 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2060 6 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2061 6 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT status 6 280 (12.499999985098839, 70.0, -16.499999994412065) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2062 6 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2063 6 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2064 6 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2065 6 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2066 6 4 0
+[16:27:19] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2067 6 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2068 6 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2069 6 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2070 6 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2071 6 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2072 6 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2073 6 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2074 6 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT PASS select class_2338{x=12, y=70, z=-18} and class_2338{x=12, y=70, z=-15} at (12.499999985098839, 70.0, -16.499999994412065)
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT stage=7 at=292
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2075 7 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2076 7 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2077 7 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2078 7 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2079 7 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2080 7 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2081 7 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2082 7 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2083 7 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2084 7 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2085 7 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2086 7 4 0
+[16:27:20] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2087 7 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2088 7 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2089 7 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2090 7 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2091 7 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2092 7 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2093 7 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2094 7 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT PASS unpaired t=2094 shore=4 deck=0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT stage=8 at=312
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2095 8 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2096 8 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2097 8 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2098 8 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2099 8 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2100 8 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2101 8 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT status 8 320 (12.499999985098839, 70.0, -16.499999994412065) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2102 8 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2103 8 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2104 8 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2105 8 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2106 8 4 0
+[16:27:21] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2107 8 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2108 8 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2109 8 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2110 8 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT PASS paired
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT stage=9 at=328
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2111 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2112 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2113 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2114 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2115 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2116 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2117 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2118 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2119 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2120 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2121 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2122 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2123 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2124 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2125 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2126 9 4 0
+[16:27:22] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2127 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2128 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2129 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2130 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2131 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2132 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2133 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2134 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2135 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2136 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2137 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2138 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2139 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2140 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2141 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT status 9 360 (12.499999985098839, 70.0, -16.499999994412065) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2142 9 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT PASS solid obstruction t=2142 shore=4 deck=0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT stage=10 at=360
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2143 10 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2144 10 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2145 10 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2146 10 4 0
+[16:27:23] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2147 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2148 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2149 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2150 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2151 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2152 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2153 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2154 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2155 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2156 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2157 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2158 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2159 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2160 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2161 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2162 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2163 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2164 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2165 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2166 10 4 0
+[16:27:24] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2167 10 4 0
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2168 10 4 0
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2169 10 4 0
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2170 10 4 0
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2171 10 4 0
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2172 10 4 0
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2173 10 4 0
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2174 10 4 0
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT PASS full t=2174 shore=4 deck=0
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT stage=11 at=392
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2175 11 4 63
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2176 11 4 63
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2177 11 4 63
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2178 11 3 64
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2179 11 3 64
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2180 11 3 64
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2181 11 3 64
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT status 11 400 (12.499999985098839, 70.0, -16.499999994412065) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2182 11 3 64
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2183 11 3 64
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2184 11 3 64
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2185 11 3 64
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2186 11 3 64
+[16:27:25] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2187 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2188 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2189 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2190 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2191 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2192 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2193 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2194 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2195 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2196 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2197 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2198 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2199 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2200 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2201 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2202 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2203 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2204 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2205 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2206 11 3 64
+[16:27:26] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2207 11 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2208 11 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2209 11 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2210 11 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2211 11 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2212 11 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2213 11 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2214 11 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT PASS one space t=2214 shore=3 deck=64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT stage=12 at=432
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2215 12 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2216 12 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2217 12 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2218 12 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2219 12 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2220 12 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2221 12 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT status 12 440 (7.499999850988388, 69.92961028656632, -16.49999993480742) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2222 12 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2223 12 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2224 12 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2225 12 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2226 12 3 64
+[16:27:27] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2227 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2228 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2229 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2230 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2231 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2232 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2233 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2234 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2235 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2236 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2237 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2238 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2239 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2240 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2241 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2242 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2243 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2244 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2245 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT ledger 2246 12 3 64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT PASS close ledger t=2246 shore=3 deck=64
+[16:27:28] [Server thread/INFO]: [STDOUT]: FREIGHT PASS aboard before restart
+[16:27:30] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved

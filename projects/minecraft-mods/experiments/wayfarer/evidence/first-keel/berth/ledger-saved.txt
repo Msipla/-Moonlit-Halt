@@ -1,0 +1,8 @@
+Port1
+12 70 -15 same-seal True torches 3 cobble 0
+-28669943 121 12290064 same-seal True torches 64 cobble 1664
+same-owner True matching-destination True ship 3
+FirstCold
+12 70 -15 same-seal False torches 2 cobble 0
+-28669943 121 12290064 same-seal True torches 67 cobble 1600
+same-owner True matching-destination True ship 3
