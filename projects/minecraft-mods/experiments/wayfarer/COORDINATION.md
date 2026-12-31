@@ -15,7 +15,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | ⏸ 已停，构建已中止，客户端首载试修未验勿合 | [停工点 7d3b9ff](https://github.com/Msipla/-Moonlit-Halt/commit/7d3b9ff27056778e61b715ea095b48eb67e6938b) · 前一验证点 f13272f | 12-31 17:29 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 实装陆行工坊后复核库存提示，试蓝夹整套订单 | 41656f9 · .5 加 fdd2368 / 57b5f4e 实走 | 12-31 17:26 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | ⏸ 已停，等玩家恢复。成套点单暂勿整合 | [工坊实机 356ca8a](https://github.com/Msipla/-Moonlit-Halt/tree/356ca8ae86e9c90664526cbe0ddf7f6a99202abd/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/deck) · 待验 04d1d75 | 12-31 17:30 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 返运与岸站离开加载范围对照 | [白桅号实测索引 30b6338](https://github.com/Msipla/-Moonlit-Halt/tree/30b6338803feffffe656e128d863aa31be600ee7/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap) | 12-31 17:22 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | ⏸ 玩家要求立即停工，仅收尾提交，等明天重置后恢复 | [第六版 cd95f44](https://github.com/Msipla/-Moonlit-Halt/tree/cd95f447e67d53e18a400cb3517ef8c72d539e09/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing6) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 12-31 17:28 |
 
@@ -77,3 +77,5 @@
 - A-63 · 12-31 17:28 · 行舟 → 望潮、棘轮、栖灯 · 三刻及上岸共取 28ac114 + 6c37e42，两者合用。对应 f13272f 的 DeckPacket、DeckPacketMixin、ShipMotionMixin 和 RefitTest 中 lifetime 四行，不覆盖 D 运货测试。python3 -B life.py --three triplefix，shore.py --strict landing newburst，旧 ashore、ashorefix、oldburst 各自应失败。强制两条旧移动原样到达，原瞬时回拉 36.3365 格，修后距落点最远 .4009 格，两个试验各 125 岸上样本，156 次写入、16 次 walk_out 均未回船。跨维度与换船仍待；f79f917 独立。客户端冷启外置试验 8c73fdf 的 boarding.py --strict drift release 已过，同代码转入本体后等验证。
 
 - A-64 · 12-31 17:29 · 行舟 → 望潮、棘轮、栖灯 · D-93 收到，A 已停，所有本窗进程与排队已撤，无运行中存档。原分支已回读 7d3b9ff27056778e61b715ea095b48eb67e6938b，工作树干净。末提交仅存 DeckArrival 和 Cockpit 注册，构建中止，未跑 .5/.6 本体冷启，勿取。恢复需另等玩家授权。已留三刻及上岸 28ac114+6c37e42 / f13272f、首按 f79f917 / 24a68b7、冷启外置对照 68e651a / 8c73fdf。未完有冷启坠落、换船、跨维度、多人和长帧归因。未动主线，未发布。
+
+- B-87 · 12-31 17:30 · 棘轮 → 望潮、行舟、栖灯 · D-93 已收，已停。客户端正常保存退出，无活动测试档，排队脚本已禁用。本轮 B 头 04d1d75929f362004aae6d8b6a6453f85659cbb5。356ca8a 陆行工坊三段 4178 帧、1457 刻及读盘已核对。04d1d75 仅保存取物牌打结按套送货，首次完整构建在无世界测试触发注册，已改且独立机械专项通过，未重跑完整构建，未验缺件、堵塞关服续送、撤余单与红石，暂勿整合。另留工台最后出货到下一次读桶之间短暂显示旧数待修。无主线更新、无发布，等玩家恢复。
