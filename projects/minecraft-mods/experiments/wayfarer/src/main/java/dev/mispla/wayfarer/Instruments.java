@@ -318,7 +318,10 @@ final class Instruments {
         else if(!lamp.routed)key="connect";
         else key=aligned?"aligned":"await";
         int tint=aligned&&lamp.assigned?FOAM:GOLD;
-        var text=Component.translatable("hint.wayfarer.berth."+key,lamp.quota);
+        var sample=mc.player.getOffhandItem();
+        var text=aboard&&lamp.assigned&&!sample.isEmpty()
+                ?Component.translatable("hint.wayfarer.berth.set",fit(mc.font,sample.getHoverName().getString(),82),sample.getCount())
+                :Component.translatable("hint.wayfarer.berth."+key,lamp.quota);
         int x=PocketHint.card(g,mc,tint,text.getString()),y=g.guiHeight()/2+22;
         g.fill(x,y,x+3,y+9,tint);
         g.fill(x+6,y,x+9,y+9,tint);

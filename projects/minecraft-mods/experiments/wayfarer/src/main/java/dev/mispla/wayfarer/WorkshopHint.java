@@ -3,6 +3,8 @@ package dev.mispla.wayfarer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -28,6 +30,27 @@ final class WorkshopHint {
             slide(g,mc,unit,false);
     }
 
+    // Only inspect the three visible input faces while looking at the bed.
+    private static String supplyHint(PatternPress.Bed bed,Item part){
+        var level=bed.getLevel();
+        var pos=bed.getBlockPos();
+        var face=bed.getBlockState().getValue(PatternPress.FRONT);
+        boolean present=false,aligned=false,sample=false;
+        for(var side:Direction.Plane.HORIZONTAL){
+            if(side==face)continue;
+            var next=pos.relative(side);
+            if(!ShuttleSpace.local(level,pos,next)||!(level.getBlockEntity(next) instanceof Carousel.Wheel wheel))continue;
+            present=true;
+            if(wheel.outlet()!=side.getOpposite())continue;
+            aligned=true;
+            for(int i=0;i<wheel.getContainerSize();i++)if(wheel.getItem(i).is(part)){
+                if(wheel.available(i)>0)return "calling";
+                sample=true;
+            }
+        }
+        return !present?"attach":!aligned?"turn":sample?"sample":"calling";
+    }
+
     private static void bed(GuiGraphics g,Minecraft mc,PatternPress.Bed bed,int aim){
         var held=mc.player.getMainHandItem();
         String title;
@@ -49,7 +72,7 @@ final class WorkshopHint {
         else if(!bed.taught())title=text(bed.isEmpty()?"fill":"start");
         else if(missing!=Items.AIR){
             tint=GOLD;
-            title=text(bed.ordering()?"calling":"need",missing.getDescription().getString(),bed.missing(missing));
+            title=text(bed.ordering()?supplyHint(bed,missing):"need",missing.getDescription().getString(),bed.missing(missing));
             if(bed.minimum()>0)title=text("progress",bed.reading(),bed.minimum(),title);
         }else return;
         int x=PocketHint.card(g,mc,tint,title),y=g.guiHeight()/2+21;

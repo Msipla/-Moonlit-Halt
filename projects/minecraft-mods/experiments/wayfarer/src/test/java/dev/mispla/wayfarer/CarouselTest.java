@@ -401,6 +401,32 @@ final class CarouselTest {
         require(ItemStack.isSameItemSameTags(original,tool)&&ItemStack.isSameItemSameTags(original,saved.getItem(0)),
                 "filter only the display copy");
     }
+    private static void redirect(Direction from){
+        var wheel=wheel(from);
+        var center=Vec3.atCenterOf(wheel.getBlockPos());
+        wheel.setItem(0,new ItemStack(Items.COAL,3));
+        wheel.setItem(2,new ItemStack(Items.IRON_PICKAXE));
+        require(wheel.clip(0)&&wheel.toggleRest(2)&&wheel.toggleFilter(),"mark before refit");
+        var state=wheel.saveWithoutMetadata();
+        for(int front=0;front<4;front++){
+            state.putInt("Front",front);
+            wheel.load(state);
+            for(var to:Direction.Plane.HORIZONTAL){
+                var after=wheel(to);
+                var saved=wheel.saveWithoutMetadata();
+                saved.putInt("Front",wheel.at(center.relative(to,.31)));
+                after.load(saved);
+                for(var edge:Direction.Plane.HORIZONTAL){
+                    var hit=center.relative(edge,.31);
+                    require(after.at(hit)==wheel.at(hit),"keep physical dish when turning "+from+" to "+to);
+                    require(after.getSlotsForFace(edge).length==(edge==to.getOpposite()?4:0),"intake follows");
+                }
+                require(after.available(0)==2&&after.filtered()&&after.rest(2)!=null&&after.getItem(2).is(Items.IRON_PICKAXE),
+                        "preserve filter, sample and tool rest");
+            }
+        }
+    }
+
     static void check(){
         enchantedTools();
         var sample=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("West-Pit"));
@@ -448,6 +474,7 @@ final class CarouselTest {
             blockedOutlet(face);
             clips(face);
             sorting(face);
+            redirect(face);
             toolRest(face);
             pressOrders(face);
             adjustedClock(face);

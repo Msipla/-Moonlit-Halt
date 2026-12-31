@@ -94,7 +94,8 @@ final class Shipyard extends Screen {
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(Wayfarer.REFIT,buf);
         onClose();
     }
-    private boolean open;
+    private ShipyardSection section=ShipyardSection.EXTERIOR;
+    private ShipyardSection.Stop stop;
     private Hull.Blueprint preview;
     private List<Map.Entry<BlockPos,BlockState>> surface;
     private int left,top,w,h,split;
@@ -175,6 +176,7 @@ final class Shipyard extends Screen {
         deckUp.active=deck<preview.high().getY();
     }
     private void resetView() {
+        boolean open=section!=ShipyardSection.EXTERIOR;
         view.turn(open ? 86 : 32, open ? 68 : 19, Util.getMillis());
         zoom = 1;
     }
@@ -185,7 +187,7 @@ final class Shipyard extends Screen {
         view.turn(0, 90, Util.getMillis());
         rebuildWidgets();
     }
-    private int viewTop() {return top + (motors > 0 ? 39 : 27);}
+    private int viewTop() {return top + (motors > 0 ? 39 : section.stops.isEmpty() ? 27 : 50);}
     private boolean viewport(double x,double y) {return x>=left && x<split && y>=viewTop() && y<top+h-36;}
     @Override public boolean mouseScrolled(double x,double y,double delta) {
         if(viewport(x,y)) {
@@ -216,7 +218,37 @@ final class Shipyard extends Screen {
     private boolean faultOnDeck() {
         return inspectMode == 1 && fault != null && fault.offset() != null && deck == fault.offset().getY();
     }
-    private void select(int value) {type=value;rebuildWidgets();}
+    private void select(int value) {
+        boolean wasFlagship=settings()==Whitecap.ID;
+        type=value;
+        if(wasFlagship!=(settings()==Whitecap.ID))show(ShipyardSection.EXTERIOR);
+        else rebuildWidgets();
+    }
+    private void show(ShipyardSection next) {
+        section=next;
+        stop=null;
+        resetView();
+        rebuildWidgets();
+    }
+    private void tour(int row) {
+        int x=row;
+        for(var choice:List.of(ShipyardSection.EXTERIOR,ShipyardSection.LIVING,ShipyardSection.GARDEN)){
+            option(x,top+164,36,choice.label,()->show(choice)).selected=choice==section;
+            x+=38;
+        }
+        if(section.stops.isEmpty())return;
+        int step=Math.min(68,(split-left-16)/section.stops.size());
+        x=left+(split-left-step*section.stops.size())/2;
+        for(var point:section.stops){
+            option(x,top+27,step-2,point.name(),()->{
+                stop=stop==point?null:point;
+                resetView();
+                if(stop!=null)zoom=2.5;
+                rebuildWidgets();
+            }).selected=stop==point;
+            x+=step;
+        }
+    }
     protected void init() {
         w=Math.min(558,width-12);h=Math.min(308,height-12);
         left=(width-w)/2;top=(height-h)/2;split=left+w-130;
@@ -283,7 +315,7 @@ final class Shipyard extends Screen {
             return;
         }
         if(!guideOnly)option(left+Math.min(133,split-left-72),top+4,68,guideOpen?"返回预设":"从零自建",()->{
-            guideOpen=!guideOpen;open=false;resetView();rebuildWidgets();
+            guideOpen=!guideOpen;show(ShipyardSection.EXTERIOR);
         }).accent=Instruments.GOLD;
         if(guideOpen){
             for(int i=0;i<4;i++){
@@ -302,17 +334,15 @@ final class Shipyard extends Screen {
         }
         if(type<3)option(row,top+123,112,"涂装    "+COLORS[color],()->{color=(color+1)%3;rebuildWidgets();});
         if(type<3)option(row,top+143,112,FIT[fit],()->{fit=(fit+1)%FIT.length;rebuildWidgets();});
-        option(row,top+164,112,open?"返回外观":"俯看舱内",()->{
-            open=!open;
-            resetView();
-            rebuildWidgets();
-        });
+        if(settings()==Whitecap.ID)tour(row);
+        else option(row,top+164,112,section==ShipyardSection.CABIN?"返回外观":"俯看舱内",()->
+            show(section==ShipyardSection.CABIN?ShipyardSection.EXTERIOR:ShipyardSection.CABIN));
         option(row,top+h-29,112,"装入展开器",()->{Cockpit.send(50+settings());onClose();}).accent=Instruments.GOLD;
     }
     private static final String[] LESSONS={"01   悬空起台","02   铁块与舵台","03   接入机组","04   亲手改装"};
     private static final String[][] TIPS={
         {"保持底部、四周悬空","拆掉支架，朝北为前","大小和轮廓由你定"},
-        {"底层嵌入铁块","上方放航行控制台","靠外沿，船外够得着"},
+        {"做指南针解锁舵台","底层嵌入铁块","上方放航行控制台","靠外沿，船外够得着"},
         {"至少连入一台机组","站在船外，拿联动尺","右击控制台再装配","登船右击舵台驾驶"},
         {"蓝图里选「机械」","首座接管自动布局","再点材料图标换向","停稳后可在舵台整备"}
     };
@@ -397,7 +427,10 @@ final class Shipyard extends Screen {
             g.drawString(font,Instruments.fit(font,subtitle,split-left-19),left+13,top+27,
                 rigs.installation==null?0xffa7cfce:Instruments.ALERT);
         } else {
-            if(type>=3){
+            if(!section.stops.isEmpty()){
+                g.drawString(font,stop==null?"点上方地名看细节":stop.first(),split+12,top+130,Instruments.GOLD);
+                g.drawString(font,stop==null?"再点一次看全层":stop.second(),split+12,top+146,Instruments.FOAM);
+            }else if(type>=3){
                 g.drawString(font,settings()==Whitecap.ID?"海上餐厅  ·  升降花园":type==3?"客厅左侧  ·  滑舱":"开顶观星  ·  侧翼书房",split+12,top+130,0xffffd794);
                 g.drawString(font,settings()==Whitecap.ID?"右舷收货  /  左舷观海":type==3?"右侧  ·  临水露台":"步足  /  涵道  /  水翼",split+12,top+146,0xffaaf2dc);
             }
@@ -408,21 +441,22 @@ final class Shipyard extends Screen {
         g.enableScissor(left,viewTop(),split,bottom-36);
         var pose=g.pose();
         pose.pushPose();
-        int cut = open ? 2 : inspectMode == 1 ? deck : preview.high().getY();
+        boolean open=section!=ShipyardSection.EXTERIOR;
+        int cut = open ? section.cut : inspectMode == 1 ? deck : preview.high().getY();
         view.update(now);
         pose.translate((left+split)*.5, (viewTop()+bottom-36)*.5, 170);
         if (inspectMode==TRIAL && parlor)cut=inside ? cabin.low().getY()+3:extended.high().getY();
         boolean showRig=rigs.plan.manual()&&(guideOpen||motors>0&&(inspectMode==0||inspectMode==2));
         var span=showRig?rigs.view(preview):preview;
         view.apply(pose, inside?cabin:inspectMode==TRIAL?extended:span, showRig?span.high().getY():cut,
-            inside?null:inspectMode==TRIAL?demo.root:faultOnDeck() ? fault.offset() : null,
+            inside?null:inspectMode==TRIAL?demo.root:stop!=null?stop.at():faultOnDeck() ? fault.offset() : null,
             split-left, bottom-36-viewTop(), (float)zoom*(1-.21f*Joinery.ease(stroke/.2f)*Joinery.ease((1-stroke)/.42f)));
-        var frame=inspectMode==TRIAL ? new org.joml.Matrix4f(pose.last().pose()) : null;
+        var frame=inspectMode==TRIAL||stop!=null ? new org.joml.Matrix4f(pose.last().pose()) : null;
         Lighting.setupFor3DItems();
         var renderer=minecraft.getBlockRenderer();
         if (!inside) for(var entry:surface) {
             var pos=entry.getKey();
-            if(open && pos.getY()>2 || motors>0 && !visible(entry))continue;
+            if(open && pos.getY()>cut || motors>0 && !visible(entry))continue;
             if(faultOnDeck() && pos.equals(fault.offset()))continue;
             pose.pushPose();
             pose.translate(pos.getX(),pos.getY(),pos.getZ());
@@ -459,7 +493,8 @@ final class Shipyard extends Screen {
         if (frame!=null && !inside) {
             pose.pushPose();
             pose.translate(0,0,350);
-            if (!parlor || now-started<600) DockView.mark(g,frame,demo.root,Instruments.FOAM);
+            if (stop!=null) DockView.mark(g,frame,stop.at(),Instruments.GOLD);
+            else if (!parlor || now-started<600) DockView.mark(g,frame,demo.root,Instruments.FOAM);
             if (obstruction!=null) DockView.mark(g,frame,obstruction,Instruments.ALERT);
             pose.popPose();
             g.flush();

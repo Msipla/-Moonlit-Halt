@@ -314,5 +314,17 @@
   "hint.wayfarer.berth.quota": "Target %s · Sneak-tap with empty offhand to clear",
   "hint.wayfarer.berth.connect": "Shore barrel set · Moor and tap both lamps",
   "hint.wayfarer.berth.aligned": "Route set · Aligned · Keep cargo lane clear",
-  "hint.wayfarer.berth.await": "Route set · Waiting for alignment"
+  "hint.wayfarer.berth.await": "Route set · Waiting for alignment",
+  "tooltip.wayfarer.carousel.turn": "Sneak and tap the rim with the rule to move the spout. Dishes stay put.",
+  "message.wayfarer.carousel.aim_rim": "Tap the rim on the side you want to serve",
+  "message.wayfarer.carousel.same": "Already facing here · Tap another edge to redirect",
+  "message.wayfarer.carousel.unavailable": "Cannot route this way · Check access and boundaries",
+  "message.wayfarer.carousel.turned": "Spout moved · The rear intake moved with it",
+  "hint.wayfarer.pocket.aim_rim": "Aim at the rim to choose a new outlet",
+  "hint.wayfarer.pocket.same": "Current outlet · Tap another rim to redirect",
+  "hint.wayfarer.pocket.turn": "Move the spout here · Dishes stay put",
+  "hint.wayfarer.workshop.turn": "Spout misaligned · Sneak with rule and tap rim next to press",
+  "hint.wayfarer.workshop.attach": "Need %s × %s · Fit a wheel at the side or back",
+  "hint.wayfarer.workshop.sample": "Sample reserved · Restock %s × %s on the wheel",
+  "hint.wayfarer.berth.set": "Sneak-tap to set %s ×%s"
 }

@@ -314,5 +314,17 @@
   "hint.wayfarer.berth.quota": "船桶补到 %s 件 · 副手空着潜行点灯解除限额",
   "hint.wayfarer.berth.connect": "岸桶已选 · 对准停稳后用尺依次点两灯",
   "hint.wayfarer.berth.aligned": "岸站已设 · 灯已对准，保持货道畅通",
-  "hint.wayfarer.berth.await": "岸站已设 · 等船靠稳对准"
+  "hint.wayfarer.berth.await": "岸站已设 · 等船靠稳对准",
+  "tooltip.wayfarer.carousel.turn": "潜行持尺点碟沿 · 出口改到这一边，货物不挪位",
+  "message.wayfarer.carousel.aim_rim": "请点出口要去的那一边",
+  "message.wayfarer.carousel.same": "出口已朝这边 · 点另一边换向",
+  "message.wayfarer.carousel.unavailable": "这边无法接货 · 检查边界和权限",
+  "message.wayfarer.carousel.turned": "出口已换向 · 背面进料口随之转向",
+  "hint.wayfarer.pocket.aim_rim": "瞄准碟沿 · 选出口方向",
+  "hint.wayfarer.pocket.same": "这是出口 · 点另一边换向",
+  "hint.wayfarer.pocket.turn": "点此改出口 · 货物不挪位",
+  "hint.wayfarer.workshop.turn": "转盘朝反了 · 潜行持尺点靠台的碟沿",
+  "hint.wayfarer.workshop.attach": "缺 %s × %s · 转盘贴侧面或背面",
+  "hint.wayfarer.workshop.sample": "只剩样品 · 给转盘补 %s × %s",
+  "hint.wayfarer.berth.set": "潜行点灯定量 · %s ×%s"
 }

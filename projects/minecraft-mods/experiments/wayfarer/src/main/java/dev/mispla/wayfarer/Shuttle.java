@@ -47,6 +47,10 @@ final class Shuttle extends BaseEntityBlock {
                 if(ctx.getPlayer() instanceof ServerPlayer p)BerthCargo.attach(p,box);
                 return InteractionResult.sidedSuccess(w.isClientSide);
             }
+            if(ctx.getHand()==InteractionHand.MAIN_HAND&&w.getBlockEntity(pos) instanceof Carousel.Wheel wheel){
+                if(ctx.getPlayer() instanceof ServerPlayer p)wheel.redirect(p,ctx.getClickLocation());
+                return InteractionResult.sidedSuccess(w.isClientSide);
+            }
             if(!(w.getBlockEntity(pos) instanceof Unit u))return InteractionResult.PASS;
             if(ctx.getPlayer() instanceof ServerPlayer p)u.use(p,false);
             return InteractionResult.sidedSuccess(w.isClientSide);

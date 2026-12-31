@@ -123,8 +123,17 @@ final class OrderPanel extends BaseEntityBlock {
             w.updateNeighbourForOutputSignal(pos,this);
         }
     }
+    // Structures can restore a configured panel and comparator without a player
+    // placing either of them. Give the pair one chance to start its normal watch.
+    @Override public void onPlace(BlockState s,Level w,BlockPos pos,BlockState old,boolean moving){
+        super.onPlace(s,w,pos,old,moving);
+        if(!w.isClientSide&&!old.is(this))w.scheduleTick(pos,this,1);
+    }
     @Override public void neighborChanged(BlockState s,Level w,BlockPos pos,Block b,BlockPos from,boolean moving){
-        if(!w.isClientSide&&w.getBlockEntity(pos) instanceof Face panel&&panel.bellKey()>=0){
+        if(!w.isClientSide&&w.getBlockEntity(pos) instanceof Face panel){
+            if(b==Blocks.COMPARATOR&&panel.readable()&&!w.getBlockTicks().hasScheduledTick(pos,this))
+                w.scheduleTick(pos,this,1);
+            if(panel.bellKey()<0)return;
             int slot=panel.signal(w.hasNeighborSignal(pos));
             if(slot<0)return;
             var wheel=panel.source();
