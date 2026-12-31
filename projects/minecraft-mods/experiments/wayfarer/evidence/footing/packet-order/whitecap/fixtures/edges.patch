@@ -1,0 +1,58 @@
+--- a/Probe.java
++++ b/Probe.java
+@@ -107,0 +108,7 @@
++    if(ContactTrace.afterBrake()&&((org.valkyrienskies.mod.mixinducks.world.entity.PlayerDuck)p).vs_getQueuedPositionUpdate()!=null){
++        var dest=new BlockPos(0,68,3);
++        log("go ashore "+time+" "+p.serverLevel().getBlockState(dest));
++        p.connection.teleport(.5,69.04,3.5,180,0);
++        ContactTrace.shore=true;
++    }
++    if(ContactTrace.shore)log("ashore,"+time+","+p.getX()+","+p.getY()+","+p.getZ()+","+p.onGround()+","+(Drive.aboard(p)==null));
+--- a/ContactTrace.java
++++ b/ContactTrace.java
+@@ -33,0 +34,12 @@
++    static volatile int pendingTicks;
++    static volatile boolean shore;
++    static final boolean PORT="1".equals(System.getenv("PORT"));
++    public static boolean afterBrake(){return probe!=null&&probe.phase==14&&!shore&&PORT;}
++    public static void pause(int ticks){
++        int start=pendingTicks;
++        long deadline=System.nanoTime()+380_000_000L;
++        while(pendingTicks-start<ticks&&System.nanoTime()<deadline)
++            java.util.concurrent.locks.LockSupport.parkNanos(500_000);
++        Probe.log("waited "+ticks+" "+(pendingTicks-start));
++    }
++    public static boolean turning(){var p=probe;return p!=null&&p.phase==13&&p.live;}
+@@ -60,0 +73 @@
++        if(event.equals("server_end")&&queue!=null)pendingTicks++;
+--- a/contact.mixins.json
++++ b/contact.mixins.json
+@@ -5 +5 @@
+-  "mixins": ["MotionHooks", "PlayerHooks", "PositionHooks"],
++  "mixins": ["MotionHooks", "PlayerHooks", "PositionHooks", "SplitHooks"],
+--- /dev/null
++++ b/SplitHooks.java
+@@ -0,0 +1,23 @@
++package dev.mispla.wayfarer.probes;
++import dev.mispla.wayfarer.ContactTrace;
++import net.minecraft.client.multiplayer.ClientPacketListener;
++import net.minecraft.network.protocol.Packet;
++import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
++import org.spongepowered.asm.mixin.Mixin;
++import org.spongepowered.asm.mixin.Unique;
++import org.spongepowered.asm.mixin.injection.At;
++import org.spongepowered.asm.mixin.injection.Inject;
++import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
++
++@Mixin(ClientPacketListener.class)
++abstract class SplitHooks {
++    @Unique private int probe$moves;
++    @Inject(method="method_2883", at=@At("HEAD"), remap=false, require=1)
++    private void waitForNextTick(Packet<?> packet,CallbackInfo ci) {
++        if (!(packet instanceof ServerboundMovePlayerPacket))return;
++        if (ContactTrace.turning()&&++probe$moves%13==0) {
++            System.out.println("CHECK/ pause "+probe$moves);
++            ContactTrace.pause(2);
++        } else if (ContactTrace.afterBrake())ContactTrace.pause(1);
++    }
++}

@@ -7,7 +7,7 @@ from check import ROOT, rows, require, gaps, server_times, pairs
 BASE=ROOT/"whitecap"
 
 
-def analyze(folder, strict, paired):
+def analyze(folder, strict, paired, three):
     route=(folder/"route.txt").read_text().splitlines()
     s,c,q=(rows(folder,key) for key in ("server","client","sea"))
     frames=[r for r in c if r["event"]=="render"]
@@ -103,9 +103,13 @@ def analyze(folder, strict, paired):
         require(len(pending)>0 and any(x.startswith("pause ") for x in route),"no split")
     # Keep the original all-tick metric. During a deliberate pause, contact_z can already
     # be the next voluntary step while the vanilla move has not yet reached the server.
-    if strict or paired:
+    if strict or paired or three:
         require(not extra and queued==len(errors) and max(errors+settled+waiting)<=.1, "unresolved move")
+    if strict or paired:
         require(max(age)<=2, "outside tested split window")
+    if three:
+        require(age.count(3)>=3 and max(age)==3 and any(r=="waited 3 3" for r in route),
+                "not a repeated three-tick split")
     if strict:
         require(max(ends)<=.1, "tick-end residual including pending calls")
         if (folder/"meal.csv.gz").exists():
@@ -117,6 +121,7 @@ if __name__=="__main__":
     cli.add_argument("runs",nargs="+")
     cli.add_argument("--strict",action="store_true")
     cli.add_argument("--paired",action="store_true", help="test completed moves only")
+    cli.add_argument("--three",action="store_true", help="require repeated three-tick split trials")
     opt=cli.parse_args()
     for name in opt.runs:
-        analyze(BASE/name,opt.strict,opt.paired)
+        analyze(BASE/name,opt.strict,opt.paired,opt.three)

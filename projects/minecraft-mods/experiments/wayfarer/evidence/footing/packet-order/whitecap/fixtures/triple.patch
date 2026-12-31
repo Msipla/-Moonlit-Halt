@@ -1,0 +1,5 @@
+--- a/SplitHooks.java
++++ b/SplitHooks.java
+@@ -20 +20 @@
+-            ContactTrace.pause(2);
++            ContactTrace.pause(3);
