@@ -1,0 +1,20 @@
+--- RailView.java
++++ RailView.java
+@@ -234,0 +235,4 @@
++
++    static int trialTick;
++    boolean actual,hit;
++    static final com.sun.management.ThreadMXBean mem=(com.sun.management.ThreadMXBean)java.lang.management.ManagementFactory.getThreadMXBean();
+@@ -235,0 +240,9 @@
++        actual=trialTick>=335&&trialTick<410||trialTick>=500;
++        if(trialTick<260||trialTick>=580){measure(d,now,pose,buffers,overlay);return;}
++        long thread=Thread.currentThread().getId();
++        long prev=mem.getThreadAllocatedBytes(thread),start=System.nanoTime();
++        measure(d,now,pose,buffers,overlay);
++        long duration=System.nanoTime()-start,bytes=mem.getThreadAllocatedBytes(thread)-prev;
++        System.out.println("CHECK/ frame "+trialTick+" "+actual+" "+hit+" "+cells.size()+" "+bytes+" "+duration);
++    }
++    void measure(Drive d,double now,PoseStack pose,MultiBufferSource buffers,int overlay){
+@@ -246 +259 @@
+-        if(!inView(plan,frustum))return;
++        hit=inView(plan,frustum);if(actual&&!hit)return;
