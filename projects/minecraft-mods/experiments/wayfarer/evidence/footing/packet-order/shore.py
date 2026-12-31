@@ -28,6 +28,11 @@ def report(name,strict):
     end=[r for r in after if r["event"]=="server_end"]
     require([r["world"] for r in end]==[r[1] for r in ashore[1:]],"tick-end coverage")
     require(any(r["event"]=="walk_out" for r in after), "no subsequent move")
+    if name.endswith("burst"):
+        require(sum(r.startswith("extra before confirm ") for r in route)==1,"no additional pair sent")
+        delayed=[r for r in after if r["event"]=="walk_in" and float(r["packet_walk_world_z"])<-10]
+        require(len(delayed)>=2,"did not receive the two pre-confirmation moves")
+        print("  moves with previous world Z",len(delayed))
     require(all(float(r["health"])==20 for r in after),"injury")
     def distance(r):
         return math.dist((.5,69,3.5),[float(r[a]) for a in "xyz"])

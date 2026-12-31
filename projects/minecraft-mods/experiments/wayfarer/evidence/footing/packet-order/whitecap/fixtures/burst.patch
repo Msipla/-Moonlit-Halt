@@ -1,0 +1,27 @@
+--- a/SplitHooks.java
++++ b/SplitHooks.java
+@@ -2,0 +3,2 @@
++import dev.mispla.wayfarer.DeckUse;
++import net.minecraft.client.Minecraft;
+@@ -14,0 +17 @@
++    @Unique private boolean probe$echo,probe$done;
+@@ -21 +24,18 @@
+-        } else if (ContactTrace.afterBrake())ContactTrace.pause(1);
++        } else if (!probe$done&&ContactTrace.afterBrake()){
++            ContactTrace.pause(1);
++            probe$echo=true;
++        }
++    }
++
++    // Same client task as the delayed pair. The teleport cannot have been
++    // acknowledged by this client until the game thread returns.
++    @Inject(method="method_2883", at=@At("RETURN"), remap=false, require=1)
++    private void aheadOfConfirm(Packet<?> packet,CallbackInfo ci) {
++        if(!probe$echo||!(packet instanceof ServerboundMovePlayerPacket))return;
++        probe$echo=false;
++        probe$done=true;
++        var p=Minecraft.getInstance().player;
++        System.out.println("CHECK/ extra before confirm "+p.position());
++        DeckUse.report(p);
++        p.connection.send(new ServerboundMovePlayerPacket.PosRot(
++            p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot(),p.onGround()));
