@@ -141,6 +141,7 @@ public final class Cockpit implements ClientModInitializer {
     }
 
     public void onInitializeClient() {
+        ClientTickEvents.START_CLIENT_TICK.register(new DeckArrival()::tick);
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(BerthLamp.TYPE,ctx->new BerthRenderer());
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(Shuttle.TYPE,ctx->new ShuttleRenderer());
         net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin.register(ctx->
