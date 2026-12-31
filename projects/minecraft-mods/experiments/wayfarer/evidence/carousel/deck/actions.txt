@@ -1,0 +1,88 @@
+6 cmd gamerule sendCommandFeedback false
+6 cmd gamerule announceAdvancements false
+6 cmd gamemode spectator @a
+36 cmd tp @a 36.5 115 59.5 180 6
+7 cmd fill 30 110 22 42 110 61 minecraft:stone
+4 cmd fill 34 111 58 38 111 61 minecraft:spruce_planks
+4 cmd fill 31 112 51 32 112 54 minecraft:spruce_planks
+4 cmd fill 34 112 51 38 112 56 minecraft:oak_planks
+4 cmd setblock 36 112 56 minecraft:iron_block
+4 cmd setblock 35 112 56 wayfarer:motor
+4 cmd setblock 36 113 56 wayfarer:helm
+6 cmd place template minecraft:torch 35 113 52
+4 cmd setblock 35 113 52 wayfarer:carousel[facing=north]
+4 cmd item replace block 35 113 52 container.3 with minecraft:quartz
+4 cmd clear @a
+4 cmd time set 3500
+4 cmd item replace entity @a hotbar.1 with minecraft:torch 6
+4 cmd item replace entity @a hotbar.3 with minecraft:coal 5
+4 cmd item replace entity @a hotbar.4 with minecraft:stick 5
+4 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+9 cmd tp @a 36.5 112.02 59.5 180 4
+79 cmd gamemode survival @a
+14 rec loaded
+13 aim 5 36.5 113.5 56.5
+20 use
+6 shot denied
+4 close
+12 cmd tp @a 32.5 113.01 52.5 -90 18
+7 shift on
+8 aim 7 35.19 113.5625 52.5
+14 use
+6 shift off
+6 get
+15 cmd tp @a 36.5 112.02 59.5 180 4
+12 aim 5 36.5 113.5 56.5
+17 use
+6 shot plan
+10 button 检查与装配
+5 shot confirm
+45 button 确认装配
+6 close
+5 shot assembled
+5 mark aboard
+63 board
+13 aim 1 36.07 113.68 52.6
+15 use
+10 aim 3 35.81 113.5625 52.5
+14 use
+10 aim 4 35.5 113.5625 52.79
+15 use
+10 aim 5 35.5 113.5625 52.79
+14 use
+10 aim 5 35.81 113.5625 52.5
+14 use
+10 aim 5 35.5 113.5625 52.5
+14 use
+7 shift on
+11 aim 5 35.81 113.5625 52.5
+4 shot rim
+6 mark adjust
+12 use
+6 shift off
+298 aim 7 36.45 113.25 52.52
+6 shot full
+7 get
+9 mark refit
+19 helm 37
+11 button 检查与整备
+5 shot refit
+18 button 确认整备
+6 close
+9 mark stow
+62 helm 33
+6 shot paused
+9 mark drive
+96 helm 33
+5 shot running
+4 mark brake
+76 helm 0
+10 aim 7 36.45 113.25 52.52
+18 use
+11 aim 7 37.15 113.47 52.78
+4 pull
+17 use
+187 aim 7 36.45 113.25 52.52
+6 shot refilled
+5 get
+5 end

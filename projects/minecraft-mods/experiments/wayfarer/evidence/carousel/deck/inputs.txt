@@ -1,0 +1,124 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 36 cmd tp @a 36.5 115 59.5 180 6
+55 7 cmd fill 30 110 22 42 110 61 minecraft:stone
+62 4 cmd fill 34 111 58 38 111 61 minecraft:spruce_planks
+66 4 cmd fill 31 112 51 32 112 54 minecraft:spruce_planks
+70 4 cmd fill 34 112 51 38 112 56 minecraft:oak_planks
+74 4 cmd setblock 36 112 56 minecraft:iron_block
+78 4 cmd setblock 35 112 56 wayfarer:motor
+82 4 cmd setblock 36 113 56 wayfarer:helm
+86 6 cmd place template minecraft:torch 35 113 52
+92 4 cmd setblock 35 113 52 wayfarer:carousel[facing=north]
+96 4 cmd item replace block 35 113 52 container.3 with minecraft:quartz
+100 4 cmd clear @a
+104 4 cmd time set 3500
+108 4 cmd item replace entity @a hotbar.1 with minecraft:torch 6
+112 4 cmd item replace entity @a hotbar.3 with minecraft:coal 5
+116 4 cmd item replace entity @a hotbar.4 with minecraft:stick 5
+120 4 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+124 9 cmd tp @a 36.5 112.02 59.5 180 4
+133 79 cmd gamemode survival @a
+212 14 rec loaded
+226 13 aim 5 36.5 113.5 56.5
+239 20 use
+239 pick class_2339{x=36, y=113, z=56} display=(36.5, 113.51774431424488, 56.9375) local=(36.5, 113.51774431424488, 56.9375) 1 link_rule shift=false
+259 6 shot denied
+259 已将截图保存为denied.png
+265 4 close
+269 12 cmd tp @a 32.5 113.01 52.5 -90 18
+281 7 shift on
+288 8 aim 7 35.19 113.5625 52.5
+296 14 use
+296 pick class_2339{x=35, y=113, z=52} display=(35.19057879775345, 113.5625, 52.5) local=(35.19057879775345, 113.5625, 52.5) 0 air shift=true
+310 6 shift off
+316 6 get
+316 bag 0.quartz=1|1.torch=6|3.coal=5|4.stick=5|5.link_rule=1| eye (32.5, 114.62000000476837, 52.5) hit (36.0, 113.69965902263085, 52.5)
+322 15 cmd tp @a 36.5 112.02 59.5 180 4
+337 12 aim 5 36.5 113.5 56.5
+349 17 use
+349 pick class_2339{x=36, y=113, z=56} display=(36.5, 113.51774431424488, 56.9375) local=(36.5, 113.51774431424488, 56.9375) 1 link_rule shift=false
+366 6 shot plan
+367 已将截图保存为plan.png
+372 10 button 检查与装配
+372 press 检查与装配
+382 5 shot confirm
+382 已将截图保存为confirm.png
+387 45 button 确认装配
+387 press 确认装配
+394 keel class_2338{x=-28665856, y=127, z=12290049} id 10
+432 6 close
+438 5 shot assembled
+438 已将截图保存为assembled.png
+443 5 mark aboard
+448 63 board
+511 13 aim 1 36.07 113.68 52.6
+524 15 use
+524 pick class_2339{x=-28665856, y=128, z=12290045} display=(36.006013829261065, 113.98080939985232, 53.0) local=(-2.866585599398617E7, 128.98080939985232, 1.2290046E7) 6 torch shift=false
+539 10 aim 3 35.81 113.5625 52.5
+549 14 use
+549 pick class_2339{x=-28665857, y=128, z=12290045} display=(35.80989399552345, 113.5625, 52.49975272081792) local=(-2.8665856190106004E7, 128.5625, 1.229004549975272E7) 5 coal shift=false
+563 10 aim 4 35.5 113.5625 52.79
+573 15 use
+573 pick class_2339{x=-28665857, y=128, z=12290045} display=(35.49998218566179, 113.5625, 52.78998916968703) local=(-2.8665856500017814E7, 128.5625, 1.229004578998917E7) 5 stick shift=false
+588 10 aim 5 35.5 113.5625 52.79
+598 14 use
+598 pick class_2339{x=-28665857, y=128, z=12290045} display=(35.49998218566179, 113.5625, 52.78998916968703) local=(-2.8665856500017814E7, 128.5625, 1.229004578998917E7) 1 link_rule shift=false
+612 10 aim 5 35.81 113.5625 52.5
+622 14 use
+622 pick class_2339{x=-28665857, y=128, z=12290045} display=(35.80989399552345, 113.5625, 52.49975272081792) local=(-2.8665856190106004E7, 128.5625, 1.229004549975272E7) 1 link_rule shift=false
+636 10 aim 5 35.5 113.5625 52.5
+646 14 use
+646 pick class_2339{x=-28665857, y=128, z=12290045} display=(35.49986457824707, 113.5625, 52.49992217682302) local=(-2.866585650013542E7, 128.5625, 1.2290045499922177E7) 1 link_rule shift=false
+660 7 shift on
+667 11 aim 5 35.81 113.5625 52.5
+678 4 shot rim
+678 已将截图保存为rim.png
+682 6 mark adjust
+688 12 use
+688 pick class_2339{x=-28665857, y=128, z=12290045} display=(35.80989494174719, 113.5625, 52.49977396428585) local=(-2.866585619010506E7, 128.5625, 1.2290045499773964E7) 1 link_rule shift=true
+700 6 shift off
+706 298 aim 7 36.45 113.25 52.52
+1004 6 shot full
+1004 已将截图保存为full.png
+1010 7 get
+1010 bag 0.quartz=1|1.torch=6|5.link_rule=1| eye (35.87000000104308, 114.62000000476837, 53.84999999962747) hit (36.45017579942942, 113.25, 52.519858453422785)
+1017 9 mark refit
+1026 19 helm 37
+1026 control 37 pilot=true ticks=15 gear=0 note=
+1045 11 button 检查与整备
+1045 press 检查与整备
+1056 5 shot refit
+1056 已将截图保存为refit.png
+1061 18 button 确认整备
+1061 press 确认整备
+1079 6 close
+1085 9 mark stow
+1094 62 helm 33
+1094 control 33 pilot=true ticks=16 gear=0 note=
+1156 6 shot paused
+1157 已将截图保存为paused.png
+1162 9 mark drive
+1171 96 helm 33
+1171 control 33 pilot=true ticks=15 gear=0 note=
+1267 5 shot running
+1267 已将截图保存为running.png
+1272 4 mark brake
+1276 76 helm 0
+1276 control 0 pilot=true ticks=14 gear=1 note=
+1352 10 aim 7 36.45 113.25 52.52
+1362 18 use
+1362 pick class_2339{x=-28665856, y=128, z=12290045} display=(36.45028488710523, 113.39000995774293, 47.65624864958227) local=(-2.8665855549885545E7, 128.25, 1.2290045519834092E7) 0 air shift=false
+1380 11 aim 7 37.15 113.47 52.78
+1391 4 pull
+1395 17 use
+1395 pick class_2339{x=-28665855, y=128, z=12290045} display=(37.0001534819603, 113.74504191118066, 48.041999427601695) local=(-2.8665855E7, 128.60503201663087, 1.2290045905560648E7) 0 air shift=false
+1396 take 8 torch
+1412 187 aim 7 36.45 113.25 52.52
+1599 6 shot refilled
+1600 已将截图保存为refilled.png
+1605 5 get
+1605 bag 0.quartz=1|1.torch=14|5.link_rule=1| eye (35.870100516825914, 114.76000974683097, 48.986392460763454) hit (36.45027620345354, 113.39000995774254, 47.65625113248825)
+1610 5 end
