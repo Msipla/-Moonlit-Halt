@@ -1,0 +1,131 @@
+--- a/Probe.java
++++ b/Probe.java
+@@ -94,0 +95,5 @@
++    var barrel=(Container)p.serverLevel().getBlockEntity(k.offset(Whitecap.FREIGHT));
++    if(barrel==null||!barrel.isEmpty()){log("FAIL no hold");finished=true;return;}
++    barrel.setItem(0,new ItemStack(Items.BREAD).setHoverName(net.minecraft.network.chat.Component.literal("白桅号的午饭")));
++    p.getFoodData().setFoodLevel(11);
++    p.getInventory().setItem(0,ItemStack.EMPTY);
+@@ -108 +113,5 @@
+-    if(++wait>680){live=false;log("FAIL time");finished=true;return;}
++    var barrel=(Container)p.serverLevel().getBlockEntity(k.offset(Whitecap.FREIGHT));
++    log("meal,"+time+","+barrel.countItem(Items.BREAD)+","+p.getInventory().countItem(Items.BREAD)+","+p.getFoodData().getFoodLevel()+","+p.isUsingItem()+","+p.containerMenu.getClass().getSimpleName()+","+p.containerMenu.getCarried().getCount());
++    if(abort&&brake==0){d.input(p,0);brake=1;}
++    if(brake>0&&++brake==120){live=false;finished=true;log("park "+p.position()+" "+sh.isStatic());return;}
++    if(++wait>1400){live=false;log("FAIL time");finished=true;return;}
+@@ -114,2 +123,2 @@
+-      case 215->{d.input(p,0);phase=14;}
+-      case 340->{live=false;log("end "+p.position()+" "+sh.isStatic());finished=true;}
++
++
+@@ -120 +129 @@
+-    if(finished||tick>1200){end(c);return;}
++    if(finished||tick>1750){end(c);return;}
+@@ -137,5 +146 @@
+-        c.options.keyUp.setDown(t>=9&&t<14);
+-        c.options.keyDown.setDown(t>=25&&t<30);
+-        c.options.keyJump.setDown(t==39);
+-        if(t<=54)log("input,"+tick+","+t+","+c.options.keyUp.isDown()+","+c.options.keyDown.isDown()+","+c.options.keyJump.isDown());
+-        if(t==88)shot(c,"aboard");
++        move(c);
+@@ -142,0 +148,100 @@
++ }
++ void panel(Minecraft c){
++    if(c.screen==null)KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM.getOrCreate(com.mojang.blaze3d.platform.InputConstants.KEY_G));
++ }
++ void choose(Minecraft c,String text,String alt){
++    if(c.screen!=null)for(var el:c.screen.children())if(el instanceof net.minecraft.client.gui.components.AbstractWidget b&&b.visible&&b.active){
++        String actual=b.getMessage().getString();if(actual.equals(text)||actual.equals(alt)){
++           press(c,b.getX()+b.getWidth()/2,b.getY()+b.getHeight()/2);
++           log("click "+tick+" "+actual);return;
++        }
++    }
++    log("FAIL no control "+text+" "+c.screen);abort=true;
++ }
++ record Stop(double x,double z,String name){}
++ final Stop[] route={
++    new Stop(.5,13.5,"passage"),new Stop(8.5,13.52,"crossing"),
++    new Stop(8.5,15.65,"store"),new Stop(8.5,13.52,"meal"),
++    new Stop(-5.64,13.52,"shop"),new Stop(5.47,13.52,"cross"),new Stop(5.47,9.6,"galley"),new Stop(-5.75,9.5,"port"),new Stop(-5.75,1.45,"salon"),
++    new Stop(.5,1.45,"mid"),new Stop(.5,-5.5,"central"),new Stop(-4.1,-5.5,"bunk"),
++    new Stop(.5,-5.5,"back"),new Stop(.5,-9.45,"door"),new Stop(.5,-17,"helm")
++ };
++ int stop,walk,rest;
++ volatile int brake;
++ volatile boolean abort;
++ void aim(Minecraft c, double x,double y,double z){
++    var h=VSGameUtilsKt.getLoadedShipManagingPos(c.level,k);
++    var a=h.getRenderTransform().getShipToWorld().transformPosition(new Vector3d(k.getX()+x,k.getY()+y,k.getZ()+z));
++    var eye=c.player.getEyePosition();
++    double dx=a.x-eye.x,dz=a.z-eye.z;
++    c.player.setYRot((float)Math.toDegrees(-Math.atan2(dx,dz)));
++    c.player.setXRot((float)Math.toDegrees(-Math.atan2(a.y-eye.y,Math.hypot(dx,dz))));
++ }
++ void right(Minecraft c){
++    log("use "+tick+" "+c.hitResult);
++    KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.Type.MOUSE.getOrCreate(1));
++ }
++ void move(Minecraft c){
++    if(abort){c.options.keyUp.setDown(false);c.options.keyUse.setDown(false);return;}
++    if(stop>=route.length)return;
++    Stop target=route[stop];var h=VSGameUtilsKt.getLoadedShipManagingPos(c.level,k);
++    var q=c.player.position();
++    var v=h.getWorldToShip().transformPosition(new Vector3d(q.x,q.y,q.z)).sub(k.getX(),k.getY(),k.getZ());
++    if(rest==0){
++        if(++walk>165){log("FAIL stuck "+target+" "+v);shot(c,"stuck");abort=true;return;}
++        if(Math.hypot(target.x-v.x,target.z-v.z)>.23){
++            aim(c,target.x,3.21,target.z);
++            c.player.setXRot(12);c.options.keyUp.setDown(true);return;
++        }
++        c.options.keyUp.setDown(false);
++        log("reach "+target.name+" "+tick+" "+v);
++    }
++    int t=++rest, duration=11;
++    if(t==3)c.options.keyUp.setDown(false);
++    switch(target.name){
++      case "store"->{
++        duration=60;
++        if(t<=13)aim(c,9.5,2.55,16.5);
++        if(t==13)right(c);
++        if(t==27)shot(c,"store");
++        if(t==32){
++            if(c.player.containerMenu instanceof net.minecraft.world.inventory.ChestMenu m&&m.getSlot(0).getItem().is(Items.BREAD)){
++                log("remove "+tick+" "+m.getSlot(0).getItem().getHoverName().getString());
++                c.gameMode.handleInventoryMouseClick(m.containerId,0,0,net.minecraft.world.inventory.ClickType.QUICK_MOVE,c.player);
++            }else log("FAIL barrel "+c.screen);
++        }
++        if(t==45&&c.screen!=null)c.screen.onClose();
++      }
++      case "meal"->{
++        duration=69;
++        if(t==3){
++            for(int i=0;i<9;i++)if(c.player.getInventory().getItem(i).is(Items.BREAD))c.player.getInventory().selected=i;
++            c.player.setXRot(-24);
++        }
++        if(t==9){log("eat "+tick+" "+c.player.getMainHandItem());c.options.keyUse.setDown(true);}
++        if(t==32)shot(c,"meal");
++        if(t==49)c.options.keyUse.setDown(false);
++        if(t==60)log("food "+tick+" "+c.player.getFoodData().getFoodLevel());
++      }
++      case "shop"->{
++        duration=40;
++        if(t<=12)aim(c,-6.5,2.5,15.5);
++        if(t==12)right(c);
++        if(t==25){log("work "+tick+" "+c.screen);shot(c,"work");}
++        if(t==34&&c.screen!=null)c.screen.onClose();
++      }
++      case "bunk"->{if(t==6)shot(c,"bunk");}
++      case "door"->{
++        duration=24;
++        if(t<=10)aim(c,.5,3.37,-10.9);
++        if(t==10)right(c);
++      }
++      case "helm"->{
++        duration=60;
++        if(t==9)panel(c);
++        if(t==27)shot(c,"helm");
++        if(t==33){choose(c,"制动驻停","制动驻停");brake=1;}
++        if(t==42&&c.screen!=null)c.screen.onClose();
++      }
++    }
++    if(t>=duration){rest=walk=0;stop++;}

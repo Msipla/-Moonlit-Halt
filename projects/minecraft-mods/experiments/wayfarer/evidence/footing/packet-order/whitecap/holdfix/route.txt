@@ -1,0 +1,36 @@
+0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb  mods/api.jar
+f3d1cb7f300d4c4b5d5e08a3bd3dcb1d762bb3552eca30f2fe921ef4ce2af800  mods/lamplight.jar
+feb3be3c58bd937bfa376c0becf56889e28a43d33777a2e2b7c44a1d1c97162b  mods/probe.jar
+5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  mods/vs.jar
+
+language zh_cn Bread
+language zh_cn Bread
+blueprint 19 × 63 × 19 blocks=4757
+room 滑舱 null null weight=112
+room 开顶升舱 null null weight=136
+rig 22
+choice 29
+launch null ms=1444
+Saved screenshot as stern.png
+Saved screenshot as bow.png
+board (0.5, 72.0, -16.5) dev.mispla.wayfarer.Drive@cbcd054
+enter LAND true true true
+wall 1798706384499 407
+reach passage 416 ( 6.224E-1  2.000E+0  1.353E+1)
+reach crossing 465 ( 8.395E+0  2.000E+0  1.357E+1)
+reach store 486 ( 8.521E+0  2.000E+0  1.548E+1)
+use 498 net.minecraft.class_3965@4c475219
+Saved screenshot as store.png
+remove 517 白桅号的午饭
+reach meal 557 ( 8.480E+0  2.000E+0  1.361E+1)
+eat 565 1 bread
+Saved screenshot as meal.png
+food 616 20
+reach shop 692 (-5.519E+0  2.000E+0  1.363E+1)
+use 703 net.minecraft.class_3965@58741321
+work 716 net.minecraft.class_4895@1969240
+Saved screenshot as work.png
+FAIL stuck Stop[x=-5.75, z=9.5, name=port] (-5.762E+0  2.000E+0  1.337E+1)
+Saved screenshot as stuck.png
+park (3.593308597803116, 69.92070756410234, -71.24281787127256) true
+observed 445 render samples

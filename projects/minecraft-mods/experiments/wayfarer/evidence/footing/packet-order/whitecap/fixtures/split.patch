@@ -1,0 +1,9 @@
+--- a/ContactTrace.java
++++ b/ContactTrace.java
+@@ -33,0 +34 @@
++    public static boolean turning(){var p=probe;return p!=null&&p.phase==13&&p.live;}
+--- a/contact.mixins.json
++++ b/contact.mixins.json
+@@ -5 +5 @@
+-  "mixins": ["MotionHooks", "PlayerHooks", "PositionHooks"],
++  "mixins": ["MotionHooks", "PlayerHooks", "PositionHooks", "SplitHooks"],

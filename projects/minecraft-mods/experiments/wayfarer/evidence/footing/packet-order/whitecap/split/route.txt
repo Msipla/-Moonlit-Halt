@@ -1,0 +1,93 @@
+0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb  mods/api.jar
+f3d1cb7f300d4c4b5d5e08a3bd3dcb1d762bb3552eca30f2fe921ef4ce2af800  mods/lamplight.jar
+0e546baee7415852fadb9009cf76306cc783a4f9a3d488d4460cc2bab91bba47  mods/probe.jar
+5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  mods/vs.jar
+
+language zh_cn Bread
+language zh_cn Bread
+blueprint 19 × 63 × 19 blocks=4757
+room 滑舱 null null weight=112
+room 开顶升舱 null null weight=136
+rig 22
+choice 29
+launch null ms=1241
+Saved screenshot as stern.png
+Saved screenshot as bow.png
+board (0.5, 72.0, -16.5) dev.mispla.wayfarer.Drive@7d1dd8ed
+enter LAND true true true
+wall 1798706293515 409
+input,409,1,false,false,false
+input,410,2,false,false,false
+input,411,3,false,false,false
+input,412,4,false,false,false
+input,413,5,false,false,false
+input,414,6,false,false,false
+pause 7
+input,415,7,false,false,false
+input,416,8,false,false,false
+input,417,9,true,false,false
+input,418,10,true,false,false
+input,419,11,true,false,false
+input,420,12,true,false,false
+input,421,13,true,false,false
+pause 14
+input,422,14,false,false,false
+input,423,15,false,false,false
+input,424,16,false,false,false
+input,425,17,false,false,false
+input,426,18,false,false,false
+input,427,19,false,false,false
+input,428,20,false,false,false
+pause 21
+input,429,21,false,false,false
+input,430,22,false,false,false
+input,431,23,false,false,false
+input,432,24,false,false,false
+input,433,25,false,true,false
+input,434,26,false,true,false
+input,435,27,false,true,false
+pause 28
+input,436,28,false,true,false
+input,437,29,false,true,false
+input,438,30,false,false,false
+input,439,31,false,false,false
+input,440,32,false,false,false
+input,441,33,false,false,false
+input,442,34,false,false,false
+pause 35
+input,443,35,false,false,false
+input,444,36,false,false,false
+input,445,37,false,false,false
+input,446,38,false,false,false
+input,447,39,false,false,true
+input,448,40,false,false,false
+input,449,41,false,false,false
+pause 42
+input,450,42,false,false,false
+input,451,43,false,false,false
+input,452,44,false,false,false
+input,453,45,false,false,false
+input,454,46,false,false,false
+input,455,47,false,false,false
+input,456,48,false,false,false
+pause 49
+input,457,49,false,false,false
+input,458,50,false,false,false
+input,459,51,false,false,false
+input,460,52,false,false,false
+input,461,53,false,false,false
+input,462,54,false,false,false
+pause 56
+pause 63
+pause 70
+pause 77
+pause 84
+Saved screenshot as aboard.png
+pause 91
+pause 98
+pause 105
+pause 112
+pause 119
+pause 126
+end (0.09569943323731422, 69.9207748375709, -35.08450988586992) true
+observed 147 render samples

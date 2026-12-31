@@ -1,0 +1,49 @@
+0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb  mods/api.jar
+f3d1cb7f300d4c4b5d5e08a3bd3dcb1d762bb3552eca30f2fe921ef4ce2af800  mods/lamplight.jar
+cf442797bcae844be12d605eeaaaa45fe62aef6ecb085e52372bb2af0b2282d0  mods/probe.jar
+5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  mods/vs.jar
+
+language zh_cn Bread
+language zh_cn Bread
+blueprint 19 × 63 × 19 blocks=4757
+room 滑舱 null null weight=112
+room 开顶升舱 null null weight=136
+rig 22
+choice 29
+launch null ms=941
+Saved screenshot as stern.png
+Saved screenshot as bow.png
+board (0.5, 72.0, -16.5) dev.mispla.wayfarer.Drive@4b8bf27f
+enter LAND true true true
+wall 1798706172783 407
+reach passage 412 ( 4.959E-1  2.000E+0  1.367E+1)
+reach crossing 461 ( 8.427E+0  2.000E+0  1.352E+1)
+reach store 483 ( 8.509E+0  2.000E+0  1.562E+1)
+use 495 net.minecraft.class_3965@25289be3
+Saved screenshot as store.png
+remove 514 白桅号的午饭
+reach meal 555 ( 8.500E+0  2.000E+0  1.354E+1)
+eat 563 1 bread
+Saved screenshot as meal.png
+food 614 16
+reach shop 691 (-5.619E+0  2.000E+0  1.359E+1)
+use 702 net.minecraft.class_3965@1169317f
+work 715 net.minecraft.class_4895@75f66a39
+Saved screenshot as work.png
+reach cross 784 ( 5.324E+0  2.000E+0  1.361E+1)
+reach galley 816 ( 5.469E+0  2.000E+0  9.777E+0)
+reach port 881 (-5.632E+0  2.000E+0  9.638E+0)
+reach salon 933 (-5.632E+0  2.000E+0  1.614E+0)
+reach mid 974 ( 5.136E-1  2.047E+0  1.569E+0)
+reach central 1021 ( 5.404E-1  2.047E+0 -5.335E+0)
+reach bunk 1055 (-4.040E+0  2.000E+0 -5.355E+0)
+Saved screenshot as bunk.png
+reach back 1089 ( 4.156E-1  2.047E+0 -5.408E+0)
+reach door 1119 ( 5.075E-1  2.000E+0 -9.258E+0)
+use 1128 net.minecraft.class_3965@49333eea
+reach helm 1178 ( 5.007E-1  2.000E+0 -1.681E+1)
+Saved screenshot as helm.png
+press 157 254 航行控制台 true
+click 1210 制动驻停
+park (27.70147217810154, 69.92059003510546, -135.87390307709575) true
+observed 598 render samples
