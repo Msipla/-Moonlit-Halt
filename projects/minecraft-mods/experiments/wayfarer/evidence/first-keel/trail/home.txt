@@ -1,0 +1,28 @@
+[17:10:05] [Render thread/INFO]: [STDOUT]: TRAIL stage 3 step=33 ms=1654
+[17:10:07] [Render thread/INFO]: [STDOUT]: TRAIL step=70 pos=(-46.13352543503802, 73.0, -263.55716951439257) depth=1 stone=4 stage=3
+[17:10:10] [Render thread/INFO]: [STDOUT]: TRAIL stage 4 step=130 ms=6518
+[17:10:10] [Render thread/INFO]: [STDOUT]: TRAIL step=140 pos=(-51.58099020274343, 78.0, -263.55716951439257) depth=1 stone=4 stage=4
+[17:10:10] [Render thread/INFO]: [STDOUT]: TRAIL open SUCCESS
+[17:10:10] [Render thread/INFO]: [STDOUT]: TRAIL stage 5 step=142 ms=7112
+[17:10:11] [Render thread/INFO]: [STDOUT]: TRAIL stage 6 step=147 ms=7365
+[17:10:11] [Render thread/INFO]: [STDOUT]: TRAIL result 1 stone_pickaxe
+[17:10:11] [Render thread/INFO]: [STDOUT]: TRAIL stage 7 step=151 ms=7561
+[17:10:11] [Render thread/INFO]: [STDOUT]: TRAIL stage 10 step=159 ms=7951
+[17:10:13] [Render thread/INFO]: [STDOUT]: TRAIL pick confirmed t=1238 (-51.58099020274343, 78.0, -263.55716951439257)
+[17:10:13] [IO-Worker-8/INFO]: [STDOUT]: TRAIL Saved screenshot as Trail01-stone.png
+[17:10:15] [Render thread/INFO]: [STDOUT]: TRAIL birch class_2338{x=-52, y=81, z=-264}
+[17:10:15] [Render thread/INFO]: [STDOUT]: TRAIL stage 1 step=30 ms=1452
+[17:10:18] [Render thread/INFO]: [STDOUT]: TRAIL stage 2 step=93 ms=4593
+[17:10:18] [Render thread/INFO]: [STDOUT]: TRAIL stage 3 step=106 ms=5253
+[17:10:19] [Render thread/INFO]: [STDOUT]: TRAIL result 4 birch_planks
+[17:10:19] [Render thread/INFO]: [STDOUT]: TRAIL stage 4 step=110 ms=5451
+[17:10:19] [Render thread/INFO]: [STDOUT]: TRAIL stage 5 step=118 ms=5853
+[17:10:19] [Render thread/INFO]: [STDOUT]: TRAIL result 4 stick
+[17:10:19] [Render thread/INFO]: [STDOUT]: TRAIL stage 6 step=122 ms=6056
+[17:10:20] [Render thread/INFO]: [STDOUT]: TRAIL stage 7 step=130 ms=6459
+[17:10:20] [Render thread/INFO]: [STDOUT]: TRAIL result 4 teak_floor
+[17:10:20] [Render thread/INFO]: [STDOUT]: TRAIL stage 8 step=134 ms=6660
+[17:10:21] [Render thread/INFO]: [STDOUT]: TRAIL first part pos=(-51.58099020274343, 78.0, -263.55716951439257) step=162 floor=4
+[17:10:21] [Render thread/INFO]: [STDOUT]: TRAIL stage 9 step=162 ms=8072
+[17:10:21] [IO-Worker-8/INFO]: [STDOUT]: TRAIL Saved screenshot as Trail01-floor162.png
+[17:10:24] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved

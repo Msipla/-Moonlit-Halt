@@ -1,0 +1,50 @@
+[16:57:15] [Render thread/INFO]: [STDOUT]: TRAIL stage 1 step=35 ms=1689
+[16:57:15] [Render thread/INFO]: [STDOUT]: TRAIL stage 2 step=37 ms=1816
+[16:57:15] [Render thread/INFO]: [STDOUT]: TRAIL stage 1 step=43 ms=2105
+[16:57:16] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-50, y=76, z=-264} Block{minecraft:grass_block}[snowy=false]
+[16:57:17] [Render thread/INFO]: [STDOUT]: TRAIL stage 2 step=68 ms=3344
+[16:57:17] [Render thread/INFO]: [STDOUT]: TRAIL step=70 pos=(-50.15578400104219, 77.0, -263.55716951439257) depth=2 stone=0 stage=2
+[16:57:17] [Render thread/INFO]: [STDOUT]: TRAIL stage 1 step=73 ms=3613
+[16:57:17] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-49, y=76, z=-264} Block{minecraft:grass_block}[snowy=false]
+[16:57:18] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-49, y=75, z=-264} Block{minecraft:dirt}
+[16:57:19] [Render thread/INFO]: [STDOUT]: TRAIL stage 2 step=124 ms=6145
+[16:57:20] [Render thread/INFO]: [STDOUT]: TRAIL stage 1 step=129 ms=6416
+[16:57:20] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-48, y=76, z=-264} Block{minecraft:grass_block}[snowy=false]
+[16:57:20] [Render thread/INFO]: [STDOUT]: TRAIL step=140 pos=(-48.30000001192093, 75.0, -263.55716951439257) depth=4 stone=0 stage=1
+[16:57:21] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-48, y=75, z=-264} Block{minecraft:dirt}
+[16:57:22] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-48, y=74, z=-264} Block{minecraft:dirt}
+[16:57:23] [Render thread/INFO]: [STDOUT]: TRAIL stage 2 step=201 ms=9985
+[16:57:24] [Render thread/INFO]: [STDOUT]: TRAIL stage 1 step=206 ms=10255
+[16:57:24] [Render thread/INFO]: [STDOUT]: TRAIL step=210 pos=(-47.40516886157895, 74.23152379758702, -263.55716951439257) depth=5 stone=0 stage=1
+[16:57:24] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-47, y=75, z=-264} Block{minecraft:dirt}
+[16:57:25] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-47, y=74, z=-264} Block{minecraft:dirt}
+[16:57:26] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-47, y=73, z=-264} Block{minecraft:dirt}
+[16:57:27] [Render thread/INFO]: [STDOUT]: TRAIL stage 2 step=275 ms=13674
+[16:57:27] [Render thread/INFO]: [STDOUT]: TRAIL step=280 pos=(-46.673093625672465, 74.0, -263.55716951439257) depth=5 stone=0 stage=2
+[16:57:27] [Render thread/INFO]: [STDOUT]: TRAIL stage 1 step=280 ms=13932
+[16:57:28] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-46, y=74, z=-264} Block{minecraft:dirt}
+[16:57:29] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-46, y=73, z=-264} Block{minecraft:dirt}
+[16:57:30] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-46, y=72, z=-264} Block{minecraft:dirt}
+[16:57:31] [Render thread/INFO]: [STDOUT]: TRAIL stage 2 step=349 ms=17390
+[16:57:31] [Render thread/INFO]: [STDOUT]: TRAIL step=350 pos=(-46.30000001192093, 73.0, -263.55716951439257) depth=6 stone=0 stage=2
+[16:57:31] [Render thread/INFO]: [STDOUT]: TRAIL stage 1 step=354 ms=17640
+[16:57:31] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-45, y=73, z=-264} Block{minecraft:dirt}
+[16:57:32] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-45, y=72, z=-264} Block{minecraft:dirt}
+[16:57:33] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-45, y=71, z=-264} Block{minecraft:stone}
+[16:57:34] [Render thread/INFO]: [STDOUT]: TRAIL step=420 pos=(-45.30000001192093, 72.0, -263.55716951439257) depth=7 stone=0 stage=1
+[16:57:35] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-45, y=72, z=-264} Block{minecraft:dirt}
+[16:57:35] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-45, y=71, z=-264} Block{minecraft:stone}
+[16:57:36] [Render thread/INFO]: [STDOUT]: TRAIL stage 2 step=455 ms=22678
+[16:57:36] [Render thread/INFO]: [STDOUT]: TRAIL stage 1 step=460 ms=22951
+[16:57:37] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-44, y=72, z=-264} Block{minecraft:dirt}
+[16:57:38] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-44, y=71, z=-264} Block{minecraft:stone}
+[16:57:38] [Render thread/INFO]: [STDOUT]: TRAIL step=490 pos=(-44.30000001192093, 71.0, -263.55716951439257) depth=8 stone=1 stage=1
+[16:57:39] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-44, y=70, z=-264} Block{minecraft:stone}
+[16:57:40] [Render thread/INFO]: [STDOUT]: TRAIL stage 2 step=545 ms=27190
+[16:57:41] [Render thread/INFO]: [STDOUT]: TRAIL stage 1 step=550 ms=27446
+[16:57:41] [Render thread/INFO]: [STDOUT]: TRAIL dig class_2338{x=-43, y=71, z=-264} Block{minecraft:stone}
+[16:57:41] [Render thread/INFO]: [STDOUT]: TRAIL step=560 pos=(-43.30000001192093, 70.0, -263.55716951439257) depth=9 stone=3 stage=1
+[16:57:42] [Render thread/INFO]: [STDOUT]: TRAIL unsafe or different tool Block{minecraft:gravel} at=(-43.30000001192093, 70.0, -263.55716951439257) step=585 stone=3
+[16:57:42] [Render thread/INFO]: [STDOUT]: TRAIL stage 9 step=585 ms=29208
+[16:57:43] [IO-Worker-4/INFO]: [STDOUT]: TRAIL Saved screenshot as Trail01-mine585.png
+[16:57:45] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
