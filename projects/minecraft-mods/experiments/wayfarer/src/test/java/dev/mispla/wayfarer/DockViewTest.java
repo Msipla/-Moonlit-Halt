@@ -8,6 +8,22 @@ import org.joml.Vector3f;
 /** Check actual pose matrices at minimum GUI size without a GPU or window. */
 final class DockViewTest {
     static void check() {
+        // Real block registration needs Fabric. Here test the projection at the ship's full extent.
+        var low=new BlockPos(-9,0,-32);
+        var high=new BlockPos(9,18,30);
+        var ship=new Hull.Blueprint(Map.of(),low,high);
+        var view=new DockView();
+        view.turn(86,68,0);
+        view.update(320);
+        for(var section:ShipyardSection.values())for(var stop:section.stops){
+            var p=stop.at();
+            if(p.getY()>section.cut || p.getY()<low.getY() || p.getX()<low.getX() || p.getX()>high.getX()
+                    || p.getZ()<low.getZ() || p.getZ()>high.getZ())throw new AssertionError("Outside cut "+stop);
+            var stack=new PoseStack();
+            view.apply(stack,ship,section.cut,p,178,142,2.5f);
+            var pin=stack.last().pose().transformPosition(p.getX()+.5f,p.getY()+.5f,p.getZ()+.5f,new Vector3f());
+            if(pin.lengthSquared()>.001f)throw new AssertionError("Off center "+stop);
+        }
         inspect(new Hull.Blueprint(Map.of(), new BlockPos(-15, -3, -15), new BlockPos(15, 15, 15)));
         inspect(new Hull.Blueprint(Map.of(), new BlockPos(-2, -1, -9), new BlockPos(4, 8, 13)));
     }
