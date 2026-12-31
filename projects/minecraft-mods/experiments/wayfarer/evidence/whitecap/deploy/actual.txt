@@ -1,0 +1,34 @@
+[16:07:45] [Server thread/INFO]: [STDOUT]: CHECK/ blueprint 19 × 63 × 19 blocks=4765
+[16:07:45] [Server thread/INFO]: [STDOUT]: CHECK/ room 滑舱 null null weight=112
+[16:07:45] [Server thread/INFO]: [STDOUT]: CHECK/ room 开顶升舱 null null weight=136
+[16:07:45] [Server thread/INFO]: [STDOUT]: CHECK/ rig 22
+[16:07:48] [IO-Worker-5/INFO]: [STDOUT]: CHECK/ Saved screenshot as Whitecap3-plan.png
+[16:07:49] [Server thread/INFO]: [STDOUT]: CHECK/ choice 29
+[16:07:52] [Server thread/INFO]: [STDOUT]: CHECK/ launch null ms=2834
+[16:07:54] [IO-Worker-8/INFO]: [STDOUT]: CHECK/ Saved screenshot as Whitecap3-stern.png
+[16:07:56] [IO-Worker-8/INFO]: [STDOUT]: CHECK/ Saved screenshot as Whitecap3-bow.png
+[16:07:56] [Server thread/INFO]: [STDOUT]: CHECK/ on deck (0.5, 72.0, -16.5) dev.mispla.wayfarer.Drive@1a1c303e
+[16:07:56] [Server thread/INFO]: [STDOUT]: CHECK/ core class_2338{x=-28669952, y=119, z=12290048} sealed=true null
+[16:07:56] [Server thread/INFO]: [STDOUT]: CHECK/ paired=true key=0
+[16:07:56] [Server thread/INFO]: [STDOUT]: CHECK/ state true true true [SlidePlan[low=class_2338{x=-3, y=6, z=3}, high=class_2338{x=3, y=10, z=9}, face=up, travel=3, split=true], SlidePlan[low=class_2338{x=5, y=1, z=-7}, high=class_2338{x=9, y=5, z=-2}, face=east, travel=4, split=false]]
+[16:07:56] [Server thread/INFO]: [STDOUT]: CHECK/ survey size 4765
+[16:07:56] [Server thread/INFO]: [STDOUT]: CHECK/ actual 开顶升舱 null null
+[16:07:56] [Server thread/INFO]: [STDOUT]: CHECK/ actual 滑舱 null null
+[16:07:56] [Server thread/INFO]: [STDOUT]: CHECK/ slide true
+[16:07:57] [Server thread/INFO]: [STDOUT]: CHECK/ rooms false false moving=true
+[16:07:57] [IO-Worker-8/INFO]: [STDOUT]: CHECK/ Saved screenshot as Whitecap3-notice.png
+[16:07:58] [IO-Worker-4/INFO]: [STDOUT]: CHECK/ Saved screenshot as Whitecap3-stroke260.png
+[16:07:59] [Server thread/INFO]: [STDOUT]: CHECK/ rooms false false moving=true
+[16:07:59] [IO-Worker-4/INFO]: [STDOUT]: CHECK/ Saved screenshot as Whitecap3-stroke286.png
+[16:08:00] [Server thread/INFO]: [STDOUT]: CHECK/ rooms true false moving=true
+[16:08:00] [IO-Worker-4/INFO]: [STDOUT]: CHECK/ Saved screenshot as Whitecap3-stroke315.png
+[16:08:02] [Server thread/INFO]: [STDOUT]: CHECK/ rooms true false moving=true
+[16:08:02] [IO-Worker-4/INFO]: [STDOUT]: CHECK/ Saved screenshot as Whitecap3-stroke350.png
+[16:08:04] [Server thread/INFO]: [STDOUT]: CHECK/ rooms true false moving=true
+[16:08:04] [IO-Worker-8/INFO]: [STDOUT]: CHECK/ Saved screenshot as Whitecap3-stroke390.png
+[16:08:05] [Server thread/INFO]: [STDOUT]: CHECK/ rooms true true moving=false
+[16:08:06] [IO-Worker-8/INFO]: [STDOUT]: CHECK/ Saved screenshot as Whitecap3-stroke420.png
+[16:08:07] [Server thread/INFO]: [STDOUT]: CHECK/ rooms true true moving=false
+[16:08:07] [IO-Worker-8/INFO]: [STDOUT]: CHECK/ Saved screenshot as Whitecap3-stroke460.png
+[16:08:09] [IO-Worker-8/INFO]: [STDOUT]: CHECK/ Saved screenshot as Whitecap3-table.png
+[16:08:10] [IO-Worker-8/INFO]: [STDOUT]: CHECK/ Saved screenshot as Whitecap3-night.png
