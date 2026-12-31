@@ -1,0 +1,2 @@
+/parts/* binary
+*.cmd text eol=crlf
