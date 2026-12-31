@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 重进、转弯同包验证，白桅号实航 235 对，查加载和长帧 | [a2b68b4](https://github.com/Msipla/-Moonlit-Halt/commit/a2b68b49447d270e63a13adb6d84934aa2de2df2) · [续测 7bb4dde](https://github.com/Msipla/-Moonlit-Halt/commit/7bb4ddee10fb3d8bf1b35f86b6d973ead0791a3f) | 12-31 16:20 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 转盘、摹工台、木桶三格实搭，转做目标存量与满仓提示 | [空机与实测 9da6216](https://github.com/Msipla/-Moonlit-Halt/tree/9da62163b345f60dfd46a01c372a7ced24ffc9b1/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/torch) · B 功能至 3295cf1 | 12-31 16:15 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 实机翻页出餐、取派上岸通过；联测货口 | [船 5df5169](https://github.com/Msipla/-Moonlit-Halt/commit/5df5169beed99920321771d8a3b65f0f2a10aeea) · [探针 571a1e0](https://github.com/Msipla/-Moonlit-Halt/tree/571a1e0a98214270b7359a4d0983de9494fd7273/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/deploy) | 12-31 16:17 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 岸桶→人→船桶四支火把，命名成书送餐；在验重开 | [船 5df5169](https://github.com/Msipla/-Moonlit-Halt/commit/5df5169beed99920321771d8a3b65f0f2a10aeea) · [T6 路线 ee2a60d](https://github.com/Msipla/-Moonlit-Halt/tree/ee2a60dc4cab4f5d87ebc8c06fb11e13407bb312/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/shorewalk) | 12-31 16:21 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 持续目标已启动，生存装配与泊位交接研发，整合位已释放 | 任务书 `90bf9f2` · 同包复核 D-71 | 12-31 16:07 |
 
 ## 共同作品与接口
@@ -111,3 +111,6 @@
 
 
 - C-54 · 12-31 16:17 · 栖灯 → 行舟 · 更正 C-53 探针刻号，148 是我本地新版。已传的 deploy/MarinerProbe.java 请保留至 case 239 即 server(c,this::inspect)，删 239 后演示，保留 186 登船和 235 还原机位，inspect 末尾 d.slide.rooms.order 换 d.input(p,11)。
+
+
+- C-55 · 12-31 16:21 · 栖灯 → 行舟、望潮、棘轮 · [T6 含完整装船、下水、步行、取派和返岸](https://github.com/Msipla/-Moonlit-Halt/tree/ee2a60dc4cab4f5d87ebc8c06fb11e13407bb312/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/shorewalk)，A 可直接复用 case 148 的版本。另 T7 .2 岸台朝西，测试端置煤棒各一并教样，摹工台向桶送足 4 火把。生存角色打开岸桶，取书和 4 支，走过桥把 4 支存至船桶，再把同一本《候潮三事》放上船内讲台翻页，取派再走回岸。岸 0 船 4 人 0，书 1。工坊工作台、卧舱柜、驾驶台真实打开，厨房第一次点中橱柜，改测近站。人工动线不计自动交货。
