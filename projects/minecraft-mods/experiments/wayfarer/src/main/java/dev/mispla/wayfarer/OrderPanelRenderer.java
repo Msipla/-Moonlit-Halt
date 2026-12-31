@@ -48,6 +48,16 @@ final class OrderPanelRenderer implements BlockEntityRenderer<OrderPanel.Face> {
                     mesh.box(base,LIGHT_BLUE_CONCRETE,LightTexture.FULL_BRIGHT,
                             x-.138f+side*.043f,y-.143f,z+.03f,.018f,.066f,.021f);
             }
+            if(panel.batch(i)!=0){
+                // The starting key has a gold knot at the top right.
+                for(int side:new int[]{-1,1}){
+                    mesh.box(base,HONEYCOMB_BLOCK,light,x+.125f+side*.037f,y+.132f,z+.037f,.047f,.051f,.023f);
+                    mesh.box(base,BIRCH_PLANKS,light,x+.125f+side*.021f,y+.092f,z+.045f,.017f,.046f,.014f);
+                }
+                mesh.box(base,GOLD_BLOCK,LightTexture.FULL_BRIGHT,x+.125f,y+.132f,z+.05f,.043f,.046f,.024f);
+            }
+            if(source!=null&&source.queued(i))
+                mesh.box(base,HONEYCOMB_BLOCK,LightTexture.FULL_BRIGHT,x,y+.173f,z+.024f,.17f,.019f,.019f);
             if(panel.bellKey()==i){
                 mesh.box(base,CUT_COPPER,light,x-.146f,y+.131f,z+.019f,.076f,.076f,.023f);
                 mesh.box(base,REDSTONE_BLOCK,panel.lit()?LightTexture.FULL_BRIGHT:light,x-.146f,y+.131f,z+.039f,.05f,.05f,.019f);

@@ -89,6 +89,9 @@ final class Carousel extends BaseEntityBlock {
         private static final int[] NONE={}, ALL={0,1,2,3};
         private final NonNullList<ItemStack> items=NonNullList.withSize(4,ItemStack.EMPTY);
         private int front, target=-1, ticks;
+        // Remaining dish numbers for one accepted set. The stacks never leave
+        // their dishes until the receiver accepts each individual handoff.
+        private int remaining;
         // Each clip holds the last real item. No filter inventory or duplicated stack.
         private int clips;
         private boolean filtered;
@@ -121,6 +124,7 @@ final class Carousel extends BaseEntityBlock {
             return true;
         }
         private void cancel() {
+            remaining=0;
             waiting=false;
             stopping=true;
             setChanged();
@@ -285,9 +289,35 @@ final class Carousel extends BaseEntityBlock {
             setChanged();
             if(now&&stowed())pulse(next());
         }
-        boolean pulse(int slot) {
+        boolean pulse(int slot){return pulse(slot,0);}
+        boolean pulse(int slot,int set){
             if(!stowed()||slot<0||slot>=items.size()||available(slot)<=0)return false;
+            if(set!=0){
+                if((set&~15)!=0||(set&(1<<slot))==0)return false;
+                for(int i=0;i<4;i++)if((set&(1<<i))!=0&&available(i)<=0)return false;
+            }
+            remaining=set&~(1<<slot);
             request(slot);
+            return true;
+        }
+        boolean queued(int slot){return (remaining&(1<<slot))!=0;}
+        boolean deliverTo(Container box){
+            if(stowed()||stopping||ticks<duration()||available(target)<=0)return false;
+            if(forPress&&(!(box instanceof PatternPress.Bed bed)||!feeds(bed)))return false;
+            var stack=getItem(target);
+            if(!Linkage.deposit(box,stack.copyWithCount(1),outlet().getOpposite()))return false;
+            stack.shrink(1);
+            // Physical key order starting at the knot, wrapping once.
+            for(int step=1;step<4;step++){
+                int next=(target+step)&3;
+                if(!queued(next))continue;
+                front=target;
+                waiting=false;
+                remaining&=~(1<<next);
+                request(next);
+                return true;
+            }
+            finish();
             return true;
         }
         // A press only asks for material at its two sides or back. Recheck the port
@@ -316,15 +346,16 @@ final class Carousel extends BaseEntityBlock {
             target=slot;
             ticks=0;
             setChanged();
-            sound(Wayfarer.SERVO,1.42f);
+            if(level!=null)sound(Wayfarer.SERVO,1.42f);
         }
         private void finish() {
             front=target;
             target=-1;
             ticks=0;
             waiting=stopping=forPress=false;
+            remaining=0;
             setChanged();
-            sound(Wayfarer.PAWL,1.08f);
+            if(level!=null)sound(Wayfarer.PAWL,1.08f);
         }
         private void tick() {
             if(stowed())return;
@@ -340,16 +371,12 @@ final class Carousel extends BaseEntityBlock {
                 if(ticks==turnTime())sound(SoundEvents.CHAIN_HIT,1.52f);
                 if(ticks<duration())return;
             }else if(level.getGameTime()%8!=0)return;
-            var stack=getItem(target);
             if(available(target)<=0){finish();return;}
             var dest=worldPosition.relative(outlet());
             // Keep the selected stack in its own pocket until one real item is accepted.
             var receiver=ShuttleSpace.local(level,worldPosition,dest)?level.getBlockEntity(dest):null;
-            if(receiver instanceof Container box&&(!forPress||box instanceof PatternPress.Bed bed&&feeds(bed))
-                    &&Linkage.deposit(box,stack.copyWithCount(1),outlet().getOpposite())) {
-                stack.shrink(1);
-                finish();
-            }else if(forPress)cancel();
+            if(receiver instanceof Container box&&deliverTo(box))return;
+            if(forPress)cancel();
             else if(!waiting){
                 waiting=true;
                 setChanged();
@@ -427,6 +454,7 @@ final class Carousel extends BaseEntityBlock {
             n.putInt("Selection",target);
             n.putInt("Ticks",ticks);
             if(forPress)n.putBoolean("ForPress",true);
+            if(remaining!=0)n.putByte("Remaining",(byte)remaining);
             n.putBoolean("Powered",powered);
             n.putBoolean("Waiting",waiting);
             n.putBoolean("Stopping",stopping);
@@ -454,12 +482,14 @@ final class Carousel extends BaseEntityBlock {
             stopping=!stowed()&&n.getBoolean("Stopping");
             waiting=!stopping&&ticks==duration()&&n.getBoolean("Waiting");
             forPress=!stowed()&&n.getBoolean("ForPress");
+            int rest=n.getByte("Remaining");
+            remaining=stowed()||forPress||stopping||rest<1||rest>15||(rest&(1<<target))!=0?0:rest;
             powered=n.getBoolean("Powered");
             // A power edge or identical packet should not turn a running dial back.
             if(previous!=target||originalFront!=front||stowed()||waiting)pose=ticks;
             else if(!stopping)pose=Math.max(pose,ticks);
             if(previous<0&&originalFront!=front)sinceDispatch=8;
-            if(level!=null&&level.isClientSide&&previous==front&&stowed()
+            if(level!=null&&level.isClientSide&&previous==front&&previous!=target
                     &&stock==getItem(front).getCount()+1&&!n.getBoolean("Stopping"))
                 sinceDispatch=0;
         }

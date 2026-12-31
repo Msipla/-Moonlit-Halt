@@ -110,7 +110,8 @@ final class PocketHint {
             int slot=panel.key(hit);
             boolean dust=held.is(net.minecraft.world.item.Items.REDSTONE);
             boolean compare=held.is(net.minecraft.world.item.Items.COMPARATOR);
-            if(!held.isEmpty()&&!ruler&&!dust&&!compare)return;
+            boolean thread=held.is(net.minecraft.world.item.Items.STRING);
+            if(!held.isEmpty()&&!ruler&&!dust&&!compare&&!thread)return;
             var stock=panel.source();
             if(held.isEmpty()&&mc.player.isShiftKeyDown()&&hit.getDirection()==panel.facing()
                     &&stock!=null&&stock.recallKey()>=0){
@@ -120,7 +121,9 @@ final class PocketHint {
                 return;
             }
             if(slot<0)return;
-            if(compare&&panel.watches(slot)){
+            if(thread){
+                label(g,mc,slot,GOLD,text(panel.batch(slot)!=0?"untie":panel.canTie(slot)?"tie":"need_clips"));
+            }else if(compare&&panel.watches(slot)){
                 label(g,mc,slot,FOAM,text("unwatch",panel.sets(stock)));
             }else if(dust&&panel.bellKey()==slot){
                 label(g,mc,slot,ALERT,text("forget"));
@@ -129,7 +132,7 @@ final class PocketHint {
             }else if(compare){
                 label(g,mc,slot,FOAM,text("watch"));
             }else if(dust){
-                label(g,mc,slot,GOLD,text("bell"));
+                label(g,mc,slot,GOLD,text(panel.batch(slot)!=0?"bell_set":"bell"));
             }else if(ruler){
                 trace(panel,stock,slot,mc.player.tickCount);
                 var d=panel.bearing();
@@ -137,8 +140,13 @@ final class PocketHint {
                         direction("in","out",d.getZ())+direction("up","down",d.getY())+"  ·  "+text("rim"));
             }else if(stock.waiting()){
                 blocked(g,mc,stock,true);
+            }else if(stock.queued(slot)){
+                label(g,mc,slot,GOLD,text("queued"));
             }else if(holding(stock,slot)){
                 label(g,mc,slot,GOLD,text("cargo_held"));
+            }else if(panel.batch(slot)!=0&&stock.stowed()&&!mc.player.isShiftKeyDown()){
+                int n=panel.sets(stock);
+                label(g,mc,slot,n>0?FOAM:GOLD,text(n>0?"send_set":"short",n));
             }else if(stock.rest(slot)!=null&&stock.getItem(slot).isEmpty()){
                 label(g,mc,slot,GOLD,text("away",stock.rest(slot).label().getString()));
             }else if(stock.clipped(slot)&&stock.available(slot)==0){
