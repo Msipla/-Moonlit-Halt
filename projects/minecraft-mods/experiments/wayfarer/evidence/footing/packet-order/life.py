@@ -18,6 +18,10 @@ def analyze(folder, strict, paired):
     require(all(r["same"]=="true" and float(r["health"])==20 for r in ticks), "deck or health")
     require(all(r["mode"]=="SEA" and r["static"]=="true" and float(r["speed"])==0
                 for r in q[-20:]), "did not stop")
+    axes="xyz" if "contact_x" in s[0] else "z"
+    def distance(a,key,b,other):
+        return math.hypot(*(float(a[key+axis])-float(b[other+axis]) for axis in axes))
+
     packet=[]
     matched=[]
     extra=[]
@@ -31,13 +35,13 @@ def analyze(folder, strict, paired):
         e=r["event"]
         if e=="server_end":
             n+=1
-            diff=abs(float(r["local_z"])-float(r["contact_z"]))
+            diff=distance(r,"local_",r,"contact_")
             require(math.isfinite(diff),"no contact")
             (pending if packet else settled).append(diff)
             if packet:
                 require(last_move is not None and packet[0]["event"]=="ship_in", "no previous move")
-                previous=abs(float(r["local_z"])-float(last_move["local_z"]))
-                incoming=abs(float(r["contact_z"])-float(packet[0]["packet_ship_local_z"]))
+                previous=distance(r,"local_",last_move,"local_")
+                incoming=distance(r,"contact_",packet[0],"packet_ship_local_")
                 require(math.isfinite(previous+incoming), "invalid pending coordinates")
                 waiting.append(max(previous,incoming))
         if e not in ("ship_in","ship_out","walk_in","walk_out"):
@@ -56,7 +60,17 @@ def analyze(folder, strict, paired):
             packet=[]
     require(not packet, "truncated dispatch")
     errors,ends,queued=pairs(matched,ticks)
-    print(folder.name,len(ticks),"ticks",len(errors),"pairs",queued,"queued",len(extra),"vanilla only",
+    if axes=="xyz":
+        errors=[distance(move,"local_",ship,"packet_ship_local_")
+                for ship,move in zip(matched[::4],matched[3::4])]
+        ends=pending+settled
+        require(all(map(math.isfinite,errors)), "invalid 3D coordinates")
+        if (folder/"frames.csv.gz").is_file():
+            times=rows(folder,"frames")
+            require([t["step"] for t in times]==[r["step"] for r in frames[1:]] and
+                    int(times[0]["ns"])==0 and
+                    all(int(a["ns"])<int(b["ns"]) for a,b in zip(times,times[1:])), "frame coverage")
+    print(folder.name,axes,len(ticks),"ticks",len(errors),"pairs",queued,"queued",len(extra),"vanilla only",
           sum(x>0 for x in age),"split, max age",max(age))
     for title,samples in (("post",errors),("end (all)",ends),("pending",pending),("waiting vs preceding and incoming",waiting),("settled",settled)):
         print(f"  {title} max={max(samples,default=0):.9f} >0.1={sum(x>.1 for x in samples)}")

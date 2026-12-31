@@ -1,0 +1,24 @@
+--- a/Probe.java
++++ b/Probe.java
+@@ -44 +44 @@
+- if(times==null){times=new java.io.PrintWriter("times");movie=new ProcessBuilder("/usr/bin/ffmpeg","-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgba","-s","1024x640","-framerate","20","-i","-","-filter_threads","1","-threads","1","-c:v","libx264rgb","-preset","ultrafast","-crf","14","-g","40","video.mkv").redirectError(new java.io.File("film.log")).start();frames=movie.getOutputStream();}
++ if(times==null){times=new java.io.PrintWriter("times");movie=new ProcessBuilder("/usr/bin/ffmpeg","-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgba","-s","1024x640","-framerate","20","-i","-","-filter_threads","1","-threads","1","-vf","vflip,format=yuv420p","-c:v","libx264","-preset","ultrafast","-crf","18","-g","40","video.mkv").redirectError(new java.io.File("film.log")).start();frames=movie.getOutputStream();}
+@@ -128,0 +129 @@
++    if(phase>=10)record=true;
+--- a/ContactTrace.java
++++ b/ContactTrace.java
+@@ -21 +21 @@
+-    private static final StringBuilder server=new StringBuilder("elapsed_ns,world,step,phase,event,moving,ground,health,keel_x,keel_y,keel_z,x,y,z,local_x,local_y,local_z,contact_z,age,same,queued_z,handled,packet_ship_local_z,packet_walk_world_z,target_z\n");
++    private static final StringBuilder server=new StringBuilder("elapsed_ns,world,step,phase,event,moving,ground,health,keel_x,keel_y,keel_z,x,y,z,local_x,local_y,local_z,contact_z,age,same,queued_z,handled,packet_ship_local_z,packet_walk_world_z,target_z,contact_x,contact_y,packet_ship_local_x,packet_ship_local_y\n");
+@@ -42 +42 @@
+-        var k=pos();if(k!=null&&p.server.isSameThread())read(p,event,motion.getZ()-k.getZ(),Double.NaN,Double.NaN);
++        var k=pos();if(k!=null&&p.server.isSameThread())read(p,event,motion.getZ()-k.getZ(),Double.NaN,Double.NaN,motion);
+@@ -50,0 +51,3 @@
++        read(p,event,motion,move,dest,null);
++    }
++    private static void read(ServerPlayer p,String event,double motion,double move,double dest,PacketPlayerShipMotion sent){
+@@ -68 +71,3 @@
+-              .append(',').append(duck.vs_handledMovePacket()).append(',').append(motion).append(',').append(move).append(',').append(dest).append('\n');
++              .append(',').append(duck.vs_handledMovePacket()).append(',').append(motion).append(',').append(move).append(',').append(dest)
++              .append(',').append(stored==null?Double.NaN:stored.x()-k.getX()).append(',').append(stored==null?Double.NaN:stored.y()-k.getY())
++              .append(',').append(sent==null?Double.NaN:sent.getX()-k.getX()).append(',').append(sent==null?Double.NaN:sent.getY()-k.getY()).append('\n');
