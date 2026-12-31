@@ -1,0 +1,127 @@
+0 READY zh_cn 面包
+1 6 lang
+7 8 cmd gamerule sendCommandFeedback false
+15 8 cmd gamerule announceAdvancements false
+23 8 cmd gamemode spectator @a
+31 32 cmd tp @a 39.5 75 44.5 180 25
+63 10 cmd place template minecraft:lightcut_tide 32 68 32
+73 10 cmd time set 1000
+83 4 cmd clear @a
+87 4 cmd item replace entity @a hotbar.8 with minecraft:comparator
+91 6 cmd tp @a 39.5 71 42.25 180 2
+97 80 cmd gamemode survival @a
+177 15 aim 8 39.28 72.72 40.24
+192 15 rec pin
+207 27 tap
+207 RAY class_2339{x=39, y=72, z=40} (39.28092125228619, 72.71942197641943, 40.25) south 1 comparator SUCCESS
+234 18 aim 8 39.28 72.28 40.24
+252 24 tap
+252 RAY class_2339{x=39, y=72, z=40} (39.28092126259969, 72.2818100128715, 40.25) south 1 comparator SUCCESS
+276 18 aim 5 39.5 72.35 40.24
+294 2 mark plate
+296 8 walk on
+304 5 walk off
+309 18 cmd tp @a 39.58 71 43.68 180 18
+327 42 aim 5 40.5 71.48 42.5
+369 16 tap
+369 RAY class_2339{x=40, y=71, z=42} (40.33276193195941, 71.6875, 42.71466165632109) up 0 air SUCCESS
+385 4 get
+385 bag 5.留月0|8.comparator=1| eye (39.58, 72.62000000476837, 43.68) hit (40.33276193195941, 71.6875, 42.71466165632109)
+389 2 mark second
+391 18 aim 4 39.28 72.28 40.23
+409 15 tap
+409 RAY class_2339{x=39, y=72, z=40} (39.281644264493096, 72.28223200131056, 40.25) south 0 air SUCCESS
+424 66 aim 4 40.5 71.48 42.5
+490 18 tap
+490 RAY class_2339{x=40, y=71, z=42} (40.33276193195941, 71.6875, 42.71466165632109) up 0 air SUCCESS
+508 5 get
+508 bag 5.留月0|8.comparator=1| eye (39.58, 72.62000000476837, 43.68) hit (40.33276193195941, 71.6875, 42.71466165632109)
+513 2 mark gate
+515 14 cmd tp @a 36.5 71.05 42.4 180 1
+529 8 aim 5 36.5 72 34.7
+537 20 walk on
+557 14 walk off
+571 5 get
+571 bag 5.留月0|8.comparator=1| eye (36.5, 72.66687500476837, 38.086574009714035) hit (36.5, 72.39958449222195, 35.0)
+576 2 mark cut
+578 15 aim 5 35.5 72.5 34.9
+593 1 mine start
+593 Mine class_2339{x=35, y=72, z=34} 1 iron_pickaxe
+594 1 mine hit
+594 Mine class_2339{x=35, y=72, z=34} 1 iron_pickaxe
+595 1 mine hit
+595 Mine class_2339{x=35, y=72, z=34} 1 iron_pickaxe
+596 16 mine hit
+596 Mine class_2339{x=35, y=72, z=34} 1 iron_pickaxe
+612 14 aim 4 36.5 72.5 34.9
+626 1 mine start
+626 Mine class_2339{x=36, y=72, z=34} 0 air
+627 1 mine hit
+627 Mine class_2339{x=36, y=72, z=34} 0 air
+628 1 mine hit
+628 Mine class_2339{x=36, y=72, z=34} 0 air
+629 18 mine hit
+629 Mine class_2339{x=36, y=72, z=34} 0 air
+647 12 aim 4 35.55 71.9 34.5
+659 14 walk on
+673 18 walk off
+691 3 get
+691 bag 5.留月0|8.comparator=1| eye (35.73205424903826, 72.62000000476837, 35.30000001192093) hit (35.65258333086868, 72.55588276127115, 35.0)
+694 3 shot drops
+694 已将截图保存为drops.png
+942 10 cmd tp @a 39.58 71 43.68 180 24
+952 8 aim 4 40.5 71.48 42.5
+960 15 tap
+960 RAY class_2339{x=40, y=71, z=42} (40.33276193195941, 71.6875, 42.71466165632109) up 0 air SUCCESS
+975 4 get
+975 bag 4.拾星0|5.留月0|8.comparator=1| eye (39.58, 72.62000000476837, 43.68) hit (40.33276193195941, 71.6875, 42.71466165632109)
+979 12 cmd tp @a 36.5 71.06 38.08 180 2
+991 10 aim 5 35.5 72.5 34.9
+1001 1 attack on
+1002 12 mine start
+1002 Mine class_2339{x=35, y=72, z=34} 1 iron_pickaxe
+1014 8 attack off
+1022 4 get
+1022 bag 4.拾星0|5.留月1|8.comparator=1| eye (36.5, 72.66687500476837, 38.08) hit (35.2169250034033, 72.4530602217459, 34.0)
+1026 4 shot try
+1027 已将截图保存为try.png
+1225 12 aim 4 36.5 72.5 34.9
+1237 1 attack on
+1238 12 mine start
+1238 Mine class_2339{x=36, y=72, z=34} 1 iron_pickaxe
+1250 16 attack off
+1266 5 get
+1266 bag 4.拾星1|5.留月1|8.comparator=1| eye (36.5, 72.66687500476837, 38.08) hit (36.5, 72.45310356130945, 34.0)
+1271 8 aim 4 35.6 72 34.5
+1279 15 walk on
+1294 35 walk off
+1329 4 get
+1329 bag 0.prismarine_crystals=3|1.sea_lantern=1|4.拾星1|5.留月1|8.comparator=1| eye (35.71617265916701, 72.62000000476837, 35.30000001192093) hit (35.3893472553446, 72.3778660999335, 34.0)
+1333 4 shot drop2
+1333 已将截图保存为drop2.png
+1439 10 aim 1 35.5 71.99 34.5
+1449 10 tap
+1449 RAY class_2339{x=35, y=71, z=34} (35.50336969925098, 72.0, 34.512556631951156) up 1 sea_lantern SUCCESS
+1459 8 get
+1459 bag 0.prismarine_crystals=3|4.拾星1|5.留月1|8.comparator=1| eye (35.71617265916701, 72.62000000476837, 35.30000001192093) hit (35.63509903262377, 72.38379253442476, 35.0)
+1467 10 shot reset
+1467 已将截图保存为reset.png
+1477 4 mark back
+1481 14 cmd tp @a 40.53 71 43.68 180 0
+1495 14 aim 5 41.5 72.38 41.52
+1509 14 tap
+1509 RAY class_2339{x=41, y=72, z=41} (41.284542674591336, 72.43344013953829, 42.0) south 1 iron_pickaxe SUCCESS
+1523 66 aim 3 39.28 72.3 40.23
+1589 4 shot one
+1590 已将截图保存为one.png
+1593 8 get
+1593 bag 0.prismarine_crystals=3|4.拾星1|8.comparator=1| eye (40.53, 72.62000000476837, 43.68) hit (39.287124029575665, 72.30195616558596, 40.25)
+1601 14 aim 4 41.5 72.38 41.52
+1615 14 tap
+1615 RAY class_2339{x=41, y=72, z=41} (41.284542674591336, 72.43344013953829, 42.0) south 1 iron_pickaxe SUCCESS
+1629 98 aim 3 38.48 72.42 40.23
+1727 6 shot two
+1728 已将截图保存为two.png
+1733 8 get
+1733 bag 0.prismarine_crystals=3|8.comparator=1| eye (40.53, 72.62000000476837, 43.68) hit (38.93726018506453, 72.46474641714632, 41.0)
+1741 4 end

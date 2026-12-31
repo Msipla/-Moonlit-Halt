@@ -1,0 +1,13 @@
+{Motion: 0, Step: 28, Clock: 3523L, Travel: 2, Signal: "EXTEND", Rest: 0b, keepPacked: 0b, x: 37, Parked: 0b, y: 72, z: 40, id: "wayfarer:shuttle", Job: "IDLE", Pending: 0b, Power: 1b, Feed: 0b}
+{TransferCooldown: 0, keepPacked: 0b, x: 40, y: 71, Items: [], z: 37, id: "minecraft:hopper"}
+{Front: 2, Selection: -1, Ticks: 0, Stopping: 0b, Clock: 3523L, ToolRest0: {Type: "minecraft:iron_pickaxe", Name: "留月"}, ToolRest2: {Type: "minecraft:iron_pickaxe", Name: "拾星"}, Waiting: 0b, keepPacked: 0b, x: 40, y: 71, Items: [{Slot: 0b, id: "minecraft:iron_pickaxe", Count: 1b, tag: {Damage: 1, display: {Name: '{"text":"留月"}'}, Enchantments: [{lvl: 1s, id: "minecraft:silk_touch"}]}}, {Slot: 2b, id: "minecraft:iron_pickaxe", Count: 1b, tag: {Damage: 1, display: {Name: '{"text":"拾星"}'}, Enchantments: [{lvl: 3s, id: "minecraft:fortune"}]}}], z: 38, id: "wayfarer:carousel", Powered: 0b}
+{TransferCooldown: 0, keepPacked: 0b, x: 41, y: 71, Items: [], z: 37, id: "minecraft:hopper"}
+{BellKey: 0b, keepPacked: 0b, BellPowered: 0b, x: 39, y: 72, z: 40, Watched: 5b, id: "wayfarer:order_panel", Source: 549755809791L}
+{Motion: 0, Step: 0, Clock: 3523L, Travel: 2, Rest: 0b, keepPacked: 0b, x: 40, Parked: 0b, y: 71, z: 39, id: "wayfarer:shuttle", Job: "IDLE", Power: 0b, Feed: 0b}
+{TransferCooldown: 0, keepPacked: 0b, x: 41, y: 71, Items: [], z: 38, id: "minecraft:hopper"}
+{TransferCooldown: 0, keepPacked: 0b, x: 41, y: 71, Items: [], z: 39, id: "minecraft:hopper"}
+{TransferCooldown: 0, keepPacked: 0b, x: 41, y: 71, Items: [], z: 40, id: "minecraft:hopper"}
+{keepPacked: 0b, x: 41, y: 72, z: 41, Step: 0, id: "wayfarer:serving_counter"}
+{keepPacked: 0b, x: 40, y: 71, z: 42, Step: 0, id: "wayfarer:serving_counter"}
+{TransferCooldown: 0, keepPacked: 0b, x: 41, y: 71, Items: [], z: 41, id: "minecraft:hopper"}
+bag [{Slot: 0b, id: "minecraft:prismarine_crystals", Count: 3b}, {Slot: 8b, id: "minecraft:comparator", Count: 1b}]
