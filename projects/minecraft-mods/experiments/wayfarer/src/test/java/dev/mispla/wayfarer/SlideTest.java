@@ -29,7 +29,16 @@ final class SlideTest {
             }
         }
     }
+    private static void nightWatch(){
+        var lamp=REDSTONE_LAMP.defaultBlockState();
+        require(!Slide.unchanged(lamp,lamp.cycle(net.minecraft.world.level.block.RedstoneLampBlock.LIT)),
+            "vanilla light change still protected");
+        require(!Slide.unchanged(RAIL.defaultBlockState(),AIR.defaultBlockState()),"removed rail");
+        require(!Slide.unchanged(OAK_STAIRS.defaultBlockState(),OAK_STAIRS.defaultBlockState()
+            .cycle(net.minecraft.world.level.block.StairBlock.FACING)),"turned stair");
+    }
     static void check(){
+        nightWatch();
         viewBounds();
         sky();
         rooms();
