@@ -27,6 +27,13 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
             mesh.box(m.last(),bed.ordering()?SEA_LANTERN:CUT_COPPER,LightTexture.FULL_BRIGHT,
                 sign*.247f,.13f,.505f,.066f,.067f,.024f);
         }
+        if(near&&(bed.minimum()>0||bed.jammed())){
+            // Side windows remain visible when the barrel covers the front.
+            var lamp=bed.jammed()||bed.waiting()&&bed.reading()<0?REDSTONE_BLOCK:
+                    bed.waiting()?EMERALD_BLOCK:LAPIS_BLOCK;
+            for(int sign:new int[]{-1,1})mesh.box(m.last(),lamp,LightTexture.FULL_BRIGHT,
+                    sign*.502f,.134f,.26f,.025f,.065f,.21f);
+        }
         if(!near)mesh.box(m.last(),STRIPPED_SPRUCE_WOOD,light,0,.247f,.03f,.837f,.031f,.837f);
         else for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++){
             int i=(z+1)*3+x+1;

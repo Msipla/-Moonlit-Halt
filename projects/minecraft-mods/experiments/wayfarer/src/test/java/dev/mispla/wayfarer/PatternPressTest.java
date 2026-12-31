@@ -91,6 +91,41 @@ final class PatternPressTest {
         check(copy.ordering()&&copy.getUpdateTag().getBoolean("Call")&&copy.saveWithoutMetadata().getBoolean("Call"),"call is explicit");
         check(copy.stowed()&&copy.needsStow()&&copy.readyForAssembly(),"quiet feeder still needs a departure latch");
         check(copy.shortage(-1)==Items.WHEAT&&copy.missing(Items.WHEAT)==3,"three empty wheat cells");
+        var limited=stored.copy();
+        limited.putInt("Minimum",6);
+        var shelf=bed();shelf.load(limited);
+        var loaf=new ItemStack(Items.BREAD);
+        var grain=new ItemStack(Items.WHEAT);
+        check(shelf.minimum()==6&&shelf.waiting()&&!shelf.ordering()&&!shelf.canPlaceItem(3,grain),
+                "do not feed before a fresh reading");
+        check(shelf.needsStow()&&shelf.readyForAssembly(),"limited calls retain departure latch");
+        for(int reading:new int[]{-3,-2,-1,0,5,6,7}){
+            limited.putInt("Reading",reading);shelf.load(limited);
+            boolean demand=reading>=0&&reading<6;
+            check(shelf.ordering()==demand&&shelf.canPlaceItem(3,grain)==demand,"limit "+reading);
+            check(shelf.getUpdateTag().getInt("Reading")==reading&&!shelf.saveWithoutMetadata().contains("Reading"),
+                    "visible reading never persisted");
+        }
+        limited.putInt("Minimum",999);shelf.load(limited);
+        check(shelf.minimum()==64&&shelf.saveWithoutMetadata().getInt("Minimum")==64,"limit clamp");
+        shelf.load(stored);
+        check(shelf.minimum()==0&&!shelf.waiting()&&shelf.ordering(),"legacy load resets limit");
+        var box=new net.minecraft.world.SimpleContainer(3);
+        var batch=new ItemStack(Items.TORCH,4);
+        check(PatternPress.Bed.measure(null,batch,6)==PatternPress.Bed.NO_BARREL,"no destination");
+        check(PatternPress.Bed.measure(box,ItemStack.EMPTY,6)==PatternPress.Bed.NO_RECIPE,"lost recipe");
+        box.setItem(0,batch.copyWithCount(2));box.setItem(1,batch.copyWithCount(3));
+        box.setItem(2,batch.copyWithCount(58).setHoverName(Component.literal("spare")));
+        check(PatternPress.Bed.measure(box,batch,6)==5,"split stacks, named item excluded");
+        box.setItem(1,batch.copyWithCount(4));
+        check(PatternPress.Bed.measure(box,batch,6)==6,"full at equality");
+        box.setItem(1,loaf);
+        for(int n=0;n<=64;n++){
+            box.setItem(0,batch.copyWithCount(n));
+            check(PatternPress.Bed.measure(box,batch,64)==(n>60&&n<64?PatternPress.Bed.NO_ROOM:n),
+                    "full batch capacity "+n);
+        }
+        check(batch.getCount()==4&&box.getItem(2).getCount()==58,"measurement is read only");
         var mix=stored.copy();var parts=pattern.copy();
         parts.set(4,StringTag.valueOf("minecraft:sugar"));mix.put("Pattern",parts);
         var supplies=bed();supplies.load(mix);

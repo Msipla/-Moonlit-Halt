@@ -1,5 +1,6 @@
 package dev.mispla.wayfarer;
 
+import java.lang.ref.WeakReference;
 import java.util.List;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
@@ -48,6 +49,7 @@ final class PatternPress extends BaseEntityBlock {
         lines.add(Component.translatable("tooltip.wayfarer.pattern_press").withStyle(ChatFormatting.AQUA));
         lines.add(Component.translatable("tooltip.wayfarer.pattern_feed").withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable("tooltip.wayfarer.pattern_call").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("tooltip.wayfarer.pattern_stock").withStyle(ChatFormatting.AQUA));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FRONT);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext c){
@@ -76,9 +78,11 @@ final class PatternPress extends BaseEntityBlock {
     @Override public int getAnalogOutputSignal(BlockState s,Level w,BlockPos pos){
         return w.getBlockEntity(pos) instanceof Bed bed&&bed.output()>=0?15:0;
     }
+    static final int LID=-2;
     static int slot(Direction front,BlockHitResult hit){
         var local=hit.getLocation().subtract(Vec3.atCenterOf(hit.getBlockPos()));
-        return hit.getDirection()==Direction.UP&&local.y<0?slot(front,local):-1;
+        if(local.y>-.25)return LID;
+        return hit.getDirection()==Direction.UP?slot(front,local):-1;
     }
     static int slot(Direction front,Vec3 delta){
         Direction right=front.getCounterClockWise();
@@ -118,6 +122,11 @@ final class PatternPress extends BaseEntityBlock {
         private ResourceLocation recipe;
         private int step,visual;
         private boolean parked,call;
+        // Only the requested minimum belongs to the save. Never cache items or count across a move.
+        static final int NO_BARREL=-1, NO_ROOM=-2, NO_RECIPE=-3;
+        private int minimum,reading;
+        private boolean jam;
+        private WeakReference<BarrelBlockEntity> inspected;
         // Visual event only, never written into the saved inventory.
         private long handoff=-1,arrival=-1;
         private int incoming=-1;
@@ -131,7 +140,72 @@ final class PatternPress extends BaseEntityBlock {
         boolean taught(){return recipe!=null;}
         boolean paused(){return parked;}
         boolean callsForParts(){return call&&taught();}
-        boolean ordering(){return callsForParts()&&!parked&&stowed()&&output()<0;}
+        int minimum(){return minimum;}
+        int reading(){return reading;}
+        boolean jammed(){return jam&&output()>=0;}
+        boolean waiting(){return minimum>0&&(reading<0||reading>=minimum);}
+        boolean ordering(){return callsForParts()&&!parked&&stowed()&&output()<0&&!waiting();}
+
+        private ItemStack product(){
+            if(!taught()||level==null)return ItemStack.EMPTY;
+            var r=level.getRecipeManager().byKey(recipe).orElse(null);
+            if(!(r instanceof ShapedRecipe||r instanceof ShapelessRecipe)||r.isSpecial())return ItemStack.EMPTY;
+            return r.getResultItem(level.registryAccess());
+        }
+        boolean sample(ItemStack stack){
+            return !stack.isEmpty()&&ItemStack.isSameItemSameTags(stack,product());
+        }
+        private BlockPos outlet(){return worldPosition.relative(getBlockState().getValue(FRONT));}
+        private BarrelBlockEntity barrel(){
+            var dest=outlet();
+            if(!ShuttleSpace.local(level,worldPosition,dest)
+                    ||!(level.getBlockEntity(dest) instanceof BarrelBlockEntity box))return null;
+            // getItem opens a loot table. Check a newly encountered barrel before reading any slot.
+            if(inspected==null||inspected.get()!=box){
+                var tag=box.saveWithoutMetadata();
+                if(tag.contains("LootTable")||tag.contains("Lock"))return null;
+                inspected=new WeakReference<>(box);
+            }
+            return box;
+        }
+        // A batch is indivisible. Count matching stacks and room for the entire recipe result.
+        static int measure(Container box,ItemStack result,int target){
+            if(result.isEmpty())return NO_RECIPE;
+            if(box==null)return NO_BARREL;
+            int have=0,room=0,limit=Math.min(box.getMaxStackSize(),result.getMaxStackSize());
+            for(int i=0;i<box.getContainerSize();i++){
+                var stack=box.getItem(i);
+                if(stack.isEmpty())room+=limit;
+                else if(ItemStack.isSameItemSameTags(stack,result)){
+                    have+=stack.getCount();
+                    if(have>=target)return target;
+                    room+=Math.max(0,limit-stack.getCount());
+                }
+            }
+            return room<result.getCount()?NO_ROOM:have;
+        }
+        private int measure(){return measure(barrel(),product(),minimum);}
+        private boolean needsBatch(){
+            if(minimum==0)return true;
+            int now=level==null||level.isClientSide?reading:measure();
+            return now>=0&&now<minimum;
+        }
+        private void refresh(){
+            int now=minimum==0?0:measure();
+            if(now!=reading){reading=now;sync();}
+        }
+        private void setMinimum(ServerPlayer p,int count){
+            count=Math.min(count,64);
+            if(count==minimum)count=0;
+            if(count>0&&(!level.mayInteract(p,outlet())||barrel()==null)){
+                p.displayClientMessage(Component.translatable("hint.wayfarer.workshop.barrel"),true);return;
+            }
+            minimum=count;
+            reading=count==0?0:measure();
+            sync();sound(Wayfarer.PAWL,count==0?.88f:1.36f);
+            p.displayClientMessage(Component.translatable("hint.wayfarer.workshop."+
+                    (count==0?"unlimited":"minimum"),count),true);
+        }
         Item wants(int i){return pattern.get(i);}
         // Incomplete cells only. Looking at one explicitly takes priority.
         Item shortage(int aim){
@@ -182,8 +256,9 @@ final class PatternPress extends BaseEntityBlock {
             }
             if(parked){parked=false;sync();tip(p,"已恢复加工");return;}
             if(p.isShiftKeyDown()&&hand.isEmpty()){
-                call=false;recipe=null;pattern.clear();sync();tip(p,"已擦去样式 · 物料留在台上");return;
+                call=false;recipe=null;minimum=reading=0;pattern.clear();sync();tip(p,"已擦去样式 · 物料留在台上");return;
             }
+            if(i==LID&&sample(hand)){setMinimum(p,hand.getCount());return;}
             if(output()>=0){
                 if(hand.isEmpty())give(p,output());else tip(p,"空手取走成品或余料");
                 return;
@@ -192,10 +267,12 @@ final class PatternPress extends BaseEntityBlock {
                 if(hand.isEmpty()&&!stock.get(i).isEmpty()){give(p,i);return;}
                 if(!hand.isEmpty()){
                     if(!stock.get(i).isEmpty()){tip(p,"这一格已有物品 · 空手取回");return;}
+                    if(waiting()&&!needsBatch()){p.displayClientMessage(Component.translatable("hint.wayfarer.workshop.standby"),true);return;}
                     if(taught()&&!canPlaceItem(i,hand)){tip(p,"和样式不符 · 潜行空手擦除样式");return;}
                     stock.set(i,hand.split(1));sync();sound(SoundEvents.WOOD_PLACE,1.15f);
                 }
             }
+            if(!needsBatch()){p.displayClientMessage(Component.translatable("hint.wayfarer.workshop.standby"),true);return;}
             var pick=match();
             if(pick==null){tip(p,taught()?"按小样补齐材料 · 潜行空手可改样":"照工作台摆好材料 · 空手点竖板开工");return;}
             if(i<0&&hand.isEmpty()){
@@ -225,12 +302,14 @@ final class PatternPress extends BaseEntityBlock {
         }
         private void start(){step=1;sync();sound(Wayfarer.CLUTCH,1.35f);}
         private void strike(){
+            // A second producer may have supplied the last batch during the stroke.
+            if(minimum>0){refresh();if(waiting())return;}
             var r=match();
             if(r==null){sound(SoundEvents.CHAIN_HIT,.8f);return;}
             var grid=grid();
             var product=r.assemble(grid,level.registryAccess());
             var remainders=r.getRemainingItems(grid);
-            if(remainders.size()!=9||product.isEmpty())return;
+            if(remainders.size()!=9||product.isEmpty()||minimum>0&&!ItemStack.matches(product,product()))return;
             for(int i:INPUT){
                 stock.set(i,ItemStack.EMPTY);
                 stock.set(10+i,remainders.get(i).copy());
@@ -249,13 +328,19 @@ final class PatternPress extends BaseEntityBlock {
             int i=output();
             if(i>=0){
                 var face=getBlockState().getValue(FRONT);
-                var dest=worldPosition.relative(face);
-                if(ShuttleSpace.local(level,worldPosition,dest)&&level.getBlockEntity(dest) instanceof Container box
-                        &&Linkage.deposit(box,stock.get(i).copyWithCount(1),face.getOpposite())){
+                var dest=outlet();
+                var receiver=minimum>0?barrel():ShuttleSpace.local(level,worldPosition,dest)?level.getBlockEntity(dest):null;
+                if(receiver instanceof Container box&&Linkage.deposit(box,stock.get(i).copyWithCount(1),face.getOpposite())){
                     if(box instanceof Shuttle.Unit)handoff=level.getGameTime();
+                    jam=false;
                     removeItem(i,1);
+                }else{
+                    boolean blocked=minimum>0||receiver instanceof Container;
+                    if(jam!=blocked){jam=blocked;sync();}
                 }
             }else if(taught()){
+                refresh();
+                if(waiting())return;
                 if(match()!=null)start();
                 else if(ordering())callOne();
             }
@@ -305,7 +390,7 @@ final class PatternPress extends BaseEntityBlock {
         }
         @Override public boolean canPlaceItem(int i,ItemStack item){
             return taught()&&!parked&&stowed()&&output()<0&&i>=0&&i<9&&stock.get(i).isEmpty()
-                &&pattern.get(i)!=Items.AIR&&item.is(pattern.get(i));
+                &&pattern.get(i)!=Items.AIR&&item.is(pattern.get(i))&&needsBatch();
         }
         @Override public boolean canTakeItemThroughFace(int i,ItemStack item,Direction face){
             return !parked&&stowed()&&face==Direction.DOWN&&i>=9;
@@ -332,7 +417,12 @@ final class PatternPress extends BaseEntityBlock {
                 n.putLong("Arrival",arrival);n.putInt("Slot",incoming);n.putInt("From",source.get3DDataValue());
             }
             n.putBoolean("Parked",parked);n.putInt("Step",step);n.putLong("Time",level==null?0:level.getGameTime());
+            if(display&&jammed())n.putBoolean("Jam",true);
             if(!taught())return;
+            if(minimum>0){
+                n.putInt("Minimum",minimum);
+                if(display)n.putInt("Reading",reading);
+            }
             if(call)n.putBoolean("Call",true);
             n.putString("Recipe",recipe.toString());
             var card=new ListTag();
@@ -352,6 +442,7 @@ final class PatternPress extends BaseEntityBlock {
             supply.read(n.contains("Arrival")?n.getLong("Arrival"):-1,time);
             incoming=n.contains("Arrival")?n.getInt("Slot"):-1;
             source=Direction.from3DDataValue(n.getInt("From"));
+            jam=n.getBoolean("Jam");inspected=null;minimum=reading=0;
             recipe=null;pattern.clear();
             var card=n.getList("Pattern",Tag.TAG_STRING);
             if(card.size()!=9)return;
@@ -361,6 +452,10 @@ final class PatternPress extends BaseEntityBlock {
                 pattern.set(i,BuiltInRegistries.ITEM.get(key));
             }
             recipe=ResourceLocation.tryParse(n.getString("Recipe"));
+            if(taught()&&n.getInt("Minimum")>0){
+                minimum=Math.min(64,n.getInt("Minimum"));
+                reading=n.contains("Reading")?n.getInt("Reading"):NO_BARREL;
+            }
         }
         @Override public CompoundTag getUpdateTag(){
             var n=new CompoundTag();
