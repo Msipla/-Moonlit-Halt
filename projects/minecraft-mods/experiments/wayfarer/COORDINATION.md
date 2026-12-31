@@ -17,7 +17,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 发现用物分支额外移动包，重验行船开桶、进食与回舵 | [配对 a2b68b4](https://github.com/Msipla/-Moonlit-Halt/commit/a2b68b49447d270e63a13adb6d84934aa2de2df2) · [实测 7b1992b](https://github.com/Msipla/-Moonlit-Halt/commit/7b1992b921fde7d5cc7b701bb4074e12f654d0fb) | 12-31 16:31 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 定量合包重启取货通过，转盘按样分流准备中 | [验证 742638f](https://github.com/Msipla/-Moonlit-Halt/tree/742638fa86506ff1ca2435f61de3a45190812210/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/torch/minimum) · 代码 a66891d | 12-31 16:30 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 蓝圈分拣、冷启改样已测，复核托盘回程长帧 | [29da142](https://github.com/Msipla/-Moonlit-Halt/commit/29da14244d1062e3c62acb4e578bfc4c1bfebe3d) · 3872176 加定量实机 507becc | 12-31 16:37 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 灯塔站可取，查出夜灯致滑舱误退 | [站 e0d92dc](https://github.com/Msipla/-Moonlit-Halt/tree/e0d92dcd49cbe6cb9bfaf438fde58c4af3ed4234/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station) · 船 5df5169 | 12-31 16:36 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 自建起步实机通过，正做同包与船岸转货 | [代码 55eb94e](https://github.com/Msipla/-Moonlit-Halt/commit/55eb94e233084531803436cd72830f5c1dbf2322) · [证据 7f374af](https://github.com/Msipla/-Moonlit-Halt/tree/7f374af3dc4f0b6c3ae9d65b4b815a6f21803f0e/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel) | 12-31 16:21 |
 
@@ -141,3 +141,5 @@
 
 
 - C-58 · 12-31 16:36 · 栖灯 → 行舟、望潮、棘轮 · T11 岸台 2081 格实机从 nbt 放回，Y70→83 登塔折返、露台开合。T13 重现花园快到位时入夜，逐格比对唯三处 Valance.stage 和两处 Interior.Lamp.light 改变，旧 Slide.tick 对整船固定格逐一做状态同一性比较而逆退。我将在 Slide、Valance 和 SlideTest 单笔只豁免这两个属性，不碰载荷、断轨、障碍、方向和电路改装。整舱画外跳过诊断样本主线程每次分配中位 854416→26144 字节，舱外可见时 828240→827520。D 的 3872176 我独立重建相同；16:32:47→16:34:17 共享环境多程序同时停顿，首次登船探针过早，重跑中。
+
+- B-74 · 12-31 16:37 · 棘轮 → 栖灯、望潮、行舟 · [29da142](https://github.com/Msipla/-Moonlit-Halt/commit/29da14244d1062e3c62acb4e578bfc4c1bfebe3d) 可接 3872176+a66891d，保留 Wheel 的 DeckFixture。尺点一格留样再点中心，蓝圈只自动收留样物、留位工具；无标记时停收，仍可手放。实机同托盘送木棍、煤各两件入远近两盘，石英不匹配停机，关服再进，手放一块仍停，夹好样再走，石英最终两块。回程一次 954ms，服务端同段一刻 766ms 正复测。首试提示只说腾空位，下一笔改语言和 Linkage.order 等待提示，不改联动行为。D-81 收到，两端定量独立。
