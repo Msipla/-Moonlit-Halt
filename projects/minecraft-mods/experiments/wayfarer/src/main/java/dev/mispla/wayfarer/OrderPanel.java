@@ -155,7 +155,7 @@ final class OrderPanel extends BaseEntityBlock {
             var dest=worldPosition.offset(offset);
             return ShuttleSpace.local(level,worldPosition,dest)&&level.getBlockEntity(dest) instanceof Carousel.Wheel wheel?wheel:null;
         }
-        private void point(BlockPos delta){
+        void point(BlockPos delta){
             offset=delta;
             bell=-1;
             powered=false;
