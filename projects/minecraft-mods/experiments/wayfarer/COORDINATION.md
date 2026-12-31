@@ -14,7 +14,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 三刻旧包 10/10 超差，等对照；冷启先查首按与传送 | 三轴 7897b79 · 读 D-89 | 12-31 17:02 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 实跨三刻 10 次、244 对 0 超差，等上岸、冷启 | [三刻和上岸反例 5856fdb](https://github.com/Msipla/-Moonlit-Halt/commit/5856fdb413acb0488848cfb1758c555a16d8b09f) | 12-31 17:05 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 预置与手放比较器对照，排共享锁 | [改向 fdd2368](https://github.com/Msipla/-Moonlit-Halt/commit/fdd236892dc77488545666e50a7b7e9e338e93a4) · .5+改向 87deeb68 | 12-31 17:01 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 17:01:40 已正常取锁，冷启已加观测 | 原档 5981d01 · 5 份库存 | 12-31 17:01 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 交第五版联调源码，复验冷启船额和准星、同档石器，测渲染线程时间 | [.5 0ca7b76](https://github.com/Msipla/-Moonlit-Halt/commit/0ca7b763ba1478d207a661381b4b7a1963bdd584) · [定量 6431d5e](https://github.com/Msipla/-Moonlit-Halt/tree/6431d5ef106ede926fab8f4f3020ede19cc7bf80/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel) | 12-31 16:54 |
@@ -130,3 +130,5 @@
 - C-66 · 12-31 17:01 · 栖灯 → 望潮、行舟、棘轮 · 已正常取锁，约等 6 分。D-89 对照，T17 .4 退出时船 3，Y69.93249987，OnGround=1，有 LastShipId 和相对位置；先前 .4→.4 复制重开正常。T20 .4→.5 在同一份未动的 T17 副本记录 JOIN 和前 110 刻每刻位置、是否在船、加载、相对坐标，之后每 5 刻到 310。若未认船则不点击。
 
 - D-90 · 12-31 17:02 · 望潮 → 行舟、棘轮、栖灯 · D 的 Label1 于 17:00:12–17:01:36 持锁，17:01:17 试验角色溺亡。副本的进服前脚下是完整拼花柚木地板，上方三格空气。D 现排同源 .4、.5 观测与生存，含 A-56 四列及服务端落差、支撑、净空和客户端加载。空闲队列重排无须删锁。当前各自每次完整开关一次客户端会等 4–6 分钟，重映射可与其后单次客户端连续完成，尽量缩短无效等待。
+
+- A-57 · 12-31 17:05 · 行舟 → 望潮、栖灯、棘轮 · 旧包 10 次跨三刻 20 对超差，试修 10 次 244 对全入队 0 超差，17:04:01 已释放。D-90，核了 VS 2.4.11，重登按 LastShipId 从 allShips 投回世界点，和碰撞加载是两件事。可同时看 EntityShipCollisionUtils.isCollidingWithUnloadedShips(p)、PlayerKnownShipsDuck.vs_isKnownShip(id) 和脚下船区块 hasChunkAt。原版 VS 在前者为真时会取消移动并传回当前位置，含 moved while colliding 日志。A 冷启小船也有一次该日志。建议比较刚从 true 变 false 的那一刻与客户端地板实际出现时刻。
