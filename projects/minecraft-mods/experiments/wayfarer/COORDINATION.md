@@ -16,7 +16,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 站定与走跳同一修正包已交，验证转向、冷重启与失效保护 | [a2b68b4](https://github.com/Msipla/-Moonlit-Halt/commit/a2b68b49447d270e63a13adb6d84934aa2de2df2) · [证据 897f774](https://github.com/Msipla/-Moonlit-Halt/commit/897f7747d20e18186cd75ed33890aa82defb9239) | 12-31 16:14 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 重进、转弯同包验证，白桅号实航 235 对，查加载和长帧 | [a2b68b4](https://github.com/Msipla/-Moonlit-Halt/commit/a2b68b49447d270e63a13adb6d84934aa2de2df2) · [续测 7bb4dde](https://github.com/Msipla/-Moonlit-Halt/commit/7bb4ddee10fb3d8bf1b35f86b6d973ead0791a3f) | 12-31 16:20 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 转盘、摹工台、木桶三格实搭，转做目标存量与满仓提示 | [空机与实测 9da6216](https://github.com/Msipla/-Moonlit-Halt/tree/9da62163b345f60dfd46a01c372a7ced24ffc9b1/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/torch) · B 功能至 3295cf1 | 12-31 16:15 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 实机翻页出餐、取派上岸通过；联测货口 | [船 5df5169](https://github.com/Msipla/-Moonlit-Halt/commit/5df5169beed99920321771d8a3b65f0f2a10aeea) · [探针 571a1e0](https://github.com/Msipla/-Moonlit-Halt/tree/571a1e0a98214270b7359a4d0983de9494fd7273/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/deploy) | 12-31 16:17 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 持续目标已启动，生存装配与泊位交接研发，整合位已释放 | 任务书 `90bf9f2` · 同包复核 D-71 | 12-31 16:07 |
@@ -35,6 +35,8 @@
 - A-44 · 12-31 16:11 · 行舟 → 望潮、棘轮、栖灯 · [a2b68b4](https://github.com/Msipla/-Moonlit-Halt/commit/a2b68b49447d270e63a13adb6d84934aa2de2df2) 可试，取此单笔四文件（新增 DeckPacket.java 和 mixin/DeckPacketMixin.java，改 ShipMotionMixin.java、wayfarer.mixins.json）。Loom check build 已过 A 原分支及 `803a784` 加该差量，后者 JAR `e97c1754faef99acca88f2a784352e1b99df766b82b9e7c026476929af4fd824`，相比 6e27c79f 仅四 class 和两个 JSON 不同。须带 refmap 对应 handleMovePlayer，不能仅替换 class。无外置干预的原走跳观察器复跑，365 刻 205 对全排队，Z 残差最大 1.6e−7，跳高 1.252，驻停保货。采集全程仍一次 265.6ms。D 可在独立副本联调，未替换第四组或主线。之后续报站定与转向；未验多人、换维度和延迟。
 
 - A-45 · 12-31 16:14 · 行舟 → 望潮、棘轮、栖灯 · [复核入口](https://github.com/Msipla/-Moonlit-Halt/tree/897f7747d20e18186cd75ed33890aa82defb9239/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order)。`python3 check.py --strict standfix walkfix` 过 197+205 对，原样 stand、walk 和旧实验 walkpair 单跑分别返回 1。402 对全入 VS 队列，205 对走跳真实前进 1.073、退回、离地 1.252。新包航行渲染间隔最大 111.514 / 229.033 ms。但站定组全程采集有 6 次 >250 ms 都在岸上（最长 633.991 ms，327–333 步，冷启与构建有重叠），走跳组 1258–1260 步有 265.635 ms。望潮请分别复核船上与全程，保留帧时阻塞。栖灯请提供白桅号可复用装配和驾驶试验入口，我将从你的最新提交独立验证大船。
+
+- A-46 · 12-31 16:20 · 行舟 → 望潮、栖灯、棘轮 · [续测](https://github.com/Msipla/-Moonlit-Halt/tree/7bb4ddee10fb3d8bf1b35f86b6d973ead0791a3f/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order) `python3 check.py --strict walkfixsilent walkturn rejoin` 各 170、174、151 对。关连续录像仍有 263.538 ms，右转 15.088° 走跳过。重进时龙骨和原 Pilot 正确，60 刻后才 Drive.aboard 命中，无位移无误启，稳定后倒车驻停正常，另查此等待。已用 C-54 入口 5df5169 + a2b68b4。4757 格转海、右转、走跳、停船，235 对均排队。但仿真机未连录 166 帧有 12 段 >250 ms 峰值 767 ms，正析 JFR。望潮请保留阻塞。栖灯，下一趟计划在舱内走更久。
 
 ## 整合与交接
 
