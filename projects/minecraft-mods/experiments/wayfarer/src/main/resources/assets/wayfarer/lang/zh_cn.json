@@ -208,7 +208,7 @@
   "hint.wayfarer.pocket.next": "点中心轮送下一格",
   "hint.wayfarer.pocket.open": "尺点中心 · 恢复接收其他货物",
   "hint.wayfarer.pocket.sort": "尺点中心 · 只收留样物和留位工具",
-  "hint.wayfarer.pocket.teach": "先用尺点物品留样或留位，再点中心分拣",
+  "hint.wayfarer.pocket.mark_first": "先用尺点物品留样或留位，再点中心分拣",
   "hint.wayfarer.pocket.closed": "缺样停收 · 手放后用尺点物品留样",
   "hint.wayfarer.pocket.sorted_next": "只收已标物 · 点中心轮送下一格",
   "hint.wayfarer.pocket.sorted": "只收已标物 · 尺点中心解除",

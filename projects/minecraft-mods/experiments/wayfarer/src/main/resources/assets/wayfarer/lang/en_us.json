@@ -208,7 +208,7 @@
   "hint.wayfarer.pocket.next": "Use the hub to send the next item",
   "hint.wayfarer.pocket.open": "Tap hub to accept other deliveries again",
   "hint.wayfarer.pocket.sort": "Tap hub to accept only marked items",
-  "hint.wayfarer.pocket.teach": "Mark a stack or tool first, then tap the hub",
+  "hint.wayfarer.pocket.mark_first": "Mark a stack or tool first, then tap the hub",
   "hint.wayfarer.pocket.closed": "Intake closed · add and mark a sample",
   "hint.wayfarer.pocket.sorted_next": "Marked intake · tap to send next",
   "hint.wayfarer.pocket.sorted": "Marked intake · tap hub with rule to open",

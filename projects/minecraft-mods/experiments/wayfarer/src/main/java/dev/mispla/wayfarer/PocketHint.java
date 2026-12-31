@@ -155,7 +155,7 @@ final class PocketHint {
         int slot=wheel.at(hit.getLocation());
         if(slot<0){
             if(ruler){
-                label(g,mc,-1,FOAM,text(wheel.filtered()?"open":wheel.hasMarks()?"sort":"teach"));
+                label(g,mc,-1,FOAM,text(wheel.filtered()?"open":wheel.hasMarks()?"sort":"mark_first"));
             }else if(wheel.filtered()&&!wheel.hasMarks()){
                 label(g,mc,-1,ALERT,text("closed"));
             }else if(held.isEmpty()&&!mc.player.isShiftKeyDown()&&wheel.next()>=0)
