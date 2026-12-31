@@ -90,7 +90,7 @@ final class DeckMotion {
         return drive!=null&&drive.docked();
     }
 
-    private static Drive drive(ServerLevel w,LoadedServerShip ship){
+    static Drive drive(ServerLevel w,LoadedServerShip ship){
         var k=keels.get(ship);
         if(k!=null && w.hasChunkAt(k) && w.getBlockEntity(k) instanceof Drive d && !d.isRemoved()
             && VSGameUtilsKt.getLoadedShipManagingPos(w,k)==ship)return d;

@@ -83,8 +83,37 @@ final class RefitTest {
         }
     }
 
+    private static void freight(){
+        require(BerthCargo.aligned(3,0,-.07,-1),"whitecap quay");
+        require(BerthCargo.aligned(8,.75,.75,-1),"outer reach");
+        require(!BerthCargo.aligned(1.5,0,0,-1)&&!BerthCargo.aligned(8.01,0,0,-1),"reach");
+        require(!BerthCargo.aligned(3,-1,0,-1)&&!BerthCargo.aligned(3,0,1,-1),"lamp sees, mouths miss");
+        require(!BerthCargo.aligned(3,0,0,-.96)&&!BerthCargo.aligned(3,0,0,1),"bad bearing");
+        require(!BerthCargo.aligned(Double.NaN,0,0,-1),"invalid hull transform");
+        var root=new CompoundTag();
+        require(BerthCargo.read(root)==null,"old lamp is optical only");
+        var tag=new CompoundTag();
+        root.put("Freight",tag);
+        tag.putUUID("Owner",java.util.UUID.randomUUID());
+        tag.putUUID("Seal",java.util.UUID.randomUUID());
+        tag.putUUID("Target",java.util.UUID.randomUUID());
+        tag.putLong("Ship",33L);
+        for(int offset:new int[]{0,1,-3,6,-7,Integer.MAX_VALUE}){
+            tag.put("Offset",net.minecraft.nbt.NbtUtils.writeBlockPos(new BlockPos(0,0,offset)));
+            var cargo=BerthCargo.read(root);
+            if(offset==0||Math.abs(offset)>6){require(cargo==null,"reject invalid barrel offset");continue;}
+            var copy=new CompoundTag();
+            cargo.save(copy);
+            require(copy.equals(root),"both seals survive restart");
+        }
+        tag.remove("Owner");
+        tag.put("Offset",net.minecraft.nbt.NbtUtils.writeBlockPos(BlockPos.ZERO.east()));
+        require(BerthCargo.read(root)==null,"unowned dock");
+    }
+
     static void check() {
         berthLamps();
+        freight();
         movingDeck();
         var keel = new BlockPos(1444,64,453);
         require(Wayfarer.Control.current(0,0,1,true),"bound emergency stop");

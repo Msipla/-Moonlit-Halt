@@ -1,0 +1,170 @@
+package dev.mispla.wayfarer;
+
+import dev.mispla.wayfarer.BerthLamp.Lens;
+import java.util.UUID;
+import net.fabricmc.fabric.api.transfer.v1.item.*;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import net.minecraft.core.*;
+import net.minecraft.nbt.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.*;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.phys.*;
+import org.joml.Vector3d;
+import org.valkyrienskies.core.api.ships.LoadedServerShip;
+import org.valkyrienskies.mod.common.VSGameUtilsKt;
+import static dev.mispla.wayfarer.BerthLamp.FACING;
+
+/** Quay to ship. No inventory of its own, no pending deliveries or chunk tickets. */
+public final class BerthCargo {
+    public interface Seal { UUID wayfarer$seal(boolean stamp); }
+    private final UUID owner,seal;
+    private final BlockPos offset;
+    // Only the quay holds a destination. Several ports can supply the same vessel.
+    private UUID target;
+    private long shipId=-1;
+
+    private BerthCargo(UUID owner,UUID seal,BlockPos offset){
+        this.owner=owner;this.seal=seal;this.offset=offset;
+    }
+    void save(CompoundTag tag){
+        var n=new CompoundTag();
+        n.putUUID("Owner",owner);
+        n.putUUID("Seal",seal);
+        n.put("Offset",NbtUtils.writeBlockPos(offset));
+        if(target!=null){n.putUUID("Target",target);n.putLong("Ship",shipId);}
+        tag.put("Freight",n);
+    }
+    static BerthCargo read(CompoundTag tag){
+        var n=tag.getCompound("Freight");
+        if(!n.hasUUID("Owner")||!n.hasUUID("Seal"))return null;
+        var delta=NbtUtils.readBlockPos(n.getCompound("Offset"));
+        if(!near(delta))return null;
+        var cargo=new BerthCargo(n.getUUID("Owner"),n.getUUID("Seal"),delta);
+        if(n.hasUUID("Target")&&n.contains("Ship",Tag.TAG_LONG)){
+            cargo.target=n.getUUID("Target");cargo.shipId=n.getLong("Ship");
+        }
+        return cargo;
+    }
+    private static boolean near(BlockPos delta){
+        return !delta.equals(BlockPos.ZERO)&&delta.distSqr(BlockPos.ZERO)<=36;
+    }
+    private static void hint(ServerPlayer p,String key){
+        p.displayClientMessage(Component.translatable("message.wayfarer.berth."+key),true);
+    }
+    private static boolean canSet(ServerPlayer p,Lens lamp){
+        var w=p.serverLevel();
+        var pos=lamp.getBlockPos();
+        if(!p.mayBuild()||!Interior.inReach(p,pos)||!w.mayInteract(p,pos)
+                ||lamp.cargo!=null&&!p.getUUID().equals(lamp.cargo.owner))return false;
+        if(!VSGameUtilsKt.isBlockInShipyard(w,pos))return true;
+        var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,pos);
+        return ship!=null&&DeckMotion.moored(w,ship)&&DeckMotion.drive(w,ship).ownedBy(p);
+    }
+    static void select(ServerPlayer p,Lens lamp){
+        var prev=Linkage.take(p);
+        if(!canSet(p,lamp)){hint(p,"denied");return;}
+        if(prev==lamp){
+            lamp.cargo=null;lamp.setChanged();hint(p,"off");return;
+        }
+        if(prev instanceof Lens first){
+            var w=p.serverLevel();
+            var deck=VSGameUtilsKt.isBlockInShipyard(w,first.getBlockPos())?first:lamp;
+            var pier=deck==first?lamp:first;
+            var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,deck.getBlockPos());
+            if(ship==null||VSGameUtilsKt.isBlockInShipyard(w,pier.getBlockPos())
+                    ||!deck.facing(pier)||!p.mayBuild()||!w.mayInteract(p,first.getBlockPos())
+                    ||!DeckMotion.moored(w,ship)||!DeckMotion.drive(w,ship).ownedBy(p)
+                    ||barrel(p,deck)==null||barrel(p,pier)==null){
+                hint(p,"pair");return;
+            }
+            pier.cargo.target=deck.cargo.seal;
+            pier.cargo.shipId=ship.getId();
+            pier.setChanged();hint(p,"on");return;
+        }
+        Linkage.start(p,lamp);
+        hint(p,lamp.cargo==null?"select":"change");
+    }
+    static void attach(ServerPlayer p,BarrelBlockEntity box){
+        if(!(Linkage.take(p) instanceof Lens lamp)){hint(p,"first");return;}
+        var w=p.serverLevel();
+        var pos=box.getBlockPos();
+        var delta=pos.subtract(lamp.getBlockPos());
+        if(!canSet(p,lamp)||!near(delta)||!ShuttleSpace.local(w,lamp.getBlockPos(),pos)
+                ||!Interior.inReach(p,pos)||!w.mayInteract(p,pos)||!box.canOpen(p)
+                ||box.getBlockState().getValue(BarrelBlock.FACING)!=lamp.getBlockState().getValue(FACING)
+                ||!(box instanceof Seal token)){hint(p,"invalid");return;}
+        UUID id=token.wayfarer$seal(true);
+        if(id==null){hint(p,"invalid");return;}
+        lamp.cargo=new BerthCargo(p.getUUID(),id,delta);
+        lamp.setChanged();hint(p,"attached");
+    }
+    private static BarrelBlockEntity barrel(ServerPlayer p,Lens lamp){
+        var w=p.serverLevel();
+        var c=lamp.cargo;
+        if(c==null||!c.owner.equals(p.getUUID())||lamp.isRemoved()||lamp.getLevel()!=w)return null;
+        var lampPos=lamp.getBlockPos();
+        var pos=lampPos.offset(c.offset);
+        if(!ShuttleSpace.local(w,lampPos,pos)||!w.mayInteract(p,lampPos)||!w.mayInteract(p,pos)
+                ||!(w.getBlockEntity(pos) instanceof BarrelBlockEntity box)||box.isRemoved()
+                ||!(box instanceof Seal stamp)||!c.seal.equals(stamp.wayfarer$seal(false))
+                ||box.getBlockState().getValue(BarrelBlock.OPEN)
+                ||box.getBlockState().getValue(BarrelBlock.FACING)!=lamp.getBlockState().getValue(FACING)
+                ||!box.canOpen(p))return null;
+        return box;
+    }
+
+    // Optical contact tolerates drift. The actual barrel mouths must line up more closely.
+    static boolean aligned(double gap,double side,double height,double dot){
+        return gap>=1.75&&gap<=8&&Math.abs(side)<=.75&&Math.abs(height)<=.75&&dot<-.97;
+    }
+    private static boolean clear(ServerLevel w,LoadedServerShip ship,BarrelBlockEntity from,BarrelBlockEntity to){
+        var mat=ship.getShipToWorld();
+        var q=to.getBlockPos();
+        var face=to.getBlockState().getValue(BarrelBlock.FACING);
+        var bow=mat.transformDirection(new Vector3d(face.getStepX(),0,face.getStepZ()));
+        var point=mat.transformPosition(new Vector3d(q.getX()+.5,q.getY()+.5,q.getZ()+.5));
+        var inland=from.getBlockState().getValue(BarrelBlock.FACING);
+        var a=Vec3.atCenterOf(from.getBlockPos());
+        var b=new Vec3(point.x,point.y,point.z);
+        var delta=b.subtract(a);
+        var normal=Vec3.atLowerCornerOf(inland.getNormal());
+        if(!aligned(delta.dot(normal),delta.x*normal.z-delta.z*normal.x,delta.y,
+                bow.x*normal.x+bow.z*normal.z))return false;
+        var axis=delta.normalize().scale(.75);
+        var start=a.add(axis);var end=b.subtract(axis);
+        var lane=new AABB(start,end).inflate(.16);
+        if(!w.hasChunksAt(BlockPos.containing(lane.minX,lane.minY,lane.minZ),
+                          BlockPos.containing(lane.maxX,lane.maxY,lane.maxZ)))return false;
+        return w.getEntitiesOfClass(LivingEntity.class,lane,e->!e.isSpectator()).isEmpty()
+            &&w.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,null)).getType()==HitResult.Type.MISS;
+    }
+
+    static void deliver(ServerLevel w,LoadedServerShip ship,Lens deck,Lens pier){
+        var src=pier.cargo;
+        var dst=deck.cargo;
+        if(src==null||dst==null||src.shipId!=ship.getId()||!dst.seal.equals(src.target)
+                ||!src.owner.equals(dst.owner)||!deck.facing(pier)||!DeckMotion.moored(w,ship))return;
+        var p=w.getServer().getPlayerList().getPlayer(src.owner);
+        if(p==null||p.serverLevel()!=w||!p.isAlive()||!p.mayBuild()||!DeckMotion.drive(w,ship).ownedBy(p)
+                ||!pier.getBlockPos().closerToCenterThan(p.position(),64))return;
+        var from=barrel(p,pier);var to=barrel(p,deck);
+        if(from==null||to==null||from==to||from.isEmpty()||!clear(w,ship,from,to))return;
+        var source=InventoryStorage.of(from,null);
+        var sink=InventoryStorage.of(to,null);
+        for(var slot:source.getSlots()){
+            var item=slot.getResource();
+            if(item.isBlank())continue;
+            try(var tx=Transaction.openOuter()){
+                if(sink.insert(item,1,tx)!=1||slot.extract(item,1,tx)!=1)continue;
+                tx.commit();
+            }
+            var pos=from.getBlockPos();
+            w.playSound(null,pos,Wayfarer.PAWL,net.minecraft.sounds.SoundSource.BLOCKS,.25f,1.12f);
+            return;
+        }
+    }
+}

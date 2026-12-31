@@ -7,6 +7,10 @@ import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -48,7 +52,13 @@ final class BerthLamp extends HorizontalDirectionalBlock implements EntityBlock 
     @Override public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos pos,CollisionContext c){return SHAPE;}
     @Override public void appendHoverText(ItemStack item,BlockGetter w,List<Component> text,TooltipFlag flag){
         text.add(Component.translatable("tooltip.wayfarer.berth_lamp.place").withStyle(net.minecraft.ChatFormatting.AQUA));
+        text.add(Component.translatable("tooltip.wayfarer.berth_lamp.cargo").withStyle(net.minecraft.ChatFormatting.GREEN));
         text.add(Component.translatable("tooltip.wayfarer.berth_lamp.use").withStyle(net.minecraft.ChatFormatting.GOLD));
+    }
+    @Override public InteractionResult use(BlockState s,Level w,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit){
+        if(hand!=InteractionHand.MAIN_HAND||!p.getMainHandItem().is(Shuttle.RULE))return InteractionResult.PASS;
+        if(p instanceof ServerPlayer sp && w.getBlockEntity(pos) instanceof Lens lamp)BerthCargo.select(sp,lamp);
+        return InteractionResult.sidedSuccess(w.isClientSide);
     }
     @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){return new Lens(p,s);}
     @Override public boolean isSignalSource(BlockState s){return true;}
@@ -72,7 +82,19 @@ final class BerthLamp extends HorizontalDirectionalBlock implements EntityBlock 
                 && bowX*quay.getStepX()+bowZ*quay.getStepZ()<-.84;
         }
 
+        BerthCargo cargo;
         private BlockPos partner;
+        private int samples;
+        @Override protected void saveAdditional(CompoundTag n){
+            super.saveAdditional(n);
+            if(cargo!=null)cargo.save(n);
+        }
+        @Override public void load(CompoundTag n){
+            super.load(n);cargo=BerthCargo.read(n);
+        }
+        boolean facing(Lens other){
+            return samples>=3&&other.worldPosition.equals(partner)&&!other.isRemoved();
+        }
         private int steady;
         private long amber,green;
         int prior,opening;
@@ -115,9 +137,9 @@ final class BerthLamp extends HorizontalDirectionalBlock implements EntityBlock 
             var bow=mat.transformDirection(new Vector3d(face.getStepX(),0,face.getStepZ()));
             bow.y=0;
             var other=bow.lengthSquared()<.5?null:find(w,eye,bow.normalize());
-            if(other==null){partner=null;steady=0;show(w,0);return;}
+            if(other==null){partner=null;steady=samples=0;show(w,0);return;}
             boolean still=DeckMotion.moored(w,ship);
-            if(!still||!other.worldPosition.equals(partner))steady=0;
+            if(!still||!other.worldPosition.equals(partner))steady=samples=0;
             if(still&&partner==null&&state.getValue(SIGNAL)==2)steady=3;
             partner=other.worldPosition;
             if(still&&steady<3)steady++;
@@ -126,6 +148,10 @@ final class BerthLamp extends HorizontalDirectionalBlock implements EntityBlock 
                 w.playSound(null,eye.x,eye.y,eye.z,Wayfarer.CHIME,SoundSource.BLOCKS,.48f,1.2f);
             show(w,signal);
             other.refresh(w,signal,now);
+            // The visible lamp can survive a reload. Cargo requires fresh contact.
+            if(still&&samples<3)samples++;
+            if(cargo!=null&&samples>=3&&((now+worldPosition.getX()+worldPosition.getZ())&7)==0)
+                BerthCargo.deliver(w,ship,this,other);
         }
 
         private static Lens find(ServerLevel w,Vector3d eye,Vector3d bow){
