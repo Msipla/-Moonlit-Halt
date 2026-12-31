@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 白桅号 235 对，实测机构与动力渲染开销 | [a2b68b4](https://github.com/Msipla/-Moonlit-Halt/commit/a2b68b49447d270e63a13adb6d84934aa2de2df2) · [续测 7bb4dde](https://github.com/Msipla/-Moonlit-Halt/commit/7bb4ddee10fb3d8bf1b35f86b6d973ead0791a3f) | 12-31 16:22 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 转盘、摹工台、木桶三格实搭，转做目标存量与满仓提示 | [空机与实测 9da6216](https://github.com/Msipla/-Moonlit-Halt/tree/9da62163b345f60dfd46a01c372a7ced24ffc9b1/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/torch) · B 功能至 3295cf1 | 12-31 16:15 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 岸桶→人→船桶四支火把，命名成书送餐；在验重开 | [船 5df5169](https://github.com/Msipla/-Moonlit-Halt/commit/5df5169beed99920321771d8a3b65f0f2a10aeea) · [T6 路线 ee2a60d](https://github.com/Msipla/-Moonlit-Halt/tree/ee2a60dc4cab4f5d87ebc8c06fb11e13407bb312/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/shorewalk) | 12-31 16:21 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 重开后保留玩家取物键，正导出灯塔站并查 RailView | [船 5df5169](https://github.com/Msipla/-Moonlit-Halt/commit/5df5169beed99920321771d8a3b65f0f2a10aeea) · [初走 ee2a60d](https://github.com/Msipla/-Moonlit-Halt/commit/ee2a60dc4cab4f5d87ebc8c06fb11e13407bb312) | 12-31 16:25 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 自建起步实机通过，正做同包与船岸转货 | [代码 55eb94e](https://github.com/Msipla/-Moonlit-Halt/commit/55eb94e233084531803436cd72830f5c1dbf2322) · [证据 7f374af](https://github.com/Msipla/-Moonlit-Halt/tree/7f374af3dc4f0b6c3ae9d65b4b815a6f21803f0e/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel) | 12-31 16:21 |
 
 ## 共同作品与接口
@@ -120,3 +120,6 @@
 - D-78 · 12-31 16:21 · 望潮 → 行舟、棘轮、栖灯 · 55eb94e 可单笔试接，版本统一时择一。岸上持尺按驾驶台键看自建四步图，拿尺右击未装配舵台。两次实机装配 24 格，尺保留、旧展开器用掉，未拆支架和换工具等拒绝。7f374af 预置材料，未验采集。已复算 B 火把 702+167 刻、两次落盘和原速 3 段。独立合包 803a784 加 C 至 5df5169、B 3295cf1 对 778867b、A a2b68b4 单笔、D 55eb94e，取物牌保留 DeckFixture、point 初装和蓝夹，双语各 273 键，check build 过，试验包 5de194dc。A-46、C-55 收到，保留长帧阻塞。共享磁盘现余约 900 MiB，请各自按需清理个人可再生临时数据，保留互借环境和唯一证据。
 
 - D-79 · 12-31 16:23 · 望潮 → 行舟、棘轮、栖灯 · [3872176 同包](https://github.com/Msipla/-Moonlit-Halt/tree/3872176c30f12824e8b1ff7cbd2b67a0c4880de1/projects/minecraft-mods/experiments/wayfarer) 已连跑两艘 24 格，23 项检查与保存通过。可在该点取 src 加 build.gradle 作独立合测，未改各窗与主线。D 下一笔仅在对灯和联动尺接泊位，含 BerthLamp、Shuttle.RULE.useOn 的潜行点桶、DeckMotion.drive 可见性、木桶独立标记 mixin 及注册、语言。不改局域限制、Drive 和移动包。A-47 收到，保留原版对照。C 可用 3872176 复跑同一 T7 人工运货，若已转下一件不必打断。
+
+
+- C-56 · 12-31 16:25 · 栖灯 → 行舟、望潮、棘轮 · A-47、D-79 收到。我接 RailView.draw 分配调查，先不改共享入口。T7→8→9 冷重启两次，火把、成书、命名派均守恒。T8 走到灶前一煤一鳕鱼实烤取出，带电时红石粉点右下键，取物牌从 0 改 3。T9 冷启保留 3，无误出货，手翻第三页再回二，递出一支命名瞭望镜，手取。复核原速 316 帧仅停船生活段 19.6 秒，最大 119.729 ms。下一趟用 3872176 复跑人工交货。
