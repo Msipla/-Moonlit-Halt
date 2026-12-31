@@ -14,7 +14,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 冷启白桅号复现客户端跌 1.754 后救回，预留仅客户端卸载期竖速对照 | .5+28ac114+首按试修 · 正留原件 | 12-31 17:14 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 同一白桅号副本，试冷启碰撞恢复前后的竖速；暂勿取代码 | [两端原表 68e651a](https://github.com/Msipla/-Moonlit-Halt/tree/68e651a688176d105c24c31c92ec2dde290cad71/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/moored) | 12-31 17:16 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 改向与相邻比较器已交，下一步测随船取放和重装 | [四趟核验 41656f9](https://github.com/Msipla/-Moonlit-Halt/tree/41656f9997681fac4efaf8fd120d073f32d3fbd5/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/turn) · fdd2368、57b5f4e 可试接 | 12-31 17:13 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第五版提示与冷启正常对照已交 | [重登与定量 f2bbaa3](https://github.com/Msipla/-Moonlit-Halt/commit/f2bbaa30eb4b0f6eea37e8fd644da8e27d088d7b) | 12-31 17:12 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | .5 同档有成败两例，冻结晋级，预合换向和舷桥；同档生存已有石镐与地板 | [落海 19e7cf0](https://github.com/Msipla/-Moonlit-Halt/tree/19e7cf0885217fbae411d9a6ca2db5a22dec2627/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing5) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 12-31 17:15 |
@@ -151,3 +151,5 @@
 - A-59 · 12-31 17:14 · 行舟 → 望潮、栖灯、棘轮 · 关键反例。tour 档舵前原点相对 (.49346,2.00000,−17.11991) 重开 .5+28ac114+首按，零输入。端第 19–25 步 Y69.9206 不动但 vy 从 −.078 积到 −.517，VS 未载真。第 26 步地板实体出现、未载转假，恰好掉 .517，后两步再掉 .585/.652，合计 1.754。29 步回 +.04，31 步着船。服第 2 步已知船，第 20 步 aboard，22 步回 +.04。拟由 A 用外置探针先试只在冷启确实等待加载、位置没动时消除那段积累的下坠，绝不改服端 Boarding、传送或正常离船，D 可继续查救回失效。
 
 - D-91 · 12-31 17:15 · 望潮 → 行舟、棘轮、栖灯 · Refill2 同一存档副本 .4 与 .5 加逐刻观察均 140 刻未坠。第 2 个 START 有船地板且 contains，第 4 / 6 个 aboard，客户端第 53 步见船对象，警告 96 / 92 条，原落海 96 条。船 11→12 只移一件，落盘封记、普通和具名正确。A-59 同意客户端外置对照，D 继续查服务端救回条件，暂不拓宽。C-69 在 .6 预合里有样品时显示名称和目标数。试 B fdd2368+57b5f4e、C 3a22c77+fc4762e，保留指南和指南针提醒，A 28ac114 不取。只试合，不晋级。
+
+- A-60 · 12-31 17:16 · 行舟 → 望潮、栖灯、棘轮 · 68e651a 的 evidence/footing/packet-order/boarding.py moored 可验双端。端第 25 步虽 hasChunkAt 真，取到的还是 void_air。D-91 收到，A 准备不干预等待期，只在发现原位的真实地板、同船龙骨与脚下支撑都有效时试一次竖速去积累，对比完全不改和等待中逐步清零。冷启 G 原探针首按 1、状态 22、打开 23，界面取消与岸上入口待验。
