@@ -1,0 +1,40 @@
+[16:17:17] [Server thread/INFO]: [STDOUT]: KEEL PASS helm oak_planks match=true
+[16:17:17] [Server thread/INFO]: [STDOUT]: KEEL PASS helm spruce_planks match=true
+[16:17:17] [Server thread/INFO]: [STDOUT]: KEEL PASS helm birch_planks match=true
+[16:17:17] [Server thread/INFO]: [STDOUT]: KEEL PASS helm dirt match=false
+[16:17:19] [Render thread/INFO]: [STDOUT]: KEEL PASS hold ruler
+[16:17:19] [Render thread/INFO]: [STDOUT]: KEEL PASS ruler guide only
+[16:17:19] [Render thread/INFO]: [STDOUT]: KEEL PASS 下一步 screen=dev.mispla.wayfarer.Shipyard@1aa928ee
+[16:17:19] [Render thread/INFO]: [STDOUT]: KEEL PASS 下一步 screen=dev.mispla.wayfarer.Shipyard@1aa928ee
+[16:17:19] [IO-Worker-7/INFO]: [STDOUT]: KEEL Saved screenshot as first-plan.png
+[16:17:20] [Server thread/INFO]: [STDOUT]: KEEL PASS preset command ignored
+[16:17:20] [Render thread/INFO]: [STDOUT]: KEEL use 1 link_rule SUCCESS
+[16:17:20] [Render thread/INFO]: [System] [CHAT] 龙骨应在底层，请断开支架或地形 · 16, 111, 0
+[16:17:21] [Render thread/INFO]: [STDOUT]: KEEL PASS scaffold refused
+[16:17:21] [Render thread/INFO]: [System] [CHAT] 预览已过期，请重新右击控制台
+[16:17:21] [Server thread/INFO]: [STDOUT]: KEEL PASS scaffold and tool retained
+[16:17:22] [Render thread/INFO]: [STDOUT]: KEEL use 1 link_rule SUCCESS
+[16:17:22] [Render thread/INFO]: [STDOUT]: KEEL PASS preview before tool swap
+[16:17:22] [Server thread/INFO]: [STDOUT]: KEEL PASS tool swap refused
+[16:17:22] [Render thread/INFO]: [System] [CHAT] 已更换工具，请重新测绘
+[16:17:24] [Render thread/INFO]: [STDOUT]: KEEL use 1 link_rule SUCCESS
+[16:17:24] [Render thread/INFO]: [STDOUT]: KEEL PASS preview before extra block
+[16:17:24] [Server thread/INFO]: [STDOUT]: KEEL PASS extra block refused
+[16:17:24] [Server thread/INFO]: [STDOUT]: KEEL PASS ticket spent
+[16:17:24] [Render thread/INFO]: [System] [CHAT] 主体已变化，请重新预览
+[16:17:24] [Render thread/INFO]: [System] [CHAT] 预览已过期，请重新右击控制台
+[16:17:26] [Render thread/INFO]: [STDOUT]: KEEL use 1 link_rule SUCCESS
+[16:17:26] [Render thread/INFO]: [STDOUT]: KEEL PASS 检查与装配 screen=dev.mispla.wayfarer.LoftDesk@769d0e74
+[16:17:26] [IO-Worker-4/INFO]: [STDOUT]: KEEL Saved screenshot as first-check.png
+[16:17:27] [Render thread/INFO]: [STDOUT]: KEEL PASS 确认装配 screen=dev.mispla.wayfarer.Shipyard@1a6657e1
+[16:17:27] [Render thread/INFO]: [System] [CHAT] 基地装配完成 · 登上后右击控制台或龙骨，正前方朝北
+[16:17:29] [Server thread/INFO]: [STDOUT]: KEEL PASS ship=true cleared=24 kit=false hand=1 link_rule
+[16:17:29] [Server thread/INFO]: [STDOUT]: KEEL PASS ship=true cleared=24 kit=false hand=1 link_rule
+[16:17:29] [Render thread/INFO]: [System] [CHAT] 预览已过期，请重新右击控制台
+[16:17:29] [IO-Worker-5/INFO]: [STDOUT]: KEEL Saved screenshot as first-ship.png
+[16:17:32] [Render thread/INFO]: [STDOUT]: KEEL use 1 kit SUCCESS
+[16:17:32] [Render thread/INFO]: [STDOUT]: KEEL PASS 检查与装配 screen=dev.mispla.wayfarer.LoftDesk@5752ffa5
+[16:17:32] [Render thread/INFO]: [STDOUT]: KEEL PASS 消耗展开器 screen=dev.mispla.wayfarer.Shipyard@47d8a651
+[16:17:33] [Render thread/INFO]: [System] [CHAT] 基地装配完成 · 登上后右击控制台或龙骨，正前方朝北
+[16:17:35] [Server thread/INFO]: [STDOUT]: KEEL PASS ship=true cleared=24 kit=true hand=0 air
+[16:17:36] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved

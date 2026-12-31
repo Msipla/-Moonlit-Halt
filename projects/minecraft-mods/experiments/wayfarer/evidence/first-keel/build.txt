@@ -1,0 +1,23 @@
+Passed 3024 simulated routes and focused manoeuvres
+Parsed 358 JSON resources
+[16:14:32] [main/INFO]: [STDOUT]: Refit checks passed: bound controls, save interruptions, all tread directions
+[16:14:32] [main/INFO]: [STDOUT]: Rig checks passed: 16 orientations, NBT limits, dock and flight clearance, 12 changes and reversal
+[16:14:32] [main/INFO]: [STDOUT]: Loft checks passed: six faces, cut plane, group undo, material balance, protected slots, wire limits
+[16:14:32] [main/INFO]: [STDOUT]: Scale passed: 5457 cells, partial pages, far build, cabin, rail recovery, 32 sockets and long gear
+[16:14:32] [main/INFO]: [STDOUT]: Slide checks passed: 24 tracks, return survey, bounds, obstacles, materials and recovery tags
+[16:14:32] [main/INFO]: [STDOUT]: Carousel passed: 1280 facing, selection, load and cancellation poses
+[16:14:33] [main/INFO]: [STDOUT]: Linkage passed: six faces, single-slot lock, exact stack, NBT, duplicate offer
+[16:14:33] [main/INFO]: [STDOUT]: Press passed: 36 cells, per-face feed, output and remainder, save and display
+[16:14:33] [main/INFO]: [STDOUT]: Counter checks passed: two handoff paths, 162 poses, three display tags
+[16:14:33] [main/INFO]: [STDOUT]: Gauge passed: 560 level and output cases
+[16:14:33] [main/INFO]: [STDOUT]: Shift checks passed: 12 paths, 22320 reversal samples, clock and old saves
+[16:14:33] [main/INFO]: [STDOUT]: Telegraph checks passed: 35 crouch rays, controls, held use, 255 rudder values, subframes, north crossing and reset
+[16:14:33] [main/INFO]: [STDOUT]: RunLog passed: 4 forms, 1441 crank angles, ring wrap, parked trace, lift, reversal and new keel
+[16:14:33] [main/INFO]: [STDOUT]: Running gear passed: 4097 belt poses, opposite tracks, 119 strut heights, 4 forms, hybrid power, 16 independent collectors and dial
+[16:14:33] [main/INFO]: [STDOUT]: Clearance passed: 32 notice round trips, moving cursor, port/starboard and four world bearings
+[16:14:33] [main/INFO]: [STDOUT]: Balcony checks passed: clearance, save interruptions, hinges and landings on four sides
+[16:14:33] [main/INFO]: [STDOUT]: Parlor checks passed on four sides, all half-ticks, doorway and interrupted saves
+[16:14:33] [main/INFO]: [STDOUT]: Wing checks passed: 52 full layouts, three cutouts, clearance, four bearings, editing and NBT
+[16:14:33] [main/INFO]: [STDOUT]: Passage checks passed: bow, stern, turn, unloaded, four stops, cold return
+[16:14:33] [main/INFO]: [STDOUT]: Voyage checks passed on Minecraft 1.20.1
+BUILD SUCCESSFUL in 48s
