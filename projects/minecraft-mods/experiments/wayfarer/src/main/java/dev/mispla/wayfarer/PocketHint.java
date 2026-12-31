@@ -4,6 +4,7 @@ import java.lang.ref.WeakReference;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -52,6 +53,7 @@ final class PocketHint {
     static String outletHint(Direction face,BlockEntity receiver){
         if(receiver instanceof Shuttle.Unit tray){
             if(tray.gate())return "no_bin";
+            if(heldAtBase(face,tray))return "cargo_held";
             return trayHint(face,tray.face(),tray.parked,tray.empty()&&tray.stowed());
         }else if(receiver instanceof PatternPress.Bed bed){
             if(bed.paused())return "resume_press";
@@ -65,6 +67,25 @@ final class PocketHint {
         if(parked)return "resume_tray";
         return clear?"check_bin":"previous";
     }
+    // The visible tray can be fed by other machines. Report its state, never who ordered it.
+    static boolean heldAtBase(Direction outlet,BlockEntity receiver){
+        return receiver instanceof Shuttle.Unit tray&&!tray.gate()
+                &&cargoLocked(outlet,tray.face(),!tray.empty(),tray.getBlockPos(),tray.blockedAt());
+    }
+
+    static boolean cargoLocked(Direction outlet,Direction intake,boolean loaded,BlockPos base,BlockPos stop){
+        return loaded&&intake==outlet&&base.equals(stop);
+    }
+
+    private static boolean holding(Carousel.Wheel wheel,int slot){
+        if(!wheel.stowed()||wheel.front()!=slot)return false;
+        var p=wheel.getBlockPos();
+        var w=wheel.getLevel();
+        var out=wheel.outlet();
+        var dest=p.relative(out);
+        return w!=null&&ShuttleSpace.local(w,p,dest)&&heldAtBase(out,w.getBlockEntity(dest));
+    }
+
     private static void blocked(GuiGraphics g,Minecraft mc,Carousel.Wheel wheel,boolean panel){
         var dest=wheel.blockedAt();
         String cause=dest!=null&&ShuttleSpace.local(mc.level,wheel.getBlockPos(),dest)
@@ -88,7 +109,8 @@ final class PocketHint {
         if(at instanceof OrderPanel.Face panel){
             int slot=panel.key(hit);
             boolean dust=held.is(net.minecraft.world.item.Items.REDSTONE);
-            if(!held.isEmpty()&&!ruler&&!dust)return;
+            boolean compare=held.is(net.minecraft.world.item.Items.COMPARATOR);
+            if(!held.isEmpty()&&!ruler&&!dust&&!compare)return;
             var stock=panel.source();
             if(held.isEmpty()&&mc.player.isShiftKeyDown()&&hit.getDirection()==panel.facing()
                     &&stock!=null&&stock.recallKey()>=0){
@@ -98,10 +120,14 @@ final class PocketHint {
                 return;
             }
             if(slot<0)return;
-            if(dust&&panel.bellKey()==slot){
+            if(compare&&panel.watches(slot)){
+                label(g,mc,slot,FOAM,text("unwatch",panel.sets(stock)));
+            }else if(dust&&panel.bellKey()==slot){
                 label(g,mc,slot,ALERT,text("forget"));
             }else if(stock==null){
                 label(g,mc,-1,ALERT,text(panel.readyForAssembly()?"pair":"lost"));
+            }else if(compare){
+                label(g,mc,slot,FOAM,text("watch"));
             }else if(dust){
                 label(g,mc,slot,GOLD,text("bell"));
             }else if(ruler){
@@ -111,6 +137,10 @@ final class PocketHint {
                         direction("in","out",d.getZ())+direction("up","down",d.getY())+"  ·  "+text("rim"));
             }else if(stock.waiting()){
                 blocked(g,mc,stock,true);
+            }else if(holding(stock,slot)){
+                label(g,mc,slot,GOLD,text("cargo_held"));
+            }else if(stock.rest(slot)!=null&&stock.getItem(slot).isEmpty()){
+                label(g,mc,slot,GOLD,text("away",stock.rest(slot).label().getString()));
             }else if(stock.clipped(slot)&&stock.available(slot)==0){
                 label(g,mc,slot,GOLD,text("reserve"));
             }
@@ -129,6 +159,16 @@ final class PocketHint {
             return;
         }
         var item=wheel.getItem(slot);
+        var rest=wheel.rest(slot);
+        if(rest!=null){
+            String name=fit(mc.font,rest.label().getString(),85);
+            label(g,mc,slot,item.isEmpty()?GOLD:FOAM,text(ruler?"release":item.isEmpty()?"away":"here",name));
+            return;
+        }
+        if(ruler&&ToolRest.mark(item)!=null){
+            label(g,mc,slot,FOAM,text("mark"));
+            return;
+        }
         if(item.isEmpty()){
             label(g,mc,slot,GOLD,text("empty"));
             return;

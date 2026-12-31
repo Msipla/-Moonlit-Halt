@@ -295,9 +295,10 @@ final class Shipyard extends Screen {
             }).accent=Instruments.GOLD;
             return;
         }
-        for(int i=0;i<5;i++) {
+        for(int i=0;i<3+Design.CONFIGURATIONS-Estuary.ID;i++) {
             int n=i,id=i<3?i:Estuary.ID+i-3;
-            option(row,top+27+i*19,112,Design.title(id)+"  ·  "+Design.purpose(id),()->select(n)).selected=type==i;
+            addRenderableWidget(new Brass.Key(row,top+27+i*16,112,16,
+                Design.title(id)+"  ·  "+Design.purpose(id),()->select(n))).selected=type==i;
         }
         if(type<3)option(row,top+123,112,"涂装    "+COLORS[color],()->{color=(color+1)%3;rebuildWidgets();});
         if(type<3)option(row,top+143,112,FIT[fit],()->{fit=(fit+1)%FIT.length;rebuildWidgets();});
@@ -397,8 +398,8 @@ final class Shipyard extends Screen {
                 rigs.installation==null?0xffa7cfce:Instruments.ALERT);
         } else {
             if(type>=3){
-                g.drawString(font,type==3?"客厅左侧  ·  滑舱":"开顶观星  ·  侧翼书房",split+12,top+130,0xffffd794);
-                g.drawString(font,type==3?"右侧  ·  临水露台":"步足  /  涵道  /  水翼",split+12,top+146,0xffaaf2dc);
+                g.drawString(font,settings()==Whitecap.ID?"海上餐厅  ·  升降花园":type==3?"客厅左侧  ·  滑舱":"开顶观星  ·  侧翼书房",split+12,top+130,0xffffd794);
+                g.drawString(font,settings()==Whitecap.ID?"右舷收货  /  左舷观海":type==3?"右侧  ·  临水露台":"步足  /  涵道  /  水翼",split+12,top+146,0xffaaf2dc);
             }
             if(h>=252)g.drawString(font,type>=3?"多层  ·  可自由整备":type==0?"初次出发  ·  四栖房车":type==1?"浮航  /  潜航":"飞行  /  观景甲板",split+12,top+188,0xffaaf2dc);
             g.drawString(font,type<3&&fit==2?"未封舱 · 无法隔水":type==1?"从码头北缘下水":"潜行看净空，右击地面",split+12,top+(h>=252?202:183),0xffb7c5c7);

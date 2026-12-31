@@ -46,6 +46,12 @@ final class CarouselRenderer implements BlockEntityRenderer<Carousel.Wheel> {
                 mesh.box(head,SEA_LANTERN,LightTexture.FULL_BRIGHT,side*.151f,.543f,.321f,.027f,.016f,.242f);
                 mesh.box(head,SEA_LANTERN,LightTexture.FULL_BRIGHT,side*.099f,.532f,.442f,.105f,.023f,.022f);
             }
+            if(wheel.rest(i)!=null){
+                // Two enamel stops frame the vacant place without drawing a second tool.
+                for(int side:new int[]{-1,1})
+                    mesh.box(head,PRISMARINE_BRICKS,light,side*.116f,.549f,.32f,.028f,.066f,.119f);
+                mesh.box(head,SEA_LANTERN,LightTexture.FULL_BRIGHT,0,.526f,.412f,.135f,.022f,.031f);
+            }
             if(wheel.clipped(i)){
                 mesh.box(head,CUT_COPPER,light,.144f,.56f,.317f,.029f,.075f,.089f);
                 mesh.box(head,GOLD_BLOCK,light,.107f,.596f,.317f,.099f,.023f,.062f);

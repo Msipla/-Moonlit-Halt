@@ -1,0 +1,64 @@
+	- wayfarer 0.9.0-crossing.1
+[16:21:40] [Server thread/INFO]: [STDOUT]: KEEL PASS helm oak_planks match=true
+[16:21:40] [Server thread/INFO]: [STDOUT]: KEEL PASS helm spruce_planks match=true
+[16:21:40] [Server thread/INFO]: [STDOUT]: KEEL PASS helm birch_planks match=true
+[16:21:40] [Server thread/INFO]: [STDOUT]: KEEL PASS helm dirt match=false
+[16:21:41] [Render thread/INFO]: [STDOUT]: KEEL PASS hold ruler
+[16:21:41] [Render thread/INFO]: [STDOUT]: KEEL PASS ruler guide only
+[16:21:41] [Render thread/INFO]: [STDOUT]: KEEL PASS 下一步 screen=dev.mispla.wayfarer.Shipyard@4143f171
+[16:21:41] [Render thread/INFO]: [STDOUT]: KEEL PASS 下一步 screen=dev.mispla.wayfarer.Shipyard@4143f171
+[16:21:42] [IO-Worker-4/INFO]: [STDOUT]: KEEL Saved screenshot as first-plan.png
+[16:21:42] [Server thread/INFO]: [STDOUT]: KEEL PASS preset command ignored
+[16:21:43] [Render thread/INFO]: [STDOUT]: KEEL use 1 link_rule SUCCESS
+[16:21:43] [Render thread/INFO]: [System] [CHAT] 龙骨应在底层，请断开支架或地形 · 16, 111, 0
+[16:21:43] [Render thread/INFO]: [STDOUT]: KEEL PASS scaffold refused
+[16:21:43] [Render thread/INFO]: [System] [CHAT] 预览已过期，请重新右击控制台
+[16:21:44] [Server thread/INFO]: [STDOUT]: KEEL PASS scaffold and tool retained
+[16:21:44] [Render thread/INFO]: [STDOUT]: KEEL use 1 link_rule SUCCESS
+[16:21:45] [Render thread/INFO]: [STDOUT]: KEEL PASS preview before tool swap
+[16:21:45] [Server thread/INFO]: [STDOUT]: KEEL PASS tool swap refused
+[16:21:45] [Render thread/INFO]: [System] [CHAT] 已更换工具，请重新测绘
+[16:21:46] [Render thread/INFO]: [STDOUT]: KEEL use 1 link_rule SUCCESS
+[16:21:47] [Render thread/INFO]: [STDOUT]: KEEL PASS preview before extra block
+[16:21:47] [Server thread/INFO]: [STDOUT]: KEEL PASS extra block refused
+[16:21:47] [Server thread/INFO]: [STDOUT]: KEEL PASS ticket spent
+[16:21:47] [Render thread/INFO]: [System] [CHAT] 主体已变化，请重新预览
+[16:21:47] [Render thread/INFO]: [System] [CHAT] 预览已过期，请重新右击控制台
+[16:21:48] [Render thread/INFO]: [STDOUT]: KEEL use 1 link_rule SUCCESS
+[16:21:48] [Render thread/INFO]: [STDOUT]: KEEL PASS 检查与装配 screen=dev.mispla.wayfarer.LoftDesk@358bd7a1
+[16:21:49] [IO-Worker-4/INFO]: [STDOUT]: KEEL Saved screenshot as first-check.png
+[16:21:49] [Render thread/INFO]: [STDOUT]: KEEL PASS 确认装配 screen=dev.mispla.wayfarer.Shipyard@74ff604
+[16:21:49] [Render thread/INFO]: [System] [CHAT] 基地装配完成 · 登上后右击控制台或龙骨，正前方朝北
+[16:21:51] [Server thread/INFO]: [STDOUT]: KEEL PASS ship=true cleared=24 kit=false hand=1 link_rule
+[16:21:51] [Server thread/INFO]: [STDOUT]: KEEL PASS ship=true cleared=24 kit=false hand=1 link_rule
+[16:21:51] [Render thread/INFO]: [System] [CHAT] 预览已过期，请重新右击控制台
+[16:21:52] [IO-Worker-8/INFO]: [STDOUT]: KEEL Saved screenshot as first-ship.png
+[16:21:54] [Render thread/INFO]: [STDOUT]: KEEL use 1 kit SUCCESS
+[16:21:54] [Render thread/INFO]: [STDOUT]: KEEL PASS 检查与装配 screen=dev.mispla.wayfarer.LoftDesk@2c4ceea4
+[16:21:55] [Render thread/INFO]: [STDOUT]: KEEL PASS 消耗展开器 screen=dev.mispla.wayfarer.Shipyard@6cd79a67
+[16:21:55] [Render thread/INFO]: [System] [CHAT] 基地装配完成 · 登上后右击控制台或龙骨，正前方朝北
+[16:21:57] [Server thread/INFO]: [STDOUT]: KEEL PASS ship=true cleared=24 kit=true hand=0 air
+[16:21:59] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+Passed 3024 simulated routes and focused manoeuvres
+Parsed 358 JSON resources
+[16:20:41] [main/INFO]: [STDOUT]: Refit checks passed: bound controls, save interruptions, all tread directions
+[16:20:41] [main/INFO]: [STDOUT]: Rig checks passed: 16 orientations, NBT limits, dock and flight clearance, 12 changes and reversal
+[16:20:41] [main/INFO]: [STDOUT]: Loft checks passed: six faces, cut plane, group undo, material balance, protected slots, wire limits
+[16:20:41] [main/INFO]: [STDOUT]: Scale passed: 5457 cells, partial pages, far build, cabin, rail recovery, 32 sockets and long gear
+[16:20:41] [main/INFO]: [STDOUT]: Slide checks passed: 24 tracks, return survey, bounds, obstacles, materials and recovery tags
+[16:20:41] [main/INFO]: [STDOUT]: Carousel passed: 1280 facing, selection, load and cancellation poses
+[16:20:41] [main/INFO]: [STDOUT]: Linkage passed: six faces, single-slot lock, exact stack, NBT, duplicate offer
+[16:20:41] [main/INFO]: [STDOUT]: Press passed: 36 cells, per-face feed, output and remainder, save and display
+[16:20:42] [main/INFO]: [STDOUT]: Counter checks passed: two handoff paths, 162 poses, three display tags
+[16:20:42] [main/INFO]: [STDOUT]: Gauge passed: 560 level and output cases
+[16:20:42] [main/INFO]: [STDOUT]: Shift checks passed: 12 paths, 22320 reversal samples, clock and old saves
+[16:20:42] [main/INFO]: [STDOUT]: Telegraph checks passed: 35 crouch rays, controls, held use, 255 rudder values, subframes, north crossing and reset
+[16:20:42] [main/INFO]: [STDOUT]: RunLog passed: 4 forms, 1441 crank angles, ring wrap, parked trace, lift, reversal and new keel
+[16:20:42] [main/INFO]: [STDOUT]: Running gear passed: 4097 belt poses, opposite tracks, 119 strut heights, 4 forms, hybrid power, 16 independent collectors and dial
+[16:20:42] [main/INFO]: [STDOUT]: Clearance passed: 32 notice round trips, moving cursor, port/starboard and four world bearings
+[16:20:42] [main/INFO]: [STDOUT]: Balcony checks passed: clearance, save interruptions, hinges and landings on four sides
+[16:20:42] [main/INFO]: [STDOUT]: Parlor checks passed on four sides, all half-ticks, doorway and interrupted saves
+[16:20:42] [main/INFO]: [STDOUT]: Wing checks passed: 52 full layouts, three cutouts, clearance, four bearings, editing and NBT
+[16:20:42] [main/INFO]: [STDOUT]: Passage checks passed: bow, stern, turn, unloaded, four stops, cold return
+[16:20:42] [main/INFO]: [STDOUT]: Voyage checks passed on Minecraft 1.20.1
+BUILD SUCCESSFUL in 1m 27s

@@ -58,12 +58,52 @@ final class CarouselTest {
         require(!panel.readyForAssembly()&&panel.links().equals(java.util.List.of(origin.relative(face,16))),"unloaded source");
         require(panel.bellKey()==-1&&panel.signal(true)<0,"old signs ignore power");
         checkBell(panel,state);
+        sets(panel,state);
         var relocated=new OrderPanel.Face(origin.above(4),state);
         relocated.load(panel.getUpdateTag());
         require(relocated.links().equals(java.util.List.of(origin.above(4).relative(face,16))),"relative link");
         n.putLong("Source",BlockPos.ZERO.relative(face,16).above().asLong());
         relocated.load(n);
         require(relocated.links().isEmpty()&&relocated.getUpdateTag().isEmpty(),"out of range");
+    }
+    private static void sets(OrderPanel.Face linked,net.minecraft.world.level.block.state.BlockState state){
+        var panel=new OrderPanel.Face(linked.getBlockPos(),state);
+        var tray=wheel(linked.facing());
+        for(int i=0;i<4;i++)tray.setItem(i,new ItemStack(Items.BREAD,32-i*9));
+        require(tray.clip(2),"reserve one ingredient");
+        // Independent reference counts, including a clipped slot and stock over 15.
+        int[] free={32,23,13,5};
+        for(int mask=1;mask<=15;mask++){
+            panel.load(linked.getUpdateTag());
+            int expected=64;
+            for(int i=0;i<4;i++)if((mask&(1<<i))!=0){
+                panel.toggleWatch(i);
+                expected=Math.min(expected,free[i]);
+            }
+            panel.load(panel.saveWithoutMetadata());
+            require(panel.readable()&&panel.sets(tray)==expected&&panel.stock(tray)==Math.min(15,expected),"complete sets");
+            require(panel.signal(true)<0&&panel.stock(null)==0&&tray.stowed(),"read without ordering");
+            panel.teach(1,true);
+            panel.load(panel.getUpdateTag());
+            require(panel.stock(tray)==Math.min(15,expected)&&panel.signal(true)<0,"keep red stud latched");
+            for(int i=0;i<4;i++){
+                var keep=tray.removeItemNoUpdate(i);
+                require((panel.stock(tray)==0)==panel.watches(i),"only watched shortages matter");
+                tray.setItem(i,keep);
+                if(i==2)require(tray.clip(i),"restore sample");
+            }
+            for(int i=0;i<4;i++)if(panel.watches(i))panel.toggleWatch(i);
+            require(!panel.getUpdateTag().contains("Watched")&&panel.stock(tray)==15,"legacy stock resumes");
+            require(panel.signal(false)<0&&panel.signal(true)==1,"red stud still selects one");
+        }
+        var broken=linked.getUpdateTag();
+        broken.putByte("Watched",(byte)17);
+        panel.load(broken);
+        require(!panel.readable(),"invalid mask");
+        broken.putByte("Watched",(byte)5);
+        broken.remove("Source");
+        panel.load(broken);
+        require(!panel.readable()&&panel.getUpdateTag().isEmpty(),"unlinked mask");
     }
     private static void checkBell(OrderPanel.Face original,net.minecraft.world.level.block.state.BlockState state){
         var face=new OrderPanel.Face(original.getBlockPos(),state);
@@ -121,6 +161,11 @@ final class CarouselTest {
             require(PocketHint.trayHint(face,heading,false,true).equals(heading==face?"check_bin":"reverse"),"tray alignment "+heading);
         require(PocketHint.trayHint(face,face,true,true).equals("resume_tray"),"parked tray");
         require(PocketHint.trayHint(face,face,false,false).equals("previous"),"tray returning");
+        require(PocketHint.cargoLocked(face,face,true,port,port.immutable()),"cargo interlock");
+        require(!PocketHint.cargoLocked(face,face,false,port,port),"empty tray");
+        require(!PocketHint.cargoLocked(face,face.getOpposite(),true,port,port),"wrong intake");
+        require(!PocketHint.cargoLocked(face,face,true,port,port.relative(face)),"obstacle ahead");
+        require(!PocketHint.cargoLocked(face,face,true,port,null),"released without emptying");
         var bed=new PatternPress.Bed(port,Blocks.FURNACE.defaultBlockState().setValue(PatternPress.FRONT,face));
         require(PocketHint.outletHint(face,bed).equals("teach"),"untaught bed");
     }
@@ -210,6 +255,55 @@ final class CarouselTest {
         for(int t=0;t<6;t++)w.animate();
         require(w.push(.5)==0&&w.index(.5)==1&&w.getItem(1).getCount()==4,"reverse from displayed pose");
         require(w.saveWithoutMetadata().getInt("Ticks")==14,"display never advances authoritative time");
+    }
+    private static void toolRest(Direction face){
+        var w=wheel(face);
+        var a=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("Wind"));
+        var b=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("Wave"));
+        b.enchant(Enchantments.UNBREAKING,2);
+        b.getOrCreateTag().putString("Note","do not copy");
+        w.setItem(0,a);w.setItem(2,b);
+        require(!w.toggleRest(1)&&w.toggleRest(2)&&w.toggleRest(0),"mark actual tools");
+        require(w.available(2)==1&&w.next()==2&&!w.clipped(2),"rest never holds the last tool");
+        var b1=w.removeItem(2,1);var a1=w.removeItemNoUpdate(0);
+        require(w.isEmpty()&&w.readyForAssembly()&&w.next()==-1&&!w.pulse(0),"rest is not an item");
+        var saved=w.saveWithoutMetadata();
+        require(saved.getCompound("ToolRest2").getAllKeys().equals(java.util.Set.of("Type","Name"))
+                &&!saved.toString().contains("do not copy"),"only the label survives checkout");
+        var cold=wheel(face);
+        cold.load(saved);
+        require(!cold.canPlaceItem(0,b1)&&!cold.canPlaceItem(2,a1)&&cold.canPlaceItem(1,new ItemStack(Items.BREAD)),
+                "honour different names, keep free places");
+        require(!cold.canPlaceItem(0,new ItemStack(Items.STONE_PICKAXE).setHoverName(Component.literal("Wind")))
+                &&!cold.canPlaceItem(0,new ItemStack(Items.IRON_PICKAXE)),"type and inscription must match");
+        b1.setDamageValue(7);a1.setDamageValue(19);
+        require(!Linkage.deposit(cold,b1,face)&&Linkage.deposit(cold,b1,face.getOpposite())
+                &&cold.getItem(1).isEmpty()&&ItemStack.isSameItemSameTags(cold.getItem(2),b1),"worn tool goes home");
+        require(!Linkage.deposit(cold,b1,Direction.UP)&&Linkage.deposit(cold,a1,Direction.UP)
+                &&ItemStack.isSameItemSameTags(cold.getItem(0),a1),"no automatic spill into a spare slot");
+        var view=wheel(face);
+        view.load(cold.getUpdateTag());
+        require(view.rest(2).equals(cold.rest(2))&&!view.getItem(2).getTag().contains("Note"),"public view");
+        var moving=cold.saveWithoutMetadata();
+        moving.putInt("Selection",0);
+        cold.load(moving);
+        require(!cold.stowed()&&!cold.toggleRest(2),"no edits in motion");
+        view.removeItem(0,1);
+        require(view.toggleRest(0)&&view.canPlaceItem(0,new ItemStack(Items.BREAD)),"free while empty");
+        view.setItem(2,new ItemStack(Items.POTION));
+        require(view.rest(2)==null&&!view.toggleRest(2),"no rest for non-tools");
+        view.setItem(1,new ItemStack(Items.IRON_AXE));
+        require(view.toggleRest(1)&&view.rest(1).name()==null,"unnamed tool");
+        view.setItem(3,new ItemStack(Items.IRON_AXE).setHoverName(Component.literal("x".repeat(97))));
+        require(!view.toggleRest(3),"never truncate different names into one key");
+        view.clearContent();
+        require(view.rest(1)==null&&!view.getUpdateTag().contains("ToolRest1"),"cleared");
+        saved.getCompound("ToolRest0").putString("Type","minecraft:air");
+        saved.getCompound("ToolRest2").putInt("Name",6);
+        view.load(saved);
+        require(view.rest(0)==null&&view.rest(2)==null,"ignore broken labels");
+        view.load(wheel(face).saveWithoutMetadata());
+        require(view.rest(2)==null&&view.isEmpty(),"old save");
     }
     private static void clips(Direction face) {
         var wheel=wheel(face);
@@ -314,6 +408,7 @@ final class CarouselTest {
             checkPanel(face);
             blockedOutlet(face);
             clips(face);
+            toolRest(face);
             pressOrders(face);
             adjustedClock(face);
             var a=wheel(face);
