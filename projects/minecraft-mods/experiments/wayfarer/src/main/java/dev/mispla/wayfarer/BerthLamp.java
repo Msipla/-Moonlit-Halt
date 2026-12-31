@@ -53,6 +53,7 @@ final class BerthLamp extends HorizontalDirectionalBlock implements EntityBlock 
     @Override public void appendHoverText(ItemStack item,BlockGetter w,List<Component> text,TooltipFlag flag){
         text.add(Component.translatable("tooltip.wayfarer.berth_lamp.place").withStyle(net.minecraft.ChatFormatting.AQUA));
         text.add(Component.translatable("tooltip.wayfarer.berth_lamp.cargo").withStyle(net.minecraft.ChatFormatting.GREEN));
+        text.add(Component.translatable("tooltip.wayfarer.berth_lamp.order").withStyle(net.minecraft.ChatFormatting.YELLOW));
         text.add(Component.translatable("tooltip.wayfarer.berth_lamp.use").withStyle(net.minecraft.ChatFormatting.GOLD));
     }
     @Override public InteractionResult use(BlockState s,Level w,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit){

@@ -9,6 +9,8 @@ import net.minecraft.nbt.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.Container;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
@@ -25,6 +27,8 @@ public final class BerthCargo {
     private final BlockPos offset;
     // Only the quay holds a destination. Several ports can supply the same vessel.
     private UUID target;
+    // A sample is a filter and a count, never an item to return or drop.
+    private ItemStack request=ItemStack.EMPTY;
     private long shipId=-1;
 
     private BerthCargo(UUID owner,UUID seal,BlockPos offset){
@@ -36,6 +40,7 @@ public final class BerthCargo {
         n.putUUID("Seal",seal);
         n.put("Offset",NbtUtils.writeBlockPos(offset));
         if(target!=null){n.putUUID("Target",target);n.putLong("Ship",shipId);}
+        if(!request.isEmpty())n.put("Request",request.save(new CompoundTag()));
         tag.put("Freight",n);
     }
     static BerthCargo read(CompoundTag tag){
@@ -46,6 +51,10 @@ public final class BerthCargo {
         var cargo=new BerthCargo(n.getUUID("Owner"),n.getUUID("Seal"),delta);
         if(n.hasUUID("Target")&&n.contains("Ship",Tag.TAG_LONG)){
             cargo.target=n.getUUID("Target");cargo.shipId=n.getLong("Ship");
+        }
+        if(n.contains("Request")){
+            cargo.request=ItemStack.of(n.getCompound("Request"));
+            if(cargo.request.isEmpty()||cargo.request.getCount()>cargo.request.getMaxStackSize())return null;
         }
         return cargo;
     }
@@ -64,6 +73,30 @@ public final class BerthCargo {
         var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,pos);
         return ship!=null&&DeckMotion.moored(w,ship)&&DeckMotion.drive(w,ship).ownedBy(p);
     }
+    static void request(ServerPlayer p,Lens lamp){
+        Linkage.take(p);
+        if(!canSet(p,lamp)||lamp.cargo==null||!VSGameUtilsKt.isBlockInShipyard(p.serverLevel(),lamp.getBlockPos())){
+            hint(p,"ship_only");return;
+        }
+        var item=p.getOffhandItem();
+        lamp.cargo.request=item.copy();
+        lamp.setChanged();
+        if(item.isEmpty())hint(p,"all");
+        else p.displayClientMessage(Component.translatable("message.wayfarer.berth.until",
+            item.getHoverName(),item.getCount()),true);
+    }
+
+    static boolean needs(Container dest,ItemStack request){
+        if(request.isEmpty())return true;
+        int wanted=request.getCount();
+        for(int slot=0;slot<dest.getContainerSize();slot++){
+            var item=dest.getItem(slot);
+            if(ItemStack.isSameItemSameTags(item,request))wanted-=item.getCount();
+            if(wanted<=0)return false;
+        }
+        return true;
+    }
+
     static void select(ServerPlayer p,Lens lamp){
         var prev=Linkage.take(p);
         if(!canSet(p,lamp)){hint(p,"denied");return;}
@@ -152,12 +185,13 @@ public final class BerthCargo {
         if(p==null||p.serverLevel()!=w||!p.isAlive()||!p.mayBuild()||!DeckMotion.drive(w,ship).ownedBy(p)
                 ||!pier.getBlockPos().closerToCenterThan(p.position(),64))return;
         var from=barrel(p,pier);var to=barrel(p,deck);
-        if(from==null||to==null||from==to||from.isEmpty()||!clear(w,ship,from,to))return;
+        if(from==null||to==null||from==to||from.isEmpty()||!needs(to,dst.request)||!clear(w,ship,from,to))return;
+        var filter=dst.request.isEmpty()?null:ItemVariant.of(dst.request);
         var source=InventoryStorage.of(from,null);
         var sink=InventoryStorage.of(to,null);
         for(var slot:source.getSlots()){
             var item=slot.getResource();
-            if(item.isBlank())continue;
+            if(item.isBlank()||filter!=null&&!filter.equals(item))continue;
             try(var tx=Transaction.openOuter()){
                 if(sink.insert(item,1,tx)!=1||slot.extract(item,1,tx)!=1)continue;
                 tx.commit();

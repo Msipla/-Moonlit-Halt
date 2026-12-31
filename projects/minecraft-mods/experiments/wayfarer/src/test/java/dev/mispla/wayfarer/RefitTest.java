@@ -84,6 +84,14 @@ final class RefitTest {
     }
 
     private static void freight(){
+        var bin=new net.minecraft.world.SimpleContainer(3);
+        var want=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TORCH,6);
+        bin.setItem(0,want.copyWithCount(5));
+        bin.setItem(1,want.copy().setHoverName(net.minecraft.network.chat.Component.literal("Lantern")));
+        require(BerthCargo.needs(bin,want),"named stock cannot fill a plain order");
+        bin.setItem(2,want.copyWithCount(1));
+        require(!BerthCargo.needs(bin,want),"count across slots");
+        require(BerthCargo.needs(bin,net.minecraft.world.item.ItemStack.EMPTY),"unfiltered by default");
         require(BerthCargo.aligned(3,0,-.07,-1),"whitecap quay");
         require(BerthCargo.aligned(8,.75,.75,-1),"outer reach");
         require(!BerthCargo.aligned(1.5,0,0,-1)&&!BerthCargo.aligned(8.01,0,0,-1),"reach");

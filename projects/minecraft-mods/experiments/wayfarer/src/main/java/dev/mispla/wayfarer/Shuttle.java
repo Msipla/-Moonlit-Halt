@@ -39,6 +39,10 @@ final class Shuttle extends BaseEntityBlock {
         @Override public InteractionResult useOn(UseOnContext ctx){
             var w=ctx.getLevel();var pos=ctx.getClickedPos();
             if(!ctx.isSecondaryUseActive())return InteractionResult.PASS;
+            if(ctx.getHand()==InteractionHand.MAIN_HAND&&w.getBlockEntity(pos) instanceof BerthLamp.Lens lamp){
+                if(ctx.getPlayer() instanceof ServerPlayer p)BerthCargo.request(p,lamp);
+                return InteractionResult.sidedSuccess(w.isClientSide);
+            }
             if(ctx.getHand()==InteractionHand.MAIN_HAND&&w.getBlockEntity(pos) instanceof BarrelBlockEntity box){
                 if(ctx.getPlayer() instanceof ServerPlayer p)BerthCargo.attach(p,box);
                 return InteractionResult.sidedSuccess(w.isClientSide);
