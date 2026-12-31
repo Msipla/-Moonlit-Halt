@@ -1,0 +1,95 @@
+READY (-0.5000042766332626, 71.00108862929318, -15.785325875505805)
+OK loaded stopped ship
+OK original pier position
+OK harbor placed from nbt
+OK order panel linked to empty wheel
+OK counter stowed
+OK no book before test
+origin class_2338{x=-49, y=68, z=-39} edge (-3.500E+0  7.050E+1 -1.579E+1) shelf class_2338{x=-20, y=71, z=-28} sign class_2338{x=-21, y=72, z=-28}
+OK first three cells clear, fourth hits real hull
+use Block{wayfarer:shutter}[facing=east] CONSUME
+use Block{wayfarer:shutter}[facing=east] CONSUME
+OK three-block stroke
+use Block{wayfarer:shutter}[facing=east] CONSUME
+OK first extension
+use Block{wayfarer:slide_stroke}[facing=east,reach=3] CONSUME
+use Block{wayfarer:slide_stroke}[facing=east,reach=3] CONSUME
+OK power follows berth
+use Block{wayfarer:shutter}[facing=east] CONSUME
+OK initial retract
+OK hand initially free
+OK moored and bridge open
+click 230 -21, 72, -28 south held=0 air SUCCESS
+OK presented at window
+click 338 -20, 71, -28 up held=0 air SUCCESS
+OK client hand received
+OK signed pages intact
+walk 371 took=45 at=(-19.5, 71.0, -15.911802491151134) left=0.36180249115113305
+OK walk 371
+walk 388 took=78 at=(-3.1408094227488546, 71.00108851791548, -15.541389544606702) left=0.22184299356338594
+OK walk 388
+OK walked aboard
+OK deck still moored
+OK on board before departure
+OK departure and retract
+OK docked after travel
+OK shore disconnected
+OK still holding original
+OK earlier supper aboard
+OK original returned to storage
+OK slot empty 1
+OK before take 1
+click 670 -20, 71, -28 up held=0 air SUCCESS
+OK server title and pages 1
+OK client match 1
+OK slot empty 2
+OK before take 2
+click 670 -20, 71, -28 up held=0 air SUCCESS
+OK server title and pages 2
+OK client match 2
+OK slot empty 3
+OK before take 3
+click 670 -20, 71, -28 up held=0 air SUCCESS
+OK server title and pages 3
+OK client match 3
+OK slot empty 4
+OK before take 4
+click 670 -20, 71, -28 up held=0 air SUCCESS
+OK server title and pages 4
+OK client match 4
+OK slot empty 5
+OK before take 5
+click 670 -20, 71, -28 up held=0 air SUCCESS
+OK server title and pages 5
+OK client match 5
+OK slot empty 6
+OK before take 6
+click 670 -20, 71, -28 up held=0 air SUCCESS
+OK server title and pages 6
+OK client match 6
+OK slot empty 7
+OK before take 7
+click 670 -20, 71, -28 up held=0 air SUCCESS
+OK server title and pages 7
+OK client match 7
+OK slot empty 8
+OK before take 8
+click 670 -20, 71, -28 up held=0 air SUCCESS
+OK server title and pages 8
+OK client match 8
+OK slot empty 9
+OK before take 9
+click 670 -20, 71, -28 up held=0 air SUCCESS
+OK server title and pages 9
+OK client match 9
+OK client ten books
+OK client pages 1
+OK client pages 2
+OK client pages 3
+OK client pages 4
+OK client pages 5
+OK client pages 6
+OK client pages 7
+OK client pages 8
+OK client pages 9
+done 327

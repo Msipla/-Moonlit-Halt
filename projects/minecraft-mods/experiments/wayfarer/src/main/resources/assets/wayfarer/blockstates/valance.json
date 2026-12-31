@@ -1,0 +1,24 @@
+{
+  "multipart": [
+    {"when":{"facing":"south","stage":"0"},"apply":{"model":"wayfarer:block/valance","y":0}},
+    {"when":{"facing":"south","stage":"1"},"apply":{"model":"wayfarer:block/valance_open","y":0}},
+    {"when":{"facing":"south","stage":"2"},"apply":{"model":"wayfarer:block/valance_run","y":0}},
+    {"when":{"facing":"south","stage":"3"},"apply":{"model":"wayfarer:block/valance_stop","y":0}},
+    {"when":{"facing":"west","stage":"0"},"apply":{"model":"wayfarer:block/valance","y":90}},
+    {"when":{"facing":"west","stage":"1"},"apply":{"model":"wayfarer:block/valance_open","y":90}},
+    {"when":{"facing":"west","stage":"2"},"apply":{"model":"wayfarer:block/valance_run","y":90}},
+    {"when":{"facing":"west","stage":"3"},"apply":{"model":"wayfarer:block/valance_stop","y":90}},
+    {"when":{"facing":"north","stage":"0"},"apply":{"model":"wayfarer:block/valance","y":180}},
+    {"when":{"facing":"north","stage":"1"},"apply":{"model":"wayfarer:block/valance_open","y":180}},
+    {"when":{"facing":"north","stage":"2"},"apply":{"model":"wayfarer:block/valance_run","y":180}},
+    {"when":{"facing":"north","stage":"3"},"apply":{"model":"wayfarer:block/valance_stop","y":180}},
+    {"when":{"facing":"east","stage":"0"},"apply":{"model":"wayfarer:block/valance","y":270}},
+    {"when":{"facing":"east","stage":"1"},"apply":{"model":"wayfarer:block/valance_open","y":270}},
+    {"when":{"facing":"east","stage":"2"},"apply":{"model":"wayfarer:block/valance_run","y":270}},
+    {"when":{"facing":"east","stage":"3"},"apply":{"model":"wayfarer:block/valance_stop","y":270}},
+    {"when":{"facing":"south","reverse":"true"},"apply":{"model":"wayfarer:block/valance_tab","y":0}},
+    {"when":{"facing":"west","reverse":"true"},"apply":{"model":"wayfarer:block/valance_tab","y":90}},
+    {"when":{"facing":"north","reverse":"true"},"apply":{"model":"wayfarer:block/valance_tab","y":180}},
+    {"when":{"facing":"east","reverse":"true"},"apply":{"model":"wayfarer:block/valance_tab","y":270}}
+  ]
+}

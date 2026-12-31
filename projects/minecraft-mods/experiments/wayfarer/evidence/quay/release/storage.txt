@@ -1,0 +1,41 @@
+source
+29 files 远行屋 · 归潮工坊 [-19.5, 71.001, -16.5] true true
+pack [('written_book', 1, '今夜值班')]
+sawmill 2040 wrong id 0 [] different states Counter()
+gallery [(-44, 'minecraft:air', 'minecraft:lantern'), (-36, 'minecraft:air', 'minecraft:lantern')]
+left [] right [] kit [('written_book', 1), ('wheat', 15), ('oak_log', 12), ('oak_planks', 20)]
+presses [((-40, 74, -17), 'minecraft:oak_planks', 0), ((-40, 73, -13), 'minecraft:oak_pressure_plate', 0), ((-40, 73, -15), 'minecraft:stick', 0), ((-30, 71, -13), None, 0)]
+new captain? True lamp wayfarer:berth_lamp clear hull corner minecraft:air ramp 37
+books [((-20, 71, -32), ['归潮驿夜话']), ((-28, 71, -13), ['桥边开工簿'])]
+guest16
+pack [('bread', 1, None), ('written_book', 1, '今夜值班'), ('wheat', 12, None)]
+sawmill 2040 wrong id 0 [] different states Counter()
+gallery [(-44, 'minecraft:air', 'minecraft:lantern'), (-36, 'minecraft:air', 'minecraft:lantern')]
+left [] right [] kit [('written_book', 1), ('oak_log', 12), ('oak_planks', 20), ('link_rule', 1)]
+presses [((-40, 74, -17), 'minecraft:oak_planks', 0), ((-40, 73, -13), 'minecraft:oak_pressure_plate', 0), ((-40, 73, -15), 'minecraft:stick', 0), ((-30, 71, -13), 'minecraft:bread', 0)]
+new captain? False lamp wayfarer:berth_lamp clear hull corner minecraft:air ramp 0
+guest17
+pack [('bread', 1, None), ('written_book', 1, '今夜值班'), ('wheat', 12, None)]
+sawmill 2040 wrong id 1 [((-42, 74, -16), 'minecraft:cut_copper', 'minecraft:exposed_cut_copper')] different states Counter()
+gallery [(-44, 'minecraft:air', 'minecraft:lantern'), (-36, 'minecraft:air', 'minecraft:lantern')]
+left [] right [] kit [('written_book', 1), ('oak_log', 12), ('oak_planks', 20), ('link_rule', 1)]
+presses [((-40, 74, -17), 'minecraft:oak_planks', 0), ((-40, 73, -13), 'minecraft:oak_pressure_plate', 0), ((-40, 73, -15), 'minecraft:stick', 0), ((-30, 71, -13), 'minecraft:bread', 0)]
+new captain? False lamp wayfarer:berth_lamp clear hull corner minecraft:air ramp 0
+run17
+pack [('written_book', 1, '今夜值班'), ('stick', 4, None), ('oak_pressure_plate', 1, None)]
+sawmill 2040 wrong id 0 [] different states Counter()
+gallery [(-44, 'minecraft:air', 'minecraft:lantern'), (-36, 'minecraft:air', 'minecraft:lantern')]
+left [] right [] kit [('written_book', 1), ('wheat', 15), ('oak_log', 11), ('oak_planks', 20)]
+presses [((-40, 74, -17), 'minecraft:oak_planks', 0), ((-40, 73, -13), 'minecraft:oak_pressure_plate', 0), ((-40, 73, -15), 'minecraft:stick', 0), ((-30, 71, -13), None, 0)]
+new captain? True lamp wayfarer:berth_lamp clear hull corner minecraft:air ramp 37
+cold17
+pack [('written_book', 1, '今夜值班'), ('oak_button', 3, None), ('stick', 4, None), ('oak_pressure_plate', 1, None)]
+sawmill 2040 wrong id 1 [((-40, 71, -12), 'minecraft:air', 'minecraft:spruce_planks')] different states Counter()
+gallery [(-44, 'minecraft:air', 'minecraft:lantern'), (-36, 'minecraft:air', 'minecraft:lantern')]
+left [('stick', 4)] right [] kit [('written_book', 1), ('wheat', 15), ('oak_log', 10), ('oak_planks', 19)]
+presses [((-40, 74, -17), 'minecraft:oak_planks', 0), ((-40, 73, -13), 'minecraft:oak_button', 0), ((-40, 73, -15), 'minecraft:stick', 0), ((-30, 71, -13), None, 0)]
+new captain? True lamp wayfarer:berth_lamp clear hull corner minecraft:air ramp 37
+return19
+pack [('bread', 1, None), ('written_book', 1, '今夜值班'), ('wheat', 12, None)]
+return19 same pilot True pilot stored True player True pos [-2.3624849431216717, 73.98787849583837, -54.70007188990712] food in cabin {'id': 'minecraft:golden_apple', 'Count': 1, 'tag': {'display': {'Name': '{"text":"海岬的晚餐"}'}}}
+player health 20.0 shipyard offset (-28669952, 126, 12290056) press minecraft:bread ramp 0

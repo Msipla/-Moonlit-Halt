@@ -1,0 +1,8 @@
+OK room persisted
+OK book persisted
+join true true (-3.5, 68.1950000089407, 15.5) 1241
+OK actual occupancy after restart
+OK empty chair no stale signal
+click 202 -4, 68, 15 up held=0 air SUCCESS
+OK seat works after restart
+OK stowed after restart

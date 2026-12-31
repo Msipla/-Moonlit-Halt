@@ -1,0 +1,34 @@
+OK workshop template
+OK signed book from barrel
+OK relative link across chunk
+OK original stock no handouts
+event 328 0 1 0 0 8 0 0 15 0 0 1 1 1 0
+click 222 -5, 68, 15 up held=0 air SUCCESS
+OK open barrel
+book slot 8
+click 270 -5, 69, 13 up held=1 written_book SUCCESS
+event 580 1 1 0 1 8 0 0 15 0 0 1 1 1 0
+event 586 1 1 0 1 8 0 0 15 0 0 0 1 1 0
+event 614 1 1 0 1 8 0 0 15 0 0 0 0 1 0
+read write level 1 state 1 0 1 8 0 0 15 0 0 0 0 1 0 hand 0 air at 615
+OK write
+click 328 -5, 69, 13 up held=0 air SUCCESS
+event 672 8 1 0 0 8 0 1 15 0 0 0 0 1 0
+event 673 8 1 0 0 8 0 1 15 0 0 0 0 0 0
+event 682 8 1 0 0 8 0 1 15 0 0 1 0 0 0
+event 710 8 1 0 0 8 0 1 15 0 0 1 1 0 0
+read dine level 8 state 1 0 0 8 0 1 15 0 0 1 1 0 0 hand 0 air at 769
+OK dine
+OK supper from westbound rail
+click 467 -1, 68, 13 up held=0 air SUCCESS
+OK collected by hand
+click 520 -5, 69, 13 up held=0 air SUCCESS
+event 881 15 1 0 0 8 0 0 15 0 1 1 1 0 1
+event 882 15 1 0 0 8 0 0 15 0 1 1 1 1 1
+read wait level 15 state 1 0 0 8 0 0 15 0 1 1 1 1 1 hand 0 air at 915
+OK wait
+event 959 0 1 0 0 8 0 0 15 0 0 1 1 1 1
+event 963 0 1 0 0 8 0 0 15 0 0 1 1 1 0
+read rest level 0 state 1 0 0 8 0 0 15 0 0 1 1 1 0 hand 1 written_book at 981
+OK rest
+OK one book one supper empty barrel

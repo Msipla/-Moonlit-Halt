@@ -17,7 +17,75 @@ final class RefitTest {
         if (!valid) throw new AssertionError(name);
     }
 
+    private static void movingDeck(){
+        var keel=new BlockPos(-28_669_952,126,12_290_056);
+        var room=new Room(new BlockPos(-3,0,-14),new BlockPos(3,4,-4));
+        for(int x=-4;x<=4;x++)for(int y=-1;y<=5;y++)for(int z=-15;z<=-3;z++)
+            require(DeckMotion.inside(room,keel,keel.offset(x,y,z))==
+                (Math.abs(x)<3&&y>0&&y<4&&z> -14&&z< -4),"working space excludes all six walls");
+        require(!DeckMotion.inside(Room.OPEN,keel,keel),"unmarked deck");
+        var inverse=new org.joml.Matrix4d().translation(keel.getX()+.5,keel.getY(),keel.getZ()+.5)
+            .rotateY(Math.PI/4);
+        var body=new net.minecraft.world.phys.AABB(-.3,0,-.3,.3,1.8,.3);
+        require(DeckMotion.touches(inverse,keel,body,0),"diagonal track occupied");
+        require(!DeckMotion.touches(inverse,keel,body.move(.9,0,.9),0),"empty corner of rotated track");
+        require(DeckMotion.touches(inverse,keel,body.move(.6,0,.6),0),"shoulder on track");
+        require(!DeckMotion.touches(inverse,keel,body.move(0,1,0),0)
+            &&DeckMotion.touches(inverse,keel,body.move(0,1,0),.06),"standing on retractable shutter");
+        var flat=new org.joml.Matrix4d().translation(keel.getX()+.5,keel.getY(),keel.getZ()+.5);
+        var shoes=body.move(0,1.02,0);
+        for(var dir:Direction.Plane.HORIZONTAL){
+            var base=keel.relative(dir);
+            require(DeckMotion.touches(flat,keel,shoes,DeckMotion.footRoom(true,base,keel)),"feet on bridge");
+            require(!DeckMotion.touches(flat,keel,shoes,DeckMotion.footRoom(false,base,keel)),"clear tray");
+            require(!DeckMotion.touches(flat,keel,shoes.move(0,.06,0),DeckMotion.footRoom(true,base,keel)),
+                "gap above bridge");
+        }
+        var world=new org.joml.Matrix4d(flat).invert();
+        var lag=shoes.move(0,.16,.92);
+        require(!DeckMotion.touches(flat,keel,lag,.06),"world sample misses moving bridge");
+        require(DeckMotion.carriedBox(null,world,lag)==null,"no local feet");
+        var feet=new Vector3d(keel.getX()+.5,keel.getY()+1,keel.getZ()+.5);
+        var carried=DeckMotion.carriedBox(feet,world,lag);
+        require(carried!=null&&DeckMotion.touches(flat,keel,carried,.06)
+            &&!DeckMotion.touches(flat,keel,carried,0),"bridge waits without raising the tray");
+        require(DeckMotion.carriedBox(feet,world,lag.move(3,0,0))==null,"player left the area");
+        var clear=DeckMotion.carriedBox(new Vector3d(feet).add(1,0,0),world,lag);
+        require(clear!=null&&!DeckMotion.touches(flat,keel,clear,.06),"walked off bridge");
+        require(DeckMotion.carriedBox(new Vector3d(Double.NaN),world,lag)==null,"invalid local feet");
+        var floor=new net.minecraft.world.phys.AABB(keel);
+        require(DeckMotion.onTop(feet,.3,floor),"flat deck");
+        require(!DeckMotion.onTop(new Vector3d(feet).add(0,.04,0),.3,floor),"jump clears deck");
+        require(!DeckMotion.onTop(new Vector3d(feet).sub(0,.1,0),.3,floor),"wall is not footing");
+        require(DeckMotion.onTop(new Vector3d(feet).add(.7,.005,0),.3,floor),"foot on edge");
+        require(!DeckMotion.onTop(new Vector3d(feet).add(.75,0,.75),.3,floor),"missed diagonal corner");
+        var half=floor.contract(0,.5,0);
+        require(!DeckMotion.onTop(feet,.3,half)
+            &&DeckMotion.onTop(new Vector3d(feet).sub(0,.5,0),.3,half),"actual slab height");
+    }
+
+    private static void berthLamps(){
+        for(Direction facing:Direction.Plane.HORIZONTAL){
+            int bx=facing.getStepX(),bz=facing.getStepZ();
+            for(int reach=0;reach<=12;reach++)for(int h=-4;h<=4;h++)for(int side=-5;side<=5;side++){
+                int x=bx*reach-bz*side,z=bz*reach+bx*side;
+                boolean lit=BerthLamp.Lens.sight(x,h*.5,z,bx,bz,facing.getOpposite());
+                require(lit==(reach>=2&&reach*reach+side*side<=100&&Math.abs(h)<=3&&Math.abs(side)<=1),
+                    "mooring range, offset and height");
+                require(!BerthLamp.Lens.sight(x,h*.5,z,bx,bz,facing),"facing away");
+            }
+        }
+        for(int sign:new int[]{-1,1}){
+            double yaw=sign*Math.toRadians(15);
+            require(BerthLamp.Lens.sight(6,0,0,Math.cos(yaw),Math.sin(yaw),Direction.WEST),"angled approach");
+            require(!BerthLamp.Lens.sight(8,0,0,Math.cos(yaw),Math.sin(yaw),Direction.WEST),"out of beam");
+            require(!BerthLamp.Lens.sight(2,0,1,Math.sqrt(.5),Math.sqrt(.5)*sign,Direction.WEST),"crossing");
+        }
+    }
+
     static void check() {
+        berthLamps();
+        movingDeck();
         var keel = new BlockPos(1444,64,453);
         require(Wayfarer.Control.current(0,0,1,true),"bound emergency stop");
         require(!Wayfarer.Control.current(0,0,0,true)&&!Wayfarer.Control.current(0,0,40,false),"stale or unbound brake");

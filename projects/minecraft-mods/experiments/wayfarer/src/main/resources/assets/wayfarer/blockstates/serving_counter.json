@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=south,lit=false": {
+      "model": "wayfarer:block/serving_counter",
+      "y": 0
+    },
+    "facing=south,lit=true": {
+      "model": "wayfarer:block/serving_counter_lit",
+      "y": 0
+    },
+    "facing=west,lit=false": {
+      "model": "wayfarer:block/serving_counter",
+      "y": 90
+    },
+    "facing=west,lit=true": {
+      "model": "wayfarer:block/serving_counter_lit",
+      "y": 90
+    },
+    "facing=north,lit=false": {
+      "model": "wayfarer:block/serving_counter",
+      "y": 180
+    },
+    "facing=north,lit=true": {
+      "model": "wayfarer:block/serving_counter_lit",
+      "y": 180
+    },
+    "facing=east,lit=false": {
+      "model": "wayfarer:block/serving_counter",
+      "y": 270
+    },
+    "facing=east,lit=true": {
+      "model": "wayfarer:block/serving_counter_lit",
+      "y": 270
+    }
+  }
+}

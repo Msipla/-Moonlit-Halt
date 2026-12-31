@@ -1,0 +1,65 @@
+wake
+step 10 at 9
+OK one named pickaxe and panel connection survived reload
+step 11 at 90
+client reach 11 local -1 old -1
+OK same pickaxe collected after relaunch
+step 12 at 131
+OK deck refit keeps intra-ship panel
+OK shore stock still untouched after flight
+step 13 at 164
+OK original south pocket now key 2
+step 14 at 184
+client reach 14 local 2 old 1
+OK replaced original tool by crosshair
+step 15 at 222
+step 16 at 250
+client reach 16 local 0 old 1
+OK signed journal in north dish
+step 17 at 288
+step 18 at 313
+OK two occupied keys got separate headings
+step 19 at 355
+client reach 19 local 0 old -1
+OK ordinary signature visible, page and author absent
+step 20 at 395
+OK original journal reached plate, pickaxe stays
+step 21 at 487
+client reach 21 local -1 old -1
+OK one original page at the player's hand
+step 22 at 526
+OK old pick, new signed journal and player together
+
+sail
+LANG zh_cn class_1077[region=中国, name=简体中文, bidirectional=false] / 点中心轮送下一格 / 面包
+OK both packs loaded from on-disk language tables
+step 10 at 9
+OK one named pickaxe and panel connection survived reload
+step 11 at 34
+client reach 11 local -1 old -1
+OK same pickaxe collected after relaunch
+step 12 at 85
+OK deck refit keeps intra-ship panel
+OK shore stock still untouched after flight
+step 13 at 118
+OK original south pocket now key 2
+step 14 at 138
+client reach 14 local 2 old 1
+OK replaced original tool by crosshair
+step 15 at 187
+step 16 at 215
+client reach 16 local 0 old 1
+OK signed journal in north dish
+step 17 at 266
+step 18 at 291
+OK two occupied keys got separate headings
+step 19 at 345
+client reach 19 local 0 old -1
+OK ordinary signature visible, page and author absent
+step 20 at 395
+OK original journal reached plate, pickaxe stays
+step 21 at 484
+client reach 21 local -1 old -1
+OK one original page at the player's hand
+step 22 at 533
+OK old pick, new signed journal and player together

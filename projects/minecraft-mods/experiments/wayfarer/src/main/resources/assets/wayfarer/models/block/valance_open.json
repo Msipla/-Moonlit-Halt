@@ -1,0 +1,6 @@
+{
+  "parent": "wayfarer:block/valance",
+  "textures": {
+    "ind": "wayfarer:block/nook_amber"
+  }
+}

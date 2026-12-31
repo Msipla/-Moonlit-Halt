@@ -1,0 +1,27 @@
+dock synchronized after 26 extra ticks at (13.61, 69.0, 6.53)
+tap 43 class_2338{x=12, y=68, z=4} south false 1 shutter SUCCESS
+tap 66 class_2338{x=12, y=68, z=5} up true 0 air SUCCESS
+tap 79 class_2338{x=12, y=68, z=5} up true 0 air SUCCESS
+tap 107 class_2338{x=12, y=72, z=9} down false 0 air SUCCESS
+tap 132 class_2338{x=12, y=71, z=9} north true 0 air SUCCESS
+tap 147 class_2338{x=12, y=71, z=9} north false 0 air SUCCESS
+tap 175 class_2338{x=12, y=71, z=9} north true 0 air SUCCESS
+tap 201 class_2338{x=12, y=68, z=5} up false 1 link_rule SUCCESS
+tap 229 class_2338{x=12, y=71, z=9} north false 1 link_rule SUCCESS
+link south 3 [class_2338{x=12, y=71, z=9}] and down 2 2.0 button=Block{minecraft:stone_button}[face=wall,facing=north,powered=false]
+OK two mounted units, paired and button
+tap 275 class_2338{x=12, y=68, z=5} up false 0 air SUCCESS
+OK crossed to far dock under open door
+tap 452 class_2338{x=12, y=71, z=8} north false 0 air SUCCESS
+OK occupied bridge held under feet
+OK withdrawn only once player on shore, links intact
+tap 611 class_2338{x=12, y=68, z=2} up false 0 air SUCCESS
+tap 657 class_2338{x=12, y=69, z=2} up false 6 wheat SUCCESS
+tap 677 class_2338{x=12, y=69, z=2} up false 5 wheat SUCCESS
+tap 697 class_2338{x=12, y=69, z=2} up false 4 wheat SUCCESS
+tap 722 class_2338{x=12, y=69, z=2} south false 0 air SUCCESS
+tap 782 class_2338{x=12, y=69, z=2} up false 0 air SUCCESS
+tap 811 class_2338{x=12, y=69, z=2} south false 1 link_rule SUCCESS
+tap 843 class_2338{x=12, y=69, z=2} up false 3 wheat SUCCESS
+ledger true true 2 1 2
+OK survival client made and reclaimed loaf, started next

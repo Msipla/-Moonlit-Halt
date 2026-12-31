@@ -1,0 +1,40 @@
+OK stamp placed
+OK counter, closed gate and bidirectional link restored
+OK empty kitchen
+click 57 -8, 71, 4 south held=1 roller_blind SUCCESS
+OK place 0 Block{wayfarer:roller_blind}[facing=south,folded=false]
+click 87 -7, 71, 4 south held=1 drop_table SUCCESS
+OK place 1 Block{wayfarer:drop_table}[facing=south,folded=false]
+click 117 -6, 71, 4 south held=1 cabin_sconce SUCCESS
+OK place 2 Block{wayfarer:cabin_sconce}[facing=south,light=2]
+click 147 -8, 72, 4 south held=1 valance SUCCESS
+OK place 3 Block{wayfarer:valance}[facing=south,latched=false,stage=0]
+click 177 -7, 72, 4 south held=1 valance SUCCESS
+OK place 4 Block{wayfarer:valance}[facing=south,latched=false,stage=2]
+click 207 -6, 72, 4 south held=1 valance SUCCESS
+OK place 5 Block{wayfarer:valance}[facing=south,latched=false,stage=0]
+click 245 -8, 72, 5 south held=0 air SUCCESS
+settled300 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=0 air ready=false hand=0 air stock=0
+OK player built and opened row
+click 329 0, 71, -1 up held=1 iron_pickaxe SUCCESS
+click 340 0, 71, -1 up held=0 air SUCCESS
+settled437 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=true hand=0 air stock=0
+tool gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=true hand=0 air stock=0
+OK tool at restored window
+click 458 0, 71, 2 up held=0 air SUCCESS
+OK pickup named tool
+mine 0, 71, 6
+OK mined using delivered tool
+OK one tool and one stone
+click 658 0, 71, 2 up held=1 orange_candle SUCCESS
+settled702 gate=19 slide=0 halted=null job=IDLE stove=0 air hopper=0 air payload=0 air plate=1 orange_candle ready=true hand=0 air stock=0
+OK candle on plate
+click 722 0, 71, -1 up held=1 written_book SUCCESS
+click 738 0, 71, -1 up held=0 air SUCCESS
+settled820 gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 written_book plate=1 orange_candle ready=true hand=0 air stock=0
+blocked820 gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 written_book plate=1 orange_candle ready=true hand=0 air stock=0
+blocked820 world=1241 onPlate=灯塔 · 值夜 shuttle=归潮簿 candles=0 books=0
+OK blocked820 full pass holds both names
+blocked866 gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 written_book plate=1 orange_candle ready=true hand=0 air stock=0
+blocked866 world=1286 onPlate=灯塔 · 值夜 shuttle=归潮簿 candles=0 books=0
+OK blocked866 full pass holds both names

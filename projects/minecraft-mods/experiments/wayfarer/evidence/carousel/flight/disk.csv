@@ -1,0 +1,4 @@
+world,mode,health,source,key,powered,target,front,reach,pick_slot,pick_wheel,pick_shuttle,pick_counter,pick_bag,wheel,shuttle,counter,bag
+943,0,20.0,549755801599,-1,-1,-1,2,0,-1,0,0,1,0,0,0,0,0
+1777,0,20.0,549755801599,0,1,-1,0,0,2,1,0,0,0,0,0,0,1
+2328,0,20.0,549755801599,0,1,-1,0,0,2,1,0,0,0,0,0,0,1

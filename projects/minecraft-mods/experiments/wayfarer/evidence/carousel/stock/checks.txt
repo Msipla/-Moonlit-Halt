@@ -1,0 +1,62 @@
+[stock] 98b0908a25d872ea1a8511d262c2baab881af822472f934224bf016ca7966756
+step 10 at 0
+OK 63df065 saved panel, pinned one, still one to send
+OK gauge and lamp space available
+step 11 at 40
+client key 11 105 class_2339{x=-2, y=72, z=2} -1 0 air
+OK real gauge lesson sees only available bread and lights the lamp
+step 12 at 107
+OK independent gauge and lamp, no feedback or comparator polling
+step 13 at 151
+OK walking onto pad under a lit sign calls the last serving
+step 14 at 171
+OK lamp out with the clipped loaf physically present
+step 15 at 326
+client key 15 370 class_2339{x=0, y=71, z=2} -1 0 air
+OK new counter bundle takes one portion
+step 16 at 372
+OK one real portion available to return to hopper
+OK same loaf back through hopper, both lights on, no new order
+step 17 at 458
+OK survival placement Block{minecraft:comparator} Block{minecraft:comparator}[facing=east,mode=compare,powered=false]
+OK placed comparator faces the sign
+step 18 at 490
+OK vanilla comparator through stone reads one
+OK comparator follows two real hopper transfers through solid block
+OK survival placement Block{minecraft:comparator} Block{minecraft:comparator}[facing=east,mode=compare,powered=false]
+OK placed comparator faces the sign
+step 19 at 590
+OK adjacent comparator reads three and lights the lamp
+OK available 17, comparator saturates at 15
+step 20 at 797
+client key 20 837 class_2339{x=-1, y=72, z=2} 3 1 redstone
+OK empty key darkens the lamp, no order
+step 21 at 847
+client key 21 887 class_2339{x=-1, y=72, z=2} 0 1 redstone
+OK retarget stocked key restores 15
+step 22 at 889
+OK watch sleeps with no reader even on a taught panel
+OK survival placement Block{minecraft:comparator} Block{minecraft:comparator}[facing=east,mode=compare,powered=false]
+OK placed comparator faces the sign
+step 23 at 927
+OK mounting the comparator wakes it again
+client key 23 967 class_2339{x=-1, y=72, z=2} 0 1 redstone
+OK pin removed, output zero and watch stopped, all 19 loaves present
+step 24 at 975
+[recall] 3668d9edd2e1f6f5f128d603032cd574d9f599f4db4b4c4241d2158a76d3ced1
+step 10 at 0
+OK open saved blocked order, one real loan, high plate circuit
+OK empty hand after shutdown
+step 11 at 80
+client key 11 142 class_2339{x=-1, y=72, z=2} 2 mark 0 shift true
+OK real wrong-key use on the book does not recall bread or send the book
+step 12 at 188
+client key 12 261 class_2339{x=-1, y=72, z=2} 0 mark 0 shift true
+OK real framed-key use retracts exactly one pending job
+step 13 at 268
+client key 13 309 class_2339{x=-1, y=72, z=2} 0 mark -1 shift true
+OK late use cannot repeat a request
+unpause 恢复初始姿势和自动进料
+step 14 at 340
+OK frame both colors, cleared after recall, unpaused with no repeat
+step 15 at 427

@@ -1,0 +1,22 @@
+{
+  "parent": "wayfarer:block/signal_gauge_lit",
+  "display": {
+    "gui": {
+      "rotation": [
+        32,
+        28,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.64,
+        0.64,
+        0.64
+      ]
+    }
+  }
+}

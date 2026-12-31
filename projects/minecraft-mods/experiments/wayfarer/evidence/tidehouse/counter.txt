@@ -1,0 +1,18 @@
+click 52 0, 67, 0 up held=1 serving_counter SUCCESS
+placed hand=1 serving_counter Block{wayfarer:serving_counter}[facing=south,lit=false] {Step:0} out=0
+click 88 0, 68, 0 up held=1 cooked_salmon SUCCESS
+p92 hand=0 air Block{wayfarer:serving_counter}[facing=south,lit=false] {Serving:{Count:1b,id:"minecraft:cooked_salmon",tag:{display:{Name:'{"text":"汐灯 · 炙鲑"}'}}},Step:5} out=0
+click 97 0, 68, 0 up held=0 air SUCCESS
+p102 hand=0 air Block{wayfarer:serving_counter}[facing=south,lit=false] {Serving:{Count:1b,id:"minecraft:cooked_salmon",tag:{display:{Name:'{"text":"汐灯 · 炙鲑"}'}}},Step:12} out=0
+p137 hand=0 air Block{wayfarer:serving_counter}[facing=south,lit=true] {Serving:{Count:1b,id:"minecraft:cooked_salmon",tag:{display:{Name:'{"text":"汐灯 · 炙鲑"}'}}},Step:20} out=15
+click 148 0, 68, 0 up held=0 air SUCCESS
+p153 hand=1 cooked_salmon Block{wayfarer:serving_counter}[facing=south,lit=false] {Step:16} out=0
+p180 hand=1 cooked_salmon Block{wayfarer:serving_counter}[facing=south,lit=false] {Step:0} out=0
+hopper hand=0 air Block{wayfarer:serving_counter}[facing=south,lit=true] {Serving:{Count:1b,id:"minecraft:pumpkin_pie"},Step:20} out=15
+OK backpressure 1 on plate / 1 in feed
+drained hand=0 air Block{wayfarer:serving_counter}[facing=south,lit=false] {Step:0} out=0
+OK automatic return x2
+save hand=0 air Block{wayfarer:serving_counter}[facing=south,lit=false] {Serving:{Count:1b,id:"minecraft:cooked_salmon",tag:{display:{Name:'{"text":"汐灯 · 炙鲑"}'}}},Step:0} out=0
+reload hand=2 pumpkin_pie Block{wayfarer:serving_counter}[facing=south,lit=true] {Serving:{Count:1b,id:"minecraft:cooked_salmon",tag:{display:{Name:'{"text":"汐灯 · 炙鲑"}'}}},Step:20} out=15
+reload settled hand=2 pumpkin_pie Block{wayfarer:serving_counter}[facing=south,lit=true] {Serving:{Count:1b,id:"minecraft:cooked_salmon",tag:{display:{Name:'{"text":"汐灯 · 炙鲑"}'}}},Step:20} out=15
+OK survives reload

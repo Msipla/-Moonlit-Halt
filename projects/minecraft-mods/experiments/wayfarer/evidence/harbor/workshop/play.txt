@@ -1,0 +1,21 @@
+OK natural survival spawn
+OK spawn location
+OK new visitor on shore
+OK published book
+OK duty book in second hotbar slot
+OK connected and empty
+OK lens moved off walkway
+begin 1890 (-19.5, 71.0, -16.5) at class_2338{x=-28669952, y=126, z=12290056} bridge 3.0
+walk 231 took=41 at=(-19.5, 71.046875, -24.874761235223513) left=0.34523876477648585
+OK walk 231
+click 273 -21, 72, -28 south held=0 air SUCCESS
+click 366 -20, 71, -28 up held=0 air SUCCESS
+OK client received original text
+walk 401 took=45 at=(-19.5, 71.0, -15.892409828778929) left=0.3424098287789281
+OK walk 401
+walk 420 took=78 at=(-3.140189470948607, 71.001088516517, -15.538331138039004) left=0.22095120216561973
+OK walk 420
+OK recognized as pilot
+OK mooring retained
+OK both unedited books aboard
+arrived (-2.884613513946533, 71.00108851649239, -15.53833076916635) 2566

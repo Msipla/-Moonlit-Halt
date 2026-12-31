@@ -1,0 +1,132 @@
+package dev.mispla.wayfarer;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+
+final class PatternPressTest {
+    private static void check(boolean ok,String why){if(!ok)throw new AssertionError(why);}
+    private static PatternPress.Bed bed(){
+        return new PatternPress.Bed(BlockPos.ZERO,Blocks.FURNACE.defaultBlockState());
+    }
+    static void check(){
+        for(var face:Direction.Plane.HORIZONTAL)for(int i=0;i<9;i++){
+            Vec3 point=Vec3.ZERO.relative(face,(i/3-1)*.283+.03).relative(face.getCounterClockWise(),(i%3-1)*.283);
+            check(PatternPress.slot(face,point)==i,"grid orientation "+face+" "+i);
+        }
+        var cue=new PatternPress.Cue();
+        cue.read(100,100);
+        for(int i=0;i<12;i++){
+            double at=100+i+.25;
+            check(cue.elapsed(at+((i&1)==0?6:-6))==Math.min(11,i)+.25,"skip world resync");
+            cue.tick();
+            cue.read(100,100+i);
+        }
+        cue.read(113,116);
+        check(cue.elapsed(300.5)==3.5,"late arrival starts partway through");
+        cue.read(-1,117);
+        check(cue.elapsed(117)==11,"no replay on reload");
+        var clamp=bed();
+        var state=clamp.getUpdateTag();
+        state.putInt("Step",1);
+        clamp.load(state);
+        for(int i=0;i<30;i++){
+            if(i==8)clamp.load(state);
+            double stamp=(i%2==0?683.08:673.08);
+            check(Math.abs(clamp.closed(stamp)-SlidePlan.ease((i+.08)/13))<1e-5,"closing under clock jump");
+            clamp.animate();
+        }
+        check(clamp.closed(3001)==1,"cannot open ahead of recipe");
+        state.putInt("Step",16);clamp.load(state);
+        for(int i=0;i<18;i++){
+            if(i==10)clamp.load(state);
+            check(Math.abs(clamp.closed(666.75)-SlidePlan.ease((16-i-.75)/13))<1e-5,"release after strike");
+            clamp.animate();
+        }
+        var receiver=bed();
+        receiver.setItem(2,new ItemStack(Items.OAK_PLANKS));
+        var drop=receiver.getUpdateTag();
+        drop.putLong("Arrival",882);drop.putLong("Time",882);
+        drop.putInt("From",Direction.UP.get3DDataValue());drop.putInt("Slot",2);
+        receiver.load(drop);
+        for(int i=0;i<=10;i++){
+            if(i==4)receiver.load(drop);
+            float gap=receiver.aperture(.1);
+            check(gap>=0&&gap<=.212&&receiver.countItem(Items.OAK_PLANKS)==1,"single plank");
+            if(i>=2&&i<=5)check(gap>.20f,"clear of the tray");
+            if(i>=8)check(gap==0,"tray closed");
+            check(receiver.progress(1,9.1)==1,"wrong pocket");
+            receiver.animate();
+        }
+        var afterDrop=receiver.saveWithoutMetadata();
+        check(!afterDrop.contains("Arrival")&&!afterDrop.contains("Slot"),"no ghost drop after reload");
+        receiver.load(afterDrop);
+        check(receiver.progress(2,4)==1&&receiver.aperture(4)==0,"settled after save");
+        var original=bed();
+        var journal=new ItemStack(Items.WRITTEN_BOOK).setHoverName(Component.literal("Instructions"));
+        var pages=new ListTag();pages.add(StringTag.valueOf("unshared"));
+        journal.getOrCreateTag().put("pages",pages);
+        original.setItem(1,journal);
+        check(!original.readyForAssembly(),"occupied input");
+        var visible=bed();visible.load(original.getUpdateTag());
+        check(visible.getItem(1).getHoverName().getString().equals("Instructions")
+                &&!visible.getItem(1).getTag().contains("pages"),"display hides pages");
+        var copy=bed();copy.load(original.saveWithoutMetadata());
+        check(ItemStack.isSameItemSameTags(copy.getItem(1),journal)&&copy.getItem(1)!=journal,"full disk copy");
+        copy.clearContent();
+        var stored=copy.saveWithoutMetadata();
+        stored.putString("Recipe","minecraft:bread");
+        var pattern=new ListTag();
+        for(int i=0;i<9;i++)pattern.add(StringTag.valueOf(i>=3&&i<=5?"minecraft:wheat":"minecraft:air"));
+        stored.put("Pattern",pattern);
+        copy.load(stored);
+        check(copy.readyForAssembly()&&copy.taught()&&copy.isEmpty()&&!copy.ordering()&&!copy.needsStow(),"old patterns stay manual");
+        stored.putBoolean("Call",true);copy.load(stored);
+        check(copy.ordering()&&copy.getUpdateTag().getBoolean("Call")&&copy.saveWithoutMetadata().getBoolean("Call"),"call is explicit");
+        check(copy.stowed()&&copy.needsStow()&&copy.readyForAssembly(),"quiet feeder still needs a departure latch");
+        check(copy.shortage(-1)==Items.WHEAT&&copy.missing(Items.WHEAT)==3,"three empty wheat cells");
+        var mix=stored.copy();var parts=pattern.copy();
+        parts.set(4,StringTag.valueOf("minecraft:sugar"));mix.put("Pattern",parts);
+        var supplies=bed();supplies.load(mix);
+        check(supplies.shortage(-1)==Items.WHEAT&&supplies.shortage(4)==Items.SUGAR&&
+                supplies.missing(Items.WHEAT)==2&&supplies.missing(Items.SUGAR)==1,"pointed ingredient priority");
+        supplies.setItem(4,new ItemStack(Items.SUGAR));
+        check(supplies.shortage(4)==Items.WHEAT&&supplies.missing(Items.SUGAR)==0,"filled cell no longer requested");
+        var shown=copy.getUpdateTag();
+        shown.putLong("Handoff",850);shown.putLong("Time",850);copy.load(shown);
+        check(copy.remaining(860)==1&&copy.fork(860)==0,"correction does not jump");
+        for(int i=1;i<=11;i++){
+            copy.animate();copy.load(shown);
+            check(Math.abs(copy.remaining(840+i)-1+SlidePlan.ease(i/7.0))<1e-5,"consistent fork phase");
+        }
+        check(copy.fork(900)==0&&!copy.saveWithoutMetadata().contains("Handoff"),"visual event not saved");
+        for(var dir:Direction.values()){
+            for(int i=0;i<9;i++)check(copy.canPlaceItemThroughFace(i,new ItemStack(Items.WHEAT),dir)
+                    ==(dir!=Direction.DOWN&&i>=3&&i<=5),"port "+dir+" "+i);
+        }
+        check(!Linkage.deposit(copy,new ItemStack(Items.WHEAT),Direction.DOWN),"output only");
+        check(!Linkage.deposit(copy,new ItemStack(Items.POTATO),Direction.UP),"refuse substitute");
+        var wheat=new ItemStack(Items.WHEAT);
+        for(int i=0;i<3;i++)check(Linkage.deposit(copy,wheat,Direction.EAST),"fill next space");
+        check(!Linkage.deposit(copy,wheat,Direction.UP)&&copy.countItem(Items.WHEAT)==3,"never stack inputs");
+        check(copy.shortage(3)==Items.AIR&&copy.missing(Items.WHEAT)==0,"complete grid");
+        stored.putInt("Step",15);copy.load(stored);
+        check(!copy.stowed()&&copy.needsStow()&&!copy.canPlaceItem(3,wheat),"fingers clear");
+        stored.putInt("Step",0);stored.putBoolean("Parked",true);copy.load(stored);
+        check(copy.stowed()&&!copy.ordering()&&!copy.needsStow()&&!copy.canPlaceItem(3,wheat),"paused feeder");
+        stored.putBoolean("Parked",false);copy.load(stored);
+        copy.setItem(9,new ItemStack(Items.STICK,4));copy.setItem(12,new ItemStack(Items.BUCKET));
+        check(copy.output()==9&&!copy.canPlaceItem(3,wheat),"result before feed");
+        copy.removeItem(9,4);
+        check(copy.output()==12&&!copy.canPlaceItem(3,wheat)&&copy.canTakeItemThroughFace(12,copy.getItem(12),Direction.DOWN),
+            "remainder before feed");
+        check(copy.removeItem(12,1).is(Items.BUCKET)&&copy.readyForAssembly(),"fully drained");
+        System.out.println("Press passed: 36 cells, per-face feed, output and remainder, save and display");
+    }
+}

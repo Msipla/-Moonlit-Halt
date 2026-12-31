@@ -26,6 +26,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     final Balcony patio=new Balcony();
     final Wings wings=new Wings();
     private final Road road=new Road();
+    private final DeckMotion deck=new DeckMotion();
     boolean roadReady(){return shift==null && (plan==Design.CUSTOM||plan==Design.ROVER)&&mode==Mode.LAND&&!active&&
         !bridge.out()&&!patio.out()&&!wings.out()&&!slide.out()&&!terrace.out();}
     void cut(ServerPlayer p,long id,int cell){road.cut(this,p,id,cell);}
@@ -59,6 +60,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     boolean ownedBy(ServerPlayer player) {return player.getUUID().equals(owner) && !player.isSpectator();}
     boolean docked() {return shift==null && plan==Design.CUSTOM && !active && mode!=Mode.DIVE;}
     private boolean stowed(){return !bridge.out()&&!patio.out()&&!wings.out()&&!slide.out()&&!terrace.out();}
+    boolean cruising(){return plan==Design.CUSTOM&&active&&shift==null&&approach==null;}
     boolean readyForWork() {return docked()&&stowed();}
     void refit(Room box,List<BlockPos> mounts) {
         room=box;
@@ -110,8 +112,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
     private double height;
     private volatile String dimension = "";
     // A single immutable sample crosses from Minecraft to the physics thread.
-    private record Order(double speed, double turn, double height,Mode form,float pull) {
-        Order(double speed,double turn,double height,Mode form){this(speed,turn,height,form,1);}
+    private record Order(double speed, double turn, double height,Mode form,float pull,double limit) {
+        Order(double speed,double turn,double height,Mode form){this(speed,turn,height,form,1,10);}
     }
     private volatile Order order;
 
@@ -457,14 +459,32 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         trip.warningTime=0;
         approach=leg;active=true;altitude=leg.goal();height=y;
         order=new Order(0,0,y,mode);
-        ship.setStatic(false);
+        release(w,ship);
         syncHull();
         return null;
     }
 
+    // VS freezes the pose but retains the last physics velocity. Reset it
+    // on the parking edge and on waking a save or an externally frozen ship.
+    private static void clearMotion(ServerLevel w,LoadedServerShip ship){
+        if(ship.getVelocity().lengthSquared()<1e-10&&ship.getAngularVelocity().lengthSquared()<1e-10)return;
+        var pose=ship.getTransform();
+        var rest=new org.valkyrienskies.core.impl.game.ShipTeleportDataImpl(
+            pose.getPositionInWorld(),pose.getShipToWorldRotation(),
+            new Vector3d(),new Vector3d(),null,null,null);
+        VSGameUtilsKt.getShipObjectWorld(w).teleportShip(ship,rest);
+    }
+
+    private static void release(ServerLevel w,LoadedServerShip ship){
+        if(!ship.isStatic())return;
+        clearMotion(w,ship);
+        ship.setStatic(false);
+    }
+
     private void hold(LoadedServerShip ship){
-        ship.setStatic(true);
         order=null;
+        ship.setStatic(true);
+        if(level instanceof ServerLevel w)clearMotion(w,ship);
     }
     private void park(LoadedServerShip ship){
         hold(ship);
@@ -534,7 +554,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         }
         if(order!=null||Math.abs(target-c.y)>.001){
             order=new Order(0,0,target,mode);
-            if(ship.isStatic())ship.setStatic(false);
+            if(ship.isStatic())release(w,ship);
         }
         if(transfer.waitForHull(shift,air,c.y,ship.getVelocity().y())){
             if(!shift.paused()){
@@ -655,6 +675,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(a>=10 && a<=13) {
             var next=Mode.values()[a-10];
             if(active || !ship.isStatic()){say(p,"请先制动并停稳");return;}
+            if(next!=mode&&plan==Design.CUSTOM&&mode!=Mode.DIVE&&!deck.prepare(this,p,ship))return;
             change(p,ship,next);
             return;
         }
@@ -680,10 +701,12 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             trip.warningTime = 0;
         }
         if(!active) {
+            // Plotted routes issue this same command. Never trap an emergency ascent.
+            if(plan==Design.CUSTOM&&mode!=Mode.DIVE&&!deck.prepare(this,p,ship))return;
             height=center.y;
             order=new Order(0,0,height,mode);
             active=true;
-            ship.setStatic(false);
+            release(w,ship);
         }
         idle=0;
         if(a>=30){gear=a-32;return;}
@@ -841,6 +864,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 ServerPlayNetworking.send(p,Wayfarer.STATUS,data);
             }
         }
+        deck.tick(this,w,pilot);
         if(settleChecks>0&&pilot!=null&&ship.isStatic()&&power.count()>0&&w.getGameTime()%4==0){
             settle(w,ship,pilot,c);
         }
@@ -853,7 +877,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             return;
         }
         if(!active) {
-            if(!ship.isStatic())ship.setStatic(true);
+            if(!ship.isStatic())hold(ship);
             bridge.tick(this,w,ship,pilot);
             terrace.tick(this,w,ship,pilot);
             patio.tick(this,w,ship,pilot);
@@ -963,10 +987,11 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             // A long descent from flight to water can take more than 50 ticks.
             boolean blocked = idle >= 50 && Math.abs(ship.getVelocity().y()) < .09;
             if (++idle > 8 && (levelled || blocked || idle > 100)) {
-                ship.setStatic(true); active=false; order=null; return;
+                hold(ship); active=false; return;
             }
         } else idle=0;
-        order=new Order(Mth.clamp(power.thrust(gear,mode), -cruiseLimit, cruiseLimit),turn,height,mode,power.takeoff(gear));
+        order=new Order(Mth.clamp(power.thrust(gear,mode), -cruiseLimit, cruiseLimit),turn,height,mode,power.takeoff(gear),
+            plan==Design.CUSTOM?power.pullLimit(ship.getInertiaData().getShipMass(),gear):10);
     }
 
     public void physTick(PhysShip ship, PhysLevel space) {
@@ -979,7 +1004,6 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         forward.y=0;
         if(forward.lengthSquared()>.001) forward.normalize();
         double error=target.height-at(ship,0,0).y;
-        var accel=forward.mul(target.speed);
         var velocity = ship.getVelocity();
         // Preserve braking distances used by the navigator. Ease into thrust when starting.
         double response=switch(target.form){
@@ -988,8 +1012,11 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             case AIR -> 3.3;
             case DIVE -> 1.85;
         };
-        double along=velocity.dot(accel);
-        accel.sub(velocity).mul(along>=0 && along<target.speed*target.speed?response*target.pull:3.3);
+        double surge=velocity.dot(forward);
+        double along=surge*target.speed;
+        double gain=along>=0 && along<target.speed*target.speed?response*target.pull:3.3;
+        double demand=Power.demand(target.speed,surge,gain,target.limit);
+        var accel=forward.mul(demand).sub(velocity).mul(gain);
         // Dampen heave independently of horizontal throttle. Ease into the
         // surface instead of passing below it and springing back up.
         double climb = Mth.clamp(error * HEAVE, -4.5, 4.5);

@@ -1,0 +1,45 @@
+[fourth] 6e27c79f62da603b2a865431a6504a46ad439e46336a8bdd86934286f7df1ae0
+OK template loaded
+step 2 at 0
+OK stock reader sees one lamp, shutter closed
+step 3 at 12
+OK real footsteps at the kiosk request light
+step 4 at 76
+OK one lamp delivered, opening follows empty shelf 89/118/140
+step 5 at 211
+client use 5 257 class_2338{x=40, y=71, z=42} up 0 air
+OK recipient has the lamp
+step 6 at 258
+step 7 at 294
+OK walked through opened gate carrying the lamp
+step 8 at 340
+client use 8 384 class_2338{x=36, y=71, z=34} up 1 reading_lamp
+OK real lamp placed on reading table
+step 9 at 386
+client use 9 431 class_2338{x=36, y=72, z=34} south 0 air
+OK dim reading lamp
+step 10 at 432
+client use 10 477 class_2338{x=36, y=72, z=34} south 0 air
+OK turn it off
+step 11 at 479
+client use 11 523 class_2338{x=36, y=72, z=34} south 0 air
+OK light restored on table
+step 12 at 526
+client use 12 570 class_2338{x=35, y=72, z=34} south 0 air
+OK open the reading copy beside the borrowed light
+step 13 at 630
+OK survival mining returned one item
+step 14 at 686
+OK picked up that lamp
+step 15 at 695
+OK walked back through the same opening
+step 16 at 746
+step 17 at 781
+client use 17 836 class_2338{x=41, y=72, z=41} south 1 reading_lamp
+OK real hand return to second counter
+step 18 at 838
+OK return path complete, cloth blocks closing
+step 19 at 958
+OK shutter waits
+OK removed obstruction, reclosed, one lamp ready to lend again
+step 20 at 1057

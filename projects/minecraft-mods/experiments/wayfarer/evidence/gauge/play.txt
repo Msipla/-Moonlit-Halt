@@ -1,0 +1,79 @@
+OK rainstudy loaded
+event 314 0 0 0 0 0 0 0 0 0 0 1 1 1 0
+OK book in hand
+click 200 -3, 69, 2 up held=1 written_book SUCCESS
+event 594 1 0 0 0 0 0 0 0 0 0 1 1 1 0
+click 222 -3, 69, 1 up held=0 air SUCCESS
+event 615 1 1 0 1 0 0 0 0 0 0 1 1 1 0
+event 616 1 1 0 1 0 0 0 0 0 0 0 1 1 0
+event 644 1 1 0 1 0 0 0 0 0 0 0 0 1 0
+read first level 1 state 1 0 1 0 0 0 0 0 0 0 0 1 0 hand 0 air at 658
+OK first
+click 292 -3, 69, 2 up held=0 air SUCCESS
+OK lectern button 2
+event 705 8 1 0 0 0 0 0 0 0 0 0 0 1 0
+event 707 8 1 0 0 0 0 0 0 0 0 1 0 1 0
+click 354 -2, 69, 2 up held=0 air SUCCESS
+event 726 8 1 0 0 8 0 1 0 0 0 1 0 0 0
+event 735 8 1 0 0 8 0 1 0 0 0 1 1 0 0
+read second level 8 state 1 0 0 8 0 1 0 0 0 1 1 0 0 hand 0 air at 780
+OK second
+click 401 -3, 69, 2 up held=0 air SUCCESS
+OK lectern button 2
+event 832 15 1 0 0 8 0 0 0 0 0 1 1 0 0
+event 833 15 1 0 0 8 0 0 0 0 0 1 1 1 0
+click 467 -4, 69, 2 up held=0 air SUCCESS
+event 860 15 1 0 0 8 0 0 15 0 1 1 1 1 1
+read third level 15 state 1 0 0 8 0 0 15 0 1 1 1 1 1 hand 0 air at 883
+OK third
+click 524 -3, 69, 2 up held=0 air SUCCESS
+OK lectern button 1
+event 934 8 1 0 0 8 0 1 15 0 0 1 1 1 1
+event 935 8 1 0 0 8 0 1 15 0 0 1 1 0 1
+event 938 8 1 0 0 8 0 1 15 0 0 1 1 0 0
+read reopen level 8 state 1 0 0 8 0 1 15 0 0 1 1 0 0 hand 0 air at 991
+OK reopen
+click 627 -3, 69, 2 up held=0 air SUCCESS
+OK lectern button 3
+event 1044 0 1 0 0 8 0 0 15 0 0 1 1 0 0
+event 1045 0 1 0 0 8 0 0 15 0 0 1 1 1 0
+read take book level 0 state 1 0 0 8 0 0 15 0 0 1 1 1 0 hand 1 written_book at 1087
+OK take book
+OK book returned
+wheat 256
+event 1088 3 1 0 0 8 0 0 15 0 0 1 1 1 0
+click 728 -4, 69, 2 up held=3 redstone SUCCESS
+event 1122 3 1 0 0 8 0 0 3 1 1 1 1 1 1
+read minimum level 3 state 1 0 0 8 0 0 3 1 1 1 1 1 1 hand 3 redstone at 1141
+OK minimum
+wheat 192
+event 1142 2 1 0 0 8 0 0 3 1 1 1 1 1 1
+event 1144 2 1 0 0 8 0 0 3 1 0 1 1 1 1
+event 1148 2 1 0 0 8 0 0 3 1 0 1 1 1 0
+read below level 2 state 1 0 0 8 0 0 3 1 0 1 1 1 0 hand 2 paper at 1168
+OK below
+click 781 -4, 69, 2 up held=2 paper SUCCESS
+read inspect only level 2 state 1 0 0 8 0 0 3 1 0 1 1 1 0 hand 2 paper at 1191
+OK inspect only
+OK dust and paper left
+wheat 512
+event 1192 5 1 0 0 8 0 0 3 1 1 1 1 1 1
+read above level 5 state 1 0 0 8 0 0 3 1 1 1 1 1 1 hand 2 paper at 1212
+OK above
+wheat 0
+event 1213 0 1 0 0 8 0 0 3 1 1 1 1 1 1
+event 1216 0 1 0 0 8 0 0 3 1 0 1 1 1 1
+event 1220 0 1 0 0 8 0 0 3 1 0 1 1 1 0
+read empty level 0 state 1 0 0 8 0 0 3 1 0 1 1 1 0 hand 0 air at 1238
+OK empty
+click 854 -4, 69, 2 up held=0 air SUCCESS
+read zero ignored level 0 state 1 0 0 8 0 0 3 1 0 1 1 1 0 hand 0 air at 1262
+OK zero ignored
+click 890 -4, 69, 2 south held=0 air SUCCESS
+event 1284 0 1 0 0 8 0 0 0 0 0 1 1 1 0
+read reset level 0 state 1 0 0 8 0 0 0 0 0 1 1 1 0 hand 0 air at 1303
+OK reset
+wheat 256
+event 1304 3 1 0 0 8 0 0 0 0 0 1 1 1 0
+read remains off level 3 state 1 0 0 8 0 0 0 0 0 1 1 1 0 hand 0 air at 1330
+OK remains off

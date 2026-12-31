@@ -1,0 +1,45 @@
+[fourth] 6e27c79f62da603b2a865431a6504a46ad439e46336a8bdd86934286f7df1ae0
+OK both packs loaded from on-disk language tables
+step 10 at 9
+OK one named pickaxe and panel connection survived reload
+step 11 at 34
+client reach 11 local -1 old -1
+OK same pickaxe collected after relaunch
+step 12 at 83
+OK deck refit keeps intra-ship panel
+OK shore stock still untouched after flight
+step 13 at 116
+OK original south pocket now key 2
+step 14 at 136
+client reach 14 local 2 old 1
+OK replaced original tool by crosshair
+step 15 at 185
+step 16 at 213
+client reach 16 local 0 old 1
+OK signed journal in north dish
+step 17 at 267
+OK survival placement Block{wayfarer:signal_gauge} Block{wayfarer:signal_gauge}[facing=west,lit=false,mark=0,minimum=false]
+OK survival placement Block{minecraft:lever} Block{minecraft:lever}[face=wall,facing=south,powered=false]
+OK placed reader and lever aboard
+step 18 at 292
+OK two occupied keys got separate headings
+step 19 at 346
+client reach 19 local 0 old -1
+OK red pin taught aboard without ordering
+step 24 at 395
+client reach 24 local -1 old -1
+OK learned one signed book
+step 25 at 444
+step 26 at 478
+client reach 26 local -1 old -1
+OK lever during flight called the marked book 4.50966078980922
+step 20 at 528
+OK available count goes dark during flight 555 / 563
+OK exposed deck interlock holds until braking 17.021953386059995
+step 27 at 640
+OK stopped, same journal received on deck, pin white, gauge dark
+step 21 at 725
+client reach 21 local -1 old -1
+OK one original page at the player's hand
+step 22 at 775
+OK old pick, new signed journal and player together

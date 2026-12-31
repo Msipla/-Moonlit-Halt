@@ -1,0 +1,18 @@
+language zh_cn 面包
+language zh_cn 面包
+READY (-2.3626142740249634, 73.99358503168375, -36.070133823901415)
+OK return above water with recipe
+OK still where we braked
+已将截图保存为wake.png
+phase 12 (-2.362613707780838, 73.99358503168244, -36.07013410702348) t204 w0
+已将截图保存为prepare.png
+press 315 160 航行控制台 true
+click 247 缓行
+phase 13 (-2.3626102916896343, 73.9935923554304, -36.54318179190159) t257 w0
+已将截图保存为move.png
+FAIL flight 207
+FAIL phase 13 frame 61 position (-2.3625134341418743, 73.99355947418292, -51.4511431902647) time 319
+[03:51:58] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+pack [('bread', 1, None), ('written_book', 1, '今夜值班'), ('wheat', 12, None)]
+return18 same pilot True pilot stored True player True pos [-2.3624961376190186, 73.99351138957526, -53.49183343350887] food in cabin {'id': 'minecraft:golden_apple', 'Count': 1, 'tag': {'display': {'Name': '{"text":"海岬的晚餐"}'}}}
+player health 20.0 shipyard offset (-28669952, 126, 12290056) press minecraft:bread ramp 0

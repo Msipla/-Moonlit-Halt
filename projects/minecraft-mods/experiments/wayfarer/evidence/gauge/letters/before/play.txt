@@ -1,0 +1,4 @@
+OK room persisted
+OK book persisted
+join true true (-3.5, 68.1950000089407, 15.5) 1257
+FAIL cold wait 104

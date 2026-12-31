@@ -1,0 +1,101 @@
+server OK same static supper template
+server expected 请先收回机构并取出物品 · 3, 1, -4
+server OK loaded carousel refused
+server OK book in barrel preflight
+server layout 520 engines 2 Room[min=class_2339{x=-8, y=0, z=-9}, max=class_2339{x=4, y=5, z=-1}] seal null
+server OK connected and sealed
+server OK empty paired preflight
+client RMB 118 0, 76, 17 south held=1 kit
+client press 625 23 基地蓝图 true
+client press 566 354 远行屋 · 工坊 true
+server bearing ( 5.000E-1  7.550E+1  1.750E+1) keel class_2338{x=-28669950, y=125, z=12290051} visitor (-4.5, 77.0, 15.519999999552965)
+server OK on own ship
+server OK book and relative pairing survived assembly
+server OK returned original stock
+server event 636 0 1 0 0 8 0 0 15 0 0 1 1 1 0
+server OK stopped sealed book cabin
+client command 230 12  in 0
+client command 294 1  in 0
+client RMB 365 -28669955, 127, 12290047 up held=1 written_book
+server event 837 1 1 0 1 8 0 0 15 0 0 1 1 1 0
+server event 847 1 1 0 1 8 0 0 15 0 0 0 1 1 0
+server event 875 1 1 0 1 8 0 0 15 0 0 0 0 1 0
+server read write level 1 state 1 0 1 8 0 0 15 0 0 0 0 1 0 hand 0 air at 903
+server OK write
+client RMB 472 -28669955, 127, 12290047 up held=0 air
+client page 493 2
+server event 960 8 1 0 0 8 0 1 15 0 0 0 0 1 0
+server event 961 8 1 0 0 8 0 1 15 0 0 0 0 0 0
+server event 967 8 1 0 0 8 0 1 15 0 0 1 0 0 0
+server event 995 8 1 0 0 8 0 1 15 0 0 1 1 0 0
+client FAIL name 1043
+client FAIL name 1045
+client FAIL name 1047
+client FAIL name 1049
+client FAIL name 1051
+client FAIL name 1053
+client FAIL name 1055
+client FAIL name 1057
+client FAIL name 1059
+client FAIL name 1062
+client FAIL name 1064
+client FAIL name 1066
+client FAIL name 1068
+client FAIL name 1070
+client FAIL name 1072
+client FAIL name 1074
+client FAIL name 1075
+client FAIL name 1075
+client FAIL name 1076
+server read dine level 8 state 1 0 0 8 0 1 15 0 0 1 1 0 0 hand 0 air at 1077
+server OK dine
+server OK supper under way
+client FAIL name 1077
+client FAIL name 1077
+client FAIL name 1078
+client FAIL name 1079
+client FAIL name 1079
+client FAIL name 1080
+client FAIL name 1081
+client FAIL name 1082
+client FAIL name 1082
+client FAIL name 1083
+client FAIL name 1083
+client FAIL name 1084
+client FAIL name 1085
+client FAIL name 1086
+client FAIL name 1089
+client FAIL name 1091
+client FAIL name 1094
+client FAIL name 1096
+client FAIL name 1098
+client FAIL name 1099
+client FAIL name 1100
+client FAIL name 1101
+client FAIL name 1102
+client FAIL name 1104
+client FAIL name 1106
+client FAIL name 1108
+client FAIL name 1109
+client FAIL name 1111
+client FAIL name 1113
+client FAIL name 1115
+client FAIL name 1116
+client FAIL name 1119
+client RMB 653 -28669951, 126, 12290047 up held=0 air
+client FAIL name 1122
+client RMB 701 -28669955, 127, 12290047 up held=0 air
+client page 724 2
+server event 1192 15 1 0 0 8 0 0 15 0 1 1 1 0 1
+server event 1193 15 1 0 0 8 0 0 15 0 1 1 1 1 1
+server read wait level 15 state 1 0 0 8 0 0 15 0 1 1 1 1 1 hand 0 air at 1243
+server OK wait
+client RMB 792 -28669955, 127, 12290047 up held=0 air
+client page 797 3
+server event 1267 0 1 0 0 8 0 0 15 0 0 1 1 1 1
+server event 1271 0 1 0 0 8 0 0 15 0 0 1 1 1 0
+client command 844 0  in 2
+server read rest level 0 state 1 0 0 8 0 0 15 0 0 1 1 1 0 hand 0 air at 1397
+server OK rest
+server OK whole passage
+server sailed 60.73777487874031 samples 762

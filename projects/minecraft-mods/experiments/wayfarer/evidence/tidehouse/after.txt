@@ -1,0 +1,46 @@
+cold gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 written_book plate=1 orange_candle ready=true hand=0 air stock=0
+cold world=1358 onPlate=灯塔 · 值夜 shuttle=归潮簿 candles=0 books=0
+OK cold full pass holds both names
+recheck gate=0 slide=28 halted=class_2338{x=0, y=71, z=2} job=SERVE stove=0 air hopper=0 air payload=1 written_book plate=1 orange_candle ready=true hand=0 air stock=0
+recheck world=1374 onPlate=灯塔 · 值夜 shuttle=归潮簿 candles=0 books=0
+OK recheck full pass holds both names
+click 71 0, 71, 2 up held=0 air SUCCESS
+OK received named candle
+settled120 gate=0 slide=4 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 written_book ready=true hand=0 air stock=0
+OK original pages on plate
+OK counter display packet omits writing
+click 142 0, 71, 2 up held=0 air SUCCESS
+OK original pages returned
+OK two distinct originals exactly once
+book=SUCCESS
+OK book view
+OK clean idle, table shut
+OK player row retained
+use Block{wayfarer:valance}[facing=south,latched=false,stage=0] CONSUME
+OK manual row held for player
+use Block{wayfarer:valance}[facing=south,latched=true,stage=1] CONSUME
+OK reverse while blocked
+OK no delayed movement after cancel
+OK hopper delivery bypasses rail animation
+OK hopper removed one
+use Block{wayfarer:shuttle}[facing=south] CONSUME
+use Block{wayfarer:shuttle}[facing=south] CONSUME
+settled689 gate=18 slide=0 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 iron_pickaxe ready=true hand=0 air stock=0
+OK rail presentation iron_pickaxe
+use Block{wayfarer:serving_counter}[facing=south,lit=true] CONSUME
+OK collect iron_pickaxe
+OK idle after iron_pickaxe
+use Block{wayfarer:shuttle}[facing=south] CONSUME
+use Block{wayfarer:shuttle}[facing=south] CONSUME
+settled854 gate=11 slide=0 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 golden_apple ready=true hand=0 air stock=0
+OK rail presentation golden_apple
+use Block{wayfarer:serving_counter}[facing=south,lit=true] CONSUME
+OK collect golden_apple
+OK idle after golden_apple
+use Block{wayfarer:shuttle}[facing=south] CONSUME
+use Block{wayfarer:shuttle}[facing=south] CONSUME
+settled1019 gate=13 slide=0 halted=null job=BACK stove=0 air hopper=0 air payload=0 air plate=1 amethyst_block ready=true hand=0 air stock=0
+OK rail presentation amethyst_block
+use Block{wayfarer:serving_counter}[facing=south,lit=true] CONSUME
+OK collect amethyst_block
+OK idle after amethyst_block

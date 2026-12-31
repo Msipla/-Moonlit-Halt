@@ -1,0 +1,22 @@
+[fourth] 6e27c79f62da603b2a865431a6504a46ad439e46336a8bdd86934286f7df1ae0
+OK both packs loaded from on-disk language tables
+step 10 at 9
+OK powered ship reloaded, one signed journal in hand, pick parked
+step 30 at 67
+client reach 30 local 0 old 3
+OK returned book to its original key under power
+step 31 at 116
+OK held high, refill relit gauge, no repeat
+step 32 at 236
+client reach 32 local -1 old -1
+OK released switch without sending
+step 33 at 287
+client reach 33 local -1 old -1
+OK second deliberate rising edge called the journal
+step 20 at 336
+OK original journal sent once, gauge dark 345 / 352
+step 21 at 417
+client reach 21 local -1 old -1
+OK one original page at the player's hand
+step 22 at 470
+OK old pick, new signed journal and player together

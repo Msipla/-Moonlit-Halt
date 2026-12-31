@@ -1,0 +1,6 @@
+{
+  "parent": "wayfarer:block/signal_gauge",
+  "textures": {
+    "glass": "wayfarer:block/nook_amber"
+  }
+}

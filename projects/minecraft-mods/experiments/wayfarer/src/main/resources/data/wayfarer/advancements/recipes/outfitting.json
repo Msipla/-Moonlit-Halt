@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "parts": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": ["minecraft:copper_ingot", "wayfarer:helm", "wayfarer:motor"] }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "wayfarer:landing_sill",
+      "wayfarer:promenade_rail",
+      "wayfarer:recorder",
+      "wayfarer:solar",
+      "wayfarer:steam"
+    ]
+  }
+}

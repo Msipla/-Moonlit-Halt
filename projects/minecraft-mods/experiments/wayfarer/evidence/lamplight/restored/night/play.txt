@@ -1,0 +1,59 @@
+OK bare wall
+change 1920 0 -1 -1 -1 -1 -1 -1
+walk 112 111 (-19.5, 71.0, 7.200755092194576)
+walk 131 46 (-29.169615340990678, 71.0, 7.490236930696005)
+walk 146 18 (-29.47468666148784, 71.0, 11.114689143194607)
+RMB 191 -28, 71, 11 west held=0 air
+read SUCCESS
+RMB 329 -29, 71, 15 north held=1 lectern
+change 2307 1 -1 -1 -1 -1 -1 -1
+RMB 352 -30, 71, 15 north held=1 drop_table
+change 2330 1 -1 -1 -1 0 -1 -1
+RMB 375 -31, 71, 15 north held=1 reading_lamp
+change 2352 1 -1 -1 -1 0 2 -1
+RMB 398 -29, 72, 15 north held=3 valance
+change 2375 1 0 -1 -1 0 2 -1
+RMB 421 -30, 72, 15 north held=2 valance
+change 2398 1 0 0 -1 0 2 0
+change 2399 1 0 2 -1 1 2 0
+change 2412 1 0 0 -1 1 2 0
+RMB 444 -31, 72, 15 north held=1 valance
+change 2422 1 0 0 0 1 2 0
+change 2423 1 0 0 0 1 0 0
+RMB 492 -29, 71, 14 north held=1 written_book
+change 2468 2 1 0 0 1 0 0
+change 2469 2 1 2 0 0 0 0
+change 2482 2 1 1 0 0 0 0
+change 2483 2 1 1 1 0 2 0
+RMB 543 -29, 71, 14 north held=0 air
+change 2532 1 0 1 1 0 2 0
+change 2533 1 0 2 1 1 2 0
+change 2546 1 0 0 1 1 2 0
+change 2547 1 0 0 0 1 0 0
+walk 583 14 (-29.490762082174026, 71.0, 14.132527661062019)
+RMB 591 -29, 71, 14 up held=1 written_book
+change 2580 2 1 0 0 1 0 0
+change 2581 2 1 3 0 1 0 0
+change 2629 2 1 2 0 0 0 0
+walk 598 13 (-29.490762082174026, 71.0, 11.778334102374194)
+change 2642 2 1 1 0 0 0 0
+change 2643 2 1 1 1 0 2 0
+RMB 705 -29, 71, 14 north held=0 air
+change 2758 1 0 1 1 0 2 0
+change 2759 1 0 2 1 1 2 0
+change 2772 1 0 0 1 1 2 0
+change 2773 1 0 0 0 1 0 0
+walk 797 0 (-29.490762082174026, 71.0, 11.522586058139321)
+change 2868 0 0 0 0 1 0 0
+RMB 866 -29, 71, 15 north held=1 tide_clock
+change 2914 3 1 0 0 1 0 0
+change 2915 3 1 2 0 0 0 0
+change 2928 3 1 1 0 0 0 0
+change 2929 3 1 1 1 0 2 0
+RMB 936 -30, 72, 14 north held=0 air
+change 2984 3 1 2 1 1 2 1
+change 2997 3 1 1 1 1 2 1
+walk 1018 14 (-28.582993984403622, 71.0, 14.13157003228541)
+walk 1028 13 (-28.50066538639593, 71.0, 11.77833514325295)
+walk 1042 5 (-29.330974176412305, 71.0, 11.465180617482472)
+OK night watch

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "parts": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": ["minecraft:copper_ingot", "minecraft:barrel", "wayfarer:shuttle"] }
+        ]
+      }
+    }
+  },
+  "rewards": { "recipes": ["wayfarer:carousel"] }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "wayfarer:block/shuttle",
+      "x": 0,
+      "y": 0
+    },
+    "facing=east": {
+      "model": "wayfarer:block/shuttle",
+      "x": 0,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "wayfarer:block/shuttle",
+      "x": 0,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "wayfarer:block/shuttle",
+      "x": 0,
+      "y": 270
+    },
+    "facing=up": {
+      "model": "wayfarer:block/shuttle",
+      "x": 270,
+      "y": 0
+    },
+    "facing=down": {
+      "model": "wayfarer:block/shuttle",
+      "x": 90,
+      "y": 0
+    }
+  }
+}

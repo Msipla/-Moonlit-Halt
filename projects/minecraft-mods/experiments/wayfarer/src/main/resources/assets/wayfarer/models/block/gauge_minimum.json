@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "brass": "wayfarer:block/nook_brass",
+    "ocean": "wayfarer:block/nook_ocean",
+    "particle": "wayfarer:block/nook_teak"
+  },
+  "elements": [
+    {"from":[12.85,14.12,6.8],"to":[15.24,14.6,9.2],"faces":{"north":{"texture":"#brass"},"south":{"texture":"#brass"},"east":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"from":[13.11,14.6,7.02],"to":[14.97,15.75,8.98],"faces":{"north":{"texture":"#ocean"},"south":{"texture":"#ocean"},"east":{"texture":"#ocean"},"west":{"texture":"#ocean"},"up":{"texture":"#ocean"},"down":{"texture":"#ocean"}}}
+  ]
+}

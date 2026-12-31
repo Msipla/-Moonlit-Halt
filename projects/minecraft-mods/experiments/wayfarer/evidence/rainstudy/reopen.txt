@@ -1,0 +1,3 @@
+post-save -4 68 6 wayfarer:parlor Items= []
+container keys ['keepPacked', 'x', 'y', 'Items', 'z', 'id']
+selected 2 inventory [(0, 'minecraft:written_book', 1), (2, 'minecraft:paper', 1)]

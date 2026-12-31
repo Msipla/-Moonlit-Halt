@@ -1,0 +1,157 @@
+package dev.mispla.wayfarer;
+
+import java.lang.ref.WeakReference;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.core.Direction;
+import net.minecraft.world.Container;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+
+import static dev.mispla.wayfarer.Instruments.*;
+
+/** Match the spoon under the crosshair to its key, even after the table turns. */
+final class PocketHint {
+    // One local guide, keyed by pocket rather than compass direction. It cannot
+    // keep a departed world alive or reappear on a replacement block.
+    private static WeakReference<OrderPanel.Face> sign=new WeakReference<>(null);
+    private static WeakReference<Carousel.Wheel> marked=new WeakReference<>(null);
+    private static int key, seen, previous;
+
+    private static void trace(OrderPanel.Face panel,Carousel.Wheel wheel,int slot,int tick){
+        if(!sign.refersTo(panel))sign=new WeakReference<>(panel);
+        if(!marked.refersTo(wheel))marked=new WeakReference<>(wheel);
+        key=slot;
+        previous=wheel.getItem(slot).getCount();
+        seen=tick;
+    }
+
+    static int markedSlot(Carousel.Wheel wheel,int tick){
+        if(!marked.refersTo(wheel))return -1;
+        var panel=sign.get();
+        int count=wheel.getItem(key).getCount();
+        if(tick<seen||tick-seen>=300||count>previous||panel==null||panel.isRemoved()||panel.source()!=wheel){
+            marked.clear();
+            return -1;
+        }
+        previous=count;
+        return key;
+    }
+
+    private static String text(String key,Object... args){
+        return I18n.get("hint.wayfarer.pocket."+key,args);
+    }
+    private static String direction(String a,String b,int distance){
+        return distance==0?"":"  "+text(distance>0?a:b,Math.abs(distance));
+    }
+
+    // Diagnose what is visible at the port. A remote chest's contents are not
+    // synced to this client. Never probe or simulate an insertion while drawing.
+    static String outletHint(Direction face,BlockEntity receiver){
+        if(receiver instanceof Shuttle.Unit tray){
+            if(tray.gate())return "no_bin";
+            return trayHint(face,tray.face(),tray.parked,tray.empty()&&tray.stowed());
+        }else if(receiver instanceof PatternPress.Bed bed){
+            if(bed.paused())return "resume_press";
+            if(!bed.taught())return "teach";
+            if(bed.output()>=0)return "take";
+        }else if(!(receiver instanceof Container))return "no_bin";
+        return "check_bin";
+    }
+    static String trayHint(Direction outlet,Direction tray,boolean parked,boolean clear){
+        if(tray!=outlet)return "reverse";
+        if(parked)return "resume_tray";
+        return clear?"check_bin":"previous";
+    }
+    private static void blocked(GuiGraphics g,Minecraft mc,Carousel.Wheel wheel,boolean panel){
+        var dest=wheel.blockedAt();
+        String cause=dest!=null&&ShuttleSpace.local(mc.level,wheel.getBlockPos(),dest)
+                ?outletHint(wheel.outlet(),mc.level.getBlockEntity(dest)):"blocked";
+        label(g,mc,wheel.target(),ALERT,text(panel?"cancel_key":"cancel_wheel",text(cause)));
+    }
+
+    static void draw(GuiGraphics g,Minecraft mc){
+        if(mc.player==null||mc.level==null||mc.player.isSpectator()||!mc.player.mayBuild()
+                ||!(mc.hitResult instanceof BlockHitResult hit)||hit.getType()!=HitResult.Type.BLOCK)return;
+        hit=localHit(mc,hit);
+        var pos=hit.getBlockPos();
+        var state=mc.level.getBlockState(pos);
+        if(!state.is(Carousel.BLOCK)&&!state.is(OrderPanel.BLOCK)){
+            WorkshopHint.draw(g,mc,hit,state);
+            return;
+        }
+        var at=mc.level.getBlockEntity(pos);
+        var held=mc.player.getMainHandItem();
+        boolean ruler=held.is(Shuttle.RULE);
+        if(at instanceof OrderPanel.Face panel){
+            int slot=panel.key(hit);
+            boolean dust=held.is(net.minecraft.world.item.Items.REDSTONE);
+            if(!held.isEmpty()&&!ruler&&!dust)return;
+            var stock=panel.source();
+            if(held.isEmpty()&&mc.player.isShiftKeyDown()&&hit.getDirection()==panel.facing()
+                    &&stock!=null&&stock.recallKey()>=0){
+                int target=stock.recallKey();
+                String name=fit(mc.font,stock.getItem(target).getHoverName().getString(),82);
+                label(g,mc,target,slot==target?FOAM:GOLD,text(slot==target?"recall":"aim_recall",name));
+                return;
+            }
+            if(slot<0)return;
+            if(dust&&panel.bellKey()==slot){
+                label(g,mc,slot,ALERT,text("forget"));
+            }else if(stock==null){
+                label(g,mc,-1,ALERT,text(panel.readyForAssembly()?"pair":"lost"));
+            }else if(dust){
+                label(g,mc,slot,GOLD,text("bell"));
+            }else if(ruler){
+                trace(panel,stock,slot,mc.player.tickCount);
+                var d=panel.bearing();
+                label(g,mc,slot,GOLD,text("source")+direction("right","left",d.getX())+
+                        direction("in","out",d.getZ())+direction("up","down",d.getY())+"  ·  "+text("rim"));
+            }else if(stock.waiting()){
+                blocked(g,mc,stock,true);
+            }else if(stock.clipped(slot)&&stock.available(slot)==0){
+                label(g,mc,slot,GOLD,text("reserve"));
+            }
+            return;
+        }
+        if(!(at instanceof Carousel.Wheel wheel))return;
+        if(wheel.waiting()){
+            blocked(g,mc,wheel,false);
+            return;
+        }
+        if(!wheel.stowed())return;
+        int slot=wheel.at(hit.getLocation());
+        if(slot<0){
+            if(held.isEmpty()&&!mc.player.isShiftKeyDown()&&wheel.next()>=0)
+                label(g,mc,wheel.next(),FOAM,text("next"));
+            return;
+        }
+        var item=wheel.getItem(slot);
+        if(item.isEmpty()){
+            label(g,mc,slot,GOLD,text("empty"));
+            return;
+        }
+        int n=wheel.available(slot);
+        String name=fit(mc.font,item.getHoverName().getString(),82);
+        label(g,mc,slot,n>0?FOAM:GOLD,text(wheel.clipped(slot)?"pinned":"stock",name,n));
+    }
+
+    static int card(GuiGraphics g,Minecraft mc,int tint,String title){
+        String line=fit(mc.font,title,g.guiWidth()-48);
+        int width=mc.font.width(line)+27, x=(g.guiWidth()-width)/2, y=g.guiHeight()/2+18;
+        g.fill(x,y,x+width,y+17,0xe10c1b1f);
+        g.fill(x,y,x+1,y+17,tint);
+        g.drawString(mc.font,line,x+19,y+4,IVORY,false);
+        return x+5;
+    }
+
+    private static void label(GuiGraphics g,Minecraft mc,int key,int tint,String title){
+        int x=card(g,mc,tint,title),y=g.guiHeight()/2+18;
+        for(int i=0;i<4;i++){
+            int u=x+(i%2)*5,v=y+4+(i/2)*5;
+            g.fill(u,v,u+4,v+4,i==key?tint:EDGE);
+        }
+    }
+}
