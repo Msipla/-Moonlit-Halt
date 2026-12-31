@@ -1,4 +1,4 @@
-"""Summarize a straight run without merging movements in the same world tick."""
+"""Summarize a voyage without merging movements in the same world tick."""
 import csv
 import gzip
 import math
@@ -66,7 +66,26 @@ def report(folder):
                 for a,b in zip(seq,seq[1:])), "incomplete " + field)
     require(all(float(r["health"]) == 20 and r["same"] == "true" for r in ticks), "rider lost")
     require(all(r["owner"] == r["dinner"] == "true" and r["bread"] == "1" for r in q), "cargo")
-    require(float(q[-1]["travel"])>10 and q[-1]["moving"]=="false"
+    route = (folder/"route.txt").read_text().splitlines()
+    reverse = folder.name == "rejoin"
+    if reverse:
+        cold = [line.split(",") for line in route if line.startswith("cold,")]
+        require(len(cold) >= 80 and all(int(b[1]) == int(a[1])+1 for a,b in zip(cold,cold[1:])),
+                "incomplete restart")
+        require(all(r[5] == r[6] == r[8] == "true" for r in cold), "unexpected resumption or cargo change")
+        require(all(r[7] == r[9] == "true" for r in cold[-80:]), "did not recover deck contact")
+        saved = [r for r in rows(folder.parent/"walkfix", "server") if r["event"]=="server_end"][-1]
+        start = tuple(float(saved[key]) for key in ("x","y","z"))
+        require(all(math.dist(start, tuple(map(float, r[2:5]))) < .01 for r in cold), "moved on restart")
+        require(any(r.startswith("click ") and r.endswith(" 倒车") for r in route) and
+                float(ticks[-1]["keel_z"])-float(ticks[0]["keel_z"]) > 9, "did not reverse")
+        print("  restart",len(cold),"ticks, not aboard",sum(r[7]=="false" for r in cold),
+              "not grounded",sum(r[9]=="false" for r in cold))
+    if folder.name == "walkturn":
+        yaw = [line.split(",") for line in route if line.startswith("heading,")]
+        require([y[1] for y in yaw]==[t["world"] for t in ticks], "heading coverage")
+        require(-16 < float(yaw[-1][2])-float(yaw[0][2]) < -14, "no right turn")
+    require(float(q[-1]["travel"]) > (9 if reverse else 10) and q[-1]["moving"]=="false"
             and float(q[-1]["speed"])==0, "did not travel and stop")
     require(all(r["first_person"] == "true" for r in frames), "camera")
     # A walk_out follows the ship-local packet, including during deliberate movement.
@@ -93,7 +112,7 @@ def report(folder):
         low, peak, land = bounds(seq,key+"y")
         print(f"  {name} Z [{lo:.8f},{hi:.8f}] end {end:.8f} Y [{low:.6f},{peak:.6f}]")
     if folder.name.startswith("walk"):
-        actions = [line.split(",") for line in (folder/"route.txt").read_text().splitlines() if line.startswith("input,")]
+        actions = [line.split(",") for line in route if line.startswith("input,")]
         require([int(a[2]) for a in actions]==list(range(1,55)) and
                 [[int(a[2]) for a in actions if a[i]=="true"] for i in (3,4,5)]==
                 [list(range(9,14)),list(range(25,30)),[39]], "input sequence")
@@ -110,7 +129,7 @@ def report(folder):
     if (folder/"frames.csv.gz").exists():
         print("  capture",gaps(rows(folder,"frames"),"ns"))
     worst = max(errors + at_end)
-    if folder.name.startswith("stand"):
+    if folder.name.startswith("stand") or reverse:
         worst = max(worst, *(abs(v) for v in bounds(ticks, "local_z")))
     return worst
 
@@ -122,6 +141,6 @@ if __name__ == "__main__":
     cli.add_argument("runs", nargs="*")
     opts = cli.parse_args()
     worst = max(report(ROOT / label) for label in
-                (opts.runs or ["stand","standpair","walk","walkpair","walkpairair","standfix","walkfix"]))
+                (opts.runs or ["stand","standpair","walk","walkpair","walkpairair","standfix","walkfix","walkfixsilent","walkturn","rejoin"]))
     if opts.strict and worst > .1:
         sys.exit("Z residual exceeds 0.1 blocks")

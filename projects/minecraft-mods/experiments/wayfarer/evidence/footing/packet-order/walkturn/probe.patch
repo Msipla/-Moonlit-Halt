@@ -1,0 +1,8 @@
+--- a/Probe.java
++++ b/Probe.java
+@@ -251,0 +252 @@
++        if(now==49)choose(c,"右转","右转");
+--- a/ContactTrace.java
++++ b/ContactTrace.java
+@@ -55,0 +56 @@
++        if(event.equals("server_end"))Probe.log("heading,"+p.serverLevel().getGameTime()+","+Math.toDegrees(Math.atan2(ship.getShipToWorld().m20(),ship.getShipToWorld().m22())));

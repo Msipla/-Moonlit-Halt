@@ -1,0 +1,5 @@
+--- a/Probe.java
++++ b/Probe.java
+@@ -169 +169 @@
+-      live=record=true;pov(c,false);log("READY "+c.player.position());
++      live=true;record=false;pov(c,false);log("READY "+c.player.position());
