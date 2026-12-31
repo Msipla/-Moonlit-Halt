@@ -1,0 +1,452 @@
+16:41:21 Server blueprint 19 × 63 × 19 blocks=4757
+16:41:21 Server room 滑舱 null null weight=112
+16:41:21 Server room 开顶升舱 null null weight=136
+16:41:21 Server rig 22
+16:41:21 Server shore true 2081 / 2081
+16:41:22 Render notice 50 白桅号 · 方案已装入展开器
+16:41:23 Server choice 29
+16:41:24 Server launch null ms=792
+16:41:27 Server on deck (0.5, 72.0, -16.5) dev.mispla.wayfarer.Drive@1698ca6f
+16:41:27 Server core class_2338{x=-28669952, y=119, z=12290048} sealed=true null
+16:41:27 Server paired=true key=0
+16:41:27 Server state true true true [SlidePlan[low=class_2338{x=-3, y=6, z=3}, high=class_2338{x=3, y=10, z=9}, face=up, travel=3, split=true], SlidePlan[low=class_2338{x=5, y=1, z=-7}, high=class_2338{x=9, y=5, z=-2}, face=east, travel=4, split=false]]
+16:41:27 Server survey size 4757
+16:41:27 Server actual 开顶升舱 null null
+16:41:27 Server actual 滑舱 null null
+16:41:27 Server precheck null null
+16:41:27 Server slide false
+16:41:30 Server watch 200 LAND keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000015795230865, 69.93261158682196, -16.50182351656258) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=1] table=Block{wayfarer:drop_table}[facing=south,folded=true] end=Block{wayfarer:reading_lamp}[light=0] aboard=true static=true
+16:41:32 Server watch 240 LAND keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000015795230865, 69.93261158682196, -16.50182351656258) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=1] table=Block{wayfarer:drop_table}[facing=south,folded=true] end=Block{wayfarer:reading_lamp}[light=0] aboard=true static=true
+16:41:34 Server watch 280 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000015795230865, 69.93261158682196, -16.50182351656258) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=0] aboard=true static=true
+16:41:36 Server watch 320 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000015795230865, 69.93261158682196, -16.50182351656258) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:41:38 Server watch 360 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000015795230865, 69.93261158682196, -16.50182351656258) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:41:40 Server watch 400 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000015795230865, 69.93261158682196, -16.50182351656258) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:41:40 Server watch 408 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000015795230865, 69.93261158682196, -16.50182351656258) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:41:40 Render notice 408 已记住 · 从上方或侧面补料即可复做
+16:41:42 Server watch 440 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(16.49999998137355, 70.0, -13.649999612942338) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:41:44 Server watch 480 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(16.49999998137355, 70.0, -13.649999612942338) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:41:44 Server freight 482 2284 1 0 4 0 0 空气 0 0
+16:41:44 Server freight 484 2286 1 0 4 0 0 空气 0 0
+16:41:44 Server freight 486 2288 1 0 4 0 0 空气 0 0
+16:41:44 Server freight 488 2290 1 0 4 0 0 空气 0 0
+16:41:44 Server freight 490 2291 1 0 4 0 0 空气 0 0
+16:41:45 Server freight 492 2294 1 0 4 0 0 空气 0 0
+16:41:45 Server freight 494 2295 1 0 4 0 0 空气 0 0
+16:41:45 Render foot 494 0 (16.49999998137355, 70.0, -14.276905999190802) true
+16:41:45 Server freight 496 2297 1 0 4 0 0 空气 0 0
+16:41:45 Server freight 498 2299 1 0 4 0 0 空气 0 0
+16:41:45 Render foot 499 0 (16.49999998137355, 70.0, -15.334249272203545) true
+16:41:45 Server freight 500 2302 1 0 4 0 0 空气 0 0
+16:41:45 Server freight 502 2304 1 0 4 0 0 空气 0 0
+16:41:45 Render foot 504 0 (16.49999998137355, 70.0, -16.412479395192353) true
+16:41:45 Render arrive lane (16.49999998137355, 70.0, -16.412479395192353)
+16:41:45 Server freight 504 2306 1 0 4 0 0 空气 0 0
+16:41:45 Server freight 506 2308 1 0 4 0 0 空气 0 0
+16:41:45 Server freight 508 2310 1 0 4 0 0 空气 0 0
+16:41:45 Render foot 509 0 (16.49999998137355, 70.0, -16.659432104238032) true
+16:41:45 Server freight 510 2311 1 0 4 0 0 空气 0 0
+16:41:46 Server freight 512 2314 1 0 4 0 0 空气 0 0
+16:41:46 Render foot 514 0 (16.49999998137355, 70.0, -16.66827195783349) true
+16:41:46 Server freight 514 2316 1 0 4 0 0 空气 0 0
+16:41:46 Server freight 516 2318 1 0 4 0 0 空气 0 0
+16:41:46 Server freight 518 2320 1 0 4 0 0 空气 0 0
+16:41:46 Server watch 520 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(16.070550638032245, 70.0, -16.64234273974263) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:41:46 Server freight 520 2322 1 0 4 0 0 空气 0 0
+16:41:46 Render foot 521 1 (15.874233162265512, 70.0, -16.630489517184184) true
+16:41:46 Server freight 522 2324 1 0 4 0 0 空气 0 0
+16:41:46 Server freight 524 2326 1 0 4 0 0 空气 0 0
+16:41:46 Render foot 526 1 (14.818811888575963, 70.0, -16.566765474273065) true
+16:41:46 Server freight 526 2327 1 0 4 0 0 空气 0 0
+16:41:46 Server freight 528 2330 1 0 4 0 0 空气 0 0
+16:41:47 Server freight 530 2332 1 0 4 0 0 空气 0 0
+16:41:47 Render foot 531 1 (13.742536920234942, 70.0, -16.50186227053266) true
+16:41:47 Server freight 532 2333 1 0 4 0 0 空气 0 0
+16:41:47 Server freight 534 2336 1 0 4 0 0 空气 0 0
+16:41:47 Render foot 536 1 (12.665248905910213, 70.0, -16.436920474356135) true
+16:41:47 Server freight 536 2337 1 0 4 0 0 空气 0 0
+16:41:47 Render arrive pier (12.665248905910213, 70.0, -16.436920474356135)
+16:41:47 Server freight 538 2340 1 0 4 0 0 空气 0 0
+16:41:47 Server freight 540 2341 1 0 4 0 0 空气 0 0
+16:41:47 Render foot 541 1 (12.418694581708827, 70.0, -16.425956528964583) true
+16:41:47 Server freight 542 2344 1 0 4 0 0 空气 0 0
+16:41:47 Server freight 544 2346 1 0 4 0 0 空气 0 0
+16:41:47 Render foot 546 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:47 Server freight 546 2348 1 0 4 0 0 空气 0 0
+16:41:47 Server freight 548 2350 1 0 4 0 0 空气 0 0
+16:41:47 Render RMB 549 12, 70, -18 south held=1 link_rule
+16:41:48 Server freight 550 2352 1 0 4 0 0 空气 0 0
+16:41:48 Render notice 550 潜行用尺点同侧六格内的同向木桶。桶口朝向对岸。
+16:41:48 Render foot 551 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:48 Server freight 552 2354 1 0 4 0 0 空气 0 0
+16:41:48 Server freight 554 2355 1 0 4 0 0 空气 0 0
+16:41:48 Render foot 556 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:48 Server freight 556 2357 1 0 4 0 0 空气 0 0
+16:41:48 Server freight 558 2359 1 0 4 0 0 空气 0 0
+16:41:48 Server watch 560 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(12.409868988591468, 70.0, -16.425956528964583) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:41:48 Server freight 560 2362 1 0 4 0 0 空气 0 0
+16:41:48 Render foot 561 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:48 Server freight 562 2364 1 0 4 0 0 空气 0 0
+16:41:48 Server freight 564 2365 1 0 4 0 0 空气 0 0
+16:41:48 Render foot 566 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:48 Server freight 566 2368 1 0 4 0 0 空气 0 0
+16:41:48 Server freight 568 2369 1 0 4 0 0 空气 0 0
+16:41:49 Server freight 570 2372 1 0 4 0 0 空气 0 0
+16:41:49 Render foot 571 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:49 Server freight 572 2373 1 0 4 0 0 空气 0 0
+16:41:49 Server freight 574 2376 1 0 4 0 0 空气 0 0
+16:41:49 Render foot 576 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:49 Server freight 576 2378 1 0 4 0 0 空气 0 0
+16:41:49 Server freight 578 2379 1 0 4 0 0 空气 0 0
+16:41:49 Server freight 580 2382 1 0 4 0 0 空气 0 0
+16:41:49 Render foot 581 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:49 Server freight 582 2384 1 0 4 0 0 空气 0 0
+16:41:49 Server freight 584 2386 1 0 4 0 0 空气 0 0
+16:41:49 Render foot 586 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:49 Server freight 587 2388 1 0 4 0 0 空气 0 0
+16:41:49 Server freight 588 2389 1 0 4 0 0 空气 0 0
+16:41:50 Server freight 590 2393 1 0 4 0 0 空气 0 0
+16:41:50 Render foot 591 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:50 Render RMB 592 12, 70, -15 north held=1 link_rule
+16:41:50 Server freight 592 2394 1 0 4 0 0 空气 0 0
+16:41:50 Server freight 594 2395 1 0 4 0 0 空气 0 0
+16:41:50 Render notice 594 货桶已选。两边选好后，停稳用尺依次点船灯、岸灯。
+16:41:50 Render foot 596 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:50 Server freight 596 2398 1 0 4 0 0 空气 0 0
+16:41:50 Server freight 598 2400 1 0 4 0 0 空气 0 0
+16:41:50 Server watch 600 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(12.409868988591468, 70.0, -16.425956528964583) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:41:50 Server freight 600 2402 1 0 4 0 0 空气 0 0
+16:41:50 Render foot 601 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:50 Server freight 602 2404 1 0 4 0 0 空气 0 0
+16:41:50 Server freight 604 2405 1 0 4 0 0 空气 0 0
+16:41:50 Render foot 606 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:50 Server freight 606 2408 1 0 4 0 0 空气 0 0
+16:41:50 Server freight 608 2410 1 0 4 0 0 空气 0 0
+16:41:51 Render foot 611 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:51 Server freight 611 2412 1 0 4 0 0 空气 0 0
+16:41:51 Server freight 612 2413 1 0 4 0 0 空气 0 0
+16:41:51 Server freight 614 2416 1 0 4 0 0 空气 0 0
+16:41:51 Render foot 616 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:51 Server freight 616 2417 1 0 4 0 0 空气 0 0
+16:41:51 Server freight 618 2420 1 0 4 0 0 空气 0 0
+16:41:51 Server freight 620 2422 1 0 4 0 0 空气 0 0
+16:41:51 Render foot 621 1 (12.409868988591468, 70.0, -16.425956528964583) true
+16:41:51 Server freight 623 2424 1 0 4 0 0 空气 0 0
+16:41:51 Server freight 624 2425 1 0 4 0 0 空气 0 0
+16:41:51 Server freight 626 2428 1 0 4 0 0 空气 0 0
+16:41:51 Render foot 627 2 (13.036774952125564, 70.0, -16.426416914866653) true
+16:41:51 Server freight 628 2429 1 0 4 0 0 空气 0 0
+16:41:52 Server freight 630 2432 1 0 4 0 0 空气 0 0
+16:41:52 Render foot 632 2 (14.09411723698643, 70.0, -16.427121587066093) true
+16:41:52 Server freight 632 2434 1 0 4 0 0 空气 0 0
+16:41:52 Server freight 634 2436 1 0 4 0 0 空气 0 0
+16:41:52 Server freight 636 2438 1 0 4 0 0 空气 0 0
+16:41:52 Render foot 637 2 (15.172345325859398, 70.0, -16.428155105823425) true
+16:41:52 Server freight 638 2440 1 0 4 0 0 空气 0 0
+16:41:52 Render arrive bypass (15.604023154641984, 70.0, -16.428887963346483)
+16:41:52 Server watch 640 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(15.721874125240765, 70.0, -16.428887963346483) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:41:52 Server freight 640 2442 1 0 4 0 0 空气 0 0
+16:41:52 Render foot 642 2 (15.8213540307744, 70.0, -16.428887963346483) true
+16:41:52 Server freight 642 2444 1 0 4 0 0 空气 0 0
+16:41:52 Server freight 644 2446 1 0 4 0 0 空气 0 0
+16:41:52 Server freight 646 2448 1 0 4 0 0 空气 0 0
+16:41:52 Render foot 647 2 (15.859851685801864, 70.0, -16.428887963346483) true
+16:41:52 Server freight 648 2450 1 0 4 0 0 空气 0 0
+16:41:52 Server freight 650 2451 1 0 4 0 0 空气 0 0
+16:41:53 Server freight 652 2454 1 0 4 0 0 空气 0 0
+16:41:53 Server freight 654 2456 1 0 4 0 0 空气 0 0
+16:41:53 Render foot 656 3 (15.843263959637206, 70.0, -15.8025375175428) true
+16:41:53 Server freight 656 2458 1 0 4 0 0 空气 0 0
+16:41:53 Server freight 658 2460 1 0 4 0 0 空气 0 0
+16:41:53 Server freight 660 2462 1 0 4 0 0 空气 0 0
+16:41:53 Render foot 661 3 (15.817907373009911, 70.0, -14.746478259470154) true
+16:41:53 Server freight 662 2463 1 0 4 0 0 空气 0 0
+16:41:53 Server freight 664 2466 1 0 4 0 0 空气 0 0
+16:41:53 Render foot 666 3 (15.751337573297018, 70.0, -13.670795095262461) true
+16:41:53 Server freight 666 2467 1 0 4 0 0 空气 0 0
+16:41:53 Render arrive dock (15.751337573297018, 70.0, -13.670795095262461)
+16:41:53 Server freight 668 2470 1 0 4 0 0 空气 0 0
+16:41:54 Server freight 670 2472 1 0 4 0 0 空气 0 0
+16:41:54 Render foot 671 3 (15.737632442984161, 70.0, -13.424573419946663) true
+16:41:54 Server freight 672 2474 1 0 4 0 0 空气 0 0
+16:41:54 Server freight 674 2475 1 0 4 0 0 空气 0 0
+16:41:54 Render foot 676 3 (15.737632442984161, 70.0, -13.415759734240476) true
+16:41:54 Server freight 676 2478 1 0 4 0 0 空气 0 0
+16:41:54 Server freight 678 2479 1 0 4 0 0 空气 0 0
+16:41:54 Server watch 680 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(15.737632442984161, 70.0, -13.415759734240476) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=false static=true
+16:41:54 Server freight 680 2481 1 0 4 0 0 空气 0 0
+16:41:54 Server freight 682 2484 1 0 4 0 0 空气 0 0
+16:41:54 Render foot 683 4 (15.110834345285005, 70.0, -13.423059718670768) true
+16:41:54 Server freight 684 2485 1 0 4 0 0 空气 0 0
+16:41:54 Server freight 686 2488 1 0 4 0 0 空气 0 0
+16:41:54 Render foot 688 4 (14.053692917168775, 70.0, -13.432792952509237) true
+16:41:54 Server freight 688 2490 1 0 4 0 0 空气 0 0
+16:41:55 Server freight 690 2492 1 0 4 0 0 空气 0 0
+16:41:55 Server freight 692 2494 1 0 4 0 0 空气 0 0
+16:41:55 Render foot 693 4 (12.975712520839537, 70.0, -13.443597051467991) true
+16:41:55 Server freight 694 2495 1 0 4 0 0 空气 0 0
+16:41:55 Server freight 696 2497 1 0 4 0 0 空气 0 0
+16:41:55 Render foot 698 4 (11.896790056963352, 70.0, -13.455922814249115) true
+16:41:55 Server freight 698 2500 1 0 4 0 0 空气 0 0
+16:41:55 Server freight 700 2502 1 0 4 0 0 空气 0 0
+16:41:55 Server freight 702 2503 1 0 4 0 0 空气 0 0
+16:41:55 Render foot 703 4 (10.817943903528183, 70.0, -13.470587184958294) true
+16:41:55 Server freight 704 2505 1 0 4 0 0 空气 0 0
+16:41:55 Server freight 706 2508 1 0 4 0 0 空气 0 0
+16:41:55 Render foot 708 4 (9.739373885513364, 70.0, -13.489617824523092) true
+16:41:55 Server freight 708 2509 1 0 4 0 0 空气 0 0
+16:41:55 Server freight 710 2511 1 0 4 0 0 空气 0 0
+16:41:56 Server freight 712 2513 1 0 4 0 0 空气 0 0
+16:41:56 Render foot 713 4 (8.661975470426647, 69.93261247500799, -13.530875070157224) true
+16:41:56 Render arrive ship (8.661975470426647, 69.93261247500799, -13.530875070157224)
+16:41:56 Server freight 714 2515 1 0 4 0 0 空气 0 0
+16:41:56 Server freight 716 2518 1 0 4 0 0 空气 0 0
+16:41:56 Render foot 718 4 (8.415696291086501, 69.93261247185757, -13.543105764314532) true
+16:41:56 Server freight 718 2519 1 0 4 0 0 空气 0 0
+16:41:56 Server watch 720 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.406880497932434, 69.93261247186442, -13.543105747550726) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:41:56 Server freight 720 2521 1 0 4 0 0 空气 0 0
+16:41:56 Server freight 722 2523 1 0 4 0 0 空气 0 0
+16:41:56 Render foot 723 4 (8.406880464404821, 69.93261247186473, -13.543105732649565) true
+16:41:56 Server freight 724 2526 1 0 4 0 0 空气 0 0
+16:41:56 Server freight 726 2528 1 0 4 0 0 空气 0 0
+16:41:56 Server freight 728 2530 1 0 4 0 0 空气 0 0
+16:41:57 Render foot 730 5 (8.420491863884164, 69.93261230054122, -14.169638107323095) true
+16:41:57 Server freight 730 2532 1 0 4 0 0 空气 0 0
+16:41:57 Server freight 732 2533 1 0 4 0 0 空气 0 0
+16:41:57 Server freight 734 2536 1 0 4 0 0 空气 0 0
+16:41:57 Render foot 735 5 (8.441606413909707, 69.93261201165738, -15.22609690824178) true
+16:41:57 Server freight 736 2537 1 0 4 0 0 空气 0 0
+16:41:57 Server freight 738 2539 1 0 4 0 0 空气 0 0
+16:41:57 Render arrive deck (8.478408803624982, 69.93261177628814, -16.08679444373146)
+16:41:57 Render foot 740 5 (8.486316243241248, 69.93261174416277, -16.204262049841788) true
+16:41:57 Server freight 740 2542 1 0 4 0 0 空气 0 0
+16:41:57 Server freight 742 2544 1 0 4 0 0 空气 0 0
+16:41:57 Server freight 744 2545 1 0 4 0 0 空气 0 0
+16:41:57 Render foot 745 5 (8.490633632987738, 69.93261170740593, -16.33867850081474) true
+16:41:57 Server freight 746 2547 1 0 4 0 0 空气 0 0
+16:41:57 Server freight 748 2550 1 0 4 0 0 空气 0 0
+16:41:57 Render foot 750 5 (8.49063353985548, 69.93261170655526, -16.341790720820427) true
+16:41:57 Server freight 750 2551 1 0 4 0 0 空气 0 0
+16:41:58 Render RMB 752 -28669943, 121, 12290061 south held=1 link_rule
+16:41:58 Server freight 752 2554 1 0 4 0 0 空气 0 0
+16:41:58 Render notice 753 潜行用尺点同侧六格内的同向木桶。桶口朝向对岸。
+16:41:58 Server freight 754 2556 1 0 4 0 0 空气 0 0
+16:41:58 Render foot 755 5 (8.490633446723223, 69.93261170655569, -16.34179069288075) true
+16:41:58 Server freight 756 2557 1 0 4 0 0 空气 0 0
+16:41:58 Server freight 758 2559 1 0 4 0 0 空气 0 0
+16:41:58 Render foot 760 5 (8.490633353590965, 69.93261170655609, -16.341790664941072) true
+16:41:58 Server watch 760 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.490633465349674, 69.93261170655555, -16.341790709644556) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:41:58 Server freight 760 2561 1 0 4 0 0 空气 0 0
+16:41:58 Server freight 762 2563 1 0 4 0 0 空气 0 0
+16:41:58 Server freight 764 2566 1 0 4 0 0 空气 0 0
+16:41:58 Render foot 765 5 (8.490633260458708, 69.93261170655649, -16.341790637001395) true
+16:41:58 Server freight 766 2568 1 0 4 0 0 空气 0 0
+16:41:58 Server freight 768 2570 1 0 4 0 0 空气 0 0
+16:41:59 Server freight 770 2572 1 0 4 0 0 空气 0 0
+16:41:59 Render foot 770 5 (8.49063316732645, 69.93261170655681, -16.341790609061718) true
+16:41:59 Server freight 772 2574 1 0 4 0 0 空气 0 0
+16:41:59 Server freight 774 2576 1 0 4 0 0 空气 0 0
+16:41:59 Render foot 775 5 (8.490633074194193, 69.93261170655717, -16.34179058112204) true
+16:41:59 Server freight 776 2578 1 0 4 0 0 空气 0 0
+16:41:59 Server freight 778 2580 1 0 4 0 0 空气 0 0
+16:41:59 Render foot 780 5 (8.490632981061935, 69.9326117065575, -16.341790553182364) true
+16:41:59 Server freight 780 2581 1 0 4 0 0 空气 0 0
+16:41:59 Server freight 782 2583 1 0 4 0 0 空气 0 0
+16:41:59 Server freight 784 2585 1 0 4 0 0 空气 0 0
+16:41:59 Render foot 785 5 (8.490632887929678, 69.93261170655785, -16.341790525242686) true
+16:41:59 Server freight 786 2587 1 0 4 0 0 空气 0 0
+16:41:59 Server freight 788 2589 1 0 4 0 0 空气 0 0
+16:41:59 Render foot 790 5 (8.49063279479742, 69.93261170655818, -16.34179049730301) true
+16:41:59 Server freight 790 2591 1 0 4 0 0 空气 0 0
+16:42:00 Server freight 792 2594 1 0 4 0 0 空气 0 0
+16:42:00 Server freight 794 2596 1 0 4 0 0 空气 0 0
+16:42:00 Render foot 795 5 (8.490632701665163, 69.93261170655852, -16.341790469363332) true
+16:42:00 Render RMB 795 -28669943, 121, 12290064 north held=1 link_rule
+16:42:00 Server freight 796 2598 1 0 4 0 0 空气 0 0
+16:42:00 Render notice 797 货桶已选。两边选好后，停稳用尺依次点船灯、岸灯。
+16:42:00 Server freight 798 2600 1 0 4 0 0 空气 0 0
+16:42:00 Render foot 800 5 (8.490632608532906, 69.93261170655886, -16.341790441423655) true
+16:42:00 Server watch 800 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.490632619708776, 69.93261170655865, -16.34179044701159) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:42:00 Server freight 800 2601 1 0 4 0 0 空气 0 0
+16:42:00 Server freight 802 2604 1 0 4 0 0 空气 0 0
+16:42:00 Server freight 804 2606 1 0 4 0 0 空气 0 0
+16:42:00 Render foot 805 5 (8.490632515400648, 69.93261170655919, -16.341790413483977) true
+16:42:00 Server freight 806 2607 1 0 4 0 0 空气 0 0
+16:42:00 Server freight 808 2610 1 0 4 0 0 空气 0 0
+16:42:01 Render foot 810 5 (8.49063242226839, 69.93261170655954, -16.3417903855443) true
+16:42:01 Server freight 810 2612 1 0 4 0 0 空气 0 0
+16:42:01 Server freight 812 2613 1 0 4 0 0 空气 0 0
+16:42:01 Server freight 814 2615 1 0 4 0 0 空气 0 0
+16:42:01 Render foot 815 5 (8.490632329136133, 69.93261170655987, -16.341790357604623) true
+16:42:01 Server freight 816 2618 1 0 4 0 0 空气 0 0
+16:42:01 Server freight 818 2619 1 0 4 0 0 空气 0 0
+16:42:01 Render foot 820 5 (8.490632236003876, 69.93261170656022, -16.341790329664946) true
+16:42:01 Server freight 820 2621 1 0 4 0 0 空气 0 0
+16:42:01 Server freight 822 2624 1 0 4 0 0 空气 0 0
+16:42:01 Server freight 824 2626 1 0 4 0 0 空气 0 0
+16:42:01 Render foot 825 5 (8.490632142871618, 69.93261170656055, -16.34179030172527) true
+16:42:01 Server freight 826 2628 1 0 4 0 0 空气 0 0
+16:42:01 Server freight 828 2630 1 0 4 0 0 空气 0 0
+16:42:02 Render foot 830 6 (9.116340165438947, 69.93261171663951, -16.3031079505294) true
+16:42:02 Render arrive pair (9.321332132190639, 69.93261171994335, -16.29043499705198)
+16:42:02 Server freight 831 2633 1 0 4 0 0 空气 0 0
+16:42:02 Server freight 832 2634 1 0 4 0 0 空气 0 0
+16:42:02 Server freight 834 2636 1 0 4 0 0 空气 0 0
+16:42:02 Render foot 835 6 (9.545954223417711, 69.93261172269158, -16.279737532138824) true
+16:42:02 Server freight 836 2637 1 0 4 0 0 空气 0 0
+16:42:02 Server freight 838 2639 1 0 4 0 0 空气 0 0
+16:42:02 Render foot 840 6 (9.561332490295172, 69.93261172267967, -16.279737500473857) true
+16:42:02 Server watch 840 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(9.56133246794343, 69.93261172267958, -16.27973749488592) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:42:02 Server freight 840 2641 1 0 4 0 0 空气 0 0
+16:42:02 Server freight 842 2643 1 0 4 0 0 空气 0 0
+16:42:02 Server freight 844 2646 1 0 4 0 0 空气 0 0
+16:42:02 Render foot 845 6 (9.561332397162914, 69.93261172268001, -16.27973747253418) true
+16:42:02 Server freight 846 2647 1 0 4 0 0 空气 0 0
+16:42:02 Server freight 848 2650 1 0 4 0 0 空气 0 0
+16:42:02 Render RMB 848 -28669943, 121, 12290061 south held=1 link_rule
+16:42:02 Render notice 849 点对岸灯开启岸到船补货，连点本灯解除，潜行点桶改选。
+16:42:02 Render foot 850 6 (9.561332304030657, 69.93261172268029, -16.279737444594502) true
+16:42:02 Server freight 850 2651 1 0 4 0 0 空气 0 0
+16:42:03 Server freight 852 2653 1 0 4 0 0 空气 0 0
+16:42:03 Server freight 854 2656 1 0 4 0 0 空气 0 0
+16:42:03 Render foot 855 6 (9.5613322108984, 69.93261172268065, -16.279737416654825) true
+16:42:03 Server freight 856 2657 1 0 4 0 0 空气 0 0
+16:42:03 Server freight 858 2659 1 0 4 0 0 空气 0 0
+16:42:03 Render foot 860 6 (9.561332117766142, 69.93261172268093, -16.279737388715148) true
+16:42:03 Server freight 860 2662 1 0 4 0 0 空气 0 0
+16:42:03 Server freight 862 2664 1 0 4 0 0 空气 0 0
+16:42:03 Server freight 864 2666 1 0 4 0 0 空气 0 0
+16:42:03 Render foot 865 6 (9.561332024633884, 69.93261172268127, -16.27973736077547) true
+16:42:03 Server freight 866 2667 1 0 4 0 0 空气 0 0
+16:42:03 Server freight 868 2670 1 0 4 0 0 空气 0 0
+16:42:04 Render foot 870 6 (9.561331931501627, 69.93261172268157, -16.279737332835793) true
+16:42:04 Server freight 870 2672 1 0 4 0 0 空气 0 0
+16:42:04 Server freight 872 2674 1 0 4 0 0 空气 0 0
+16:42:04 Server freight 874 2676 1 0 4 0 0 空气 0 0
+16:42:04 Render foot 875 6 (9.56133183836937, 69.9326117226819, -16.279737304896116) true
+16:42:04 Server freight 876 2677 1 0 4 0 0 空气 0 0
+16:42:04 Server freight 878 2679 1 0 4 0 0 空气 0 0
+16:42:04 Render foot 880 6 (9.561331745237112, 69.93261172268221, -16.27973727695644) true
+16:42:04 Server watch 880 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(9.561331767588854, 69.93261172268194, -16.27973728813231) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:42:04 Server freight 880 2681 1 0 4 0 0 空气 0 0
+16:42:04 Server freight 882 2684 1 0 4 0 0 空气 0 0
+16:42:04 Server freight 884 2686 1 0 4 0 0 空气 0 0
+16:42:04 Render foot 885 6 (9.561331652104855, 69.93261172268252, -16.279737249016762) true
+16:42:04 Server freight 886 2688 1 0 4 0 0 空气 0 0
+16:42:04 Render RMB 888 12, 70, -18 west held=1 link_rule
+16:42:04 Server freight 888 2689 1 0 4 0 0 空气 0 0
+16:42:04 Render notice 889 已开启岸到船补货。桶口对齐，通道留空，船主在附近时逐件送达。
+16:42:05 Render foot 890 6 (9.561331558972597, 69.93261172268284, -16.279737221077085) true
+16:42:05 Server freight 890 2692 1 0 4 0 0 空气 0 0
+16:42:05 Server freight 892 2693 1 0 4 0 0 空气 0 0
+16:42:05 Server freight 894 2695 1 0 4 0 0 空气 0 0
+16:42:05 Render foot 895 6 (9.56133146584034, 69.93261172268315, -16.279737193137407) true
+16:42:05 Server freight 896 2697 1 0 4 0 0 空气 0 0
+16:42:05 Server freight 898 2700 0 1 4 0 0 一号泊位 · 瞭望镜 0 0
+16:42:05 Render foot 900 6 (9.561331372708082, 69.93261172268348, -16.27973716519773) true
+16:42:05 Server freight 900 2702 0 1 4 0 0 一号泊位 · 瞭望镜 0 0
+16:42:05 Server freight 902 2704 0 1 4 0 0 一号泊位 · 瞭望镜 0 0
+16:42:05 Server freight 904 2706 0 1 3 1 0 一号泊位 · 瞭望镜 0 0
+16:42:05 Render foot 905 6 (9.561331279575825, 69.93261172268377, -16.279737137258053) true
+16:42:05 Server freight 906 2708 0 1 3 1 0 一号泊位 · 瞭望镜 0 0
+16:42:05 Server freight 908 2710 0 1 3 1 0 一号泊位 · 瞭望镜 0 0
+16:42:05 Render foot 910 6 (9.561331186443567, 69.93261172268411, -16.279737109318376) true
+16:42:05 Server freight 910 2711 0 1 3 1 0 一号泊位 · 瞭望镜 0 0
+16:42:06 Server freight 912 2714 0 1 2 2 0 一号泊位 · 瞭望镜 0 0
+16:42:06 Server freight 914 2716 0 1 2 2 0 一号泊位 · 瞭望镜 0 0
+16:42:06 Render foot 915 6 (9.56133109331131, 69.9326117226844, -16.2797370813787) true
+16:42:06 Server freight 916 2718 0 1 2 2 0 一号泊位 · 瞭望镜 0 0
+16:42:06 Server freight 918 2720 0 1 2 2 0 一号泊位 · 瞭望镜 0 0
+16:42:06 Render foot 920 6 (9.561331000179052, 69.93261172268474, -16.27973705343902) true
+16:42:06 Server watch 920 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(9.561331026256084, 69.93261172268453, -16.279737064614892) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:42:06 Server freight 920 2721 0 1 2 2 0 一号泊位 · 瞭望镜 0 0
+16:42:06 Server freight 922 2723 0 1 1 3 0 一号泊位 · 瞭望镜 0 0
+16:42:06 Server freight 924 2725 0 1 1 3 0 一号泊位 · 瞭望镜 0 0
+16:42:06 Render foot 925 6 (9.561330907046795, 69.93261172268502, -16.279737025499344) true
+16:42:06 Server freight 926 2728 0 1 1 3 0 一号泊位 · 瞭望镜 0 0
+16:42:06 Server freight 928 2730 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:06 Render foot 930 6 (9.561330813914537, 69.93261172268537, -16.279736997559667) true
+16:42:06 Server freight 930 2731 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:07 Server freight 932 2734 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:07 Server freight 934 2736 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:07 Render foot 935 6 (9.56133072078228, 69.93261172268566, -16.27973696961999) true
+16:42:07 Server freight 936 2738 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:07 Server freight 938 2739 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:07 Render foot 940 6 (9.561330627650023, 69.93261172268599, -16.279736941680312) true
+16:42:07 Server freight 940 2741 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:07 Server freight 942 2743 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:07 Server freight 944 2746 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:07 Render foot 945 6 (9.561330534517765, 69.9326117226863, -16.279736913740635) true
+16:42:07 Server freight 946 2748 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:07 Server freight 948 2749 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:07 Render foot 950 6 (9.561330441385508, 69.93261172268663, -16.279736885800958) true
+16:42:07 Server freight 950 2751 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:08 Server freight 952 2754 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:08 Server freight 954 2756 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:08 Render foot 955 6 (9.56133034825325, 69.93261172268696, -16.27973685786128) true
+16:42:08 Server freight 956 2759 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:08 Server freight 958 2759 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:08 Render foot 960 6 (9.561330255120993, 69.93261172268727, -16.279736829921603) true
+16:42:08 Server watch 960 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(9.561330258846283, 69.93261172268708, -16.27973683550954) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:42:08 Server freight 960 2762 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:08 Server freight 962 2763 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:08 Server freight 964 2765 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:08 Render foot 965 6 (9.561330161988735, 69.9326117226876, -16.279736801981926) true
+16:42:08 Server freight 966 2767 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:08 Server freight 968 2769 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:08 Server freight 970 2771 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:09 Render foot 972 7 (8.934423653899378, 69.93261172314995, -16.279821321758746) true
+16:42:09 Server freight 972 2773 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:09 Render arrive check (8.729039086528346, 69.93261172330132, -16.279858897798043)
+16:42:09 Server freight 974 2776 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:09 Server freight 976 2778 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:09 Render foot 977 7 (8.503986691300009, 69.93261172347844, -16.27985887043178) true
+16:42:09 Server freight 978 2779 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:09 Server freight 980 2782 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:09 Render foot 982 7 (8.488578796386719, 69.93261172349082, -16.279858838766813) true
+16:42:09 Server freight 982 2784 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:09 Server freight 984 2786 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:09 Render RMB 986 -28669943, 121, 12290064 north held=0 air
+16:42:09 Server freight 986 2787 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:09 Render foot 987 7 (8.488578703254461, 69.93261172349122, -16.279858810827136) true
+16:42:09 Server freight 988 2790 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:09 Server freight 990 2791 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:10 Render foot 992 7 (8.488578610122204, 69.93261172349165, -16.27985878288746) true
+16:42:10 Server freight 992 2794 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:10 Server freight 994 2796 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:10 Server freight 996 2797 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:10 Render foot 997 7 (8.488578516989946, 69.93261172349203, -16.27985875494778) true
+16:42:10 Server freight 998 2802 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:10 Server watch 1000 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.48857843875885, 69.93261172349222, -16.27985873259604) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:42:10 Server freight 1000 2802 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:10 Render foot 1002 7 (8.488578423857689, 69.93261172349246, -16.279858727008104) true
+16:42:10 Server freight 1002 2804 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:10 Render screen 木桶
+16:42:10 Server freight 1004 2805 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:10 Server freight 1006 2808 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:10 Render foot 1007 7 (8.488578330725431, 69.93261172349285, -16.279858699068427) true
+16:42:10 Server freight 1008 2810 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:11 Server freight 1010 2812 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:11 Render foot 1012 7 (8.488578237593174, 69.93261172349328, -16.27985867112875) true
+16:42:11 Server freight 1012 2814 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:11 Server freight 1014 2815 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:11 Server freight 1016 2818 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:11 Render foot 1017 7 (8.488578144460917, 69.93261172349368, -16.279858643189073) true
+16:42:11 Server freight 1018 2820 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:11 Server freight 1020 2821 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:11 Render foot 1022 7 (8.488578051328659, 69.93261172349409, -16.279858615249395) true
+16:42:11 Server freight 1022 2823 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:11 Server freight 1024 2826 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:11 Server freight 1026 2828 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:11 Server freight 1028 2829 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:12 Server freight 1030 2832 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:12 Server freight 1032 2833 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:12 Server freight 1034 2835 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:12 Server freight 1036 2837 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:12 Server freight 1038 2839 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:12 Server watch 1040 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.488577708601952, 69.93261172349543, -16.279858514666557) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:reading_lamp}[light=2] aboard=true static=true
+16:42:12 Server freight 1040 2842 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:12 Server freight 1042 2845 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:12 Server freight 1044 2846 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:12 Server freight 1046 2848 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:12 Server freight 1048 2850 0 1 0 4 0 一号泊位 · 瞭望镜 0 0
+16:42:13 Server freight 1050 2852 0 1 0 4 0 一号泊位 · 瞭望镜 0 0

@@ -1,0 +1,19 @@
+--- MarinerProbe.java
++++ MarinerProbe.java
+@@ -50,3 +50,3 @@
+    long t=System.nanoTime();String result=Hull.launch(w,click,p,Whitecap.ID);
+-   log("launch "+result+" ms="+(System.nanoTime()-t)/1000000);
++   deployed=result==null;log("launch "+result+" ms="+(System.nanoTime()-t)/1000000);
+  }
+@@ -230,2 +230,3 @@
+  }
++ volatile boolean deployed;
+  void run(Minecraft c){
+@@ -234,2 +235,7 @@
+   if(c.player==null||c.level==null||c.screen instanceof ReceivingLevelScreen)return;
++  if(tick==75&&!deployed||tick==149&&k==null){
++    if(tick==149&&warm%8==0)server(c,p->{if(k==null)inspect(p);});
++    if(++warm>400){log("FAIL waited "+tick);c.stop();}
++    return;
++  }
+   tick++;

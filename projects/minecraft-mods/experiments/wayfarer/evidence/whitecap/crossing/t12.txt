@@ -1,0 +1,5 @@
+[16:34:17] [Server thread/INFO]: [STDOUT]: CHECK/ choice 29
+[16:34:21] [Server thread/INFO]: [STDOUT]: CHECK/ launch null ms=4092
+[16:34:22] [Server thread/INFO]: [STDOUT]: CHECK/ on deck (0.5, 72.1, -16.5) null
+[16:34:34] [Server thread/INFO]: [STDOUT]: CHECK/ FAIL java.lang.NullPointerException: Cannot invoke "net.minecraft.class_2338.method_10081(net.minecraft.class_2382)" because "this.k" is null
+[16:34:48] [Render thread/INFO]: [STDOUT]: CHECK/ FAIL route ship (10.300000011920929, 70.0, -13.649999618530273)
