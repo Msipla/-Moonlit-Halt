@@ -38,8 +38,8 @@ def session(name, first, last, samples, start, parts, torches, batches, take, ha
             assert r["target"] == "-1" and r["stroke"] == "0" and r["press"] == "-"
     for t in batches:
         assert seq[t-first]["press"] == "9.torch=4|" and seq[t-first]["stroke"] == "16"
-    if name in ("quiet", "repeat"):
-        films(name+"-frames.csv", samples, [], ROOT)
+    if name in ("quiet", "repeat", "cross"):
+        films(name+"-frames.csv", samples, [(name, 0, samples-1)] if name=="cross" else [], ROOT)
         tick_ms = sorted(int(r["tickNs"])/1e6 for r in seq)
         assert min(tick_ms) > 0
         print(name, len(seq), "tick ms", [round(tick_ms[math.ceil(q * len(seq))-1],3)
@@ -62,3 +62,4 @@ if __name__ == "__main__":
     session("compete", 2016, 2622, 1142, 2043, 2, 12, [2368, 2496], 2346, 12)
     session("quiet", 2697, 3213, 791, 2697, 3, 14, [2872, 3000], 2788, 14)
     session("repeat", 2685, 3201, 789, 2685, 3, 14, [2856, 2984], 2775, 14)
+    session("cross", 2732, 3247, 493, 2732, 3, 14, [2904, 3032], 2823, 14)

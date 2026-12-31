@@ -35,3 +35,9 @@
 实机为第四组 6e27c79f 加 B 的 66f7275、ae4e35f、7edb257、3295cf1、a66891d，保留 C 的 DeckFixture。与[双镐试合环境](../../lightcut_tide/sets/README.md)相同，差量包 SHA-256 为 013e70f66658aa630e20d1ff37c2d315c4b44855be9eb0fe71d631936b22d299。探针与离线构建辅助没有进入产品。
 
 B 原分支另跑离线 Gradle 8.12、Loom 1.10.5、JDK 21（目标 17）`check build`，通过 3024 条驾驶模拟、VoyageTest 和 324 份 JSON 资源解析。原分支版号 0.7.0-horizon.2，产物 SHA-256 为 c33259ee2c763afd8fb03a295c34a697830eed99f0e8a0ada3398dd55d1cc0a7，勿用它覆盖联调档。当前主机禁止创建 Unix 域套接字，原 Loom 探测抛出异常。仅在本地离线构建副本把 CurrentPlatform 的该能力标为不支持，测试运行时固定已缓存的 MC 1.20.1 原生 LWJGL 3.3.1（未缓存 3.3.2），未改仓库构建脚本。Gradle 仍有弃用提示。
+
+### 四窗合测包复验
+
+将 a66891d 单笔套到 [D 的 3872176](https://github.com/Msipla/-Moonlit-Halt/commit/3872176c30f12824e8b1ff7cbd2b67a0c4880de1) 的独立副本，保留 DeckFixture。相同离线环境 `check build` 通过，358 份 JSON，中英各 285 键。0.9.0-crossing.1，SHA-256 为 36390061446cbac4d8790e7436c3401a25427a63ea36224c8c2be519e5e93d67。这一包没有后续船岸自动交货改动。
+
+[重开同一存档取八支](cross.mp4)。[输入](cross-inputs.txt)、[逐刻表](cross.csv)、[关服读盘](cross-disk.txt)、[帧时](cross-frames.csv)。2732–3247 连续 516 刻，2823 取货，2904、3032 成批，库存回到八支，各余一份原料，背包十四支。全段 493 帧，间隔中位、P95、P99、最大为 45.272、101.747、178.763、449.424 ms。唯一一次超过 250 ms 在帧 0 到 1，客户端步 86 到 95。服务端刻耗时的四个数为 8.058、32.232、62.334、176.268 ms。
