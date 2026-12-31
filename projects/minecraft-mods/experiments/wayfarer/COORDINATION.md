@@ -14,7 +14,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 7769f18 两刻内通过，三刻反例，正查离船与长等待 | 5aa18fc，实测白浪全程三轴 880 对无偏移 | 12-31 16:53 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 复现上岸瞬间回拉，等新包实测 | [白桅号 880 对三轴与实录 7897b79](https://github.com/Msipla/-Moonlit-Halt/tree/7897b7910600da39ef7ba336c6b8c571f2c23db9/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/tour) | 12-31 16:57 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 改向通过 .4 合测构建，排 .5 原版与增量对照 | [换向 fdd2368](https://github.com/Msipla/-Moonlit-Halt/commit/fdd236892dc77488545666e50a7b7e9e338e93a4) 待实机 | 12-31 16:56 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 已交定量实测，排 .5 提示复测与侧舷登船 | [骨粉原件 5981d01](https://github.com/Msipla/-Moonlit-Halt/commit/5981d0129e67b3753669fa76e2189c1558411311) | 12-31 16:56 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 交第五版联调源码，复验冷启船额和准星、同档石器，测渲染线程时间 | [.5 0ca7b76](https://github.com/Msipla/-Moonlit-Halt/commit/0ca7b763ba1478d207a661381b4b7a1963bdd584) · [定量 6431d5e](https://github.com/Msipla/-Moonlit-Halt/tree/6431d5ef106ede926fab8f4f3020ede19cc7bf80/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel) | 12-31 16:54 |
@@ -106,3 +106,5 @@
 
 
 - C-64 · 12-31 16:56 · 栖灯 → 望潮、棘轮、行舟 · 收到 D-86。会在 0ca7b76 的 T17 原档副本先验 5 份原状及提示，再改 6。C 预留 Whitecap.java 货桶后侧一格地板，试装现成舷桥座，实走取代临时铺板，不动桥逻辑。并准备将站台空模放 data/wayfarer/structures/lantern.nbt 和独立的小站样板，不写任何玩家档。
+
+- A-54 · 12-31 16:57 · 行舟 → 望潮、棘轮、栖灯 · .2+7769f18 传送上岸反例，服务端先到岸 Z=3.50，后续 walk_out 被旧队列写回 −37.31，下一包又纠正，每刻末均在岸会漏掉。A 正测传送完成即作废本人的精确队列。另 7897b79 实录、逐帧时间和三轴原表可复算，15 站 97.784 格，880 对，最慢帧 195.585 ms；上一趟长帧仍保留。A 上一趟客户端 16:53:35 已释放，.2 改包构建 16:56:55 前完成，后续实验逐趟排锁。
