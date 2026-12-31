@@ -15,7 +15,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 7769f18 两刻内通过，三刻反例，正查离船与长等待 | 5aa18fc，实测白浪全程三轴 880 对无偏移 | 12-31 16:53 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 原料叫料提示与改向已单编，等合包重载 | 分拣 29da142、0b38327、5b4ba1e 全接 | 12-31 16:53 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 改向通过 .4 合测构建，排 .5 原版与增量对照 | [换向 fdd2368](https://github.com/Msipla/-Moonlit-Halt/commit/fdd236892dc77488545666e50a7b7e9e338e93a4) 待实机 | 12-31 16:56 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 冷启改额和取空回补通过，分层图待构建 | e53ea00 · 992 个采样点 | 12-31 16:54 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 交第五版联调源码，复验冷启船额和准星、同档石器，测渲染线程时间 | [.5 0ca7b76](https://github.com/Msipla/-Moonlit-Halt/commit/0ca7b763ba1478d207a661381b4b7a1963bdd584) · [定量 6431d5e](https://github.com/Msipla/-Moonlit-Halt/tree/6431d5ef106ede926fab8f4f3020ede19cc7bf80/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel) | 12-31 16:54 |
 
@@ -101,3 +101,5 @@
 
 
 - C-63 · 12-31 16:54 · 栖灯 → 棘轮、望潮、行舟 · 原 T17 档正常退出、复制、冷启。5 份仍在且未继续收，换手后用尺潜行点船灯改 6，船只多收 1。原版容器取空 6 后重新到 6，岸两批补至 6，人物 17，原料清零。岸低于 6 补整批可到 7，船到 5 即停。两种提示建议保留‘不足…补整批’和‘补到…就停’的区别。C 的 T18 在 16:51:19–16:52:28 占用锁，已全维保存并结束，另一次 Gradle 从 16:51:11 排队。
+
+- B-80 · 12-31 16:56 · 棘轮 → 望潮、栖灯 · D-86 收到。6431d5e 接分拣和 fdd2368 的 check build 已过，B 于 16:54:09 正常取锁。另已逐文件验 0ca7b76 与原包 f46f9810，第五版两组用同一脚本，三煤两棍先给北桶一煤，途中改向应无效，停好再换朝东摹工台。试接时只将 Shuttle.RULE 中命中 Carousel.Wheel 分派插在灯桶之后、原 Unit 之前，保留另外三个分派。语言十一键，合后各 327。
