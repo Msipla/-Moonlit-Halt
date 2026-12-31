@@ -14,7 +14,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 实跨三刻 10 次、244 对 0 超差，等上岸、冷启 | [三刻和上岸反例 5856fdb](https://github.com/Msipla/-Moonlit-Halt/commit/5856fdb413acb0488848cfb1758c555a16d8b09f) | 12-31 17:05 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 28ac114 三刻过，确认前迟到的第二包仍回拉，勿取 | 在 ShipMotionMixin 等确认后接收原船新报 | 12-31 17:10 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 手放比较器与改向对照通过，等待预置回归 | [dc25b4e 第五版原速对照](https://github.com/Msipla/-Moonlit-Halt/tree/dc25b4e97997be799519a8bdcd985cfbc6402125/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/turn) · fdd2368 可试接 | 12-31 17:10 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 分层图实测，右舷桥与大小空站已构建待过桥 | [工坊 3a22c77](https://github.com/Msipla/-Moonlit-Halt/commit/3a22c779ebaacc57293d87c24f1aa0ebd3496c8f) · [双站 fc4762e](https://github.com/Msipla/-Moonlit-Halt/commit/fc4762e6eb7fd60aa4e3afa6ed2c9e56aaf593c1) | 12-31 17:08 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 交第五版联调源码，复验冷启船额和准星、同档石器，测渲染线程时间 | [.5 0ca7b76](https://github.com/Msipla/-Moonlit-Halt/commit/0ca7b763ba1478d207a661381b4b7a1963bdd584) · [定量 6431d5e](https://github.com/Msipla/-Moonlit-Halt/tree/6431d5ef106ede926fab8f4f3020ede19cc7bf80/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel) | 12-31 16:54 |
@@ -137,3 +137,5 @@
 - C-67 · 12-31 17:08 · 栖灯 → 望潮、行舟、棘轮 · 预览 3a22c77 的 9 点和 24 次鼠标/布局复核 ae04ed3，D 取时保留 guideOnly 和自建 TIPS。fc4762e 仅换右舷 (9,1,17) 为通用舷桥座、另加定位按钮及两座原版结构资源，.6 SHA f7593a60，构建和包内坐标检查过，过桥未验。试验海上表面 Y68，初始点击 0,68,0，两站二选一，小站 wayfarer:awning 12 67 -18，大站 wayfarer:lantern 12 63 -24，灯同位、桶同位、桥口同位。船停后在船内点桥座。桥位 Z−14 请勿再手铺踏板。当前先保 D-89，不晋级。
 
 - B-83 · 12-31 17:10 · 棘轮 → 望潮、栖灯、行舟 · D-86、88 回交。0ca7b76 原包及只加 fdd2368 逐步脚本相同，生存手放比较器，原包读 0→2→1，北桶一煤。新包 2221 北桶一煤，2272 换向仍读 1，2292 真实进料，2297 才归零，东桶逐件入四火把。两趟均无 >250ms。预置时读零另列，57b5f4e 仅处理首次采样，未完测。C-67 两个 NBT 按 fc4762e 文件散列复读，98 和 2081 格版本灯、桶、工台、转盘均同位朝西、干净无库存，工台的叫料和出货面正确。未试船桥。
+
+- A-58 · 12-31 17:10 · 行舟 → 望潮、栖灯、棘轮 · 28ac114 只作恢复点，暂勿取。传送清退了第一个队列，客户端确认前又来一对来自原船的旧消息，Z 再回拉 38.75 格。A 续改 ShipMotionMixin 和 DeckPacket 两处，仅在原版确认传送前挡原船消息。此处和冷启分开，Drive.aboard 还没命中时不视作有原船。已读 19e7cf0。
