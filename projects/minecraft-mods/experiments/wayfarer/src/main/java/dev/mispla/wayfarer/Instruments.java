@@ -301,6 +301,30 @@ final class Instruments {
                 ? local : display;
     }
 
+    private static void toolHint(GuiGraphics g,Minecraft mc){
+        PocketHint.draw(g,mc);
+        if(mc.player==null||mc.level==null||mc.player.isSpectator()||!mc.player.mayBuild()
+                ||!mc.player.getMainHandItem().is(Shuttle.RULE)
+                ||!(mc.hitResult instanceof BlockHitResult hit)||hit.getType()!=HitResult.Type.BLOCK)return;
+        var pos=localHit(mc,hit).getBlockPos();
+        var state=mc.level.getBlockState(pos);
+        if(!state.is(BerthLamp.LAMP)||!(mc.level.getBlockEntity(pos) instanceof BerthLamp.Lens lamp))return;
+        boolean aboard=org.valkyrienskies.mod.common.VSGameUtilsKt.isBlockInShipyard(mc.level,pos);
+        boolean aligned=state.getValue(BerthLamp.SIGNAL)==2;
+        // The light only confirms alignment. It cannot prove that a transfer succeeded.
+        String key;
+        if(!lamp.assigned)key="start";
+        else if(aboard)key=lamp.quota>0?"quota":"receive";
+        else if(!lamp.routed)key="connect";
+        else key=aligned?"aligned":"await";
+        int tint=aligned&&lamp.assigned?FOAM:GOLD;
+        var text=Component.translatable("hint.wayfarer.berth."+key,lamp.quota);
+        int x=PocketHint.card(g,mc,tint,text.getString()),y=g.guiHeight()/2+22;
+        g.fill(x,y,x+3,y+9,tint);
+        g.fill(x+6,y,x+9,y+9,tint);
+        if(aligned)g.fill(x+3,y+4,x+6,y+5,tint);
+    }
+
     private static void benchHint(GuiGraphics g, Minecraft mc) {
         if (Cockpit.patio != 1 && Cockpit.patio != 3 || mc.player == null || mc.level == null || mc.player.isSpectator()
             || mc.player.isShiftKeyDown() || !mc.player.getMainHandItem().isEmpty()
@@ -327,7 +351,7 @@ final class Instruments {
             if(Cockpit.obstruction!=null && Cockpit.obstruction.hud(g,mc))return;
             if(!LaunchPreview.hint(g,mc.font)){
                 ashore(g,mc);
-                PocketHint.draw(g,mc);
+                toolHint(g,mc);
             }
             return;
         }
@@ -361,7 +385,7 @@ final class Instruments {
         boolean atHelm=quiet && HelmRenderer.hint(g,mc);
         if (quiet && !atHelm && !RecorderRenderer.reading(g,mc)) {
             benchHint(g, mc);
-            PocketHint.draw(g,mc);
+            toolHint(g,mc);
         }
         // A parked home should stay quiet once the boarding hint has passed.
         if (parked > 100 && progress.isEmpty() && !leak && Cockpit.mode != 3) return;

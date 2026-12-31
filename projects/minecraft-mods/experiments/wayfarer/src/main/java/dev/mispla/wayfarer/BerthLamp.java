@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityT
 import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
@@ -84,6 +85,21 @@ final class BerthLamp extends HorizontalDirectionalBlock implements EntityBlock 
         }
 
         BerthCargo cargo;
+        boolean assigned,routed;
+        int quota;
+        void cargoChanged(){
+            setChanged();
+            level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
+        }
+        @Override public CompoundTag getUpdateTag(){
+            var n=new CompoundTag();
+            if(cargo==null)n.putBoolean("Assigned",false);
+            else cargo.label(n);
+            return n;
+        }
+        @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){
+            return ClientboundBlockEntityDataPacket.create(this);
+        }
         private BlockPos partner;
         private int samples;
         @Override protected void saveAdditional(CompoundTag n){
@@ -91,7 +107,10 @@ final class BerthLamp extends HorizontalDirectionalBlock implements EntityBlock 
             if(cargo!=null)cargo.save(n);
         }
         @Override public void load(CompoundTag n){
-            super.load(n);cargo=BerthCargo.read(n);
+            super.load(n);
+            if(n.contains("Assigned")){
+                assigned=n.getBoolean("Assigned");routed=n.getBoolean("Routed");quota=n.getInt("Quota");
+            }else cargo=BerthCargo.read(n);
         }
         boolean facing(Lens other){
             return samples>=3&&other.worldPosition.equals(partner)&&!other.isRemoved();

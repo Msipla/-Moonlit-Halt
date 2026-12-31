@@ -305,6 +305,45 @@ final class CarouselTest {
         view.load(wheel(face).saveWithoutMetadata());
         require(view.rest(2)==null&&view.isEmpty(),"old save");
     }
+    private static void sorting(Direction face) {
+        var wheel=wheel(face);
+        var coal=new ItemStack(Items.COAL);
+        var stick=new ItemStack(Items.STICK);
+        require(!wheel.filtered()&&!wheel.toggleFilter(),"first mark teaches the filter");
+        wheel.setItem(2,coal.copy());
+        wheel.setItem(1,stick.copy());
+        require(wheel.clip(2)&&wheel.toggleFilter(),"marked intake");
+        var named=coal.copy().setHoverName(Component.literal("Other depot"));
+        for(var side:Direction.values()){
+            require((Linkage.receiver(wheel,coal,side)==2)==(side==Direction.UP||side==face.getOpposite()),
+                    "only rear or top routes into the sample");
+            require(!Linkage.deposit(wheel,named,side)&&!Linkage.deposit(wheel,stick,side),
+                    "distinct name and unmarked partial stack stay out");
+        }
+        var other=wheel(face);
+        other.load(wheel.getUpdateTag());
+        require(other.filtered()&&other.hasMarks(),"blue ring");
+        other.load(wheel.saveWithoutMetadata());
+        require(other.filtered()&&Linkage.deposit(other,coal,Direction.UP)&&other.available(2)==1,"cold sort");
+        var moving=other.saveWithoutMetadata();moving.putInt("Selection",2);other.load(moving);
+        require(!other.toggleFilter()&&other.filtered(),"no mode change under load");
+        wheel.removeItem(2,1);
+        other.load(wheel.saveWithoutMetadata());
+        require(other.filtered()&&!other.hasMarks()&&!Linkage.deposit(other,coal,Direction.UP),
+                "last sample removed shuts the port");
+        var pick=new ItemStack(Items.IRON_PICKAXE);
+        other.setItem(3,pick.copy());
+        require(other.toggleRest(3)&&other.hasMarks(),"teach a tool in closed mode");
+        other.removeItem(3,1);
+        pick.setDamageValue(2);
+        require(Linkage.deposit(other,pick,Direction.UP)&&other.getItem(3).getDamageValue()==2,
+                "used tool returns to its empty rest");
+        require(other.toggleFilter()&&!other.filtered()&&other.rest(3)!=null
+                &&Linkage.deposit(other,stick,Direction.UP),"reopen without erasing marks");
+        wheel.load(other.saveWithoutMetadata());
+        require(!wheel.filtered()&&!wheel.getUpdateTag().contains("Filtered"),"legacy open port");
+    }
+
     private static void clips(Direction face) {
         var wheel=wheel(face);
         var food=new ItemStack(Items.COOKED_SALMON);
@@ -408,6 +447,7 @@ final class CarouselTest {
             checkPanel(face);
             blockedOutlet(face);
             clips(face);
+            sorting(face);
             toolRest(face);
             pressOrders(face);
             adjustedClock(face);

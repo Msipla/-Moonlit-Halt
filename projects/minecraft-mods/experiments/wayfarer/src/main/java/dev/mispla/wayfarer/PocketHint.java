@@ -154,8 +154,13 @@ final class PocketHint {
         if(!wheel.stowed())return;
         int slot=wheel.at(hit.getLocation());
         if(slot<0){
-            if(held.isEmpty()&&!mc.player.isShiftKeyDown()&&wheel.next()>=0)
-                label(g,mc,wheel.next(),FOAM,text("next"));
+            if(ruler){
+                label(g,mc,-1,FOAM,text(wheel.filtered()?"open":wheel.hasMarks()?"sort":"mark_first"));
+            }else if(wheel.filtered()&&!wheel.hasMarks()){
+                label(g,mc,-1,ALERT,text("closed"));
+            }else if(held.isEmpty()&&!mc.player.isShiftKeyDown()&&wheel.next()>=0)
+                label(g,mc,wheel.next(),FOAM,text(wheel.filtered()?"sorted_next":"next"));
+            else if(wheel.filtered())label(g,mc,-1,FOAM,text("sorted"));
             return;
         }
         var item=wheel.getItem(slot);
@@ -170,7 +175,7 @@ final class PocketHint {
             return;
         }
         if(item.isEmpty()){
-            label(g,mc,slot,GOLD,text("empty"));
+            label(g,mc,slot,GOLD,text(wheel.filtered()?"manual":"empty"));
             return;
         }
         int n=wheel.available(slot);

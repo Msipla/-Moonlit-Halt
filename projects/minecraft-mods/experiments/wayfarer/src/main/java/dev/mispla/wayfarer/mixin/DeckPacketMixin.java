@@ -20,12 +20,7 @@ abstract class DeckPacketMixin implements DeckPacket.Receiver {
     @Unique private DeckPacket wayfarer$pending;
 
     @Override public void wayfarer$shipMotion(long ship){
-        wayfarer$pending=null;
-        if(awaitingPositionFromClient!=null||!DeckPacket.aboard(player,ship))return;
-        var state=(PlayerDuck)player;
-        if(!state.vs_handledMovePacket())
-            wayfarer$pending=new DeckPacket(player,player.serverLevel(),ship,player.server.getTickCount(),
-                    awaitingTeleport,state.vs_getQueuedPositionUpdate());
+        wayfarer$pending=awaitingPositionFromClient==null?DeckPacket.receive(player,ship,awaitingTeleport):null;
     }
 
     // VS 2.4.11 sends ship motion first, but afterHandleMovePlayer leaves
@@ -40,8 +35,7 @@ abstract class DeckPacketMixin implements DeckPacket.Receiver {
         var pair=wayfarer$pending;
         wayfarer$pending=null;
         var state=(PlayerDuck)player;
-        boolean matches=awaitingPositionFromClient==null && pair.current(player,awaitingTeleport)
-                && pair.queued()==state.vs_getQueuedPositionUpdate() && !state.vs_handledMovePacket();
+        boolean matches=awaitingPositionFromClient==null && pair.prepare(player,awaitingTeleport,state);
         original.call(packet);
         if(matches && awaitingPositionFromClient==null && pair.current(player,awaitingTeleport)
                 && state.vs_getQueuedPositionUpdate()==null && state.vs_handledMovePacket())

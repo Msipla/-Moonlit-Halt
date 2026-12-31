@@ -34,6 +34,12 @@ public final class BerthCargo {
     private BerthCargo(UUID owner,UUID seal,BlockPos offset){
         this.owner=owner;this.seal=seal;this.offset=offset;
     }
+    // Only the public label goes to the HUD. No player, barrel ID, destination or sample NBT.
+    void label(CompoundTag tag){
+        tag.putBoolean("Assigned",true);
+        tag.putBoolean("Routed",target!=null);
+        tag.putInt("Quota",request.getCount());
+    }
     void save(CompoundTag tag){
         var n=new CompoundTag();
         n.putUUID("Owner",owner);
@@ -80,7 +86,7 @@ public final class BerthCargo {
         }
         var item=p.getOffhandItem();
         lamp.cargo.request=item.copy();
-        lamp.setChanged();
+        lamp.cargoChanged();
         if(item.isEmpty())hint(p,"all");
         else p.displayClientMessage(Component.translatable("message.wayfarer.berth.until",
             item.getHoverName(),item.getCount()),true);
@@ -101,7 +107,7 @@ public final class BerthCargo {
         var prev=Linkage.take(p);
         if(!canSet(p,lamp)){hint(p,"denied");return;}
         if(prev==lamp){
-            lamp.cargo=null;lamp.setChanged();hint(p,"off");return;
+            lamp.cargo=null;lamp.cargoChanged();hint(p,"off");return;
         }
         if(prev instanceof Lens first){
             var w=p.serverLevel();
@@ -116,7 +122,7 @@ public final class BerthCargo {
             }
             pier.cargo.target=deck.cargo.seal;
             pier.cargo.shipId=ship.getId();
-            pier.setChanged();hint(p,"on");return;
+            pier.cargoChanged();hint(p,"on");return;
         }
         Linkage.start(p,lamp);
         hint(p,lamp.cargo==null?"select":"change");
@@ -133,7 +139,7 @@ public final class BerthCargo {
         UUID id=token.wayfarer$seal(true);
         if(id==null){hint(p,"invalid");return;}
         lamp.cargo=new BerthCargo(p.getUUID(),id,delta);
-        lamp.setChanged();hint(p,"attached");
+        lamp.cargoChanged();hint(p,VSGameUtilsKt.isBlockInShipyard(w,pos)?"aboard":"attached");
     }
     private static BarrelBlockEntity barrel(ServerPlayer p,Lens lamp){
         var w=p.serverLevel();

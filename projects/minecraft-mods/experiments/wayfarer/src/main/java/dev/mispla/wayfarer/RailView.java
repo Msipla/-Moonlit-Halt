@@ -1,6 +1,9 @@
 package dev.mispla.wayfarer;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import org.joml.FrustumIntersection;
+import org.joml.Matrix4f;
 import java.util.Map;
 import net.minecraft.client.renderer.*;
 import net.minecraft.core.*;
@@ -215,6 +218,20 @@ final class RailView {
         return LightTexture.pack(b,s);
     }
 
+    // One conservative test for the whole stroke in keel-local coordinates.
+    // Include the deck underneath, the jack, both roof leaves and moving trim.
+    private final Matrix4f clip=new Matrix4f();
+    private final FrustumIntersection frustum=new FrustumIntersection();
+    static boolean inView(SlidePlan room,FrustumIntersection view){
+        var a=room.low();var b=room.high();
+        int dx=room.face().getStepX()*room.travel();
+        int dz=room.face().getStepZ()*room.travel();
+        int left=room.split()?room.left():Math.max(-dx,0);
+        int right=room.split()?room.right():Math.max(dx,0);
+        return view.testAab(a.getX()-left-1,a.getY()-2,a.getZ()+Math.min(dz,0)-1,
+            b.getX()+right+2,b.getY()+(room.vertical()?room.travel():0)+2,b.getZ()+Math.max(dz,0)+2);
+    }
+
     void draw(Drive d,double now,PoseStack pose,MultiBufferSource buffers,int overlay){
         var w=d.getLevel();
         var slide=d.slide;
@@ -224,6 +241,9 @@ final class RailView {
         float step=travelling?slide.position(now):slide.open?plan.travel():0;
         float lift=slide.floor(now);
         float swing=bell.sample(now,step);
+        // State, arrival handoff and pendulum time still advance off screen.
+        frustum.set(clip.set(RenderSystem.getProjectionMatrix()).mul(RenderSystem.getModelViewMatrix()).mul(pose.last().pose()));
+        if(!inView(plan,frustum))return;
         boolean aboard=HelmRenderer.linked(d);
         float mode=aboard?FurnitureRenderer.dial(now):-1;
         var moving=new Carriage(d,step,now,false);

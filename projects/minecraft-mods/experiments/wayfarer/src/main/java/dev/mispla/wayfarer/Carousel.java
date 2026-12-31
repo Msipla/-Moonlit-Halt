@@ -49,6 +49,7 @@ final class Carousel extends BaseEntityBlock {
         lines.add(Component.translatable("tooltip.wayfarer.carousel").withStyle(ChatFormatting.AQUA));
         lines.add(Component.translatable("tooltip.wayfarer.carousel.pulse").withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable("tooltip.wayfarer.carousel.clip").withStyle(ChatFormatting.YELLOW));
+        lines.add(Component.translatable("tooltip.wayfarer.carousel.filter").withStyle(ChatFormatting.GRAY));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FRONT);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext c) {
@@ -89,6 +90,7 @@ final class Carousel extends BaseEntityBlock {
         private int front, target=-1, ticks;
         // Each clip holds the last real item. No filter inventory or duplicated stack.
         private int clips;
+        private boolean filtered;
         private final ToolRest[] rests=new ToolRest[4];
         private boolean powered, waiting, stopping, forPress;
         // Clients count their own short strokes. Server clock corrections may jump
@@ -149,6 +151,18 @@ final class Carousel extends BaseEntityBlock {
             setChanged();
             return true;
         }
+        boolean filtered(){return filtered;}
+        boolean hasMarks(){
+            if(clips!=0)return true;
+            for(var rest:rests)if(rest!=null)return true;
+            return false;
+        }
+        boolean toggleFilter(){
+            if(!stowed()||!filtered&&!hasMarks())return false;
+            filtered=!filtered;
+            setChanged();
+            return true;
+        }
         ToolRest rest(int slot){return rests[slot];}
         boolean toggleRest(int slot){
             if(!stowed())return false;
@@ -173,7 +187,12 @@ final class Carousel extends BaseEntityBlock {
             if(!stowed()){say(p,waiting?"wait":"busy");return;}
             int slot=at(hit);
             if(held.is(Shuttle.RULE)){
-                if(slot<0){say(p,"clip_aim");return;}
+                if(slot<0){
+                    if(!toggleFilter()){say(p,"clip_aim");return;}
+                    sound(Wayfarer.PAWL,filtered?1.36f:.88f);
+                    say(p,filtered?"filter_on":"filter_off");
+                    return;
+                }
                 var before=rest(slot);
                 if(toggleRest(slot)){
                     sound(Wayfarer.PAWL,before==null?1.42f:.89f);
@@ -334,6 +353,9 @@ final class Carousel extends BaseEntityBlock {
             if(clips!=0)for(int n=0;n<items.size();n++)
                 if(clipped(n)&&ItemStack.isSameItemSameTags(getItem(n),stack))
                     return clipped(i)&&ItemStack.isSameItemSameTags(getItem(i),stack);
+            // Removing the last sample closes automatic intake until a new mark is set.
+            // Hand placement remains available to teach the next selection.
+            if(filtered)return false;
             var old=getItem(i);
             if(!old.isEmpty())return ItemStack.isSameItemSameTags(old,stack);
             for(var other:items)
@@ -375,6 +397,7 @@ final class Carousel extends BaseEntityBlock {
         private void writeState(CompoundTag n,boolean display){
             ContainerHelper.saveAllItems(n,display?DisplayStack.of(items):items);
             if(clips!=0)n.putByte("Clips",(byte)clips);
+            if(filtered)n.putBoolean("Filtered",true);
             for(int i=0;i<rests.length;i++)if(rests[i]!=null)n.put("ToolRest"+i,rests[i].save());
             n.putInt("Front",front);
             n.putInt("Selection",target);
@@ -393,6 +416,7 @@ final class Carousel extends BaseEntityBlock {
             items.clear();
             ContainerHelper.loadAllItems(n,items);
             clips=n.getByte("Clips")&15;
+            filtered=n.getBoolean("Filtered");
             for(int i=0;i<items.size();i++)
                 if(getItem(i).isEmpty()||getItem(i).getMaxStackSize()<2)clips&=~(1<<i);
             for(int i=0;i<rests.length;i++){

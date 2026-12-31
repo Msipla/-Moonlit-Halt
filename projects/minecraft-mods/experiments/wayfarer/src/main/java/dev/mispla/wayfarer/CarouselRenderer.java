@@ -24,7 +24,10 @@ final class CarouselRenderer implements BlockEntityRenderer<Carousel.Wheel> {
         var lamp=wheel.waiting()?REDSTONE_BLOCK:wheel.stowed()?SEA_LANTERN:HONEYCOMB_BLOCK;
         mesh.box(fixed,lamp,LightTexture.FULL_BRIGHT,0,.24f,.498f,.212f,.064f,.03f);
         mesh.box(fixed,DARK_PRISMARINE,light,0,.45f,0,.146f,.21f,.146f);
-        mesh.box(fixed,CUT_COPPER,light,0,.57f,0,.166f,.055f,.166f);
+        if(wheel.filtered()){
+            var collar=wheel.hasMarks()?LAPIS_BLOCK:REDSTONE_BLOCK;
+            mesh.box(fixed,collar,LightTexture.FULL_BRIGHT,0,.57f,0,.218f,.063f,.218f);
+        }else mesh.box(fixed,CUT_COPPER,light,0,.57f,0,.166f,.055f,.166f);
         mesh.box(fixed,lamp,LightTexture.FULL_BRIGHT,0,.602f,0,.10f,.016f,.10f);
         // The ivory arrow stays fixed even when all four places are occupied.
         for(int n=0;n<3;n++)

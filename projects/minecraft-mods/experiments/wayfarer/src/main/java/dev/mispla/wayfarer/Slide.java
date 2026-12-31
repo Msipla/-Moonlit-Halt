@@ -199,6 +199,14 @@ final class Slide {
         sound(d,ship,Wayfarer.BRAKE,1.21f);
         d.say(pilot,cause+" · 正在退回");
     }
+    // A clock may light the cabin while a room moves. Only the two display
+    // properties may drift. Mounting, manual settings and all supports must match.
+    static boolean unchanged(BlockState before,BlockState now){
+        if(before==now)return true;
+        if(before.getBlock()!=now.getBlock())return false;
+        if(before.getBlock() instanceof Interior.Lamp)return before.setValue(Interior.LIGHT,now.getValue(Interior.LIGHT))==now;
+        return before.getBlock() instanceof Valance&&before.setValue(Valance.STAGE,now.getValue(Valance.STAGE))==now;
+    }
     void tick(Drive d,ServerLevel w,LoadedServerShip ship,ServerPlayer pilot){
         if(!moving())return;
         long elapsed=w.getGameTime()-start;
@@ -218,7 +226,7 @@ final class Slide {
         if(fault!=null){reverse(d,ship,pilot,fault);return;}
         if(!end)return;
         for(var e:fixed.entrySet()){
-            if(!w.hasChunkAt(e.getKey())||w.getBlockState(e.getKey())!=e.getValue()){
+            if(!w.hasChunkAt(e.getKey())||!unchanged(e.getValue(),w.getBlockState(e.getKey()))){
                 reverse(d,ship,pilot,"滑轨或固定结构发生变化");return;
             }
         }

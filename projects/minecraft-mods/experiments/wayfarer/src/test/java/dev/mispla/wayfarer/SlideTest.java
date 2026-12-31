@@ -10,7 +10,36 @@ final class SlideTest {
     private static void require(boolean value,String desc){
         if(!value)throw new AssertionError(desc);
     }
+    private static void viewBounds(){
+        for(var face:List.of(Direction.NORTH,Direction.SOUTH,Direction.EAST,Direction.WEST,Direction.UP)){
+            for(boolean split:new boolean[]{false,true}){
+                if(split&&face!=Direction.UP)continue;
+                var plan=new SlidePlan(new BlockPos(-3,2,5),new BlockPos(3,6,10),face,6,split);
+                var view=new org.joml.FrustumIntersection();
+                var clip=new org.joml.Matrix4f();
+                // An orthographic camera looking down a tiny box at each cell.
+                for(var p:plan.sweep()){
+                    view.set(clip.translation(-p.getX()-.5f,-p.getY()-.5f,-p.getZ()-.5f).scaleLocal(4));
+                    require(RailView.inView(plan,view),"lost swept cell "+p);
+                }
+                view.set(clip.translation(0,-1,-6).scaleLocal(4));
+                require(RailView.inView(plan,view),"lost fixed floor");
+                view.set(clip.translation(-90,0,0));
+                require(!RailView.inView(plan,view),"off-screen bay");
+            }
+        }
+    }
+    private static void nightWatch(){
+        var lamp=REDSTONE_LAMP.defaultBlockState();
+        require(!Slide.unchanged(lamp,lamp.cycle(net.minecraft.world.level.block.RedstoneLampBlock.LIT)),
+            "vanilla light change still protected");
+        require(!Slide.unchanged(RAIL.defaultBlockState(),AIR.defaultBlockState()),"removed rail");
+        require(!Slide.unchanged(OAK_STAIRS.defaultBlockState(),OAK_STAIRS.defaultBlockState()
+            .cycle(net.minecraft.world.level.block.StairBlock.FACING)),"turned stair");
+    }
     static void check(){
+        nightWatch();
+        viewBounds();
         sky();
         rooms();
         for(int id=1;id<=32;id++)require(SlidePlan.code(SlidePlan.material(id))==id,"shoe material "+id);

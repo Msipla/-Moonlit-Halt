@@ -137,7 +137,7 @@ final class Linkage {
         if(group.isEmpty())return "连接中断 · 等待加载，或用联动尺连点同座解除";
         var root=group.get(0);
         for(var v:group)if(v.blockedAt()!=null){
-            if(v.awaitingBin())return "托盘下方暂无合适空位 · 放容器或腾出一格，潜行空手退回";
+            if(v.awaitingBin())return "沿途接不了货 · 检查盘下容器的留样和空位，潜行空手退回";
             return "等候 "+v.location(v.blockedAt())+" · 清障后续行，潜行空手退回";
         }
         if(root.job!=Job.IDLE||group.stream().anyMatch(Unit::moving))return "运行中 · 潜行空手可退回";

@@ -50,6 +50,12 @@ final class RefitTest {
         require(carried!=null&&DeckMotion.touches(flat,keel,carried,.06)
             &&!DeckMotion.touches(flat,keel,carried,0),"bridge waits without raising the tray");
         require(DeckMotion.carriedBox(feet,world,lag.move(3,0,0))==null,"player left the area");
+        var turn=new org.joml.Matrix4d().translation(.2,.37,-.55).rotateY(.29).mul(world);
+        var delayed=DeckPacket.project(feet,turn,lag);
+        require(delayed!=null&&delayed.distanceToSqr(new net.minecraft.world.phys.Vec3(.2,1.37,-.55))<1e-12,
+            "late deck receipt uses the new rotated pose and feet, not the body centre");
+        require(DeckPacket.project(feet,turn,lag.move(3,0,0))==null
+            &&DeckPacket.project(new Vector3d(Double.NaN),turn,lag)==null,"late receipt outside contact range");
         var clear=DeckMotion.carriedBox(new Vector3d(feet).add(1,0,0),world,lag);
         require(clear!=null&&!DeckMotion.touches(flat,keel,clear,.06),"walked off bridge");
         require(DeckMotion.carriedBox(new Vector3d(Double.NaN),world,lag)==null,"invalid local feet");
