@@ -1,0 +1,32 @@
+0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb  mods/api.jar
+72bca78db931773c9f4e6cf5b95ed4a49e9a865cee06dd9e5941990644d47bcb  mods/lamplight.jar
+593d0077fbe786c52c7471095aea23f45be2469f59eb247efc37c1479cfc04ce  mods/probe.jar
+5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  mods/vs.jar
+9f3d9033113d451a4a3e031dd64465ab2998bddeaad5dd8170ea81cab36a2b48  runs/tour/saves/Whitecap/level.dat
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 2 -0.1552320045166016
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 3 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 4 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 5 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 6 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 7 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 8 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 9 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 10 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 11 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 12 -0.0784000015258789
+[17:21:38] [Server thread/WARN]: Pilot moved while colliding with unloaded ships!
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 13 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 14 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 15 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 16 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 17 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 18 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 19 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 20 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 21 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 22 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 23 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 24 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 25 -0.0784000015258789
+[17:21:38] [Render thread/INFO]: [STDOUT]: CHECK/ held 26 -0.0784000015258789
+[17:21:48] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved

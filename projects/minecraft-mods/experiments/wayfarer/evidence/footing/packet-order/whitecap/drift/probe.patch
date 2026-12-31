@@ -1,0 +1,12 @@
+--- a/Probe.java
++++ b/Probe.java
+@@ -20,0 +21 @@
++    private double prev=Double.NaN;
+@@ -51,0 +53,7 @@
++                var p=c.player;
++                var v=p.getDeltaMovement();
++                if(p.tickCount<=100 && p.getY()==prev && v.y<0 && EntityShipCollisionUtils.isCollidingWithUnloadedShips(p)){
++                    System.out.println("CHECK/ held "+p.tickCount+" "+v.y);
++                    p.setDeltaMovement(v.x,0,v.z);
++                }
++                prev=p.getY();

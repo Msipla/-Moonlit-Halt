@@ -5,6 +5,7 @@ from check import ROOT, require, rows
 
 def report(folder, strict):
     failed=[]
+    route=(folder/"route.txt").read_text().splitlines()
     print(folder.name)
     for side in ("client","server"):
         a=rows(folder,side)
@@ -24,6 +25,12 @@ def report(folder, strict):
         low=min(changes)
         print(f'  {side} n={len(a)} solid at {supporting["ticks"]}, preceding vy={float(previous["vy"]):.6f}, '
               f'first dy={delta:.6f}, low={low:.6f}, high={max(changes):.6f}, end={changes[-1]:.6f}')
+        if side=="client" and folder.name in ("release","drift"):
+            action="remove " if folder.name=="release" else "held "
+            events=[line.split("CHECK/ "+action)[-1].split() for line in route if "CHECK/ "+action in line]
+            require(len(events)==(1 if folder.name=="release" else 25), "intervention count")
+            require(events[-1][0]==previous["ticks"] and events[-1][1]==previous["vy"],
+                    "wrong release step or velocity")
         if strict:
             good=len(a)>=150 and all(abs(v)<=.1 for v in changes)
             good=good and all(float(r["hp"])==20 for r in a)

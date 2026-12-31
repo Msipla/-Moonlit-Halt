@@ -1,0 +1,4 @@
+--- a/Probe.java
++++ b/Probe.java
+@@ -36,0 +37 @@
++        ClientTickEvents.START_CLIENT_TICK.register(new DeckArrival()::tick);
