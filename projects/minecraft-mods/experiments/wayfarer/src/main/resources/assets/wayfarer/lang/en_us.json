@@ -58,6 +58,8 @@
   "block.wayfarer.gangway_step": "Gangway Tread",
   "tooltip.wayfarer.gangway.place": "Custom hull · face outwards and place flush with the deck.",
   "tooltip.wayfarer.gangway.use": "At rest, the owner can use an empty hand to extend up to 3 blocks or retract.",
+  "tooltip.wayfarer.helm.build": "Place on an iron block, connect a motor and use a linking rule from outside.",
+  "tooltip.wayfarer.link_rule.build": "On shore, hold in your main hand and press %s for plans. Reusable.",
   "tooltip.wayfarer.helm.controls": "With both hands empty, sneak and use either side of the wheel or throttle, or the red brake.",
   "tooltip.wayfarer.helm.refit": "After rebuilding, stop and select Refit at the helm.",
   "block.wayfarer.balcony": "Folding Balcony",

@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.*;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.piston.*;
 import net.minecraft.world.level.block.entity.*;
@@ -18,7 +19,7 @@ import static dev.mispla.wayfarer.Wayfarer.*;
 
 final class Assembly {
     record Plan(BlockPos origin, Map<BlockPos,BlockState> blocks, List<BlockPos> motors, Room room) {}
-    private record Pending(String dimension,long until,long ticket,Plan plan) {}
+    private record Pending(String dimension,long until,long ticket,Plan plan,Item tool) {}
     private static final Map<ServerPlayer,Pending> previews=new WeakHashMap<>();
     private static void note(ServerPlayer p,String s) {p.displayClientMessage(Component.literal(s),false);}
     private static void require(boolean ok,String reason) {
@@ -39,7 +40,9 @@ final class Assembly {
 
     private static void atSite(ServerPlayer p,BlockPos origin) {
         ServerLevel w=p.serverLevel();
-        require(!p.isSpectator() && p.mayBuild() && p.getMainHandItem().is(KIT),"主手拿展开器，右击控制台预览自建基地");
+        var held=p.getMainHandItem();
+        require(!p.isSpectator() && p.mayBuild() && (held.is(Shuttle.RULE)||held.is(KIT)),
+            "站在基地外，主手拿联动尺或展开器右击控制台");
         require(origin.above().closerToCenterThan(p.position(),6) && !VSGameUtilsKt.isBlockInShipyard(w,origin),"请靠近待装配的控制台");
         require(w.getBlockState(origin).is(Blocks.IRON_BLOCK) && w.getBlockState(origin.above()).is(HELM),"控制台下方需要一个铁块作为龙骨");
     }
@@ -73,6 +76,7 @@ final class Assembly {
     private static final class Survey {
         final BlockPos origin;
         final ServerLevel w;
+        final Item tool;
         Set<BlockPos> allowed,additions;
         final Map<BlockPos,BlockState> blocks=new LinkedHashMap<>();
         final Map<BlockPos,DeckFixture> fixtures=new HashMap<>();
@@ -83,6 +87,7 @@ final class Assembly {
         Survey(ServerPlayer p,BlockPos origin){
             this.origin=origin.immutable();
             w=p.serverLevel();
+            tool=p.getMainHandItem().getItem();
             queue.add(this.origin);
             seen.add(origin.asLong());
         }
@@ -295,10 +300,11 @@ final class Assembly {
         try{
             require(p.isAlive()&&p.serverLevel()==survey.w,"测绘已停止");
             atSite(p,survey.origin);
+            require(p.getMainHandItem().is(survey.tool),"已更换工具，请重新测绘");
             survey.step(p,null,null);
             if(!survey.queue.isEmpty()){
                 measuring.put(p,survey);
-                p.displayClientMessage(Component.literal("已测绘 "+survey.blocks.size()+" 格 · 换下展开器取消"),true);
+                p.displayClientMessage(Component.literal("已测绘 "+survey.blocks.size()+" 格 · 换下工具取消"),true);
                 return;
             }
             var plan=clear(p,survey.plan(false));
@@ -315,7 +321,7 @@ final class Assembly {
         if(drive==null){
             buf.writeLong(ticket);
             if(ServerPlayNetworking.canSend(p,BUILD))buf.writeBlockPos(plan.origin);
-            previews.put(p,new Pending(w.dimension().location().toString(),w.getGameTime()+12000,ticket,plan));
+            previews.put(p,new Pending(w.dimension().location().toString(),w.getGameTime()+12000,ticket,plan,p.getMainHandItem().getItem()));
         }else{
             new Revision(plan.origin,ticket,drive.motors.size(),drive.room.valid()).write(buf);
             if(drive.slide.plan!=null)buf.writeBytes(drive.slide.plan.encode());
@@ -355,6 +361,7 @@ final class Assembly {
                 if(pending==null||ticket!=pending.ticket)return;
                 previews.remove(p);
                 require(pending.dimension.equals(w.dimension().location().toString()),"已切换维度");
+                require(p.getMainHandItem().is(pending.tool),"已更换工具，请重新测绘");
                 original=pending.plan;
                 origin=original.origin;
                 require(pending.until>=w.getGameTime(),"预览已过期");
@@ -399,6 +406,7 @@ final class Assembly {
         Plan plan;
         RigPlan rig;
         try {
+            require(p.getMainHandItem().is(pending.tool),"已更换工具，请重新测绘");
             plan=scan(p,pending.plan);
             require(plan.equals(pending.plan),"主体已变化，请重新预览");
             rig=fitted(plan,Hull.Mode.LAND);
@@ -421,7 +429,7 @@ final class Assembly {
             org.slf4j.LoggerFactory.getLogger("wayfarer").error("Custom assembly failed",ex);
             note(p,"物理装配中断，请检查存档和日志");return null;
         }
-        if(!p.isCreative())p.getMainHandItem().shrink(1);
+        if(!p.isCreative() && pending.tool==KIT)p.getMainHandItem().shrink(1);
         note(p,"基地装配完成 · 登上后右击控制台或龙骨，正前方朝北");
         return id;
     }

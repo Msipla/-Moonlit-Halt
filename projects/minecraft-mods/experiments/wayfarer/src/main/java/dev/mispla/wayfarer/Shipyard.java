@@ -16,7 +16,7 @@ final class Shipyard extends Screen {
     private static final String[] FIT={"精装    含舷灯灶","空舱    自行布置","骨架    自建外壁"};
     private int type,color,fit;
     private int motors;
-    private boolean guideOpen;
+    private boolean guideOpen,guideOnly;
     private int lesson;
     private RigPreview rigs=new RigPreview(false);
     private boolean marked, surveyed;
@@ -105,6 +105,11 @@ final class Shipyard extends Screen {
     private int deck;
     private boolean deckInitialized;
     private Instruments.Key deckDown,deckUp;
+    static Shipyard guide(){
+        var screen=new Shipyard(0);
+        screen.guideOpen=screen.guideOnly=true;
+        return screen;
+    }
     Shipyard(int settings) {
         super(Component.literal("远行屋 · 工坊"));
         type=settings>=Estuary.ID?3+settings-Estuary.ID:settings%3;
@@ -269,13 +274,15 @@ final class Shipyard extends Screen {
             if(editor!=null)option(row,top+h-53,112,"回到蓝图",()->minecraft.setScreen(editor));
             else option(row,top+h-53,112,"取消",this::onClose);
             String action=revision==null?"确认装配":fault!=null?"需先修补":!marked&&revision.hadRoom()?"改为开放甲板":"确认整备";
+            if(revision==null && minecraft.player!=null && !minecraft.player.isCreative()
+                    && minecraft.player.getMainHandItem().is(Wayfarer.KIT))action="装配 · 消耗展开器";
             var apply=option(row,top+h-29,112,action,this::confirm);
             if(rigs.installation!=null)apply.setMessage(Component.literal("请调整机械"));
             apply.active=rigs.installation==null&&(revision==null || fault==null);
             apply.accent=revision!=null && !marked && revision.hadRoom()?Instruments.ALERT:Instruments.GOLD;
             return;
         }
-        option(left+Math.min(133,split-left-72),top+4,68,guideOpen?"返回预设":"从零自建",()->{
+        if(!guideOnly)option(left+Math.min(133,split-left-72),top+4,68,guideOpen?"返回预设":"从零自建",()->{
             guideOpen=!guideOpen;open=false;resetView();rebuildWidgets();
         }).accent=Instruments.GOLD;
         if(guideOpen){
@@ -305,7 +312,7 @@ final class Shipyard extends Screen {
     private static final String[][] TIPS={
         {"保持底部、四周悬空","拆掉支架，朝北为前","大小和轮廓由你定"},
         {"底层嵌入铁块","上方放航行控制台","靠外沿，船外够得着"},
-        {"至少连入一台机组","站在外面，用展开器","右击控制台再装配","登船右击舵台驾驶"},
+        {"至少连入一台机组","站在船外，拿联动尺","右击控制台再装配","登船右击舵台驾驶"},
         {"蓝图里选「机械」","首座接管自动布局","再点材料图标换向","停稳后可在舵台整备"}
     };
     private Hull.Blueprint lesson(){
@@ -342,7 +349,7 @@ final class Shipyard extends Screen {
         g.drawString(font,"远行屋    /    工坊",left+30,top+10,Instruments.IVORY,false);
         g.drawString(font,guideOpen?"自建  /  "+(lesson+1)+"  ·  4":revision!=null?"自建基地   /   整备":motors>0?"自建基地   /   预览":"0"+(type+1)+"   "+Design.title(settings()),split+11,top+10,0xffffd794);
         float roomTravel=net.minecraft.util.Mth.clamp((now-started-300)/(Parlor.TICKS*50f),0,1);
-        String guide = guideOpen?"示例可旋转 · 不消耗展开器":inspectMode==TRIAL ?
+        String guide = guideOpen?"拖动旋转 · 联动尺可重复用":inspectMode==TRIAL ?
             parlor ? obstruction!=null?"橙框标出受阻位置":interior?"合成  /  制图  /  储物":
                 roomTravel<.36f?"01   伸出甲板":roomTravel<.63f?"02   升起花窗":roomTravel<1?"03   闭合天窗":"展开完成  ·  可掀顶查看内装" :
             balcony ? obstruction==null ? "外排九宫格 · 空手合成" : "橙框处需留出空间" :

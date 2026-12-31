@@ -58,6 +58,8 @@
   "block.wayfarer.gangway_step": "舷桥踏板",
   "tooltip.wayfarer.gangway.place": "自建基地 · 面朝岸边，将桥座嵌在甲板外沿。",
   "tooltip.wayfarer.gangway.use": "停稳后基地主人空手右击伸缩，最多三格。",
+  "tooltip.wayfarer.helm.build": "放在铁块上，接入机组，站在船外用联动尺右击。",
+  "tooltip.wayfarer.link_rule.build": "岸上主手持尺按 %s 看自建图纸。装配后保留尺子。",
   "tooltip.wayfarer.helm.controls": "双手空空时，潜行右击舵轮、车钟或红色制动钮。",
   "tooltip.wayfarer.helm.refit": "改建基地后，停稳并在驾驶台选择「基地整备」。",
   "block.wayfarer.balcony": "折叠阳台",

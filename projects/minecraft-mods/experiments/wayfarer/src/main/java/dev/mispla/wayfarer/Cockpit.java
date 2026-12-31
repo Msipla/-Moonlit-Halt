@@ -158,6 +158,11 @@ public final class Cockpit implements ClientModInitializer {
         down=key("down",InputConstants.UNKNOWN.getValue());
         brake=key("brake",InputConstants.UNKNOWN.getValue());
         panel=key("panel",InputConstants.KEY_G);
+        net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack,context,lines)->{
+            if(stack.is(Shuttle.RULE)&&!panel.isUnbound())
+                lines.add(Component.translatable("tooltip.wayfarer.link_rule.build",panel.getTranslatedKeyMessage())
+                    .withStyle(net.minecraft.ChatFormatting.GOLD));
+        });
         net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(
             Wayfarer.WING,net.minecraft.client.renderer.RenderType.cutout());
         ClientPlayNetworking.registerGlobalReceiver(Wayfarer.WING_EDIT,(client,handler,buf,sender)->{
@@ -306,6 +311,7 @@ public final class Cockpit implements ClientModInitializer {
                 }
                 if(ready)mc.setScreen(new Panel());
                 else if(held.is(Wayfarer.KIT))mc.setScreen(new Shipyard(Design.settings(held)));
+                else if(held.is(Shuttle.RULE))mc.setScreen(Shipyard.guide());
             }
             // Braking takes priority even if a turn or lift key remains held.
             if(ShiftDisplay.current()!=null||ShiftDisplay.approach()!=null){waitForRelease=true;return;}
