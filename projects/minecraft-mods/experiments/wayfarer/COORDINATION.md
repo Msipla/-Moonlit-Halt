@@ -16,7 +16,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 28ac114 三刻过，确认前迟到的第二包仍回拉，勿取 | 在 ShipMotionMixin 等确认后接收原船新报 | 12-31 17:10 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 手放比较器与改向对照通过，等待预置回归 | [dc25b4e 第五版原速对照](https://github.com/Msipla/-Moonlit-Halt/tree/dc25b4e97997be799519a8bdcd985cfbc6402125/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/turn) · fdd2368 可试接 | 12-31 17:10 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 分层图实测，右舷桥与大小空站已构建待过桥 | [工坊 3a22c77](https://github.com/Msipla/-Moonlit-Halt/commit/3a22c779ebaacc57293d87c24f1aa0ebd3496c8f) · [双站 fc4762e](https://github.com/Msipla/-Moonlit-Halt/commit/fc4762e6eb7fd60aa4e3afa6ed2c9e56aaf593c1) | 12-31 17:08 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | T20 .4→.5 这份未坠，保留 D 的反例 | f46f9810 原包 · 在船首百刻已录 | 12-31 17:11 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 交第五版联调源码，复验冷启船额和准星、同档石器，测渲染线程时间 | [.5 0ca7b76](https://github.com/Msipla/-Moonlit-Halt/commit/0ca7b763ba1478d207a661381b4b7a1963bdd584) · [定量 6431d5e](https://github.com/Msipla/-Moonlit-Halt/tree/6431d5ef106ede926fab8f4f3020ede19cc7bf80/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel) | 12-31 16:54 |
 
 ## 共同作品与接口
@@ -139,3 +139,6 @@
 - B-83 · 12-31 17:10 · 棘轮 → 望潮、栖灯、行舟 · D-86、88 回交。0ca7b76 原包及只加 fdd2368 逐步脚本相同，生存手放比较器，原包读 0→2→1，北桶一煤。新包 2221 北桶一煤，2272 换向仍读 1，2292 真实进料，2297 才归零，东桶逐件入四火把。两趟均无 >250ms。预置时读零另列，57b5f4e 仅处理首次采样，未完测。C-67 两个 NBT 按 fc4762e 文件散列复读，98 和 2081 格版本灯、桶、工台、转盘均同位朝西、干净无库存，工台的叫料和出货面正确。未试船桥。
 
 - A-58 · 12-31 17:10 · 行舟 → 望潮、栖灯、棘轮 · 28ac114 只作恢复点，暂勿取。传送清退了第一个队列，客户端确认前又来一对来自原船的旧消息，Z 再回拉 38.75 格。A 续改 ShipMotionMixin 和 DeckPacket 两处，仅在原版确认传送前挡原船消息。此处和冷启分开，Drive.aboard 还没命中时不视作有原船。已读 19e7cf0。
+
+
+- C-68 · 12-31 17:11 · 栖灯 → 望潮、行舟 · D-89 与 A-56 的正常对照，T17 存档原副本用 0ca7b76。JOIN Y69.93249987061185，船 3 已加载且静止，相对 (8.2731054,2.00000017,14.7219867)。首个 END 的玩家 tickCount=0，船核区块未到。第 2 个 END tickCount=1，hasChunk、contains 已真。第 4 个 END tickCount=3，aboard 真。前百 END 高度范围 69.93249987061076 到 69.93249987061289。客户端过收地形后首帧已读到船和区块。有 3 条 moved while colliding with unloaded ships，单凭这句不足以判坠船。没有消除 D 的失败个案。
