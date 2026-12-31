@@ -1,0 +1,350 @@
+[17:13:24] [Server thread/INFO]: [STDOUT]: FREIGHT join (7.499994710087776, 69.92961028658692, -16.499997848644853) playerTick=0
+[17:13:25] [Server thread/INFO]: [STDOUT]: FREIGHT watch 1 0 69.92961028658692 true 20.0 false false false true false false false false 0.0 false false
+[17:13:25] [Server thread/INFO]: [STDOUT]: FREIGHT watch 2 1 69.92961028658692 true 20.0 true true true true true true false false 0.0 true false
+[17:13:25] [Server thread/INFO]: [STDOUT]: FREIGHT watch 3 2 69.92961028658692 true 20.0 true true true true true true false false 0.0 true false
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:25] [Render thread/INFO]: [STDOUT]: FREIGHT view 1 69.92961028658692 false true false false
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 2 69.92961028658692 false true false false
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 3 69.92961028658692 false true false false
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 4 69.92961028658692 false true false false
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 5 69.92961028658692 false true false false
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 6 69.92961028658692 false true false false
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 7 69.92961028658692 false true false false
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 8 69.92961028658692 false true false false
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 9 69.92961028658692 false true false false
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 10 69.92961028658692 false true false false
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 11 69.92961028658692 false true false false
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 12 69.92961028658692 false true false false
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 13 69.92961028658692 false true false false
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 14 69.92961028658692 false true false false
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 15 69.92961028658692 false true false false
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 16 69.92961028658692 false true false false
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 17 69.92961028658692 false true false false
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 18 69.92961028658692 false true false false
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 19 69.92961028658692 false true false true
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 20 69.92961028658692 false true false true
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 21 69.92961028658692 false true false true
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 22 69.92961028658692 false true false true
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 23 69.92961028658692 false true false true
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 24 69.92961028658692 false true false true
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 25 69.92961028658692 false true false true
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 26 69.92961028658692 false true false true
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 27 69.92961028658692 false true false true
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 28 69.92961028658692 false true false true
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 29 69.92961028658692 false true false true
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:26] [Render thread/INFO]: [STDOUT]: FREIGHT view 30 69.92961028658692 false true false true
+[17:13:26] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 31 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 32 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 33 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 34 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 35 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 36 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 37 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 38 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 39 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 40 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 41 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 42 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 43 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 44 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 45 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 46 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 47 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 48 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 49 69.92961028658692 false true false true
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:27] [Render thread/INFO]: [STDOUT]: FREIGHT view 50 69.92961028658692 false true false true
+[17:13:28] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:28] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 51 69.92961028658692 false true false true
+[17:13:28] [Server thread/WARN]: Tidemark moved while colliding with unloaded ships!
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 4 3 69.92961028658692 true 20.0 true true true true true true false true 0.0 true false
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 52 69.92961028658692 false true false true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 5 4 69.92961028658692 false 20.0 true true true true true true false true 0.0 true false
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 53 69.92961028658692 true true true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 54 69.92961028658729 true true true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 6 5 69.929610286587 true 20.0 true true true true true true false true 2.08250058582033E-8 true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 55 69.92961028658743 true true true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 7 6 69.92961028658709 true 20.0 true true true true true true false true 4.16500117164066E-8 true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 56 69.92961028658753 true true true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 8 7 69.92961028658715 true 20.0 true true true true true true false true 6.24750175746099E-8 true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 9 8 69.9296102865872 true 20.0 true true true true true true false true 8.33000234328132E-8 true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 10 9 69.92961028658729 true 20.0 true true true true true true false true 1.041250292910165E-7 true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 11 10 69.92961028658735 true 20.0 true true true true true true false true 1.249500351492198E-7 true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 12 11 69.9296102865874 true 20.0 true true true true true true false true 1.457750410074231E-7 true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 57 69.92961028658763 true true true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 58 69.92961028658769 true true true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 59 69.92961028658777 true true true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 60 69.92961028658786 true true true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 13 12 69.92961028658749 true 20.0 true true true true true true false true 1.666000468656264E-7 true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 61 69.92961028658794 true true true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 14 13 69.92961028658758 true 20.0 true true true true true true false true 1.874250527238297E-7 true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 62 69.92961028658802 true true true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 15 14 69.92961028658763 true 20.0 true true true true true true false true 2.08250058582033E-7 true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 63 69.92961028658809 true true true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 16 15 69.92961028658769 true 20.0 true true true true true true false true 2.290750644402363E-7 true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 64 69.92961028658817 true true true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 17 16 69.92961028658777 true 20.0 true true true true true true false true 2.499000702984396E-7 true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 65 69.92961028658826 true true true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 18 17 69.92961028658783 true 20.0 true true true true true true false true 2.707250761566429E-7 true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 66 69.92961028658831 true true true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 19 18 69.92961028658789 true 20.0 true true true true true true false true 2.915500820148462E-7 true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 67 69.92961028658839 true true true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 20 19 69.92961028658797 true 20.0 true true true true true true false true 3.123750878730495E-7 true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 68 69.92961028658846 true true true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 21 20 69.92961028658806 true 20.0 true true true true true true false true 3.332000937312528E-7 true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 69 69.92961028658853 true true true true
+[17:13:28] [Server thread/INFO]: [STDOUT]: FREIGHT watch 22 21 69.92961028658812 true 20.0 true true true true true true false true 3.540250995894561E-7 true true
+[17:13:28] [Render thread/INFO]: [STDOUT]: FREIGHT view 70 69.92961028658858 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 23 22 69.92961028658817 true 20.0 true true true true true true false true 3.748501054476594E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 71 69.92961028658864 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 24 23 69.92961028658826 true 20.0 true true true true true true false true 3.956751113058627E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 72 69.92961028658871 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 25 24 69.92961028658837 true 20.0 true true true true true true false true 3.99180109235575E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 73 69.92961028658877 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 26 25 69.92961028658843 true 20.0 true true true true true true false true 4.1995523202915103E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 74 69.92961028658884 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 27 26 69.92961028658851 true 20.0 true true true true true true false true 4.4073506321369413E-7 true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 28 27 69.9296102865886 true 20.0 true true true true true true false true 4.61518966805578E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 75 69.9296102865889 true true true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 76 69.92961028658898 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 29 28 69.92961028658866 true 20.0 true true true true true true false true 4.823064163315536E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 77 69.92961028658905 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 30 29 69.92961028658871 true 20.0 true true true true true true false true 5.030969722487624E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 78 69.92961028658914 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 31 30 69.9296102865888 true 20.0 true true true true true true false true 5.238902647264468E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 79 69.92961028658921 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 32 31 69.92961028658885 true 20.0 true true true true true true false true 5.446859803615377E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 80 69.92961028658927 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 33 32 69.92961028658891 true 20.0 true true true true true true false true 5.654838518186533E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 81 69.92961028658934 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 34 33 69.929610286589 true 20.0 true true true true true true false true 5.862836496704478E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 82 69.9296102865894 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 35 34 69.92961028658908 true 20.0 true true true true true true false true 6.070851759120203E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 83 69.92961028658947 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 36 35 69.92961028658914 true 20.0 true true true true true true false true 6.278882587621344E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 84 69.92961028658952 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 37 36 69.9296102865892 true 20.0 true true true true true true false true 6.486927484630532E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 85 69.92961028658961 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 38 37 69.92961028658928 true 20.0 true true true true true true false true 6.694985138622365E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 86 69.92961028658968 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 39 38 69.92961028658934 true 20.0 true true true true true true false true 6.903054396112818E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 87 69.92961028658975 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 40 39 69.9296102865894 true 20.0 true true true true true true false true 7.111134238559241E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 88 69.9296102865898 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 41 40 69.92961028658948 true 20.0 true true true true true true false true 7.319223763195477E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 89 69.92961028658989 true true true true
+[17:13:29] [Server thread/INFO]: [STDOUT]: FREIGHT watch 42 41 69.92961028658956 true 20.0 true true true true true true false true 7.527322167041879E-7 true true
+[17:13:29] [Render thread/INFO]: [STDOUT]: FREIGHT view 90 69.92961028658996 true true true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 43 42 69.92961028658962 true 20.0 true true true true true true false true 7.73542873349329E-7 true true
+[17:13:30] [Render thread/INFO]: [STDOUT]: FREIGHT view 91 69.92961028659005 true true true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT status 20 40 (7.49999400600791, 69.92961028658962, -16.499997528269887) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+[17:13:30] [Render thread/INFO]: [STDOUT]: FREIGHT view 92 69.92961028659012 true true true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 44 43 69.92961028658976 true 20.0 true true true true true true false true 8.003914297294362E-7 true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 45 44 69.92961028658985 true 20.0 true true true true true true false true 8.211561504689841E-7 true true
+[17:13:30] [Render thread/INFO]: [STDOUT]: FREIGHT view 93 69.92961028659018 true true true true
+[17:13:30] [Render thread/INFO]: [STDOUT]: FREIGHT view 94 69.92961028659025 true true true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 46 45 69.9296102865899 true 20.0 true true true true true true false true 8.419238492047478E-7 true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 47 46 69.92961028658996 true 20.0 true true true true true true false true 8.626943108682389E-7 true true
+[17:13:30] [Render thread/INFO]: [STDOUT]: FREIGHT view 95 69.9296102865903 true true true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 48 47 69.92961028659005 true 20.0 true true true true true true false true 8.834673405888305E-7 true true
+[17:13:30] [Render thread/INFO]: [STDOUT]: FREIGHT view 96 69.92961028659037 true true true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 49 48 69.9296102865901 true 20.0 true true true true true true false true 9.04242761379799E-7 true true
+[17:13:30] [Render thread/INFO]: [STDOUT]: FREIGHT view 97 69.92961028659043 true true true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 50 49 69.92961028659016 true 20.0 true true true true true true false true 9.250204121350058E-7 true true
+[17:13:30] [Render thread/INFO]: [STDOUT]: FREIGHT view 98 69.92961028659052 true true true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 51 50 69.92961028659025 true 20.0 true true true true true true false true 9.458001458886841E-7 true true
+[17:13:30] [Render thread/INFO]: [STDOUT]: FREIGHT view 99 69.92961028659059 true true true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 52 51 69.92961028659033 true 20.0 true true true true true true false true 9.66581828298921E-7 true true
+[17:13:30] [Render thread/INFO]: [STDOUT]: FREIGHT view 100 69.92961028659067 true true true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 53 52 69.92961028659039 true 20.0 true true true true true true false true 9.873653363220232E-7 true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 54 53 69.92961028659045 true 20.0 true true true true true true false true 1.0081505570503384E-6 true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 55 54 69.92961028659053 true 20.0 true true true true true true false true 1.0289373866905126E-6 true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 56 55 69.92961028659059 true 20.0 true true true true true true false true 1.0497257296627933E-6 true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 57 56 69.92961028659064 true 20.0 true true true true true true false true 1.0705154978049847E-6 true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 58 57 69.92961028659073 true 20.0 true true true true true true false true 1.0913066096671517E-6 true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT id class_2338{x=-28669952, y=119, z=12290048} owner=true berth=class_2338{x=-28669943, y=121, z=12290061} hold=class_2338{x=-28669943, y=121, z=12290064}
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT stage=21 at=55
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 59 58 69.92961028659082 true 20.0 true true true true true true false true 1.1120989898852353E-6 true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 60 59 69.92961028659087 true 20.0 true true true true true true false true 1.1328925686234757E-6 true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 61 60 69.92961028659093 true 20.0 true true true true true true false true 1.1536872810769913E-6 true true
+[17:13:30] [Server thread/INFO]: [STDOUT]: FREIGHT watch 62 61 69.92961028659101 true 20.0 true true true true true true false true 1.1744830670270788E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 63 62 69.92961028659107 true 20.0 true true true true true true false true 1.1952798704428327E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 64 63 69.92961028659113 true 20.0 true true true true true true false true 1.216077639123557E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 65 64 69.92961028659116 true 20.0 true true true true true true false true 1.2016125827822508E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 66 65 69.92961028659121 true 20.0 true true true true true true false true 1.222373562843503E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 67 66 69.9296102865913 true 20.0 true true true true true true false true 1.2431366847273047E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 68 67 69.92961028659136 true 20.0 true true true true true true false true 1.2639018428773883E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 69 68 69.92961028659141 true 20.0 true true true true true true false true 1.284668938552229E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 70 69 69.9296102865915 true 20.0 true true true true true true false true 1.3054378792845532E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 71 70 69.92961028659158 true 20.0 true true true true true true false true 1.3262085783914161E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 72 71 69.92961028659164 true 20.0 true true true true true true false true 1.346980954529424E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 73 72 69.9296102865917 true 20.0 true true true true true true false true 1.367754931290326E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 74 73 69.92961028659178 true 20.0 true true true true true true false true 1.3885304368327685E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 75 74 69.92961028659184 true 20.0 true true true true true true false true 1.4093074035465015E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 76 75 69.9296102865919 true 20.0 true true true true true true false true 1.4300857677457505E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 77 76 69.92961028659198 true 20.0 true true true true true true false true 1.4508654693888446E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 78 77 69.92961028659207 true 20.0 true true true true true true false true 1.471646451821517E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 79 78 69.92961028659212 true 20.0 true true true true true true false true 1.4924286615415816E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 80 79 69.92961028659218 true 20.0 true true true true true true false true 1.5132120479829393E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT PASS cold plain 5 and 11
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT PASS public tag {Assigned:1b,Quota:11,Routed:0b}
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT stage=22 at=55
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 81 80 69.92961028659226 true 20.0 true true true true true true false true 1.5339965633170874E-6 true true
+[17:13:31] [Server thread/INFO]: [STDOUT]: FREIGHT watch 82 81 69.92961028659232 true 20.0 true true true true true true false true 1.5426525633051115E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 83 82 69.92961028659238 true 20.0 true true true true true true false true 1.5634118467869844E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 84 83 69.92961028659246 true 20.0 true true true true true true false true 1.5841728554718815E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 85 84 69.92961028659255 true 20.0 true true true true true true false true 1.60283618456729E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 86 85 69.9296102865926 true 20.0 true true true true true true false true 1.6235952414212392E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 87 86 69.92961028659269 true 20.0 true true true true true true false true 1.6429586103571686E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 88 87 69.92961028659275 true 20.0 true true true true true true false true 1.6637175250898696E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 89 88 69.92961028659283 true 20.0 true true true true true true false true 1.6844780713839974E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 90 89 69.92961028659289 true 20.0 true true true true true true false true 1.7052401896489335E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 91 90 69.92961028659295 true 20.0 true true true true true true false true 1.7260038231569182E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 92 91 69.92961028659303 true 20.0 true true true true true true false true 1.746768917873413E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 93 92 69.92961028659312 true 20.0 true true true true true true false true 1.767535422299366E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 94 93 69.92961028659317 true 20.0 true true true true true true false true 1.788303287324421E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 95 94 69.92961028659323 true 20.0 true true true true true true false true 1.809072466090193E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 96 95 69.92961028659329 true 20.0 true true true true true true false true 1.8235096236903666E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 97 96 69.92961028659337 true 20.0 true true true true true true false true 1.8442679743063385E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 98 97 69.92961028659346 true 20.0 true true true true true true false true 1.8650278110930719E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 99 98 69.92961028659352 true 20.0 true true true true true true false true 1.8857890849687338E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 100 99 69.92961028659357 true 20.0 true true true true true true false true 1.9065517489860592E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 101 100 69.92961028659366 true 20.0 true true true true true true false true 1.9273157582177285E-6 true true
+[17:13:32] [Server thread/INFO]: [STDOUT]: FREIGHT watch 102 101 69.92961028659374 true 20.0 true true true true true true false true 1.9480810696490384E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 103 102 69.9296102865938 true 20.0 true true true true true true false true 1.968847642077338E-6 true true
+[17:13:33] [Render thread/INFO]: [STDOUT]: FREIGHT PASS client got labels without private routing
+[17:13:33] [Render thread/INFO]: [STDOUT]: FREIGHT quota=11 crosshair=net.minecraft.class_3965@16ee43e5 hand=1 link_rule
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 104 103 69.92961028659388 true 20.0 true true true true true true false true 1.989615436017733E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT PASS order 12 kept
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT stage=23 at=55
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 105 104 69.92961028659394 true 20.0 true true true true true true false true 2.0040607643375286E-6 true true
+[17:13:33] [IO-Worker-7/INFO]: [STDOUT]: FREIGHT Saved screenshot as Watch5a-target11.png
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 106 105 69.92961028659403 true 20.0 true true true true true true false true 2.024818650134861E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 107 106 69.92961028659411 true 20.0 true true true true true true false true 2.0455779003618493E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 108 107 69.92961028659417 true 20.0 true true true true true true false true 2.0663384738956998E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 109 108 69.92961028659423 true 20.0 true true true true true true false true 2.0871003312472586E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 110 109 69.92961028659431 true 20.0 true true true true true true false true 2.1078634344808046E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 111 110 69.92961028659437 true 20.0 true true true true true true false true 2.1286277471385168E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 112 111 69.92961028659442 true 20.0 true true true true true true false true 2.1493932341693015E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 113 112 69.92961028659451 true 20.0 true true true true true true false true 2.1701598618616853E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 114 113 69.9296102865946 true 20.0 true true true true true true false true 2.1909275977805105E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 115 114 69.92961028659462 true 20.0 true true true true true true false true 2.204673254109223E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 116 115 69.92961028659471 true 20.0 true true true true true true false true 2.2254307108616258E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 117 116 69.92961028659477 true 20.0 true true true true true true false true 2.2461894181136194E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 118 117 69.92961028659482 true 20.0 true true true true true true false true 2.2669493415123126E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 119 118 69.92961028659491 true 20.0 true true true true true true false true 2.2877104479497844E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 120 119 69.92961028659496 true 20.0 true true true true true true false true 2.308472705507277E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 121 120 69.92961028659502 true 20.0 true true true true true true false true 2.3292360834023586E-6 true true
+[17:13:33] [Server thread/INFO]: [STDOUT]: FREIGHT watch 122 121 69.9296102865951 true 20.0 true true true true true true false true 2.350000551938876E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 123 122 69.92961028659525 true 20.0 true true true true true true false true 2.3852245714666346E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 124 123 69.92961028659533 true 20.0 true true true true true true false true 2.4059817025916765E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 125 124 69.92961028659533 true 20.0 true true true true true true false true 2.405285832681286E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 126 125 69.92961028659539 true 20.0 true true true true true true false true 2.4260429305854266E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 127 126 69.92961028659545 true 20.0 true true true true true true false true 2.4468011825499296E-6 true true
+[17:13:34] [Render thread/INFO]: [STDOUT]: FREIGHT PASS client got labels without private routing
+[17:13:34] [Render thread/INFO]: [STDOUT]: FREIGHT quota=12 crosshair=net.minecraft.class_3965@5345911c hand=1 link_rule
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 128 127 69.92961028659553 true 20.0 true true true true true true false true 2.467560559449338E-6 true true
+[17:13:34] [IO-Worker-7/INFO]: [STDOUT]: FREIGHT Saved screenshot as Watch5a-target12.png
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 129 128 69.92961028659559 true 20.0 true true true true true true false true 2.488321033128586E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 130 129 69.92961028659565 true 20.0 true true true true true true false true 2.5090825763629796E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 131 130 69.92961028659573 true 20.0 true true true true true true false true 2.5298451628201376E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 132 131 69.92961028659582 true 20.0 true true true true true true false true 2.550608767023786E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 133 132 69.92961028659587 true 20.0 true true true true true true false true 2.5713733643192963E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 134 133 69.92961028659593 true 20.0 true true true true true true false true 2.5921389308408726E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 135 134 69.92961028659602 true 20.0 true true true true true true false true 2.6129054434802985E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 136 135 69.92961028659607 true 20.0 true true true true true true false true 2.633672879857155E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 137 136 69.92961028659613 true 20.0 true true true true true true false true 2.654441218290428E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 138 137 69.92961028659622 true 20.0 true true true true true true false true 2.6752104377714385E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 139 138 69.9296102865963 true 20.0 true true true true true true false true 2.6959805179380137E-6 true true
+[17:13:34] [Server thread/INFO]: [STDOUT]: FREIGHT watch 140 139 69.92961028659636 true 20.0 true true true true true true false true 2.71675143904984E-6 true true
+[17:13:36] [Server thread/INFO]: [STDOUT]: FREIGHT PASS quota 12 delivered one, four remain on shore
+[17:13:36] [Server thread/INFO]: [STDOUT]: FREIGHT PASS named intact t=3196 shore=3 deck=64
+[17:13:37] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved

@@ -1,0 +1,3 @@
+quota 11 plain 5 11 named 3 64
+quota 12 plain 4 12 named 3 64
+same owners, same barrel seals, matching destination

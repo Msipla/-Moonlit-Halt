@@ -1,0 +1,14 @@
+Watch4a.txt
+deck blocks 2 /support 2 /same ship 2 /static 1 /owner drive 2 /headroom 2 /fall - /ready 2 /inside 2 /crew 4 /
+server count 140 Y first, min, final 69.9296 69.9296 69.9296
+client first chunk 1 ship 53 ready 17
+Y steps > 0.6 []
+server ticks with verified floor/headroom/static hull, fall and no major XZ movement 0
+client min Y 69.9296
+Watch5a.txt
+deck blocks 2 /support 2 /same ship 2 /static 1 /owner drive 2 /headroom 2 /fall - /ready 4 /inside 2 /crew 6 /
+server count 140 Y first, min, final 69.9296 69.9296 69.9296
+client first chunk 1 ship 53 ready 19
+Y steps > 0.6 []
+server ticks with verified floor/headroom/static hull, fall and no major XZ movement 0
+client min Y 69.9296
