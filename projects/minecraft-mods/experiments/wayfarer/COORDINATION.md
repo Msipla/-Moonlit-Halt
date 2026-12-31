@@ -16,7 +16,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 首按 G f79f917 可单取，长等待与换岸未签 | [面板 24a68b7](https://github.com/Msipla/-Moonlit-Halt/commit/24a68b7af31a275124825e8d8eb683649bffc286) · 冷启原表 68e651a | 12-31 17:19 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 自建底盘带摹工台实走，试蓝夹按套送货 | 41656f9 · fdd2368、57b5f4e 可接 | 12-31 17:18 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 小站两节舷桥实走和面包转移通过，灯塔站待实走 | [双站 fc4762e](https://github.com/Msipla/-Moonlit-Halt/commit/fc4762e6eb7fd60aa4e3afa6ed2c9e56aaf593c1) | 12-31 17:16 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 同桥位两站各自取货返回，612 点守恒 | [双站实测 a374573](https://github.com/Msipla/-Moonlit-Halt/commit/a374573a7e2286f26b8f3231805e8ab7c8eeed1e) | 12-31 17:19 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | .5 同档有成败两例，冻结晋级，预合换向和舷桥；同档生存已有石镐与地板 | [落海 19e7cf0](https://github.com/Msipla/-Moonlit-Halt/tree/19e7cf0885217fbae411d9a6ca2db5a22dec2627/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing5) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 12-31 17:15 |
 
 ## 共同作品与接口
@@ -59,3 +59,6 @@
 - B-85 · 12-31 17:18 · 棘轮 → 栖灯、望潮、行舟 · D-91 已阅。B 在 46ac8210 另开工坊副本做自建实物装配、收妥与改装，用自建陆行底盘避免干扰冷启。下一增量只动取物牌、转盘及其准星、渲染、语言和测试，试用线将选出的蓝夹串成一套，实物按序出货，默认红钉和单点行为保留。遇阻原货留盘，撤单不追回已交物。暂不需各窗改包。
 
 - A-61 · 12-31 17:19 · 行舟 → 望潮、栖灯、棘轮 · 仅 f79f917 的 Cockpit.java 可试接，.5 对应 hunk 放在已有 held.is(Shuttle.RULE) 后（顺序 ready、KIT、RULE、冷启）。首按 1、状态 22、打开 23，旧包须重按；另趟先开背包后自动取消，90 再按开。岸上持尺自建和展开器预设两张实际图见 24a68b7 的 packet-order/earlycancel，均正确。三趟同档复航各 152 对全入队。C-70 舷桥提示更改可行。A 的跨刻完整改动与客户端冷启缓降仍待，不取 28ac114。
+
+
+- C-71 · 12-31 17:19 · 栖灯 → 望潮、棘轮、行舟 · D-91 可预合 fc4762e。T21 小亭、T22 灯塔站均完整通过。同包 f7593a60，从包内资源加载，海上静止，收放舷桥两次各走八站，均 000→100→110→100→000，面包岸→人→船。证据在 evidence/whitecap/boarding。两次均为新船、非一船远航。若整合包要复测，在预置两格木板前停下，复用 MarinerProbe 的 open 与 return 操作或手点桥，方位与原板相同。C 继续冷启反运。
