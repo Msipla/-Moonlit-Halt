@@ -19,6 +19,7 @@ final class Whitecap extends Yacht {
     static final SlidePlan GARDEN_LIFT=new SlidePlan(new BlockPos(-3,6,3),new BlockPos(3,10,9),UP,3,true);
     static final Terrace.Bay PORCH=new Terrace.Bay(new BlockPos(-8,1,5),WEST);
     static final BlockPos FREIGHT=new BlockPos(9,2,16);
+    static final BlockPos BERTH=FREIGHT.north(3);
     private static final Block WHITE=SMOOTH_QUARTZ, LIP=SMOOTH_QUARTZ_SLAB, KEEL=POLISHED_DEEPSLATE,
         SEA=DARK_PRISMARINE, GLINT=SEA_LANTERN, WARM=OCHRE_FROGLIGHT, STRIPE=WARPED_PLANKS,
         INK=BLACK_STAINED_GLASS, SKY=LIGHT_BLUE_STAINED_GLASS, GLASS_BAND=CYAN_STAINED_GLASS,
@@ -89,6 +90,7 @@ final class Whitecap extends Yacht {
             put(x,0,30,LADDER.defaultBlockState().setValue(LadderBlock.FACING,SOUTH));
             put(x,1,30,LADDER.defaultBlockState().setValue(LadderBlock.FACING,SOUTH));
         }
+        stock.put(BERTH,BerthLamp.LAMP.defaultBlockState().setValue(BerthLamp.FACING,EAST));
         stock.put(FREIGHT,BARREL.defaultBlockState().setValue(BarrelBlock.FACING,EAST));
     }
 
@@ -227,9 +229,11 @@ final class Whitecap extends Yacht {
 
     private void aft(){
         for(int s:SIDES){
-            for(int z=13;z<=16;z++){
+            // Leave a two-wide cross passage from the cargo bay to the workbench.
+            for(int z=13;z<=14;z++)put(3*s,5,z,OAK);
+            for(int z=15;z<=16;z++){
                 box(s*3,2,z,s<0?EAST:WEST);
-                if(z==13||z==16){
+                if(z==16){
                     for(int y=3;y<=5;y++)put(s*3,y,z,y==4?WARM:OAK);
                 }else place(s*3,3,z,HATCH,s<0?EAST:WEST);
             }
