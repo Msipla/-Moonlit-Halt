@@ -42,6 +42,12 @@ final class OrderPanelRenderer implements BlockEntityRenderer<OrderPanel.Face> {
             var glass=down?(source.waiting()?REDSTONE_BLOCK:HONEYCOMB_BLOCK):sold||empty?POLISHED_DEEPSLATE:SEA_LANTERN;
             mesh.box(base,down?STRIPPED_SPRUCE_WOOD:DARK_PRISMARINE,light,x,y,z-.032f,.393f,.385f,.083f);
             mesh.box(base,glass,empty?light:LightTexture.FULL_BRIGHT,x-.138f,y-.143f,z+.016f,.062f,.035f,.02f);
+            if(panel.watches(i)){
+                // A pair of blue jaws closes around the stock lamp. The red stud stays independent.
+                for(int side=-1;side<=1;side+=2)
+                    mesh.box(base,LIGHT_BLUE_CONCRETE,LightTexture.FULL_BRIGHT,
+                            x-.138f+side*.043f,y-.143f,z+.03f,.018f,.066f,.021f);
+            }
             if(panel.bellKey()==i){
                 mesh.box(base,CUT_COPPER,light,x-.146f,y+.131f,z+.019f,.076f,.076f,.023f);
                 mesh.box(base,REDSTONE_BLOCK,panel.lit()?LightTexture.FULL_BRIGHT:light,x-.146f,y+.131f,z+.039f,.05f,.05f,.019f);

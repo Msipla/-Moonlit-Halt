@@ -53,6 +53,7 @@ final class OrderPanel extends BaseEntityBlock {
         lines.add(Component.translatable("tooltip.wayfarer.order_panel").withStyle(ChatFormatting.AQUA));
         lines.add(Component.translatable("tooltip.wayfarer.order_panel.use").withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable("tooltip.wayfarer.order_panel.bell").withStyle(ChatFormatting.YELLOW));
+        lines.add(Component.translatable("tooltip.wayfarer.order_panel.set").withStyle(ChatFormatting.AQUA));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FRONT);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext c){
@@ -103,7 +104,7 @@ final class OrderPanel extends BaseEntityBlock {
         return false;
     }
     @Override public int getAnalogOutputSignal(BlockState s,Level w,BlockPos pos){
-        if(!(w.getBlockEntity(pos) instanceof Face panel)||panel.bellKey()<0)return 0;
+        if(!(w.getBlockEntity(pos) instanceof Face panel)||!panel.readable())return 0;
         int count=panel.stock(panel.source());
         // A remote wheel cannot notify the comparator next to this panel. Start a
         // sparse watch on first read. Gauges sample independently and need no watch.
@@ -114,7 +115,7 @@ final class OrderPanel extends BaseEntityBlock {
         return count;
     }
     @Override public void tick(BlockState s,ServerLevel w,BlockPos pos,RandomSource random){
-        if(!(w.getBlockEntity(pos) instanceof Face panel)||panel.bellKey()<0||!hasReader(w,pos))return;
+        if(!(w.getBlockEntity(pos) instanceof Face panel)||!panel.readable()||!hasReader(w,pos))return;
         int count=panel.stock(panel.source());
         w.scheduleTick(pos,this,8);
         if(panel.last!=count){
@@ -133,8 +134,8 @@ final class OrderPanel extends BaseEntityBlock {
 
     @Override public InteractionResult use(BlockState state,Level w,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
         var held=player.getMainHandItem();
-        boolean dust=held.is(Items.REDSTONE)&&hit.getDirection()==state.getValue(FRONT);
-        if(hand!=InteractionHand.MAIN_HAND||(!held.isEmpty()&&!held.is(Shuttle.RULE)&&!dust))return InteractionResult.PASS;
+        boolean setting=(held.is(Items.REDSTONE)||held.is(Items.COMPARATOR))&&hit.getDirection()==state.getValue(FRONT);
+        if(hand!=InteractionHand.MAIN_HAND||(!held.isEmpty()&&!held.is(Shuttle.RULE)&&!setting))return InteractionResult.PASS;
         if(player instanceof ServerPlayer p&&p.mayBuild()&&Interior.inReach(p,pos)&&w.mayInteract(p,pos)
                 &&w.getBlockEntity(pos) instanceof Face panel)panel.tap(p,hit);
         return InteractionResult.sidedSuccess(w.isClientSide);
@@ -143,6 +144,7 @@ final class OrderPanel extends BaseEntityBlock {
     static final class Face extends BlockEntity {
         private BlockPos offset;
         private int bell=-1;
+        private int watched; // One bit per dish. Zero keeps the original red stud readout.
         private int last=-1; // Unsaved comparator sample. Never used for orders.
         private boolean powered;
         Face(BlockPos p,BlockState s){super(TYPE,p,s);}
@@ -157,6 +159,7 @@ final class OrderPanel extends BaseEntityBlock {
         }
         private void point(BlockPos delta){
             offset=delta;
+            watched=0;
             bell=-1;
             powered=false;
             sync();
@@ -167,7 +170,18 @@ final class OrderPanel extends BaseEntityBlock {
         }
         int bellKey(){return bell;}
         boolean lit(){return powered;}
+        boolean watches(int slot){return (watched&(1<<slot))!=0;}
+        boolean readable(){return watched!=0||bell>=0;}
+        void toggleWatch(int slot){watched^=1<<slot;}
+        // A set is one available item per marked dish. No reservations or extra orders.
+        int sets(Carousel.Wheel wheel){
+            if(wheel==null||watched==0)return 0;
+            int count=Integer.MAX_VALUE;
+            for(int i=0;i<4;i++)if(watches(i))count=Math.min(count,wheel.available(i));
+            return Math.max(0,count);
+        }
         int stock(Carousel.Wheel wheel){
+            if(watched!=0)return Math.min(15,sets(wheel));
             return bell<0||wheel==null?0:Math.max(0,Math.min(15,wheel.available(bell)));
         }
 
@@ -217,15 +231,24 @@ final class OrderPanel extends BaseEntityBlock {
             int slot=key(hit);
             if(slot<0){hint(p,"aim");return;}
             var wheel=source();
-            if(p.getMainHandItem().is(Items.REDSTONE)){
-                if(slot!=bell&&(wheel==null||!wheel.canOperate(p,slot))){
+            boolean compare=p.getMainHandItem().is(Items.COMPARATOR);
+            if(compare||p.getMainHandItem().is(Items.REDSTONE)){
+                boolean remove=compare?watches(slot):slot==bell;
+                if(!remove&&(wheel==null||!wheel.canOperate(p,slot))){
                     hint(p,offset==null?"setup":"missing");
                     return;
                 }
                 Linkage.take(p);
-                teach(slot,level.hasNeighborSignal(worldPosition));
+                if(compare){
+                    toggleWatch(slot);
+                    if(watched==0)hint(p,bell<0?"off":"single");
+                    else p.displayClientMessage(Component.translatable("message.wayfarer.order_panel.set",
+                            Integer.bitCount(watched),sets(wheel)),true);
+                }else{
+                    teach(slot,level.hasNeighborSignal(worldPosition));
+                    hint(p,bell<0?"forget":"bell");
+                }
                 sync();
-                hint(p,bell<0?"forget":"bell");
                 click(slot);
                 return;
             }
@@ -238,6 +261,7 @@ final class OrderPanel extends BaseEntityBlock {
         @Override protected void saveAdditional(CompoundTag n){
             super.saveAdditional(n);
             if(offset!=null)n.putLong("Source",offset.asLong());
+            if(watched!=0)n.putByte("Watched",(byte)watched);
             if(bell>=0){
                 n.putByte("BellKey",(byte)bell);
                 n.putBoolean("BellPowered",powered);
@@ -247,6 +271,8 @@ final class OrderPanel extends BaseEntityBlock {
             super.load(n);
             BlockPos value=BlockPos.of(n.getLong("Source"));
             offset=reachable(value)?value:null;
+            int mask=n.contains("Watched",Tag.TAG_BYTE)?n.getByte("Watched"):0;
+            watched=offset!=null&&mask>0&&mask<=15?mask:0;
             int key=n.contains("BellKey",Tag.TAG_BYTE)?n.getByte("BellKey"):-1;
             bell=offset!=null&&key>=0&&key<4?key:-1;
             powered=bell>=0&&n.getBoolean("BellPowered");

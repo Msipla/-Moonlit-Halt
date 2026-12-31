@@ -58,12 +58,52 @@ final class CarouselTest {
         require(!panel.readyForAssembly()&&panel.links().equals(java.util.List.of(origin.relative(face,16))),"unloaded source");
         require(panel.bellKey()==-1&&panel.signal(true)<0,"old signs ignore power");
         checkBell(panel,state);
+        sets(panel,state);
         var relocated=new OrderPanel.Face(origin.above(4),state);
         relocated.load(panel.getUpdateTag());
         require(relocated.links().equals(java.util.List.of(origin.above(4).relative(face,16))),"relative link");
         n.putLong("Source",BlockPos.ZERO.relative(face,16).above().asLong());
         relocated.load(n);
         require(relocated.links().isEmpty()&&relocated.getUpdateTag().isEmpty(),"out of range");
+    }
+    private static void sets(OrderPanel.Face linked,net.minecraft.world.level.block.state.BlockState state){
+        var panel=new OrderPanel.Face(linked.getBlockPos(),state);
+        var tray=wheel(linked.facing());
+        for(int i=0;i<4;i++)tray.setItem(i,new ItemStack(Items.BREAD,32-i*9));
+        require(tray.clip(2),"reserve one ingredient");
+        // Independent reference counts, including a clipped slot and stock over 15.
+        int[] free={32,23,13,5};
+        for(int mask=1;mask<=15;mask++){
+            panel.load(linked.getUpdateTag());
+            int expected=64;
+            for(int i=0;i<4;i++)if((mask&(1<<i))!=0){
+                panel.toggleWatch(i);
+                expected=Math.min(expected,free[i]);
+            }
+            panel.load(panel.saveWithoutMetadata());
+            require(panel.readable()&&panel.sets(tray)==expected&&panel.stock(tray)==Math.min(15,expected),"complete sets");
+            require(panel.signal(true)<0&&panel.stock(null)==0&&tray.stowed(),"read without ordering");
+            panel.teach(1,true);
+            panel.load(panel.getUpdateTag());
+            require(panel.stock(tray)==Math.min(15,expected)&&panel.signal(true)<0,"keep red stud latched");
+            for(int i=0;i<4;i++){
+                var keep=tray.removeItemNoUpdate(i);
+                require((panel.stock(tray)==0)==panel.watches(i),"only watched shortages matter");
+                tray.setItem(i,keep);
+                if(i==2)require(tray.clip(i),"restore sample");
+            }
+            for(int i=0;i<4;i++)if(panel.watches(i))panel.toggleWatch(i);
+            require(!panel.getUpdateTag().contains("Watched")&&panel.stock(tray)==15,"legacy stock resumes");
+            require(panel.signal(false)<0&&panel.signal(true)==1,"red stud still selects one");
+        }
+        var broken=linked.getUpdateTag();
+        broken.putByte("Watched",(byte)17);
+        panel.load(broken);
+        require(!panel.readable(),"invalid mask");
+        broken.putByte("Watched",(byte)5);
+        broken.remove("Source");
+        panel.load(broken);
+        require(!panel.readable()&&panel.getUpdateTag().isEmpty(),"unlinked mask");
     }
     private static void checkBell(OrderPanel.Face original,net.minecraft.world.level.block.state.BlockState state){
         var face=new OrderPanel.Face(original.getBlockPos(),state);

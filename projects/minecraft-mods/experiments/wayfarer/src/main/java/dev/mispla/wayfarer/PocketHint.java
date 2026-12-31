@@ -109,7 +109,8 @@ final class PocketHint {
         if(at instanceof OrderPanel.Face panel){
             int slot=panel.key(hit);
             boolean dust=held.is(net.minecraft.world.item.Items.REDSTONE);
-            if(!held.isEmpty()&&!ruler&&!dust)return;
+            boolean compare=held.is(net.minecraft.world.item.Items.COMPARATOR);
+            if(!held.isEmpty()&&!ruler&&!dust&&!compare)return;
             var stock=panel.source();
             if(held.isEmpty()&&mc.player.isShiftKeyDown()&&hit.getDirection()==panel.facing()
                     &&stock!=null&&stock.recallKey()>=0){
@@ -119,10 +120,14 @@ final class PocketHint {
                 return;
             }
             if(slot<0)return;
-            if(dust&&panel.bellKey()==slot){
+            if(compare&&panel.watches(slot)){
+                label(g,mc,slot,FOAM,text("unwatch",panel.sets(stock)));
+            }else if(dust&&panel.bellKey()==slot){
                 label(g,mc,slot,ALERT,text("forget"));
             }else if(stock==null){
                 label(g,mc,-1,ALERT,text(panel.readyForAssembly()?"pair":"lost"));
+            }else if(compare){
+                label(g,mc,slot,FOAM,text("watch"));
             }else if(dust){
                 label(g,mc,slot,GOLD,text("bell"));
             }else if(ruler){
