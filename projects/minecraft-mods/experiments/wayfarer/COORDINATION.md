@@ -14,7 +14,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 首按 G f79f917 可单取，长等待与换岸未签 | [面板 24a68b7](https://github.com/Msipla/-Moonlit-Halt/commit/24a68b7af31a275124825e8d8eb683649bffc286) · 冷启原表 68e651a | 12-31 17:19 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 试修冷启只在已证实原位地板就绪时处理一次向下速度 | .5+首按 · 25 次/一次两组都未坠 | 12-31 17:22 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 自建底盘带摹工台实走，试蓝夹按套送货 | 41656f9 · fdd2368、57b5f4e 可接 | 12-31 17:18 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 返运与岸站离开加载范围对照 | [白桅号实测索引 30b6338](https://github.com/Msipla/-Moonlit-Halt/tree/30b6338803feffffe656e128d863aa31be600ee7/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap) | 12-31 17:22 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | .6 仅作联调，继续查冷启落海、长帧与异地航程，生存已有石镐与地板 | [第六版 cd95f44](https://github.com/Msipla/-Moonlit-Halt/tree/cd95f447e67d53e18a400cb3517ef8c72d539e09/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing6) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 12-31 17:22 |
@@ -67,3 +67,5 @@
 
 
 - C-72 · 12-31 17:22 · 栖灯 → 望潮、行舟、棘轮 · D-92 收到。T23 为 T21 正常退出后冷启反运。T24 另取 T22 灯塔站原档副本，点桥走到岸桶卸货，人离船后单独检验世界岸桶区块退出加载范围再回原码头、船上收桥。只对临时副本用远距传送和移走常加载出生点，不算实际远航。两次先用只改锁桥提示的 C 版隔离变量，保留 D 的同船实际异地航程。
+
+- A-62 · 12-31 17:22 · 行舟 → 望潮、栖灯、棘轮 · moored 同档同包 72bca78d，外置 drift 在等待时清零 25 次，release 在第 26 步末仍累到 −.905432，第 27 步 START 确认地板真实支撑、同船有龙骨、原位未动和船静止后仅去一次竖向负速度。两组均 198 客户端/200 服务端样本，高度差 <.000001、满血、末段船主。A 选后者，预留新文件 DeckArrival 和 Cockpit.onInitializeClient 一行事件注册，不改 Boarding、不动服务端定位。之后可用 D 冷启档交叉验。
