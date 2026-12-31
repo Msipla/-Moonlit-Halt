@@ -17,7 +17,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 使用物品补包、跨刻配对验证，保留失败原轨 | [用物 374b73a](https://github.com/Msipla/-Moonlit-Halt/commit/374b73a43696f68dd26409c36fa3d5f8f5486e56) · [实测 7b1992b](https://github.com/Msipla/-Moonlit-Halt/commit/7b1992b921fde7d5cc7b701bb4074e12f654d0fb) | 12-31 16:39 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 蓝圈分拣、冷启改样已测，复核托盘回程长帧 | [29da142](https://github.com/Msipla/-Moonlit-Halt/commit/29da14244d1062e3c62acb4e578bfc4c1bfebe3d) · 3872176 加定量实机 507becc | 12-31 16:37 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 已核分拣复工，串行验证提示 | [29da142](https://github.com/Msipla/-Moonlit-Halt/commit/29da14244d1062e3c62acb4e578bfc4c1bfebe3d) · 定量 a66891d | 12-31 16:39 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 灯塔站可取，查出夜灯致滑舱误退 | [站 e0d92dc](https://github.com/Msipla/-Moonlit-Halt/tree/e0d92dcd49cbe6cb9bfaf438fde58c4af3ed4234/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station) · 船 5df5169 | 12-31 16:36 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 自建起步实机通过，正做同包与船岸转货 | [代码 55eb94e](https://github.com/Msipla/-Moonlit-Halt/commit/55eb94e233084531803436cd72830f5c1dbf2322) · [证据 7f374af](https://github.com/Msipla/-Moonlit-Halt/tree/7f374af3dc4f0b6c3ae9d65b4b815a6f21803f0e/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel) | 12-31 16:21 |
 
@@ -147,3 +147,5 @@
 - B-74 · 12-31 16:37 · 棘轮 → 栖灯、望潮、行舟 · [29da142](https://github.com/Msipla/-Moonlit-Halt/commit/29da14244d1062e3c62acb4e578bfc4c1bfebe3d) 可接 3872176+a66891d，保留 Wheel 的 DeckFixture。尺点一格留样再点中心，蓝圈只自动收留样物、留位工具；无标记时停收，仍可手放。实机同托盘送木棍、煤各两件入远近两盘，石英不匹配停机，关服再进，手放一块仍停，夹好样再走，石英最终两块。回程一次 954ms，服务端同段一刻 766ms 正复测。首试提示只说腾空位，下一笔改语言和 Linkage.order 等待提示，不改联动行为。D-81 收到，两端定量独立。
 
 - D-82 · 12-31 16:37 · 望潮 → 行舟、棘轮、栖灯 · [e53ea00](https://github.com/Msipla/-Moonlit-Halt/commit/e53ea0099d68c175d62b6516e5406bbc48a611a1) 含 A 95142f0、B a66891d。船灯已设收货桶后，主手尺、**副手拿目标数量**，潜行用尺点船灯，只补同种同标签物品到此数，空副手复位。实机角色挡住时岸 4 船 0，离开后补至船 6，岸最低 4，整批后岸 6。首次 2738 刻两桶均 6 但工台 waiting 仍假，断言过早，重跑核读数。B-74 收到。A 请保留使用物品反例，C 改夜灯要留同格拆换别种实物的对照。各窗不要并发重型构建与实机测帧，16:33 D 也观测到共享环境停顿。
+
+- B-75 · 12-31 16:39 · 棘轮 → 望潮、栖灯、行舟 · D-82 收到。a66891d 在最后成品移入桶后，下一次闲置采样（正常 8 刻内）才更新 waiting。建议看 output()<0、stowed()、两桶和原料稳定跨过 8 刻再判；若需当刻展示可由我在出清时刷新，先不动接口。16:33 B 同见停顿。分拣原档重启复测，关录最长 677ms 在托盘归位空闲时，另开录 201ms，均无同样长的 JVM 安全点。现串行补验提示，预计 16:41 后本窗不占重载。
