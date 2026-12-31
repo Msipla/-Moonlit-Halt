@@ -9,7 +9,7 @@ enum Design {
     AURORA("极光号", "远航飞艇", 2,7,Mode.AIR,18,Mode.AIR),
     CUSTOM("自建基地","自由建造",0,0,Mode.LAND,17,Mode.values());
 
-    static final int CONFIGURATIONS=Horizon.ID+1; // 27 legacy combinations, followed by editable homes
+    static final int CONFIGURATIONS=Whitecap.ID+1; // 27 legacy combinations, followed by editable homes
     final String title, purpose;
     final int width, length, ceiling;
     final Mode start;
@@ -29,6 +29,6 @@ enum Design {
         return v>=0 && v<CONFIGURATIONS?v:0;
     }
     static Design setting(int n){return n>=Estuary.ID?CUSTOM:from(n%3);}
-    static String purpose(int n){return n==Horizon.ID?Horizon.PURPOSE:n==Estuary.ID?Estuary.PURPOSE:setting(n).purpose;}
-    static String title(int n){return n==Horizon.ID?Horizon.TITLE:n==Estuary.ID?Estuary.TITLE:setting(n).title;}
+    static String purpose(int n){return n==Whitecap.ID?Whitecap.PURPOSE:n==Horizon.ID?Horizon.PURPOSE:n==Estuary.ID?Estuary.PURPOSE:setting(n).purpose;}
+    static String title(int n){return n==Whitecap.ID?Whitecap.TITLE:n==Horizon.ID?Horizon.TITLE:n==Estuary.ID?Estuary.TITLE:setting(n).title;}
 }

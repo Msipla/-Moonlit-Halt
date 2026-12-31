@@ -87,6 +87,7 @@ final class Hull {
     }
 
     static Blueprint build(int options) {
+        if(options==Whitecap.ID)return Whitecap.build();
         if(options==Horizon.ID)return Horizon.build();
         if(options==Estuary.ID)return Estuary.build();
         var d=Design.from(options%3);
@@ -365,7 +366,8 @@ final class Hull {
             });
             var drive=(Drive)w.getBlockEntity(origin);
             drive.claim(player);
-            if(options==Horizon.ID)Horizon.fit(drive,kit.blocks);
+            if(options==Whitecap.ID)Whitecap.fit(drive,kit.blocks);
+            else if(options==Horizon.ID)Horizon.fit(drive,kit.blocks);
             else if(options==Estuary.ID)Estuary.fit(drive,kit.blocks);
             else drive.equip(plan);
             ServerShip ship = ShipAssembler.assembleToShip(w, selection, 1.0);
