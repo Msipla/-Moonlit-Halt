@@ -1,0 +1,787 @@
+17:15:36 Server blueprint 19 × 63 × 19 blocks=4757
+17:15:36 Server room 滑舱 null null weight=112
+17:15:36 Server room 开顶升舱 null null weight=136
+17:15:36 Server rig 22
+17:15:36 Server OK resource wayfarer:awning class_2382{x=5, y=7, z=7}
+17:15:36 Server OK structure 98
+17:15:36 Server OK quay position
+17:15:37 Render notice 50 白桅号 · 方案已装入展开器
+17:15:38 Server choice 29
+17:15:39 Server launch null ms=845
+17:15:43 Server on deck (0.5, 72.0, -16.5) dev.mispla.wayfarer.Drive@227d5e96
+17:15:43 Server core class_2338{x=-28669952, y=119, z=12290048} sealed=true null
+17:15:43 Server paired=true key=0
+17:15:43 Server state true true true [SlidePlan[low=class_2338{x=-3, y=6, z=3}, high=class_2338{x=3, y=10, z=9}, face=up, travel=3, split=true], SlidePlan[low=class_2338{x=5, y=1, z=-7}, high=class_2338{x=9, y=5, z=-2}, face=east, travel=4, split=false]]
+17:15:43 Server survey size 4757
+17:15:43 Server actual 开顶升舱 null null
+17:15:43 Server actual 滑舱 null null
+17:15:43 Server precheck null null
+17:15:43 Server slide false
+17:15:45 Server watch 200 LAND keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000013411045074, 70.01502426656174, -16.50147852487862) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=1] table=Block{wayfarer:drop_table}[facing=south,folded=true] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:15:47 Server watch 241 LAND keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000011883676052, 70.01502426656157, -16.50147852487862) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=1] table=Block{wayfarer:drop_table}[facing=south,folded=true] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:15:49 Server watch 280 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000010430812836, 70.01502426656101, -16.50147852487862) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:15:51 Server watch 320 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000008940696716, 70.01502426656045, -16.50147852487862) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:15:53 Server watch 360 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000007450580597, 70.01502426655988, -16.50147852487862) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:15:55 Server watch 400 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000005960464478, 70.01502426655931, -16.50147852487862) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:15:56 Server OK empty barrels
+17:15:56 Server OK sea gangway
+17:15:56 Server OK aboard
+17:15:56 Server OK water gap
+17:15:57 Server watch 440 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000037997961044, 69.93086642984298, -16.501479534432292) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:15:59 Server freight 470 1 0 0 空气
+17:15:59 Server steps 470 2268 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.5000042878091335, 69.93086642984143, -16.501479629427195) true
+17:15:59 Server freight 472 1 0 0 空气
+17:15:59 Server steps 472 2270 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.5000042803585529, 69.93086642984143, -16.501479625701904) true
+17:15:59 Server freight 474 1 0 0 空气
+17:15:59 Server steps 474 2272 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.5000042729079723, 69.93086642984143, -16.501479621976614) true
+17:15:59 Server freight 476 1 0 0 空气
+17:15:59 Server steps 476 2274 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.5000042654573917, 69.93086642984142, -16.501479618251324) true
+17:15:59 Server freight 478 1 0 0 空气
+17:15:59 Server steps 478 2276 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.5000042580068111, 69.93086642984139, -16.501479614526033) true
+17:15:59 Server watch 480 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.5000042505562305, 69.93086642984137, -16.501479610800743) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:15:59 Server freight 480 1 0 0 空气
+17:15:59 Server steps 480 2278 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.5000042505562305, 69.93086642984137, -16.501479610800743) true
+17:15:59 Server freight 482 1 0 0 空气
+17:15:59 Server steps 482 2280 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.50000424310565, 69.93086642984136, -16.501479607075453) true
+17:16:00 Server freight 484 1 0 0 空气
+17:16:00 Server steps 484 2282 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.5000045299530029, 69.93086642984063, -16.501479675993323) true
+17:16:00 Server freight 486 1 0 0 空气
+17:16:00 Server steps 486 2284 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.5000045225024223, 69.93086642984063, -16.501479672268033) true
+17:16:00 Server freight 488 1 0 0 空气
+17:16:00 Server steps 488 2286 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.5000045150518417, 69.93086642984063, -16.501479668542743) true
+17:16:00 Server freight 490 1 0 0 空气
+17:16:00 Server steps 490 2288 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.5000045076012611, 69.93086642984063, -16.501479664817452) true
+17:16:00 Server freight 492 1 0 0 空气
+17:16:00 Server steps 492 2290 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.7494832920448667, 69.93086723522916, -16.504486179093767) true
+17:16:00 Server freight 494 1 0 0 空气
+17:16:00 Server steps 494 2292 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (1.1268362484118186, 69.93086724227771, -16.507549034197826) true
+17:16:00 Render foot 494 0 (1.1268362484118186, 69.93086724227771, -16.507549034197826) true
+17:16:00 Server freight 496 1 0 0 空气
+17:16:00 Server steps 496 2294 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (1.5423086021642234, 69.93086724944074, -16.510696439813945) true
+17:16:00 Server freight 498 1 0 0 空气
+17:16:00 Server steps 498 2296 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (1.9691420582430803, 69.93086725689547, -16.5139659730947) true
+17:16:00 Render foot 499 0 (2.184039857671076, 69.93086726074338, -16.515647710132473) true
+17:16:00 Server freight 500 1 0 0 空气
+17:16:00 Server steps 500 2298 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (2.3993589974075795, 69.93086726468995, -16.517367023808408) true
+17:16:00 Server freight 502 1 0 0 空气
+17:16:00 Server steps 502 2300 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (2.830580441196454, 69.93086727290591, -16.520927776485106) true
+17:16:01 Render foot 504 0 (3.262096065467887, 69.93086728162028, -16.52467640626274) true
+17:16:01 Server freight 504 1 0 0 空气
+17:16:01 Server steps 504 2303 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (3.262096065467887, 69.93086728162028, -16.52467640626274) true
+17:16:01 Server freight 506 1 0 0 空气
+17:16:01 Server steps 506 2305 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (3.693693059486876, 69.93086729090862, -16.528641094999657) true
+17:16:01 Server freight 508 1 0 0 空气
+17:16:01 Server steps 508 2306 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (4.125306923479607, 69.93086730082096, -16.532840623452284) true
+17:16:01 Render foot 509 0 (4.341112826079453, 69.9308673060642, -16.535048412304512) true
+17:16:01 Server freight 510 1 0 0 空气
+17:16:01 Server steps 510 2308 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (4.556916059829623, 69.93086731153213, -16.537340740272818) true
+17:16:01 Server freight 512 1 0 0 空气
+17:16:01 Server steps 512 2310 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (4.988510770529625, 69.93086732321684, -16.542207182447946) true
+17:16:01 Render foot 514 0 (5.420083427286071, 69.93086733614962, -16.54754324575969) true
+17:16:01 Server freight 514 1 0 0 空气
+17:16:01 Server steps 514 2312 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (5.420083427286071, 69.93086733614962, -16.54754324575969) true
+17:16:01 Server freight 516 1 0 0 空气
+17:16:01 Server steps 516 2314 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (5.635858528316021, 69.93086734319009, -16.550427289679646) true
+17:16:01 Server freight 518 1 0 0 空气
+17:16:01 Server steps 518 2316 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (6.283114973408072, 69.930867367531, -16.560290840844573) true
+17:16:01 Render foot 519 0 (6.4988313323834355, 69.93086737719179, -16.56416083780035) true
+17:16:01 Server watch 520 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(6.714518020768778, 69.93086738800022, -16.56846265625723) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:16:01 Server freight 520 1 0 0 空气
+17:16:01 Server steps 520 2318 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (6.714518020768778, 69.93086738800022, -16.56846265625723) true
+17:16:01 Server freight 522 1 0 0 空气
+17:16:01 Server steps 522 2320 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.1457236269223126, 69.93086741542773, -16.579252656294152) true
+17:16:01 Render arrive cross (7.36112566528877, 69.93086744354963, -16.590069181946898)
+17:16:02 Render foot 524 0 (7.478735200028124, 69.93086745890417, -16.595975006955353) true
+17:16:02 Server freight 524 1 0 0 空气
+17:16:02 Server steps 524 2322 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.478735200028124, 69.93086745890417, -16.595975006955353) true
+17:16:02 Server freight 526 1 0 0 空气
+17:16:02 Server steps 526 2324 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.57801131337333, 69.93086746718642, -16.599199589321326) true
+17:16:02 Server freight 528 1 0 0 空气
+17:16:02 Server steps 528 2326 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.607607136488291, 69.93086746710087, -16.59919959306717) true
+17:16:02 Render foot 529 0 (7.613314122782943, 69.93086746708437, -16.599199594929814) true
+17:16:02 Server freight 530 1 0 0 空气
+17:16:02 Server steps 530 2328 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.616430142974398, 69.93086746707536, -16.59919959679246) true
+17:16:02 Server freight 532 1 0 0 空气
+17:16:02 Server steps 532 2330 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.616430137306452, 69.93086746707534, -16.59919959679246) true
+17:16:02 Render foot 534 0 (7.616430185735226, 69.93086746707513, -16.59919960424304) true
+17:16:02 Server freight 534 1 0 0 空气
+17:16:02 Server steps 534 2332 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.616430129855871, 69.93086746707534, -16.59919959679246) true
+17:16:02 Server freight 536 1 0 0 空气
+17:16:02 Server steps 536 2334 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.616430122405291, 69.93086746707534, -16.59919959679246) true
+17:16:02 Server freight 538 1 0 0 空气
+17:16:02 Server steps 538 2336 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.61643011495471, 69.93086746707534, -16.59919959679246) true
+17:16:02 Server freight 540 1 0 0 空气
+17:16:02 Server steps 540 2338 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.61160138626194, 69.9308668042303, -16.3497673428935) true
+17:16:02 Render foot 542 1 (7.606603477749588, 69.93086580163688, -15.972488430260956) true
+17:16:02 Server freight 542 1 0 0 空气
+17:16:02 Server steps 542 2340 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.606603477749588, 69.93086580163688, -15.972488430260956) true
+17:16:03 Server freight 544 1 0 0 空气
+17:16:03 Server steps 544 2342 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.601211091910518, 69.93086469779878, -15.557110947978781) true
+17:16:03 Server freight 546 1 0 0 空气
+17:16:03 Server steps 546 2343 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.595208247760783, 69.93086356384707, -15.130401132207007) true
+17:16:03 Render foot 547 1 (7.591892235237739, 69.93086299297876, -14.915581154290248) true
+17:16:03 Server freight 548 1 0 0 空气
+17:16:03 Server steps 548 2346 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.588303921320702, 69.9308624210322, -14.700355143236237) true
+17:16:03 Server freight 550 1 0 0 空气
+17:16:03 Server steps 550 2348 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.579963171463685, 69.93086127578594, -14.269392669429465) true
+17:16:03 Render foot 552 1 (7.568722968795577, 69.9308601303387, -13.838351402835524) true
+17:16:03 Server freight 552 1 0 0 空气
+17:16:03 Server steps 552 2349 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.568722968795577, 69.9308601303387, -13.838351402835524) true
+17:16:03 Render arrive open (7.557073469004565, 69.93085955819448, -13.623042247646158)
+17:16:03 Server freight 554 1 0 0 空气
+17:16:03 Server steps 554 2352 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.557073466479778, 69.93085955819448, -13.623042246326804) true
+17:16:03 Server freight 556 1 0 0 空气
+17:16:03 Server steps 556 2354 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.5472399698737, 69.93085898210414, -13.406250148078009) true
+17:16:03 Render foot 557 1 (7.547239985316992, 69.93085893125289, -13.387114937166936) true
+17:16:03 Server freight 558 1 0 0 空气
+17:16:03 Server steps 558 2356 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.547240000218153, 69.93085890348809, -13.37666711218817) true
+17:16:03 Server watch 560 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(7.547240026295185, 69.93085888005137, -13.367847934765008) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:16:03 Server freight 560 1 0 0 空气
+17:16:03 Server steps 560 2358 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.547240026295185, 69.93085888005137, -13.367847934765008) true
+17:16:03 Render foot 562 1 (7.5472400560975075, 69.93085888005132, -13.367847938090563) true
+17:16:03 Server freight 562 1 0 0 空气
+17:16:03 Server steps 562 2360 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.547240059822798, 69.93085888004934, -13.367847936227918) true
+17:16:04 Server freight 564 1 0 0 空气
+17:16:04 Server steps 564 2362 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.547240059822798, 69.93085888004936, -13.367847932502627) true
+17:16:04 Server freight 566 1 0 0 空气
+17:16:04 Server steps 566 2364 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.5472401194274426, 69.9308588800492, -13.367847943678498) true
+17:16:04 Render foot 567 1 (7.5472401306033134, 69.93085888005112, -13.367847947403789) true
+17:16:04 Server freight 568 1 0 0 空气
+17:16:04 Server steps 568 2366 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.5472401194274426, 69.9308588800492, -13.367847939953208) true
+17:16:04 Render RMB 570 -28669943, 120, 12290065 up held=0 air
+17:16:04 Server freight 570 1 0 0 空气
+17:16:04 Server steps 570 2368 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.5472401194274426, 69.9308588800492, -13.367847936227918) true
+17:16:04 Render notice 571 舷桥展开中  ·  听到锁定声后通行
+17:16:04 Render foot 572 1 (7.547240205109119, 69.93085888005089, -13.367847956717014) true
+17:16:04 Server freight 572 1 0 0 空气
+17:16:04 Server steps 572 2370 0 true 000 2 Block{wayfarer:reading_lamp}[light=2] (7.5472401194274426, 69.93085888004921, -13.367847932502627) true
+17:16:04 Server freight 574 1 0 0 空气
+17:16:04 Server steps 574 2372 0 true 000 2 Block{wayfarer:reading_lamp}[light=2] (7.5472401194274426, 69.93085888004923, -13.367847928777337) true
+17:16:04 Server freight 576 1 0 0 空气
+17:16:04 Server steps 576 2374 0 true 000 2 Block{wayfarer:reading_lamp}[light=2] (7.5472401194274426, 69.93085888004926, -13.367847925052047) true
+17:16:04 Render foot 577 1 (7.547240279614925, 69.93085888005066, -13.36784796603024) true
+17:16:04 Server freight 578 1 0 0 空气
+17:16:04 Server steps 578 2376 1 true 100 2 Block{wayfarer:reading_lamp}[light=2] (7.5472401194274426, 69.93085888004927, -13.367847921326756) true
+17:16:04 Server freight 580 1 0 0 空气
+17:16:04 Server steps 580 2378 1 true 100 2 Block{wayfarer:reading_lamp}[light=2] (7.547240324318409, 69.9308588800505, -13.367847971618176) true
+17:16:04 Render foot 582 1 (7.547240354120731, 69.93085888005038, -13.367847975343466) true
+17:16:04 Server freight 582 1 0 0 空气
+17:16:04 Server steps 582 2380 1 true 100 2 Block{wayfarer:reading_lamp}[light=2] (7.547240372747183, 69.93085888004836, -13.367847977206111) true
+17:16:05 Server freight 584 1 0 0 空气
+17:16:05 Server steps 584 2382 1 true 100 2 Block{wayfarer:reading_lamp}[light=2] (7.547240372747183, 69.93085888004835, -13.36784797348082) true
+17:16:05 Render notice 584 舷桥已锁定  ·  2 格  ·  岸边净空不足
+17:16:05 Server freight 586 1 0 0 空气
+17:16:05 Server steps 586 2384 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240372747183, 69.93085888004833, -13.36784796975553) true
+17:16:05 Render foot 587 1 (7.547240428626537, 69.93085888005011, -13.367847984656692) true
+17:16:05 Server freight 588 1 0 0 空气
+17:16:05 Server steps 588 2386 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240372747183, 69.9308588800483, -13.36784796603024) true
+17:16:05 Server freight 590 1 0 0 空气
+17:16:05 Server steps 590 2388 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240372747183, 69.93085888004829, -13.36784796230495) true
+17:16:05 Render foot 592 1 (7.547240503132343, 69.93085888004985, -13.367847993969917) true
+17:16:05 Server freight 592 1 0 0 空气
+17:16:05 Server steps 592 2390 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240372747183, 69.93085888004828, -13.36784795857966) true
+17:16:05 Server freight 594 1 0 0 空气
+17:16:05 Server steps 594 2392 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240372747183, 69.93085888004825, -13.36784795485437) true
+17:16:05 Server freight 596 1 0 0 空气
+17:16:05 Server steps 596 2394 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240372747183, 69.93085888004823, -13.367847951129079) true
+17:16:05 Render foot 597 1 (7.547240577638149, 69.9308588800496, -13.367848003283143) true
+17:16:05 Server freight 598 1 0 0 空气
+17:16:05 Server steps 598 2396 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240372747183, 69.9308588800482, -13.367847947403789) true
+17:16:05 Server watch 600 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(7.547240622341633, 69.93085888004943, -13.367848008871078) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:16:05 Server freight 600 1 0 0 空气
+17:16:05 Server steps 600 2398 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240622341633, 69.93085888004943, -13.367848008871078) true
+17:16:05 Render foot 602 1 (7.547240652143955, 69.93085888004934, -13.367848012596369) true
+17:16:05 Server freight 602 1 0 0 空气
+17:16:05 Server steps 602 2400 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240622341633, 69.93085888004943, -13.367848005145788) true
+17:16:06 Server freight 604 1 0 0 空气
+17:16:06 Server steps 604 2402 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240622341633, 69.93085888004941, -13.367848001420498) true
+17:16:06 Server freight 606 1 0 0 空气
+17:16:06 Server steps 606 2404 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240622341633, 69.93085888004939, -13.367847997695208) true
+17:16:06 Render foot 607 1 (7.547240726649761, 69.9308588800491, -13.367848021909595) true
+17:16:06 Server freight 608 1 0 0 空气
+17:16:06 Server steps 608 2406 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240622341633, 69.93085888004937, -13.367847993969917) true
+17:16:06 Server OK bridge open
+17:16:06 Server freight 610 1 0 0 空气
+17:16:06 Server steps 610 2408 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240622341633, 69.93085888004934, -13.367847990244627) true
+17:16:06 Render foot 612 1 (7.547240801155567, 69.93085888004886, -13.36784803122282) true
+17:16:06 Server freight 612 1 0 0 空气
+17:16:06 Server steps 612 2410 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240622341633, 69.93085888004933, -13.367847986519337) true
+17:16:06 Server freight 614 1 0 0 空气
+17:16:06 Server steps 614 2412 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240622341633, 69.93085888004931, -13.367847982794046) true
+17:16:06 Server freight 616 1 0 0 空气
+17:16:06 Server steps 616 2414 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240622341633, 69.93085888004929, -13.367847979068756) true
+17:16:06 Render foot 617 1 (7.547240875661373, 69.9308588800486, -13.367848040536046) true
+17:16:06 Server freight 618 1 0 0 空气
+17:16:06 Server steps 618 2416 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240894287825, 69.93085888004657, -13.367848040536046) true
+17:16:06 Server freight 620 1 0 0 空气
+17:16:06 Server steps 620 2418 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240920364857, 69.93085888004846, -13.367848046123981) true
+17:16:06 Render foot 622 1 (7.547240950167179, 69.93085888004835, -13.367848049849272) true
+17:16:06 Server freight 622 1 0 0 空气
+17:16:06 Server steps 622 2420 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240920364857, 69.93085888004846, -13.367848042398691) true
+17:16:07 Server freight 624 1 0 0 空气
+17:16:07 Server steps 624 2422 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240920364857, 69.93085888004843, -13.3678480386734) true
+17:16:07 Server freight 626 1 0 0 空气
+17:16:07 Server steps 626 2424 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240920364857, 69.93085888004842, -13.36784803494811) true
+17:16:07 Render foot 627 1 (7.547241024672985, 69.93085888004812, -13.367848059162498) true
+17:16:07 Server freight 628 1 0 0 空气
+17:16:07 Server steps 628 2426 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240920364857, 69.9308588800484, -13.36784803122282) true
+17:16:07 Server freight 631 1 0 0 空气
+17:16:07 Server steps 631 2429 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240920364857, 69.93085888004838, -13.367848025634885) true
+17:16:07 Render foot 632 1 (7.547241099178791, 69.9308588800479, -13.367848068475723) true
+17:16:07 Server freight 632 1 0 0 空气
+17:16:07 Server steps 632 2430 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547240920364857, 69.93085888004836, -13.36784802377224) true
+17:16:07 Server freight 634 1 0 0 空气
+17:16:07 Server steps 634 2432 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547241147607565, 69.93085888004576, -13.367848074063659) true
+17:16:07 Server freight 636 1 0 0 空气
+17:16:07 Server steps 636 2434 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547241147607565, 69.93085888004573, -13.367848070338368) true
+17:16:07 Render foot 637 1 (7.547241173684597, 69.93085888004764, -13.367848077788949) true
+17:16:07 Server freight 638 1 0 0 空气
+17:16:07 Server steps 638 2436 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547241147607565, 69.93085888004572, -13.367848066613078) true
+17:16:07 Server watch 640 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(7.547241218388081, 69.93085888004747, -13.367848083376884) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:16:07 Server freight 640 1 0 0 空气
+17:16:07 Server steps 640 2438 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547241218388081, 69.93085888004747, -13.367848083376884) true
+17:16:07 Render foot 642 1 (7.547241248190403, 69.93085888004737, -13.367848087102175) true
+17:16:07 Server freight 642 1 0 0 空气
+17:16:07 Server steps 642 2440 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547241218388081, 69.93085888004747, -13.367848079651594) true
+17:16:08 Server freight 644 1 0 0 空气
+17:16:08 Server steps 644 2442 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.547241218388081, 69.93085888004744, -13.367848075926304) true
+17:16:08 Server freight 646 1 0 0 空气
+17:16:08 Server steps 646 2444 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.796660061820998, 69.93085889326156, -13.373090232455567) true
+17:16:08 Render foot 648 2 (8.173919588393456, 69.93085890642622, -13.378454469857672) true
+17:16:08 Server freight 648 1 0 0 空气
+17:16:08 Server steps 648 2446 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (8.173919588393456, 69.93085890642622, -13.378454469857672) true
+17:16:08 Server freight 650 1 0 0 空气
+17:16:08 Server steps 650 2448 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (8.379224989563227, 69.93085891319744, -13.381225811317563) true
+17:16:08 Server freight 652 1 0 0 空气
+17:16:08 Server steps 652 2450 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (9.015986376038269, 69.93085893467384, -13.390000033835944) true
+17:16:08 Render foot 653 2 (9.230812868858411, 69.93085894234098, -13.393118859378943) true
+17:16:08 Server freight 654 1 0 0 空气
+17:16:08 Server steps 654 2452 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (9.44605486209711, 69.93085895030637, -13.396350372882852) true
+17:16:08 Server freight 656 1 0 0 空气
+17:16:08 Server steps 656 2454 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (9.877101075683923, 69.93085896725866, -13.403198398385829) true
+17:16:08 Render foot 658 2 (10.308404574904612, 69.93085898590695, -13.410684896994603) true
+17:16:08 Server freight 658 1 0 0 空气
+17:16:08 Server steps 658 2456 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (10.308404574904612, 69.93085898590695, -13.410684896994603) true
+17:16:08 Server freight 660 1 0 0 空气
+17:16:08 Server steps 660 2458 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (10.739735817347349, 69.93085900677555, -13.419006921942406) true
+17:16:08 Server freight 662 1 0 0 空气
+17:16:08 Server steps 662 2460 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (11.170998267829418, 69.93085903078709, -13.428511558100581) true
+17:16:08 Render foot 663 2 (11.386577800305089, 69.93085904446369, -13.433892551590201) true
+17:16:09 Server freight 664 1 0 0 空气
+17:16:09 Server steps 664 2462 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (11.602102688806703, 69.9308590596859, -13.439855095463388) true
+17:16:09 Server freight 666 1 0 0 空气
+17:16:09 Server steps 666 2464 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.032889518250744, 70.0, -13.462852599738845) true
+17:16:09 Render arrive quay (12.248115745610194, 70.0, -13.478231711115319)
+17:16:09 Render foot 668 2 (12.36562927939796, 70.0, -13.486628706902206) true
+17:16:09 Server freight 668 1 0 0 空气
+17:16:09 Server steps 668 2466 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.36562927939796, 70.0, -13.486628706902206) false
+17:16:09 Server freight 670 1 0 0 空气
+17:16:09 Server steps 670 2468 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.464824349075656, 70.0, -13.49121346713438) false
+17:16:09 Server freight 672 1 0 0 空气
+17:16:09 Render foot 673 2 (12.500098310275911, 70.0, -13.49121346713438) true
+17:16:09 Server steps 673 2471 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.49439599333734, 70.0, -13.49121346713438) false
+17:16:09 Server freight 674 1 0 0 空气
+17:16:09 Server steps 674 2472 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:09 Server freight 676 1 0 0 空气
+17:16:09 Server steps 676 2474 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:09 Server freight 678 1 0 0 空气
+17:16:09 Render foot 678 2 (12.503211775686008, 70.0, -13.49121346713438) true
+17:16:09 Server steps 678 2476 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:09 Server watch 680 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(12.503211775686008, 70.0, -13.49121346713438) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=false static=true
+17:16:09 Server freight 680 1 0 0 空气
+17:16:09 Server steps 680 2478 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:09 Server freight 682 1 0 0 空气
+17:16:09 Server steps 682 2480 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:09 Render foot 683 2 (12.503211775686008, 70.0, -13.49121346713438) true
+17:16:10 Render RMB 684 12, 70, -15 up held=0 air
+17:16:10 Server freight 684 1 0 0 空气
+17:16:10 Server steps 684 2482 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:10 Server freight 686 1 0 0 空气
+17:16:10 Server steps 686 2484 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:10 Render foot 688 2 (12.503211775686008, 70.0, -13.49121346713438) true
+17:16:10 Server freight 688 1 0 0 空气
+17:16:10 Server steps 688 2486 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:10 Server freight 690 1 0 0 空气
+17:16:10 Server steps 690 2488 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:10 Server freight 692 1 0 0 空气
+17:16:10 Server steps 692 2490 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:10 Render foot 693 2 (12.503211775686008, 70.0, -13.49121346713438) true
+17:16:10 Server freight 694 1 0 0 空气
+17:16:10 Server steps 694 2492 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:10 Server freight 696 1 0 0 空气
+17:16:10 Server steps 696 2494 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:10 Render foot 698 2 (12.503211775686008, 70.0, -13.49121346713438) true
+17:16:10 Server freight 698 1 0 0 空气
+17:16:10 Server steps 698 2496 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:10 Server freight 700 1 0 0 空气
+17:16:10 Server steps 700 2498 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:10 Server freight 702 1 0 0 空气
+17:16:10 Server steps 702 2500 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:10 Render foot 703 2 (12.503211775686008, 70.0, -13.49121346713438) true
+17:16:11 Server freight 704 1 0 0 空气
+17:16:11 Server steps 704 2502 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:11 Render screen quay 木桶
+17:16:11 Server freight 706 1 0 0 空气
+17:16:11 Server steps 706 2504 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:11 Render foot 708 2 (12.503211775686008, 70.0, -13.49121346713438) true
+17:16:11 Server freight 708 1 0 0 空气
+17:16:11 Server steps 708 2506 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:11 Server freight 710 0 1 0 空气
+17:16:11 Server steps 710 2508 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:11 Server freight 712 0 1 0 空气
+17:16:11 Server steps 712 2510 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:11 Render foot 713 2 (12.503211775686008, 70.0, -13.49121346713438) true
+17:16:11 Server freight 714 0 1 0 空气
+17:16:11 Server steps 714 2512 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:11 Server freight 716 0 1 0 空气
+17:16:11 Server steps 716 2514 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:11 Render foot 718 2 (12.503211775686008, 70.0, -13.49121346713438) true
+17:16:11 Server freight 718 0 1 0 空气
+17:16:11 Server steps 718 2516 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:11 Server watch 720 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(12.503211775686008, 70.0, -13.49121346713438) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=false static=true
+17:16:11 Server freight 720 0 1 0 空气
+17:16:11 Server steps 720 2518 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:11 Server freight 722 0 1 0 空气
+17:16:11 Server steps 722 2520 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:11 Render foot 723 2 (12.503211775686008, 70.0, -13.49121346713438) true
+17:16:12 Server freight 724 0 1 0 空气
+17:16:12 Server steps 724 2522 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:12 Server freight 726 0 1 0 空气
+17:16:12 Server steps 726 2524 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:12 Render foot 728 2 (12.503211775686008, 70.0, -13.49121346713438) true
+17:16:12 Server freight 728 0 1 0 空气
+17:16:12 Server steps 728 2526 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:12 Server freight 730 0 1 0 空气
+17:16:12 Server steps 730 2528 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:12 Server freight 732 0 1 0 空气
+17:16:12 Server steps 732 2530 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.503211775686008, 70.0, -13.49121346713438) false
+17:16:12 Server freight 734 0 1 0 空气
+17:16:12 Server steps 734 2532 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.752718764318448, 70.0, -13.491777204318936) false
+17:16:12 Render foot 736 3 (13.130115554437456, 70.0, -13.492350337094333) true
+17:16:12 Server freight 736 0 1 0 空气
+17:16:12 Server steps 736 2534 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (13.130115554437456, 70.0, -13.492350337094333) false
+17:16:12 Server freight 738 0 1 0 空气
+17:16:12 Server steps 738 2536 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (13.545638110449127, 70.0, -13.492979843414773) false
+17:16:12 Server freight 740 0 1 0 空气
+17:16:12 Server steps 740 2538 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (13.972526214041675, 70.0, -13.49368451434785) false
+17:16:12 Render foot 741 3 (14.187452868627021, 70.0, -13.494079129847675) true
+17:16:12 Server freight 742 0 1 0 空气
+17:16:12 Server steps 742 2540 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (14.402801886904161, 70.0, -13.494511327528322) false
+17:16:13 Server freight 744 0 1 0 空气
+17:16:13 Server steps 744 2542 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (14.834086273119135, 70.0, -13.495516655725442) false
+17:16:13 Render foot 746 3 (15.265668075102653, 70.0, -13.496925988099553) true
+17:16:13 Server freight 746 0 1 0 空气
+17:16:13 Server steps 746 2544 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (15.265668075102653, 70.0, -13.496925988099553) false
+17:16:13 Render arrive look (15.481493163782165, 70.0, -13.498062834124047)
+17:16:13 Server freight 748 0 1 0 空气
+17:16:13 Server steps 748 2546 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (15.599333675888664, 70.0, -13.498062834124047) false
+17:16:13 Server freight 750 0 1 0 空气
+17:16:13 Server steps 750 2548 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (15.698804753240239, 70.0, -13.498062834124047) false
+17:16:13 Render foot 751 3 (15.71798581751453, 70.0, -13.498062834124047) true
+17:16:13 Server freight 752 0 1 0 空气
+17:16:13 Server steps 752 2550 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (15.728458679824744, 70.0, -13.498062834124047) false
+17:16:13 Server freight 754 0 1 0 空气
+17:16:13 Server steps 754 2552 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (15.737298991856061, 70.0, -13.498062834124047) false
+17:16:13 Render foot 756 3 (15.737298991856061, 70.0, -13.498062834124047) true
+17:16:13 Server freight 756 0 1 0 空气
+17:16:13 Server steps 756 2554 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (15.737298991856061, 70.0, -13.498062834124047) false
+17:16:13 Server freight 758 0 1 0 空气
+17:16:13 Server steps 758 2556 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (15.737298991856061, 70.0, -13.498062834124047) false
+17:16:13 Server watch 760 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(15.737298991856061, 70.0, -13.498062834124047) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=false static=true
+17:16:13 Server freight 760 0 1 0 空气
+17:16:13 Server steps 760 2558 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (15.737298991856061, 70.0, -13.498062834124047) false
+17:16:13 Render foot 761 3 (15.737298991856061, 70.0, -13.498062834124047) true
+17:16:13 Server freight 762 0 1 0 空气
+17:16:13 Server steps 762 2560 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (15.737298991856061, 70.0, -13.498062834124047) false
+17:16:14 Server freight 764 0 1 0 空气
+17:16:14 Server steps 764 2562 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (15.487791021682407, 70.0, -13.498175581704709) false
+17:16:14 Render foot 766 4 (15.110392717707194, 70.0, -13.498288329285371) true
+17:16:14 Server freight 766 0 1 0 空气
+17:16:14 Server steps 766 2564 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (15.110392717707194, 70.0, -13.498288329285371) false
+17:16:14 Server freight 768 0 1 0 空气
+17:16:14 Server steps 768 2566 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (14.694868255964744, 70.0, -13.498410472496804) false
+17:16:14 Server freight 770 0 1 0 空气
+17:16:14 Server steps 770 2568 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (14.267977786152878, 70.0, -13.498542011339008) false
+17:16:14 Render foot 771 4 (14.05304967696995, 70.0, -13.49861717639088) true
+17:16:14 Server freight 772 0 1 0 空气
+17:16:14 Server steps 772 2570 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (13.837698947405341, 70.0, -13.498701737073523) false
+17:16:14 Server freight 774 0 1 0 空气
+17:16:14 Server steps 774 2572 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (13.406410008521265, 70.0, -13.49888025406958) false
+17:16:14 Render foot 776 4 (12.974820034975274, 70.0, -13.499124540458217) true
+17:16:14 Server freight 776 0 1 0 空气
+17:16:14 Server steps 776 2575 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (13.190633783351295, 70.0, -13.498993001638832) false
+17:16:14 Render arrive cargo (12.543140659674009, 70.0, -13.4995285523589)
+17:16:14 Server freight 778 0 1 0 空气
+17:16:14 Server steps 778 2576 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.543140659674009, 70.0, -13.4995285523589) false
+17:16:14 Server freight 780 0 1 0 空气
+17:16:14 Server steps 780 2578 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.360942246165004, 70.0, -13.4995285523589) false
+17:16:14 Render foot 781 4 (12.325808822729385, 70.0, -13.4995285523589) true
+17:16:14 Server freight 782 0 1 0 空气
+17:16:14 Server steps 782 2580 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.3066259713054, 70.0, -13.4995285523589) false
+17:16:15 Server freight 784 0 1 0 空气
+17:16:15 Server steps 784 2582 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.290433416947737, 70.0, -13.4995285523589) false
+17:16:15 Render foot 786 4 (12.287310997505134, 70.0, -13.4995285523589) true
+17:16:15 Server freight 786 0 1 0 空气
+17:16:15 Server steps 786 2583 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.287310997505134, 70.0, -13.4995285523589) false
+17:16:15 Server freight 788 0 1 0 空气
+17:16:15 Server steps 788 2586 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.287310997505134, 70.0, -13.4995285523589) false
+17:16:15 Server freight 790 0 1 0 空气
+17:16:15 Server steps 790 2588 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.287310997505134, 70.0, -13.4995285523589) false
+17:16:15 Render foot 791 4 (12.287310997505134, 70.0, -13.4995285523589) true
+17:16:15 Server freight 792 0 1 0 空气
+17:16:15 Server steps 792 2590 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.287310997505134, 70.0, -13.4995285523589) false
+17:16:15 Server freight 794 0 1 0 空气
+17:16:15 Server steps 794 2592 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (12.189310994137472, 70.0, -13.49953794799181) true
+17:16:15 Server freight 796 0 1 0 空气
+17:16:15 Server steps 796 2594 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (11.85707959550363, 70.0, -13.49955673925763) true
+17:16:15 Render foot 797 5 (11.66040461125667, 70.0, -13.49956613489054) true
+17:16:15 Server freight 798 0 1 0 空气
+17:16:15 Server steps 798 2596 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (11.45502005401717, 69.93085921881645, -13.49957553052345) true
+17:16:15 Server watch 800 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(11.032143644569587, 69.9308592200889, -13.499594324238632) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:16:15 Server freight 800 0 1 0 空气
+17:16:15 Server steps 800 2598 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (11.032143644569587, 69.9308592200889, -13.499594324238632) true
+17:16:15 Render foot 802 5 (10.603061388249309, 69.93085922137932, -13.499613120190833) true
+17:16:15 Server freight 802 0 1 0 空气
+17:16:15 Server steps 802 2600 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (10.603061388249309, 69.93085922137932, -13.499613120190833) true
+17:16:16 Server freight 804 0 1 0 空气
+17:16:16 Server steps 804 2602 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (10.17212906514709, 69.93085922267505, -13.499631914280389) true
+17:16:16 Server freight 806 0 1 0 空气
+17:16:16 Server steps 806 2604 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (9.740645214539697, 69.93085922397239, -13.499650708369945) true
+17:16:16 Render foot 807 5 (9.52483133265142, 69.93085922462127, -13.499660105414723) true
+17:16:16 Server freight 808 0 1 0 空气
+17:16:16 Server steps 808 2606 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (9.308996939879092, 69.93085922527021, -13.4996695024595) true
+17:16:16 Server freight 810 0 1 0 空气
+17:16:16 Server steps 810 2608 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (8.877299650300316, 69.93085922659316, -13.499697694044611) true
+17:16:16 Render foot 812 5 (8.445587747286046, 69.9308592279411, -13.4997352826745) true
+17:16:16 Server freight 812 0 1 0 空气
+17:16:16 Server steps 812 2610 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (8.445587747286046, 69.9308592279411, -13.4997352826745) true
+17:16:16 Server freight 814 0 1 0 空气
+17:16:16 Server steps 814 2612 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (8.013871501195423, 69.930859229339, -13.499791662118007) true
+17:16:16 Render arrive return (7.7980128138561025, 69.93085923006292, -13.499829247020466)
+17:16:16 Server freight 816 0 1 0 空气
+17:16:16 Server steps 816 2614 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.680153963006441, 69.93085923040364, -13.499829247531492) true
+17:16:16 Render foot 817 5 (7.615803029728552, 69.93085923058969, -13.499829249456525) true
+17:16:16 Server freight 818 0 1 0 空气
+17:16:16 Server steps 818 2616 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.580667423248088, 69.93085923069127, -13.49982925131917) true
+17:16:16 Server freight 820 0 1 0 空气
+17:16:16 Server steps 820 2618 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.551008906196113, 69.93085923077702, -13.49982925504446) true
+17:16:16 Render foot 822 5 (7.542167243488564, 69.9308592308026, -13.49982925876975) true
+17:16:16 Server freight 822 0 1 0 空气
+17:16:16 Server steps 822 2620 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.542167243488564, 69.9308592308026, -13.49982925876975) true
+17:16:17 Server freight 824 0 1 0 空气
+17:16:17 Server steps 824 2622 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.542167272418737, 69.93085923080052, -13.499829260632396) true
+17:16:17 Server freight 826 0 1 0 空气
+17:16:17 Server steps 826 2624 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.542167272418737, 69.93085923080052, -13.499829256907105) true
+17:16:17 Render foot 827 5 (7.542167313396931, 69.93085923080237, -13.499829268082976) true
+17:16:17 Server freight 828 0 1 0 空气
+17:16:17 Server steps 828 2626 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.542167272418737, 69.93085923080051, -13.499829253181815) true
+17:16:17 Server freight 830 0 1 0 空气
+17:16:17 Server steps 830 2628 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.542167272418737, 69.9308592308005, -13.499829249456525) true
+17:16:17 Render foot 832 5 (7.542167387902737, 69.93085923080211, -13.499829277396202) true
+17:16:17 Server freight 832 0 1 0 空气
+17:16:17 Render RMB 832 -28669943, 120, 12290065 up held=0 air
+17:16:17 Server steps 832 2630 2 false 110 2 Block{wayfarer:reading_lamp}[light=2] (7.542167272418737, 69.93085923080048, -13.499829245731235) true
+17:16:17 Server freight 834 0 1 0 空气
+17:16:17 Server steps 834 2632 1 true 100 2 Block{wayfarer:reading_lamp}[light=2] (7.5421674363315105, 69.93085923079998, -13.499829282984138) true
+17:16:17 Server freight 836 0 1 0 空气
+17:16:17 Server steps 836 2634 1 true 100 2 Block{wayfarer:reading_lamp}[light=2] (7.5421674363315105, 69.93085923079995, -13.499829279258847) true
+17:16:17 Render foot 837 5 (7.542167462408543, 69.93085923080184, -13.499829286709428) true
+17:16:17 Server freight 838 0 1 0 空气
+17:16:17 Server steps 838 2637 1 true 100 2 Block{wayfarer:reading_lamp}[light=2] (7.5421674363315105, 69.93085923079992, -13.499829273670912) true
+17:16:17 Server watch 840 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(7.5421674363315105, 69.93085923079991, -13.499829271808267) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:16:17 Server freight 840 0 1 0 空气
+17:16:17 Server steps 840 2638 0 true 000 2 Block{wayfarer:reading_lamp}[light=2] (7.5421674363315105, 69.93085923079991, -13.499829271808267) true
+17:16:17 Render foot 842 5 (7.542167536914349, 69.93085923080156, -13.499829296022654) true
+17:16:17 Server freight 842 0 1 0 空气
+17:16:17 Server steps 842 2639 0 true 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167536914349, 69.93085923080156, -13.499829296022654) true
+17:16:18 Server freight 844 0 1 0 空气
+17:16:18 Server steps 844 2642 0 true 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167536914349, 69.93085923080154, -13.499829290434718) true
+17:16:18 Server freight 846 0 1 0 空气
+17:16:18 Server steps 846 2644 0 true 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167536914349, 69.93085923080153, -13.499829286709428) true
+17:16:18 Render foot 847 5 (7.542167611420155, 69.93085923080127, -13.49982930533588) true
+17:16:18 Render notice 847 舷桥已收回
+17:16:18 Server freight 848 0 1 0 空气
+17:16:18 Server steps 848 2646 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167536914349, 69.93085923080152, -13.499829282984138) true
+17:16:18 Server freight 850 0 1 0 空气
+17:16:18 Server steps 850 2648 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167536914349, 69.93085923080149, -13.499829279258847) true
+17:16:18 Render foot 852 5 (7.5421676859259605, 69.93085923080099, -13.499829314649105) true
+17:16:18 Server freight 852 0 1 0 空气
+17:16:18 Server steps 852 2650 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167704552412, 69.93085923079897, -13.49982931651175) true
+17:16:18 Server freight 854 0 1 0 空气
+17:16:18 Server steps 854 2652 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167704552412, 69.93085923079897, -13.49982931278646) true
+17:16:18 Server freight 856 0 1 0 空气
+17:16:18 Server steps 856 2654 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167704552412, 69.93085923079894, -13.49982930906117) true
+17:16:18 Render foot 857 5 (7.5421677604317665, 69.9308592308007, -13.49982932396233) true
+17:16:18 Server freight 858 0 1 0 空气
+17:16:18 Server steps 858 2656 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167704552412, 69.93085923079893, -13.49982930533588) true
+17:16:18 Server freight 860 0 1 0 空气
+17:16:18 Server steps 860 2658 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167704552412, 69.93085923079892, -13.499829301610589) true
+17:16:18 Server freight 862 0 1 0 空气
+17:16:18 Server steps 862 2660 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.5421678349375725, 69.93085923080042, -13.499829333275557) true
+17:16:18 Render foot 862 5 (7.5421678349375725, 69.93085923080042, -13.499829333275557) true
+17:16:19 Server freight 864 0 1 0 空气
+17:16:19 Server steps 864 2662 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.5421678349375725, 69.93085923080042, -13.499829329550266) true
+17:16:19 Server freight 866 0 1 0 空气
+17:16:19 Server steps 866 2663 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.5421678349375725, 69.93085923080041, -13.499829327687621) true
+17:16:19 Render foot 867 5 (7.5421679094433784, 69.93085923080014, -13.499829342588782) true
+17:16:19 Server freight 868 0 1 0 空气
+17:16:19 Server steps 868 2665 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.5421678349375725, 69.9308592308004, -13.49982932396233) true
+17:16:19 Server freight 870 0 1 0 空气
+17:16:19 Server steps 870 2667 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167957872152, 69.930859230798, -13.499829348176718) true
+17:16:19 Server OK bridge return
+17:16:19 Render foot 872 5 (7.542167983949184, 69.93085923079985, -13.499829351902008) true
+17:16:19 Server freight 872 0 1 0 空气
+17:16:19 Server steps 872 2670 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167957872152, 69.93085923079799, -13.499829342588782) true
+17:16:19 Server freight 874 0 1 0 空气
+17:16:19 Server steps 874 2672 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167957872152, 69.93085923079796, -13.499829338863492) true
+17:16:19 Server freight 876 0 1 0 空气
+17:16:19 Server steps 876 2674 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167957872152, 69.93085923079795, -13.499829335138202) true
+17:16:19 Render foot 877 5 (7.54216805845499, 69.93085923079957, -13.499829361215234) true
+17:16:19 Server freight 878 0 1 0 空气
+17:16:19 Server steps 878 2676 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167957872152, 69.93085923079794, -13.499829331412911) true
+17:16:19 Server watch 880 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(7.542167957872152, 69.9308592307979, -13.499829327687621) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:16:19 Server freight 880 0 1 0 空气
+17:16:19 Server steps 880 2678 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542167957872152, 69.9308592307979, -13.499829327687621) true
+17:16:19 Render foot 882 5 (7.542168132960796, 69.93085923079929, -13.49982937052846) true
+17:16:19 Server freight 882 0 1 0 空气
+17:16:19 Server steps 882 2680 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542168132960796, 69.93085923079929, -13.49982937052846) true
+17:16:20 Server freight 884 0 1 0 空气
+17:16:20 Server steps 884 2682 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542168132960796, 69.93085923079929, -13.49982936680317) true
+17:16:20 Server freight 886 0 1 0 空气
+17:16:20 Server steps 886 2684 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542168132960796, 69.93085923079927, -13.499829363077879) true
+17:16:20 Render foot 887 5 (7.542168207466602, 69.930859230799, -13.499829379841685) true
+17:16:20 Server freight 888 0 1 0 空气
+17:16:20 Server steps 888 2686 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542168226093054, 69.93085923079698, -13.499829379841685) true
+17:16:20 Server freight 890 0 1 0 空气
+17:16:20 Server steps 890 2688 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542168226093054, 69.93085923079697, -13.499829376116395) true
+17:16:20 Render foot 892 5 (7.542168281972408, 69.93085923079872, -13.499829389154911) true
+17:16:20 Server freight 892 0 1 0 空气
+17:16:20 Server steps 892 2689 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542168226093054, 69.93085923079697, -13.49982937425375) true
+17:16:20 Server freight 894 0 1 0 空气
+17:16:20 Server steps 894 2692 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542168226093054, 69.93085923079694, -13.499829368665814) true
+17:16:20 Server freight 896 0 1 0 空气
+17:16:20 Server steps 896 2694 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542168226093054, 69.93085923079691, -13.499829364940524) true
+17:16:20 Render foot 897 5 (7.542168356478214, 69.93085923079843, -13.499829398468137) true
+17:16:20 Server freight 898 0 1 0 空气
+17:16:20 Server steps 898 2696 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542168226093054, 69.9308592307969, -13.499829361215234) true
+17:16:20 Server freight 900 0 1 0 空气
+17:16:20 Server steps 900 2698 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542168226093054, 69.93085923079687, -13.499829357489944) true
+17:16:20 Render foot 902 5 (7.54216843098402, 69.93085923079815, -13.499829407781363) true
+17:16:20 Server freight 902 0 1 0 空气
+17:16:20 Server steps 902 2700 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.54216843098402, 69.93085923079815, -13.499829407781363) true
+17:16:21 Server freight 904 0 1 0 空气
+17:16:21 Server steps 904 2702 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542168479412794, 69.93085923079602, -13.499829413369298) true
+17:16:21 Server freight 906 0 1 0 空气
+17:16:21 Server steps 906 2704 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.542168479412794, 69.93085923079602, -13.499829409644008) true
+17:16:21 Server freight 908 0 1 0 空气
+17:16:21 Server steps 908 2706 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.790427732189842, 69.93085929634174, -13.524761558512004) true
+17:16:21 Render foot 910 6 (8.165936288200054, 69.93085939549853, -13.562482521042888) true
+17:16:21 Server freight 910 0 1 0 空气
+17:16:21 Render arrive ship (8.165936288200054, 69.93085939549853, -13.562482521042888)
+17:16:21 Server steps 910 2708 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.165936288200054, 69.93085939549853, -13.562482521042888) true
+17:16:21 Server freight 912 0 1 0 空气
+17:16:21 Server steps 912 2710 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.331121123874178, 69.93085943912737, -13.579079651150854) true
+17:16:21 Server freight 914 0 1 0 空气
+17:16:21 Server steps 914 2712 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.380365396752687, 69.93085944749008, -13.58228008738369) true
+17:16:21 Render foot 915 6 (8.389861204399164, 69.93085944746262, -13.582280090078712) true
+17:16:21 Server freight 916 0 1 0 空气
+17:16:21 Server steps 916 2714 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395045921287654, 69.93085944744763, -13.582280091941357) true
+17:16:21 Server freight 918 0 1 0 空气
+17:16:21 Server steps 918 2715 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395045958459377, 69.9308594474455, -13.582280095666647) true
+17:16:21 Render foot 920 6 (8.395045965909958, 69.9308594474474, -13.582280093804002) true
+17:16:21 Server watch 920 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.395045947283506, 69.93085944744547, -13.582280090078712) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:16:21 Server freight 920 0 1 0 空气
+17:16:21 Server steps 920 2718 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395045947283506, 69.93085944744547, -13.582280090078712) true
+17:16:21 Server freight 922 0 1 0 空气
+17:16:21 Server steps 922 2720 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395045939832926, 69.93085944744544, -13.582280086353421) true
+17:16:22 Server freight 924 0 1 0 空气
+17:16:22 Server steps 924 2722 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395045932382345, 69.93085944744543, -13.582280082628131) true
+17:16:22 Render foot 925 6 (8.395046021789312, 69.93085944744712, -13.582280093804002) true
+17:16:22 Server freight 926 0 1 0 空气
+17:16:22 Server steps 926 2724 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395045924931765, 69.93085944744541, -13.58228007890284) true
+17:16:22 Render RMB 927 -28669943, 121, 12290064 up held=0 air
+17:16:22 Server freight 928 0 1 0 空气
+17:16:22 Server steps 928 2726 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395045917481184, 69.93085944744539, -13.58228007517755) true
+17:16:22 Render foot 930 6 (8.395046077668667, 69.93085944744684, -13.582280093804002) true
+17:16:22 Server freight 930 0 1 0 空气
+17:16:22 Server steps 930 2728 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395045910030603, 69.93085944744536, -13.58228007145226) true
+17:16:22 Server freight 932 0 1 0 空气
+17:16:22 Server steps 932 2730 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395045902580023, 69.93085944744534, -13.58228006772697) true
+17:16:22 Server freight 934 0 1 0 空气
+17:16:22 Server steps 934 2732 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395045895129442, 69.93085944744533, -13.58228006400168) true
+17:16:22 Render foot 935 6 (8.395046133548021, 69.93085944744655, -13.582280093804002) true
+17:16:22 Server freight 936 0 1 0 空气
+17:16:22 Server steps 936 2734 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046144723892, 69.9308594474465, -13.582280093804002) true
+17:16:22 Server freight 938 0 1 0 空气
+17:16:22 Server steps 938 2736 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046137273312, 69.9308594474465, -13.582280090078712) true
+17:16:22 Render foot 940 6 (8.395046189427376, 69.93085944744627, -13.582280093804002) true
+17:16:22 Server freight 940 0 1 0 空气
+17:16:22 Server steps 940 2738 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046200603247, 69.93085944744423, -13.582280093804002) true
+17:16:22 Server freight 942 0 1 0 空气
+17:16:22 Server steps 942 2740 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046193152666, 69.93085944744422, -13.582280090078712) true
+17:16:23 Server freight 944 0 1 0 空气
+17:16:23 Server steps 944 2742 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.39504624903202, 69.93085944744402, -13.582280095666647) true
+17:16:23 Render foot 945 6 (8.39504624530673, 69.93085944744598, -13.582280093804002) true
+17:16:23 Server freight 946 0 1 0 空气
+17:16:23 Server steps 946 2744 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.39504624158144, 69.93085944744399, -13.582280091941357) true
+17:16:23 Server freight 948 0 1 0 空气
+17:16:23 Render screen ship 木桶
+17:16:23 Server steps 948 2746 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.39504623413086, 69.93085944744398, -13.582280088216066) true
+17:16:23 Render foot 950 6 (8.395046301186085, 69.9308594474457, -13.582280093804002) true
+17:16:23 Server freight 950 0 1 0 空气
+17:16:23 Server steps 950 2748 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046226680279, 69.93085944744396, -13.582280084490776) true
+17:16:23 Server freight 952 0 1 0 空气
+17:16:23 Server steps 952 2750 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046219229698, 69.93085944744394, -13.582280080765486) true
+17:16:23 Server freight 954 0 0 1 海盐面包
+17:16:23 Server steps 954 2752 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046211779118, 69.93085944744392, -13.582280077040195) true
+17:16:23 Render foot 955 6 (8.39504635706544, 69.93085944744541, -13.582280093804002) true
+17:16:23 Server freight 956 0 0 1 海盐面包
+17:16:23 Server steps 956 2754 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.39504636824131, 69.93085944744536, -13.582280093804002) true
+17:16:23 Server freight 958 0 0 1 海盐面包
+17:16:23 Server steps 958 2756 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.39504636079073, 69.93085944744536, -13.582280090078712) true
+17:16:23 Render foot 960 6 (8.395046412944794, 69.93085944744513, -13.582280093804002) true
+17:16:23 Server watch 960 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(8.395046353340149, 69.93085944744533, -13.582280086353421) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:16:23 Server freight 960 0 0 1 海盐面包
+17:16:23 Server steps 960 2758 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046353340149, 69.93085944744533, -13.582280086353421) true
+17:16:23 Server freight 962 0 0 1 海盐面包
+17:16:23 Server steps 962 2760 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046345889568, 69.93085944744531, -13.582280082628131) true
+17:16:24 Server freight 964 0 0 1 海盐面包
+17:16:24 Server steps 964 2762 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046338438988, 69.9308594474453, -13.58228007890284) true
+17:16:24 Render foot 965 6 (8.395046468824148, 69.93085944744485, -13.582280093804002) true
+17:16:24 Server freight 966 0 0 1 海盐面包
+17:16:24 Server steps 966 2764 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046330988407, 69.93085944744527, -13.58228007517755) true
+17:16:24 Server freight 968 0 0 1 海盐面包
+17:16:24 Server steps 968 2766 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046323537827, 69.93085944744524, -13.58228007145226) true
+17:16:24 Render foot 970 6 (8.395046524703503, 69.93085944744456, -13.582280093804002) true
+17:16:24 Server freight 970 0 0 1 海盐面包
+17:16:24 Server steps 970 2768 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046539604664, 69.93085944744254, -13.582280095666647) true
+17:16:24 Server freight 972 0 0 1 海盐面包
+17:16:24 Server steps 972 2770 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046532154083, 69.93085944744251, -13.582280091941357) true
+17:16:24 Server freight 974 0 0 1 海盐面包
+17:16:24 Server steps 974 2772 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.395046524703503, 69.9308594474425, -13.582280088216066) true
+17:16:24 Server freight 976 0 0 1 海盐面包
+17:16:24 Server steps 976 2774 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.367778732495262, 69.93085969767436, -13.676410136969022) true
+17:16:24 Server freight 978 0 0 1 海盐面包
+17:16:24 Server steps 978 2776 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.275337548127874, 69.930860545972, -13.995521922479654) true
+17:16:24 Render foot 979 7 (8.220614033405369, 69.93086104814887, -14.184430332312878) true
+17:16:24 Server freight 980 0 0 1 海盐面包
+17:16:24 Server steps 980 2778 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.163467138283265, 69.93086157256417, -14.381704379593407) true
+17:16:24 Server freight 982 0 0 1 海盐面包
+17:16:24 Server steps 982 2780 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (8.045804562750677, 69.93086265230883, -14.787881685683923) true
+17:16:25 Render foot 984 7 (7.926424275304993, 69.930863747906, -15.200022386053622) true
+17:16:25 Server freight 984 0 0 1 海盐面包
+17:16:25 Server steps 984 2782 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.926424275304993, 69.930863747906, -15.200022386053622) true
+17:16:25 Server freight 986 0 0 1 海盐面包
+17:16:25 Server steps 986 2784 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.80655078958144, 69.93086484824353, -15.61394633339907) true
+17:16:25 Server freight 988 0 0 1 海盐面包
+17:16:25 Server steps 988 2786 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.68653027662891, 69.93086594999423, -16.02840189494076) true
+17:16:25 Render foot 989 7 (7.626500838264794, 69.93086650105394, -16.235699032778633) true
+17:16:25 Render arrive aisle (7.566474956001539, 69.93086705217313, -16.443018549744863)
+17:16:25 Server freight 990 0 0 1 海盐面包
+17:16:25 Server steps 990 2788 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.566474956001539, 69.93086705217313, -16.443018549744863) true
+17:16:25 Server freight 992 0 0 1 海盐面包
+17:16:25 Server steps 992 2790 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.515806158238131, 69.93086751738173, -16.618020300973335) true
+17:16:25 Render foot 994 7 (7.500700992762804, 69.93086765606787, -16.670191136533667) true
+17:16:25 Server freight 994 0 0 1 海盐面包
+17:16:25 Server steps 994 2792 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.500700992762804, 69.93086765606787, -16.670191136533667) true
+17:16:25 Server freight 996 0 0 1 海盐面包
+17:16:25 Server steps 996 2794 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.500701021403074, 69.93086769739944, -16.68574410450499) true
+17:16:25 Server freight 998 0 0 1 海盐面包
+17:16:25 Server steps 998 2796 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.500701013952494, 69.9308676973994, -16.68574410304427) true
+17:16:25 Render foot 999 7 (7.500701066106558, 69.93086769739926, -16.68574410676956) true
+17:16:25 Server watch 1000 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(7.500701006501913, 69.93086769739938, -16.68574410304427) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:16:25 Server freight 1000 0 0 1 海盐面包
+17:16:25 Server steps 1000 2798 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.500701006501913, 69.93086769739938, -16.68574410304427) true
+17:16:25 Server freight 1002 0 0 1 海盐面包
+17:16:25 Server steps 1002 2800 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.5007009990513325, 69.93086769739935, -16.68574410304427) true
+17:16:26 Render foot 1004 7 (7.500701140612364, 69.93086769739898, -16.685744116082788) true
+17:16:26 Server freight 1004 0 0 1 海盐面包
+17:16:26 Server steps 1004 2803 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.500700987875462, 69.93086769739931, -16.68574410304427) true
+17:16:26 Server freight 1006 0 0 1 海盐面包
+17:16:26 Server steps 1006 2804 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.402735975087885, 69.93086769074223, -16.68313244323026) true
+17:16:26 Server freight 1008 0 0 1 海盐面包
+17:16:26 Server steps 1008 2806 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (7.0706231114591755, 69.93086767777153, -16.67789030958207) true
+17:16:26 Render foot 1009 8 (6.8740197900274085, 69.9308676712497, -16.67522228002222) true
+17:16:26 Server freight 1010 0 0 1 海盐面包
+17:16:26 Server steps 1010 2808 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (6.668711719496481, 69.93086766465319, -16.67251668185156) true
+17:16:26 Server freight 1012 0 0 1 海盐面包
+17:16:26 Server steps 1012 2810 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (6.245999898761511, 69.93086765109578, -16.666955217719078) true
+17:16:26 Render foot 1014 8 (5.817097022577534, 69.93086763695729, -16.661168356797173) true
+17:16:26 Server freight 1014 0 0 1 海盐面包
+17:16:26 Server steps 1014 2812 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (5.817097022577534, 69.93086763695729, -16.661168356797173) true
+17:16:26 Server freight 1016 0 0 1 海盐面包
+17:16:26 Server steps 1016 2814 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (5.3863599396420785, 69.93086762215027, -16.655127926186772) true
+17:16:26 Server freight 1018 0 0 1 海盐面包
+17:16:26 Server steps 1018 2815 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (4.955089840041739, 69.93086760657114, -16.64879637708364) true
+17:16:26 Render foot 1019 8 (4.739390840295826, 69.93086759845734, -16.645508525088886) true
+17:16:26 Server freight 1020 0 0 1 海盐面包
+17:16:26 Server steps 1020 2818 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (4.523677542229492, 69.93086759009405, -16.642126771042037) true
+17:16:26 Server freight 1022 0 0 1 海盐面包
+17:16:26 Server steps 1022 2820 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (4.092244013911482, 69.93086757254405, -16.635053401890215) true
+17:16:27 Render foot 1024 8 (3.660830213548737, 69.9308675537464, -16.6275105789841) true
+17:16:27 Server freight 1024 0 0 1 海盐面包
+17:16:27 Server steps 1024 2822 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (3.660830213548737, 69.9308675537464, -16.6275105789841) true
+17:16:27 Server freight 1026 0 0 1 海盐面包
+17:16:27 Server steps 1026 2824 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (3.229456494614596, 69.93086753340181, -16.61938569213097) true
+17:16:27 Server freight 1028 0 0 1 海盐面包
+17:16:27 Server steps 1028 2826 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (2.7981403686157904, 69.93086751116125, -16.610547407286134) true
+17:16:27 Render foot 1029 8 (2.582510917398543, 69.93086749915545, -16.60579508187804) true
+17:16:27 Server freight 1030 0 0 1 海盐面包
+17:16:27 Server steps 1030 2828 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (2.366906115302739, 69.9308674864264, -16.60077062331816) true
+17:16:27 Server freight 1032 0 0 1 海盐面包
+17:16:27 Server steps 1032 2830 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (1.9357955510847271, 69.93086745825043, -16.589699093229587) true
+17:16:27 Render foot 1034 8 (1.504872599405327, 69.93086740377186, -16.568730151203503) true
+17:16:27 Server freight 1034 0 0 1 海盐面包
+17:16:27 Server steps 1034 2832 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (1.504872599405327, 69.93086740377186, -16.568730151203503) true
+17:16:27 Server freight 1036 0 0 1 海盐面包
+17:16:27 Server steps 1036 2834 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (1.0741337636740154, 69.93086733209542, -16.541289899832886) true
+17:16:27 Render arrive home (0.6435581566529176, 69.93086725132622, -16.510428239163186)
+17:16:27 Server freight 1038 0 0 1 海盐面包
+17:16:27 Server steps 1038 2836 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.6435581566529176, 69.93086725132622, -16.510428239163186) true
+17:16:27 Render foot 1039 8 (0.5260226947054581, 69.93086722875084, -16.501805319370927) true
+17:16:27 Server watch 1040 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.46184833119246, 69.9308672164247, -16.49709720515884) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:16:27 Server freight 1040 0 0 1 海盐面包
+17:16:27 Server steps 1040 2838 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.46184833119246, 69.9308672164247, -16.49709720515884) true
+17:16:27 Server freight 1042 0 0 1 海盐面包
+17:16:27 Server steps 1042 2840 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.4076777268005085, 69.9308672165813, -16.49709720723331) true
+17:16:28 Render foot 1044 8 (0.39152861714986725, 69.930867216628, -16.4970972109586) true
+17:16:28 Server freight 1044 0 0 1 海盐面包
+17:16:28 Server steps 1044 2842 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.39152861714986725, 69.930867216628, -16.4970972109586) true
+17:16:28 Server freight 1046 0 0 1 海盐面包
+17:16:28 Server steps 1046 2844 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841458037495613, 69.93086721663701, -16.4970972109586) true
+17:16:28 Server freight 1048 0 0 1 海盐面包
+17:16:28 Server steps 1048 2846 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841457292437553, 69.93086721663701, -16.49709720723331) true
+17:16:28 Render foot 1049 8 (0.38841462880373, 69.93086721663678, -16.497097220271826) true
+17:16:28 Server freight 1050 0 0 1 海盐面包
+17:16:28 Server steps 1050 2848 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841456547379494, 69.93086721663701, -16.49709720350802) true
+17:16:28 Server freight 1052 0 0 1 海盐面包
+17:16:28 Server steps 1052 2850 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841455802321434, 69.93086721663701, -16.49709719978273) true
+17:16:28 Server freight 1054 0 0 1 海盐面包
+17:16:28 Server steps 1054 2852 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841455057263374, 69.93086721663701, -16.49709719605744) true
+17:16:28 Server freight 1056 0 0 1 海盐面包
+17:16:28 Server steps 1056 2854 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841454312205315, 69.93086721663701, -16.49709719233215) true
+17:16:28 Server freight 1058 0 0 1 海盐面包
+17:16:28 Server steps 1058 2856 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841453567147255, 69.93086721663701, -16.49709718860686) true
+17:16:28 Server freight 1060 0 0 1 海盐面包
+17:16:28 Server steps 1060 2858 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841452822089195, 69.93086721663701, -16.497097184881568) true
+17:16:28 Server freight 1062 0 0 1 海盐面包
+17:16:28 Server steps 1062 2860 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841452077031136, 69.93086721663701, -16.497097181156278) true
+17:16:29 Server freight 1064 0 0 1 海盐面包
+17:16:29 Server steps 1064 2862 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841451331973076, 69.93086721663701, -16.497097177430987) true
+17:16:29 Server freight 1066 0 0 1 海盐面包
+17:16:29 Server steps 1066 2864 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841480389237404, 69.93086721663587, -16.497097248211503) true
+17:16:29 Server freight 1068 0 0 1 海盐面包
+17:16:29 Server steps 1068 2866 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841479644179344, 69.93086721663587, -16.497097244486213) true
+17:16:29 Server freight 1070 0 0 1 海盐面包
+17:16:29 Server steps 1070 2868 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841478899121284, 69.93086721663587, -16.497097240760922) true
+17:16:29 Server freight 1072 0 0 1 海盐面包
+17:16:29 Server steps 1072 2870 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841478154063225, 69.93086721663587, -16.497097237035632) true
+17:16:29 Server freight 1074 0 0 1 海盐面包
+17:16:29 Server steps 1074 2871 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841477781534195, 69.93086721663587, -16.497097235172987) true
+17:16:29 Server freight 1076 0 0 1 海盐面包
+17:16:29 Server steps 1076 2874 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841476663947105, 69.93086721663587, -16.49709722958505) true
+17:16:29 Server freight 1078 0 0 1 海盐面包
+17:16:29 Server steps 1078 2876 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841475918889046, 69.93086721663587, -16.49709722585976) true
+17:16:29 Server watch 1080 SEA keel=( 5.000E-1  6.843E+1 -3.050E+1) foot=(0.38841475173830986, 69.93086721663587, -16.49709722213447) lamp=Block{wayfarer:berth_lamp}[facing=west,signal=2] table=Block{wayfarer:drop_table}[facing=south,folded=false] end=Block{wayfarer:herb_box}[facing=south] aboard=true static=true
+17:16:29 Server freight 1080 0 0 1 海盐面包
+17:16:29 Server steps 1080 2878 0 false 000 2 Block{wayfarer:reading_lamp}[light=2] (0.38841475173830986, 69.93086721663587, -16.49709722213447) true
