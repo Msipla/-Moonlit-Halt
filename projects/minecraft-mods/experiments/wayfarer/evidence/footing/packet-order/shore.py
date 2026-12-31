@@ -16,9 +16,13 @@ def report(name,strict):
     require(all(a[-1]=="true" for a in ashore) and all(a[-2]=="true" for a in ashore[-20:]),
             "on board or not grounded at pier")
     s=rows(folder,"server")
-    # Locate the first teleport write, specifically with a remote queue still pending.
+    # Read the queue at the tick-end callback before the teleport HEAD hook
+    # can retire it. Then inspect every write beginning with the arrival itself.
     i=next(i for i,r in enumerate(s) if r["world"]==start and r["event"]=="set_in"
-           and float(r["target_z"])==3.5 and float(r["queued_z"])<-10)
+           and float(r["target_z"])==3.5)
+    before=s[i-1]
+    require(before["world"]==start and before["event"]=="server_end" and
+            float(before["queued_z"])<-10, "missing outgoing position")
     after=s[i+1:]
     require(after[0]["event"]=="set_out" and float(after[0]["z"])==3.5, "teleport not applied")
     end=[r for r in after if r["event"]=="server_end"]
@@ -28,7 +32,7 @@ def report(name,strict):
     def distance(r):
         return math.dist((.5,69,3.5),[float(r[a]) for a in "xyz"])
     far=[r for r in after if r["event"]=="set_in" and abs(float(r["target_z"])-3.5)>2]
-    print(name,"samples",len(ashore),"old Z",round(float(s[i]["queued_z"]),4),
+    print(name,"samples",len(ashore),"old Z",round(float(before["queued_z"]),4),
           "max distance (tick end / all)",round(max(map(distance,end)),4),
           round(max(map(distance,after)),4),"remote writes",len(far))
     if strict:
