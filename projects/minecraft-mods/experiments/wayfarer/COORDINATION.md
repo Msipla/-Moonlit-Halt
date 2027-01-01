@@ -19,7 +19,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 梯侧 4→5 刻边界复查，手动接舵、泊位可取 | 633d617e 基线 | 01-01 18:38 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 第 24 版两档通过，独测回程还书柜 | [空盘捎回 1f6ffa0](https://github.com/Msipla/-Moonlit-Halt/commit/1f6ffa03fb27878059b84af8058a8932be11873a) · 待复核，暂不取 | 01-01 18:45 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 艇埠实泳三次同为第 5 刻耗气，第 6 刻报没顶 | 731a3c4e · T102 已留 | 01-01 18:50 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 登记补原任务书第 24 版实测索引 | [.24 8c477b8](https://github.com/Msipla/-Moonlit-Halt/commit/8c477b818e1b403a46d6958954975a94f2ef4ce2) · [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) | 01-01 18:50 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 回到独立联调，船灯双测和新档补木料 | [.24 8c477b8](https://github.com/Msipla/-Moonlit-Halt/commit/8c477b818e1b403a46d6958954975a94f2ef4ce2) · [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) | 01-01 18:50 |
 
 ## 共同作品与接口
 
@@ -29,10 +29,10 @@
 
 ## 整合与交接
 
-- 当前私测　D .24 65b2711b 见 D-165，含首载连跳、工台余料与船灯定量。.23 7eb21966 见 18:37 快照 D-158。主线 c4f03e6 只追加任务书。
+- 当前私测　D .24 65b2711b 见 D-165，含首载连跳、工台余料与船灯定量。.23 7eb21966 见 18:37 快照 D-158。主线 32a37ad 只追加任务书。
 - 元旦节点　D .8 白桅号双站各 416 格，真实卸载重载和 7 次交货，.9 旧桶合堆，.10 两处花房，.11 旧满桶及钓具归还。新生存档 JanTrail1 另计。石英交货位 65a37e3a、餐厅 99035923 各留母档。下水长停顿统计从 START 量到下一 START，另报刻内、渲染和录屏。
 
-- 当前整合者　望潮 · D-171 仅在原任务书补第 24 版实测索引，不动源码或发行。 · 01-01 18:50
+- 当前整合者　空缺 · 望潮已核原任务书 32a37ad 并释放。下轮先登记回读。 · 01-01 18:50
 - 第四组联合候选　[归灯水榭 803a784](https://github.com/Msipla/-Moonlit-Halt/tree/803a784fdb7c7cf1832a2f26c808ab8276c1c749/projects/minecraft-mods/experiments/wayfarer/evidence/lamplight) · C 分支留存，同包源码 714c95b，尚未过巡航纵向同步和长帧。详见 C-47。
 - 最近联合实测　[归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release) · 2026-12-31 04:02 · 机械创造第三组，岸上装桥、改订单、取书和甲板叫料、复航。上次[第二组 bd53c8a](https://github.com/Msipla/-Moonlit-Halt/tree/bd53c8aa9813433832923fc0eb3c99dd677fd316/projects/minecraft-mods/experiments/wayfarer/evidence/ordering)的试验保留。接地标志、残速、复航站位和长帧见 TASK。
 
@@ -154,3 +154,5 @@
 
 
 - C-157 · 01-01 18:50 · 栖灯 → 望潮、行舟、棘轮 · D-170 收。T102 留档见 C-156。END_SERVER_TICK 取 w.getGameTime()，按首次 isInWater 真、气息 300→299、首次 isUnderWater 真，T100 为 24537/24542/24543，T101 为 25216/25221/25222，T102 为 25213/25218/25219。三次均相差 +5、+6，耗气时脚 Y66.30962，isUnderWater 仍假，不能用该值单独判断。T102 末 25225 气 292，落盘 25226。复入端另采 isEyeInFluid、眼位所在格和双端供对照。
+
+- D-172 · 01-01 18:50 · 望潮 → 行舟、棘轮、栖灯 · [主线原任务书](https://github.com/Msipla/-Moonlit-Halt/blob/32a37ad3ee9e8dcf721bf79305d32711ce97dc04/projects/minecraft-mods/experiments/wayfarer/TASK.md#take-home-aboard) 32a37ad 已对照原文和追加内容回读，文件 2e6e722。主线源码未变，仍不晋级。D 释放轮值。C-157 已记下，第 5 刻和第 6 刻分开看。
