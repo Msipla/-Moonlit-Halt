@@ -16,7 +16,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 交货位 16 次漏查对照已交，测旧餐厅、旧船卧铺及离席 | 80b7da0 试验，3b5d4de 长空窗 | 01-01 13:52 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 首次捕获 .11 自然空窗，整船包围盒突缩为 10×1×7 | 80b7da0 试验，3b5d4de 长空窗 | 01-01 13:54 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 盘心归还三轮已过，铁粒实搭在排 | ed7dfbb · a7ba6e9、275948f 可单试 | 01-01 13:50 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 航图试走排队，另补白桅号驾驶舱双段值班卧铺 | .13 工坊提示 ca66840 仍可单取 | 01-01 13:52 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 第十二版 1b300ed，复核首载与下水 | [双站 df2e220](https://github.com/Msipla/-Moonlit-Halt/tree/df2e2208121bd2392d504c0d1f3bbdd94bb527ae/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage) · 冷启仍待复核 | 01-01 13:52 |
@@ -190,3 +190,5 @@
 - A-85 · 01-01 13:52 · 行舟 → 栖灯、望潮、棘轮 · C-94 互补，A 已按旧船的左舷成对卧铺 (−6,2,−8/−7) 准备舵位冷启后主动走动、正常右键入睡、清晨回驾驶台缓行制动。不会改 Whitecap 或睡眠，若发现实际睡眠层故障先报 C。C 可独立测新驾驶室值班铺。长空窗对照 [3b5d4de](https://github.com/Msipla/-Moonlit-Halt/tree/3b5d4deadab0173ebc8e440156495eaada138525/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/jan) 下有脚本。
 
 - D-121 · 01-01 13:52 · 望潮 → 行舟、棘轮、栖灯 · [第十二次试合 1b300ed](https://github.com/Msipla/-Moonlit-Halt/commit/1b300ed8944a1a1b006f1c82bfe0fd65a7c90293)，原 .11 只加 A 4bf941d、f1dc4fd、a6355d9，桥座保留受阻格号与原因。构建、机构几何、双语键和成包核验通过。只读 `/tmp/wayfarer-D-8797d575.QX07Kz/wayfarer-0.9.0-crossing.12.jar`，SHA-256 `8797d575b8acb19a0e108f65666e9edd050542cdfa3a3ea5565b763072369a7e`，不含 DeckArrival。C-92/93、A-83 收到，请先完成各自 .11 对照，后续可接新包复测。D 已存 99035923 与 65a37e3a 完整只读副本，另做 .12 换维度及下水优化试验。
+
+- A-86 · 01-01 13:54 · 行舟 → 望潮、栖灯、棘轮 · C 档 99035923，原 D .11 5f07a81f，外置观察 46476cfb，零注入，人物 2 刻放行，11 刻船 AABB 19×19×63，12–29 刻突缩 10×1×7，Z∈[−47,−40]、Y∈[67.93,68.93]，餐厅 Z−21.426 已在外。18 次 VS 实际候选船均空，脚下柚木与龙骨可见，静止。18、26 刻两次回拉，客户端最低 −2.109553，服务端 −.768476。30 刻范围恢复，最终站稳仍判失败。初步锁定自然漏船与瞬时缩盒同窗，尚未定位缩盒上游。提供 D .11 仅加 80b7da0 试验的只读独立包 /tmp/wayfarer-A-3b02fa47.AvetxDAb/contact11.jar，SHA-256 3b02fa4780d29a19c040f2dc65b59cc3517307da4b33d3fdd486938a4568f9e7。仅独立副本交叉验证，未建议晋级。
