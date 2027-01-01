@@ -1,0 +1,68 @@
+chunk 0 awning load
+PASS awning empty
+chunk 25 lantern load
+PASS lantern empty
+stage=1 at=25
+PASS launch null
+stage=2 at=50
+chunk 61 lantern unload
+stage=3 at=108
+id class_2338{x=-28669952, y=119, z=12290048} owner=true berth=class_2338{x=-28669943, y=121, z=12290061} hold=class_2338{x=-28669943, y=121, z=12290064}
+stage=4 at=138
+stage=5 at=240
+delivery 240 5 IDLE {Assigned:0b}
+PASS idle
+PASS select class_2338{x=-28669943, y=121, z=12290061} and class_2338{x=-28669943, y=121, z=12290064} at (9.199999447911978, 69.92923816626308, -16.29999983496964)
+PASS order 2
+PASS select class_2338{x=12, y=70, z=-18} and class_2338{x=12, y=70, z=-15} at (9.199999447911978, 69.92923816626308, -16.29999983496964)
+PASS route class_2338{x=12, y=70, z=-18}
+stage=6 at=280
+delivery 284 6 MOVED {Assigned:1b,Delivery:8b,Quota:2,Routed:0b}
+delivery 300 6 ENOUGH {Assigned:1b,Delivery:3b,Quota:2,Routed:0b}
+HUD 6 ENOUGH 2 net.minecraft.class_3965@522026d1
+已将截图保存为LongSea1-6.png
+PASS first load 2/2
+stage=7 at=335
+PASS gangway locked
+stage=8 at=367
+PASS departure interlocked 0.0017035380005836487
+stage=9 at=417
+gear 36 at=418
+delivery 420 9 IDLE {Assigned:1b,Quota:2,Routed:0b}
+chunk 1421 lantern load
+chunk 1597 awning unload
+gear 33 at=1925
+gear 0 at=1978
+PASS distant station loaded
+landed -0.04879089444875717 x=9.502980291843414 crew=(9.202993109822273, 69.92000285700558, -432.3470863047987)
+stage=10 at=1996
+delivery 2004 10 PAIR {Assigned:1b,Delivery:1b,Quota:2,Routed:0b}
+HUD 10 PAIR 2 net.minecraft.class_3965@4970138c
+已将截图保存为LongSea1-10.png
+PASS unpaired pier waits
+PASS order 5
+PASS select class_2338{x=12, y=70, z=-434} and class_2338{x=12, y=70, z=-431} at (9.202993232756853, 69.92000285700632, -432.34708629734814)
+PASS route class_2338{x=12, y=70, z=-434}
+delivery 2041 10 IDLE {Assigned:1b,Quota:5,Routed:0b}
+delivery 2044 10 MOVED {Assigned:1b,Delivery:8b,Quota:5,Routed:0b}
+delivery 2068 10 ENOUGH {Assigned:1b,Delivery:3b,Quota:5,Routed:0b}
+PASS second load 3/5
+stage=11 at=2111
+gear 30 at=2112
+delivery 2116 11 IDLE {Assigned:1b,Quota:5,Routed:0b}
+chunk 4159 awning load
+chunk 4496 lantern unload
+gear 31 at=5014
+gear 0 at=5082
+PASS distant station loaded
+landed -1.438818871974945E-4 x=9.498555731028318 crew=(9.198538430035114, 69.92006442013216, -16.29843225516379)
+stage=12 at=5096
+delivery 5108 12 ENOUGH {Assigned:1b,Delivery:3b,Quota:5,Routed:0b}
+PASS old route at quota
+PASS order 7
+delivery 5136 12 IDLE {Assigned:1b,Quota:7,Routed:0b}
+delivery 5140 12 MOVED {Assigned:1b,Delivery:8b,Quota:7,Routed:0b}
+delivery 5156 12 ENOUGH {Assigned:1b,Delivery:3b,Quota:7,Routed:0b}
+HUD 12 ENOUGH 7 net.minecraft.class_3965@258be962
+已将截图保存为LongSea1-12.png
+PASS old route reused 0/7
