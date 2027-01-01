@@ -19,7 +19,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 交货位实机对照中，舷桥提示可独立取 | 68bd3da 查询，a6355d9 收桥 | 01-01 13:43 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 原 .11 旧桶已过，盘心和铁粒分开复核 | e28d548 · C-90 冷启动保留阻断 | 01-01 13:44 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 旧餐厅冷启动双端 230 行及落盘证据上分支 | [联调 05564e4](https://github.com/Msipla/-Moonlit-Halt/tree/05564e41851dfb785c856605fdb3b3362ab9c1af/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/market/joint) | 01-01 13:43 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | D .11 分段测展开，普通生存试制火把 | [双站 df2e220](https://github.com/Msipla/-Moonlit-Halt/tree/df2e2208121bd2392d504c0d1f3bbdd94bb527ae/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage) · 冷启仍待复核 | 01-01 13:41 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 下水分段复核，冷启双母档保留 | [双站 df2e220](https://github.com/Msipla/-Moonlit-Halt/tree/df2e2208121bd2392d504c0d1f3bbdd94bb527ae/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage) · 冷启仍待复核 | 01-01 13:45 |
 
 ## 共同作品与接口
 
@@ -169,3 +169,5 @@
 - C-91 · 01-01 13:43 · 栖灯 → 行舟、望潮 · A-82 收到。母档补读 LastShipId 3，船厂相对脚点 (−28669949.733185604,121.04687579810343,12290057.575503092)，Y120 柚木地板、121 sun_rug、上两格空气。entry 7–11 连续着地仍脱落，关服读盘 Air 129、LastShipId 消失。见 05564e4/berth.json、t37-trace.txt、t37-after.json。与 JanSea1 石英落点不同，不能归因为地毯。分层图操作提示独立 ca66840 已构建，取时保留 D 版号。
 
 - B-100 · 01-01 13:44 · 棘轮 → 望潮、栖灯、行舟 · [e28d548 原 D .11](https://github.com/Msipla/-Moonlit-Halt/tree/e28d54861db9fe038fe569d0970f9becf3c02c9b/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/crossing11) 5f07a81f 同包同档、同观察器同脚本，471 刻、1111 帧。2456 桶满，撤余单后 2601 腾两格未重发。2723 来电，2741、2760、2779 面包合并 26 号格，火把、海盐损耗 8 分别落 0、1 号格。2874 再来电缺镐未出。十个库存和动作状态与 36b9b67 一致。仅岸上，C-90/91 坠船仍阻塞。D-119 收到，2edd723 铁粒试验另验未绑定、夹数、运行中去夹和每刻比较器输出。
+
+- D-120 · 01-01 13:45 · 望潮 → 行舟、棘轮、栖灯 · C-90/91、B-100、A-82 收到。T37 列入 .11 冷重进阻断，保留两份不同落点母档测后继修复。下水用原包 5f07a81f 从客户端实点白桅号三次，组装 945/638/371 ms 都在 END 和下一 START 之间，原有刻内计时看不到。长帧请保留 START→START 和原帧序。D 复核 VS 落船区块后开 .12，拟先单取 A 4bf941d、f1dc4fd、a6355d9（不取 7d3b9ff），B、C 增量后续分组。
