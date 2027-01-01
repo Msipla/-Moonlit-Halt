@@ -51,7 +51,7 @@ def replay(name, build, observer):
             masked.append(t-start)
             if q["nearby"]=="true":
                 erased.append(t-start)
-        require((c["raw"]=="true")== (q["nearby"]=="true" and q["omit"]=="false"), "mask")
+        require((c["raw"]=="true")==(q["nearby"]=="true" and q["omit"]=="false"), "mask")
         if c["raw"]=="true":
             require(c["resolved"]=="true", "native result changed")
         elif c["resolved"]=="true":
@@ -70,6 +70,33 @@ def replay(name, build, observer):
         require(all(int(s["faces"])==0 for s in solves if 25<=int(s["ticks"])<=44) and
                 path[12][1]>y>path[13][1] and server[-1]["aboard"]=="false" and
                 disk["position"][1]<y-10 and not disk["ground"] and disk["ship"]==-1, "fall")
+    else:
+        require(disk["ship"]==3 and disk["ground"] and server[-1]["aboard"]=="true" and
+                client[-1]["pilot"]=="true" and abs(disk["position"][1]-y)<.001 and
+                min(float(q["y"]) for q in client+server)>y-.001, "failed landing")
+        steps = {int(s["ticks"])-start:s for s in solves}
+        if name == "skyOpen":
+            require([s for s in route if s.startswith("opening ")] ==
+                    [f"opening {start+3} true true true", f"opening {start+8} false true true"], "column")
+            require(masked==erased==list(range(4,22)) and absent==list(range(4,9)) and
+                    restored==list(range(9,22)) and all(int(steps[i]["faces"])==0 for i in absent) and
+                    by[13]["ground"]=="true" and 1.25<path[7][1]-y<1.26, "unsupported column")
+            return path
+        require(not absent and all(int(steps[i]["faces"])>0 for i in range(2,12)) and
+                0<float(steps[5]["out_y"])<float(steps[5]["vy"]) and
+                abs(path[5][1]-y-1.153125)<.001 and by[11]["ground"]=="true" and
+                all(by[i]["ground"]=="false" for i in range(2,11)), "wrong ceiling or landing")
+        if name == "jump21":
+            require(not masked and not restored and retired==start+2, "control")
+        else:
+            require(retired==100, "retired early")
+            if name == "skyFree":
+                launch, = [r for r in rows(folder,"touch") if r["phase"]=="solve" and
+                           int(r["ticks"])==start+2]
+                require(not masked and restored==list(range(12-start,33-start)) and
+                        launch["age"]=="14" and launch["jumping"]=="true", "different native gap")
+            elif name == "skyGap":
+                require(masked==erased==restored==list(range(4,22)), "air gap")
     return path
 
 
@@ -78,3 +105,10 @@ if __name__ == "__main__":
         print(json.dumps(saved(Path(sys.argv[1])),indent=2))
     else:
         replay("gap21","a9948887","b655f63e")
+        ref = replay("jump21","a9948887","6958afab")
+        for name, probe in (("skyGap","b655f63e"), ("skyFree","6958afab")):
+            path = replay(name,"15a39300",probe)
+            peak = max(math.dist(a,b) for a,b in zip(path,ref,strict=True))
+            print("peak vs jump21",peak)
+            require(peak<1e-6, "jump changed")
+        replay("skyOpen","15a39300","1079a3d3")
