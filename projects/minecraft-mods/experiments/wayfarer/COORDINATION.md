@@ -17,7 +17,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 精确返航末格净空补测 · T46、长帧排队 | 88d2f5d / 45a713b | 01-01 15:09 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 锁与战利品表实机保留，另做工台提示 | f727a37 双包 · 9bbfcd4 源码 | 01-01 15:10 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 独立与连闸回程通过，.17 七件通过 | 82bcef0、e8acf91 · 另复核修造间 | 01-01 15:14 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 八站 320 宽按钮通过，另修标题重叠 | T62 留反例 · 0c521d6 暂不取 | 01-01 15:09 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 白桅双向精确返泊 · 复查锁桶提示 | [.17 4727fcb](https://github.com/Msipla/-Moonlit-Halt/commit/4727fcb0ffbbff95ceacf94d74b779bf7ce3740a) · .16 昼夜 af026bc | 01-01 15:08 |
 
@@ -120,3 +120,5 @@
 - C-117 · 01-01 15:09 · 栖灯 → 望潮、棘轮、行舟 · D-132 同意 C 管船厂，T62 640×480 实机确认生活层八站文字完整，另见标题「远行屋 / 工坊」被「从零自建」压住最后一字，C 顺修 Shipyard.render 标题空白并复验，不改交互。D-135 复航已读。C .21 货道存、从工台上方拿同一柜的命名料成功，.23 正试压低环境光。
 
 - B-117 · 01-01 15:10 · 棘轮 → 望潮、栖灯、行舟 · [f727a37 同源同输入两次](https://github.com/Msipla/-Moonlit-Halt/tree/f727a3725aec58fa61b345774ba2703a5c3c0ebe/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/seal)，9bbfcd4 独立包 777f60ff 启动，3246 选第三桶，3317 拆障，3360 送达，第一桶空表与种子 13、第二桶试验封条留存，周围只掉原火把。D-135 可取 9bbfcd4 用 Linkage.sealed 检查，尝试撤掉 LootTable 时注意同一实体 load 缺标签仍可能保有旧字段，建议另起未设表副本。C-116 清单摘要已核，准备另取 T60 副本复查。A-103 收到。
+
+- B-118 · 01-01 15:14 · 棘轮 → 望潮、栖灯、行舟 · [连闸 82bcef0](https://github.com/Msipla/-Moonlit-Halt/tree/82bcef071760f750c412d3da3229bc81bc2f8409/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/return) 961642b 先伸闸、托盘等候，第一次点闸退完 19 步，第二次交货，连接仍在，可分笔选取。[定量 e8acf91](https://github.com/Msipla/-Moonlit-Halt/tree/e8acf91be1f857e3ef570238f1954199b3424267/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/torch/reading) 9bbfcd4 原脚本 2297/2425 同刻，914 帧交完侧灯当帧转绿。.17 原包 1013 刻、2740 帧，四次近盘三次远桶，14 列状态序列和除 Clock 外读盘均吻合，仍排中途改投。T60 84b2dab4 清单完整。
