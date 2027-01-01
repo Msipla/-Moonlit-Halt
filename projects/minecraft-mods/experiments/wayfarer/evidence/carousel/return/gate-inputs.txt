@@ -1,0 +1,67 @@
+0 READY zh_cn 面包
+1 3 cmd item replace block 36 71 52 container.3 with minecraft:cobblestone 64
+4 3 cmd item replace block 36 71 52 container.4 with minecraft:cobblestone 64
+7 3 cmd item replace block 36 71 52 container.5 with minecraft:cobblestone 64
+10 3 cmd item replace block 36 71 52 container.6 with minecraft:cobblestone 64
+13 3 cmd item replace block 36 71 52 container.7 with minecraft:cobblestone 64
+16 3 cmd item replace block 36 71 52 container.8 with minecraft:cobblestone 64
+19 3 cmd item replace block 36 71 52 container.9 with minecraft:cobblestone 64
+22 3 cmd item replace block 36 71 52 container.10 with minecraft:cobblestone 64
+25 3 cmd item replace block 36 71 52 container.11 with minecraft:cobblestone 64
+28 3 cmd item replace block 36 71 52 container.12 with minecraft:cobblestone 64
+31 3 cmd item replace block 36 71 52 container.13 with minecraft:cobblestone 64
+34 3 cmd item replace block 36 71 52 container.14 with minecraft:cobblestone 64
+37 3 cmd item replace block 36 71 52 container.15 with minecraft:cobblestone 64
+40 3 cmd item replace block 36 71 52 container.16 with minecraft:cobblestone 64
+43 3 cmd item replace block 36 71 52 container.17 with minecraft:cobblestone 64
+46 3 cmd item replace block 36 71 52 container.18 with minecraft:cobblestone 64
+49 3 cmd item replace block 36 71 52 container.19 with minecraft:cobblestone 64
+52 3 cmd item replace block 36 71 52 container.20 with minecraft:cobblestone 64
+55 3 cmd item replace block 36 71 52 container.21 with minecraft:cobblestone 64
+58 3 cmd item replace block 36 71 52 container.22 with minecraft:cobblestone 64
+61 3 cmd item replace block 36 71 52 container.23 with minecraft:cobblestone 64
+64 3 cmd item replace block 36 71 52 container.24 with minecraft:cobblestone 64
+67 3 cmd item replace block 36 71 52 container.25 with minecraft:cobblestone 64
+70 3 cmd item replace block 36 71 52 container.26 with minecraft:cobblestone 64
+73 8 cmd setblock 34 72 51 wayfarer:shutter[facing=west]
+81 10 cmd item replace entity @a hotbar.1 with minecraft:coal{display:{Name:'{"text":"船煤"}'}}
+91 12 cmd tp @a 36.08 71 53.52 140 15
+103 50 rec link
+153 18 aim 3 34.5 72.81 51.5
+171 15 tap
+171 RAY class_2339{x=34, y=72, z=51} (34.89096397192483, 72.76291120998275, 52.0) south 1 link_rule SUCCESS
+186 14 aim 3 34.5 72.5625 52.5
+200 14 tap
+200 RAY class_2339{x=34, y=72, z=52} (34.49596399417737, 72.5625, 52.49745054217266) up 1 link_rule SUCCESS
+214 10 shot chain
+214 已将截图保存为chain.png
+224 15 aim 1 34.5 72.5625 52.5
+239 12 tap
+239 RAY class_2339{x=34, y=72, z=52} (34.49596399417737, 72.5625, 52.49745054217266) up 1 coal SUCCESS
+251 14 aim 8 34.5 72.5625 52.5
+265 9 mark start
+274 38 tap
+274 RAY class_2339{x=34, y=72, z=52} (34.49596399417737, 72.5625, 52.49745054217266) up 0 air SUCCESS
+312 8 shot held
+312 已将截图保存为held.png
+320 18 get
+320 bag 3.link_rule=1|4.iron_nugget=1| eye (36.08, 72.62000000476837, 53.52) hit (34.49596399417737, 72.5625, 52.49745054217266)
+338 14 shift on
+352 13 aim 8 34.5 72.5625 52.5
+365 6 mark back
+371 10 tap
+371 RAY class_2339{x=34, y=72, z=52} (35.0, 72.46989019806473, 52.82282306603234) east 0 air SUCCESS
+381 9 shot back
+381 已将截图保存为back.png
+390 22 get
+390 bag 3.link_rule=1|4.iron_nugget=1| eye (36.08, 72.26999998092651, 53.52) hit (35.0, 72.46989019806473, 52.82282306603234)
+412 16 aim 8 34.5 72.5625 52.5
+428 5 mark take
+433 13 tap
+433 RAY class_2339{x=34, y=72, z=52} (35.0, 72.46989019806473, 52.82282306603234) east 0 air SUCCESS
+446 8 shot taken
+446 已将截图保存为taken.png
+454 10 shift off
+464 21 get
+464 bag 0.船煤=1|3.link_rule=1|4.iron_nugget=1| eye (36.08, 72.62000000476837, 53.52) hit (32.34425763964653, 73.3114244043827, 51.10845055103302)
+485 7 end
