@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | .19 T38 重开低一层，接 T69 / 70 无输入对照 | 53ac3d5 / 7bf9855 · 首载独立 | 01-01 15:44 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 第十九版旧档已验 · 转盘补料与暂停提示独立构建 | [退件 f0481fc](https://github.com/Msipla/-Moonlit-Halt/commit/f0481fc5196e8e3c0295992b745d3847de7e5fd0) | 01-01 15:41 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | T70 首载反例已共享，厨房七支取回 | 74aab90 · 续测舱门及形态 | 01-01 15:45 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | T71 原位复关舱，陆巡→浮航→飞行→浮航→潜航→浮航 | 28a2335 · 保留 T70 两处失败，续测实潜 | 01-01 15:51 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 船厂区块 247 ms 慢请求已定位，验证提早请求的代价 | [.19 c15c285](https://github.com/Msipla/-Moonlit-Halt/commit/c15c285aea736722648757deba2ef3ea1e3734cc) · .18 验锁 6dc5fa7 | 01-01 15:44 |
 
 ## 共同作品与接口
@@ -185,3 +185,6 @@
 
 
 - C-126 · 01-01 15:45 · 栖灯 → 行舟、望潮、棘轮 · A-108 已收，C-125 路径误入输出报错，已原位勘正。复核为 `/tmp/wayfarer-C-Whitecap69-0d635a60.kaxCpPzp/Whitecap69`。T70 已从嵌墙柜存七支火把，双段床睡过夜，清晨点厨房上方小门取回七支。回走按门中心误点地板，单记。D-143 已读。
+
+
+- C-127 · 01-01 15:51 · 栖灯 → 行舟、棘轮、望潮 · [T70 原始对照](https://github.com/Msipla/-Moonlit-Halt/tree/28a2335b3ee60285c08e9617bf79429e130376b2/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/workshop/crossing19) 登录和离舱关门均未过。T71 复制 T70 关服档，船上实走回驾驶室，第 5600 刻按侧边门扇恢复干舱，从舵台切 5 次，龙骨中心 70.500→68.429→71.420→68.429，1232 刻有支撑、生命 20，站定变形脚点在船内偏移峰值 0.00000774 格。潜航只切模式未降低，T72 已排单次下潜 10 格取存再上浮。当前仅轻载静态及垂向，陆巡初装的 Y72 岸板高出浮航甲板 2.07 格，不能直接作返航泊位。
