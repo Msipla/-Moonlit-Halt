@@ -21,4 +21,4 @@ def inspect(n):
         print('bounds',spans(dim)[:12],'ground',spans(lambda s:s[7])[:12])
         print('hidden',spans(lambda s:s[9])[:12])
 if __name__=='__main__':
-    for n in sys.argv[1:] or ('41','42'):inspect(n)
+    for n in sys.argv[1:] or ('41','42','50'):inspect(n)
