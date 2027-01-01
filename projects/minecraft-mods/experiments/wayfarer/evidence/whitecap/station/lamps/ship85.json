@@ -1,0 +1,107 @@
+{
+  "day": 39040,
+  "cycle": "true",
+  "spawn": {},
+  "mode": 0,
+  "pantry": {
+    "keepPacked": 0,
+    "x": -28669946,
+    "y": 121,
+    "Items": [],
+    "z": 12290056,
+    "id": "wayfarer:parlor"
+  },
+  "wall -4": {
+    "Properties": {
+      "facing": "north"
+    },
+    "Name": "wayfarer:pantry_hatch"
+  },
+  "wall -5": {
+    "Properties": {
+      "light": "2",
+      "facing": "north"
+    },
+    "Name": "wayfarer:cabin_sconce"
+  },
+  "wall -6": {
+    "Properties": {
+      "facing": "north"
+    },
+    "Name": "wayfarer:tide_clock"
+  },
+  "door 2": {
+    "Properties": {
+      "hinge": "left",
+      "half": "lower",
+      "powered": "false",
+      "facing": "north",
+      "open": "false"
+    },
+    "Name": "minecraft:warped_door"
+  },
+  "door 3": {
+    "Properties": {
+      "hinge": "left",
+      "half": "upper",
+      "powered": "false",
+      "facing": "north",
+      "open": "false"
+    },
+    "Name": "minecraft:warped_door"
+  },
+  "watch -4 -16": {
+    "Properties": {
+      "light": "2",
+      "facing": "east"
+    },
+    "Name": "wayfarer:cabin_sconce"
+  },
+  "watch -4 -15": {
+    "Properties": {
+      "facing": "east",
+      "folded": "false"
+    },
+    "Name": "wayfarer:roller_blind"
+  },
+  "watch -4 -14": {
+    "Properties": {
+      "facing": "east",
+      "folded": "false"
+    },
+    "Name": "wayfarer:roller_blind"
+  },
+  "watch -4 -13": {
+    "Properties": {
+      "facing": "east"
+    },
+    "Name": "wayfarer:tide_clock"
+  },
+  "watch 4 -16": {
+    "Properties": {
+      "facing": "west"
+    },
+    "Name": "wayfarer:tide_clock"
+  },
+  "watch 4 -15": {
+    "Properties": {
+      "facing": "west",
+      "folded": "false"
+    },
+    "Name": "wayfarer:roller_blind"
+  },
+  "watch 4 -14": {
+    "Properties": {
+      "facing": "west",
+      "folded": "false"
+    },
+    "Name": "wayfarer:roller_blind"
+  },
+  "watch 4 -13": {
+    "Properties": {
+      "light": "2",
+      "facing": "west"
+    },
+    "Name": "wayfarer:cabin_sconce"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "owner": true,
+  "barrels_match": [
+    true,
+    true
+  ],
+  "routed": true,
+  "offsets": [
+    {
+      "X": 0,
+      "Y": 0,
+      "Z": 3
+    },
+    {
+      "X": 0,
+      "Y": 0,
+      "Z": 3
+    }
+  ],
+  "quota": {
+    "id": "minecraft:lantern",
+    "Count": 1
+  },
+  "ship_block": {
+    "Properties": {
+      "facing": "east",
+      "open": "false"
+    },
+    "Name": "minecraft:barrel"
+  },
+  "ship_items": [
+    {
+      "Slot": 0,
+      "id": "minecraft:lantern",
+      "Count": 1
+    }
+  ],
+  "quay_items": [],
+  "offhand": [
+    {
+      "Slot": -106,
+      "id": "minecraft:lantern",
+      "Count": 1
+    }
+  ]
+}
