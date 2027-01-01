@@ -88,3 +88,11 @@
 [再进游戏](north/JanCopper1-actions.txt)，对准[第一块的东面](north/JanTrail1-copper0.png)敲下，向西走半步，捡到两份粗铜。再对准[第二块的顶面](north/JanTrail1-copper1.png)取到三份。未挖掉脚下台阶。[第 11958 刻关服](north/JanCopper1.txt)在 (−50.64,19,−264.70)，两把石镐各已耗 102。生命、饱食各 20，空气 300。背包有粗铜 5、铁锭 2、煤 4、火把 5、圆石 137 和拼花柚木地板 4。画面出现新配方通知，[本模组配方书](north/copper-book.txt)仍为 18 条。粗铜尚未烧成铜锭，尚未制尺。
 
 沿用此前北支 SouthCut 加[续挖补丁](north/vein.patch)。先以它为入口，STAIR=46，再以 [Copper](north/Copper.java) 为入口，STAIR=51。两次 CUT=66、RESUME=1。第一块坐标来自前一次瞄准记录，此后只检查准星能打到的相邻矿面。
+
+## 第一把联动尺
+
+[沿北支原路返程](rule/JanRule1-actions.txt)。离开 Y19，先向南回到 Y45 的干燥岔路，向东走七格接原矿道，再向北、西两次爬升，回到原来的工作台和熔炉。第 12704 刻投入五份粗铜和一块煤。[炉里五锭铜](rule/JanTrail1-copperBars.png)取出之前，配方书查不到联动尺。取出后已解锁。[原版背包四格配方](rule/JanTrail1-ruleBook.png)右上铜、左下铁，取出一把[联动尺](rule/JanTrail1-mine1885.png)。
+
+[第 13839 刻关服](rule/JanRule1.txt)，约合 11 分 32 秒游戏时间，包含前面走错和折返的时间，不含加载，不能当作新手实际用时。生命、饱食各 20。背包剩一锭铁、四锭铜、三块煤和五支火把。核过[两份关服档的增减与累计合成](rule/metal.txt)，尺在选中的第二个快捷栏。对照[配方书](rule/book.txt)从 18 条增到 38 条，包括转盘、递送和摹工等部件。尚未解锁舵台，仍缺铁、红石、玻璃和木板。未造船离岸。
+
+[外置端 PackHome](rule/PackHome.java)沿用取铜前置类，SouthCut 再加[低层补丁](rule/low.patch)，本段只用其选物、位置和瞄准方法。STAIR=51、CUT=66、RESUME=1。[输入摘要](rule/inputs.txt)。在游戏确认已有配方后，调用与点击已知配方相同的客户端请求填格，按普通操作取出。脚本事先知道配方标识，未验证新人能否自行找到。用 [metal.py](rule/metal.py) 依次读 JanCopperBag 和 JanRulerMade 两份关服目录。

@@ -1,0 +1,23 @@
+--- a/SouthCut.java
++++ b/SouthCut.java
+@@ -18 +18 @@
+-    int trials;
++    int trials,scanned=-1;
+@@ -52 +52 @@
+-                if(b.is(BlockTags.IRON_ORES)||b.is(BlockTags.COPPER_ORES)||b.is(BlockTags.REDSTONE_ORES)){
++                if(b.is(BlockTags.IRON_ORES)||(b.is(BlockTags.COPPER_ORES)&&c.player.getInventory().countItem(Items.RAW_COPPER)<3)||b.is(BlockTags.REDSTONE_ORES)){
+@@ -66 +66 @@
+-        if(step>1850||!p.isAlive()||p.isInWater()||p.getHealth()<19||p.isOnFire()||p.getY()<69.8-limit){
++        if(step>1850||!p.isAlive()||p.isInWater()||p.getHealth()<19||p.isOnFire()||p.getY()<15.8){
+@@ -94 +94,2 @@
+-                if(age==4||age==5){
++                if(scanned!=ledge){
++                    scanned=ledge;
+@@ -117 +117,0 @@
+-                    if(c.level.getBlockState(b).isAir())continue;
+@@ -118,0 +119 @@
++                    if(c.level.getBlockState(b).isAir())continue;
+@@ -122,0 +124,3 @@
++                    if(state.is(BlockTags.IRON_ORES)||state.is(BlockTags.REDSTONE_ORES)){
++                        log("target mineral "+b+" "+state);stop(c,"inspect deposit");return;
++                    }

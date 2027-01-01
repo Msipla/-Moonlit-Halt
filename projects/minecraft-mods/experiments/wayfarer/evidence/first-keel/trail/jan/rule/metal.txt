@@ -1,0 +1,3 @@
+JanCopperBag 6b65584faa86c0d1ac42551e6bcada4bac3f1522219bda2dc7ed0a2f029fb1a3 11958 hp 20.0 food 20 hand minecraft:stone_pickaxe
+JanRulerMade d96a8347304727a7b6ee77ec265cd8a8e27814d0cb6f56bc3c4e45e069782c3a 13839 hp 20.0 food 20 hand wayfarer:link_rule
+used {'minecraft:iron_ingot': 1, 'minecraft:coal': 1, 'minecraft:raw_copper': 5} crafted {'minecraft:copper_ingot': 5, 'wayfarer:link_rule': 1} net additions {'wayfarer:link_rule': 1, 'minecraft:copper_ingot': 4}
