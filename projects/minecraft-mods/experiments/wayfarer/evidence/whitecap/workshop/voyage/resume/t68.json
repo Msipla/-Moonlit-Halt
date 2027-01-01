@@ -1,0 +1,187 @@
+{
+  "time": 15583,
+  "pos": [
+    -4.501318924129009,
+    69.92000000825868,
+    -15.970552124083042
+  ],
+  "player": [
+    {
+      "Slot": 0,
+      "id": "minecraft:lantern",
+      "Count": 1
+    },
+    {
+      "Slot": 3,
+      "id": "minecraft:glow_berries",
+      "Count": 1
+    },
+    {
+      "Slot": 4,
+      "id": "wayfarer:link_rule",
+      "Count": 1
+    },
+    {
+      "Slot": 5,
+      "id": "minecraft:cooked_salmon",
+      "Count": 1
+    }
+  ],
+  "bridge": null,
+  "post": {
+    "Properties": {
+      "waterlogged": "false",
+      "hanging": "false"
+    },
+    "Name": "minecraft:lantern"
+  },
+  "quay": {
+    "keepPacked": 0,
+    "x": 12,
+    "y": 70,
+    "Items": [
+      {
+        "Slot": 0,
+        "id": "minecraft:bread",
+        "Count": 1,
+        "tag": {
+          "display": {
+            "Name": "{\"text\":\"海盐面包\"}"
+          }
+        }
+      }
+    ],
+    "z": -15,
+    "id": "minecraft:barrel"
+  },
+  "plate": {
+    "Serving": {
+      "id": "minecraft:cooked_salmon",
+      "Count": 1
+    },
+    "keepPacked": 0,
+    "x": -28669951,
+    "y": 121,
+    "z": 12290054,
+    "Step": 20,
+    "id": "wayfarer:serving_counter"
+  },
+  "rod": {
+    "Front": 0,
+    "Selection": -1,
+    "Ticks": 0,
+    "Filtered": 1,
+    "Stopping": 0,
+    "Clock": 15241,
+    "ToolRest0": {
+      "Type": "minecraft:fishing_rod",
+      "Name": "金梭"
+    },
+    "Waiting": 0,
+    "keepPacked": 0,
+    "x": 16,
+    "y": 70,
+    "Items": [
+      {
+        "Slot": 0,
+        "id": "minecraft:fishing_rod",
+        "Count": 1,
+        "tag": {
+          "Damage": 2,
+          "display": {
+            "Name": "{\"text\":\"金梭\"}"
+          },
+          "Enchantments": [
+            {
+              "lvl": 3,
+              "id": "minecraft:lure"
+            }
+          ]
+        }
+      }
+    ],
+    "z": -1,
+    "id": "wayfarer:carousel",
+    "Powered": 0
+  },
+  "wheel": {
+    "state": {
+      "Properties": {
+        "facing": "west"
+      },
+      "Name": "wayfarer:carousel"
+    },
+    "contents": {
+      "Front": 2,
+      "Selection": -1,
+      "Ticks": 0,
+      "Stopping": 0,
+      "Clock": 15583,
+      "Waiting": 0,
+      "keepPacked": 0,
+      "x": -28669956,
+      "y": 121,
+      "Items": [],
+      "z": 12290064,
+      "id": "wayfarer:carousel",
+      "Powered": 0
+    }
+  },
+  "press": {
+    "state": {
+      "Properties": {
+        "facing": "west"
+      },
+      "Name": "wayfarer:pattern_press"
+    },
+    "contents": {
+      "Call": 1,
+      "Pattern": [
+        "minecraft:iron_nugget",
+        "minecraft:iron_nugget",
+        "minecraft:iron_nugget",
+        "minecraft:iron_nugget",
+        "minecraft:torch",
+        "minecraft:iron_nugget",
+        "minecraft:iron_nugget",
+        "minecraft:iron_nugget",
+        "minecraft:iron_nugget"
+      ],
+      "Minimum": 1,
+      "Recipe": "minecraft:lantern",
+      "Time": 15583,
+      "Step": 0,
+      "keepPacked": 0,
+      "x": -28669957,
+      "Parked": 0,
+      "y": 121,
+      "Items": [],
+      "z": 12290064,
+      "id": "wayfarer:pattern_press"
+    }
+  },
+  "barrel": {
+    "state": {
+      "Properties": {
+        "facing": "north",
+        "open": "false"
+      },
+      "Name": "minecraft:barrel"
+    },
+    "contents": {
+      "keepPacked": 0,
+      "x": -28669958,
+      "y": 121,
+      "Items": [
+        {
+          "Slot": 0,
+          "id": "minecraft:lantern",
+          "Count": 1
+        }
+      ],
+      "z": 12290064,
+      "id": "minecraft:barrel"
+    }
+  },
+  "clear": true
+}
