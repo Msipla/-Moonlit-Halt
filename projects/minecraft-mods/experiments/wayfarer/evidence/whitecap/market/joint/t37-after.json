@@ -1,0 +1,167 @@
+{
+  "time": 5859,
+  "player": [
+    {
+      "Slot": 5,
+      "id": "minecraft:cooked_salmon",
+      "Count": 1
+    }
+  ],
+  "pos": [
+    2.300001121383754,
+    61.980878521015626,
+    -21.425976291298866
+  ],
+  "rider": {
+    "Air": 129,
+    "OnGround": 0,
+    "Motion": [
+      0.0,
+      -0.02500000149011622,
+      0.0
+    ]
+  },
+  "floor": [
+    {
+      "Name": "wayfarer:teak_floor"
+    },
+    {
+      "Name": "wayfarer:sun_rug"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:air"
+    }
+  ],
+  "bridge": null,
+  "crop": {
+    "Properties": {
+      "facing": "east",
+      "crop": "herbs"
+    },
+    "Name": "wayfarer:herb_box"
+  },
+  "out": {
+    "keepPacked": 0,
+    "x": 16,
+    "y": 70,
+    "Items": [
+      {
+        "Slot": 0,
+        "id": "minecraft:fishing_rod",
+        "Count": 1,
+        "tag": {
+          "Damage": 1,
+          "display": {
+            "Name": "{\"text\":\"金梭\"}"
+          },
+          "Enchantments": [
+            {
+              "lvl": 3,
+              "id": "minecraft:lure"
+            }
+          ]
+        }
+      }
+    ],
+    "z": -2,
+    "id": "minecraft:barrel"
+  },
+  "wheel": {
+    "Front": 0,
+    "Selection": -1,
+    "Ticks": 0,
+    "Stopping": 0,
+    "Clock": 5671,
+    "Waiting": 0,
+    "keepPacked": 0,
+    "x": 16,
+    "y": 70,
+    "Items": [],
+    "z": -1,
+    "id": "wayfarer:carousel",
+    "Powered": 0
+  },
+  "return": {
+    "TransferCooldown": 0,
+    "keepPacked": 0,
+    "x": 16,
+    "y": 70,
+    "Items": [],
+    "z": 0,
+    "id": "minecraft:hopper"
+  },
+  "panel": {
+    "keepPacked": 0,
+    "x": 15,
+    "y": 70,
+    "z": -1,
+    "id": "wayfarer:order_panel"
+  },
+  "store": {
+    "keepPacked": 0,
+    "x": 12,
+    "y": 70,
+    "Items": [
+      {
+        "Slot": 0,
+        "id": "minecraft:bread",
+        "Count": 1,
+        "tag": {
+          "display": {
+            "Name": "{\"text\":\"海盐面包\"}"
+          }
+        }
+      }
+    ],
+    "z": -15,
+    "id": "minecraft:barrel"
+  },
+  "feed": {
+    "keepPacked": 0,
+    "x": 13,
+    "y": 71,
+    "Items": [],
+    "z": -7,
+    "id": "minecraft:barrel"
+  },
+  "drop": {
+    "TransferCooldown": 0,
+    "keepPacked": 0,
+    "x": 13,
+    "y": 70,
+    "Items": [],
+    "z": -7,
+    "id": "minecraft:hopper"
+  },
+  "dispenser": {
+    "keepPacked": 0,
+    "x": 13,
+    "y": 70,
+    "Items": [],
+    "z": -8,
+    "id": "minecraft:dispenser"
+  },
+  "stove": {
+    "CookTime": 0,
+    "keepPacked": 0,
+    "BurnTime": 583,
+    "x": -28669946,
+    "y": 121,
+    "Items": [],
+    "z": 12290055,
+    "id": "wayfarer:galley",
+    "CookTimeTotal": 100,
+    "RecipesUsed": {}
+  },
+  "plate": {
+    "keepPacked": 0,
+    "x": -28669951,
+    "y": 121,
+    "z": 12290054,
+    "Step": 0,
+    "id": "wayfarer:serving_counter"
+  }
+}

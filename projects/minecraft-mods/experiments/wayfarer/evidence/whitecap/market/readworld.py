@@ -13,8 +13,9 @@ def chunk(w,x,z):
 def read(w,x,y,z):
     item=next(t for t in chunk(w,x,z)['block_entities'] if [int(t[k]) for k in 'xyz']==[x,y,z])
     return item.unpack()
-for world in sys.argv[1:]:
-    w=Path(world);d=n.load(w/'level.dat')['Data']
-    print(w.name,d['Player']['Inventory'].unpack(),d['Player']['Pos'].unpack(),int(d['Time']))
-    for x,y,z in [(16,70,-2),(16,70,-1),(12,70,-15),(-28669946,121,12290055),(-28669951,121,12290054)]:
-        print(x,y,z,read(w,x,y,z))
+if __name__ == "__main__":
+    for world in sys.argv[1:]:
+        w=Path(world);d=n.load(w/'level.dat')['Data']
+        print(w.name,d['Player']['Inventory'].unpack(),d['Player']['Pos'].unpack(),int(d['Time']))
+        for x,y,z in [(16,70,-2),(16,70,-1),(12,70,-15),(-28669946,121,12290055),(-28669951,121,12290054)]:
+            print(x,y,z,read(w,x,y,z))
