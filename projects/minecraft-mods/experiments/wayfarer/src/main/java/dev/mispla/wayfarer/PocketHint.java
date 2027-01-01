@@ -20,10 +20,12 @@ final class PocketHint {
     private static WeakReference<OrderPanel.Face> sign=new WeakReference<>(null);
     private static WeakReference<Carousel.Wheel> marked=new WeakReference<>(null);
     private static int key, seen, previous;
+    private static boolean direct;
 
     private static void trace(OrderPanel.Face panel,Carousel.Wheel wheel,int slot,int tick){
         if(!sign.refersTo(panel))sign=new WeakReference<>(panel);
         if(!marked.refersTo(wheel))marked=new WeakReference<>(wheel);
+        direct=panel==null;
         key=slot;
         previous=wheel.getItem(slot).getCount();
         seen=tick;
@@ -33,7 +35,9 @@ final class PocketHint {
         if(!marked.refersTo(wheel))return -1;
         var panel=sign.get();
         int count=wheel.getItem(key).getCount();
-        if(tick<seen||tick-seen>=300||count>previous||panel==null||panel.isRemoved()||panel.source()!=wheel){
+        boolean lost=direct?wheel.rest(key)==null||!wheel.stowed():
+                panel==null||panel.isRemoved()||panel.source()!=wheel;
+        if(tick<seen||tick-seen>=(direct?40:300)||count>previous||lost){
             marked.clear();
             return -1;
         }
@@ -188,7 +192,19 @@ final class PocketHint {
             if(ruler){
                 label(g,mc,-1,FOAM,text(wheel.filtered()?"open":wheel.hasMarks()?"sort":"mark_first"));
             }else if(!held.isEmpty()&&wheel.hasMarks()){
-                label(g,mc,-1,FOAM,text("return_hub"));
+                int home=wheel.toolGuide(held);
+                if(home>=0){
+                    var rest=wheel.rest(home);
+                    trace(null,wheel,home,mc.player.tickCount);
+                    String name=fit(mc.font,rest.label().getString(),80);
+                    if(!rest.fits(held))label(g,mc,home,GOLD,text("check_name",name));
+                    else if(!wheel.getItem(home).isEmpty())label(g,mc,home,GOLD,text("tool_taken",name));
+                    else label(g,mc,home,FOAM,text("return_here",name));
+                }else{
+                    boolean ambiguous=home==Carousel.Wheel.AMBIGUOUS;
+                    if((direct||ambiguous)&&marked.refersTo(wheel))marked.clear();
+                    label(g,mc,-1,ambiguous?GOLD:FOAM,text(ambiguous?"check_tools":"return_hub"));
+                }
             }else if(wheel.filtered()&&!wheel.hasMarks()){
                 label(g,mc,-1,ALERT,text("closed"));
             }else if(held.isEmpty()&&!mc.player.isShiftKeyDown()&&wheel.next()>=0)

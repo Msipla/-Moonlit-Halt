@@ -46,6 +46,11 @@ final class Chart extends Screen {
             return new Fix(x, z, point, slots, warning, elapsed, 0, List.of(), false, List.of());
         }
 
+        boolean shortApproach() {
+            return target == null && track.size() == 2 && unfinished.size() == 1
+                && track.get(1).equals(unfinished.get(0)) && SailingPlan.shortApproach(x, z, track.get(1));
+        }
+
         int range(BlockPos p) { return (int)Math.round(SailingPlan.distance(x, z, p)); }
         int remaining() {
             return leg > 0 ? (int)Math.round(SailingPlan.length(x, z, track.subList(leg, track.size())))
@@ -246,7 +251,7 @@ final class Chart extends Screen {
         var track = Cockpit.fix.track;
         if (track.size() < 2 || Cockpit.running || !connected() || pending > 0) return;
         // A held right-click with a stack of books must never spend them repeatedly.
-        if (hasBook()) {
+        if (hasBook() && !Cockpit.fix.shortApproach()) {
             if (!Cockpit.pilot) return;
             var buf = PacketByteBufs.create();
             buf.writeByte(SailingPlan.COPY);
@@ -259,6 +264,13 @@ final class Chart extends Screen {
         drawing = false;
         returning = true;
         draft.addAll(track.subList(1, track.size()));
+        if (Cockpit.fix.shortApproach()) {
+            // At 1x a three-block leg fits under the ship marker.
+            view.scale = 4;
+            follow();
+            var berth = draft.get(0);
+            notice("原泊位格  X " + berth.getX() + "  Z " + berth.getZ() + "   ·   确认后复查净空");
+        }
     }
 
     private boolean compassMode() {
@@ -267,7 +279,8 @@ final class Chart extends Screen {
     }
 
     private boolean canRestore() {
-        return Cockpit.pilot && slot < 0 && draft.isEmpty() && !Cockpit.fix.unfinished.isEmpty();
+        return Cockpit.pilot && slot < 0 && draft.isEmpty() && !Cockpit.fix.unfinished.isEmpty()
+            && !Cockpit.fix.shortApproach();
     }
 
     private boolean closeFirst() {
@@ -498,11 +511,13 @@ final class Chart extends Screen {
         plot.selected = drawing;
         change(plot, drawing ? "多点 " + draft.size() + "/6" : "多点");
         undo.active = edit && !draft.isEmpty();
-        boolean printing = hasBook() && !nav.track.isEmpty() && nav.target == null;
+        boolean approach = nav.shortApproach();
+        boolean printing = !approach && hasBook() && !nav.track.isEmpty() && nav.target == null;
         back.active = edit && nav.target == null && nav.track.size() >= 2 && (!printing || Cockpit.pilot);
         back.accent = printing ? GOLD : FOAM;
         back.selected = returning;
-        if (!running) change(back, printing ? "誊写手记 ×1" : returning ? "返航预览中" : "预览返航");
+        if (!running) change(back, approach ? (returning ? "靠泊预览中" : "预览靠泊")
+                : printing ? "誊写手记 ×1" : returning ? "返航预览中" : "预览返航");
         boolean docked = !running && Cockpit.deckOut();
         boolean busy = Cockpit.deckBusy();
         stow=docked?Cockpit.stowAction():0;
@@ -513,7 +528,7 @@ final class Chart extends Screen {
         label(g, fit(font, status, 98), 203, 154, !running && !draft.isEmpty() && !error.isEmpty() ? ALERT : GOLD);
         go.active = Cockpit.pilot && (running || edit && (docked ? !busy : error.isEmpty()));
         go.accent = running ? ALERT : GOLD;
-        change(go, running ? "制动并停航" : docked ? busy ? "等待锁定" : stow==39 ? "收起"+Cockpit.annex() : "收回舷桥" : returning ? "沿航点返航" : draft.size() > 1 ? "沿航线出发" : "开始直航");
+        change(go, running ? "制动并停航" : docked ? busy ? "等待锁定" : stow==39 ? "收起"+Cockpit.annex() : "收回舷桥" : returning ? (approach ? "确认靠泊" : "沿航点返航") : draft.size() > 1 ? "沿航线出发" : "开始直航");
     }
 
     // A label can use either side of its marker. Reserve all dots first, then
@@ -593,6 +608,8 @@ final class Chart extends Screen {
                 }
                 if (points.size() - start > 1 && !spent)
                     number(g, x, y, bx, by, Integer.toString(i - start + 1), color);
+                else if (returning && nav.shortApproach())
+                    number(g, x, y, bx, by, "泊", color);
             } else if (current) {
                 double scale = Math.min(92.0 / Math.max(1, Math.abs(bx - x - 96)),
                                         92.0 / Math.max(1, Math.abs(by - y - 96)));

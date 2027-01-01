@@ -92,14 +92,26 @@ final class Passage {
         return !home.isEmpty() && SailingPlan.distance(x, z, home.get(0)) <= 3 ? home : List.of();
     }
 
-    void sync(FriendlyByteBuf buf, double x, double z, long now, boolean showDraft) {
+    // Stopping for the last obstruction can leave less than a normal leg.
+    // Offer only a local approach to a *completed* voyage's exact berth.
+    // A draft alone never supplies a berth, a distant stop or a book.
+    List<BlockPos> chartTrack(double x, double z, boolean allowApproach) {
+        var track = returnTrack(x, z);
+        if (!track.isEmpty() || !allowApproach || target != null || berth == null
+                || !Double.isFinite(homeHeading) || unfinished.size() != 1) return track;
+        var last = unfinished.get(0);
+        if (!last.equals(home.get(home.size() - 1)) || !SailingPlan.shortApproach(x, z, last)) return track;
+        return List.of(BlockPos.containing(x, 0, z), last);
+    }
+
+    void sync(FriendlyByteBuf buf, double x, double z, long now, boolean showDraft, Hull.Mode mode) {
         buf.writeDouble(x).writeDouble(z);
         buf.writeNullable(target, FriendlyByteBuf::writeBlockPos);
         for (var mark : log) buf.writeNullable(mark, FriendlyByteBuf::writeBlockPos);
         buf.writeUtf(warningTime > 0 ? warning : "");
         buf.writeVarInt(target == null ? 0 : (int)((now - start) / 20));
         // Append after the original status fields, leaving the 0.5 prefix intact.
-        var track = target == null ? returnTrack(x, z) : course;
+        var track = target == null ? chartTrack(x, z, showDraft && mode == Hull.Mode.SEA) : course;
         buf.writeByte(leg).writeByte(track.size());
         for (var point : track) buf.writeBlockPos(point);
         // Include a zero count before an optional live compartment fault.
@@ -197,7 +209,7 @@ final class Passage {
         double delta = Pilotage.wrap(pilot.bearing - heading);
         if (Math.abs(delta) > 2 && sweptTurn(w, ship, delta, road))
             return "转向净空不足  ·  已制动";
-        if (advancing && blocked(w, ship, road, precise)) {
+        if (advancing && blocked(w, ship, road, precise, engaging)) {
             if(road)return pilot.astern?"后方受阻  ·  已制动":"前方受阻  ·  已制动，停稳后可勘路";
             return pilot.astern ? "船尾受阻  ·  已制动" : "前方受阻  ·  已制动";
         }
@@ -265,12 +277,15 @@ final class Passage {
         return false;
     }
 
-    private boolean blocked(LevelReader w, Ship ship, boolean road, boolean precise) {
+    private boolean blocked(LevelReader w, Ship ship, boolean road, boolean precise, boolean engaging) {
         var box = ship.getShipAABB();
         if (box == null) return true;
         var v = new Vector3d();
         var cell = new BlockPos.MutableBlockPos();
-        int reach = Mth.clamp((int)Math.ceil(ship.getVelocity().length() * .8) + 2, 3, 10);
+        // On re-engagement inspect the whole short approach before thrust.
+        // The saved position may be up to half a diagonal beyond its chart centre.
+        int minimum = precise && engaging ? SailingPlan.MIN_LEG + 1 : 3;
+        int reach = Mth.clamp((int)Math.ceil(ship.getVelocity().length() * .8) + 2, minimum, 10);
         int width = box.maxX() - box.minX(), high = box.maxY() - box.minY();
         if (width <= 0 || high <= 0) return true;
         // A precise return coasts into the original berth. Check the last

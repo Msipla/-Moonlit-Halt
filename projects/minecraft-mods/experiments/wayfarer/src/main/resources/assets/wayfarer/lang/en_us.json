@@ -398,7 +398,15 @@
   "hint.wayfarer.pocket.fill_dish": "Missing item · Fill the lit dish on the carousel",
   "hint.wayfarer.pocket.return_tool": "Return %s to the lit dish",
   "hint.wayfarer.pocket.refill": "Sample only · Add %s to the lit dish",
-  "message.wayfarer.carousel.no_room": "No matching space · Try a plate directly",
+  "message.wayfarer.carousel.no_room": "No mark · Fill a dish, then tap it with the rule",
+  "message.wayfarer.carousel.tool_name": "Name differs · Check it or unmark with the rule",
+  "message.wayfarer.carousel.tool_taken": "Tool already here · Mark a second dish",
+  "message.wayfarer.carousel.sample_full": "Pinned dishes full · Use some or pin another dish",
+  "message.wayfarer.carousel.sample_variant": "Stack differs · Check it or pin a new dish",
+  "hint.wayfarer.pocket.check_name": "For %s · Tap the lit rim with the rule to release",
+  "hint.wayfarer.pocket.tool_taken": "%s is here · Use another dish for the spare",
+  "hint.wayfarer.pocket.return_here": "Tap hub to return %s to the lit dish",
+  "hint.wayfarer.pocket.check_tools": "Several rests · Aim at a dish to check its name",
   "message.wayfarer.carousel.returned": "Put back %s × %s · %s left in hand",
   "hint.wayfarer.pocket.return_hub": "Tap the hub to return a tool or refill a sample"
 }

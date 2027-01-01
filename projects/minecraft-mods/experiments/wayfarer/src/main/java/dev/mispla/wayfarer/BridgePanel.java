@@ -102,6 +102,12 @@ final class BridgePanel {
         g.fill(lever-1,cy-3,lever+1,cy+3,Brass.BROWN);
         if(Cockpit.mode<2){
             g.fill(left+129,top+143,left+297,top+167,INK);
+            // Keep the outcome above the pointer hints until the server clears it.
+            String result=Cockpit.fix.warning();
+            if(!Cockpit.running && !Cockpit.deckOut() && Cockpit.fix.target()==null && !result.isEmpty()){
+                g.drawString(f,fit(f,result,154),left+135,top+151,Passage.ARRIVED.equals(result)?FOAM:GOLD,false);
+                return;
+            }
             String caption=!Cockpit.pilot?"乘客视角":Cockpit.deckOut()?"动力锁定":Cockpit.fix.target()!=null?"自动巡航":Float.isFinite(Cockpit.course)?"定向转舵":"手动驾驶";
             String reading=Float.isFinite(Cockpit.course)?"目标 "+degrees(Cockpit.course):
                 Math.abs(Cockpit.rudder)>.02f?Cockpit.rudder>0?"右舵":"左舵":"正舵";

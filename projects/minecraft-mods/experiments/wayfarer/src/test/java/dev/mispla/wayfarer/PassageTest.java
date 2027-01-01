@@ -188,6 +188,11 @@ final class PassageTest {
 
         // Last .26 blocks before the saved berth. Each end of the hull can
         // enter one more cell before coming to rest, even when backing in.
+        // A new approach from rest must see the same obstacle before moving.
+        checkEdge(tag, to, from, -31.92, -35.22, -26, "船尾受阻");
+        checkEdge(tag, to, from, -31.08, -27.78, -38, "前方受阻");
+        checkEdge(tag, to, from, -31.92, -35.22, -25, null);
+        checkEdge(tag, to, from, -31.08, -27.78, -39, null);
         checkEdge(tag, to, from, -31.92, -32.18, -26, "船尾受阻");
         checkEdge(tag, to, from, -31.08, -30.82, -38, "前方受阻");
         checkEdge(tag, to, from, -31.08, -31.34, -25, null);

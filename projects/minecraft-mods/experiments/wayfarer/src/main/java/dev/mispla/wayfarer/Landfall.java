@@ -34,7 +34,7 @@ final class Landfall {
             }
             if (interrupted()) {
                 int count = nav.unfinished().size();
-                note = reason + (count > 0 ? "    航图可载入余下 " + count + " 点" : "");
+                note = reason + (nav.shortApproach() ? "    清障后可在航图预览靠泊" : count > 0 ? "    航图可载入余下 " + count + " 点" : "");
             } else {
                 int legs = nav.track().size() - 1;
                 note = "航程完成" + (legs > 0 ? "  ·  " + legs + " 段" : "")

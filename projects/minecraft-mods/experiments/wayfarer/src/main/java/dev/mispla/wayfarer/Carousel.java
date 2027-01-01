@@ -216,6 +216,36 @@ final class Carousel extends BaseEntityBlock {
             for(int n=1;n<=4;n++)if(available((front+n)&3)>0)return (front+n)&3;
             return -1;
         }
+        static final int AMBIGUOUS=-2;
+        // A guide only. Prefer a free exact rest, then the occupied one. Point
+        // at a different name only when there is a single rest of that type.
+        int toolGuide(ItemStack held){
+            int taken=-1,sole=-1;
+            for(int i=0;i<rests.length;i++){
+                var rest=rests[i];
+                if(rest==null||!held.is(rest.item()))continue;
+                if(rest.fits(held)){
+                    if(getItem(i).isEmpty())return i;
+                    if(taken<0)taken=i;
+                }
+                sole=sole==-1?i:AMBIGUOUS;
+            }
+            return taken>=0?taken:sole;
+        }
+        // Only the server has the full sample tags. Diagnose after a failed
+        // return, never choose a destination based on the display stacks.
+        String returnMiss(ItemStack held){
+            int slot=toolGuide(held);
+            if(slot==AMBIGUOUS||slot>=0&&!rest(slot).fits(held))return "tool_name";
+            if(slot>=0)return "tool_taken";
+            boolean variant=false;
+            for(int i=0;i<items.size();i++){
+                if(!clipped(i)||!getItem(i).is(held.getItem()))continue;
+                if(ItemStack.isSameItemSameTags(getItem(i),held))return "sample_full";
+                variant=true;
+            }
+            return variant?"sample_variant":"no_room";
+        }
         // A blind return may top up one taught dish, never a spare. Use the
         // same port rules as a hopper, even when general intake is open.
         int returnToMark(ItemStack held){
@@ -267,7 +297,7 @@ final class Carousel extends BaseEntityBlock {
                     if(!hasMarks()||Math.abs(hit.x-center.x)>=.115||Math.abs(hit.z-center.z)>=.115){say(p,"edge");return;}
                     int before=held.getCount();
                     int home=returnToMark(held);
-                    if(home<0){say(p,"no_room");return;}
+                    if(home<0){say(p,returnMiss(held));return;}
                     showReceipt(home);
                     sound(Wayfarer.PAWL,1.24f);
                     say(p,"returned",getItem(home).getHoverName(),before-held.getCount(),held.getCount());

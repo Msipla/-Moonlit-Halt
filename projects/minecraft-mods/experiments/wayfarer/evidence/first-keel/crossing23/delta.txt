@@ -1,0 +1,22 @@
+wayfarer-0.9.0-crossing.22.jar a9d7d82c56c9038e48181748497ac7159ac815893214d61a27c24617c44973e5
+ramp21.jar e5d4e1715350c0e01e33ac91932d1f6ad618ead240202ff5c307f3559cfb952e
+wayfarer-0.9.0-crossing.23.jar 7eb21966ebf2ab7e53c648ba81cf87314e0cc6a55f7852ad718da00916172fe7
+changed
+assets/wayfarer/lang/en_us.json
+assets/wayfarer/lang/zh_cn.json
+dev/mispla/wayfarer/BridgePanel.class
+dev/mispla/wayfarer/Carousel$Wheel.class
+dev/mispla/wayfarer/Chart$Fix.class
+dev/mispla/wayfarer/Chart$View.class
+dev/mispla/wayfarer/Chart.class
+dev/mispla/wayfarer/Cockpit$1.class
+dev/mispla/wayfarer/Cockpit$Panel.class
+dev/mispla/wayfarer/Drive$1.class
+dev/mispla/wayfarer/Drive.class
+dev/mispla/wayfarer/Landfall.class
+dev/mispla/wayfarer/Passage$1.class
+dev/mispla/wayfarer/Passage.class
+dev/mispla/wayfarer/PocketHint.class
+dev/mispla/wayfarer/SailingPlan.class
+fabric.mod.json
+checked 781 entries, 10 equal to approach trial, 2 tool classes
