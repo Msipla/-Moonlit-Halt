@@ -1,0 +1,140 @@
+stage=1 at=25
+status 1 40 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+PASS launch null
+stage=2 at=50
+status 2 80 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+stage=3 at=108
+status 3 120 (0.5, 72.0, -16.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+id class_2338{x=-28669952, y=119, z=12290048} owner=true berth=class_2338{x=-28669943, y=121, z=12290061} hold=class_2338{x=-28669943, y=121, z=12290064}
+stage=4 at=138
+status 4 160 (0.49999984726309776, 70.55312621249563, -16.499995889142156) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+status 4 200 (0.5000011473894119, 69.93195989950958, -16.50144438073039) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+stage=5 at=239
+status 5 240 (7.5, 70.05, -16.5) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+ledger 2023 5 4 0
+ledger 2024 5 4 0
+ledger 2025 5 4 0
+ledger 2026 5 4 0
+ledger 2027 5 4 0
+ledger 2028 5 4 0
+ledger 2029 5 4 0
+ledger 2030 5 4 0
+ledger 2031 5 4 0
+ledger 2032 5 4 0
+ledger 2033 5 4 0
+ledger 2034 5 4 0
+ledger 2035 5 4 0
+ledger 2036 5 4 0
+ledger 2037 5 4 0
+ledger 2038 5 4 0
+ledger 2039 5 4 0
+ledger 2040 5 4 0
+ledger 2041 5 4 0
+ledger 2042 5 4 0
+ledger 2043 5 4 0
+ledger 2044 5 4 0
+ledger 2045 5 4 0
+ledger 2046 5 4 0
+ledger 2047 5 4 0
+ledger 2048 5 4 0
+ledger 2049 5 4 0
+ledger 2050 5 4 0
+ledger 2051 5 4 0
+ledger 2052 5 4 0
+PASS two green lights idle t=2052 shore=4 deck=0
+PASS select class_2338{x=-28669943, y=121, z=12290061} and class_2338{x=-28669943, y=121, z=12290064} at (7.499999895691872, 69.93196079584176, -16.499999973922968)
+stage=6 at=269
+overlay 269 潜行点六格内的同向木桶 · 桶口朝对岸
+overlay 269 船桶已选 · 副手拿样品，潜行点船灯定量
+ledger 2053 6 4 0
+ledger 2054 6 4 0
+ledger 2055 6 4 0
+ledger 2056 6 4 0
+ledger 2057 6 4 0
+ledger 2058 6 4 0
+ledger 2059 6 4 0
+ledger 2060 6 4 0
+ledger 2061 6 4 0
+ledger 2062 6 4 0
+status 6 280 (12.5, 70.0, -16.5) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+ledger 2063 6 4 0
+ledger 2064 6 4 0
+ledger 2065 6 4 0
+ledger 2066 6 4 0
+ledger 2067 6 4 0
+ledger 2068 6 4 0
+ledger 2069 6 4 0
+ledger 2070 6 4 0
+PASS select class_2338{x=12, y=70, z=-18} and class_2338{x=12, y=70, z=-15} at (12.5, 70.0, -16.5)
+stage=7 at=287
+overlay 287 潜行点六格内的同向木桶 · 桶口朝对岸
+overlay 287 岸桶已选 · 两侧就绪后用尺依次点两灯
+ledger 2071 7 4 0
+ledger 2072 7 4 0
+ledger 2073 7 4 0
+ledger 2074 7 4 0
+ledger 2075 7 4 0
+ledger 2076 7 4 0
+ledger 2077 7 4 0
+ledger 2078 7 4 0
+ledger 2079 7 4 0
+ledger 2080 7 4 0
+ledger 2081 7 4 0
+ledger 2082 7 4 0
+ledger 2083 7 4 0
+ledger 2084 7 4 0
+ledger 2085 7 4 0
+ledger 2086 7 4 0
+ledger 2087 7 4 0
+ledger 2088 7 4 0
+ledger 2089 7 4 0
+ledger 2090 7 4 0
+PASS unpaired t=2090 shore=4 deck=0
+stage=8 at=307
+overlay 307 点对岸灯联通 · 再点本灯解除
+ledger 2091 8 4 0
+ledger 2092 8 4 0
+ledger 2093 8 4 0
+ledger 2094 8 4 0
+ledger 2095 8 4 0
+ledger 2096 8 4 0
+ledger 2097 8 4 0
+ledger 2098 8 4 0
+ledger 2099 8 4 0
+ledger 2100 8 4 0
+ledger 2101 8 4 0
+ledger 2102 8 4 0
+status 8 320 (12.5, 70.0, -16.5) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+ledger 2103 8 4 0
+ledger 2104 8 4 0
+ledger 2105 8 4 0
+ledger 2106 8 4 0
+bound {Freight:{Offset:{X:0,Y:0,Z:3},Owner:[I;608336357,-248758879,-1392802897,-1894924035],Seal:[I;-315382374,747717870,-1795634912,1778057161],Ship:3L,Target:[I;1991232866,-1789770134,-1677397680,501422898]}}
+PASS paired
+stage=9 at=323
+overlay 323 已联通 · 关桶，留空货道，船主留在附近
+PASS blocked before locking t=2126 shore=4 deck=0
+overlay 347 木桶已被上锁！
+overlay 355 木桶已被上锁！
+overlay 363 木桶已被上锁！
+overlay 370 木桶已被上锁！
+refusal locked source BARRELS tick=377
+PASS locked source
+PASS shore t=2160 shore=4 deck=0
+overlay 379 木桶已被上锁！
+overlay 387 木桶已被上锁！
+overlay 395 木桶已被上锁！
+overlay 403 木桶已被上锁！
+overlay 411 木桶已被上锁！
+refusal locked destination BARRELS tick=412
+PASS locked destination
+PASS deck t=2195 shore=4 deck=0
+refusal ungenerated loot BARRELS tick=445
+PASS ungenerated loot
+PASS loot table untouched
+PASS fixture restored
+matching key held 445
+PASS key and lock still match
+while holding key 487 shore=0 deck=4 result=STOCK
+PASS unlocked t=2320 shore=0 deck=4
+PASS health

@@ -1,0 +1,27 @@
+start (-43.30000001192093, 44.0, -237.30000001192093) t=7958
+stage 1 step=65 ms=3222
+return 1 at (-43.30000001192093, 45.0, -238.69999998807907) health 20.0
+return 1 at (-43.30000001192093, 53.00133597911215, -245.71959998802245) health 20.0
+return 1 at (-43.30000001192093, 60.12160004615784, -252.87913950385172) health 20.0
+return 1 at (-43.30000001192093, 67.0, -260.3257150811683) health 20.0
+corner (-43.30000001192093, 70.0, -263.6999518255788)
+stage 2 step=356 ms=17779
+stage 3 step=366 ms=18250
+return 3 at (-46.13352543503802, 73.0, -263.5615172722407) health 20.0
+stage 4 step=462 ms=23078
+stage 5 step=472 ms=23571
+result 4 stick
+stage 6 step=476 ms=23776
+return 6 at (-51.58099020274343, 78.0, -263.5615172722407) health 20.0
+bench class_2338{x=-53, y=78, z=-264} SUCCESS
+stage 7 step=486 ms=24273
+stage 8 step=494 ms=24664
+result 1 stone_pickaxe
+stage 10 step=498 ms=24867
+stage 11 step=523 ms=26102
+result 4 torch
+stage 12 step=527 ms=26313
+tools 2 torches 7 t=8434
+provisioned at=(-51.58099020274343, 78.0, -263.5615172722407) step=541 stone=71
+stage 9 step=541 ms=27019
+已将截图保存为JanTrail1-mine541.png

@@ -64,3 +64,7 @@
 ## 水面下有多深
 
 在同一档第 26 阶点上墙灯。[照亮后的画面](deeper/JanTrail1-mine40.png)能看见水。准星瞄向下一阶预期的上表面，4.4 格范围没有命中实体方块。脚本不采集未暴露水下地形，也不猜水深。人停在原阶，没有下水。第 7921 刻[正常保存](deeper/JanReturn2.txt)，满血饱食，余三支火把。沿用 BelowCoal，给原 SouthCut 应用[准星复查](deeper/check.patch)，STAIR=26，CUT=38。[输入](deeper/JanReturn2-actions.txt) · [配方书](deeper/drop-book.txt)。
+
+## 回到第一张工作台
+
+[沿刚才的矿道折返](deeper/JanCamp1-actions.txt)，经过修好的台阶，在岔路口朝南挪半步让开低顶。两块白桦木板合四根木棍。回到原工作台，三块圆石和两根木棍换第二把石镐，一根木棍和一块煤补四支火把。第 8434 刻背包两把石镐，七支火把。[地表画面](deeper/JanTrail1-mine541.png) · [关服 8463](deeper/JanCamp1.txt)，生命、饱食都是 20，余两锭铁、五块煤、一根木棍。旧镐槽 6 已耗 93，新镐槽 35 未使用。[配方书](deeper/camp-book.txt)未变。外置端替换为 [StairHome](deeper/StairHome.java)，前置类仍为上一节的版本。
