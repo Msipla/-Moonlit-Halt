@@ -35,6 +35,8 @@ def trace(name, forced):
         require(all(r["ship"] == "3" and r["exists"] == r["contains"] == r["supported"] == "true"
                 and r["removed"] == "false" for r in rows(folder, "epoch") if int(r["ticks"]) in gaps),
                 "invalid deck or keel")
+    else:
+        require(not gaps and retired == begin + 1, "different control")
     print("walk", begin, "native misses", sum(r["nearby"] == "false" for r in index), "exit", retired)
     client, server = (rows(folder, k) for k in ("client", "server"))
     x, y, z = BERTH["position"]
@@ -50,7 +52,9 @@ def trace(name, forced):
 
 if __name__ == "__main__":
     forced = trace('footfall', True)
-    free = list(trial('stride', True, 30).values())
-    error = max(math.dist(a, b) for a, b in zip(forced, free))
-    print('peak 3D distance between local walks', error)
-    require(error < .001, "different trajectory")
+    for name, path in (("stride", list(trial('stride', True, 30).values())),
+                       ("unforced", trace('footfree', False))):
+        require(len(path) == len(forced), "walk length")
+        error = max(math.dist(a, b) for a, b in zip(forced, path))
+        print(name, "peak 3D distance between local walks", error)
+        require(error < .001, "different trajectory")
