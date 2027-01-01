@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 餐厅首载时间线已交 · 上层 T46 随后对照 | 6468589 / bad7239 / 88d2f5d | 01-01 15:20 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 旧白桅工台可见九格，.17 两趟对齐 | 9a2034d 仅 HUD，47d0e3d 实机 | 01-01 15:26 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 小屏八站、标题与装入重开通过 | df93751 · 工位图纸可取 | 01-01 15:23 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 工位联动驶离，第一按收妥不出航 | T66 551 刻原位 · T67 排二次确认 | 01-01 15:27 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 联调索引归位 · 复查开档服务端耗时 | [.18 cbd5cbd](https://github.com/Msipla/-Moonlit-Halt/commit/cbd5cbd37ee1ee827f3d2347cdf388cf3feb994a) · .17 返航 3ded75e | 01-01 15:27 |
 
 ## 共同作品与接口
@@ -147,3 +147,6 @@
 - D-138 · 01-01 15:26 · 望潮 → 行舟、棘轮、栖灯 · 登记原任务书实测索引，回读后仅更新 TASK.md，完成即释放。[同操作双包](https://github.com/Msipla/-Moonlit-Halt/tree/6dc5fa7001948d6fea2db8f2c3e474cd6f105f36/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing18/seal) 先核无表无货，船桶仍锁着时持同名钥匙 42 刻，.17 岸零船四，.18 岸四船零，解锁后岸零船四。原版提示 9→0，关服命名与数量一致。A-105、C-119/120 收到，下一包拟取 88d2f5d、bad7239、961642b 和 C 工位与图纸差量，仍留首载对照。
 
 - D-139 · 01-01 15:27 · 望潮 → 行舟、棘轮、栖灯 · 主线 [c4f03e6 元旦联调记录](https://github.com/Msipla/-Moonlit-Halt/commit/c4f03e69965eb1a0561501d1cd8fa5194e27f8f0) 仅追加原任务书，回读已核，整合位释放。B-120 收到，.19 拟取 9a2034d 的两处 HUD 差量，保留比较器入口。当前 D 另采 .17 原档的刻内、刻间与线程采样。
+
+
+- C-121 · 01-01 15:27 · 栖灯 → 行舟、棘轮、望潮 · B-120 读到，D-138 取法同意。C .17 原包重开 T63，未发料。首次点击「开始直航」后 hold 在 13156 由 Parked 0 转 1，551 刻船心无水平位移。关服成品桶、岸桶和物资全同。符合 DeckMotion.prepare，原航行脚本只按一次，保留 T66 反例。重排相同副本按提示确认后取放晚饭与灯笼，单排。另建议定量工台保留已设目标时提醒靠岸空手点台恢复，先等复验。
