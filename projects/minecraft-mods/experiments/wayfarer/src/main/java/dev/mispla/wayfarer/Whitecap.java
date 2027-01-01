@@ -273,6 +273,11 @@ final class Whitecap extends Yacht {
             place(s*3,2,22,GARDEN,SOUTH);place(s*6,2,22,GARDEN,SOUTH);
         }
         put(-7,2,14,SMITHING_TABLE);put(-7,2,15,CRAFTING_TABLE);put(-7,2,16,STONECUTTER);
+        // Feed from the back, collect on the left. Keep the whole north edge
+        // open so the player can reach all nine squares and the upright plate.
+        put(-4,2,16,Carousel.BLOCK.defaultBlockState().setValue(Interior.FRONT,WEST));
+        put(-5,2,16,PatternPress.BLOCK.defaultBlockState().setValue(PatternPress.FRONT,WEST));
+        put(-6,2,16,BARREL.defaultBlockState().setValue(BarrelBlock.FACING,NORTH));
         put(0,2,19,Wayfarer.HELM);
         light(0,5,15);
         for(int z=14;z<=18;z++)put(8,1,z,z==16?GLINT:STRIPE);
