@@ -1,0 +1,8 @@
+0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb  mods/api.jar
+fc6e80968108363f0529db41e4d65014c2192d1b080fbc9ad0dda73efbf0efdd  mods/lamplight.jar
+0edaf9093e505642498749a37545b1ad8311695431dc92aff14387dc75fb1f05  mods/probe.jar
+5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  mods/vs.jar
+5bbdf94ead43500fb212905ce6b66313412fc84c7bd11c02072a40b78a8d9f8e  saves/Alongside/level.dat
+
+[14:55:07] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[14:55:32] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
