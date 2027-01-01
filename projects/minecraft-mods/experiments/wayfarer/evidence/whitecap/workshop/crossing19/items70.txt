@@ -1,0 +1,1 @@
+Whitecap70 [{'Slot': 2, 'id': 'wayfarer:link_rule', 'Count': 1}, {'Slot': 4, 'id': 'minecraft:torch', 'Count': 7}] [7.50162, 72.0, -13.26186] 5099
