@@ -76,12 +76,29 @@ final class LinkageTest {
                 }
             }
         }
+        var routeTag=new CompoundTag();
+        require(Shuttle.Route.read(routeTag)==Shuttle.Route.DIRECT,"legacy fixed delivery");
+        routeTag.putBoolean("Distribute",true);
+        require(Shuttle.Route.read(routeTag)==Shuttle.Route.ROUND,"legacy rotating bins");
+        routeTag.putBoolean("Nearest",true);
+        require(Shuttle.Route.read(routeTag)==Shuttle.Route.NEAREST,"nearest survives reload");
+        routeTag.remove("Distribute");
+        require(Shuttle.Route.read(routeTag)==Shuttle.Route.DIRECT,"ignore stray priority flag");
+        for(var mode:Shuttle.Route.values()){
+            for(var tap:new Shuttle.Route[]{Shuttle.Route.ROUND,Shuttle.Route.NEAREST})
+                require(mode.toggle(tap)==(mode==tap?Shuttle.Route.DIRECT:tap),"switch tray route");
+        }
         for(int length=1;length<=6;length++)for(int mask=0;mask<(1<<length);mask++){
             final int open=mask;
+            for(int cursor=0;cursor<=length;cursor++){
+                int first=mask==0?0:1+Integer.numberOfTrailingZeros(mask);
+                require(Shuttle.Route.NEAREST.next(length,cursor,n->(open&(1<<(n-1)))!=0)==first,
+                        "nearest from every previous stop");
+            }
             int last=0;
             int[] visits=new int[length+1];
             for(int round=0;round<2*Math.max(1,Integer.bitCount(mask));round++){
-                int port=Linkage.nextStop(length,last,n->(open&(1<<(n-1)))!=0);
+                int port=Shuttle.Route.ROUND.next(length,last,n->(open&(1<<(n-1)))!=0);
                 require((port==0)==(mask==0),"all bins unavailable");
                 if(port!=0)visits[port]++;
                 last=port;

@@ -95,10 +95,13 @@ final class WorkshopHint {
             if(n==0)title=text("base");
             else title=unit.awaitingBin()?text("bin"):n>unit.length()?text("full"):text("wait",n);
         }else if(unit.moving())return;
-        else if(held.is(Shuttle.RULE)){
+        else if(tip&&!unit.gate()&&unit.extended()&&unit.empty()&&held.is(Items.IRON_NUGGET)){
+            tint=GOLD;
+            title=text(unit.route()==Shuttle.Route.NEAREST?"direct":"nearest");
+        }else if(held.is(Shuttle.RULE)){
             tint=GOLD;
             if(tip&&unit.extended()&&unit.empty())
-                title=text(unit.gate()?"signal":unit.distributing()?"direct":"loop");
+                title=text(unit.gate()?"signal":unit.route()==Shuttle.Route.ROUND?"direct":"loop");
             else title=text(shift?"hold":"link");
         }else if(!held.isEmpty())return;
         else if(unit.parked){title=text("restore");tint=GOLD;}
@@ -107,8 +110,8 @@ final class WorkshopHint {
             title=text(tip?"take":"deliver",unit.getItem(0).getHoverName().getString());
         }else if(unit.extended()){
             if(shift)return;
-            title=text("back",unit.reach());
-        }else if(unit.stowed())title=text(shift?"adjust":"out",unit.length());
+            title=text(unit.route()==Shuttle.Route.NEAREST?"near_back":"back",unit.reach());
+        }else if(unit.stowed())title=text(shift?"adjust":unit.route()==Shuttle.Route.NEAREST?"near_out":"out",unit.length());
         else return;
         int x=PocketHint.card(g,mc,tint,title),y=g.guiHeight()/2+27;
         for(int i=0;i<6;i++)g.fill(x+2*i,y-(i<unit.reach()?4:1),x+2*i+1,y+4,i<unit.reach()?tint:EDGE);
