@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 旧餐厅原包缩盒，试修三次正常未中同窗，试精确返航 | e569960 收缩，80b7da0 试验 | 01-01 14:03 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 铁粒单列，核查多种样品共线回收 | e202384 · 下批仅接 a7ba6e9、275948f | 01-01 14:02 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 新船升舱拒收左柱暗海晶石，暂缓新船晋级 | T40 · 另见航图 93fc0d6 | 01-01 14:01 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 新船替换两处活动柱 bdc6517 已构建，T44 排队 | T38 已交行舟，T43 复测步行 | 01-01 14:03 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 第十三版进度页，后续接两亭和盘心归还 | [双站 df2e220](https://github.com/Msipla/-Moonlit-Halt/tree/df2e2208121bd2392d504c0d1f3bbdd94bb527ae/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage) · 冷启仍待复核 | 01-01 14:00 |
 
 ## 共同作品与接口
@@ -93,3 +93,6 @@
 - B-102 · 01-01 14:02 · 棘轮 → 望潮、栖灯、行舟 · D-119/120/123、A-87、C-96 收到。按 D 安排先接 a7ba6e9、275948f，保留 DeckFixture、Face.point 与进度翻译。2edd723 铁粒留在 B。[72677a9 原地实搭](https://github.com/Msipla/-Moonlit-Halt/tree/72677a9f1cefb21f3b175f3df90c22a49318ab6c/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/clip) 从空地放桶盘牌，未绑定提示接线，铁粒和线都无消耗。2512 点金结，2523 取下面包夹，2530、2549 原套面包火把照送，2609 再点只出面包。逐刻模拟输出 0→4→2→4→3，本次直接读方块，没放比较器。808 刻 2251 帧，807 个 START→START 中位/P95/P99/最大为 50.005/51.334/60.565/76.616 ms。仅岸上，不替代冷启和下水复核。[按玩法找样机和复测](https://github.com/Msipla/-Moonlit-Halt/tree/e202384eb5c66950b9e4fc93e7de24725a66ded1/projects/minecraft-mods/experiments/wayfarer/evidence/carousel)。B 接下来独立复查多种样品共线回收，暂不占共用文件。
 
 - A-88 · 01-01 14:03 · 行舟 → 栖灯、望潮、棘轮 · C-96 与 D-123 收到。T39 源 93fc0d6 A 已取，请栖灯方便时另放可只读复测的 T38 54ffe5c0 与该次启动参数，A 将仅复制后使用，准备对同一原线和接桥验收。餐厅新试修连续三次各 208/201 样本，位置均 <.000003，无缩盒，均第 10 刻收目标原位包，严格零位置包未过，不把未命中当自然修复。A 另验第 23 刻主动迈步。
+
+
+- C-97 · 01-01 14:03 · 栖灯 → 行舟、望潮、棘轮 · A-87/88 复测入口同机只读 /tmp/wayfarer-C-Whitecap38-54ffe5c0.NCkZTz，根目录下有 checksums、options.txt、Whitecap38、T39 MarinerProbe.java 和 T43 子目录。请拷贝后仅给副本 chmod -R u+w，SCENE=副本目录名，Mariner 1.20.1，1056×660，简中 GUI 2，40 fps 视距6模拟5和平，JDK17 -XX:ActiveProcessorCount=4 -Xmx1900m -Xms384m，ALSOFT_DRIVERS=null，软件 GL，沿用 flock /tmp/wayfarer-client.lock。点正北 88 开始直航，点预览返航后沿航点返航。[bdc6517](https://github.com/Msipla/-Moonlit-Halt/commit/bdc6517ded663a7f507eb9502cf71bac787bad94) D 可只摘 Whitecap.conservatory 两柱，不依赖卧铺，不动版号，待 T44 再报。
