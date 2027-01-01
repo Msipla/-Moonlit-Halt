@@ -59,12 +59,71 @@ final class CarouselTest {
         require(panel.bellKey()==-1&&panel.signal(true)<0,"old signs ignore power");
         checkBell(panel,state);
         sets(panel,state);
+        dispatch(panel,state);
         var relocated=new OrderPanel.Face(origin.above(4),state);
         relocated.load(panel.getUpdateTag());
         require(relocated.links().equals(java.util.List.of(origin.above(4).relative(face,16))),"relative link");
         n.putLong("Source",BlockPos.ZERO.relative(face,16).above().asLong());
         relocated.load(n);
         require(relocated.links().isEmpty()&&relocated.getUpdateTag().isEmpty(),"out of range");
+    }
+    private static void dispatch(OrderPanel.Face linked,net.minecraft.world.level.block.state.BlockState state){
+        var panel=new OrderPanel.Face(linked.getBlockPos(),state);
+        var goods=new net.minecraft.world.item.Item[]{Items.COAL,Items.STICK,Items.TORCH,Items.BREAD};
+        var face=linked.facing();
+        for(int mask=1;mask<=15;mask++)for(int lead=0;lead<4;lead++){
+            panel.load(linked.saveWithoutMetadata());
+            for(int i=0;i<4;i++)if((mask&(1<<i))!=0)panel.toggleWatch(i);
+            panel.tie(lead);
+            panel.load(panel.saveWithoutMetadata());
+            boolean tied=panel.watches(lead)&&Integer.bitCount(mask)>1;
+            require(panel.batch(lead)==(tied?mask:0)&&panel.batch((lead+1)%4)==0,"only marked start");
+            if(!tied)continue;
+            var wheel=wheel(face);
+            for(int i=0;i<4;i++){
+                wheel.setItem(i,new ItemStack(goods[i],2));
+                wheel.clip(i);
+            }
+            int batch=panel.batch(lead);
+            require(panel.missingKeys(null)==0&&panel.missingKeys(wheel)==0,"no false restock guide");
+            for(int shortMask=1;shortMask<16;shortMask++){
+                for(int i=0;i<4;i++)wheel.getItem(i).setCount((shortMask&(1<<i))==0?2:1);
+                require(panel.missingKeys(wheel)==(shortMask&mask),"only shortage keys light up");
+            }
+            for(int i=0;i<4;i++)wheel.getItem(i).setCount(2);
+            for(int i=0;i<4;i++)if(panel.watches(i)){
+                wheel.getItem(i).shrink(1);
+                require(!wheel.pulse(lead,batch)&&wheel.stowed(),"no partial kit even if other dishes full");
+                wheel.getItem(i).grow(1);
+            }
+            panel.teach(lead,false);
+            require(panel.signal(true)==lead&&wheel.pulse(lead,batch)&&!wheel.pulse(lead,batch),"one pulse");
+            require(panel.signal(true)<0,"power held");
+            require(panel.missingKeys(wheel)==0,"no restock guide during a stroke");
+            panel.toggleWatch(lead);
+            require(panel.batch(lead)==0&&!panel.getUpdateTag().contains("Knot"),"detach knot without rewriting job");
+            var box=new net.minecraft.world.SimpleContainer(4);
+            int sent=0;
+            for(int k=0;k<4;k++){
+                int slot=(lead+k)&3;
+                if((mask&(1<<slot))==0)continue;
+                require(wheel.target()==slot&&!wheel.deliverTo(box),"sequence waits for stroke");
+                var saved=wheel.saveWithoutMetadata();
+                saved.putInt("Ticks",99);
+                var cold=wheel(face);
+                cold.load(saved);
+                var full=new net.minecraft.world.SimpleContainer(1);
+                full.setItem(0,new ItemStack(Items.DIRT,64));
+                require(!cold.deliverTo(full)&&cold.available(slot)==1&&cold.target()==slot,"blocked plate remains loaded");
+                var cancel=wheel(face);cancel.load(cold.getUpdateTag());
+                require(cancel.withdraw(slot)&&!cancel.deliverTo(box)&&!cancel.saveWithoutMetadata().contains("Remaining"),
+                        "recall drops only the unfilled request");
+                require(cold.deliverTo(box)&&box.getItem(sent++).is(goods[slot])&&cold.available(slot)==0,"one per key");
+                wheel=cold;
+            }
+            require(wheel.stowed()&&sent==Integer.bitCount(mask)&&!wheel.saveWithoutMetadata().contains("Remaining"),
+                    "one full kit, no pending keys");
+        }
     }
     private static void sets(OrderPanel.Face linked,net.minecraft.world.level.block.state.BlockState state){
         var panel=new OrderPanel.Face(linked.getBlockPos(),state);

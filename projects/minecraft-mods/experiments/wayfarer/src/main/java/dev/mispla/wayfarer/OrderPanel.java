@@ -54,6 +54,7 @@ final class OrderPanel extends BaseEntityBlock {
         lines.add(Component.translatable("tooltip.wayfarer.order_panel.use").withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable("tooltip.wayfarer.order_panel.bell").withStyle(ChatFormatting.YELLOW));
         lines.add(Component.translatable("tooltip.wayfarer.order_panel.set").withStyle(ChatFormatting.AQUA));
+        lines.add(Component.translatable("tooltip.wayfarer.order_panel.tie").withStyle(ChatFormatting.GOLD));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FRONT);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext c){
@@ -137,13 +138,13 @@ final class OrderPanel extends BaseEntityBlock {
             int slot=panel.signal(w.hasNeighborSignal(pos));
             if(slot<0)return;
             var wheel=panel.source();
-            if(wheel!=null&&wheel.pulse(slot))panel.click(slot);
+            if(wheel!=null&&wheel.pulse(slot,panel.batch(slot)))panel.click(slot);
         }
     }
 
     @Override public InteractionResult use(BlockState state,Level w,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
         var held=player.getMainHandItem();
-        boolean setting=(held.is(Items.REDSTONE)||held.is(Items.COMPARATOR))&&hit.getDirection()==state.getValue(FRONT);
+        boolean setting=(held.is(Items.REDSTONE)||held.is(Items.COMPARATOR)||held.is(Items.STRING))&&hit.getDirection()==state.getValue(FRONT);
         if(hand!=InteractionHand.MAIN_HAND||(!held.isEmpty()&&!held.is(Shuttle.RULE)&&!setting))return InteractionResult.PASS;
         if(player instanceof ServerPlayer p&&p.mayBuild()&&Interior.inReach(p,pos)&&w.mayInteract(p,pos)
                 &&w.getBlockEntity(pos) instanceof Face panel)panel.tap(p,hit);
@@ -154,6 +155,7 @@ final class OrderPanel extends BaseEntityBlock {
         private BlockPos offset;
         private int bell=-1;
         private int watched; // One bit per dish. Zero keeps the original red stud readout.
+        private int knot=-1;
         private int last=-1; // Unsaved comparator sample. Never used for orders.
         private boolean powered;
         Face(BlockPos p,BlockState s){super(TYPE,p,s);}
@@ -169,7 +171,7 @@ final class OrderPanel extends BaseEntityBlock {
         void point(BlockPos delta){
             offset=delta;
             watched=0;
-            bell=-1;
+            knot=bell=-1;
             powered=false;
             sync();
         }
@@ -181,7 +183,21 @@ final class OrderPanel extends BaseEntityBlock {
         boolean lit(){return powered;}
         boolean watches(int slot){return (watched&(1<<slot))!=0;}
         boolean readable(){return watched!=0||bell>=0;}
-        void toggleWatch(int slot){watched^=1<<slot;}
+        int batch(int slot){return slot==knot&&knot>=0?watched:0;}
+        int missingKeys(Carousel.Wheel wheel){
+            if(wheel==null||knot<0||!wheel.stowed())return 0;
+            int missing=0;
+            for(int i=0;i<4;i++)if(watches(i)&&wheel.available(i)<=0)missing|=1<<i;
+            return missing;
+        }
+        boolean canTie(int slot){
+            return slot>=0&&slot<4&&watches(slot)&&Integer.bitCount(watched)>=2;
+        }
+        void tie(int slot){knot=slot==knot||!canTie(slot)?-1:slot;}
+        void toggleWatch(int slot){
+            watched^=1<<slot;
+            if(!canTie(knot))knot=-1;
+        }
         // A set is one available item per marked dish. No reservations or extra orders.
         int sets(Carousel.Wheel wheel){
             if(wheel==null||watched==0)return 0;
@@ -241,6 +257,14 @@ final class OrderPanel extends BaseEntityBlock {
             if(slot<0){hint(p,"aim");return;}
             var wheel=source();
             boolean compare=p.getMainHandItem().is(Items.COMPARATOR);
+            if(p.getMainHandItem().is(Items.STRING)){
+                if(!canTie(slot)){hint(p,"tie_need");return;}
+                if(knot!=slot&&(wheel==null||!wheel.canOperate(p,slot))){hint(p,"missing");return;}
+                Linkage.take(p);
+                tie(slot);
+                sync();click(slot);
+                hint(p,knot<0?"untied":bell==slot?"tied_bell":"tied");return;
+            }
             if(compare||p.getMainHandItem().is(Items.REDSTONE)){
                 boolean remove=compare?watches(slot):slot==bell;
                 if(!remove&&(wheel==null||!wheel.canOperate(p,slot))){
@@ -251,11 +275,11 @@ final class OrderPanel extends BaseEntityBlock {
                 if(compare){
                     toggleWatch(slot);
                     if(watched==0)hint(p,bell<0?"off":"single");
-                    else p.displayClientMessage(Component.translatable("message.wayfarer.order_panel.set",
+                    else p.displayClientMessage(Component.translatable("message.wayfarer.order_panel."+(knot<0?"set":"tied_set"),
                             Integer.bitCount(watched),sets(wheel)),true);
                 }else{
                     teach(slot,level.hasNeighborSignal(worldPosition));
-                    hint(p,bell<0?"forget":"bell");
+                    hint(p,bell<0?"forget":knot==bell?"tied_bell":"bell");
                 }
                 sync();
                 click(slot);
@@ -264,6 +288,12 @@ final class OrderPanel extends BaseEntityBlock {
             if(wheel==null){hint(p,offset==null?"setup":"missing");return;}
             // A late withdrawal must never turn into a second order.
             if(p.isShiftKeyDown()){wheel.recall(p,slot);return;}
+            if(batch(slot)!=0){
+                if(!wheel.canOperate(p,slot)){hint(p,"missing");return;}
+                if(!wheel.stowed()){hint(p,"busy");return;}
+                if(!wheel.pulse(slot,watched)){hint(p,"short");return;}
+                click(slot);hint(p,"sending");return;
+            }
             if(wheel.getItem(slot).isEmpty()){hint(p,"empty");return;}
             if(wheel.sendOne(p,slot))click(slot);
         }
@@ -271,6 +301,7 @@ final class OrderPanel extends BaseEntityBlock {
             super.saveAdditional(n);
             if(offset!=null)n.putLong("Source",offset.asLong());
             if(watched!=0)n.putByte("Watched",(byte)watched);
+            if(knot>=0)n.putByte("Knot",(byte)knot);
             if(bell>=0){
                 n.putByte("BellKey",(byte)bell);
                 n.putBoolean("BellPowered",powered);
@@ -282,6 +313,8 @@ final class OrderPanel extends BaseEntityBlock {
             offset=reachable(value)?value:null;
             int mask=n.contains("Watched",Tag.TAG_BYTE)?n.getByte("Watched"):0;
             watched=offset!=null&&mask>0&&mask<=15?mask:0;
+            int first=n.contains("Knot",Tag.TAG_BYTE)?n.getByte("Knot"):-1;
+            knot=canTie(first)?first:-1;
             int key=n.contains("BellKey",Tag.TAG_BYTE)?n.getByte("BellKey"):-1;
             bell=offset!=null&&key>=0&&key<4?key:-1;
             powered=bell>=0&&n.getBoolean("BellPowered");

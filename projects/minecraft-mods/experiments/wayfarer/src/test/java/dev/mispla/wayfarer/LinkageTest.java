@@ -14,6 +14,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.AABB;
 
 final class LinkageTest {
@@ -140,6 +142,29 @@ final class LinkageTest {
         require(!Linkage.deposit(bin,book.copyWithCount(2),Direction.UP),"oversized offer");
         require(Linkage.deposit(bin,book,Direction.UP)&&bin.getItem(0).getCount()==64,"last space");
         require(!Linkage.deposit(bin,book,Direction.UP)&&book.getCount()==1,"retry must not change source");
+        // A player freed two early slots. A second ration should leave both free for the torch and tool.
+        var barrel=new BarrelBlockEntity(BlockPos.ZERO,Blocks.BARREL.defaultBlockState());
+        for(int i=2;i<26;i++)barrel.setItem(i,new ItemStack(Items.COBBLESTONE));
+        var bread=new ItemStack(Items.BREAD);
+        barrel.setItem(26,bread.copy());
+        require(Linkage.receiver(barrel,bread,Direction.UP)==26&&barrel.countItem(Items.BREAD)==1,
+                "preview stacks with previous ration");
+        require(Linkage.deposit(barrel,bread,Direction.UP)&&barrel.getItem(26).getCount()==2
+                &&Linkage.deposit(barrel,new ItemStack(Items.TORCH),Direction.UP)
+                &&Linkage.deposit(barrel,new ItemStack(Items.IRON_PICKAXE),Direction.UP),
+                "room for a whole kit");
+        barrel.setItem(0,ItemStack.EMPTY);
+        barrel.setItem(1,book.copyWithCount(64));
+        barrel.setItem(2,new ItemStack(Items.BOOK));
+        require(Linkage.receiver(barrel,book,Direction.UP)==0,"skip full and differently named stacks");
+        barrel.setItem(3,book.copyWithCount(63));
+        require(Linkage.receiver(barrel,book,Direction.UP)==3,"find matching name beyond full stack");
+        barrel.setItem(3,ItemStack.EMPTY);
+        require(Linkage.deposit(barrel,book,Direction.UP)&&barrel.getItem(0).hasCustomHoverName(),
+                "recheck destination and fall back to first empty slot");
+        var ordered=new SimpleContainer(2);
+        ordered.setItem(1,bread.copy());
+        require(Linkage.receiver(ordered,bread,Direction.UP)==0,"preserve other receivers' slot order");
         System.out.println("Linkage passed: six faces, single-slot lock, exact stack, NBT, duplicate offer");
     }
 }
