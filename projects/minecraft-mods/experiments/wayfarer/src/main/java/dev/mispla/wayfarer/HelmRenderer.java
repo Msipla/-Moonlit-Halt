@@ -11,6 +11,7 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 /** The moving parts share one coordinate frame with the cabinet in the block model.
  * Only a station on the occupied ship may read the cabin's instrument bus. */
 final class HelmRenderer implements BlockEntityRenderer<Helm.Station> {
+    private final MachineView view=new MachineView();
     private static final Block BRASS=STRIPPED_OAK_WOOD, INK=POLISHED_BLACKSTONE, MILK=SMOOTH_QUARTZ,
         TEAK=STRIPPED_DARK_OAK_WOOD, GREEN=OXIDIZED_COPPER, RED=RED_CONCRETE;
     static boolean linked(net.minecraft.world.level.block.entity.BlockEntity station){
@@ -71,7 +72,8 @@ final class HelmRenderer implements BlockEntityRenderer<Helm.Station> {
         var m=linked(station)?sample(station.getLevel().getGameTime()+(double)dt):null;
         p.pushPose();
         p.scale(.0625f,.0625f,.0625f);
-        var desk=new Desk(p,new RigMesh(out,overlay),LightTexture.pack(Math.max(11,LightTexture.block(light)),LightTexture.sky(light)));
+        view.update(p);
+        var desk=new Desk(p,new RigMesh(out,overlay,view),LightTexture.pack(Math.max(11,LightTexture.block(light)),LightTexture.sky(light)));
         desk.gauge(true,m==null?0:m.bearing(),m!=null);
         desk.gauge(false,m==null?0:m.speed(),m!=null);
         desk.wheel(m==null?0:m.wheel());
