@@ -1,4 +1,4 @@
-"""Inspect the requested and returned movement at the JanSea1 delivery berth."""
+"""Inspect the requested and returned movement at the two cold-start berths."""
 from check import ROOT, require, rows
 from boarding import report
 import argparse
@@ -20,6 +20,7 @@ def index_events(folder, solved, gap):
             if int(r["faces"])>0 and float(r["vy"])<-.01 and abs(float(r["out_y"]))<=.001:
                 recovered.append(n)
     start,count=gap
+    require(start>=0 and count>=0,"invalid omission schedule")
     require(masked==list(range(start,start+count)),"unexpected omission schedule")
     print("  empty or withheld",len(missing), "including withheld",len(masked),
           "with downward contact",len(recovered))
@@ -48,11 +49,21 @@ def inspect(folder, gap, strict):
         end=by_tick[r["ticks"]]
         print(f'  {r["ticks"]} local Y {float(r["local_y"]):.6f} request {float(r["vy"]):.6f} '
               f'out {float(r["out_y"]):.6f} floor {end["solid"]} drive {end["drive"]} waiting {end["unloaded"]}')
+    if strict:
+        require(not through,"empty query let the player fall")
+        release=next(r for r in ends if r["unloaded"]=="false")
+        for line in (folder/"route.txt").read_text().splitlines():
+            if line.startswith("correction "):
+                require(int(line.split()[1])<int(release["ns"]), "correction after release")
     arrival=folder/"arrival.csv.gz"
     if arrival.exists():
         calls=rows(folder,"arrival")
         require(all(r["move2"]=="0.0" and r["vx"]==r["x2"] and r["vz"]==r["z2"] for r in calls),
                 "position or horizontal intervention")
+        if strict:
+            require(all(r["vy"]==r["y2"] for r in calls),"changed vertical velocity")
+            retire=[r for r in calls if r["retired"]=="false" and r["done"]=="true"]
+            require(len(retire)==1 and retire[0]["ticks"]=="100", "unexpected guard retirement")
         print("  vertical edits",[(r["ticks"],r["vy"],r["y2"]) for r in calls if r["vy"]!=r["y2"]][:10])
     if folder.name=="lost":
         require([r["ticks"] for r in through[:2]]==["38","39"],"missing loss")
@@ -70,9 +81,10 @@ if __name__=="__main__":
     parser.add_argument("runs",nargs="+")
     parser.add_argument("--strict",action="store_true")
     parser.add_argument("--gap",nargs=2,type=int,metavar=("SKIP","COUNT"),default=(0,0))
+    parser.add_argument("--parent",choices=("jan","mariner"),default="jan")
     args=parser.parse_args()
     base=ROOT/"whitecap"
-    berth=json.loads((base/"jan/berth.json").read_text())
+    berth=json.loads((base/args.parent/"berth.json").read_text())
     for name in args.runs:
         inspect(base/name,tuple(args.gap),args.strict)
         report(base/name,args.strict,berth)
