@@ -33,3 +33,31 @@ assert first == [
 assert [r[12] for r in one('box')[6:8]]==['true','false']
 assert len(one('cargo'))==2 and one('cargo')[0]==one('cargo')[1]
 print("Old troughs, two cuttings, 2 feeds, raised and lowered, one fruit of each kind picked")
+
+
+def changes(series):
+    return [item for item, _ in groupby(series)]
+
+
+two = read(26)
+assert len(two("RMB")) == 5
+assert ["plants", "reloaded"] in two("OK")
+assert ["blocked", "and", "returned"] in two("OK")
+assert changes(r[1:] for r in two("motion")) == [
+    ["false","false","false"], ["true","false","false"],
+    ["true","true","false"], ["false","false","false"]]
+assert [box(r) for r in two("box")[:3]] == [cut]*3
+gauge = two("gauge")
+assert changes(r[3] for r in gauge) == ["0","1","15","1"]
+assert changes(r[-3:] for r in gauge) == [
+    ["2","1","1"], ["1","1","1"], ["1","1","0"], ["2","1","0"]]
+assert all("lit=true" in r[4] and "lit=true" in r[5] for r in gauge if r[3]=="15")
+assert "lit=false" in gauge[-1][4] and "lit=false" in gauge[-1][5]
+assert box(two("box")[-1])[0] == (2,1,0)
+light = two("shade")
+assert changes((r[2],re.search(r'crop=(\w+)',r[4]).group(1)) for r in light) == [
+    ("11","herbs"), ("7","vine"), ("11","gold")]
+assert int(light[-1][1])-int(light[0][1]) >= 1200
+assert all(r[2:5] == ["17500","11","12"] and "crop=vine" in r[6] for r in two("growth"))
+assert "crop=red" in two("growth")[-1][5]
+print("Two cuttings reloaded and rolled back, deck 0/1/15/1, no second harvest, port light 11/7/11")
