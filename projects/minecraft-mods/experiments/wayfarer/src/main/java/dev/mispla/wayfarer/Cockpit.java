@@ -625,7 +625,7 @@ public final class Cockpit implements ClientModInitializer {
                 patio==5?"折翼已锁定  ·  驾驶台按展开的逆序收回":
                 patio==3 && bridge==0?"窗前书桌  ·  合成、制图、储物":
                 patio==1 && bridge==0?"阳台已展开  ·  外排九宫格可合成物品":
-                bridge==4?"舷桥正在伸缩，请等待锁定":bridge>0?"舷桥已展开 "+bridge+" 格  ·  离港前请清空桥面":
+                bridge==4?"舷桥正在伸缩，请等待锁定":bridge>0?"舷桥 "+bridge+" 格  ·  清空桥面，船主可空手右击桥座收回":
                 !pilot?"仅部署者可以驾驶":
                 design==Design.CUSTOM && mode==3 && !running?"浮航可自动上浮 · 机组受阻时先上升 3 格":
                 !running&&railReady&&mode!=3?"驻泊可展开 · 站在固定甲板上，落锁后再走入":
