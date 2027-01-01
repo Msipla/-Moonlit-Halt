@@ -105,7 +105,7 @@ def replay(name, build, observer):
                 client[-1]["pilot"]=="true" and abs(disk["position"][1]-y)<.001 and
                 min(float(q["y"]) for q in client+server)>y-.001, "failed landing")
         steps = {int(s["ticks"])-start:s for s in solves}
-        if name == "skyOpen":
+        if name in ("skyOpen","openTest23"):
             require([s for s in route if s.startswith("opening ")] ==
                     [f"opening {start+3} true true true", f"opening {start+8} false true true"], "column")
             require(masked==erased==list(range(4,22)) and absent==list(range(4,9)) and
@@ -168,5 +168,10 @@ if __name__ == "__main__":
         peak = max(math.dist(a,b) for a,b in zip(held,baseline,strict=True))
         print("held vs native peak",peak)
         require(peak < 1e-6, "double jump changed")
+        current = replay("heldTest23","fea6dfd7","bfd48b3d")
+        peak = max(math.dist(a,b) for a,b in zip(current,baseline,strict=True))
+        print("held .23 trial vs .21 native",peak)
+        require(peak < 1e-6, "new hull changed arc")
+        replay("openTest23","fea6dfd7","1079a3d3")
         from newdeck import verify
         verify("helmSky",True,range(25),parent="newhelm",probe="2ea2dd91",build="15a39300")

@@ -1,0 +1,6 @@
+hull23.jar 7eb21966ebf2ab7e53c648ba81cf87314e0cc6a55f7852ad718da00916172fe7
+tested23.jar fea6dfd7fec4ab6f9809d1ed9bfee1ca58669d3d80d26d86a59c739e3fde307d
+755 755
+2 differences
+dev/mispla/wayfarer/DeckArrival$Keel.class
+dev/mispla/wayfarer/DeckArrival.class
