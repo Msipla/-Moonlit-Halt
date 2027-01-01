@@ -13,14 +13,14 @@ def position(r):
     return [float(r[k]) for k in "xyz"]
 
 
-def verify(name, patched, mask, stable=True, native=(), parent="newdeck", probe="ede3a463"):
+def verify(name, patched, mask, stable=True, native=(), parent="newdeck", probe="ede3a463", build=None):
     berth = json.loads((BASE / parent / "berth.json").read_text())
     folder = BASE / name
     start = json.loads((BASE / parent / "pose.json").read_text())
     require(start["level"] == berth["sha256"] and
             math.dist(corner(start, berth["feet"]), berth["position"]) < 1e-5, "source")
     route = (folder / "route.txt").read_text().splitlines()
-    require(route[1].startswith("e6f816ed" if patched else "6a0cede3") and route[2].startswith(probe)
+    require(route[1].startswith(build or ("e6f816ed" if patched else "6a0cede3")) and route[2].startswith(probe)
             and "All dimensions are saved" in route[-1], "build or shutdown")
     report(folder, stable, berth)
     saved = json.loads((folder / "after.json").read_text())
