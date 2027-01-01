@@ -24,3 +24,13 @@ item wayfarer:link_rule 1 (20.6203, 70.0, -11.3838) age 504
 item minecraft:cooked_salmon 1 (19.5553, 70.0, -12.0273) age 504
 last keel (0, 68, -31) world spawn (42, 70, -14) keepInventory false
 vanilla last death point Compound({'pos': IntArray([Int(22), Int(70), Int(-14)]), 'dimension': String('minecraft:overworld')})
+Sweep22 cf9a487c900981772f9b874ccf313fe244f537fa7de440947f23c19e7a1c1618 12297 commands 1 mode 0 hp 20.0
+bridge 0 feet (7.4304, 69.92, -13.5033)
+plate 1 salmon, bag 1 salmon 1 berry 1 ruler, quay 1 bread and 1 rod damage 2
+Sweep22 time 12297
+player [('minecraft:cooked_salmon', 1), ('minecraft:glow_berries', 1), ('wayfarer:link_rule', 1)]
+inventory 12 70 -15 minecraft:barrel [('minecraft:bread', 1)]
+inventory 16 70 -1 wayfarer:carousel [('minecraft:fishing_rod', 1)]
+block Items [('minecraft:bread', 1), ('minecraft:fishing_rod', 1)]
+last keel (0, 68, -31) world spawn (42, 70, -14) keepInventory false
+vanilla last death point Compound({'pos': IntArray([Int(22), Int(70), Int(-14)]), 'dimension': String('minecraft:overworld')})

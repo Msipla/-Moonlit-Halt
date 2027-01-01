@@ -22,3 +22,15 @@ life [('0.0', '11157'), ('20.0', '11210')]
 ground [('true', '11157'), ('false', '11210'), ('true', '11211'), ('false', '11471'), ('true', '11472')]
 steps ['recover', 'awning', 'turn', 'tread', 'deck', 'return']
 notifications ['Mariner被杀死了', '上次在船时的龙骨位置（X, Y, Z）为 0, 68, -31，往西约 45 格。', '舷桥已收回']
+Sweep22.txt.gz
+failures []
+render 936 median/p95/p99/max ms 29.776 46.464 67.37 141.552 over250 0 at step/tick 4
+server START 636 median/p95/p99/max ms 50.004 52.968 62.628 471.546 over250 1 at step/tick 11670
+ticks 472 11825 12296
+fish, berry, rule, loose [((0, 1, 0, 2), '11825'), ((1, 1, 0, 1), '12032'), ((1, 1, 1, 0), '12036')]
+aboard [('true', '11825'), ('false', '11977'), ('true', '12132')]
+bridge [('0', '11825'), ('1', '11870'), ('2', '11877'), ('1', '12202'), ('0', '12208')]
+life [('20.0', '11825')]
+ground [('true', '11825'), ('false', '12134'), ('true', '12135')]
+steps ['lip', 'awning', 'edge', 'turn', 'tread', 'return']
+notifications ['舷桥展开中 · 请在甲板上等候', '舷桥锁定2格 · 确认接岸再走 · 空手点桥座收回 · 岸边净空不足', '舷桥已收回']
