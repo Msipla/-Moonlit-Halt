@@ -235,7 +235,8 @@ final class Shipyard extends Screen {
         int step=Math.min(68,(split-left-10)/section.stops.size());
         x=left+(split-left-step*section.stops.size())/2;
         for(var point:section.stops){
-            option(x,top+27,step-2,point.name(),()->{
+            // At 320 GUI pixels eight labels need 16 px of text and 4 px of padding.
+            option(x,top+27,step-(step<22?1:2),point.name(),()->{
                 stop=stop==point?null:point;
                 resetView();
                 if(stop!=null)zoom=2.5;

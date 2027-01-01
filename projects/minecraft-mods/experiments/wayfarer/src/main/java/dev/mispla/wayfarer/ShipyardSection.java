@@ -10,6 +10,7 @@ enum ShipyardSection {
     LIVING("生活",3,
         new Stop("舷桥",Whitecap.LANDING,"停稳后空手点桥座","回船后空手再点收桥"),
         new Stop("收货",Whitecap.FREIGHT,"右舷楼梯旁的木桶","向船中走通往餐厅"),
+        new Stop("修造",new BlockPos(-5,2,16),"左舷尾梯前照配方摆","空手点竖板记样开工"),
         new Stop("备餐",Whitecap.WHEEL,"用食物点转盘边缘","初装时选递送台一侧"),
         new Stop("翻书",Whitecap.BOOK,"讲台放三页成书","翻到第二页开餐"),
         new Stop("取餐",new BlockPos(1,2,6),"等桌板放平","空手点升起的柜台"),
