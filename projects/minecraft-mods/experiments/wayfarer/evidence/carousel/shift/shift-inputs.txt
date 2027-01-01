@@ -1,0 +1,147 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 35 cmd tp @a 35.5 75 58.5 180 16
+54 8 cmd fill 30 70 48 40 70 61 minecraft:deepslate_bricks
+62 8 cmd time set 12700
+70 4 cmd clear @a
+74 8 cmd place template minecraft:shift 31 70 49
+82 4 cmd item replace entity @a hotbar.0 with minecraft:bread 3
+86 4 cmd item replace entity @a hotbar.1 with minecraft:torch 4
+90 4 cmd item replace entity @a hotbar.2 with minecraft:iron_pickaxe{display:{Name:'{"text":"海盐"}'},Damage:8}
+94 4 cmd item replace entity @a hotbar.3 with minecraft:comparator
+98 4 cmd item replace entity @a hotbar.4 with minecraft:string
+102 4 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+106 4 cmd item replace entity @a hotbar.6 with minecraft:redstone
+110 10 cmd tp @a 35.5 71 59.45 180 1
+120 100 cmd gamemode survival @a
+220 20 rec counter
+240 8 shot front
+240 已将截图保存为front.png
+248 8 cmd tp @a 34.94 72 54.22 180 31
+256 10 aim 5 34.28 71.72 52.25
+266 10 tap
+266 RAY class_2339{x=34, y=71, z=52} (34.279969731836566, 71.72019070412142, 52.25) south 1 link_rule SUCCESS
+276 11 aim 5 35.5 71.5625 52.5
+287 14 tap
+287 RAY class_2339{x=35, y=71, z=52} (35.500246871723235, 71.5625, 52.49977878783098) up 1 link_rule SUCCESS
+301 11 aim 0 35.81 71.5625 52.5
+312 14 tap
+312 RAY class_2339{x=35, y=71, z=52} (35.81011434543667, 71.5625, 52.500011188781066) up 3 bread SUCCESS
+326 11 aim 3 34.72 71.72 52.25
+337 13 tap
+337 RAY class_2339{x=34, y=71, z=52} (34.71981019866483, 71.72000280197535, 52.25) south 1 comparator SUCCESS
+350 11 aim 3 34.28 71.28 52.25
+361 13 tap
+361 RAY class_2339{x=34, y=71, z=52} (34.279969691287995, 71.28034046093343, 52.25) south 1 comparator SUCCESS
+374 11 aim 3 34.72 71.28 52.25
+385 13 tap
+385 RAY class_2339{x=34, y=71, z=52} (34.71981018438792, 71.28014002661368, 52.25) south 1 comparator SUCCESS
+398 11 aim 4 34.72 71.72 52.25
+409 14 tap
+409 RAY class_2339{x=34, y=71, z=52} (34.71981019866483, 71.72000280197535, 52.25) south 1 string SUCCESS
+423 17 aim 7 34.72 71.72 52.25
+440 6 shot multiple
+440 已将截图保存为multiple.png
+446 15 aim 1 35.5 71.5625 52.64
+461 15 tap
+461 RAY class_2339{x=35, y=71, z=52} (35.50005769573696, 71.5625, 52.63995440077029) up 4 torch SUCCESS
+476 18 aim 7 34.72 71.72 52.25
+494 6 shot empty
+494 已将截图保存为empty.png
+500 15 aim 2 35.2 71.5625 52.5
+515 15 tap
+515 RAY class_2339{x=35, y=71, z=52} (35.20004669640506, 71.5625, 52.49987205206493) up 1 iron_pickaxe SUCCESS
+530 12 aim 5 35.2 71.5625 52.5
+542 12 tap
+542 RAY class_2339{x=35, y=71, z=52} (35.20004669640506, 71.5625, 52.49987205206493) up 1 link_rule SUCCESS
+554 11 aim 5 35.81 71.5625 52.5
+565 11 tap
+565 RAY class_2339{x=35, y=71, z=52} (35.81011434543667, 71.5625, 52.500011188781066) up 1 link_rule SUCCESS
+576 12 aim 5 35.5 71.5625 52.64
+588 13 tap
+588 RAY class_2339{x=35, y=71, z=52} (35.50005769573696, 71.5625, 52.63995440077029) up 1 link_rule SUCCESS
+601 10 aim 5 35.5 71.5625 52.5
+611 15 tap
+611 RAY class_2339{x=35, y=71, z=52} (35.500246871723235, 71.5625, 52.49977878783098) up 1 link_rule SUCCESS
+626 9 mark first
+635 18 aim 7 34.72 71.72 52.25
+653 5 shot ready
+653 已将截图保存为ready.png
+658 10 tap
+658 RAY class_2339{x=34, y=71, z=52} (34.71981019866483, 71.72000280197535, 52.25) south 0 air SUCCESS
+668 87 aim 7 35.3 71.62 52.52
+755 16 aim 7 34.72 71.72 52.25
+771 5 shot borrowed
+771 已将截图保存为borrowed.png
+776 20 aim 7 35.52 71.995 51.72
+796 5 pull
+801 20 tap
+801 RAY class_2339{x=35, y=71, z=51} (35.51833520293887, 72.0, 51.72741172727045) up 0 air SUCCESS
+801 borrow 海盐=8
+821 7 mark mine
+828 12 select
+828 pick 8
+840 16 aim -1 36.5 72.5 53.5
+856 1 mine start
+856 Mine class_2339{x=36, y=72, z=53} 海盐=8
+857 1 mine next
+857 Mine class_2339{x=36, y=72, z=53} 海盐=8
+858 1 mine next
+858 Mine class_2339{x=36, y=72, z=53} 海盐=8
+859 1 mine next
+859 Mine class_2339{x=36, y=72, z=53} 海盐=8
+860 1 mine next
+860 Mine class_2339{x=36, y=72, z=53} 海盐=8
+861 1 mine next
+861 Mine class_2339{x=36, y=72, z=53} 海盐=8
+862 1 mine next
+862 Mine class_2339{x=36, y=72, z=53} 海盐=8
+863 1 mine next
+863 Mine class_2339{x=36, y=72, z=53} 海盐=8
+864 1 mine next
+864 Mine class_2339{x=36, y=72, z=53} 海盐=8
+865 1 mine next
+865 Mine class_2339{x=36, y=72, z=53} 海盐=8
+866 1 mine next
+866 Mine class_2339{x=36, y=72, z=53} 海盐=8
+867 1 mine next
+867 Mine class_2339{x=36, y=72, z=53} 海盐=8
+868 1 mine next
+868 Mine class_2339{x=36, y=72, z=53} 海盐=8
+869 1 mine next
+869 Mine class_2339{x=36, y=72, z=53} 海盐=8
+870 1 mine next
+870 Mine class_2339{x=36, y=72, z=53} 海盐=8
+871 1 mine next
+871 Mine class_2339{x=36, y=72, z=53} 海盐=8
+872 1 mine next
+873 1 mine next
+874 1 mine next
+875 1 mine next
+876 1 mine next
+877 1 mine next
+878 1 mine next
+879 1 mine next
+880 1 mine next
+881 8 get
+881 bag 3.comparator=1|4.string=1|5.link_rule=1|6.redstone=1|8.海盐=9| eye (34.94, 73.62000000476837, 54.22) hit (37.19668224556265, 72.0, 53.178500780568285)
+889 10 aim 7 35.52 71.78 53.52
+899 5 return
+904 28 tap
+904 RAY class_2339{x=35, y=71, z=53} (35.549328822764764, 71.6875, 53.484687958133904) up 0 air SUCCESS
+904 return 海盐=9
+932 10 mark returned
+942 19 aim 7 34.72 71.72 52.25
+961 6 shot filled
+962 已将截图保存为filled.png
+967 13 tap
+967 RAY class_2339{x=34, y=71, z=52} (34.71981019866483, 71.72000280197535, 52.25) south 0 air SUCCESS
+980 88 aim 7 35.5 71.62 52.52
+1068 12 aim 7 34.72 71.72 52.25
+1080 5 shot finished
+1081 已将截图保存为finished.png
+1085 6 get
+1085 bag 3.comparator=1|4.string=1|5.link_rule=1|6.redstone=1| eye (34.94, 73.62000000476837, 54.22) hit (34.71981019866483, 71.72000280197535, 52.25)
+1091 5 end
