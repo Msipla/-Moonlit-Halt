@@ -186,6 +186,13 @@ final class PassageTest {
         if (tag.getDouble("ReturnX") != .47759 || tag.getDouble("ReturnZ") != -31.087219)
             throw new AssertionError("lost cast-off position");
 
+        // Last .26 blocks before the saved berth. Each end of the hull can
+        // enter one more cell before coming to rest, even when backing in.
+        checkEdge(tag, to, from, -31.92, -32.18, -26, "船尾受阻");
+        checkEdge(tag, to, from, -31.08, -30.82, -38, "前方受阻");
+        checkEdge(tag, to, from, -31.08, -31.34, -25, null);
+        checkEdge(tag, to, from, -31.92, -31.66, -39, null);
+        rock = null;
         for (String edit : List.of("intact", "manual", "old", "half", "invalid", "outside", "type", "noHeading")) {
             var saved = tag.copy();
             switch (edit) {
@@ -212,5 +219,22 @@ final class PassageTest {
             if (edit.equals("intact") && saved.getDouble("ReturnZ") != -31.087219)
                 throw new AssertionError("manual stop replaced berth");
         }
+    }
+
+    private void checkEdge(CompoundTag snapshot, BlockPos start, BlockPos end,
+                           double savedZ, double z, int obstacleZ, String reason) {
+        var tag = snapshot.copy();
+        tag.putDouble("ReturnZ", savedZ);
+        trip.read(tag);
+        trip.start(start, List.of(end), now, LogStamp.observe(sea, start), 0, true);
+        centre.set(tag.getDouble("ReturnX"), 63.5, z);
+        heading = 0;
+        pose.translation(centre).translate(-.5, -.5, -.5);
+        pose.invert(inverse);
+        rock = new BlockPos(0, 63, obstacleZ);
+        String result = tick();
+        if (reason == null ? result != null || trip.pilot.gear == 0 : result == null || !result.startsWith(reason))
+            throw new AssertionError("berth edge " + z + " -> " + savedZ + " at " + rock + " / " + result);
+        trip.end("test");
     }
 }
