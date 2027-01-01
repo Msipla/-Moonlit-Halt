@@ -42,6 +42,13 @@ def replay(n,trace=False):
     print('off ground',[(r[0],r[20]) for r in trip if r[12]!='true'][:8])
     assert len(holds)==len(trip)>1200
     assert length>160 and error<.12
+    assert [v for v,t in runs(holds,1)]==['2','1','0','1','2']
+    assert all(row[3]!='-1' for row in holds)
+    assert all(row[14]=='true' for row in (trip[0],trip[-1]))
+    assert [v for v,t in runs(trip,14)]==['true']+['false','true']*4
+    assert read('ship'+n)['mode']==0 and read('ship'+n)['door 2']['Properties']['open']=='false'
+    assert all(row[5]=='2' and row[6]=='2' for row in holds if int(row[0])>=runs(holds,6)[-1][1])
+    assert [v for v,t in runs(trip,19)]==['true','false','true','false','true']
     for i,(r,c) in enumerate(zip(trip,holds)):
         assert r[0]==c[0] and int(r[0])==int(trip[0][0])+i
         assert r[2]=='SEA' and r[11]=='false' and r[13]=='20.0'
@@ -74,6 +81,7 @@ def replay(n,trace=False):
         print('Rejected change, original order intact')
         return
     assert not data('FAIL') and trip[action][18:20]==['false','true']
+    assert any('船桶补到2件就停' in ''.join(r) for r in data('notice'))
     ship=runs(holds,4)
     assert [v for v,t in ship]==['1','2']
     moment=ship[1][1]-int(trip[0][0])
@@ -85,6 +93,20 @@ def replay(n,trace=False):
     assert old['quota']=={'id':'minecraft:lantern','Count':1} and stop['quota']=={'id':'minecraft:lantern','Count':2}
     assert not stop['quay_items'] and stop['ship_items']==[{'id':'minecraft:lantern','Count':2,'Slot':0}]
     assert stop['offhand']==[{'id':'minecraft:lantern','Count':2,'Slot':-106}]
+    assert ship[1][1]==runs(holds,1)[-1][1] and holds[moment][2]=='0'
+    assert [v for v,t in runs(holds,3)]==['1','0']
+    assert [v for v,t in runs(holds,8)]==['0','1']
+    assert [v for v,t in runs(holds,9)]==['5','4','5','6','7','8']
+    assert [v for v,t in runs(holds,10)]==['1','0']
+    assert ship[1][1]<runs(holds,8)[1][1]==runs(holds,9)[1][1]<runs(holds,10)[1][1]
+    store=read('shore'+n)['cabinet']
+    assert [cell['data']['Items'] for cell in store]==[
+        [],[{'Slot':4,'id':'minecraft:torch','Count':1}],
+        [{'Slot':3,'id':'minecraft:torch','Count':8}],[],[]]
+    assert store[2]['data']['Clips']==8
+    player=read('t'+n)['player']
+    assert sum(s['Count'] for s in player if s['id']=='minecraft:torch')==5
+    assert sum(s['Count'] for s in player if s['id']=='minecraft:lantern')==2
     print('Quota changed, one delivery after return')
 
 if __name__=='__main__':

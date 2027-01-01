@@ -1,0 +1,14 @@
+--- T88
++++ T89
+@@ -139,6 +139,11 @@
+        }
+        chart(c,name.equals("return"),t);
+     }else if(name.equals("order")){
++       if(t==106&&Cockpit.running){
++          if(++walked>1200)failed(c,"outbound timeout at rail");
++          else rest++;
++          return;
++       }
+        c.player.getInventory().selected=2;
+        gaze(c,k.offset(Whitecap.BERTH),.55,.65,.64);
+        c.options.keyShift.setDown(t>67);
