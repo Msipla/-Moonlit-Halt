@@ -17,7 +17,7 @@ enum ShipyardSection {
     GARDEN("花园",8,
         new Stop("上楼",new BlockPos(4,6,17),"从船尾两侧上楼","沿扶手去露天甲板"),
         new Stop("花房",new BlockPos(0,7,5),"降下时从两侧进入","升起后走中间短梯"),
-        new Stop("花箱",new BlockPos(2,7,7),"手持浆果点花箱","骨粉催熟，空手采果"),
+        new Stop("花箱",new BlockPos(2,7,7),"左种发光，右种甜","骨粉催熟，空手采果"),
         new Stop("茶座",new BlockPos(-2,7,-8),"穿过花园往船头走","两排茶座沿窗排开"),
         new Stop("观海",new BlockPos(0,7,-19),"穿过茶座到前甲板","空手点露天舵台"));
 
