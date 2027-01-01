@@ -1,0 +1,14 @@
+62 rec reopen
+15 aim 8 34.5 72.5625 52.5
+8 shot held
+23 get
+14 aim 3 35.5 71.5625 52.19
+5 mark accept
+5 tap
+11 aim 8 35.5 72.22 52.5
+9 shot rejoin
+48 get
+14 aim 8 35.5 71.5625 52.19
+13 shot both
+46 get
+7 end
