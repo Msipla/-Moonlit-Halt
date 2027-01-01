@@ -1,0 +1,20 @@
+{
+  "position": [
+    0.499540276825428,
+    69.92000074449957,
+    -47.54369655996561
+  ],
+  "hp": 20.0,
+  "ground": true,
+  "ship": 3,
+  "relative": [
+    -28669951.499876015,
+    121.00000079814893,
+    12290030.903884867
+  ],
+  "food": {
+    "minecraft:glow_berries": 1,
+    "minecraft:cooked_salmon": 1
+  },
+  "sha256": "ca56eb61c5e216ca70fcd9ffc326cda6cac3fc7c11c92be1942ee0ae1dd7929e"
+}

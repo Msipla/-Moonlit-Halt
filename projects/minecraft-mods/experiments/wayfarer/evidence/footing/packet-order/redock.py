@@ -57,7 +57,7 @@ def check(name, build, stone, legacy=False):
     require(all(p[11] == "false" and p[12] == "true" for p in sea if int(p[1]) < 277), "auto-start")
     # VS can retain a tiny vertical velocity after locking. In the blocked
     # retry we also require identical X/Z and bound the full 3D trace.
-    if name == "shortHold":
+    if name in ("shortHold","shortBrake"):
         require(all(p[2] == sea[0][2] and p[4] == sea[0][4] and
                     abs(float(p[3])-float(sea[0][3])) < 1e-7 and float(p[5]) < 2e-7 for p in sea),
                 "moved before checking clearance")
@@ -100,3 +100,5 @@ if __name__ == "__main__":
         check("shortGo","4555ab1a",False)
         check("shortHold","62f4381a",True)
         check("shortFinal","62f4381a",False)
+        check("shortView","e5d4e171",False)
+        check("shortBrake","e5d4e171",True)
