@@ -1,0 +1,47 @@
+6 cmd gamerule sendCommandFeedback false
+6 cmd gamerule announceAdvancements false
+6 cmd gamemode spectator @a
+30 cmd tp @a 36.5 75 55.5 180 36
+8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+6 cmd time set 4400
+6 cmd clear @a
+12 cmd place template minecraft:shed 33 70 49
+6 cmd setblock 35 71 52 wayfarer:carousel[facing=east]{Selection:-1,Items:[{Slot:0b,id:"minecraft:honey_bottle",Count:3b}]}
+6 cmd setblock 36 71 52 wayfarer:pattern_press[facing=east]
+6 cmd setblock 37 71 52 wayfarer:carousel[facing=east]{Selection:-1,Items:[{Slot:0b,id:"minecraft:egg",Count:4b},{Slot:1b,id:"minecraft:sugar",Count:1b},{Slot:2b,id:"minecraft:pumpkin",Count:4b}]}
+6 cmd setblock 38 71 52 wayfarer:pattern_press[facing=east]
+6 cmd setblock 39 71 52 minecraft:barrel[facing=up]
+6 cmd item replace entity @a hotbar.0 with minecraft:sugar
+6 cmd item replace entity @a hotbar.1 with minecraft:pumpkin_pie
+6 cmd item replace entity @a hotbar.2 with minecraft:honey_bottle
+6 cmd item replace entity @a hotbar.3 with minecraft:pumpkin
+6 cmd item replace entity @a hotbar.4 with minecraft:egg
+6 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+6 cmd item replace entity @a hotbar.6 with minecraft:sugar
+6 cmd item replace entity @a hotbar.7 with minecraft:glass_bottle
+16 cmd tp @a 37.25 71.1 54.73 180 36
+80 cmd gamemode survival @a
+18 rec shops
+14 aim 5 37.50 71.5625 52.79
+10 tap
+16 aim 5 37.50 71.5625 52.50
+12 tap
+8 shot filter
+14 aim 2 36.52 71.25 52.60
+10 tap
+16 aim 8 36.065 71.76 52.65
+6 shot recipe
+10 tap
+22 aim 8 36.60 71.25 52.6
+6 shot press
+64 get
+14 aim 0 36.065 71.76 52.65
+10 tap
+12 shot reserve
+15 aim 5 36.55 71.25 52.6
+12 tap
+10 mark bottle
+18 aim 8 36.56 71.25 52.6
+6 shot stopped
+60 get
+10 end

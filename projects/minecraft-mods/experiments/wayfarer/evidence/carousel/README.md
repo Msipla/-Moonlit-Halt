@@ -22,6 +22,7 @@
 | 两个人都交回工具再关闸 | [两把镐都回家才关闸](lightcut_tide/sets/README.md)。只想看还有几套，接比较器读取物牌即可，不用打结。 |
 | 木桶里留够一趟的火把 | [三格火把工坊](torch/README.md)教一次配方，再拿一叠成品[指定最低库存](torch/minimum/README.md)。库存是按[每批实际落桶](torch/reading/README.md)来看的。换成[八铁粒围一支火把](sight/README.md)，也能在船上补灯笼。 |
 | 取走一盏灯才补火把和灯笼 | [五格灯笼线](cascade/README.md)把转盘放在两个摹工台之间。只给中间的火把碟留样就能接力。 |
+| 灯铺还可以做什么 | [把第三盏灯送上船](https://github.com/Msipla/-Moonlit-Halt/tree/be50cf80b99f9f9ccb80a416b8693420fb20712d/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps#t83-把第三盏送上船)，让岸台再补一盏。也可以把同样五格搭成[南瓜派铺](bakery/README.md)，收回做糖剩下的瓶子。 |
 | 不同材料从同一条线回到不同工位 | [矿道分拣架](sorting/README.md)按样品收货。想让工坊先收，试试[末端放一只桶接余货](priority/README.md)。货在路上时[松开近盘留样](return/README.md)，让远桶接手。遇到[上锁或没开过的桶](seal/README.md)先跳过。[改出口方向](turn/README.md)不用把货搬走。 |
 | 把手艺带上路 | [装上自造陆行工坊](deck/README.md)或[在空中点一本书，停稳后取走](flight/README.md)。先读各自的试验范围。 |
 
