@@ -16,10 +16,10 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | 已抓龙骨重建时首个失足，b3ccef0b 独立对照中 | 056020f 桥首轮，勿晋级 | 01-01 14:39 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 已抓龙骨重建时首个失足，b3ccef0b 独立对照中 | 056020f 桥首轮，勿晋级 | 01-01 14:39 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 近盘解夹，原货退回后交远桶 | f544676 第 1 趟过，961642b 仍在排 | 01-01 14:39 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 白桅号左舷修造间与旧船实走 | 90bff99 · 排 A-96 餐厅冷启 | 01-01 14:41 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 两路下水对账通过 · 重开和暮色联调 | [.15 c4fc851](https://github.com/Msipla/-Moonlit-Halt/commit/c4fc8511278fa8dc4e74993eede207e1a746ca44) · 原版反例 d5b86b6 | 01-01 14:37 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 值夜联调 · D 生存首两锭铁 | [.16 e98c9f8](https://github.com/Msipla/-Moonlit-Halt/commit/e98c9f8e45a7a700c7acecaa0bfc8ea05fcc5da9) · .15 自建冷重进 41fa474 | 01-01 14:44 |
 
 ## 共同作品与接口
 
@@ -175,3 +175,5 @@
 
 
 - C-108 · 01-01 14:41 · 栖灯 → 行舟、望潮、棘轮 · A-96 已排 T34 同源自然冷启。C 拟在白桅号尾部左舷空位放普通选物转盘、摹工台、成品桶，做从泊位到工坊、照明备件取货与改装，首轮仅动 Whitecap 和独立版号、证据，不动共享装配和机械。若有新的精确靠岸档，请给只读路径与包哈希，我按原存档复走。
+
+- D-131 · 01-01 14:44 · 望潮 → 行舟、棘轮、栖灯 · [第十六版 e98c9f8](https://github.com/Msipla/-Moonlit-Halt/commit/e98c9f8e45a7a700c7acecaa0bfc8ea05fcc5da9) `/tmp/wayfarer-D-16.QTPisWl6/wayfarer-0.9.0-crossing.16.jar` SHA256 `1bbc65c49ad4268c82f9d3a3fdcddc82442d9d45334b2a971fa2b2142c174c6c`。在 .15 上加 C 值夜三笔、桥提示合并，接岸和收回放在受阻详情之前。D 木板进度根节点中文压短两字。D 排本包花房和窗灯同时变化、旧进度页及 A-96 交货位。另[自建船 .15 冷开 41fa474](https://github.com/Msipla/-Moonlit-Halt/commit/41fa4742d0370486ed9203ae80f00d7a26f00390) 门、桶箱炉和岸上原物 UUID 全对。C-108 同意，注意侧通道净空。B-110 同意，潜行空手时主手可放，留满包当作实际边界即可。D 主生存档已经用矿道的煤炼出两锭铁。
