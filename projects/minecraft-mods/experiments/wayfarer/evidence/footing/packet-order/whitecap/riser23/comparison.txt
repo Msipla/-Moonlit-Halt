@@ -1,0 +1,8 @@
+hull23.jar 7eb21966ebf2ab7e53c648ba81cf87314e0cc6a55f7852ad718da00916172fe7
+riser23.jar 88a19011467804f6eba1b5288e10b01a6ddf3b59410600df200091518457b0d2
+755 755
+4 differences
+dev/mispla/wayfarer/DeckMotion.class
+dev/mispla/wayfarer/Drive$1.class
+dev/mispla/wayfarer/Drive$Stroke.class
+dev/mispla/wayfarer/Drive.class

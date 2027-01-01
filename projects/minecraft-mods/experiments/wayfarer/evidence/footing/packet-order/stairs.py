@@ -14,7 +14,8 @@ def floor(world):
     def block(y):
         return str(state(world, -28669947, 119+y, 12290070)["Name"])
     return dict(level=hashlib.sha256((world/"level.dat").read_bytes()).hexdigest(),
-                blocks=[block(y) for y in range(1,5)])
+                blocks=[block(y) for y in range(1,5)],
+                step=state(world,-28669947,121,12290069).unpack())
 
 
 def load(name, build):
@@ -50,11 +51,16 @@ def load(name, build):
         y = [float(r["local_y"]) for r in leg]
         turns = [float(a[1]) for s,a in zip(sea,angles) if
                  int(leg[0]["step"]) <= int(s[1]) < int(leg[0]["step"])+35]
-        require(len(y)>=35 and abs(y[-1]-last)<.001 and abs(y[0]-first)<.5 and
+        # The daybed next to the last step is 7/16 above the deck.
+        end = 2.4375 if phase=="19" and name=="riser23" else last
+        require(len(y)>=35 and abs(y[-1]-end)<.001 and abs(y[0]-first)<.5 and
+                any(abs(h-last)<.001 for h in y) and
                 min(y)>1.999 and max(y)<7.001 and
                 max(abs(b-a) for a,b in zip(y,y[1:]))<.501 and
                 (turns[0]-turns[-1])*(last-first)>100, "stairs")
         print(phase, len(leg), "Y",min(y),max(y),"turn",turns[0],turns[-1])
+    exit_step = [r for r in steps if r["phase"]=="20"][-1]
+    require(abs(float(exit_step["local_y"])-2)<.001 and exit_step["ground"]=="true", "deck")
     # In this footprint the old search examines only the two air cells.
     outside = [s[0] for s in sea if 5.26<float(s[6])<5.74 and 3.65<float(s[7])<4
                and 22.26<float(s[8])<22.74]
@@ -97,8 +103,42 @@ def original():
     print("crossed",crossed,"not queued",missing,"displaced at end",end)
 
 
+
+def first_attempt():
+    folder,e,sea,desk,outside = load("riser23","88a19011")
+    tread = json.loads((folder/"column.json").read_text())["step"]
+    require(tread["Name"]=="minecraft:spruce_stairs" and
+            [tread["Properties"][k] for k in ("half","shape","facing")]==["bottom","straight","north"],
+            "not the top tread")
+    off = [r for r in sea if r[9]=="false"]
+    require([r[0] for r in off]==["15894","15895"] and outside==["15900","15901"] and
+            all(math.dist(list(map(float,r[6:9])),[5.65176,4.92160,21.32804])<.0001 for r in off)
+            and any("驾驶员离开基地" in r for r in desk) and
+            next(r for r in sea if int(r[0])>15895 and r[12]=="true")[0]=="15903"
+            and abs(float(sea[-1][4])+65.55)<.01, "interruption")
+    server = check.rows(folder,"server")
+    ticks = [r for r in server if r["event"]=="server_end"]
+    require(len(ticks)==len(sea)==1636 and all(t["world"]==s[0] and t["same"]=="true"
+            for t,s in zip(ticks,sea)), "lost VS contact")
+    errors, _, queued = check.pairs(server,ticks)
+    require(len(errors)==1396 and queued==1394, "queue")
+    track = [r for r in server if r["event"] in ("ship_in","ship_out","walk_in","walk_out")]
+    direct = []
+    for incoming, sent, walk, out in zip(*(track[i::4] for i in range(4)),strict=True):
+        gap = math.dist(vec(incoming,"packet_ship_local_"),vec(out,"local_"))
+        require(incoming["world"]==out["world"], "unexpected crossing")
+        if not math.isfinite(float(sent["queued_z"])):
+            require(.76<gap<.985, "discrepancy")
+            direct.append(sent["world"])
+        else:
+            require(gap<1e-6, "other discrepancy")
+    end = [r["world"] for r in ticks if math.dist(vec(r,"local_"),vec(r,"contact_"))>1e-6]
+    require(direct==["15895","15896"] and end==["15896"],"order")
+    print("first patch, not queued",direct,"displaced at end",end)
+
 if __name__=="__main__":
     if len(sys.argv)>1:
         print(json.dumps(floor(Path(sys.argv[1])),indent=2))
     else:
         original()
+        first_attempt()
