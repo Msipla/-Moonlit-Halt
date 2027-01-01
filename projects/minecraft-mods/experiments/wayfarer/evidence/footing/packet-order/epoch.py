@@ -50,6 +50,16 @@ def epochs(folder):
                 "different first step")
         log = (folder / "route.txt").read_text().splitlines()
         require("reload 16 true true" in log and "walk 23 screen=false" in log, "different input")
+    if folder.name == "newcore":
+        require(all(q["nearby"] == "true" for q in raw), "unexpected empty native query")
+        require([int(q["ticks"]) for q in raw if q["omit"] == "true"] == gaps == list(range(12, 32)),
+                "different schedule")
+        require(changes == [(2, 1, "false"), (11, 2, "true"), (17, 3, "true")], "different replacements")
+        require(not losses and not airborne, "lost restored support")
+        require(all(e["ship"] == "3" and e["exists"] == e["contains"] == e["supported"] == "true"
+                    and e["removed"] == "false" for e in seen if int(e["ticks"]) in gaps), "unsafe support")
+        log = (folder / "route.txt").read_text().splitlines()
+        require("reload 16 true true" in log and "walk 23 screen=true" in log, "different input")
     return changes, gaps, losses, airborne
 
 
