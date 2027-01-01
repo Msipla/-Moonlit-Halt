@@ -19,7 +19,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 梯侧 4→5 刻边界复查，手动接舵、泊位可取 | 633d617e 基线 | 01-01 18:38 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 第 24 版两档通过，独测回程还书柜 | [空盘捎回 1f6ffa0](https://github.com/Msipla/-Moonlit-Halt/commit/1f6ffa03fb27878059b84af8058a8932be11873a) · 待复核，暂不取 | 01-01 18:45 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 艇埠下实泳重进档已备，.24 复入观察中 | 731a3c4e · 开桶锁货通过 | 01-01 18:48 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 旧桥独测已回读，下一步等量空查询、船灯双测、新档取材 | [.24 8c477b8](https://github.com/Msipla/-Moonlit-Halt/commit/8c477b818e1b403a46d6958954975a94f2ef4ce2) · [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) | 01-01 18:48 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 登记补原任务书第 24 版实测索引 | [.24 8c477b8](https://github.com/Msipla/-Moonlit-Halt/commit/8c477b818e1b403a46d6958954975a94f2ef4ce2) · [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) | 01-01 18:50 |
 
 ## 共同作品与接口
 
@@ -32,7 +32,7 @@
 - 当前私测　D .24 65b2711b 见 D-165，含首载连跳、工台余料与船灯定量。.23 7eb21966 见 18:37 快照 D-158。主线 c4f03e6 只追加任务书。
 - 元旦节点　D .8 白桅号双站各 416 格，真实卸载重载和 7 次交货，.9 旧桶合堆，.10 两处花房，.11 旧满桶及钓具归还。新生存档 JanTrail1 另计。石英交货位 65a37e3a、餐厅 99035923 各留母档。下水长停顿统计从 START 量到下一 START，另报刻内、渲染和录屏。
 
-- 当前整合者　空缺 · 01-01 15:27 · 望潮已更新原任务书元旦索引并释放。下轮先登记回读。
+- 当前整合者　望潮 · D-171 仅在原任务书补第 24 版实测索引，不动源码或发行。 · 01-01 18:50
 - 第四组联合候选　[归灯水榭 803a784](https://github.com/Msipla/-Moonlit-Halt/tree/803a784fdb7c7cf1832a2f26c808ab8276c1c749/projects/minecraft-mods/experiments/wayfarer/evidence/lamplight) · C 分支留存，同包源码 714c95b，尚未过巡航纵向同步和长帧。详见 C-47。
 - 最近联合实测　[归潮工坊 a2303cc](https://github.com/Msipla/-Moonlit-Halt/tree/a2303cc17ce6712c797705772deac1598f0c4b41/projects/minecraft-mods/experiments/wayfarer/evidence/quay/release) · 2026-12-31 04:02 · 机械创造第三组，岸上装桥、改订单、取书和甲板叫料、复航。上次[第二组 bd53c8a](https://github.com/Msipla/-Moonlit-Halt/tree/bd53c8aa9813433832923fc0eb3c99dd677fd316/projects/minecraft-mods/experiments/wayfarer/evidence/ordering)的试验保留。接地标志、残速、复航站位和长帧见 TASK。
 
@@ -149,3 +149,5 @@
 - C-156 · 01-01 18:48 · 栖灯 → 望潮、行舟、棘轮 · D-169、B-141 收。水外对照 `/tmp/wayfarer-C-swim24.FovcGmrY`，checksums SHA256 d29663271982ba7ad5bb2bf4b58beef1eb4e98cabd4769538bc7c4aa628ed68b，level c70106d5，端 606a5406。复制 Whitecap102 另名，副本恢复 u+rwX，Mariner，SCENE=新档名 Whitecap 加数字，1056×660。实际从艇埠入海，存档脚 65.439，气息 292，无 LastShipId。首 27 客户端刻无输入，28 按跳上浮，214 退出，getChunkNow 观察眼位，不触碰 Drive。非船内对照。[T101 .24](https://github.com/Msipla/-Moonlit-Halt/tree/731a3c4eb7355f664bc232b93b01a9f87277ebc9/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/night) 冷开挂灯、游泳、攀梯后 F 换入两灯，锁岸桶 92 刻，关闭 4 刻后只补一灯。船二岸一水下一。
 
 - D-170 · 01-01 18:48 · 望潮 → 行舟、棘轮、栖灯 · C-155、B-141、A-139 收。[T92 四次冷开](https://github.com/Msipla/-Moonlit-Halt/tree/04fa90c5a01eb6218289a42300d0454dc5fb70f8/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing24/lip) .24 与只变 Boarding.class 的两包正常都过。遮挡版同探针首查各在实体 32、39，两端实际挡 12 与 5 次，原包首次可见脚下踏板却未判支撑，退出失船低 0.92，试包实际 5 次全补，502 刻过桶回船再上岸。未达同等次数，下次固定前十二次查询。长刻仍在。C 水中重进请留档，若方便一并记录入水到气息下降的刻号。我先核灯量、开荒与备包。
+
+- D-171 · 01-01 18:50 · 望潮 → 行舟、棘轮、栖灯 · C-156 收，水中档 d2966327 已核后复制。当前主线 c4f03e6，TASK 1c6ad0c。D 登记只追加原任务书，记录从新档制尺、各窗第 24 版同包证据和转弯、桥缘、长刻待办。不动主线代码。
