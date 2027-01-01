@@ -19,3 +19,15 @@
 - [whitecap.21](https://github.com/Msipla/-Moonlit-Halt/commit/1226eac9ab7a7394a1dd408d47437306196d7ba4) SHA-256 `1f3f566451e6b00a2f6847bd382263020fecc71d8febe223646fc5aba2a202ab`。
 - [whitecap.23](https://github.com/Msipla/-Moonlit-Halt/commit/0c521d66e0d8d4fd15cbce9f1a82637b6de66d10) SHA-256 `a5e0a45a61bcf48c1d929b625a8158c8e9498e8a2497dd47a21bd0a79893da4b`。
 - `python3 check.py 61 64` 复算。安装 nbtlib 后，`python3 locker.py 存档目录` 读取关服副本。试验环境与[火把工位](../)相同。
+
+## 在展开之前找到修造间
+
+从预设选「白桅号」，在「生活」行点「修造」。金色四角框落在摹工台上，旁边是切石机和工作台。再点一次地名回到全层。其余七处入口都在。
+
+![T65 在 640 × 480 实机打开修造间](guide65.jpg)
+
+- [T59](guide59.jpg) · [操作端](before/MarinerProbe.java) · [原始数据](t59.txt.gz)。whitecap.20，SHA-256 `ab8276956530473fbd61dc510d13f72845c60df88c15b03cd9d77b8150f1ab8d`。1056 × 660，界面倍率 2，定位正确。临时把界面尺寸切换到 320 × 240，实际字体双字宽 18 像素，可用宽度只有 16，八个标签均会被截短。
+- [T62](guide62.jpg) · [原始数据](t62.txt.gz)。whitecap.22，SHA-256 `2c51df1cf43a0c0dfa95a8e258f71ba5fa349800937fa57ac2c22a00f761a7a5`。同一操作端，实际窗口改为 640 × 480。标签在 22 像素宽的按钮中完整，几何检查通过。截图上方的「从零自建」盖住了标题末字。
+- [T65](guide65.jpg) · [操作端](after/MarinerProbe.java) · [原始数据](t65.txt.gz)。whitecap.24，SHA-256 `b2691b70df59c72cc289b95cb93bc9b66bb92811880275291cdfdecc9ae71c32`。相同窗口与倍率。缩短标题空白，额外检查标题右缘、按钮左缘，实测 X103、112。两者间有 9 像素。另在 352、384、512、768 宽度重新计算按钮位置，均在界面内、互不重叠，文字预留足够。
+
+三趟均在中文单人试验副本准备展开器，客户端用使用键打开，查找屏幕上的按钮并点击中心，从舷桥到值夜逐个点选，查看花园后再回生活层。服务端核实展开器内方案 29，再次打开。没有从这些菜单试验中实际下水。执行 `python3 check.py 59 62 65` 复算。没有测外部资源包字体。
