@@ -1,0 +1,96 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 30 cmd tp @a 36.5 75 55.5 180 36
+49 8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+57 6 cmd time set 5100
+63 6 cmd clear @a
+69 6 cmd setblock 35 71 52 wayfarer:carousel[facing=east]{Selection:-1,Items:[{Slot:0b,id:"minecraft:coal",Count:4b},{Slot:1b,id:"minecraft:stick",Count:4b}],Clips:3b}
+75 6 cmd setblock 36 71 52 wayfarer:pattern_press[facing=east]{Pattern:["minecraft:air","minecraft:coal","minecraft:air","minecraft:air","minecraft:stick","minecraft:air","minecraft:air","minecraft:air","minecraft:air"],Recipe:"minecraft:torch"}
+81 6 cmd setblock 37 71 52 wayfarer:carousel[facing=east]{Selection:-1}
+87 6 cmd setblock 38 71 52 wayfarer:pattern_press[facing=east]{Call:1b,Parked:1b,Pattern:["minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:torch","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget"],Recipe:"minecraft:lantern",Minimum:1}
+93 6 cmd setblock 39 71 52 minecraft:barrel[facing=up]{Items:[{Slot:0b,id:"minecraft:lantern",Count:1b}]}
+99 6 cmd item replace entity @a hotbar.0 with minecraft:torch 1
+105 6 cmd item replace entity @a hotbar.2 with minecraft:torch 2
+111 6 cmd item replace entity @a hotbar.3 with minecraft:iron_nugget 17
+117 6 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+123 12 cmd tp @a 37.25 71 54.73 180 36
+135 72 cmd gamemode survival @a
+207 15 rec arrange
+222 12 aim 2 37.5 71.5625 52.79
+234 14 tap
+234 RAY class_2339{x=37, y=71, z=52} (37.50007643103829, 71.5625, 52.78976819745257) up 2 torch SUCCESS
+248 12 aim 3 37.5 71.5625 52.19
+260 14 tap
+260 RAY class_2339{x=37, y=71, z=52} (37.50017294909234, 71.5625, 52.18995136742146) up 17 iron_nugget SUCCESS
+274 12 aim 0 36.07 71.68 52.6
+286 14 tap
+286 RAY class_2339{x=36, y=71, z=52} (36.08125, 71.68917536108866, 52.62042764450236) east 1 torch SUCCESS
+300 8 shot nosample
+301 已将截图保存为nosample.png
+308 15 aim 5 37.5 71.5625 52.79
+323 12 tap
+323 RAY class_2339{x=37, y=71, z=52} (37.50007643103829, 71.5625, 52.78976819745257) up 1 link_rule SUCCESS
+335 7 shot pinned
+336 已将截图保存为pinned.png
+342 12 aim 0 36.07 71.68 52.6
+354 14 tap
+354 RAY class_2339{x=36, y=71, z=52} (36.08125, 71.68917536108866, 52.62042764450236) east 1 torch SUCCESS
+368 7 shot set
+369 已将截图保存为set.png
+375 12 aim 5 36.56 71.25 52.6
+387 12 tap
+387 RAY class_2339{x=36, y=71, z=52} (36.55984570884238, 71.25, 52.59980999427602) up 1 link_rule SUCCESS
+399 12 aim 8 36.56 71.25 52.6
+411 9 shot ready
+411 已将截图保存为ready.png
+420 15 aim 5 38.48 71.25 52.55
+435 8 shot paused
+436 已将截图保存为paused.png
+443 12 tap
+443 RAY class_2339{x=38, y=71, z=52} (38.48032579565542, 71.25, 52.5498935965555) up 1 link_rule SUCCESS
+455 12 shot stopped
+455 已将截图保存为stopped.png
+467 12 tap
+467 RAY class_2339{x=38, y=71, z=52} (38.48032579565542, 71.25, 52.5498935965555) up 1 link_rule SUCCESS
+479 12 shot request
+479 已将截图保存为request.png
+491 14 aim 8 38.48 71.25 52.55
+505 12 shot restore
+506 已将截图保存为restore.png
+517 14 tap
+517 RAY class_2339{x=38, y=71, z=52} (38.48032579565542, 71.25, 52.5498935965555) up 0 air SUCCESS
+531 15 shot full
+531 已将截图保存为full.png
+546 20 aim 8 39.5 71.9 52.5
+566 4 mark borrow
+570 6 pull
+576 10 tap
+576 RAY class_2339{x=39, y=71, z=52} (39.18761301535479, 72.0, 52.8097707334868) up 0 air SUCCESS
+576 take 1 lantern
+586 10 get
+586 bag 0.torch=1|5.link_rule=1|8.lantern=1| eye (37.25, 72.62000000476837, 54.73) hit (39.18761301535479, 72.0, 52.8097707334868)
+596 8 mark make
+604 85 aim 8 37.42 71.49 52.5
+689 8 shot first
+689 已将截图保存为first.png
+697 64 aim 8 36.55 71.25 52.53
+761 9 shot delivery
+761 已将截图保存为delivery.png
+770 156 aim 8 37.65 71.39 52.54
+926 8 shot building
+926 已将截图保存为building.png
+934 96 aim 8 38.46 71.25 52.55
+1030 9 shot finish
+1031 已将截图保存为finish.png
+1039 35 aim 8 36.58 71.25 52.55
+1074 9 shot proved
+1075 已将截图保存为proved.png
+1083 14 aim 8 39.5 71.9 52.5
+1097 6 see
+1103 20 tap
+1103 RAY class_2339{x=39, y=71, z=52} (39.18761301535479, 72.0, 52.8097707334868) up 1 lantern SUCCESS
+1123 14 get
+1123 bag 0.torch=1|5.link_rule=1|8.lantern=1| eye (37.25, 72.62000000476837, 54.73) hit (39.18761301535479, 72.0, 52.8097707334868)
+1137 10 end

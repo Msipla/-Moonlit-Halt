@@ -1,0 +1,5 @@
+floor minecraft:air minecraft:air
+ports wayfarer:carousel wayfarer:pattern_press
+gate minecraft:air minecraft:air
+ground items in 3x3 chunks 0
+bag slots 3

@@ -1,0 +1,67 @@
+6 cmd gamerule sendCommandFeedback false
+6 cmd gamerule announceAdvancements false
+6 cmd gamemode spectator @a
+30 cmd tp @a 36.5 75 55.5 180 36
+8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+6 cmd time set 5100
+6 cmd clear @a
+6 cmd setblock 35 71 52 wayfarer:carousel[facing=east]{Selection:-1,Items:[{Slot:0b,id:"minecraft:coal",Count:4b},{Slot:1b,id:"minecraft:stick",Count:4b}],Clips:3b}
+6 cmd setblock 36 71 52 wayfarer:pattern_press[facing=east]{Pattern:["minecraft:air","minecraft:coal","minecraft:air","minecraft:air","minecraft:stick","minecraft:air","minecraft:air","minecraft:air","minecraft:air"],Recipe:"minecraft:torch"}
+6 cmd setblock 37 71 52 wayfarer:carousel[facing=east]{Selection:-1}
+6 cmd setblock 38 71 52 wayfarer:pattern_press[facing=east]{Call:1b,Parked:1b,Pattern:["minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:torch","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget"],Recipe:"minecraft:lantern",Minimum:1}
+6 cmd setblock 39 71 52 minecraft:barrel[facing=up]{Items:[{Slot:0b,id:"minecraft:lantern",Count:1b}]}
+6 cmd item replace entity @a hotbar.0 with minecraft:torch 1
+6 cmd item replace entity @a hotbar.2 with minecraft:torch 2
+6 cmd item replace entity @a hotbar.3 with minecraft:iron_nugget 17
+6 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+12 cmd tp @a 37.25 71 54.73 180 36
+72 cmd gamemode survival @a
+15 rec arrange
+12 aim 2 37.5 71.5625 52.79
+14 tap
+12 aim 3 37.5 71.5625 52.19
+14 tap
+12 aim 0 36.07 71.68 52.6
+14 tap
+8 shot nosample
+15 aim 5 37.5 71.5625 52.79
+12 tap
+7 shot pinned
+12 aim 0 36.07 71.68 52.6
+14 tap
+7 shot set
+12 aim 5 36.56 71.25 52.6
+12 tap
+12 aim 8 36.56 71.25 52.6
+9 shot ready
+15 aim 5 38.48 71.25 52.55
+8 shot paused
+12 tap
+12 shot stopped
+12 tap
+12 shot request
+14 aim 8 38.48 71.25 52.55
+12 shot restore
+14 tap
+15 shot full
+20 aim 8 39.5 71.9 52.5
+4 mark borrow
+6 pull
+10 tap
+10 get
+8 mark make
+85 aim 8 37.42 71.49 52.5
+8 shot first
+64 aim 8 36.55 71.25 52.53
+9 shot delivery
+156 aim 8 37.65 71.39 52.54
+8 shot building
+96 aim 8 38.46 71.25 52.55
+9 shot finish
+35 aim 8 36.58 71.25 52.55
+9 shot proved
+14 aim 8 39.5 71.9 52.5
+6 see
+20 tap
+14 get
+10 end
