@@ -113,7 +113,7 @@ final class PocketHint {
             }
             int slot=panel.key(hit);
             boolean dust=held.is(net.minecraft.world.item.Items.REDSTONE);
-            boolean compare=held.is(net.minecraft.world.item.Items.COMPARATOR);
+            boolean compare=OrderPanel.clipTool(held);
             boolean thread=held.is(net.minecraft.world.item.Items.STRING);
             if(!held.isEmpty()&&!ruler&&!dust&&!compare&&!thread)return;
             var stock=panel.source();

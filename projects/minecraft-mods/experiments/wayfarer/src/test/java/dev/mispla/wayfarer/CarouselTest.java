@@ -524,6 +524,9 @@ final class CarouselTest {
     }
 
     static void check(){
+        require(OrderPanel.clipTool(new ItemStack(Items.IRON_NUGGET))&&OrderPanel.clipTool(new ItemStack(Items.COMPARATOR))
+                &&!OrderPanel.clipTool(new ItemStack(Items.IRON_INGOT))&&!OrderPanel.clipTool(new ItemStack(Items.STRING))
+                &&!OrderPanel.clipTool(new ItemStack(Items.REDSTONE))&&!OrderPanel.clipTool(ItemStack.EMPTY),"clip tools only");
         enchantedTools();
         var sample=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("West-Pit"));
         sample.setDamageValue(17);

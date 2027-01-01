@@ -142,9 +142,13 @@ final class OrderPanel extends BaseEntityBlock {
         }
     }
 
+    // Hand-tied sets need no redstone circuit. Keep the original comparator gesture too.
+    static boolean clipTool(ItemStack held){
+        return held.is(Items.IRON_NUGGET)||held.is(Items.COMPARATOR);
+    }
     @Override public InteractionResult use(BlockState state,Level w,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
         var held=player.getMainHandItem();
-        boolean setting=(held.is(Items.REDSTONE)||held.is(Items.COMPARATOR)||held.is(Items.STRING))&&hit.getDirection()==state.getValue(FRONT);
+        boolean setting=(held.is(Items.REDSTONE)||clipTool(held)||held.is(Items.STRING))&&hit.getDirection()==state.getValue(FRONT);
         if(hand!=InteractionHand.MAIN_HAND||(!held.isEmpty()&&!held.is(Shuttle.RULE)&&!setting))return InteractionResult.PASS;
         if(player instanceof ServerPlayer p&&p.mayBuild()&&Interior.inReach(p,pos)&&w.mayInteract(p,pos)
                 &&w.getBlockEntity(pos) instanceof Face panel)panel.tap(p,hit);
@@ -259,7 +263,7 @@ final class OrderPanel extends BaseEntityBlock {
             int slot=key(hit);
             if(slot<0){hint(p,"aim");return;}
             var wheel=source();
-            boolean compare=p.getMainHandItem().is(Items.COMPARATOR);
+            boolean compare=clipTool(p.getMainHandItem());
             if(p.getMainHandItem().is(Items.STRING)){
                 if(!canTie(slot)){hint(p,"tie_need");return;}
                 if(knot!=slot&&(wheel==null||!wheel.canOperate(p,slot))){hint(p,"missing");return;}
