@@ -1,0 +1,20 @@
+--- T57
++++ T60
+@@ -83,7 +83,7 @@
+  Stop[] path={
+     new Stop(5.46,-21.43,"forward"),new Stop(5.48,-16.52,"passage"),
+     new Stop(7.54,-16.54,"bay"),new Stop(7.52,-13.5,"open"),new Stop(12.56,-13.5,"stock"),new Stop(7.52,-13.5,"fold"),
+-    new Stop(7.52,-17.48,"in"),new Stop(-5.88,-17.48,"across"),new Stop(-5.88,-15.72,"install"),
++    new Stop(7.52,-17.48,"in"),new Stop(-5.38,-17.48,"across"),new Stop(-5.47,-15.65,"install"),
+     new Stop(-3.46,-15.51,"load"),new Stop(-4.50,-17.06,"box"),new Stop(-4.50,-16.16,"press"),
+     new Stop(-4.5,-17.48,"home"),new Stop(7.52,-17.48,"out"),new Stop(7.52,-13.5,"reopen"),
+     new Stop(12.55,-13.5,"lamp"),new Stop(7.52,-13.5,"done")
+@@ -112,7 +112,7 @@
+        if(t==28&&c.screen!=null)c.screen.onClose();
+        if(t==9)server(c,p->check(p.getInventory().countItem(Items.IRON_NUGGET)==16&&p.getInventory().countItem(Items.TORCH)==2&&p.getInventory().countItem(Shuttle.RULE)==1,"supplied"));
+     }else if(name.equals("install")){
+-       inv.selected=0;gaze(c,a.below(),.62,.999,.19);
++       inv.selected=0;gaze(c,a.below(),.80,.999,.135);
+        if(t==34)click(c);
+        if(t==13)server(c,p->check(p.serverLevel().getBlockState(a).is(PatternPress.BLOCK)&&p.serverLevel().getBlockState(a).getValue(PatternPress.FRONT)==Direction.WEST,"west press"));
+     }else if(name.equals("load")){
