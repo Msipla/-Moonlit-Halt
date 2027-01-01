@@ -1,0 +1,6 @@
+Lock17B.txt locked overlay count 9
+while holding key 487 shore=0 deck=4 result=STOCK
+PASS unlocked t=2320 shore=0 deck=4
+Lock18A.txt locked overlay count 0
+while holding key 489 shore=4 deck=0 result=BARRELS
+PASS unlocked t=2320 shore=0 deck=4

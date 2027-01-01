@@ -1,0 +1,7 @@
+Lock18A time 2337
+player [('minecraft:paper', 1), ('wayfarer:link_rule', 1)]
+inventory -28669943 121 12290064 minecraft:barrel [('minecraft:torch', 4)]
+block Items [('minecraft:torch', 4)]
+pier lock False loot False
+hold lock False loot False
+hold 0 minecraft:torch 4 {"text":"白桅 · 夜泊"}
