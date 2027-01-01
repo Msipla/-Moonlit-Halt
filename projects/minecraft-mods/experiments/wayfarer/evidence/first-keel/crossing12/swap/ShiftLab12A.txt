@@ -1,0 +1,18 @@
+aboard keel=-28669952, 119, 12290048 pilot=true ticks=16 brake=40 fix=true active=false bridge=0 patio=0
+platform ready 45 old=(9.199585039168596, 69.92023356805738, -16.299044504761696)
+aboard keel=-28669952, 119, 12290048 pilot=true ticks=16 brake=40 fix=true active=false bridge=0 patio=0
+transfer 83 (9.199584912508726, 69.92023356805798, -16.29904443770647) successive=8
+first destination samePlayer=false loading=true keel=none pilot=false ticks=0 brake=0 fix=false active=false bridge=0 patio=0
+after 1 y=190.0 keel=none pilot=false ticks=0 brake=0 fix=false active=false bridge=0 patio=0
+after 2 y=190.0 keel=none pilot=false ticks=0 brake=0 fix=false active=false bridge=0 patio=0
+after 3 y=190.0 keel=none pilot=false ticks=0 brake=0 fix=false active=false bridge=0 patio=0
+after 4 y=190.0 keel=none pilot=false ticks=0 brake=0 fix=false active=false bridge=0 patio=0
+after 5 y=190.0 keel=none pilot=false ticks=0 brake=0 fix=false active=false bridge=0 patio=0
+已将截图保存为ShiftLab12A-away.png
+after 6 y=190.0 keel=none pilot=false ticks=0 brake=0 fix=false active=false bridge=0 patio=0
+after 10 y=190.0 keel=none pilot=false ticks=0 brake=0 fix=false active=false bridge=0 patio=0
+after 20 y=190.0 keel=none pilot=false ticks=0 brake=0 fix=false active=false bridge=0 patio=0
+after 30 y=190.0 keel=none pilot=false ticks=0 brake=0 fix=false active=false bridge=0 patio=0
+after 40 y=190.0 keel=none pilot=false ticks=0 brake=0 fix=false active=false bridge=0 patio=0
+PASS landed same hp, no crew (0.5, 190.0, 0.5)
+PASS no stale helm

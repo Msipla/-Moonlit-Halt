@@ -1,0 +1,5 @@
+ShiftLab11A.txt pilot, status ticks, brake ticks, navigation ('true', '16', '40', 'true') ('true', '0', '22', 'true') ('true', '0', '0', 'true')
+ShiftLab12A.txt pilot, status ticks, brake ticks, navigation ('false', '0', '0', 'false') ('false', '0', '0', 'false') ('false', '0', '0', 'false')
+JanSea1 minecraft:overworld [9.199585255235434, 69.92023356804735, -16.299044592306018] full health and matching inventory [('wayfarer:link_rule', 1), ('minecraft:torch', 7)]
+ShiftLab11A minecraft:the_nether [0.5, 190.0, 0.5] full health and matching inventory [('wayfarer:link_rule', 1), ('minecraft:torch', 7)]
+ShiftLab12A minecraft:the_nether [0.5, 190.0, 0.5] full health and matching inventory [('wayfarer:link_rule', 1), ('minecraft:torch', 7)]
