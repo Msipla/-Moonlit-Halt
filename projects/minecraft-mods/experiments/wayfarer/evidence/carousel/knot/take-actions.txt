@@ -1,0 +1,54 @@
+6 cmd gamerule sendCommandFeedback false
+6 cmd gamerule announceAdvancements false
+6 cmd gamemode spectator @a
+35 cmd tp @a 35.5 75 55.5 180 36
+8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+4 cmd time set 5000
+4 cmd clear @a
+4 cmd setblock 35 71 52 wayfarer:carousel[facing=north]
+4 cmd setblock 35 71 51 minecraft:barrel{Items:[{Slot:0b,id:"minecraft:cobblestone",Count:1b},{Slot:1b,id:"minecraft:cobblestone",Count:1b},{Slot:2b,id:"minecraft:cobblestone",Count:1b},{Slot:3b,id:"minecraft:cobblestone",Count:1b},{Slot:4b,id:"minecraft:cobblestone",Count:1b},{Slot:5b,id:"minecraft:cobblestone",Count:1b},{Slot:6b,id:"minecraft:cobblestone",Count:1b},{Slot:7b,id:"minecraft:cobblestone",Count:1b},{Slot:8b,id:"minecraft:cobblestone",Count:1b},{Slot:9b,id:"minecraft:cobblestone",Count:1b},{Slot:10b,id:"minecraft:cobblestone",Count:1b},{Slot:11b,id:"minecraft:cobblestone",Count:1b},{Slot:12b,id:"minecraft:cobblestone",Count:1b},{Slot:13b,id:"minecraft:cobblestone",Count:1b},{Slot:14b,id:"minecraft:cobblestone",Count:1b},{Slot:15b,id:"minecraft:cobblestone",Count:1b},{Slot:16b,id:"minecraft:cobblestone",Count:1b},{Slot:17b,id:"minecraft:cobblestone",Count:1b},{Slot:18b,id:"minecraft:cobblestone",Count:1b},{Slot:19b,id:"minecraft:cobblestone",Count:1b},{Slot:20b,id:"minecraft:cobblestone",Count:1b},{Slot:21b,id:"minecraft:cobblestone",Count:1b},{Slot:22b,id:"minecraft:cobblestone",Count:1b},{Slot:23b,id:"minecraft:cobblestone",Count:1b},{Slot:24b,id:"minecraft:cobblestone",Count:1b},{Slot:25b,id:"minecraft:cobblestone",Count:1b}]}
+4 cmd setblock 34 71 52 wayfarer:order_panel[facing=south]
+4 cmd item replace entity @a hotbar.0 with minecraft:bread 3
+4 cmd item replace entity @a hotbar.1 with minecraft:torch 4
+4 cmd item replace entity @a hotbar.2 with minecraft:iron_pickaxe{display:{Name:'{"text":"海盐"}'},Damage:8}
+4 cmd item replace entity @a hotbar.3 with minecraft:comparator
+4 cmd item replace entity @a hotbar.4 with minecraft:string
+4 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+4 cmd item replace entity @a hotbar.6 with minecraft:redstone
+10 cmd tp @a 34.94 71 54.61 180 31
+98 cmd gamemode survival @a
+10 rec open
+11 aim 5 34.28 71.72 52.25
+12 tap
+11 aim 5 35.5 71.5625 52.5
+14 tap
+11 aim 0 35.81 71.5625 52.5
+14 tap
+11 aim 1 35.5 71.5625 52.79
+14 tap
+11 aim 3 34.72 71.72 52.25
+13 tap
+11 aim 3 34.28 71.28 52.25
+13 tap
+11 aim 3 34.72 71.28 52.25
+13 tap
+11 aim 4 34.72 71.72 52.25
+15 tap
+12 aim 6 34.72 71.72 52.25
+14 tap
+14 aim 7 34.72 71.72 52.25
+5 shot shortage
+8 mark short
+34 tap
+11 aim 2 35.2 71.5625 52.5
+15 tap
+12 aim 7 34.72 71.72 52.25
+5 shot ready
+5 mark send
+25 tap
+12 aim 7 34.72 71.28 52.25
+10 shot queue
+32 aim 7 34.28 71.28 52.25
+10 shot wait
+6 get
+5 end

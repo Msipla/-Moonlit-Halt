@@ -1,0 +1,20 @@
+38 rec restart
+10 shift on
+14 aim 7 34.28 71.28 52.25
+6 shot cancel
+15 tap
+8 shift off
+21 aim 7 35.52 71.995 51.72
+5 pull
+28 tap
+47 aim 7 34.72 71.72 52.25
+5 shot clear
+7 mark signal
+12 cmd setblock 33 71 52 minecraft:redstone_block
+114 aim 7 34.72 71.72 52.25
+5 shot posted
+14 cmd setblock 33 71 52 minecraft:air
+6 mark shortage
+48 cmd setblock 33 71 52 minecraft:redstone_block
+5 get
+5 end

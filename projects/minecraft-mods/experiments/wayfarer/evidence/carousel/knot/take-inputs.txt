@@ -1,0 +1,72 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 35 cmd tp @a 35.5 75 55.5 180 36
+54 8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+62 4 cmd time set 5000
+66 4 cmd clear @a
+70 4 cmd setblock 35 71 52 wayfarer:carousel[facing=north]
+74 4 cmd setblock 35 71 51 minecraft:barrel{Items:[{Slot:0b,id:"minecraft:cobblestone",Count:1b},{Slot:1b,id:"minecraft:cobblestone",Count:1b},{Slot:2b,id:"minecraft:cobblestone",Count:1b},{Slot:3b,id:"minecraft:cobblestone",Count:1b},{Slot:4b,id:"minecraft:cobblestone",Count:1b},{Slot:5b,id:"minecraft:cobblestone",Count:1b},{Slot:6b,id:"minecraft:cobblestone",Count:1b},{Slot:7b,id:"minecraft:cobblestone",Count:1b},{Slot:8b,id:"minecraft:cobblestone",Count:1b},{Slot:9b,id:"minecraft:cobblestone",Count:1b},{Slot:10b,id:"minecraft:cobblestone",Count:1b},{Slot:11b,id:"minecraft:cobblestone",Count:1b},{Slot:12b,id:"minecraft:cobblestone",Count:1b},{Slot:13b,id:"minecraft:cobblestone",Count:1b},{Slot:14b,id:"minecraft:cobblestone",Count:1b},{Slot:15b,id:"minecraft:cobblestone",Count:1b},{Slot:16b,id:"minecraft:cobblestone",Count:1b},{Slot:17b,id:"minecraft:cobblestone",Count:1b},{Slot:18b,id:"minecraft:cobblestone",Count:1b},{Slot:19b,id:"minecraft:cobblestone",Count:1b},{Slot:20b,id:"minecraft:cobblestone",Count:1b},{Slot:21b,id:"minecraft:cobblestone",Count:1b},{Slot:22b,id:"minecraft:cobblestone",Count:1b},{Slot:23b,id:"minecraft:cobblestone",Count:1b},{Slot:24b,id:"minecraft:cobblestone",Count:1b},{Slot:25b,id:"minecraft:cobblestone",Count:1b}]}
+78 4 cmd setblock 34 71 52 wayfarer:order_panel[facing=south]
+82 4 cmd item replace entity @a hotbar.0 with minecraft:bread 3
+86 4 cmd item replace entity @a hotbar.1 with minecraft:torch 4
+90 4 cmd item replace entity @a hotbar.2 with minecraft:iron_pickaxe{display:{Name:'{"text":"海盐"}'},Damage:8}
+94 4 cmd item replace entity @a hotbar.3 with minecraft:comparator
+98 4 cmd item replace entity @a hotbar.4 with minecraft:string
+102 4 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+106 4 cmd item replace entity @a hotbar.6 with minecraft:redstone
+110 10 cmd tp @a 34.94 71 54.61 180 31
+120 98 cmd gamemode survival @a
+218 10 rec open
+228 11 aim 5 34.28 71.72 52.25
+239 12 tap
+239 RAY class_2339{x=34, y=71, z=52} (34.27983043501911, 71.72003561465392, 52.25) south 1 link_rule SUCCESS
+251 11 aim 5 35.5 71.5625 52.5
+262 14 tap
+262 RAY class_2339{x=35, y=71, z=52} (35.50004803886453, 71.5625, 52.4999244922845) up 1 link_rule SUCCESS
+276 11 aim 0 35.81 71.5625 52.5
+287 14 tap
+287 RAY class_2339{x=35, y=71, z=52} (35.81032234902426, 71.5625, 52.49970577462125) up 3 bread SUCCESS
+301 11 aim 1 35.5 71.5625 52.79
+312 14 tap
+312 RAY class_2339{x=35, y=71, z=52} (35.500169189594125, 71.5625, 52.78978737856641) up 4 torch SUCCESS
+326 11 aim 3 34.72 71.72 52.25
+337 13 tap
+337 RAY class_2339{x=34, y=71, z=52} (34.719890780589985, 71.72002582684908, 52.25) south 1 comparator SUCCESS
+350 11 aim 3 34.28 71.28 52.25
+361 13 tap
+361 RAY class_2339{x=34, y=71, z=52} (34.2798304798399, 71.28007019540907, 52.25) south 1 comparator SUCCESS
+374 11 aim 3 34.72 71.28 52.25
+385 13 tap
+385 RAY class_2339{x=34, y=71, z=52} (34.71989078247222, 71.28027443315545, 52.25) south 1 comparator SUCCESS
+398 11 aim 4 34.72 71.72 52.25
+409 15 tap
+409 RAY class_2339{x=34, y=71, z=52} (34.719890780589985, 71.72002582684908, 52.25) south 1 string SUCCESS
+424 12 aim 6 34.72 71.72 52.25
+436 14 tap
+436 RAY class_2339{x=34, y=71, z=52} (34.719890780589985, 71.72002582684908, 52.25) south 1 redstone SUCCESS
+450 14 aim 7 34.72 71.72 52.25
+464 5 shot shortage
+465 已将截图保存为shortage.png
+469 8 mark short
+477 34 tap
+477 RAY class_2339{x=34, y=71, z=52} (34.719890780589985, 71.72002582684908, 52.25) south 0 air SUCCESS
+511 11 aim 2 35.2 71.5625 52.5
+522 15 tap
+522 RAY class_2339{x=35, y=71, z=52} (35.20006849228416, 71.5625, 52.49975508004238) up 1 iron_pickaxe SUCCESS
+537 12 aim 7 34.72 71.72 52.25
+549 5 shot ready
+550 已将截图保存为ready.png
+554 5 mark send
+559 25 tap
+559 RAY class_2339{x=34, y=71, z=52} (34.719890780589985, 71.72002582684908, 52.25) south 0 air SUCCESS
+584 12 aim 7 34.72 71.28 52.25
+596 10 shot queue
+597 已将截图保存为queue.png
+606 32 aim 7 34.28 71.28 52.25
+638 10 shot wait
+639 已将截图保存为wait.png
+648 6 get
+648 bag 3.comparator=1|4.string=1|5.link_rule=1|6.redstone=1| eye (34.94, 72.62000000476837, 54.61) hit (34.2798304798399, 71.28007019540907, 52.25)
+654 5 end

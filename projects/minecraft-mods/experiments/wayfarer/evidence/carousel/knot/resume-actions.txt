@@ -1,0 +1,10 @@
+38 rec restart
+14 aim 7 34.28 71.28 52.25
+5 shot pending
+21 aim 7 35.52 71.995 51.72
+5 pull
+28 tap
+98 aim 7 34.72 71.72 52.25
+6 shot received
+5 get
+5 end

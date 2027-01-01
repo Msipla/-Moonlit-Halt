@@ -1,0 +1,17 @@
+0 READY zh_cn 面包
+1 38 rec restart
+39 14 aim 7 34.28 71.28 52.25
+53 5 shot pending
+54 已将截图保存为pending.png
+58 21 aim 7 35.52 71.995 51.72
+79 5 pull
+84 28 tap
+84 RAY class_2339{x=35, y=71, z=51} (35.515490447950114, 72.0, 51.74268362285599) up 0 air SUCCESS
+84 take 1 cobblestone
+84 take 1 cobblestone
+112 98 aim 7 34.72 71.72 52.25
+210 6 shot received
+211 已将截图保存为received.png
+216 5 get
+216 bag 3.comparator=1|4.string=1|5.link_rule=1|6.redstone=1|8.cobblestone=2| eye (34.94, 72.62000000476837, 54.61) hit (34.719890780589985, 71.72002582684908, 52.25)
+221 5 end
