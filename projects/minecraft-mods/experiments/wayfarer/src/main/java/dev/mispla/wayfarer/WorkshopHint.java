@@ -75,7 +75,9 @@ final class WorkshopHint {
             title=text(bed.ordering()?supplyHint(bed,missing):"need",missing.getDescription().getString(),bed.missing(missing));
             if(bed.minimum()>0)title=text("progress",bed.reading(),bed.minimum(),title);
         }else return;
-        int x=PocketHint.card(g,mc,tint,title),y=g.guiHeight()/2+21;
+        // Keep all nine ingredients visible while aiming between rows.
+        int top=g.guiHeight()/8;
+        int x=PocketHint.card(g,mc,tint,title,top),y=top+3;
         for(int i=0;i<9;i++){
             int u=x+(i%3)*4,v=y+(i/3)*4;
             int colour=!bed.getItem(i).isEmpty()?FOAM:bed.wants(i)!=Items.AIR?GOLD:EDGE;

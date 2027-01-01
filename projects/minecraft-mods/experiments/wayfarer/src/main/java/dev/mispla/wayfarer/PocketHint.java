@@ -219,7 +219,7 @@ final class PocketHint {
     static int card(GuiGraphics g,Minecraft mc,int tint,String title){
         return card(g,mc,tint,title,g.guiHeight()/2+18);
     }
-    private static int card(GuiGraphics g,Minecraft mc,int tint,String title,int y){
+    static int card(GuiGraphics g,Minecraft mc,int tint,String title,int y){
         String line=fit(mc.font,title,g.guiWidth()-48);
         int width=mc.font.width(line)+27, x=(g.guiWidth()-width)/2;
         g.fill(x,y,x+width,y+17,0xe10c1b1f);
