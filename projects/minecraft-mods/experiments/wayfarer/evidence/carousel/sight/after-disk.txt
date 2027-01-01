@@ -1,0 +1,4 @@
+{Front: 0, Selection: -1, Ticks: 0, Stopping: 0b, Clock: 2533L, Waiting: 0b, keepPacked: 0b, x: 35, y: 71, Items: [], z: 52, id: "wayfarer:carousel", Powered: 0b}
+{Pattern: ["minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:torch", "minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:iron_nugget"], Recipe: "minecraft:lantern", keepPacked: 0b, x: 36, Parked: 0b, y: 71, Items: [], Time: 2533L, z: 52, Step: 0, id: "wayfarer:pattern_press"}
+{keepPacked: 0b, x: 37, y: 71, Items: [{Slot: 0b, id: "minecraft:lantern", Count: 1b}], z: 52, id: "minecraft:barrel"}
+bag [{Slot: 3b, id: "minecraft:iron_nugget", Count: 8b}, {Slot: 4b, id: "minecraft:torch", Count: 1b}]

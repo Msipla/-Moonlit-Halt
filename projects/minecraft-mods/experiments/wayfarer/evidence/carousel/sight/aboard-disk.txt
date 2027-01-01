@@ -1,0 +1,10 @@
+Whitecap60
+{keepPacked: 0b, x: -28669958, y: 121, Items: [], z: 12290064, id: "minecraft:barrel"}
+{Pattern: ["minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:torch", "minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:iron_nugget"], Recipe: "minecraft:lantern", keepPacked: 0b, x: -28669957, Parked: 0b, y: 121, Items: [], Time: 10329L, z: 12290064, Step: 0, id: "wayfarer:pattern_press"}
+{Front: 1, Selection: -1, Ticks: 0, Stopping: 0b, Clock: 10329L, Waiting: 0b, keepPacked: 0b, x: -28669956, y: 121, Items: [], z: 12290064, id: "wayfarer:carousel", Powered: 0b}
+bag [{Slot: 0b, id: "minecraft:lantern", Count: 1b}, {Slot: 3b, id: "minecraft:glow_berries", Count: 1b}, {Slot: 4b, id: "wayfarer:link_rule", Count: 1b}, {Slot: 5b, id: "minecraft:cooked_salmon", Count: 1b}]
+Whitecap60
+{keepPacked: 0b, x: -28669958, y: 121, Items: [{Slot: 0b, id: "minecraft:lantern", Count: 1b}], z: 12290064, id: "minecraft:barrel"}
+{Pattern: ["minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:torch", "minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:iron_nugget"], Recipe: "minecraft:lantern", keepPacked: 0b, x: -28669957, Parked: 0b, y: 121, Items: [], Time: 11441L, z: 12290064, Step: 0, id: "wayfarer:pattern_press"}
+{Front: 1, Selection: -1, Ticks: 0, Stopping: 0b, Clock: 11441L, Waiting: 0b, keepPacked: 0b, x: -28669956, y: 121, Items: [], z: 12290064, id: "wayfarer:carousel", Powered: 0b}
+bag [{Slot: 0b, id: "minecraft:lantern", Count: 1b}, {Slot: 3b, id: "minecraft:glow_berries", Count: 1b}, {Slot: 4b, id: "wayfarer:link_rule", Count: 1b}, {Slot: 5b, id: "minecraft:cooked_salmon", Count: 1b}, {Slot: 6b, id: "minecraft:iron_nugget", Count: 8b}, {Slot: 7b, id: "minecraft:torch", Count: 1b}]

@@ -19,7 +19,7 @@
 | 人在门口，货从后厨送到手边 | [先连取物牌](intro/README.md)，四格里点自己要的那件。试试[踩门垫出一份](bell/README.md)或[给最后一条鱼留样](shop/README.md)。 |
 | 换班时一次领齐，回家再还 | 拿铁粒或比较器点多个键，拿线点其中一枚蓝夹，[系上金结](clip/README.md)，遇到堵塞可以[撤余单](knot/README.md)。[井口换班柜](shift/README.md)有手动与自动两版，[盘心归还](hub/README.md)有满盘和错名实测。 |
 | 两个人都交回工具再关闸 | [两把镐都回家才关闸](lightcut_tide/sets/README.md)。只想看还有几套，接比较器读取物牌即可，不用打结。 |
-| 木桶里留够一趟的火把 | [三格火把工坊](torch/README.md)教一次配方，再拿一叠成品[指定最低库存](torch/minimum/README.md)。库存是按[每批实际落桶](torch/reading/README.md)来看的。 |
+| 木桶里留够一趟的火把 | [三格火把工坊](torch/README.md)教一次配方，再拿一叠成品[指定最低库存](torch/minimum/README.md)。库存是按[每批实际落桶](torch/reading/README.md)来看的。换成[八铁粒围一支火把](sight/README.md)，也能在船上补灯笼。 |
 | 不同材料从同一条线回到不同工位 | [矿道分拣架](sorting/README.md)按样品收货。想让工坊先收，试试[末端放一只桶接余货](priority/README.md)。货在路上时[松开近盘留样](return/README.md)，让远桶接手。遇到[上锁或没开过的桶](seal/README.md)先跳过。[改出口方向](turn/README.md)不用把货搬走。 |
 | 把手艺带上路 | [装上自造陆行工坊](deck/README.md)或[在空中点一本书，停稳后取走](flight/README.md)。先读各自的试验范围。 |
 

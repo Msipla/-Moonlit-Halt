@@ -1,0 +1,62 @@
+6 cmd gamerule sendCommandFeedback false
+6 cmd gamerule announceAdvancements false
+6 cmd gamemode spectator @a
+30 cmd tp @a 36.5 75 55.5 180 36
+8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+6 cmd time set 5100
+6 cmd clear @a
+6 cmd setblock 35 71 52 wayfarer:carousel[facing=east]
+6 cmd setblock 36 71 52 wayfarer:pattern_press[facing=east]
+6 cmd setblock 37 71 52 minecraft:barrel[facing=up]
+6 cmd item replace entity @a hotbar.3 with minecraft:iron_nugget 16
+6 cmd item replace entity @a hotbar.4 with minecraft:torch 2
+12 cmd tp @a 36.48 71 53.90 180 36
+50 cmd gamemode survival @a
+32 size 1056 660
+8 window
+16 rec teach
+7 aim 3 36.22 71.25 52.22
+8 tap
+7 aim 3 36.50 71.25 52.22
+8 tap
+7 aim 3 36.78 71.25 52.22
+8 tap
+7 aim 3 36.22 71.25 52.50
+8 tap
+7 aim 4 36.50 71.25 52.50
+8 tap
+7 aim 3 36.78 71.25 52.50
+8 tap
+7 aim 3 36.22 71.25 52.78
+8 tap
+7 aim 3 36.50 71.25 52.78
+8 tap
+7 aim 3 36.78 71.25 52.78
+8 tap
+18 size 1056 660
+8 window
+12 aim 3 36.78 71.25 52.22
+8 shot wide
+10 aim 3 36.5 71.25 52.5
+8 shot widecenter
+10 aim 8 36.25 71.25 52.78
+8 shot widenear
+18 size 640 480
+8 window
+12 aim 3 36.78 71.25 52.22
+8 shot small
+10 aim 3 36.5 71.25 52.5
+8 shot smallcenter
+10 aim 8 36.25 71.25 52.78
+8 shot smallnear
+22 size 1056 660
+16 aim 8 36.07 71.68 52.6
+10 shot lid
+15 tap
+13 shot close
+66 get
+11 aim 8 37.5 72 52.5
+8 see
+30 tap
+8 get
+10 end

@@ -1,0 +1,87 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 30 cmd tp @a 36.5 75 55.5 180 36
+49 8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+57 6 cmd time set 5100
+63 6 cmd clear @a
+69 6 cmd setblock 35 71 52 wayfarer:carousel[facing=east]
+75 6 cmd setblock 36 71 52 wayfarer:pattern_press[facing=east]
+81 6 cmd setblock 37 71 52 minecraft:barrel[facing=up]
+87 6 cmd item replace entity @a hotbar.3 with minecraft:iron_nugget 16
+93 6 cmd item replace entity @a hotbar.4 with minecraft:torch 2
+99 12 cmd tp @a 36.48 71 53.90 180 36
+111 50 cmd gamemode survival @a
+161 32 size 1056 660
+193 8 window
+193 gui 528x330 pixels 1056x660
+201 16 rec teach
+217 7 aim 3 36.22 71.25 52.22
+224 8 tap
+224 RAY class_2339{x=36, y=71, z=52} (36.219917141287105, 71.25, 52.21997632235914) up 16 iron_nugget SUCCESS
+232 7 aim 3 36.50 71.25 52.22
+239 8 tap
+239 RAY class_2339{x=36, y=71, z=52} (36.5001349524601, 71.25, 52.21995907649225) up 15 iron_nugget SUCCESS
+247 7 aim 3 36.78 71.25 52.22
+254 8 tap
+254 RAY class_2339{x=36, y=71, z=52} (36.780164571584955, 71.25, 52.21987864848361) up 14 iron_nugget SUCCESS
+262 7 aim 3 36.22 71.25 52.50
+269 8 tap
+269 RAY class_2339{x=36, y=71, z=52} (36.21986632620974, 71.25, 52.49984080859216) up 13 iron_nugget SUCCESS
+277 7 aim 4 36.50 71.25 52.50
+284 8 tap
+284 RAY class_2339{x=36, y=71, z=52} (36.500002584425566, 71.25, 52.499863632606115) up 2 torch SUCCESS
+292 7 aim 3 36.78 71.25 52.50
+299 8 tap
+299 RAY class_2339{x=36, y=71, z=52} (36.780031213262966, 71.25, 52.49999631285702) up 12 iron_nugget SUCCESS
+307 7 aim 3 36.22 71.25 52.78
+314 8 tap
+314 RAY class_2339{x=36, y=71, z=52} (36.21990074285217, 71.25, 52.779963985195266) up 11 iron_nugget SUCCESS
+322 7 aim 3 36.50 71.25 52.78
+329 8 tap
+329 RAY class_2339{x=36, y=71, z=52} (36.50008552425064, 71.25, 52.779801210547916) up 10 iron_nugget SUCCESS
+337 7 aim 3 36.78 71.25 52.78
+344 8 tap
+344 RAY class_2339{x=36, y=71, z=52} (36.78002908156, 71.25, 52.77998974251862) up 9 iron_nugget SUCCESS
+352 18 size 1056 660
+370 8 window
+370 gui 528x330 pixels 1056x660
+378 12 aim 3 36.78 71.25 52.22
+390 8 shot wide
+391 已将截图保存为wide.png
+398 10 aim 3 36.5 71.25 52.5
+408 8 shot widecenter
+408 已将截图保存为widecenter.png
+416 10 aim 8 36.25 71.25 52.78
+426 8 shot widenear
+426 已将截图保存为widenear.png
+434 18 size 640 480
+452 8 window
+452 gui 320x240 pixels 640x480
+460 12 aim 3 36.78 71.25 52.22
+472 8 shot small
+472 已将截图保存为small.png
+480 10 aim 3 36.5 71.25 52.5
+490 8 shot smallcenter
+490 已将截图保存为smallcenter.png
+498 10 aim 8 36.25 71.25 52.78
+508 8 shot smallnear
+508 已将截图保存为smallnear.png
+516 22 size 1056 660
+538 16 aim 8 36.07 71.68 52.6
+554 10 shot lid
+554 已将截图保存为lid.png
+564 15 tap
+564 RAY class_2339{x=36, y=71, z=52} (36.08125, 71.70607478027807, 52.635843067133074) east 0 air SUCCESS
+579 13 shot close
+579 已将截图保存为close.png
+592 66 get
+592 bag 3.iron_nugget=8|4.torch=1| eye (36.48, 72.62000000476837, 53.9) hit (36.08125, 71.70607478027807, 52.635843067133074)
+658 11 aim 8 37.5 72 52.5
+669 8 see
+677 30 tap
+677 RAY class_2339{x=37, y=71, z=52} (37.50013084333192, 72.0, 52.499979106920364) up 0 air SUCCESS
+707 8 get
+707 bag 3.iron_nugget=8|4.torch=1| eye (36.48, 72.62000000476837, 53.9) hit (37.50013084333192, 72.0, 52.499979106920364)
+715 10 end
