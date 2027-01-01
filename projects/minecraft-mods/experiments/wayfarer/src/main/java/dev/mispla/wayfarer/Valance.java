@@ -30,7 +30,7 @@ import static dev.mispla.wayfarer.Furniture.FOLDED;
  * left to right. No index of buildings, hidden wires or stored coordinates. */
 final class Valance extends HorizontalDirectionalBlock {
     private static final BooleanProperty SWITCH=BooleanProperty.create("latched");
-    private static final BooleanProperty REVERSE=BooleanProperty.create("reverse");
+    static final BooleanProperty REVERSE=BooleanProperty.create("reverse");
     static final IntegerProperty STAGE=IntegerProperty.create("stage",0,3);
     private static final int REST=0, OPEN=1, RUN=2, STOP=3;
     private static final VoxelShape[] SHAPES={box(0,10,0,16,16,6),box(10,10,0,16,16,16),
