@@ -10,7 +10,7 @@
 | [联动尺](../../src/main/resources/data/wayfarer/recipes/link_rule.json) | 自己背包的合成栏就够。左下放铁锭，右上放铜锭。 |
 | [取物牌](../../src/main/resources/data/wayfarer/recipes/order_panel.json) | 物品展示框、任意木按钮、铜锭各一个，位置不限。 |
 
-**看清手里的包。** 第十四版联调有盘心归还，取物牌仍用比较器上蓝夹。B 的铁粒选格和递送台的先近后远是两笔独立试验，当前主线未收。
+**看清手里的包。** [第十七版联调](crossing17/README.md)已验证递送台用铁粒点空盘头切换先近后远，取物牌仍用比较器上蓝夹。B 独立包还支持铁粒选格和[等候时一次取回](return/README.md)。第十八版才纳入未开桶和锁桶检查。
 
 ## 把同一套零件换个用法
 
