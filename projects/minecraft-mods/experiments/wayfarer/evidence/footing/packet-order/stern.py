@@ -1,4 +1,4 @@
-"""Check the two obstruction runs on the same disposable berth."""
+"""Check obstruction runs on the same disposable berth."""
 from quayside import ROOT, data, events, json, math, require, sequence
 
 
@@ -6,7 +6,8 @@ def stern(version):
     folder = ROOT / "whitecap" / ("wall" + version)
     old = version == "17"
     route = (folder / "route.txt").read_text().splitlines()
-    require(route[1].startswith("c08c21bf" if old else "6a0cede3") and route[2].startswith("919f4ab9")
+    sha = {"17":"c08c21bf", "19":"6a0cede3", "21":"a9948887"}[version]
+    require(route[1].startswith(sha) and route[2].startswith("919f4ab9")
             and route[4].startswith("54ffe5c0") and "All dimensions are saved" in route[-1], "run")
     e = events(folder / "journal.txt.gz")
     require(not data(e, "FAIL") and ["docked", "intact"] in data(e, "OK"), "did not lock")
@@ -46,6 +47,12 @@ def stern(version):
     saved = json.loads((folder / "after.json").read_text())
     require(saved["hp"] == 20 and saved["ship"] == 3 and saved["ground"] and
             math.dist(saved["position"], list(map(float, s[-1][18:21]))) < .001, "saved feet")
+    if version == "21":
+        voyage = json.loads((folder / "voyage.json").read_text())
+        require(voyage["level"] == saved["sha256"] and voyage["obstacle"] == "stone" and
+                voyage["keel"] == "keel" and voyage["home"] == [[0,-47],[0,-31]] and
+                voyage["draft"] == [[0,-31]] and math.dist(voyage["berth"][:2], xz(s[0])) < .001 and
+                math.dist([voyage["position"][a] for a in "xz"], xz(s[-1])) < .001, "saved return")
     print(version, len(s), "cruise", sum(r[11] == "true" for r in s), "to berth", round(dx,6),
           "margin", round(margin,6), "tip Z", round(float(tip[-1][3]),6), messages[0])
 
@@ -53,3 +60,4 @@ def stern(version):
 if __name__ == "__main__":
     stern("17")
     stern("19")
+    stern("21")
