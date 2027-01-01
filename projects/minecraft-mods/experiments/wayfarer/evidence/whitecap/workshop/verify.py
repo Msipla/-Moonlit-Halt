@@ -6,11 +6,12 @@ import gzip,json,sys
 root=Path(__file__).resolve().parent
 
 def test(n):
-    with gzip.open(root/f't{n}.txt.gz','rt',encoding='utf-8') as f:
+    folder=root/'crossing19' if n=='69' else root
+    with gzip.open(folder/f't{n}.txt.gz','rt',encoding='utf-8') as f:
         events=[r.split()[2:] for r in f if r.strip()]
     bad=[e for e in events if e[0]=='FAIL']
     assert not bad,bad[:3]
-    after=json.loads((root/f't{n}.json').read_text())
+    after=json.loads((folder/f't{n}.json').read_text())
     desk=after['press']['contents']
     old=desk['Recipe']=='minecraft:lantern'
     assert after['clear'] and all(after[k]['state']['Properties']['facing']==want for k,want in
