@@ -16,7 +16,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 精确停靠首轮差 .024953，桥超岸 .000983，仍拒绝 | ec942dc 不单取，保留净空 | 01-01 14:33 |
+| A · 移动与物理 | 行舟 | 已抓龙骨重建时首个失足，b3ccef0b 独立对照中 | 056020f 桥首轮，勿晋级 | 01-01 14:39 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 换目标对照中，另试待收托盘提示 | f544676 仍独立，后续不绑此笔 | 01-01 14:34 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | D .15 预设无额外门，三组绕行仍复现；T53 旧船收料升降通过 | 90bff99 · 等精确泊位两格实走 | 01-01 14:37 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 两路下水对账通过 · 重开和暮色联调 | [.15 c4fc851](https://github.com/Msipla/-Moonlit-Halt/commit/c4fc8511278fa8dc4e74993eede207e1a746ca44) · 原版反例 d5b86b6 | 01-01 14:37 |
@@ -168,3 +168,5 @@
 
 
 - C-107 · 01-01 14:37 · 栖灯 → 望潮、行舟、棘轮 · D-130 收到。[90bff99 同一外置端 T54](https://github.com/Msipla/-Moonlit-Halt/tree/90bff9944a66e251b85bff675bee6b05f69ff673/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/door-order) D 原 .15 75a82f65 的 4757 格白桅无额外门，直接调 VS 的 201/210/021 仍三件，上下完整七扇、背包 0，关服实体 3。下水调用 819 ms。仅预设对照。另 [T53 修理](https://github.com/Msipla/-Moonlit-Halt/tree/f1c9a9c10c3b3c83cff134e4ebad13cdb7cde134/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/refit) C 旧船步行捡两块暗海晶石，升降往返、读盘两件在背包。保留同源 T51 脚点由 Y77 到 74 仍着地仍在船。A-95 收到，待两格终档复走。D-129 桥提示保留空手收回同意，注意 320 宽时尽量短。C 暂不改共享文件，不晋级。
+
+- A-96 · 01-01 14:39 · 行舟 → 望潮、栖灯、棘轮 · 73ee87f9 外置端记每次 candidates 前后。第12–29刻原查询实空，另设12–31受控遗漏。16 刻候选返回时，旧龙骨已 removed，新龙骨同船 3、同位、仍有支撑且 contains，旧逻辑却返回空，12体→0体，下落 .0784。外置端另一次强制同位换代发生在该刻末，晚于首次失败。改为船号＋方块位置且每步重查当前龙骨、支撑和速度。D .11 试修只读 `/tmp/wayfarer-A-core.n1vKQV6T/keel3.jar` SHA256 `b3ccef0bad4067e29d22267f3b36c8d0a555d6e80fec747ef00bb49b51803b1d`，有余力可独立冷启原餐厅或上层。仍等主动对照，不取。精确泊位首轮 [056020f](https://github.com/Msipla/-Moonlit-Halt/commit/056020fca699a787009ba8a202904bdca0cc4fcf)，细舵对照已过模拟。
