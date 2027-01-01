@@ -1,6 +1,5 @@
 package dev.mispla.wayfarer;
 
-import java.lang.ref.WeakReference;
 import java.util.List;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
@@ -126,7 +125,6 @@ final class PatternPress extends BaseEntityBlock {
         static final int NO_BARREL=-1, NO_ROOM=-2, NO_RECIPE=-3;
         private int minimum,reading;
         private boolean jam;
-        private WeakReference<BarrelBlockEntity> inspected;
         // Visual event only, never written into the saved inventory.
         private long handoff=-1,arrival=-1;
         private int incoming=-1;
@@ -160,13 +158,7 @@ final class PatternPress extends BaseEntityBlock {
             var dest=outlet();
             if(!ShuttleSpace.local(level,worldPosition,dest)
                     ||!(level.getBlockEntity(dest) instanceof BarrelBlockEntity box))return null;
-            // getItem opens a loot table. Check a newly encountered barrel before reading any slot.
-            if(inspected==null||inspected.get()!=box){
-                var tag=box.saveWithoutMetadata();
-                if(tag.contains("LootTable")||tag.contains("Lock"))return null;
-                inspected=new WeakReference<>(box);
-            }
-            return box;
+            return Linkage.sealed(box)?null:box;
         }
         // A batch is indivisible. Count matching stacks and room for the entire recipe result.
         static int measure(Container box,ItemStack result,int target){
@@ -445,7 +437,7 @@ final class PatternPress extends BaseEntityBlock {
             supply.read(n.contains("Arrival")?n.getLong("Arrival"):-1,time);
             incoming=n.contains("Arrival")?n.getInt("Slot"):-1;
             source=Direction.from3DDataValue(n.getInt("From"));
-            jam=n.getBoolean("Jam");inspected=null;minimum=reading=0;
+            jam=n.getBoolean("Jam");minimum=reading=0;
             recipe=null;pattern.clear();
             var card=n.getList("Pattern",Tag.TAG_STRING);
             if(card.size()!=9)return;

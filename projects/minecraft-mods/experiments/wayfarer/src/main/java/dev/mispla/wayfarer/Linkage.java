@@ -1,5 +1,7 @@
 package dev.mispla.wayfarer;
 
+import dev.mispla.wayfarer.mixin.ContainerLockAccess;
+import dev.mispla.wayfarer.mixin.ContainerLootAccess;
 import java.lang.ref.WeakReference;
 import java.util.*;
 import java.util.function.IntPredicate;
@@ -9,6 +11,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import static dev.mispla.wayfarer.Shuttle.Unit;
 
@@ -200,8 +203,20 @@ final class Linkage {
         return 0;
     }
 
+    // Vanilla getItem can unpack loot before a slide has even reserved its path.
+    // Check again at handoff: the same block entity can acquire a lock in transit.
+    static boolean sealed(BaseContainerBlockEntity box){
+        if(box instanceof ContainerLockAccess locked){
+            if(!locked.wayfarer$lockKey().unlocksWith(ItemStack.EMPTY))return true;
+            return box instanceof ContainerLootAccess loot&&loot.wayfarer$lootTable()!=null;
+        }
+        // Plain JVM checks run without the loader's field accessors.
+        var tag=box.saveWithoutMetadata();
+        return tag.contains("LootTable")||tag.contains("Lock");
+    }
     static int receiver(Container box,ItemStack item,Direction side){
         if(item.isEmpty()||item.getCount()!=1)return -1;
+        if(box instanceof BaseContainerBlockEntity block&&sealed(block))return -1;
         WorldlyContainer sided=box instanceof WorldlyContainer wc?wc:null;
         int[] slots=sided==null?null:sided.getSlotsForFace(side);
         // Save empty barrel slots for the next different item. Other inventories may depend on port order.
