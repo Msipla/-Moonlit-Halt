@@ -14,6 +14,8 @@
 
 ## 从白桅号岸站复现到工坊
 
+[回到白桅号原现场](shore/README.md)，先看亮起来的西侧，再把最后一粒放到自己选的南侧。
+
 栖灯在 [T85](https://github.com/Msipla/-Moonlit-Halt/tree/fc9bffe069498b37cc17eb0627a9b2ec49188425/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps#t85-再点原位没放进去) 碰到过同样的情况。岸站向西，这里反过来向东。把[同一份输入](after-actions.txt)交给两个独立的离线单人存档副本。先用命令布置[空屋](../cascade/shed.nbt)、两台已学会的工台、两只转盘、木桶和手上的试料。第一轮自动把一支火把送到灯笼台中央。记录开始后全程生存，使用[操作端](../cascade/GearProbe.java)控制选格、瞄准、原版交互和开桶。没有再写入物品或机器状态。
 
 - [先递七粒](first.png)，中间盘从 1 转到 3。前七次送货分别用了 28、10、10、10、10、10、10 刻，不含两次之间的等待。第七颗旧版在 2251 入台，新版在 2243 入台。
@@ -26,7 +28,7 @@
 | d958986 | [输入](before-actions.txt) · [实际射线](before-inputs.txt) | [742 刻](before.csv) | [1,992 帧](before-frames.csv) | [库存](before-disk.txt) · [附近](before-world.txt) |
 | 8abb76a | [输入](after-actions.txt) · [实际射线](after-inputs.txt) | [744 刻](after.csv) | [1,989 帧](after-frames.csv) | [库存](after-disk.txt) · [附近](after-world.txt) |
 
-在本目录运行 `python3 -B check.py --decode`。用 Python 3.11、ffprobe 和 FFmpeg 复核逐刻物料、输入、全部帧的原时间戳和解码。截图由游戏直接保存，提示文字和指向另经目检。录像保留游戏画面，无音轨。
+在本目录运行 `python3 -B check.py --decode`。用 Python 3.12、ffprobe 和 FFmpeg 复核逐刻物料、输入、全部帧的原时间戳和解码。截图由游戏直接保存，提示文字和指向另经目检。录像保留游戏画面，无音轨。
 
 Minecraft 1.20.1，Fabric Loader 0.17.2，API 0.92.6，VS 2.4.11，JDK 17，虚拟显示器软件渲染，896 × 560。离线 Gradle 8.12 跑 check 和 build。两份独立包各 697 项，仅 Carousel 的 Wheel、PocketHint 和两个语言文件内容有差异。
 
