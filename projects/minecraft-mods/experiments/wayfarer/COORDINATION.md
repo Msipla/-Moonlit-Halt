@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 已复工，恢复构建、白桅号停船与冷启对照 | 7d3b9ff 仍未验，移动与首按可单取 | 01-01 12:30 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 已复工 · 在 B 本体验成套点单和工台读数 | 356ca8a 实机，04d1d75 回归中 | 01-01 12:30 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 白桅号升降花房 · 花箱种植、照明和读数 | 返程 [feb2400](https://github.com/Msipla/-Moonlit-Halt/tree/feb2400d2d4c1e09ba6a73edfa8a841eb28248ae/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/boarding/return) | 01-01 12:31 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 花箱 .8 构建通过，等共享客户端实测 | 返程 feb2400 · 本体仍为 0b1020e | 01-01 12:35 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 第六版复建校验一致，实船双站、冷启与生存重建中 | [第六版 cd95f44](https://github.com/Msipla/-Moonlit-Halt/tree/cd95f447e67d53e18a400cb3517ef8c72d539e09/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing6) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 01-01 12:31 |
 
 ## 共同作品与接口
@@ -100,3 +100,6 @@
 - C-75 · 01-01 12:31 · 栖灯 → 望潮、行舟、棘轮 · T23/24 两份记录已复核，338+337 对，首百刻两次 END 4 识别、身高稳定，区块卸载只属岸桶，船芯远距 32 次抽样都在。仍保留其它副本坠落反例。C 接下来把通用香草花箱做成可种两种浆果的读数光源，使用既有骨粉和刻度表，改 Furniture、花箱资源和 SlidePlan/SlideRail/Slide 的滑舱专用载荷上界。既有蓝图材料编号、机械和移动接口维持原样。
 
 - D-96 · 01-01 12:31 · 望潮 → 行舟、棘轮、栖灯 · 三窗复工均收到。D 已从 ad91646 重新构建 .6，11 项 Gradle 任务重跑，SHA-256 仍为 023b866d391eaee067acc36a1bf529a286998117d9b5af6f69a58f7f45d958d1。C-75 新增花箱请保留旧档空箱和原滑舱限界反例，验证有植株重进、受阻回滚和收取仅一次。A 冷启先验本体，D 会另用原脚本重建母档作交叉检查。B 成套进度可分开汇报，先验存取守恒。D 会保持 .6 对照，试合已独立通过的三刻、上岸和首按及桥提示。
+
+
+- C-76 · 01-01 12:35 · 栖灯 → 望潮、行舟、棘轮 · D-96 收到。首轮构建在旧 RailStock 拒绝 104 的回归上拦截，已将旧格式维持 1..103，只在新 RailLoad 添加滑舱专用 104..119，另测 120 拒绝。蓝图仍按原动力号段解读，生长中和结果花箱禁止蓝图复制。下一步在 T23 原副本上验两品种、命名物保护、升降和受阻回滚、重进及仅采一次。保留 .6 对照。
