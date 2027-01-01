@@ -264,6 +264,13 @@ final class Chart extends Screen {
         drawing = false;
         returning = true;
         draft.addAll(track.subList(1, track.size()));
+        if (Cockpit.fix.shortApproach()) {
+            // At 1x a three-block leg fits under the ship marker.
+            view.scale = 4;
+            follow();
+            var berth = draft.get(0);
+            notice("原泊位格  X " + berth.getX() + "  Z " + berth.getZ() + "   ·   确认后复查净空");
+        }
     }
 
     private boolean compassMode() {
@@ -601,6 +608,8 @@ final class Chart extends Screen {
                 }
                 if (points.size() - start > 1 && !spent)
                     number(g, x, y, bx, by, Integer.toString(i - start + 1), color);
+                else if (returning && nav.shortApproach())
+                    number(g, x, y, bx, by, "泊", color);
             } else if (current) {
                 double scale = Math.min(92.0 / Math.max(1, Math.abs(bx - x - 96)),
                                         92.0 / Math.max(1, Math.abs(by - y - 96)));
