@@ -5,6 +5,22 @@ import math
 from check import ROOT, require, rows
 
 
+def intervention(folder, previous):
+    events=rows(folder,"arrival")
+    require(all(a["move2"]=="0.0" and a["vx"]==a["x2"] and a["vz"]==a["z2"]
+                for a in events), "position or horizontal speed changed")
+    edits=[a for a in events if a["vy"]!=a["y2"]]
+    finish=[a for a in events if a["retired"]=="false" and a["done"]=="true"]
+    require(len(edits)==1 and edits==finish, "expected one intervention on retirement")
+    hit=edits[0]
+    require(hit["ticks"]==previous["ticks"] and hit["vy"]==previous["vy"]
+            and float(hit["vy"])<0 and hit["y2"]=="0.0" and hit["paused"]=="false"
+            and 0<=float(hit["held2"])<=1e-6, "wrong intervention")
+    require(len(events)>events.index(hit)+30 and all(a["retired"]=="true"
+            for a in events[events.index(hit)+1:]), "arrival did not retire")
+    print(f'  once at start of client tick after {hit["ticks"]}, vy={hit["vy"]} -> 0')
+
+
 def report(folder, strict, berth):
     failed=[]
     route=(folder/"route.txt").read_text().splitlines()
@@ -42,6 +58,8 @@ def report(folder, strict, berth):
             require(len(events)==(1 if folder.name=="release" else 25), "intervention count")
             require(events[-1][0]==previous["ticks"] and events[-1][1]==previous["vy"],
                     "wrong release step or velocity")
+        if side=="client" and (folder/"arrival.csv.gz").exists():
+            intervention(folder,previous)
         if strict:
             good=len(a)>=150 and all(abs(v)<=.1 for v in changes)
             good=good and all(distance(r)<=.1 and float(r["hp"])==20 for r in a)
