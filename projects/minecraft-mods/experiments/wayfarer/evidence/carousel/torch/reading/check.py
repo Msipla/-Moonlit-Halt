@@ -37,7 +37,7 @@ def check(name):
     # Sample the same small window on the side of the bench, from the actual MP4.
     lamp = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-threads", "2", "-i",
         ROOT / (name + ".mp4"), "-vf", "crop=8:2:548:344,scale=1:1:flags=area,format=rgb24",
-        "-fps_mode", "passthrough", "-f", "rawvideo", "-"])
+        "-fps_mode", "passthrough", "-enc_time_base", "1/1000", "-f", "rawvideo", "-"])
     assert len(lamp) == 3 * len(frames)
     for data, field in ((rows, "press"), (frames, "output")):
         handoffs = [i for i,r in enumerate(data) if i and r[field] == "-" and ".torch=" in data[i-1][field]]
