@@ -1,0 +1,4 @@
+{keepPacked: 0b, x: 34, y: 71, z: 52, Watched: 4b, id: "wayfarer:order_panel", Source: 274877906944L}
+{Clips: 2b, Front: 1, Selection: -1, Ticks: 0, Stopping: 0b, Clock: 2834L, Waiting: 0b, keepPacked: 0b, x: 35, y: 71, Items: [{Slot: 1b, id: "minecraft:bread", Count: 3b}, {Slot: 2b, id: "minecraft:torch", Count: 3b}], z: 52, id: "wayfarer:carousel", Powered: 0b}
+{keepPacked: 0b, x: 35, y: 71, Items: [{Slot: 1b, id: "minecraft:torch", Count: 1b}], z: 51, id: "minecraft:barrel"}
+bag [{Slot: 3b, id: "wayfarer:link_rule", Count: 1b}, {Slot: 4b, id: "minecraft:iron_nugget", Count: 1b}, {Slot: 5b, id: "minecraft:string", Count: 1b}]

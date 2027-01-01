@@ -1,0 +1,112 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 35 cmd tp @a 35.5 75 58.5 180 16
+54 8 cmd fill 30 70 48 40 70 61 minecraft:deepslate_bricks
+62 8 cmd fill 31 71 49 39 75 59 minecraft:air
+70 8 cmd fill 34 71 54 35 71 55 minecraft:spruce_planks
+78 6 cmd time set 4200
+84 4 cmd clear @a
+88 4 cmd item replace entity @a hotbar.0 with minecraft:barrel
+92 4 cmd item replace entity @a hotbar.1 with wayfarer:carousel
+96 4 cmd item replace entity @a hotbar.2 with wayfarer:order_panel
+100 4 cmd item replace entity @a hotbar.3 with wayfarer:link_rule
+104 4 cmd item replace entity @a hotbar.4 with minecraft:iron_nugget
+108 4 cmd item replace entity @a hotbar.5 with minecraft:string
+112 4 cmd item replace entity @a hotbar.6 with minecraft:bread 3
+116 4 cmd item replace entity @a hotbar.7 with minecraft:torch 4
+120 12 cmd tp @a 34.94 72 54.22 180 44
+132 110 cmd gamemode survival @a
+242 10 rec bare
+252 14 aim 0 35.5 71.0 51.50
+266 8 shot floor
+267 已将截图保存为floor.png
+274 17 tap
+274 RAY class_2339{x=35, y=70, z=51} (35.50010368586505, 71.0, 51.499709964994025) up 1 barrel SUCCESS
+291 13 aim 1 35.5 71.0 52.50
+304 17 tap
+304 RAY class_2339{x=35, y=70, z=52} (35.50019850432702, 71.0, 52.49992721714015) up 1 carousel SUCCESS
+321 13 aim 2 34.5 71.0 52.2
+334 17 tap
+334 RAY class_2339{x=34, y=70, z=52} (34.499803635313995, 71.0, 52.20001026309104) up 1 order_panel SUCCESS
+351 12 aim 4 34.72 71.72 52.25
+363 13 tap
+363 RAY class_2339{x=34, y=71, z=52} (34.71981019866483, 71.72000280197535, 52.25) south 1 iron_nugget SUCCESS
+376 7 shot notyet
+376 已将截图保存为notyet.png
+383 12 aim 8 34.5 71.5 52.25
+395 15 tap
+395 RAY class_2339{x=34, y=71, z=52} (34.499803532512644, 71.50022408824941, 52.25) south 0 air SUCCESS
+410 7 shot setup
+410 已将截图保存为setup.png
+417 14 aim 3 34.5 71.5 52.25
+431 14 tap
+431 RAY class_2339{x=34, y=71, z=52} (34.499803532512644, 71.50022408824941, 52.25) south 1 link_rule SUCCESS
+445 14 aim 3 35.5 71.5625 52.5
+459 16 tap
+459 RAY class_2339{x=35, y=71, z=52} (35.500246871723235, 71.5625, 52.49977878783098) up 1 link_rule SUCCESS
+475 14 aim 6 35.81 71.5625 52.5
+489 14 tap
+489 RAY class_2339{x=35, y=71, z=52} (35.81011434543667, 71.5625, 52.500011188781066) up 3 bread SUCCESS
+503 12 aim 7 35.5 71.5625 52.81
+515 12 tap
+515 RAY class_2339{x=35, y=71, z=52} (35.5001939319254, 71.5625, 52.809790767861) up 4 torch SUCCESS
+527 14 aim 3 35.81 71.5625 52.5
+541 12 tap
+541 RAY class_2339{x=35, y=71, z=52} (35.81011434543667, 71.5625, 52.500011188781066) up 1 link_rule SUCCESS
+553 14 aim 5 34.72 71.72 52.25
+567 13 tap
+567 RAY class_2339{x=34, y=71, z=52} (34.71981019866483, 71.72000280197535, 52.25) south 1 string SUCCESS
+580 9 shot teach
+581 已将截图保存为teach.png
+589 14 aim 4 34.28 71.28 52.25
+603 15 tap
+603 RAY class_2339{x=34, y=71, z=52} (34.279969691287995, 71.28034046093343, 52.25) south 1 iron_nugget SUCCESS
+618 8 shot first
+618 已将截图保存为first.png
+626 17 aim 4 34.72 71.72 52.25
+643 17 tap
+643 RAY class_2339{x=34, y=71, z=52} (34.71981019866483, 71.72000280197535, 52.25) south 1 iron_nugget SUCCESS
+660 9 shot second
+660 已将截图保存为second.png
+669 14 aim 5 34.72 71.72 52.25
+683 18 tap
+683 RAY class_2339{x=34, y=71, z=52} (34.71981019866483, 71.72000280197535, 52.25) south 1 string SUCCESS
+701 12 aim 8 34.72 71.72 52.25
+713 9 shot knot
+714 已将截图保存为knot.png
+722 6 mark order
+728 5 tap
+728 RAY class_2339{x=34, y=71, z=52} (34.71981019866483, 71.72000280197535, 52.25) south 0 air SUCCESS
+733 6 aim 4 34.72 71.72 52.25
+739 5 tap
+739 RAY class_2339{x=34, y=71, z=52} (34.71981019866483, 71.72000280197535, 52.25) south 1 iron_nugget SUCCESS
+744 6 shot release
+744 已将截图保存为release.png
+750 52 aim 8 35.42 71.5625 52.51
+802 18 aim 8 34.72 71.72 52.25
+820 5 mark single
+825 11 tap
+825 RAY class_2339{x=34, y=71, z=52} (34.71981019866483, 71.72000280197535, 52.25) south 0 air SUCCESS
+836 38 aim 8 35.49 71.5625 52.51
+874 20 aim 8 35.52 71.995 51.72
+894 5 loaf
+899 5 pull
+904 22 tap
+904 RAY class_2339{x=35, y=71, z=51} (35.51833520293887, 72.0, 51.72741172727045) up 0 air SUCCESS
+904 borrow bread=2
+926 6 get
+926 bag 3.link_rule=1|4.iron_nugget=1|5.string=1|8.bread=2| eye (34.94, 73.62000000476837, 54.22) hit (35.51833520293887, 72.0, 51.72741172727045)
+932 12 aim 8 35.5 71.5625 52.5
+944 6 shot return
+945 已将截图保存为return.png
+950 6 mark home
+956 8 tap
+956 RAY class_2339{x=35, y=71, z=52} (35.500246871723235, 71.5625, 52.49977878783098) up 2 bread SUCCESS
+964 15 shot full
+964 已将截图保存为full.png
+979 15 aim 8 34.72 71.72 52.25
+994 8 get
+994 bag 3.link_rule=1|4.iron_nugget=1|5.string=1| eye (34.94, 73.62000000476837, 54.22) hit (34.71981019866483, 71.72000280197535, 52.25)
+1002 6 end
