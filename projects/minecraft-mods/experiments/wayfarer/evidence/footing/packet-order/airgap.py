@@ -62,7 +62,13 @@ def replay(name, build, observer):
             absent.append(t-start)
     print(name, "start",start,"exit",retired,"masked",len(masked),"actual removals",len(erased),
           "peak",round(max(p[1] for p in path)-y,6),"disk delta Y",round(disk["position"][1]-y,6))
-    if name == "gap21":
+    if name == "longGap21":
+        require(start==23 and retired==25 and masked==list(range(-11,22)) and
+                erased==list(range(-11,21)) and restored==list(range(-11,2)) and
+                absent==list(range(2,101-start)), "early loss")
+        require(path[12][1]>y>path[13][1] and server[-1]["aboard"]=="false" and
+                disk["position"][1]<y-10 and not disk["ground"] and disk["ship"]==-1, "fall")
+    elif name == "gap21":
         require(start==23 and retired==25 and masked==list(range(4,22)) and erased==list(range(10,21)) and
                 restored==list(range(-12,2)) and absent==list(range(2,101-start)), "different gap")
         launch, = [r for r in rows(folder,"touch") if r["phase"]=="solve" and r["ticks"]=="25"]
@@ -95,6 +101,9 @@ def replay(name, build, observer):
                            int(r["ticks"])==start+2]
                 require(not masked and restored==list(range(12-start,33-start)) and
                         launch["age"]=="14" and launch["jumping"]=="true", "different native gap")
+            elif name == "longSky":
+                require(start==23 and masked==restored==list(range(-11,22)) and
+                        erased==list(range(10,22)), "no natural-to-forced handoff")
             elif name == "skyGap":
                 require(masked==erased==restored==list(range(4,22)), "air gap")
     return path
@@ -105,10 +114,22 @@ if __name__ == "__main__":
         print(json.dumps(saved(Path(sys.argv[1])),indent=2))
     else:
         replay("gap21","a9948887","b655f63e")
+        replay("longGap21","a9948887","c79673b2")
         ref = replay("jump21","a9948887","6958afab")
-        for name, probe in (("skyGap","b655f63e"), ("skyFree","6958afab")):
+        for name, probe in (("skyGap","b655f63e"), ("skyFree","6958afab"), ("longSky","c79673b2")):
             path = replay(name,"15a39300",probe)
             peak = max(math.dist(a,b) for a,b in zip(path,ref,strict=True))
             print("peak vs jump21",peak)
             require(peak<1e-6, "jump changed")
         replay("skyOpen","15a39300","1079a3d3")
+        from late import walk
+        from footfall import trace
+        path = walk("strideSky","walk")
+        ref = trace("footfree",False)
+        peak = max(math.dist(a,b) for a,b in zip(path,ref,strict=True))
+        folder = BASE / "strideSky"
+        disk = json.loads((folder / "after.json").read_text())
+        print("stride vs footfree",peak)
+        require(peak<1e-6 and disk["ground"] and disk["ship"]==3 and disk["hp"]==20 and
+                math.dist(path[-1],disk["position"])<.001 and
+                (folder / "route.txt").read_text().splitlines()[1].startswith("15a39300"), "walk")
