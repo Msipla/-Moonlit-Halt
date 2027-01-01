@@ -1,0 +1,49 @@
+0 READY zh_cn 面包
+1 10 cmd setblock 32 71 51 minecraft:repeater[facing=south]
+11 8 cmd setblock 32 71 50 minecraft:redstone_wire
+19 8 cmd setblock 33 71 50 minecraft:redstone_wire
+27 8 cmd setblock 34 71 50 minecraft:redstone_wire
+35 65 cmd setblock 34 71 51 minecraft:repeater[facing=north]
+100 10 rec cold
+110 12 aim 0 34.72 71.72 52.25
+122 6 shot previous
+123 已将截图保存为previous.png
+128 14 aim 6 34.72 71.72 52.25
+142 18 tap
+142 RAY class_2339{x=34, y=71, z=52} (34.71981019866483, 71.72000280197535, 52.25) south 1 redstone SUCCESS
+160 18 aim 0 35.52 71.995 51.72
+178 5 pull
+183 18 tap
+183 RAY class_2339{x=35, y=71, z=51} (35.51833520293887, 72.0, 51.72741172727045) up 0 air SUCCESS
+183 borrow 海盐=9
+201 15 aim 0 35.52 71.78 53.52
+216 5 return
+221 22 tap
+221 RAY class_2339{x=35, y=71, z=53} (35.549328822764764, 71.6875, 53.484687958133904) up 0 air SUCCESS
+221 return 海盐=9
+243 8 mark half
+251 22 aim 0 34.72 71.72 52.25
+273 8 shot loaf
+273 已将截图保存为loaf.png
+281 14 aim 0 35.52 71.995 51.72
+295 4 loaf
+299 5 pull
+304 16 tap
+304 RAY class_2339{x=35, y=71, z=51} (35.51833520293887, 72.0, 51.72741172727045) up 0 air SUCCESS
+304 borrow bread=2
+320 13 aim 0 35.52 71.78 53.52
+333 4 mark full
+337 5 return
+342 7 tap
+342 RAY class_2339{x=35, y=71, z=53} (35.549328822764764, 71.6875, 53.484687958133904) up 0 air SUCCESS
+342 return bread=2
+349 23 aim 0 34.72 71.72 52.25
+372 5 shot turning
+372 已将截图保存为turning.png
+377 96 aim 0 35.38 71.62 52.58
+473 16 aim 0 34.72 71.72 52.25
+489 7 shot next
+489 已将截图保存为next.png
+496 7 get
+496 bag 3.comparator=1|4.string=1|5.link_rule=1|6.redstone=1| eye (34.94, 73.62000000476837, 54.22) hit (34.71981019866483, 71.72000280197535, 52.25)
+503 6 end

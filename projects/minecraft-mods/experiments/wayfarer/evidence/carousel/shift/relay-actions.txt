@@ -1,0 +1,34 @@
+10 cmd setblock 32 71 51 minecraft:repeater[facing=south]
+8 cmd setblock 32 71 50 minecraft:redstone_wire
+8 cmd setblock 33 71 50 minecraft:redstone_wire
+8 cmd setblock 34 71 50 minecraft:redstone_wire
+65 cmd setblock 34 71 51 minecraft:repeater[facing=north]
+10 rec cold
+12 aim 0 34.72 71.72 52.25
+6 shot previous
+14 aim 6 34.72 71.72 52.25
+18 tap
+18 aim 0 35.52 71.995 51.72
+5 pull
+18 tap
+15 aim 0 35.52 71.78 53.52
+5 return
+22 tap
+8 mark half
+22 aim 0 34.72 71.72 52.25
+8 shot loaf
+14 aim 0 35.52 71.995 51.72
+4 loaf
+5 pull
+16 tap
+13 aim 0 35.52 71.78 53.52
+4 mark full
+5 return
+7 tap
+23 aim 0 34.72 71.72 52.25
+5 shot turning
+96 aim 0 35.38 71.62 52.58
+16 aim 0 34.72 71.72 52.25
+7 shot next
+7 get
+6 end

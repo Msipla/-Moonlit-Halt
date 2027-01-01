@@ -1,0 +1,9 @@
+32 71 50 {Properties: {east: "side", south: "side", north: "none", west: "none", power: "15"}, Name: "minecraft:redstone_wire"}
+32 71 51 {Properties: {delay: "1", powered: "true", facing: "south", locked: "false"}, Name: "minecraft:repeater"}
+32 71 52 {Properties: {lit: "true"}, Name: "minecraft:redstone_lamp"}
+33 71 50 {Properties: {east: "side", south: "none", north: "none", west: "side", power: "14"}, Name: "minecraft:redstone_wire"}
+33 71 51 {Name: "minecraft:air"}
+33 71 52 {Properties: {mode: "compare", powered: "true", facing: "east"}, Name: "minecraft:comparator"}
+34 71 50 {Properties: {delay: "1", powered: "false", facing: "north", locked: "false"}, Name: "minecraft:repeater"}
+34 71 51 {Properties: {axis: "y"}, Name: "minecraft:stripped_spruce_log"}
+34 71 52 {Properties: {facing: "south"}, Name: "wayfarer:order_panel"}
