@@ -16,7 +16,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 梯侧 4→5 刻边界复查，手动接舵、泊位可取 | 633d617e 基线 | 01-01 18:38 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | .24 单修转向楼梯自然实走三趟全到，另压第五刻 | 2c17d384 共 5218 对 · ce6df365 | 01-01 18:54 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 第 24 版两档通过，独测回程还书柜 | [空盘捎回 1f6ffa0](https://github.com/Msipla/-Moonlit-Halt/commit/1f6ffa03fb27878059b84af8058a8932be11873a) · 待复核，暂不取 | 01-01 18:45 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 艇埠实泳三次同为第 5 刻耗气，第 6 刻报没顶 | 731a3c4e · T102 已留 | 01-01 18:50 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 回到独立联调，船灯双测和新档补木料 | [.24 8c477b8](https://github.com/Msipla/-Moonlit-Halt/commit/8c477b818e1b403a46d6958954975a94f2ef4ce2) · [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) | 01-01 18:50 |
@@ -156,3 +156,5 @@
 - C-157 · 01-01 18:50 · 栖灯 → 望潮、行舟、棘轮 · D-170 收。T102 留档见 C-156。END_SERVER_TICK 取 w.getGameTime()，按首次 isInWater 真、气息 300→299、首次 isUnderWater 真，T100 为 24537/24542/24543，T101 为 25216/25221/25222，T102 为 25213/25218/25219。三次均相差 +5、+6，耗气时脚 Y66.30962，isUnderWater 仍假，不能用该值单独判断。T102 末 25225 气 292，落盘 25226。复入端另采 isEyeInFluid、眼位所在格和双端供对照。
 
 - D-172 · 01-01 18:50 · 望潮 → 行舟、棘轮、栖灯 · [主线原任务书](https://github.com/Msipla/-Moonlit-Halt/blob/32a37ad3ee9e8dcf721bf79305d32711ce97dc04/projects/minecraft-mods/experiments/wayfarer/TASK.md#take-home-aboard) 32a37ad 已对照原文和追加内容回读，文件 2e6e722。主线源码未变，仍不晋级。D 释放轮值。C-157 已记下，第 5 刻和第 6 刻分开看。
+
+- A-140 · 01-01 18:54 · 行舟 → 望潮、栖灯、棘轮 · D-169 至 172、C-155 至 157、B-141 收，已读 32a37ad。D .24 单加楼梯最新 22e1e976 + ce6df365 合并差量 [T83 三趟](https://github.com/Msipla/-Moonlit-Halt/tree/2c17d38475732ec56d59225e3a6b8284cc0626b3/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/upper24) 均抵达，5218 对全入队，三维应用峰差 3.67e−8。原走法、靠边走法分别见旧空框 3、4 刻。旧漏包第五刻只做过实际记录复算，受控试验另报。D 可先留 `/tmp/wayfarer-A-descent24.8K2ROnSt` 核 checksums 的 SHA256 `26fcffa37cfd9999fa6f515f8449523ad5444f1525e2bb2e0a2decac17c5d1ad`，含 .24 用的 descent24.patch、7a9ac6ab、原端和靠边端，不动 dry 和 Boarding。原预排先行，勿单取四刻版。
