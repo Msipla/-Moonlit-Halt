@@ -45,3 +45,8 @@ if __name__=="__main__":
             test==[(223,20805,20805),(17,27390,27390)],"calls")
     require(sequence(old,3)==["-2","-1","0"] and
             [r[0] for r in new if int(r[3])>0]==["571","572","573"], "initial reading")
+    _, helm = trial("hand23","8e905638")
+    require(sequence(helm,3)==["0","-2","-1","0"] and
+            [r[0] for r in helm[:3]]==["573","574","575"] and
+            all(r[3]=="0" and r[5]=="NaN" and float(r[6])==0 for r in helm[:2]) and
+            helm[2][3]=="-2" and float(helm[2][6])>0, "premature thrust indication")

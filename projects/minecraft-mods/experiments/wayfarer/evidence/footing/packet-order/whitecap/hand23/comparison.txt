@@ -1,0 +1,8 @@
+hull23.jar 7eb21966ebf2ab7e53c648ba81cf87314e0cc6a55f7852ad718da00916172fe7
+hand23.jar 8e9056389f9d8964e2db6bc2a307530413bfd3e114c6535136f6c6796f6b7b0e
+755 755
+4 differences
+dev/mispla/wayfarer/Cockpit$Panel.class
+dev/mispla/wayfarer/Drive$1.class
+dev/mispla/wayfarer/Drive$Stroke.class
+dev/mispla/wayfarer/Drive.class
