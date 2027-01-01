@@ -10,3 +10,13 @@ stops [(0.4775903669336398, -31.08721898887591), (0.49629887828590485, -119.2378
 bridge [('0', 8639), ('1', 10455), ('2', 10462)] salmon in inventory [('1', 8639), ('2', 9257), ('1', 9294)]
 3d path 176.31158184470462
 berth XZ error 0.0051189899681715455
+trace Walk17.txt.gz
+frame 741 median/p95/p99/max ms 29.731 46.612 71.54 180.122 over250 0 at step/tick 28
+start 499 median/p95/p99/max ms 49.985 52.757 67.112 1187.403 over250 2 at step/tick 10609
+entry 125 y range 69.92000053686603 69.92000053686606
+arrival 105 y range 69.92000053686604 69.92000053686606
+probe failures []
+arrivals ['lip', 'ashore', 'awning', 'turn', 'tread', 'return']
+cross 374 ticks 10726 11099
+bridge [('2', 10726), ('1', 11005), ('0', 11011)] aboard [('true', 10726), ('false', 10832), ('true', 10934)] water [('false', 10726)]
+ground [('true', 10726), ('false', 10937), ('true', 10938)]

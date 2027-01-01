@@ -1,0 +1,15 @@
+[15:18:01] [Server thread/INFO]: [STDOUT]: CHECK/ start 10608 10386741427618
+[15:18:01] [Server thread/INFO]: [STDOUT]: CHECK/ entry 1 (7.537133187055588, 69.92000053686606, -13.31874143704772) true false -0.0784000015258789
+[15:18:01] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[15:18:01] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[15:18:01] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[15:18:01] [Server thread/INFO]: [STDOUT]: CHECK/ start 10609 10387495074375
+[15:18:02] [Render thread/INFO]: [STDOUT]: CHECK/ frame 1 10387905004646
+[15:18:03] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[15:18:03] [Server thread/INFO]: [STDOUT]: CHECK/ start 10610 10388682477068
+[15:18:03] [Server thread/INFO]: [STDOUT]: CHECK/ start 10611 10388823837617
+[15:18:03] [Server thread/INFO]: [STDOUT]: CHECK/ entry 35 (7.537133149802685, 69.92000053686606, -13.31874143704772) true false -0.0784000015258789
+[15:18:03] [Server thread/INFO]: [STDOUT]: CHECK/ entry 36 (7.5371331460773945, 69.92000053686606, -13.31874143704772) false false -0.1552320045166016
+[15:18:03] [Server thread/INFO]: [STDOUT]: CHECK/ entry 38 (7.5371331833302975, 69.92000053686606, -13.318741438910365) false true -0.30431682745754424
+[15:18:04] [Server thread/INFO]: [STDOUT]: CHECK/ entry 49 (7.537133142352104, 69.92000053686606, -13.318741438910365) false true -1.0248092696844984
+[15:18:04] [Server thread/INFO]: [STDOUT]: CHECK/ entry 50 (7.537133138626814, 69.92000053686606, -13.318741438910365) true true -0.0784000015258789

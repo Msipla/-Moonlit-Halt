@@ -14,3 +14,11 @@ player [('minecraft:cooked_salmon', 1), ('minecraft:glow_berries', 1), ('wayfare
 inventory 12 70 -15 minecraft:barrel [('minecraft:bread', 1)]
 inventory 16 70 -1 wayfarer:carousel [('minecraft:fishing_rod', 1)]
 block Items [('minecraft:bread', 1), ('minecraft:fishing_rod', 1)]
+Walk17 8175f25cf0ac29e57dd92b927d33b700e91e1173c56fefaff56d147857d89362 11100 commands 1 mode 0 hp 20.0
+bridge 0 feet (7.3799, 69.92, -13.5)
+plate 1 salmon, bag 1 salmon 1 berry 1 ruler, quay 1 bread and 1 rod damage 2
+Walk17 time 11100
+player [('minecraft:cooked_salmon', 1), ('minecraft:glow_berries', 1), ('wayfarer:link_rule', 1)]
+inventory 12 70 -15 minecraft:barrel [('minecraft:bread', 1)]
+inventory 16 70 -1 wayfarer:carousel [('minecraft:fishing_rod', 1)]
+block Items [('minecraft:bread', 1), ('minecraft:fishing_rod', 1)]
