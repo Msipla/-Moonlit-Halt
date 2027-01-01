@@ -1,0 +1,6 @@
+floor minecraft:air minecraft:air
+ports wayfarer:carousel minecraft:barrel
+gate minecraft:air minecraft:air
+ground items in 3x3 chunks 0
+bag slots 3
+held {Slot: 0b, id: "minecraft:coal", Count: 1b, tag: {display: {Name: '{"text":"船煤"}'}}}

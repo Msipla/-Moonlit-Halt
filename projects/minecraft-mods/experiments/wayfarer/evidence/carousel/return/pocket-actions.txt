@@ -1,0 +1,18 @@
+48 rec reopen
+14 aim 8 34.5 72.5625 52.5
+9 shot held
+12 shift on
+14 aim 8 34.5 72.5625 52.5
+8 mark collect
+15 tap
+10 shot first
+16 get
+5 shift off
+20 aim 3 35.5 71.5625 52.19
+9 mark accept
+14 tap
+8 shot missed
+70 get
+14 aim 8 34.5 72.5625 52.5
+11 get
+7 end
