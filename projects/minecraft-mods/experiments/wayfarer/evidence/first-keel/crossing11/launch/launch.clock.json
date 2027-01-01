@@ -1,0 +1,1 @@
+{"required":true,"package":"dev.mispla.clock","compatibilityLevel":"JAVA_17","mixins":["StageHook","TransferHook"],"injectors":{"defaultRequire":1}}

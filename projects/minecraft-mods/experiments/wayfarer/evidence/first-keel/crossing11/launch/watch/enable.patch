@@ -1,0 +1,9 @@
+--- LaunchTime.java
++++ LaunchTime.java
+@@ -31,0 +32 @@
++        PasteWatch.mark(k);
+@@ -37,0 +39 @@
++        PasteWatch.begin();
+@@ -55 +57 @@
+-            try{Files.writeString(Path.of(world+"-stamps.csv"),stamps);}
++            try{PasteWatch.save(world);Files.writeString(Path.of(world+"-stamps.csv"),stamps);}

@@ -1,0 +1,20 @@
+stage=1 at=30
+arm 1 29 96 (0.5, 69.0, 3.2)
+stage=2 at=96
+click 1 17336363771 SUCCESS
+PASS consumed 1 99
+stage=3 at=99
+PASS unique hull 1 id=3 hp=20.0
+arm 2 29 270 (48.5, 69.0, 3.2)
+stage=2 at=270
+click 2 26001747998 SUCCESS
+PASS consumed 2 272
+stage=3 at=272
+PASS unique hull 2 id=4 hp=20.0
+arm 3 29 443 (-47.5, 69.0, 3.2)
+stage=2 at=443
+click 3 34673828746 SUCCESS
+PASS consumed 3 445
+stage=3 at=445
+PASS unique hull 3 id=5 hp=20.0
+complete 3 550
