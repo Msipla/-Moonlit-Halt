@@ -136,9 +136,24 @@ def first_attempt():
     require(direct==["15895","15896"] and end==["15896"],"order")
     print("first patch, not queued",direct,"displaced at end",end)
 
+
+def second_attempt():
+    folder,e,sea,desk,outside = load("step23","bed90397")
+    require(all(r[9]=="true" for r in sea) and
+            data(e,"OK")[-1]==["at","rest","抵达","·","自动制动"] and
+            not any("驾驶员离开基地" in r for r in desk) and
+            math.dist([float(sea[-1][i]) for i in (2,4)],[-79.5,-119.5])<.42,"incomplete trip")
+    ticks,steps,frames,n,m = trace(folder,sea)
+    require([len(ticks),len(steps),len(frames),n,m]==[1975,1974,2200,1733,1450],"trace")
+    upper = [r[0] for r in sea if 5.26<float(r[6])<5.74 and 4.65<float(r[7])<5 and
+             21.26<float(r[8])<21.50]
+    require(not upper and not outside, "different landing")
+    print("arrived, neither previous gap sampled")
+
 if __name__=="__main__":
     if len(sys.argv)>1:
         print(json.dumps(floor(Path(sys.argv[1])),indent=2))
     else:
         original()
         first_attempt()
+        second_attempt()
