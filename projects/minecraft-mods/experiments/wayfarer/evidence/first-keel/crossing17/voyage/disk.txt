@@ -1,0 +1,16 @@
+Whitecap38 54ffe5c0e8f2ff4e0b0fc8f95e65ce11ab766baa848f4ba0cb5f991641891568 8497 commands 1 mode 0 hp 20.0
+bridge 0 feet (2.2668, 69.9778, -21.426)
+plate 1 salmon, bag 1 salmon 1 berry 1 ruler, quay 1 bread and 1 rod damage 2
+Whitecap38 time 8497
+player [('minecraft:cooked_salmon', 1), ('minecraft:glow_berries', 1), ('wayfarer:link_rule', 1)]
+inventory 12 70 -15 minecraft:barrel [('minecraft:bread', 1)]
+inventory 16 70 -1 wayfarer:carousel [('minecraft:fishing_rod', 1)]
+block Items [('minecraft:bread', 1), ('minecraft:fishing_rod', 1)]
+Meal17 3ce04f0d541c31b3c8a4694ebf775bcd9d48264f250b9b69ba646524b75431d1 10600 commands 1 mode 0 hp 20.0
+bridge 2 feet (7.5371, 69.92, -13.3187)
+plate 1 salmon, bag 1 salmon 1 berry 1 ruler, quay 1 bread and 1 rod damage 2
+Meal17 time 10600
+player [('minecraft:cooked_salmon', 1), ('minecraft:glow_berries', 1), ('wayfarer:link_rule', 1)]
+inventory 12 70 -15 minecraft:barrel [('minecraft:bread', 1)]
+inventory 16 70 -1 wayfarer:carousel [('minecraft:fishing_rod', 1)]
+block Items [('minecraft:bread', 1), ('minecraft:fishing_rod', 1)]

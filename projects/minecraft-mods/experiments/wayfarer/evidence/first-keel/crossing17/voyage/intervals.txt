@@ -1,0 +1,12 @@
+world Meal17.txt.gz
+entry ground, then aboard if on server [(['true', 'false'], '1'), (['true', 'true'], '29')]
+arrival ground, then aboard if on server [(['false'], '1'), (['true'], '2')]
+section from first sample 8638 10599
+render 2881 median/p95/p99/max ms 30.985 51.264 64.282 131.125 over250 0 at step/tick 1389
+server START 1961 median/p95/p99/max ms 50.0 52.624 54.841 81.606 over250 0 at step/tick 9750
+section cruise 9010 9578
+render 738 median/p95/p99/max ms 37.125 54.503 65.132 115.05 over250 0 at step/tick 646
+server START 568 median/p95/p99/max ms 50.001 52.837 55.407 68.987 over250 0 at step/tick 9174
+section cruise 9689 10412
+render 1160 median/p95/p99/max ms 28.687 44.815 53.321 131.125 over250 0 at step/tick 1389
+server START 723 median/p95/p99/max ms 50.0 52.433 53.735 81.606 over250 0 at step/tick 9750

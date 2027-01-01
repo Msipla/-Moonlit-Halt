@@ -1,0 +1,12 @@
+trace Meal17.txt.gz
+frame 2967 median/p95/p99/max ms 31.356 54.24 71.486 168.27 over250 0 at step/tick 19
+start 2102 median/p95/p99/max ms 49.998 52.674 55.736 452.777 over250 2 at step/tick 8506
+entry 125 y range 69.97775530950264 69.97775530950634
+arrival 105 y range 69.97775530950307 69.97775530950611
+probe failures []
+arrivals ['dining', 'galley', 'aisle', 'door', 'depart', 'away', 'walk', 'cross', 'oven', 'meal', 'back', 'mid', 'port', 'return', 'in', 'through', 'turn', 'counter', 'pass', 'aft', 'cargo', 'landing']
+sea 1961 ticks 8639 10599
+stops [(0.4775903669336398, -31.08721898887591), (0.49629887828590485, -119.23786335604305), (0.48043348255533935, -31.09147583651893)]
+bridge [('0', 8639), ('1', 10455), ('2', 10462)] salmon in inventory [('1', 8639), ('2', 9257), ('1', 9294)]
+3d path 176.31158184470462
+berth XZ error 0.0051189899681715455
