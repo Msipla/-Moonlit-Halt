@@ -9,6 +9,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.util.Mth;
 import org.joml.Vector3d;
 import org.valkyrienskies.core.api.ships.Ship;
@@ -231,14 +232,19 @@ final class Passage {
         int first=road&&h>1?1:0;
         pose.transformPosition(v.set(x,y+first+.5,z));
         if(obstructed(w,v,cell))return true;
-        if(h>6 && w instanceof net.minecraft.server.level.ServerLevel level){
+        // A waterline can be above the lowest sample. Inspect the submerged
+        // part too, then stop at the first guaranteed air block.
+        int air=Integer.MAX_VALUE;
+        if(h>6){
             pose.transformPosition(v.set(x,y+h-.5,z));
-            if(Mth.floor(v.x)==cell.getX() && Mth.floor(v.z)==cell.getZ() && v.y>=cell.getY()
-                && level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
-                    cell.getX(),cell.getZ())<=cell.getY())return false;
+            if(Mth.floor(v.x)==cell.getX() && Mth.floor(v.z)==cell.getZ() && v.y>=cell.getY()){
+                air=w.getHeight(Heightmap.Types.WORLD_SURFACE,cell.getX(),cell.getZ());
+                if(cell.getY()>=air)return false;
+            }
         }
         for(int j=first+1;j<h;j++){
             pose.transformPosition(v.set(x,y+j+.5,z));
+            if(v.y>=air)return false;
             if(obstructed(w,v,cell))return true;
         }
         return false;
