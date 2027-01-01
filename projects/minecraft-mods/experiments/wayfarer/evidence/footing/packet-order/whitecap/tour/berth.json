@@ -1,0 +1,6 @@
+{
+  "source": "Original level.dat digest from moored, drift and release. Position and hull from both login traces.",
+  "sha256": "9f3d9033113d451a4a3e031dd64465ab2998bddeaad5dd8170ea81cab36a2b48",
+  "position": [29.77114687860012, 69.92063838678764, -142.12968838214874],
+  "ship": 3
+}

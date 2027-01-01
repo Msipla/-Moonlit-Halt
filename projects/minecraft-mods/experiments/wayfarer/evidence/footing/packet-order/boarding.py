@@ -1,11 +1,18 @@
 """Follow both clocks through a cold start at the Whitecap helm."""
 import argparse
+import json
+import math
 from check import ROOT, require, rows
 
 
-def report(folder, strict):
+def report(folder, strict, berth):
     failed=[]
     route=(folder/"route.txt").read_text().splitlines()
+    digests=[l.split()[0] for l in route if l.endswith("saves/Whitecap/level.dat")]
+    require(digests==[berth["sha256"]], "different source level.dat")
+    ship=str(berth["ship"])
+    def distance(r):
+        return math.dist(berth["position"],[float(r[k]) for k in "xyz"])
     print(folder.name)
     for side in ("client","server"):
         a=rows(folder,side)
@@ -13,18 +20,21 @@ def report(folder, strict):
             return float(r["y"])
         require(len(a)>=10 and all(int(b["ns"])>int(x["ns"]) for x,b in zip(a,a[1:])), "clock")
         start=y(a[0])
-        require(abs(start-69.9206383868)<.001, "wrong saved berth")
+        require(distance(a[0])<.001, "wrong saved position")
+        require(all(int(b["ticks"])==int(x["ticks"])+1 for x,b in zip(a,a[1:])), "missing samples")
         release=next((i for i,r in enumerate(a) if r["unloaded"]=="false" and r["solid"]=="true"),None)
         require(release is not None and release>0, "no observed wait and release")
         supporting=a[release]
         previous=a[release-1]
-        require(supporting["block"]=="block.wayfarer.teak_floor" and supporting["ship"]=="3",
+        require(previous["unloaded"]=="true", "no release from VS hold")
+        require(supporting["block"]=="block.wayfarer.teak_floor" and supporting["ship"]==ship,
                 "different floor")
         delta=y(supporting)-y(previous)
         changes=[round(y(r)-start,8) for r in a]
         low=min(changes)
+        peak=max(map(distance,a))
         print(f'  {side} n={len(a)} solid at {supporting["ticks"]}, preceding vy={float(previous["vy"]):.6f}, '
-              f'first dy={delta:.6f}, low={low:.6f}, high={max(changes):.6f}, end={changes[-1]:.6f}')
+              f'first dy={delta:.6f}, low={low:.6f}, high={max(changes):.6f}, end={changes[-1]:.6f}, peak 3D={peak:.6f}')
         if side=="client" and folder.name in ("release","drift"):
             action="remove " if folder.name=="release" else "held "
             events=[line.split("CHECK/ "+action)[-1].split() for line in route if "CHECK/ "+action in line]
@@ -33,9 +43,14 @@ def report(folder, strict):
                     "wrong release step or velocity")
         if strict:
             good=len(a)>=150 and all(abs(v)<=.1 for v in changes)
-            good=good and all(float(r["hp"])==20 for r in a)
-            good=good and all(r["ground"]==r["contains"]==r["owner" if side=="server" else "pilot"]=="true"
-                              for r in a[-30:])
+            good=good and all(distance(r)<=.1 and float(r["hp"])==20 for r in a)
+            for r in a[-30:]:
+                good=good and r["ground"]==r["contains"]==r["solid"]==r["drive"]=="true"
+                good=good and r["last"]==r["ship"]==ship
+                if side=="server":
+                    good=good and r["known"]==r["aboard"]==r["owner"]=="true"
+                else:
+                    good=good and int(r["status"])>0 and r["pilot"]=="true"
             if not good:
                 failed.append(side)
     require(not failed, "cold start outside tolerance on "+str(failed))
@@ -45,6 +60,8 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("runs",nargs="+")
     cli.add_argument("--strict",action="store_true")
+    cli.add_argument("--parent", default="tour", help="source voyage with berth.json")
     opt=cli.parse_args()
+    berth=json.loads((ROOT/"whitecap"/opt.parent/"berth.json").read_text())
     for name in opt.runs:
-        report(ROOT/"whitecap"/name,opt.strict)
+        report(ROOT/"whitecap"/name,opt.strict,berth)
