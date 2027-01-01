@@ -1,0 +1,104 @@
+6 cmd gamerule sendCommandFeedback false
+6 cmd gamerule announceAdvancements false
+6 cmd gamemode spectator @a
+35 cmd tp @a 35.5 75 58.5 180 16
+8 cmd fill 30 70 48 40 70 61 minecraft:deepslate_bricks
+8 cmd time set 12700
+4 cmd clear @a
+8 cmd place template minecraft:shift_auto 31 70 49
+4 cmd item replace entity @a hotbar.0 with minecraft:bread 3
+4 cmd item replace entity @a hotbar.1 with minecraft:torch 4
+4 cmd item replace entity @a hotbar.2 with minecraft:iron_pickaxe{display:{Name:'{"text":"海盐"}'},Damage:8}
+4 cmd item replace entity @a hotbar.3 with minecraft:comparator
+4 cmd item replace entity @a hotbar.4 with minecraft:string
+4 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+4 cmd item replace entity @a hotbar.6 with minecraft:redstone
+10 cmd tp @a 35.5 71 59.45 180 1
+100 cmd gamemode survival @a
+20 rec counter
+8 shot front
+8 cmd tp @a 34.94 72 54.22 180 31
+10 aim 5 34.28 71.72 52.25
+10 tap
+11 aim 5 35.5 71.5625 52.5
+14 tap
+11 aim 0 35.81 71.5625 52.5
+14 tap
+11 aim 3 34.72 71.72 52.25
+13 tap
+11 aim 3 34.28 71.28 52.25
+13 tap
+11 aim 3 34.72 71.28 52.25
+13 tap
+11 aim 4 34.72 71.72 52.25
+14 tap
+17 aim 7 34.72 71.72 52.25
+6 shot multiple
+15 aim 1 35.5 71.5625 52.64
+15 tap
+18 aim 7 34.72 71.72 52.25
+6 shot empty
+15 aim 2 35.2 71.5625 52.5
+15 tap
+12 aim 5 35.2 71.5625 52.5
+12 tap
+11 aim 5 35.81 71.5625 52.5
+11 tap
+12 aim 5 35.5 71.5625 52.64
+13 tap
+10 aim 5 35.5 71.5625 52.5
+15 tap
+12 aim 6 34.72 71.72 52.25
+20 tap
+44 aim 7 34.72 71.72 52.25
+6 shot live
+9 mark first
+18 aim 7 34.72 71.72 52.25
+5 shot ready
+10 tap
+87 aim 7 35.3 71.62 52.52
+16 aim 7 34.72 71.72 52.25
+5 shot borrowed
+20 aim 7 35.52 71.995 51.72
+5 pull
+20 tap
+7 mark mine
+12 select
+16 aim -1 36.5 72.5 53.5
+1 mine start
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+1 mine next
+8 get
+10 aim 7 35.52 71.78 53.52
+5 return
+28 tap
+10 mark returned
+18 aim 7 34.72 71.72 52.25
+5 shot next
+95 aim 7 35.36 71.62 52.52
+18 aim 7 34.72 71.72 52.25
+6 shot final
+5 get
+5 end

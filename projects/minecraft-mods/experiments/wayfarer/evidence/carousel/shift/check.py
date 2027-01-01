@@ -19,14 +19,13 @@ def count(contents, item):
     return sum(int(n) for n in re.findall(r"\." + item + r"=(\d+)\|", contents))
 
 
-def check():
-    assert hashlib.sha256((ROOT / "shift.nbt").read_bytes()).hexdigest() == (
-        "e124370c77f20b081a31f823a4a1e307d78555d2f05f20df6073c391140b84d3")
-    rows = read("shift.csv")
+def check(name, template, digest):
+    assert hashlib.sha256((ROOT / template).read_bytes()).hexdigest() == digest
+    rows = read(name + ".csv")
     ticks = [int(r["world"]) for r in rows]
     assert ticks == list(range(ticks[0], ticks[-1] + 1))
-    log = (ROOT / "shift-inputs.txt").read_text(encoding="utf-8").splitlines()
-    actions = (ROOT / "shift-actions.txt").read_text(encoding="utf-8").splitlines()
+    log = (ROOT / (name + "-inputs.txt")).read_text(encoding="utf-8").splitlines()
+    actions = (ROOT / (name + "-actions.txt")).read_text(encoding="utf-8").splitlines()
     assert [s.split(" ", 1)[1] for s in log if re.match(r"^\d+ \d+ ", s)] == actions
     assert not any("MISS" in s or "Exception" in s for s in log)
     assert not any(" cmd " in s for s in actions[actions.index("10 aim 5 34.28 71.72 52.25"):])
@@ -68,16 +67,40 @@ def check():
         (0, 0), (1, 0), (1, 1), (2, 1), (2, 2)]
     assert sequence("selected", lambda r: int(r["target"])) == [-1, 1, 2, 3, -1, 1, 2, 3, -1]
     last = rows[-1]
-    assert last["wheel"] == "1.bread=1|2.torch=2|" and last["chute"] == "-"
+    assert last["wheel"] == "1.bread=1|2.torch=2|"
     assert ".海盐=9|" in last["box"] and last["remaining"] == "0"
-    disk = (ROOT / "shift-disk.txt").read_text(encoding="utf-8")
+    disk = (ROOT / (name + "-disk.txt")).read_text(encoding="utf-8")
     assert disk.count('id: "minecraft:iron_pickaxe"') == 1
     assert all(k in disk for k in ("Damage: 9", "海盐", "ToolRest3:", "Clips: 6b", "Filtered: 1b",
                                    "Watched: 14b", "Knot: 1b", "Source: 274877906944L"))
+    if name == "armed":
+        # An actual coal drop landed in the first hopper slot before the worn tool was returned.
+        assert sequence("hopper", lambda r:r["chute"]) == ["-", "0.coal=1|"]
+        assert all(r["chute"] == "-" for r in rows if r["ore"] == "coal_ore")
+        assert all("coal=" not in r["wheel"] + r["box"] + r["bag"] for r in rows)
+        assert 'id: "minecraft:coal", Count: 1b' in next(row for row in disk.splitlines() if "hopper" in row)
+        assert sequence("red pin", lambda r:r["bell"]) == ["-1", "1"]
+        taught = [r for r in rows if r["bell"] == "1"]
+        assert sequence("input", lambda r:r["pulse"]) == ["false", "true", "false", "true",
+                                                         "false", "true", "false"]
+        assert all(r["lit"] == r["pulse"] for r in taught)
+        high = [r for r in taught if r["mark"] == "counter"]
+        assert len(high) >= 40 and all(r["lit"] == "true" and r["target"] == "-1" for r in high)
+        rays = [s for s in log if "RAY" in s and "x=34, y=71, z=52" in s]
+        assert sum("redstone SUCCESS" in s for s in rays) == sum("air SUCCESS" in s for s in rays) == 1
+        assert "redstone SUCCESS" in rays[-2] and "air SUCCESS" in rays[-1]
+        assert next(r["mark"] for r in rows if r["target"] == "1") == "first"
+        assert not any("RAY" in s for s in log[log.index(next(s for s in log if "return 海盐" in s))+1:])
+        edges = [b for a,b in zip(taught, taught[1:]) if a["lit"] == "false" and b["lit"] == "true"]
+        assert len(edges) == 1 and edges[0]["target"] == "1" and ".海盐=9|" in edges[0]["wheel"]
+        assert "BellKey: 1b" in disk and "BellPowered: 0b" in disk
+    else:
+        assert all(r["bell"] == "-1" and r["chute"] == "-" for r in rows)
     print(len(ticks), "ticks", ticks[0], ticks[-1])
-    n = len(read("shift-frames.csv"))
-    films("shift-frames.csv", n, [("shift", 0, n-1)], ROOT)
+    n = len(read(name + "-frames.csv"))
+    films(name + "-frames.csv", n, [(name, 0, n-1)], ROOT)
 
 
 if __name__ == "__main__":
-    check()
+    check("shift", "shift.nbt", "e124370c77f20b081a31f823a4a1e307d78555d2f05f20df6073c391140b84d3")
+    check("armed", "shift_auto.nbt", "84a9411d0ee9b55821bdc8b48ff8e26fa4dc8f2f23e10c8ac818f14bc82d5a40")
