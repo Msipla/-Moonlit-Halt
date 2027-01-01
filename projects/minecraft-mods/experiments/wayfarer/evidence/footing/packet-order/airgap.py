@@ -38,7 +38,8 @@ def replay(name, build, observer):
     require(abs(path[2][1]-y-.42)<.001 and all(len(side)>=180 for side in (client,server)) and
             all(float(r["hp"])==20 for r in client+server), "launch or health")
     disk = json.loads((folder / "after.json").read_text())
-    require(disk["hp"]==20 and math.dist(disk["position"], position(server[-1]))<.001, "save")
+    late = math.dist(disk["position"], position(server[-1]))
+    require(disk["hp"]==20 and (.0249<late<.0251 if name=="heldSky" else late<.001), "save")
     solves = [r for r in rows(folder,"depth") if r["client"]=="true"]
     index = rows(folder,"index")
     seen = rows(folder,"epoch")
@@ -62,7 +63,30 @@ def replay(name, build, observer):
             absent.append(t-start)
     print(name, "start",start,"exit",retired,"masked",len(masked),"actual removals",len(erased),
           "peak",round(max(p[1] for p in path)-y,6),"disk delta Y",round(disk["position"][1]-y,6))
-    if name == "longGap21":
+    if name.startswith("held"):
+        keys = rows(folder,"touch")
+        require([int(r["ticks"])-start for r in keys if r["phase"]=="solve" and r["jumping"]=="true"]
+                == list(range(2,18)), "held duration")
+        require(abs(path[5][1]-y-1.153125)<.001 and by[11]["ground"]=="true" and
+                abs(path[12][1]-y-.42)<.001, "first jump or second launch")
+        if name == "heldSky":
+            require(start==23 and retired==start+11 and masked==list(range(4,37)) and
+                    erased==list(range(4,31)) and restored==list(range(4,12)) and
+                    absent[0]==12 and path[22][1]>y>path[23][1] and
+                    not disk["ground"] and disk["ship"]==-1 and disk["position"][1]<y-10 and
+                    server[-1]["aboard"]=="false", "second fall")
+        else:
+            require(not absent and abs(path[15][1]-y-1.153125)<.001 and
+                    [t for t in range(2,22) if by[t]["ground"]=="true"]==[11,21] and
+                    all(float(r["y"])>=y-.001 for r in client+server) and
+                    server[-1]["aboard"]==client[-1]["pilot"]=="true" and disk["ship"]==3 and
+                    disk["ground"] and abs(disk["position"][1]-y)<.001, "landing")
+            if name == "heldFree":
+                require(retired==start+2 and not masked and not restored, "different control")
+            else:
+                require(retired==100 and masked==list(range(4,37)) and set(masked)<=set(restored),
+                        "missing coverage")
+    elif name == "longGap21":
         require(start==23 and retired==25 and masked==list(range(-11,22)) and
                 erased==list(range(-11,21)) and restored==list(range(-11,2)) and
                 absent==list(range(2,101-start)), "early loss")
@@ -104,6 +128,8 @@ def replay(name, build, observer):
             elif name == "longSky":
                 require(start==23 and masked==restored==list(range(-11,22)) and
                         erased==list(range(10,22)), "no natural-to-forced handoff")
+            elif name == "repeatGap":
+                require(masked==erased==restored==list(range(12-start,22)), "single jump")
             elif name == "skyGap":
                 require(masked==erased==restored==list(range(4,22)), "air gap")
     return path
@@ -133,3 +159,14 @@ if __name__ == "__main__":
         require(peak<1e-6 and disk["ground"] and disk["ship"]==3 and disk["hp"]==20 and
                 math.dist(path[-1],disk["position"])<.001 and
                 (folder / "route.txt").read_text().splitlines()[1].startswith("15a39300"), "walk")
+        replay("heldSky","15a39300","bfd48b3d")
+        closed = replay("repeatGap","f835661f","c79673b2")
+        require(max(math.dist(a,b) for a,b in zip(closed,replay("jump21","a9948887","6958afab"),
+                                                 strict=True)) < 1e-6, "single press regression")
+        baseline = replay("heldFree","a9948887","56cc283a")
+        held = replay("heldAgain","f835661f","bfd48b3d")
+        peak = max(math.dist(a,b) for a,b in zip(held,baseline,strict=True))
+        print("held vs native peak",peak)
+        require(peak < 1e-6, "double jump changed")
+        from newdeck import verify
+        verify("helmSky",True,range(25),parent="newhelm",probe="2ea2dd91",build="15a39300")
