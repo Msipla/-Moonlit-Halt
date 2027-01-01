@@ -1,0 +1,92 @@
+"""Audit a real change of quota away from the lighthouse. The pier may be out of view."""
+import gzip,json,sys,math
+from pathlib import Path
+from itertools import groupby
+
+root=Path(__file__).resolve().parent
+def report(label,values):
+    data=sorted(values)
+    if not data:return
+    indexes=[math.ceil(len(data)*p)-1 for p in (.50,.95,.99,1)]
+    print(label,len(data),'median / p95 / p99 / max ms',*(round(data[j]/1e6,3) for j in indexes),
+          '>250ms',sum(x>250000000 for x in data))
+def timing(data):
+    starts,ends=data('start'),data('end')
+    print('Renderer',data('renderer'))
+    end={int(k):int(v) for k,v in ends}
+    for label,active in [('startup',False),('route',True)]:
+        for key,bound in [('frame',164),('start',int(data('trim')[0][0]))]:
+            times=[(int(k),int(t)) for k,t in data(key) if (int(k)>=bound)==active]
+            report(label+' '+key,(b-a for (_,a),(_,b) in zip(times,times[1:])))
+            if key=='start':
+                report(label+' tick',(end[k+1]-t for k,t in times if k+1 in end))
+def replay(n,trace=False):
+    with gzip.open(root/f't{n}.txt.gz','rt',encoding='utf-8') as f:
+        events=[r.split()[2:] for r in f if r.strip()]
+    data=lambda key:[r[1:] for r in events if r[0]==key]
+    def runs(rows,i):
+        return [(v,int(next(g)[0])) for v,g in groupby(rows,key=lambda p:p[i])]
+    read=lambda key:json.loads((root/(key+'.json')).read_text(encoding='utf-8'))
+    trip,holds=data('trim'),data('cargo')
+    print('Failures',data('FAIL')[:5])
+    print('Length',len(trip),'ticks',trip[0][0],trip[-1][0])
+    timing(data)
+    for idx,label in [(1,'signal'),(2,'bridge'),(3,'shore'),(4,'ship'),(6,'offhand'),(8,'torch'),(9,'dish'),(10,'coal')]:
+        print(label,runs(holds,idx)[:14])
+    for idx,label in [(10,'aboard'),(12,'feet'),(14,'sealed'),(18,'cruise'),(19,'docked')]:
+        print(label,runs(trip,idx)[:14])
+    pos=[(float(r[4]),float(r[6])) for r in trip]
+    length=sum(math.dist(a,b) for a,b in zip(pos,pos[1:]))
+    error=math.dist(pos[0],pos[-1])
+    print('xz',round(length,6),'return',round(error,6),'peak',round(max(math.dist(p,pos[0]) for p in pos),6))
+    print('off ground',[(r[0],r[20]) for r in trip if r[12]!='true'][:8])
+    assert len(holds)==len(trip)>1200
+    assert length>160 and error<.12
+    for i,(r,c) in enumerate(zip(trip,holds)):
+        assert r[0]==c[0] and int(r[0])==int(trip[0][0])+i
+        assert r[2]=='SEA' and r[11]=='false' and r[13]=='20.0'
+        assert r[16:18]==['5','1']
+        if r[18]=='true':assert r[10]=='true' and c[2]=='0'
+        assert int(c[5])+int(c[7])==2
+        if c[3]!='-1':assert int(c[3])+int(c[4])==2
+    assert [v for v,t in runs(trip,10)]==['false','true','false']
+    assert [v for v,t in runs(holds,2)]==['2','-1','0','-1','2']
+    assert [v for v,t in runs(trip,18)]==['false','true','false','true','false']
+    assert [v for v,t in runs(holds,6)]==['1','2']
+    click,=[int(r[0]) for r in data('RMB') if 'link_rule' in r]
+    action=next(i for i,r in enumerate(trip) if int(r[1])>=click)
+    print('rule client tick',click,'nearest sample',trip[action][0],trip[action][18:20],
+          'displacement',round(math.dist(pos[action],pos[0]),4))
+    assert math.dist(pos[action],pos[0])>60
+    assert read('t'+n)['bridge']['Length']==2
+    assert read('shore'+n)['ceiling']==read('shore87')['ceiling']
+    assert len((root/f'items{n}.txt').read_text().splitlines())==1
+    if n=='88':
+        assert data('FAIL')==[['delivery','receipt']]
+        assert any('先停稳上船' in ''.join(r) for r in data('notice'))
+        assert trip[action][18:20]==['true','false']
+        assert all(c[3:5]==['1','1'] for c in holds)
+        before,after=read('route87'),read('route88')
+        assert after.pop('offhand')==[{'Slot':-106,'id':'minecraft:lantern','Count':2}]
+        before.pop('offhand')
+        assert before==after
+        assert trace,'T88 setting was rejected while moving'
+        print('Rejected change, original order intact')
+        return
+    assert not data('FAIL') and trip[action][18:20]==['false','true']
+    ship=runs(holds,4)
+    assert [v for v,t in ship]==['1','2']
+    moment=ship[1][1]-int(trip[0][0])
+    assert holds[moment-1][3]=='1' and holds[moment][3]=='0' and holds[moment][1]=='2'
+    assert trip[moment][18:20]==['false','true'] and moment>0
+    old,stop=read('route87'),read('route'+n)
+    for k in ('owner','barrels_match','routed','offsets','ship_block'):
+        assert old[k]==stop[k]
+    assert old['quota']=={'id':'minecraft:lantern','Count':1} and stop['quota']=={'id':'minecraft:lantern','Count':2}
+    assert not stop['quay_items'] and stop['ship_items']==[{'id':'minecraft:lantern','Count':2,'Slot':0}]
+    assert stop['offhand']==[{'id':'minecraft:lantern','Count':2,'Slot':-106}]
+    print('Quota changed, one delivery after return')
+
+if __name__=='__main__':
+    for number in sys.argv[1:]:
+        if number.isdigit():replay(number,'--trace' in sys.argv[1:])
