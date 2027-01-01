@@ -1,0 +1,8 @@
+world View21.txt.gz
+entry ground, then aboard if on server [(['true', 'false'], '1'), (['true', 'true'], '4')]
+arrival ground, then aboard if on server [(['true'], '1')]
+section from first sample 10732 11105
+render 598 median/p95/p99/max ms 29.012 43.817 50.315 92.8 over250 0 at step/tick 235
+server START 373 median/p95/p99/max ms 50.012 51.763 53.642 58.548 over250 0 at step/tick 10858
+ashore peak X 14.642433226708544 min Y 69.92000003641219
+off ground [('10944', '11.655694245336578', '70.0')]

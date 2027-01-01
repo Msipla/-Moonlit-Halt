@@ -1,0 +1,14 @@
+first gated world start 10 paired markers 201 max offset ms 0.3305
+long world interval 1 286.05 ms
+server START 10611 interval ms 517.009 overlap ms 124.564
+server START 10612 interval ms 507.21 overlap ms 161.486
+client tick 1 wall ms 26.16 cpu ms 25.152
+client tick 2 wall ms 20.156 cpu ms 19.675
+client tick 3 wall ms 11.135 cpu ms 11.103
+client tick 4 wall ms 62.105 cpu ms 10.796
+client tick 5 wall ms 6.753 cpu ms 6.502
+client tick 6 wall ms 7.08 cpu ms 7.083
+client tick 7 wall ms 7.94 cpu ms 7.614
+client tick 8 wall ms 7.853 cpu ms 7.624
+client tick 9 wall ms 6.582 cpu ms 6.557
+client tick 10 wall ms 7.233 cpu ms 7.209

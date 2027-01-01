@@ -1,0 +1,41 @@
+sampling cost 467 p50/p95/p99/max ms 0.353 4.603 8.801 13.141 over250 0
+world start intervals 209 p50/p95/p99/max ms 32.064 56.131 120.034 286.05 over250 1
+world 209 p50/p95/p99/max ms 18.66 29.888 51.695 85.961 over250 0
+tick 209 p50/p95/p99/max ms 2.461 7.321 22.423 162.998 over250 0
+other 209 p50/p95/p99/max ms 10.329 25.678 54.413 61.839 over250 0
+world frame 1 start interval ms 286.05
+world 1 wall, thread CPU ms 64.119 56.689 samples 4 {'RUNNABLE': 4}
+1 java.lang.invoke.LambdaForm$MH/0x00007f5cb1140000.<clinit> > java.lang.ClassLoader.defineClass0 > java.lang.System$2.defineClass > java.lang.invoke.MethodHandles$Lookup$ClassDefiner.defineClass > java.lang.invoke.InvokerBytecodeGenerator.loadMethod > java.lang.invoke.InvokerBytecodeGenerator.generateCustomizedCode > java.lang.invoke.LambdaForm.compileToBytecode
+1 java.lang.invoke.MethodHandleNatives.resolve > java.lang.invoke.MemberName$Factory.resolve > java.lang.invoke.MemberName$Factory.resolveOrFail > java.lang.invoke.DirectMethodHandle.makePreparedLambdaForm > java.lang.invoke.DirectMethodHandle.preparedLambdaForm > java.lang.invoke.DirectMethodHandle.preparedLambdaForm > java.lang.invoke.DirectMethodHandle.preparedLambdaForm
+closest mod method {'dev.mispla.wayfarer.ViewClock.mark': 1, 'other': 3}
+tick 10 wall, thread CPU ms 162.998 109.314 samples 5 {'RUNNABLE': 5}
+1 net.minecraft.class_7764$class_4728.method_24130 > net.minecraft.class_7764$class_4728.method_24128 > net.minecraft.class_7764$class_7765.method_45824 > net.minecraft.class_1058$1.method_45853 > net.minecraft.class_1059.method_4612 > net.minecraft.class_1059.method_4622 > net.minecraft.class_1060.method_4622
+1 net.minecraft.class_638.method_2943 > net.minecraft.class_638.method_2941 > net.minecraft.class_310.method_1574 > net.minecraft.class_310.method_1523 > net.minecraft.class_310.method_1514 > net.minecraft.client.main.Main.main > java.lang.invoke.LambdaForm$DMH/0x00007f5cb0018400.invokeStaticInit
+closest mod method {'other': 5}
+other 11 wall, thread CPU ms 58.932 51.971 samples 4 {'RUNNABLE': 4}
+1 org.lwjgl.opengl.GL11C.nglDrawElements > org.lwjgl.opengl.GL11C.glDrawElements > org.lwjgl.opengl.GL11.glDrawElements > com.mojang.blaze3d.platform.GlStateManager._drawElements > com.mojang.blaze3d.systems.RenderSystem.drawElements > net.minecraft.class_291.method_35665 > net.minecraft.class_291.method_34431
+1 org.joml.Matrix3f.transform > net.minecraft.class_4588.method_22920 > net.minecraft.class_4588.method_22919 > net.minecraft.class_918.method_23180 > net.minecraft.class_918.method_23182 > net.minecraft.class_918.method_23179 > net.minecraft.class_332.method_51425
+closest mod method {'other': 4}
+world frame 9 start interval ms 137.173
+world 1 wall, thread CPU ms 85.961 60.654 samples 5 {'RUNNABLE': 5}
+2 java.lang.ClassLoader.defineClass1 > java.lang.ClassLoader.defineClass > java.security.SecureClassLoader.defineClass > net.fabricmc.loader.impl.launch.knot.KnotClassLoader.defineClassFwd > net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.tryLoadClass > net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.loadClass > net.fabricmc.loader.impl.launch.knot.KnotClassLoader.loadClass
+1 net.fabricmc.fabric.impl.client.rendering.DimensionRenderingRegistryImpl.getSkyRenderer > net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry.getSkyRenderer > net.minecraft.class_761.handler$zjb000$fabric-rendering-v1$renderSky > net.minecraft.class_761.method_3257 > net.minecraft.class_761.method_22710 > net.minecraft.class_757.method_3188 > net.minecraft.class_757.method_3192
+closest mod method {'other': 3, 'dev.mispla.wayfarer.CarouselRenderer.render': 1, 'dev.mispla.wayfarer.OrderPanelRenderer.render': 1}
+tick 3 wall, thread CPU ms 20.134 16.178 samples 0 {}
+closest mod method {}
+other 4 wall, thread CPU ms 31.077 15.107 samples 2 {'RUNNABLE': 2}
+1 org.lwjgl.opengl.GL11C.nglDrawElements > org.lwjgl.opengl.GL11C.glDrawElements > org.lwjgl.opengl.GL11.glDrawElements > com.mojang.blaze3d.platform.GlStateManager._drawElements > com.mojang.blaze3d.systems.RenderSystem.drawElements > net.minecraft.class_291.method_35665 > net.minecraft.class_286.method_43437
+1 java.lang.invoke.LambdaForm$Name.cloneWithIndex > java.lang.invoke.LambdaForm.normalize > java.lang.invoke.LambdaForm.<init> > java.lang.invoke.LambdaForm.<init> > java.lang.invoke.LambdaFormBuffer.lambdaForm > java.lang.invoke.LambdaFormBuffer.endEdit > java.lang.invoke.LambdaFormEditor.makeArgumentCombinationForm
+closest mod method {'other': 1, 'dev.mispla.wayfarer.MarinerProbe.run': 1}
+world frame 10 start interval ms 120.034
+world 1 wall, thread CPU ms 35.772 19.677 samples 2 {'RUNNABLE': 2}
+1 net.minecraft.class_631.method_16399 > net.minecraft.class_3558.method_20710 > net.minecraft.class_3558.method_50016 > net.minecraft.class_3552.method_51531 > net.minecraft.class_3558.method_51567 > net.minecraft.class_3558.method_15516 > net.minecraft.class_3568.method_15516
+1 org.lwjgl.opengl.GL11C.nglDrawElements > org.lwjgl.opengl.GL11C.glDrawElements > org.lwjgl.opengl.GL11.glDrawElements > com.mojang.blaze3d.platform.GlStateManager._drawElements > com.mojang.blaze3d.systems.RenderSystem.drawElements > net.minecraft.class_291.method_35665 > net.minecraft.class_291.method_34431
+closest mod method {'other': 2}
+tick 3 wall, thread CPU ms 22.423 14.095 samples 1 {'RUNNABLE': 1}
+1 net.minecraft.class_638.animateTickVS > net.minecraft.class_638.handler$bbn000$valkyrienskies$afterAnimatedTick > net.minecraft.class_638.method_2941 > net.minecraft.class_310.method_1574 > net.minecraft.class_310.method_1523 > net.minecraft.class_310.method_1514 > net.minecraft.client.main.Main.main
+closest mod method {'other': 1}
+other 4 wall, thread CPU ms 61.839 14.128 samples 3 {'RUNNABLE': 3}
+1 org.lwjgl.opengl.GL11C.nglDrawElements > org.lwjgl.opengl.GL11C.glDrawElements > org.lwjgl.opengl.GL11.glDrawElements > com.mojang.blaze3d.platform.GlStateManager._drawElements > com.mojang.blaze3d.systems.RenderSystem.drawElements > net.minecraft.class_291.method_35665 > net.minecraft.class_286.method_43437
+1 org.lwjgl.opengl.GL11C.nglTexSubImage2D > org.lwjgl.opengl.GL11C.glTexSubImage2D > org.lwjgl.opengl.GL11.glTexSubImage2D > com.mojang.blaze3d.platform.GlStateManager._upload > com.mojang.blaze3d.platform.GlStateManager.upload > net.minecraft.class_391$class_393$1.method_2030 > net.minecraft.class_380.method_2022
+closest mod method {'other': 2, 'dev.mispla.wayfarer.Instruments.hud': 1}

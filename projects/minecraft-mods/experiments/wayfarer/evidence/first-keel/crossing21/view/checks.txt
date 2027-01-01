@@ -1,0 +1,10 @@
+trace View21.txt.gz
+frame 743 median/p95/p99/max ms 30.005 45.423 56.029 120.02 over250 0 at step/tick 3
+start 505 median/p95/p99/max ms 50.002 52.578 58.548 517.009 over250 2 at step/tick 10611
+entry 125 y range 69.92000053686603 69.92000053686606
+arrival 105 y range 69.92000053686604 69.92000053686604
+probe failures []
+arrivals ['lip', 'ashore', 'awning', 'turn', 'tread', 'return']
+cross 373 ticks 10733 11105
+bridge [('2', 10733), ('1', 11012), ('0', 11018)] aboard [('true', 10733), ('false', 10839), ('true', 10941)] water [('false', 10733)]
+ground [('true', 10733), ('false', 10944), ('true', 10945)]
