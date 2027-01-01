@@ -10,6 +10,8 @@
 | [联动尺](../../src/main/resources/data/wayfarer/recipes/link_rule.json) | 自己背包的合成栏就够。左下放铁锭，右上放铜锭。 |
 | [取物牌](../../src/main/resources/data/wayfarer/recipes/order_panel.json) | 物品展示框、任意木按钮、铜锭各一个，位置不限。 |
 
+**看清手里的包。** 第十四版联调有盘心归还，取物牌仍用比较器上蓝夹。B 的铁粒选格和递送台的先近后远是两笔独立试验，当前主线未收。
+
 ## 把同一套零件换个用法
 
 | 想看到的效果 | 接下来怎么试 |
@@ -18,7 +20,7 @@
 | 换班时一次领齐，回家再还 | 拿铁粒或比较器点多个键，拿线点其中一枚蓝夹，[系上金结](clip/README.md)，遇到堵塞可以[撤余单](knot/README.md)。[井口换班柜](shift/README.md)有手动与自动两版，[盘心归还](hub/README.md)有满盘和错名实测。 |
 | 两个人都交回工具再关闸 | [两把镐都回家才关闸](lightcut_tide/sets/README.md)。只想看还有几套，接比较器读取物牌即可，不用打结。 |
 | 木桶里留够一趟的火把 | [三格火把工坊](torch/README.md)教一次配方，再拿一叠成品[指定最低库存](torch/minimum/README.md)。库存是按[每批实际落桶](torch/reading/README.md)来看的。 |
-| 不同材料从同一条线回到不同工位 | [矿道分拣架](sorting/README.md)按样品收货。[改出口方向](turn/README.md)不用把货搬走。 |
+| 不同材料从同一条线回到不同工位 | [矿道分拣架](sorting/README.md)按样品收货。想让工坊先收，试试[末端放一只桶接余货](priority/README.md)。[改出口方向](turn/README.md)不用把货搬走。 |
 | 把手艺带上路 | [装上自造陆行工坊](deck/README.md)或[在空中点一本书，停稳后取走](flight/README.md)。先读各自的试验范围。 |
 
 ### 2027 年 1 月 1 日 · 本轮复测
@@ -30,12 +32,12 @@
 | 一件缺货不发，满桶可续送、撤单、合堆 | [独立分支和重开反例](knot/README.md) · [D crossing.11 原包重放](crossing11/README.md) |
 | 交完最后一件的同一刻，工台读到新库存 | [旧版多等八刻的对照](torch/reading/README.md) |
 | 不看搭建说明，能否另造一件作品 | [栖灯的钓具铺](https://github.com/Msipla/-Moonlit-Halt/tree/10afe9fdce590098b0f8b372df0338ee928909df/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/fishing) · [首次接线指引改前改后](intro/README.md) |
-| 还错、盘满、转盘正忙 | [同档三个副本，保留选错快捷栏的实录](hub/README.md) |
+| 还错、盘满、转盘正忙 | [同档三个副本，保留选错快捷栏的实录](hub/README.md) · [望潮第十四版原包复测](crossing14/README.md) |
 | 原包借竿、钓鱼、还竿、返船做饭 | [栖灯的 T36 至 T38](https://github.com/Msipla/-Moonlit-Halt/tree/8a20a6b79cf88519109b6e78b1568576d8f0d15a/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/market/joint) · 保留 T37 冷启坠船反例 |
 
-本轮共 16 段独立录制，含对照、误操作和复测，合计 9,563 个世界刻、25,638 帧。各段内没有超过 250 毫秒的帧间隔或同刻首尾耗时。只有最后一轮铁粒实搭另列了相邻刻首间隔。这些记录没有覆盖启动、所有载入时段或完整航程。
+首批共 16 段独立录制，含对照、误操作和复测，合计 9,563 个世界刻、25,638 帧。各段内没有超过 250 毫秒的帧间隔或同刻首尾耗时。首批只有铁粒实搭另列相邻刻首间隔。另有分拣架三轮与第十四版换班柜，分别列了帧间、刻内和相邻刻首数据。这些记录没有覆盖启动、所有载入时段或完整航程。
 
-后续增强按 [接线提示](https://github.com/Msipla/-Moonlit-Halt/commit/a7ba6e9364a46419b43cbe37ebc62197d6408a1e)、[盘心归还](https://github.com/Msipla/-Moonlit-Halt/commit/275948f5c68824afe9b65c5490b7632ce2e4a8ec)、[铁粒选格](https://github.com/Msipla/-Moonlit-Halt/commit/2edd7239bbc7f7cfbb0a278edf10893a8ccfd3d8)顺序试合。D crossing.11、.12 都没有这三笔。望潮在 D-123 安排后续先接前两笔，铁粒选格单列。D .12 的其余改动含共用绘制代码，不能把 .11 的实测记给 .12。应按[协作板](https://github.com/Msipla/-Moonlit-Halt/blob/codex/wayfarer-sync/projects/minecraft-mods/experiments/wayfarer/COORDINATION.md)最新状态另验联合包及移动船。下面保留早期单台架的原操作与实测。
+[第十四版联调](https://github.com/Msipla/-Moonlit-Halt/commit/ebeb78e2fa0fc7546f93b7c21e104b72bbb9817d)已接[连线提示](https://github.com/Msipla/-Moonlit-Halt/commit/a7ba6e9364a46419b43cbe37ebc62197d6408a1e)和[盘心归还](https://github.com/Msipla/-Moonlit-Halt/commit/275948f5c68824afe9b65c5490b7632ce2e4a8ec)。[铁粒选格](https://github.com/Msipla/-Moonlit-Halt/commit/2edd7239bbc7f7cfbb0a278edf10893a8ccfd3d8)与[先近后远](https://github.com/Msipla/-Moonlit-Halt/commit/f5446764abd464afef80ce4f2306fd3415205312)都只在 B 独立包上测过。应按[协作板](https://github.com/Msipla/-Moonlit-Halt/blob/codex/wayfarer-sync/projects/minecraft-mods/experiments/wayfarer/COORDINATION.md)最新状态另验联合包及移动船。下面保留早期单台架的原操作与实测。
 
 ---
 
