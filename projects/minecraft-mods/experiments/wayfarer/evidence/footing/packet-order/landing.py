@@ -52,21 +52,22 @@ def replay(name, build, probe, pending, miss, count):
     return e,server,holes
 
 
-def shadow(e,server):
+def shadow(e,server,limit,expected):
     # Compare the same real passenger to stored points. This never moves them.
     ticks={r["world"]:r for r in server if r["event"]=="server_end"}
     edge=data(e,"edge")
     require(edge and all(r[3]=="true" and "true" in r[1:3] for r in edge),"lost crew")
     points={}
     for t,y,z,distance,ok in data(e,"stored"):
-        active=float(distance)<=1 and int(ticks[t]["age"])<=4
+        active=float(distance)<=1 and int(ticks[t]["age"])<=limit
         if active:
             points.setdefault((y,z),[]).append(ok)
         else:
             require(ok=="false","stale contact")
-    for y,z,value in (("3.7664","22.3757","true"),("4.9216","21.32804","true"),
-                      ("4.9216","21.72804","false"),("4.0164","22.3757","false")):
-        require(set(points[(y,z)])=={value},"missing upper face or false deck")
+    cases=(("3.7664","22.3757","true"),("4.9216","21.32804","true"),
+           ("4.9216","21.72804","false"),("4.0164","22.3757","false"))
+    for (y,z,value),n in zip(cases,expected,strict=True):
+        require(points.get((y,z),[])==[value]*n,"different sample count or support")
     print("stored tests",[(k,len(v)) for k,v in points.items()])
 
 
@@ -75,7 +76,7 @@ def first():
     require(holes==[("15897","1"),("15898","2"),("15899","3"),("15904","2")],"same route")
     e,server,holes=replay("edge24","c407b738","1724a317",[("15143","15144")],
                           [("15896",1.081162)],1738)
-    shadow(e,server)
+    shadow(e,server,4,(5,5,8,5))
     require(holes==[("15894","3"),("15895","4"),("15900","3")] and
             [s[0] for s in data(e,"edge") if s[1]=="false"]==[t for t,_ in holes],"stair case")
     events=[(r["world"],r["event"],r["age"],r["handled"]) for r in server
@@ -85,5 +86,12 @@ def first():
             ("15896","ship_in","6","true")],"age boundary")
 
 
+def descent():
+    e,server,holes=replay("descent24","7a9ac6ab","1724a317",[],[],1734)
+    require(not holes and all(r[1]=="true" for r in data(e,"edge")),"different route")
+    shadow(e,server,6,(3,3,0,0))
+
+
 if __name__=="__main__":
     first()
+    descent()
