@@ -9,3 +9,5 @@
 三份输入差量依次为 `069634bdccedc5dfe8d20940d93d7e9a7ef962a3c0a3511811276cebb76a29d9`、`a2d0828dd3ebb01d8a1664a7794782b2c980a798711972b86ef97c7ec9d9228f`、`d47ed9b7d1901468b3a31bd2895b7b2fc16a75fd7d90ea4337d673149adc138d`。
 
 Java 17，Minecraft 1.20.1 Fabric，VS2 2.4.11。[离线 check build](build.txt)通过，含 3024 条模拟航行、366 个 JSON。[资源与隔离检查](checks.txt)含中英文各 413 键。向 [verify24.py](verify24.py) 依次传入第 23 版、行舟独立试包 fea6dfd7、本版，逐项核验 781 个条目，见[差异清单](delta.txt)。两份 DeckArrival 类与独立试包一致。以上为构建核验与前置试验，同包实机另记。原档、主线和旧交付未动。
+
+[旧档桥缘与侧移过桶](lip/README.md)已在第 24 版原包独立重进，保留与 T92 的不同结果和 26561 刻计时。

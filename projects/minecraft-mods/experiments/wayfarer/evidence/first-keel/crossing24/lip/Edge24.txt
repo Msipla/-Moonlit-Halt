@@ -1,0 +1,19 @@
+T92in closed at 26551 00f41e45974fe5e89f126b055388637fd1ad7928c083227e239bb8fef2b74714
+world (11.700000267475843, 69.92000005112726, -101.94109206460416) local (11.933194878226532, 2.0000000010032006, 17.55755780845353) vy -0.0784000015258789 ground True ship 3
+tread remaining east 0.0668051217734682 min body z -102.24109206460416 distance to clear south 0.24109206460416316
+saves closed at 27196 4f8a70ca7ad6a0f76df5bae535fa1f1e57c3d008125fbde5eaef0c8dfec262f8
+world (16.62631223089319, 70.0, -101.48597635964569) local (16.86580142055802, 2.079999949260643, 17.93844173362726) vy -0.0784000015258789 ground True ship -1
+Edge24.txt.gz
+entry 125 first drop over .01 [] max drop -0.0
+entry last 125 (11.700000587850809, 69.92000005112719, -101.94109213165939) true true -0.0784000015258789
+entry first grounded (server also aboard) 53
+arrival 105 first drop over .01 [] max drop -0.0
+arrival last 105 (11.700000587850809, 69.92000005112723, -101.94109212420881) true -0.0784000015258789
+arrival first grounded (server also aboard) 19
+failures [] steps ['step', 'work', 'hall', 'lane', 'lip', 'deck', 'turn', 'quay', 'hall2'] [['OK', 'ashore'], ['OK', 'aboard'], ['OK', 'ashore']]
+frame 780 median/p95/p99/max ms 36.255 58.911 84.356 139.024 over250 0 at step/tick 14
+start 644 median/p95/p99/max ms 49.99 52.377 67.826 1267.491 over250 1 at step/tick 26561
+server START to END 645 median/p95/p99/max ms 3.824 22.897 57.576 1100.05 over250 1 at tick 26561
+long start gap 26561 1267.491 tick 1100.05 to next 167.441 preceding frames 0 during tick 4
+passing the barrel n, southern clearance 55 0.13600853709645833
+trim 503 y range 69.92000005112668 70.0
