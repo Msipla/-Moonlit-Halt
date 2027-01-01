@@ -1,0 +1,39 @@
+BaseFree23
+offset 5 faces 18 dy 0.164773 to 0.151787
+offset 11 faces 12 dy -0.447498 to -0.008017
+W 23 client/server 208 202 unloaded warnings 4
+forced 0 erased nonempty 0 native empty through tick 100 0 restored 0 still empty 0
+landing offsets [11, 21] maxima at 0..11 and 12..21 1.153123 1.153123 disk Y delta 0.0 ship 3 ground True
+before masking, empty at offsets []
+after fallback, empty at offsets []
+server last to disk distance 0.0
+FixFree23
+offset 5 faces 18 dy 0.164773 to 0.151787
+offset 11 faces 12 dy -0.447498 to -0.008017
+W 23 client/server 208 200 unloaded warnings 4
+forced 0 erased nonempty 0 native empty through tick 100 0 restored 0 still empty 0
+landing offsets [11, 21] maxima at 0..11 and 12..21 1.153123 1.153123 disk Y delta 0.0 ship 3 ground True
+before masking, empty at offsets []
+after fallback, empty at offsets []
+server last to disk distance 0.0
+3D max gap to first run over 38 points 0.0
+BaseGap23
+offset 5 faces 0 dy 0.164773 to 0.164773
+offset 11 faces 0 dy -0.301535 to -0.301535
+W 23 client/server 209 200 unloaded warnings 2
+forced 33 erased nonempty 17 native empty through tick 100 57 restored 0 still empty 74
+landing offsets [] maxima at 0..11 and 12..21 1.252203 0.121297 disk Y delta -10.777696 ship -1 ground False
+before masking, empty at offsets [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77]
+after fallback, empty at offsets [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77]
+server last to disk distance 0.025
+3D max gap to first run over 38 points 7.019753835275208
+FixGap23
+offset 5 faces 18 dy 0.164773 to 0.151787
+offset 11 faces 12 dy -0.447498 to -0.008017
+W 23 client/server 208 201 unloaded warnings 2
+forced 33 erased nonempty 33 native empty through tick 100 0 restored 33 still empty 0
+landing offsets [11, 21] maxima at 0..11 and 12..21 1.153123 1.153123 disk Y delta 0.0 ship 3 ground True
+before masking, empty at offsets []
+after fallback, empty at offsets []
+server last to disk distance 0.0
+3D max gap to first run over 38 points 9.900094767088974e-08

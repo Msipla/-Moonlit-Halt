@@ -1,0 +1,112 @@
+{
+  "source": {
+    "feet": [
+      2.2668154798448086,
+      69.97775530955471,
+      -21.42597627826035
+    ],
+    "hp": 20.0,
+    "ground": true,
+    "ship": 3,
+    "time": 5660,
+    "sha256": "99035923a6e38eb156b820a10234486911ea2d96982c7bfd42942695e8b9d1c2"
+  },
+  "runs": {
+    "BaseFree23": {
+      "inputs": {
+        "options.txt": "06653d1a3063c27cdcffda570dc0c7ac2e252b6d3b453396dbb638fde8fedf52",
+        "level.dat": "99035923a6e38eb156b820a10234486911ea2d96982c7bfd42942695e8b9d1c2",
+        "fabric-api-0.92.6+1.20.1.jar": "0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb",
+        "probe.jar": "56cc283a115d6b743a1c667f3699d5babefefa5845ab539685e9b916a6a470b5",
+        "valkyrien-skies-qJr3y5vI.jar": "5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4",
+        "wayfarer.jar": "7eb21966ebf2ab7e53c648ba81cf87314e0cc6a55f7852ad718da00916172fe7"
+      },
+      "warnings": 4,
+      "disk": {
+        "feet": [
+          0.05323507636785507,
+          69.97775531595468,
+          -21.42597657069564
+        ],
+        "hp": 20.0,
+        "ground": true,
+        "ship": 3,
+        "time": 5865,
+        "sha256": "d9c6897a53649b0be7e4a8f358518f34bbb3961cf769693e9a350517419de2df"
+      },
+      "sha256": "51b6bc44b94360cba8941e5d09cdc0590b329fc2710ec55fef5c266f23b305bb"
+    },
+    "FixFree23": {
+      "inputs": {
+        "options.txt": "06653d1a3063c27cdcffda570dc0c7ac2e252b6d3b453396dbb638fde8fedf52",
+        "level.dat": "99035923a6e38eb156b820a10234486911ea2d96982c7bfd42942695e8b9d1c2",
+        "fabric-api-0.92.6+1.20.1.jar": "0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb",
+        "probe.jar": "56cc283a115d6b743a1c667f3699d5babefefa5845ab539685e9b916a6a470b5",
+        "valkyrien-skies-qJr3y5vI.jar": "5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4",
+        "wayfarer.jar": "fea6dfd7fec4ab6f9809d1ed9bfee1ca58669d3d80d26d86a59c739e3fde307d"
+      },
+      "warnings": 4,
+      "disk": {
+        "feet": [
+          0.05323508381843567,
+          69.97775531595465,
+          -21.42597657442093
+        ],
+        "hp": 20.0,
+        "ground": true,
+        "ship": 3,
+        "time": 5863,
+        "sha256": "50254f5eee89a8f34c0765110b913a7d81da70456313ec9d64042b667b2b1406"
+      },
+      "sha256": "b0cceeaff73b152a4354293fd5622eaae72033f0c74cb64842c18c01af8ba4cd"
+    },
+    "BaseGap23": {
+      "inputs": {
+        "options.txt": "06653d1a3063c27cdcffda570dc0c7ac2e252b6d3b453396dbb638fde8fedf52",
+        "level.dat": "99035923a6e38eb156b820a10234486911ea2d96982c7bfd42942695e8b9d1c2",
+        "fabric-api-0.92.6+1.20.1.jar": "0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb",
+        "probe.jar": "bfd48b3da25440cf67bab299484c51589e058ae9b78df73538410847f98218db",
+        "valkyrien-skies-qJr3y5vI.jar": "5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4",
+        "wayfarer.jar": "7eb21966ebf2ab7e53c648ba81cf87314e0cc6a55f7852ad718da00916172fe7"
+      },
+      "warnings": 2,
+      "disk": {
+        "feet": [
+          -0.3306957887492488,
+          59.2000592986757,
+          -21.425976330414414
+        ],
+        "hp": 20.0,
+        "ground": false,
+        "ship": -1,
+        "time": 5863,
+        "sha256": "d13d65ecf03f7c039a47c5442f7ab04e23e5b0a0bb8b1e4e23509f3271689ef1"
+      },
+      "sha256": "6649d9344758ecb8bf4b175f7fbd7216be2f7aab6c518430bd30537393acd6bb"
+    },
+    "FixGap23": {
+      "inputs": {
+        "options.txt": "06653d1a3063c27cdcffda570dc0c7ac2e252b6d3b453396dbb638fde8fedf52",
+        "level.dat": "99035923a6e38eb156b820a10234486911ea2d96982c7bfd42942695e8b9d1c2",
+        "fabric-api-0.92.6+1.20.1.jar": "0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb",
+        "probe.jar": "bfd48b3da25440cf67bab299484c51589e058ae9b78df73538410847f98218db",
+        "valkyrien-skies-qJr3y5vI.jar": "5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4",
+        "wayfarer.jar": "fea6dfd7fec4ab6f9809d1ed9bfee1ca58669d3d80d26d86a59c739e3fde307d"
+      },
+      "warnings": 2,
+      "disk": {
+        "feet": [
+          0.05323518067598343,
+          69.97775531595474,
+          -21.425976594910026
+        ],
+        "hp": 20.0,
+        "ground": true,
+        "ship": 3,
+        "time": 5866,
+        "sha256": "15583383e15868c3db7bfb89881102dbce00b9dba3b865973365d7853b551f74"
+      },
+      "sha256": "90d349e437020f084144e1552fd4b7ac342475afd15589b8c9b746c8f4e9cc26"
+    }
+  }
+}

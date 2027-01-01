@@ -23,3 +23,5 @@
 - [棘轮的旧柜](https://github.com/Msipla/-Moonlit-Halt/tree/d8968e1025da90682fd5989dbc1fa637049409af/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/crossing23)能分辨同类工具不同名、已占位和满碟。井口改发剪刀，两把损伤 21、58 的剪刀分别送入桶，忙时多按没有重发。另有原速视频。
 - [栖灯在 T85 只差一粒的现场重开](https://github.com/Msipla/-Moonlit-Halt/tree/2e7117da434cabca55d5be9767a9e5a41165f499/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps#t87-第-23-版还能接着做吗)。换空碟补入最后一粒，19700 到台，19746 灯入桶。与第 21 版同一输入从齐套到交货均 46 刻。第 23 版操作前服务端 START 间隔峰值仍有 516.124 毫秒。
 - 望潮的[短靠双测](approach/README.md)只核原船尾受阻场景，尚未将新档自建、异地取材、改装与再出航串起来。[第六版普通世界的第一把联动尺](../trail/jan/README.md#第一把联动尺)与上述旧船副本独立。
+
+- [首载连跳四组](jump/README.md)核对原包与只替换 DeckArrival 的试包。原包在受控空窗穿板，试包连跳两次均回到原层。不能据此认定自然冷启和桥缘问题已清。
