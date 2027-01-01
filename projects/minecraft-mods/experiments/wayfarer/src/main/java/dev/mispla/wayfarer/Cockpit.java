@@ -632,6 +632,7 @@ public final class Cockpit implements ClientModInitializer {
                 engines==0?"动力缺失，请补装机组并在基地整备":
                 !running && design!=Design.CUSTOM && fix.track().isEmpty() && fix.unfinished().isEmpty()?
                     (mode==2?"先上升，再缓行":"点缓行出发")+"  ·  离开可走动，制动后停稳":
+                !running && fix.shortApproach()?"清障后打开航图，预览靠泊再确认":
                 !running && !fix.unfinished().isEmpty()?"航图保留了未走完的航点，载入后可重新规划":
                 !running && !fix.track().isEmpty()?"手持普通书打开航图，可誊写本次航行手记":
                 power.flags()!=0||design==Design.CUSTOM?power.display(Hull.Mode.values()[mode])+

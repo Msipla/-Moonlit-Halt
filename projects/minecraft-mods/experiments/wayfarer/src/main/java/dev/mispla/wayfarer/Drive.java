@@ -271,7 +271,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         } else {
             if (!target.equals(worldPosition) || (!returning && action != SailingPlan.PLOT)) return;
             if (returning) {
-                var track = trip.returnTrack(center.x(), center.z());
+                var track = trip.chartTrack(center.x(), center.z(), mode == Mode.SEA);
                 if (track.isEmpty() || !track.subList(1, track.size()).equals(stops)) {
                     say(p, "返航记录已变化"); return;
                 }
@@ -846,7 +846,8 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 data.writeFloat((float)heading(ship)).writeFloat((float)course).writeFloat((float)altitude);
                 data.writeVarInt(power.count()).writeBoolean(p.getUUID().equals(owner));
                 var centre = ship.getTransform().getPositionInWorld();
-                trip.sync(data,centre.x(),centre.z(),w.getGameTime(), !active && ship.isStatic() && p.getUUID().equals(owner));
+                trip.sync(data,centre.x(),centre.z(),w.getGameTime(),
+                        !active && ship.isStatic() && p.getUUID().equals(owner),mode);
                 if (mode == Mode.DIVE && !sealed && fault != null) fault.write(data);
                 // Preserve both optional deck slots before appending the signed rudder order.
                 data.writeByte(bridge.moving()?4:bridge.length);

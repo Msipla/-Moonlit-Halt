@@ -163,7 +163,7 @@ public final class VoyageTest {
         try {
             for (boolean owner : new boolean[]{false, true}) {
                 buf.clear();
-                trip.sync(buf, 0, 0, 0, owner);
+                trip.sync(buf, 0, 0, 0, owner, Hull.Mode.SEA);
                 breach.write(buf);
                 var fix = Chart.Fix.decode(buf);
                 require(fix.unfinished().size() == (owner ? 1 : 0), "leak beside draft");
@@ -171,7 +171,7 @@ public final class VoyageTest {
             }
             buf.clear();
             trip.start(POINTS.get(0), POINTS.subList(1, 5), 0, DAWN, 0, false);
-            trip.sync(buf, 0, 0, 0, false);
+            trip.sync(buf, 0, 0, 0, false, Hull.Mode.SEA);
             breach.write(buf);
             require(Chart.Fix.decode(buf).leg() == 1 && breach.equals(Room.Fault.read(buf)) && !buf.isReadable(),
                 "damage while under way");
@@ -198,6 +198,56 @@ public final class VoyageTest {
         }
     }
 
+    private static void shortApproach() {
+        // Whitecap38, after a stern obstruction three blocks from the berth.
+        double x = .476981827348589, z = -33.85453813122673;
+        var dest = new BlockPos(0, 0, -31);
+        var from = new BlockPos(0, 0, -47);
+        var stops = List.of(dest);
+        var data = new CompoundTag();
+        data.putLongArray("ReturnTrack", new long[]{from.asLong(), dest.asLong()});
+        data.putDouble("ReturnHeading", 359.9999935526219);
+        data.putDouble("ReturnX", .4775903669336398);
+        data.putDouble("ReturnZ", -30.52577291127579);
+        data.putLongArray("UnfinishedStops", new long[]{dest.asLong()});
+        var trip = new Passage();
+        trip.read(data);
+        require(trip.returnTrack(x,z).isEmpty() && trip.target == null, "no automatic restart or book");
+        require(!SailingPlan.check(x,z,stops,trip.log,false).isEmpty(), "manual minimum unchanged");
+        require(SailingPlan.check(x,z,stops,trip.log,true).isEmpty(), "return minimum");
+        require(!SailingPlan.shortApproach(.5,-32.49,dest) && SailingPlan.shortApproach(.5,-32.5,dest)
+                && !SailingPlan.shortApproach(.5,-34.5,dest), "short leg interval");
+        var buf = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            for (var mode : Hull.Mode.values()) for (boolean pilot : new boolean[]{false,true}) {
+                buf.clear();
+                trip.sync(buf,x,z,0,pilot,mode);
+                var fix = Chart.Fix.decode(buf);
+                boolean offer = pilot && mode == Hull.Mode.SEA;
+                require(!buf.isReadable() && fix.target() == null && fix.shortApproach() == offer
+                        && fix.track().isEmpty() != offer, "local preview " + mode + " " + pilot);
+            }
+        } finally {
+            buf.release();
+        }
+        require(trip.chartTrack(x,z,true).equals(List.of(BlockPos.containing(x,0,z),dest))
+                && trip.chartTrack(x,z,false).isEmpty(), "short track");
+        require(trip.chartTrack(.5,-35,true).isEmpty() && trip.chartTrack(.5,-31,true).isEmpty(),
+                "outside approach");
+        require(trip.chartTrack(.5,-46.5,true).equals(List.of(from,dest)), "original return");
+        for (String key : List.of("ReturnHeading","ReturnX","ReturnZ","ReturnTrack","UnfinishedStops")) {
+            var partial = data.copy();
+            partial.remove(key);
+            trip.read(partial);
+            require(trip.chartTrack(x,z,true).isEmpty(), "missing " + key);
+        }
+        for (var draft : List.of(new long[]{dest.east().asLong()}, new long[]{from.asLong(),dest.asLong()})) {
+            data.putLongArray("UnfinishedStops",draft);
+            trip.read(data);
+            require(trip.chartTrack(x,z,true).isEmpty(), "unrelated draft");
+        }
+    }
+
     private static void packets() {
         var trip = new Passage();
         var data = new CompoundTag();
@@ -208,7 +258,7 @@ public final class VoyageTest {
         trip.start(POINTS.get(0), stops, 200, DAWN, 0, false);
         var buf = new FriendlyByteBuf(Unpooled.buffer());
         try {
-            trip.sync(buf, 420.5, 446.5, 340, false);
+            trip.sync(buf, 420.5, 446.5, 340, false, Hull.Mode.SEA);
             var fix = Chart.Fix.decode(buf);
             require(!buf.isReadable() && fix.enhanced() && fix.leg() == 1 && fix.elapsed() == 7, "status");
             require(fix.legFraction() == 0 && fix.progress(0, 355, 15).contains("右转 20°")
@@ -220,29 +270,29 @@ public final class VoyageTest {
             var legacy = Chart.Fix.decode(buf);
             require(!legacy.enhanced() && legacy.remaining() == 19, "0.5 packet");
             buf.clear();
-            trip.sync(buf, 427.5, 437, 360, false);
+            trip.sync(buf, 427.5, 437, 360, false, Hull.Mode.SEA);
             require(Chart.Fix.decode(buf).legFraction() == .5f, "along-track progress");
             trip.write(data);
             var restored = new Passage();
             restored.read(data);
             require(restored.target == null && restored.returnTrack(420.5, 446.5).isEmpty(), "cold restart");
             buf.clear();
-            restored.sync(buf, 427.5, 437, 400, true);
+            restored.sync(buf, 427.5, 437, 400, true, Hull.Mode.SEA);
             var resumed = Chart.Fix.decode(buf);
             require(resumed.unfinished().equals(stops) && resumed.target() == null && !buf.isReadable(), "draft after reload");
             buf.clear();
-            restored.sync(buf, 427.5, 437, 400, false);
+            restored.sync(buf, 427.5, 437, 400, false, Hull.Mode.SEA);
             require(Chart.Fix.decode(buf).unfinished().isEmpty(), "passenger draft");
             for (long[] bad : List.of(new long[7], new long[]{new BlockPos(1,1,1).asLong()})) {
                 data.putLongArray("UnfinishedStops", bad);
                 restored.read(data);
                 buf.clear();
-                restored.sync(buf, 427.5, 437, 400, true);
+                restored.sync(buf, 427.5, 437, 400, true, Hull.Mode.SEA);
                 require(Chart.Fix.decode(buf).unfinished().isEmpty(), "invalid draft");
             }
             trip.end("手动接管");
             buf.clear();
-            trip.sync(buf, 420.5, 446.5, 360, true);
+            trip.sync(buf, 420.5, 446.5, 360, true, Hull.Mode.SEA);
             var idle = Chart.Fix.decode(buf);
             require(idle.unfinished().equals(stops) && idle.target() == null && idle.track().isEmpty() && idle.warning().equals("手动接管"), "cancel");
         } finally {
@@ -275,6 +325,7 @@ public final class VoyageTest {
         routes();
         helm();
         packets();
+        shortApproach();
         book();
         DockViewTest.check();
         RefitTest.check();

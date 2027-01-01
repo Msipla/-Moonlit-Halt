@@ -7,10 +7,16 @@ import net.minecraft.core.BlockPos;
 /** Entries always name the centres of X/Z cells, never shipyard positions. */
 final class SailingPlan {
     static final int PLOT = 11, RETURN = 12, COPY = 13, BIND = 14, REBIND = 15, NOTE = 16;
+    static final int MIN_LEG = 4, MIN_RETURN = 2;
     static final int MAX_POINTS = Pilotage.MAX_LEGS + 1; // includes the origin
 
     static double distance(double x, double z, BlockPos pos) {
         return Math.hypot(pos.getX() + .5 - x, pos.getZ() + .5 - z);
+    }
+
+    static boolean shortApproach(double x, double z, BlockPos berth) {
+        double d = distance(x, z, berth);
+        return d >= MIN_RETURN && d < MIN_LEG;
     }
 
     static double length(double x, double z, List<BlockPos> stops) {
@@ -36,7 +42,7 @@ final class SailingPlan {
             total += d;
             if (!Double.isFinite(total) || total > Pilotage.LIMIT + (returning ? 4 : 0))
                 return "总航程超出范围";
-            if (d < (returning ? 2 : 4)) return "第 " + i + " 段距离太短";
+            if (d < (returning ? MIN_RETURN : MIN_LEG)) return "第 " + i + " 段距离太短";
             if (point.getY() != 0) return "无效航点";
             if (!returning && d > Pilotage.LOCAL && !Arrays.asList(marks).contains(point))
                 return "远程只可选泊位";
