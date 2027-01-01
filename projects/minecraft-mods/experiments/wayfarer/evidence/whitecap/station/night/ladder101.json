@@ -1,0 +1,53 @@
+{
+  "time": 26276,
+  "day": 46002,
+  "mode": 0,
+  "feet": [
+    17.665881471084678,
+    70.0,
+    -101.50788010140482
+  ],
+  "lamp": {
+    "Properties": {
+      "waterlogged": "true",
+      "hanging": "true"
+    },
+    "Name": "minecraft:lantern"
+  },
+  "beam": {
+    "Name": "minecraft:spruce_planks"
+  },
+  "ladder": [
+    {
+      "Properties": {
+        "waterlogged": "true",
+        "facing": "south"
+      },
+      "Name": "minecraft:ladder"
+    },
+    {
+      "Properties": {
+        "waterlogged": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:ladder"
+    }
+  ],
+  "inventory": [
+    {
+      "Slot": 2,
+      "id": "wayfarer:link_rule",
+      "Count": 1
+    },
+    {
+      "Slot": 3,
+      "id": "minecraft:torch",
+      "Count": 1
+    },
+    {
+      "Slot": 4,
+      "id": "minecraft:torch",
+      "Count": 4
+    }
+  ]
+}
