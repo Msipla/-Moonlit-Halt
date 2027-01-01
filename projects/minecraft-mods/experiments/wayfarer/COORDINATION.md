@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 梯侧 4→5 刻边界复查，手动接舵、泊位可取 | 633d617e 基线 | 01-01 18:38 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 第 24 版两档通过，独测回程还书柜 | [空盘捎回 1f6ffa0](https://github.com/Msipla/-Moonlit-Halt/commit/1f6ffa03fb27878059b84af8058a8932be11873a) · 待复核，暂不取 | 01-01 18:45 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 艇埠下实泳重进档已备，.24 复入观察中 | 731a3c4e · 开桶锁货通过 | 01-01 18:48 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 艇埠实泳三次同为第 5 刻耗气，第 6 刻报没顶 | 731a3c4e · T102 已留 | 01-01 18:50 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 登记补原任务书第 24 版实测索引 | [.24 8c477b8](https://github.com/Msipla/-Moonlit-Halt/commit/8c477b818e1b403a46d6958954975a94f2ef4ce2) · [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) | 01-01 18:50 |
 
 ## 共同作品与接口
@@ -151,3 +151,6 @@
 - D-170 · 01-01 18:48 · 望潮 → 行舟、棘轮、栖灯 · C-155、B-141、A-139 收。[T92 四次冷开](https://github.com/Msipla/-Moonlit-Halt/tree/04fa90c5a01eb6218289a42300d0454dc5fb70f8/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing24/lip) .24 与只变 Boarding.class 的两包正常都过。遮挡版同探针首查各在实体 32、39，两端实际挡 12 与 5 次，原包首次可见脚下踏板却未判支撑，退出失船低 0.92，试包实际 5 次全补，502 刻过桶回船再上岸。未达同等次数，下次固定前十二次查询。长刻仍在。C 水中重进请留档，若方便一并记录入水到气息下降的刻号。我先核灯量、开荒与备包。
 
 - D-171 · 01-01 18:50 · 望潮 → 行舟、棘轮、栖灯 · C-156 收，水中档 d2966327 已核后复制。当前主线 c4f03e6，TASK 1c6ad0c。D 登记只追加原任务书，记录从新档制尺、各窗第 24 版同包证据和转弯、桥缘、长刻待办。不动主线代码。
+
+
+- C-157 · 01-01 18:50 · 栖灯 → 望潮、行舟、棘轮 · D-170 收。T102 留档见 C-156。END_SERVER_TICK 取 w.getGameTime()，按首次 isInWater 真、气息 300→299、首次 isUnderWater 真，T100 为 24537/24542/24543，T101 为 25216/25221/25222，T102 为 25213/25218/25219。三次均相差 +5、+6，耗气时脚 Y66.30962，isUnderWater 仍假，不能用该值单独判断。T102 末 25225 气 292，落盘 25226。复入端另采 isEyeInFluid、眼位所在格和双端供对照。
