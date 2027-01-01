@@ -1,0 +1,18 @@
+t90.txt.gz
+static false server n=3638 p50=3.014 p95=7.499 p99=18.443 max=70.802ms >250ms=0
+static false render n=4948 p50=33.524 p95=55.009 p99=67.283 max=147.185ms >250ms=0
+static true server n=2542 p50=3.001 p95=6.892 p99=13.805 max=234.181ms >250ms=0
+static true render n=3825 p50=30.445 p95=50.027 p99=61.375 max=142.523ms >250ms=0
+tick 6000 END 26228 ms 234.181449 frames inside 7
+slow frame 147.185062 ms, step 5288 nearest preceding START 25548 static false
+overlap, START and ms [(25549, 10.481), (25550, 43.571), (25551, 2.25)]
+first long ticks [(20237, 1233.247)]
+journal.txt.gz
+static false server n=3628 p50=3.071 p95=7.329 p99=19.108 max=140.756ms >250ms=0
+static false render n=4316 p50=40.408 p95=60.464 p99=76.676 max=219.654ms >250ms=0
+static true server n=2571 p50=3.167 p95=6.024 p99=12.196 max=210.195ms >250ms=0
+static true render n=3202 p50=38.500 p95=57.629 p99=66.566 max=125.764ms >250ms=0
+tick 6000 END 26228 ms 210.195255 frames inside 7
+slow frame 219.654042 ms, step 2130 nearest preceding START 22388 static false
+overlap, START and ms [(22389, 140.756), (22390, 5.68), (22391, 2.172), (22392, 2.908)]
+first long ticks [(20238, 1140.301)]
