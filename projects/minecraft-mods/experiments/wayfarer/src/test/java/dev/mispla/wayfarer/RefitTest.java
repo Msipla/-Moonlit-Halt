@@ -110,6 +110,10 @@ final class RefitTest {
         require(!BerthCargo.aligned(Double.NaN,0,0,-1),"invalid hull transform");
         var root=new CompoundTag();
         require(BerthCargo.read(root)==null,"old lamp is optical only");
+        for(var status:BerthCargo.Result.values())
+            require(BerthCargo.Result.read((byte)status.ordinal())==status,"public delivery status");
+        require(BerthCargo.Result.read(-1)==BerthCargo.Result.IDLE
+            &&BerthCargo.Result.read(127)==BerthCargo.Result.IDLE,"unknown delivery status");
         var tag=new CompoundTag();
         root.put("Freight",tag);
         tag.putUUID("Owner",java.util.UUID.randomUUID());

@@ -326,5 +326,13 @@
   "hint.wayfarer.workshop.turn": "Spout misaligned · Sneak with rule and tap rim next to press",
   "hint.wayfarer.workshop.attach": "Need %s × %s · Fit a wheel at the side or back",
   "hint.wayfarer.workshop.sample": "Sample reserved · Restock %s × %s on the wheel",
-  "hint.wayfarer.berth.set": "Sneak-tap to set %s ×%s"
+  "hint.wayfarer.berth.set": "Sneak-tap to set %s ×%s",
+  "hint.wayfarer.berth.pair": "Not paired here · Set barrels and tap both lamps",
+  "hint.wayfarer.berth.barrels": "Check both barrels · Close, face and link",
+  "hint.wayfarer.berth.enough": "Target of %s met · Sneak for settings",
+  "hint.wayfarer.berth.stock": "No matching cargo · Check sample and shore stock",
+  "hint.wayfarer.berth.align": "Align barrel mouths · Keep 2–8 blocks apart",
+  "hint.wayfarer.berth.blocked": "Clear the path between barrels",
+  "hint.wayfarer.berth.space": "Make room in the ship barrel",
+  "hint.wayfarer.berth.moved": "Received one · Sneak for settings"
 }

@@ -326,5 +326,13 @@
   "hint.wayfarer.workshop.turn": "转盘朝反了 · 潜行持尺点靠台的碟沿",
   "hint.wayfarer.workshop.attach": "缺 %s × %s · 转盘贴侧面或背面",
   "hint.wayfarer.workshop.sample": "只剩样品 · 给转盘补 %s × %s",
-  "hint.wayfarer.berth.set": "潜行点灯定量 · %s ×%s"
+  "hint.wayfarer.berth.set": "潜行点灯定量 · %s ×%s",
+  "hint.wayfarer.berth.pair": "未与本站配对 · 两侧选好桶后用尺点两灯",
+  "hint.wayfarer.berth.barrels": "木桶不可用 · 关桶并检查朝向和绑定",
+  "hint.wayfarer.berth.enough": "已补够 %s 件 · 潜行查看设置",
+  "hint.wayfarer.berth.stock": "岸桶缺货 · 检查样品和存货",
+  "hint.wayfarer.berth.align": "灯已对准 · 两桶正对，相隔 2 至 8 格",
+  "hint.wayfarer.berth.blocked": "货道受阻 · 移开两桶间的人或方块",
+  "hint.wayfarer.berth.space": "船桶放不下 · 腾出可用空间",
+  "hint.wayfarer.berth.moved": "已收一件 · 潜行查看设置"
 }

@@ -160,7 +160,14 @@ public final class BerthCargo {
     static boolean aligned(double gap,double side,double height,double dot){
         return gap>=1.75&&gap<=8&&Math.abs(side)<=.75&&Math.abs(height)<=.75&&dot<-.97;
     }
-    private static boolean clear(ServerLevel w,LoadedServerShip ship,BarrelBlockEntity from,BarrelBlockEntity to){
+    // Result of the existing transfer attempt. No second transaction or inventory scan.
+    enum Result {
+        IDLE, PAIR, BARRELS, ENOUGH, STOCK, ALIGN, BLOCKED, SPACE, MOVED;
+        private static final Result[] ALL=values();
+        static Result read(int value){return value>0&&value<ALL.length?ALL[value]:IDLE;}
+    }
+
+    private static Result laneProblem(ServerLevel w,LoadedServerShip ship,BarrelBlockEntity from,BarrelBlockEntity to){
         var mat=ship.getShipToWorld();
         var q=to.getBlockPos();
         var face=to.getBlockState().getValue(BarrelBlock.FACING);
@@ -172,39 +179,49 @@ public final class BerthCargo {
         var delta=b.subtract(a);
         var normal=Vec3.atLowerCornerOf(inland.getNormal());
         if(!aligned(delta.dot(normal),delta.x*normal.z-delta.z*normal.x,delta.y,
-                bow.x*normal.x+bow.z*normal.z))return false;
+                bow.x*normal.x+bow.z*normal.z))return Result.ALIGN;
         var axis=delta.normalize().scale(.75);
         var start=a.add(axis);var end=b.subtract(axis);
         var lane=new AABB(start,end).inflate(.16);
         if(!w.hasChunksAt(BlockPos.containing(lane.minX,lane.minY,lane.minZ),
-                          BlockPos.containing(lane.maxX,lane.maxY,lane.maxZ)))return false;
-        return w.getEntitiesOfClass(LivingEntity.class,lane,e->!e.isSpectator()).isEmpty()
-            &&w.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,null)).getType()==HitResult.Type.MISS;
+                          BlockPos.containing(lane.maxX,lane.maxY,lane.maxZ)))return Result.IDLE;
+        if(!w.getEntitiesOfClass(LivingEntity.class,lane,e->!e.isSpectator()).isEmpty()
+            ||w.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,null)).getType()!=HitResult.Type.MISS)
+            return Result.BLOCKED;
+        return null;
     }
 
-    static void deliver(ServerLevel w,LoadedServerShip ship,Lens deck,Lens pier){
+    static Result deliver(ServerLevel w,LoadedServerShip ship,Lens deck,Lens pier){
         var src=pier.cargo;
         var dst=deck.cargo;
-        if(src==null||dst==null||src.shipId!=ship.getId()||!dst.seal.equals(src.target)
-                ||!src.owner.equals(dst.owner)||!deck.facing(pier)||!DeckMotion.moored(w,ship))return;
+        if(dst==null||!deck.facing(pier)||!DeckMotion.moored(w,ship))return Result.IDLE;
+        if(src==null||src.shipId!=ship.getId()||!dst.seal.equals(src.target)
+                ||!src.owner.equals(dst.owner))return Result.PAIR;
         var p=w.getServer().getPlayerList().getPlayer(src.owner);
         if(p==null||p.serverLevel()!=w||!p.isAlive()||!p.mayBuild()||!DeckMotion.drive(w,ship).ownedBy(p)
-                ||!pier.getBlockPos().closerToCenterThan(p.position(),64))return;
+                ||!pier.getBlockPos().closerToCenterThan(p.position(),64))return Result.IDLE;
         var from=barrel(p,pier);var to=barrel(p,deck);
-        if(from==null||to==null||from==to||from.isEmpty()||!needs(to,dst.request)||!clear(w,ship,from,to))return;
+        if(from==null||to==null||from==to)return Result.BARRELS;
+        if(!needs(to,dst.request))return Result.ENOUGH;
+        if(from.isEmpty())return Result.STOCK;
+        var problem=laneProblem(w,ship,from,to);
+        if(problem!=null)return problem;
         var filter=dst.request.isEmpty()?null:ItemVariant.of(dst.request);
         var source=InventoryStorage.of(from,null);
         var sink=InventoryStorage.of(to,null);
+        Result failure=Result.STOCK;
         for(var slot:source.getSlots()){
             var item=slot.getResource();
             if(item.isBlank()||filter!=null&&!filter.equals(item))continue;
             try(var tx=Transaction.openOuter()){
-                if(sink.insert(item,1,tx)!=1||slot.extract(item,1,tx)!=1)continue;
+                if(sink.insert(item,1,tx)!=1){failure=Result.SPACE;continue;}
+                if(slot.extract(item,1,tx)!=1){failure=Result.BARRELS;continue;}
                 tx.commit();
             }
             var pos=from.getBlockPos();
             w.playSound(null,pos,Wayfarer.PAWL,net.minecraft.sounds.SoundSource.BLOCKS,.25f,1.12f);
-            return;
+            return Result.MOVED;
         }
+        return failure;
     }
 }

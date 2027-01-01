@@ -322,6 +322,11 @@ final class Instruments {
         var text=aboard&&lamp.assigned&&!sample.isEmpty()
                 ?Component.translatable("hint.wayfarer.berth.set",fit(mc.font,sample.getHoverName().getString(),82),sample.getCount())
                 :Component.translatable("hint.wayfarer.berth."+key,lamp.quota);
+        var result=lamp.result;
+        if(aboard&&aligned&&lamp.assigned&&result!=BerthCargo.Result.IDLE&&!mc.player.isShiftKeyDown()){
+            text=Component.translatable("hint.wayfarer.berth."+result.name().toLowerCase(Locale.ROOT),lamp.quota);
+            tint=result==BerthCargo.Result.MOVED||result==BerthCargo.Result.ENOUGH?FOAM:GOLD;
+        }
         int x=PocketHint.card(g,mc,tint,text.getString()),y=g.guiHeight()/2+22;
         g.fill(x,y,x+3,y+9,tint);
         g.fill(x+6,y,x+9,y+9,tint);

@@ -1,6 +1,7 @@
 package dev.mispla.wayfarer;
 
 import java.util.List;
+import dev.mispla.wayfarer.BerthCargo.Result;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.*;
@@ -87,12 +88,21 @@ final class BerthLamp extends HorizontalDirectionalBlock implements EntityBlock 
         BerthCargo cargo;
         boolean assigned,routed;
         int quota;
+        // Only public feedback, never persisted with the route or the sample.
+        Result result=Result.IDLE;
+        private void report(Result next){
+            if(next==result)return;
+            result=next;
+            level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
+        }
         void cargoChanged(){
+            result=Result.IDLE;
             setChanged();
             level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
         }
         @Override public CompoundTag getUpdateTag(){
             var n=new CompoundTag();
+            if(result!=Result.IDLE)n.putByte("Delivery",(byte)result.ordinal());
             if(cargo==null)n.putBoolean("Assigned",false);
             else cargo.label(n);
             return n;
@@ -108,6 +118,7 @@ final class BerthLamp extends HorizontalDirectionalBlock implements EntityBlock 
         }
         @Override public void load(CompoundTag n){
             super.load(n);
+            result=Result.read(n.getByte("Delivery"));
             if(n.contains("Assigned")){
                 assigned=n.getBoolean("Assigned");routed=n.getBoolean("Routed");quota=n.getInt("Quota");
             }else cargo=BerthCargo.read(n);
@@ -150,16 +161,18 @@ final class BerthLamp extends HorizontalDirectionalBlock implements EntityBlock 
             }
             if(((now+worldPosition.getX()+worldPosition.getZ())&3)!=0)return;
             var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,worldPosition);
-            if(ship==null)return;
+            if(ship==null){report(Result.IDLE);return;}
             var face=state.getValue(FACING);
             var mat=ship.getShipToWorld();
             var eye=mat.transformPosition(new Vector3d(worldPosition.getX()+.5,worldPosition.getY()+.5,worldPosition.getZ()+.5));
             var bow=mat.transformDirection(new Vector3d(face.getStepX(),0,face.getStepZ()));
             bow.y=0;
             var other=bow.lengthSquared()<.5?null:find(w,eye,bow.normalize());
-            if(other==null){partner=null;steady=samples=0;show(w,0);return;}
+            if(other==null){report(Result.IDLE);partner=null;steady=samples=0;show(w,0);return;}
             boolean still=DeckMotion.moored(w,ship);
-            if(!still||!other.worldPosition.equals(partner))steady=samples=0;
+            if(!still||!other.worldPosition.equals(partner)){
+                report(Result.IDLE);steady=samples=0;
+            }
             if(still&&partner==null&&state.getValue(SIGNAL)==2)steady=3;
             partner=other.worldPosition;
             if(still&&steady<3)steady++;
@@ -171,7 +184,7 @@ final class BerthLamp extends HorizontalDirectionalBlock implements EntityBlock 
             // The visible lamp can survive a reload. Cargo requires fresh contact.
             if(still&&samples<3)samples++;
             if(cargo!=null&&samples>=3&&((now+worldPosition.getX()+worldPosition.getZ())&7)==0)
-                BerthCargo.deliver(w,ship,this,other);
+                report(BerthCargo.deliver(w,ship,this,other));
         }
 
         private static Lens find(ServerLevel w,Vector3d eye,Vector3d bow){
