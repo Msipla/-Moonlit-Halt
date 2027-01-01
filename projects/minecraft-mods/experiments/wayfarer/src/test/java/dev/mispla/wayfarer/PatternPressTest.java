@@ -99,7 +99,7 @@ final class PatternPressTest {
         check(shelf.minimum()==6&&shelf.waiting()&&!shelf.ordering()&&!shelf.canPlaceItem(3,grain),
                 "do not feed before a fresh reading");
         check(shelf.needsStow()&&shelf.readyForAssembly(),"limited calls retain departure latch");
-        for(int reading:new int[]{-3,-2,-1,0,5,6,7}){
+        for(int reading:new int[]{-5,-4,-3,-2,-1,0,5,6,7}){
             limited.putInt("Reading",reading);shelf.load(limited);
             boolean demand=reading>=0&&reading<6;
             check(shelf.ordering()==demand&&shelf.canPlaceItem(3,grain)==demand,"limit "+reading);
@@ -126,6 +126,45 @@ final class PatternPressTest {
                     "full batch capacity "+n);
         }
         check(batch.getCount()==4&&box.getItem(2).getCount()==58,"measurement is read only");
+        check(!shelf.dish()&&!shelf.saveWithoutMetadata().contains("Dish"),"legacy barrel by default");
+        limited.remove("Reading");limited.putBoolean("Dish",true);
+        shelf.load(limited);
+        check(shelf.dish()&&shelf.reading()==PatternPress.Bed.NO_DISH&&shelf.waiting()&&
+                shelf.saveWithoutMetadata().getBoolean("Dish")&&shelf.getUpdateTag().getBoolean("Dish"),
+                "pin mode survives without previous stock");
+        limited.remove("Dish");shelf.load(limited);
+        check(!shelf.dish()&&shelf.reading()==PatternPress.Bed.NO_BARREL,"old target remains a barrel");
+        stored.putBoolean("Dish",true);shelf.load(stored);stored.remove("Dish");
+        check(!shelf.dish()&&!shelf.saveWithoutMetadata().contains("Dish"),"no orphaned target kind");
+        for(var face:Direction.Plane.HORIZONTAL){
+            var stand=Blocks.FURNACE.defaultBlockState().setValue(Interior.FRONT,face);
+            var press=new PatternPress.Bed(BlockPos.ZERO,stand);
+            for(var out:Direction.Plane.HORIZONTAL){
+                var plate=new Carousel.Wheel(BlockPos.ZERO.relative(face),stand.setValue(Interior.FRONT,out));
+                check(press.target(plate,false)==null&&(press.target(plate,true)==plate)==(face==out),
+                        "only a selected rear port "+face+" "+out);
+            }
+        }
+        var wheel=new Carousel.Wheel(BlockPos.ZERO,Blocks.FURNACE.defaultBlockState());
+        wheel.setItem(0,batch.copyWithCount(25));
+        wheel.setItem(1,box.getItem(2).copy());wheel.clip(1);
+        check(!PatternPress.Bed.marked(wheel,batch)&&
+                PatternPress.Bed.measure(wheel,batch,5)==PatternPress.Bed.NO_SAMPLE,"no implicit or named pin");
+        wheel.setItem(2,batch.copyWithCount(1));wheel.clip(2);
+        check(PatternPress.Bed.marked(wheel,batch)&&PatternPress.Bed.measure(wheel,batch,5)==0,
+                "reserve last item, ignore loose and renamed stacks");
+        wheel.setItem(3,batch.copyWithCount(3));wheel.clip(3);
+        check(PatternPress.Bed.measure(wheel,batch,5)==2,"one reserve per pin");
+        wheel.toggleFilter();
+        for(int n=1;n<=64;n++){
+            wheel.setItem(2,batch.copyWithCount(n));wheel.setItem(3,batch.copyWithCount(62));
+            check(PatternPress.Bed.measure(wheel,batch,128)==(n<=62?n+60:PatternPress.Bed.NO_ROOM),
+                    "aggregate only pinned room "+n);
+            check(PatternPress.Bed.measure(wheel,batch,6)==6,"full pins still satisfy target");
+        }
+        wheel.clip(2);wheel.clip(3);
+        check(PatternPress.Bed.measure(wheel,batch,5)==PatternPress.Bed.NO_SAMPLE
+                &&!PatternPress.Bed.marked(wheel,batch),"unclip rejects the next handoff");
         var mix=stored.copy();var parts=pattern.copy();
         parts.set(4,StringTag.valueOf("minecraft:sugar"));mix.put("Pattern",parts);
         var supplies=bed();supplies.load(mix);

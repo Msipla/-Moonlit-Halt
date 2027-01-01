@@ -120,9 +120,9 @@ final class PatternPress extends BaseEntityBlock {
         private final NonNullList<Item> pattern=NonNullList.withSize(9,Items.AIR);
         private ResourceLocation recipe;
         private int step,visual;
-        private boolean parked,call;
-        // Only the requested minimum belongs to the save. Never cache items or count across a move.
-        static final int NO_BARREL=-1, NO_ROOM=-2, NO_RECIPE=-3;
+        private boolean parked,call,dish;
+        // Save the target kind and minimum. Never cache items or count across a move.
+        static final int NO_BARREL=-1, NO_ROOM=-2, NO_RECIPE=-3, NO_DISH=-4, NO_SAMPLE=-5;
         private int minimum,reading;
         private boolean jam;
         // Visual event only, never written into the saved inventory.
@@ -138,6 +138,7 @@ final class PatternPress extends BaseEntityBlock {
         boolean taught(){return recipe!=null;}
         boolean paused(){return parked;}
         boolean callsForParts(){return call&&taught();}
+        boolean dish(){return dish;}
         int minimum(){return minimum;}
         int reading(){return reading;}
         boolean jammed(){return jam&&output()>=0;}
@@ -154,29 +155,46 @@ final class PatternPress extends BaseEntityBlock {
             return !stack.isEmpty()&&ItemStack.isSameItemSameTags(stack,product());
         }
         private BlockPos outlet(){return worldPosition.relative(getBlockState().getValue(FRONT));}
-        private BarrelBlockEntity barrel(){
-            var dest=outlet();
-            if(!ShuttleSpace.local(level,worldPosition,dest)
-                    ||!(level.getBlockEntity(dest) instanceof BarrelBlockEntity box))return null;
-            return Linkage.sealed(box)?null:box;
+        private BlockEntity destination(){
+            var pos=outlet();
+            return ShuttleSpace.local(level,worldPosition,pos)?level.getBlockEntity(pos):null;
+        }
+        // Replacing a destination must not silently change the player's instruction.
+        Container target(BlockEntity dest,boolean useDish){
+            if(useDish)return dest instanceof Carousel.Wheel wheel
+                    &&wheel.outlet()==getBlockState().getValue(FRONT)?wheel:null;
+            return dest instanceof BarrelBlockEntity box&&!Linkage.sealed(box)?box:null;
+        }
+        static boolean marked(Carousel.Wheel wheel,ItemStack item){
+            for(int i=0;i<wheel.getContainerSize();i++)
+                if(wheel.clipped(i)&&ItemStack.isSameItemSameTags(wheel.getItem(i),item))return true;
+            return false;
         }
         // A batch is indivisible. Count matching stacks and room for the entire recipe result.
         static int measure(Container box,ItemStack result,int target){
             if(result.isEmpty())return NO_RECIPE;
             if(box==null)return NO_BARREL;
+            var wheel=box instanceof Carousel.Wheel w?w:null;
+            boolean found=false;
             int have=0,room=0,limit=Math.min(box.getMaxStackSize(),result.getMaxStackSize());
             for(int i=0;i<box.getContainerSize();i++){
                 var stack=box.getItem(i);
+                if(wheel!=null&&(!wheel.clipped(i)||stack.isEmpty()))continue;
                 if(stack.isEmpty())room+=limit;
                 else if(ItemStack.isSameItemSameTags(stack,result)){
-                    have+=stack.getCount();
+                    found=true;
+                    have+=wheel==null?stack.getCount():wheel.available(i);
                     if(have>=target)return target;
                     room+=Math.max(0,limit-stack.getCount());
                 }
             }
+            if(wheel!=null&&!found)return NO_SAMPLE;
             return room<result.getCount()?NO_ROOM:have;
         }
-        private int measure(){return measure(barrel(),product(),minimum);}
+        private int measure(){
+            var box=target(destination(),dish);
+            return dish&&box==null?NO_DISH:measure(box,product(),minimum);
+        }
         private boolean needsBatch(){
             if(minimum==0)return true;
             int now=level==null||level.isClientSide?reading:measure();
@@ -189,14 +207,21 @@ final class PatternPress extends BaseEntityBlock {
         private void setMinimum(ServerPlayer p,int count){
             count=Math.min(count,64);
             if(count==minimum)count=0;
-            if(count>0&&(!level.mayInteract(p,outlet())||barrel()==null)){
-                p.displayClientMessage(Component.translatable("hint.wayfarer.workshop.barrel"),true);return;
+            boolean useDish=false;
+            if(count>0){
+                var dest=level.mayInteract(p,outlet())?destination():null;
+                useDish=dest instanceof Carousel.Wheel;
+                var box=target(dest,useDish);
+                if(box==null||box instanceof Carousel.Wheel wheel&&!marked(wheel,product())){
+                    String key=box!=null?"sample":useDish?"dish":"outlet";
+                    p.displayClientMessage(Component.translatable("hint.wayfarer.workshop."+key),true);return;
+                }
             }
-            minimum=count;
+            dish=useDish;minimum=count;
             reading=count==0?0:measure();
             sync();sound(Wayfarer.PAWL,count==0?.88f:1.36f);
             p.displayClientMessage(Component.translatable("hint.wayfarer.workshop."+
-                    (count==0?"unlimited":"minimum"),count),true);
+                    (count==0?"unlimited":dish?"reserve":"minimum"),count),true);
         }
         Item wants(int i){return pattern.get(i);}
         // Incomplete cells only. Looking at one explicitly takes priority.
@@ -248,7 +273,7 @@ final class PatternPress extends BaseEntityBlock {
             }
             if(parked){parked=false;sync();tip(p,"已恢复加工");return;}
             if(p.isShiftKeyDown()&&hand.isEmpty()){
-                call=false;recipe=null;minimum=reading=0;pattern.clear();sync();tip(p,"已擦去样式 · 物料留在台上");return;
+                call=false;recipe=null;dish=false;minimum=reading=0;pattern.clear();sync();tip(p,"已擦去样式 · 物料留在台上");return;
             }
             if(i==LID&&sample(hand)){setMinimum(p,hand.getCount());return;}
             if(output()>=0){
@@ -320,17 +345,21 @@ final class PatternPress extends BaseEntityBlock {
             int i=output();
             if(i>=0){
                 var face=getBlockState().getValue(FRONT);
-                var dest=outlet();
-                var receiver=minimum>0?barrel():ShuttleSpace.local(level,worldPosition,dest)?level.getBlockEntity(dest):null;
-                if(receiver instanceof Container box&&Linkage.deposit(box,stock.get(i).copyWithCount(1),face.getOpposite())){
+                var dest=destination();
+                var box=minimum>0?target(dest,dish):dest instanceof Container c?c:null;
+                // The player can remove a clip between the strike and any handoff.
+                // Even recipe remainders must have their own marked destination.
+                boolean accepts=!dish||box instanceof Carousel.Wheel wheel&&marked(wheel,stock.get(i));
+                if(box!=null&&accepts&&Linkage.deposit(box,stock.get(i).copyWithCount(1),face.getOpposite())){
                     if(box instanceof Shuttle.Unit)handoff=level.getGameTime();
                     jam=false;
-                    // The empty output reveals the supply hint. Send the new barrel
+                    // The empty output reveals the supply hint. Send the new stock
                     // reading with that update, before the next eight-tick poll.
                     if(minimum>0&&stock.get(i).getCount()==1)reading=measure(box,product(),minimum);
                     removeItem(i,1);
                 }else{
-                    boolean blocked=minimum>0||receiver instanceof Container;
+                    boolean blocked=minimum>0||box!=null;
+                    if(dish&&accepts&&box instanceof Carousel.Wheel wheel&&!wheel.stowed()&&!wheel.waiting())blocked=false;
                     if(jam!=blocked){jam=blocked;sync();}
                 }
             }else if(taught()){
@@ -416,6 +445,7 @@ final class PatternPress extends BaseEntityBlock {
             if(!taught())return;
             if(minimum>0){
                 n.putInt("Minimum",minimum);
+                if(dish)n.putBoolean("Dish",true);
                 if(display)n.putInt("Reading",reading);
             }
             if(call)n.putBoolean("Call",true);
@@ -437,7 +467,7 @@ final class PatternPress extends BaseEntityBlock {
             supply.read(n.contains("Arrival")?n.getLong("Arrival"):-1,time);
             incoming=n.contains("Arrival")?n.getInt("Slot"):-1;
             source=Direction.from3DDataValue(n.getInt("From"));
-            jam=n.getBoolean("Jam");minimum=reading=0;
+            jam=n.getBoolean("Jam");dish=false;minimum=reading=0;
             recipe=null;pattern.clear();
             var card=n.getList("Pattern",Tag.TAG_STRING);
             if(card.size()!=9)return;
@@ -449,7 +479,8 @@ final class PatternPress extends BaseEntityBlock {
             recipe=ResourceLocation.tryParse(n.getString("Recipe"));
             if(taught()&&n.getInt("Minimum")>0){
                 minimum=Math.min(64,n.getInt("Minimum"));
-                reading=n.contains("Reading")?n.getInt("Reading"):NO_BARREL;
+                dish=n.getBoolean("Dish");
+                reading=n.contains("Reading")?n.getInt("Reading"):dish?NO_DISH:NO_BARREL;
             }
         }
         @Override public CompoundTag getUpdateTag(){
