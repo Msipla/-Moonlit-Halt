@@ -136,17 +136,26 @@ final class DeckMotion {
     private static Vector3dc contact(ServerPlayer player,LoadedServerShip ship,int age){
         if(!(player instanceof IEntityDraggingInformationProvider rider))return null;
         var ride=rider.getDraggingInformation();
-        if(!ride.isEntityBeingDraggedByAShip()||ride.getLastShipStoodOn()!=ship.getId()
-            ||ride.getTicksSinceStoodOnShip()>age)return null;
+        if(!recent(ride.isEntityBeingDraggedByAShip(),ride.getLastShipStoodOn(),ship.getId(),
+                ride.getTicksSinceStoodOnShip(),age))return null;
         return ride.getServerRelativePlayerPosition();
+    }
+
+    static boolean recent(boolean dragged,Long lastShip,long id,int elapsed,int limit){
+        return dragged && lastShip!=null && lastShip==id && elapsed>=0 && elapsed<=limit;
     }
 
     // Turning on the outer stair can leave the feet almost two blocks above
     // the lower deck. This is a membership check only, never a ground contact.
+    // A normal fall from rest clears two blocks on the seventh tick.
+    // VS increments contact age before the next walk, so age four at END
+    // can be five when that walk still starts above the very same tread.
+    static final int DESCENT_TICKS=6;
+
     static boolean aboveLanding(ServerPlayer p,LoadedServerShip ship,Vector3d feet){
         if(ship.isStatic()||!p.isAlive()||p.isSpectator()||p.isPassenger()||p.isSleeping()
                 ||p.getAbilities().flying||p.isFallFlying()||p.isInWater())return false;
-        var cell=landing(feet,contact(p,ship,4));
+        var cell=landing(feet,contact(p,ship,DESCENT_TICKS));
         var w=p.serverLevel();
         if(cell==null||!w.hasChunkAt(cell)||VSGameUtilsKt.getLoadedShipManagingPos(w,cell)!=ship)return false;
         // Test the actual upper face under the feet, including the upper

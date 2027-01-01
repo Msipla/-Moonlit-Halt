@@ -151,6 +151,14 @@ final class RefitTest {
         require(Boarding.supported(stair,empty,BlockPos.ZERO,new Vector3d(.5,.5,.75))
             &&!Boarding.supported(stair,empty,BlockPos.ZERO,new Vector3d(.5,.5,.25)),"stair footprint");
         var highTread=new Vector3d(5.652,4.922,21.328);
+        for(int age:new int[]{4,5,6,7}){
+            require(DeckMotion.recent(true,3L,3,age,DeckMotion.DESCENT_TICKS)==(age<=6)
+                &&!DeckMotion.recent(true,3L,4,age,DeckMotion.DESCENT_TICKS)
+                &&!DeckMotion.recent(true,3L,3,age,2),"stair packet boundary and mechanism isolation");
+        }
+        require(!DeckMotion.recent(false,3L,3,1,DeckMotion.DESCENT_TICKS)
+            &&!DeckMotion.recent(true,null,3,1,DeckMotion.DESCENT_TICKS)
+            &&!DeckMotion.recent(true,3L,3,-1,DeckMotion.DESCENT_TICKS),"detached, absent or invalid contact");
         var treadCell=DeckMotion.landing(highTread,highTread);
         var top=new Vector3d(highTread.x,treadCell.getY()+1,highTread.z);
         require(treadCell.equals(new BlockPos(5,2,21))&&Boarding.supported(stair,empty,treadCell,top)
