@@ -20,9 +20,9 @@ def amount(box,item):
     return lambda r:contents(r[box])[item]
 
 
-def trace(name):
+def trace(name,root=ROOT):
     def file(ext):
-        return ROOT/(name+ext)
+        return root/(name+ext)
 
     def read(ext):
         with file(ext).open(encoding="utf-8",newline="") as f:
@@ -56,7 +56,7 @@ def trace(name):
     n=len(read('-frames.csv'))
     assert 'ground items in 3x3 chunks 0' in file('-world.txt').read_text(encoding='utf-8')
     print(name,len(ticks),ticks[0],ticks[-1])
-    films(name+'-frames.csv',n,[(name,0,n-1)],ROOT)
+    films(name+'-frames.csv',n,[(name,0,n-1)],root)
     return data
 
 
@@ -126,8 +126,8 @@ def faults():
 
 
 
-def shop():
-    data=trace("shop")
+def shop(root=ROOT):
+    data=trace("shop",root)
     assert seq(data,"dish")==["true"] and seq(data,"minimum")==["1"]
     assert seq(data,"clips")==["3"] and seq(data,"jam")==["false"]
     assert seq(data,amount("box","lantern"))==[1,0,1,0,1,0,1]

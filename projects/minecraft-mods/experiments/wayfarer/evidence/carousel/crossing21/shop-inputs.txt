@@ -1,0 +1,91 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 30 cmd tp @a 36.5 75 55.5 180 36
+49 8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+57 6 cmd time set 12800
+63 6 cmd clear @a
+69 6 cmd item replace entity @a hotbar.0 with minecraft:iron_nugget 8
+75 12 cmd place template minecraft:shed 33 70 49
+87 12 cmd place template minecraft:lamps 35 71 52
+99 14 cmd tp @a 37.50 71.15 55.72 180 16
+113 80 cmd gamemode survival @a
+193 16 rec ready
+209 19 aim 8 37.50 72.05 52.5
+228 12 shot workshop
+229 已将截图保存为workshop.png
+240 13 aim 8 39.5 71.96 52.5
+253 4 mark first
+257 6 pull
+263 7 tap
+263 RAY class_2339{x=39, y=71, z=52} (39.39000404208564, 72.0, 52.677591493686634) up 0 air SUCCESS
+263 take 1 lantern
+270 6 get
+270 bag 0.iron_nugget=8|8.lantern=1| eye (37.5, 72.68250000476837, 55.72) hit (39.39000404208564, 72.0, 52.677591493686634)
+276 42 aim 8 37.5 71.78 52.5
+318 7 shot draw
+319 已将截图保存为draw.png
+325 100 get
+325 bag 0.iron_nugget=8|8.lantern=1| eye (37.5, 72.68250000476837, 55.72) hit (37.5, 71.63997073283092, 52.0)
+425 12 shot relay
+425 已将截图保存为relay.png
+437 100 get
+437 bag 0.iron_nugget=8|8.lantern=1| eye (37.5, 72.68250000476837, 55.72) hit (37.5, 71.63997073283092, 52.0)
+537 8 shot refill
+537 已将截图保存为refill.png
+545 110 get
+545 bag 0.iron_nugget=8|8.lantern=1| eye (37.5, 72.68250000476837, 55.72) hit (37.5, 71.63997073283092, 52.0)
+655 8 shot counter
+656 已将截图保存为counter.png
+663 75 get
+663 bag 0.iron_nugget=8|8.lantern=1| eye (37.5, 72.68250000476837, 55.72) hit (37.5, 71.63997073283092, 52.0)
+738 14 aim 8 39.5 71.96 52.5
+752 5 mark second
+757 6 pull
+763 7 tap
+763 RAY class_2339{x=39, y=71, z=52} (39.39000404208564, 72.0, 52.677591493686634) up 1 lantern SUCCESS
+763 take 1 lantern
+770 15 get
+770 bag 0.iron_nugget=8|8.lantern=2| eye (37.5, 72.68250000476837, 55.72) hit (39.39000404208564, 72.0, 52.677591493686634)
+785 55 aim 8 37.5 71.78 52.5
+840 6 shot second
+841 已将截图保存为second.png
+846 150 get
+846 bag 0.iron_nugget=8|8.lantern=2| eye (37.5, 72.68250000476837, 55.72) hit (37.5, 71.63997073283092, 52.0)
+996 14 shot stock
+996 已将截图保存为stock.png
+1010 150 get
+1010 bag 0.iron_nugget=8|8.lantern=2| eye (37.5, 72.68250000476837, 55.72) hit (37.5, 71.63997073283092, 52.0)
+1160 20 aim 8 39.5 71.96 52.5
+1180 4 mark third
+1184 6 pull
+1190 7 tap
+1190 RAY class_2339{x=39, y=71, z=52} (39.39000404208564, 72.0, 52.677591493686634) up 2 lantern SUCCESS
+1190 take 1 lantern
+1197 68 aim 7 38.32 71.25 52.77
+1265 10 shot shortage
+1265 已将截图保存为shortage.png
+1275 45 get
+1275 bag 0.iron_nugget=8|8.lantern=3| eye (37.5, 72.68250000476837, 55.72) hit (38.32010160913681, 71.25, 52.76974245277199)
+1320 18 aim 0 37.5 71.5625 52.5
+1338 5 mark restock
+1343 10 tap
+1343 RAY class_2339{x=37, y=71, z=52} (37.5, 71.5625, 52.49957032059561) up 8 iron_nugget SUCCESS
+1353 10 shot returned
+1354 已将截图保存为returned.png
+1363 90 aim 7 37.5 71.69 52.51
+1453 9 shot transfer
+1454 已将截图保存为transfer.png
+1462 260 get
+1462 bag 8.lantern=3| eye (37.5, 72.68250000476837, 55.72) hit (37.5, 71.5625, 52.09674409430213)
+1722 14 aim 7 39.5 71.96 52.5
+1736 6 see
+1742 10 tap
+1742 RAY class_2339{x=39, y=71, z=52} (39.39000404208564, 72.0, 52.677591493686634) up 0 air SUCCESS
+1752 14 get
+1752 bag 8.lantern=3| eye (37.5, 72.68250000476837, 55.72) hit (39.39000404208564, 72.0, 52.677591493686634)
+1766 14 aim 7 37.5 71.95 52.5
+1780 12 shot final
+1780 已将截图保存为final.png
+1792 8 end
