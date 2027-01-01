@@ -89,7 +89,10 @@ final class WorkshopHint {
         else if(!bed.taught())title=text(bed.isEmpty()?"fill":"start");
         else if(missing!=Items.AIR){
             tint=GOLD;
-            title=text(bed.ordering()?supplyHint(bed,missing):"need",missing.getDescription().getString(),bed.missing(missing));
+            int n=bed.handCount(held);
+            if(n>0)title=text(aim==PatternPress.LID?"fill_now":"fill_lid",
+                    fit(mc.font,held.getItem().getDescription().getString(),72),n);
+            else title=text(bed.ordering()?supplyHint(bed,missing):"need",missing.getDescription().getString(),bed.missing(missing));
             if(bed.minimum()>0)title=text("progress",bed.reading(),bed.minimum(),title);
         }else return;
         // Keep all nine ingredients visible while aiming between rows.

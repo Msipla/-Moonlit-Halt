@@ -114,6 +114,26 @@ final class PatternPressTest {
         check(copy.ordering()&&copy.getUpdateTag().getBoolean("Call")&&copy.saveWithoutMetadata().getBoolean("Call"),"call is explicit");
         check(copy.stowed()&&copy.needsStow()&&copy.readyForAssembly(),"quiet feeder still needs a departure latch");
         check(copy.shortage(-1)==Items.WHEAT&&copy.missing(Items.WHEAT)==3,"three empty wheat cells");
+        var manual=bed();
+        manual.load(stored);
+        var bundle=new ItemStack(Items.WHEAT,7).setHoverName(Component.literal("summer"));
+        check(manual.handCount(bundle)==3&&bundle.getCount()==7&&manual.isEmpty(),"preview does not move grain");
+        check(manual.topUp(new ItemStack(Items.SUGAR,4))==0&&manual.isEmpty(),"different part");
+        check(manual.topUp(new ItemStack(Items.WHEAT))==1&&manual.getItem(3).getCount()==1,"partial");
+        manual.load(manual.saveWithoutMetadata());
+        check(manual.topUp(bundle)==2&&bundle.getCount()==5&&manual.missing(Items.WHEAT)==0,"finish one grid");
+        check(!manual.getItem(3).hasCustomHoverName()&&manual.getItem(4).getHoverName().getString().equals("summer")
+                &&manual.getItem(5).getCount()==1&&manual.topUp(bundle)==0,"preserve filled cell and incoming tags");
+        check(manual.removeItem(5,1).getCount()==1&&manual.topUp(bundle)==1&&bundle.getCount()==4,"refill one gap");
+        var traveling=new Carousel.Wheel(BlockPos.ZERO,Blocks.FURNACE.defaultBlockState());
+        traveling.setItem(0,new ItemStack(Items.WHEAT,2));
+        var inFlight=traveling.saveWithoutMetadata();
+        inFlight.putInt("Selection",0);inFlight.putInt("Ticks",10);inFlight.putBoolean("ForPress",true);
+        traveling.load(inFlight);
+        check(!traveling.deliverTo(manual)&&traveling.getItem(0).getCount()==2,"hand got there first");
+        manual.removeItem(5,1);
+        check(traveling.deliverTo(manual)&&traveling.getItem(0).getCount()==1
+                &&manual.topUp(bundle)==0&&bundle.getCount()==4,"feeder got there first");
         var limited=stored.copy();
         limited.putInt("Minimum",6);
         var shelf=bed();shelf.load(limited);
@@ -126,6 +146,7 @@ final class PatternPressTest {
             limited.putInt("Reading",reading);shelf.load(limited);
             boolean demand=reading>=0&&reading<6;
             check(shelf.ordering()==demand&&shelf.canPlaceItem(3,grain)==demand,"limit "+reading);
+            check(shelf.handCount(bundle)==(demand?3:0),"manual limit "+reading);
             check(shelf.getUpdateTag().getInt("Reading")==reading&&!shelf.saveWithoutMetadata().contains("Reading"),
                     "visible reading never persisted");
         }
@@ -133,6 +154,14 @@ final class PatternPressTest {
         check(shelf.minimum()==64&&shelf.saveWithoutMetadata().getInt("Minimum")==64,"limit clamp");
         shelf.load(stored);
         check(shelf.minimum()==0&&!shelf.waiting()&&shelf.ordering(),"legacy load resets limit");
+        for(var flag:new String[]{"Step","Parked"}){
+            var stop=stored.copy();
+            stop.putInt(flag,1);manual.load(stop);
+            check(manual.topUp(bundle)==0&&manual.isEmpty(),"no feed during "+flag);
+        }
+        manual.load(stored);
+        manual.setItem(10,new ItemStack(Items.GLASS_BOTTLE));
+        check(manual.topUp(bundle)==0&&bundle.getCount()==4,"take remainder first");
         var box=new net.minecraft.world.SimpleContainer(3);
         var batch=new ItemStack(Items.TORCH,4);
         check(PatternPress.Bed.measure(null,batch,6)==PatternPress.Bed.NO_BARREL,"no destination");

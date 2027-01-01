@@ -244,6 +244,23 @@ final class PatternPress extends BaseEntityBlock {
             for(int i:INPUT)if(wants(i)==item&&stock.get(i).isEmpty())n++;
             return n;
         }
+        // Fill one remembered grid, never the next batch. A feeder in transit
+        // still validates its target against these cells on arrival.
+        int handCount(ItemStack hand){
+            if(hand.isEmpty()||!taught()||parked||!stowed()||output()>=0||!needsBatch())return 0;
+            return Math.min(hand.getCount(),missing(hand.getItem()));
+        }
+        int topUp(ItemStack hand){
+            int left=handCount(hand);
+            if(left==0)return 0;
+            int count=left;
+            for(int i:INPUT)if(stock.get(i).isEmpty()&&wants(i)==hand.getItem()){
+                stock.set(i,hand.split(1));
+                if(--left==0)break;
+            }
+            sync();
+            return count;
+        }
         boolean remainder(){return output()>OUTPUT[0];}
         int output(){
             for(int i:OUTPUT)if(!stock.get(i).isEmpty())return i;
@@ -290,6 +307,14 @@ final class PatternPress extends BaseEntityBlock {
             if(output()>=0){
                 if(hand.isEmpty())give(p,output());else tip(p,"空手取走成品或余料");
                 return;
+            }
+            if(i==LID&&!hand.isEmpty()&&taught()){
+                int n=topUp(hand);
+                if(n>0){
+                    sound(SoundEvents.WOOD_PLACE,1.15f);
+                    p.displayClientMessage(Component.translatable("hint.wayfarer.workshop.added",n,hand.getCount()),true);
+                    return;
+                }
             }
             if(i>=0){
                 if(hand.isEmpty()&&!stock.get(i).isEmpty()){give(p,i);return;}
