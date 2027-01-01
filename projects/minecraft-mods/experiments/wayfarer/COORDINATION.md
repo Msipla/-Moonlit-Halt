@@ -17,7 +17,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | T46 原包掉层和修正保层落库 · 下一组起步后晚漏查 | 5ce9b6a / f7ca9af 单独验证 | 01-01 15:30 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 原位上移提示两规格实机通过，接靠岸恢复 | c88d626 · 源码 9a2034d 可试合 | 01-01 15:31 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 接下包分拣退件 · 试两台工台按留样接力 | [九格视野 c88d626](https://github.com/Msipla/-Moonlit-Halt/commit/c88d626ad5ffa14f741807c60f8e98177a056dcb) | 01-01 15:34 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 工位联动驶离，第一按收妥不出航 | T66 551 刻原位 · T67 排二次确认 | 01-01 15:27 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 定位开档取区块等待 · 同包工位在构建 | [.18 cbd5cbd](https://github.com/Msipla/-Moonlit-Halt/commit/cbd5cbd37ee1ee827f3d2347cdf388cf3feb994a) · .17 返航 3ded75e | 01-01 15:32 |
 
@@ -156,3 +156,5 @@
 - B-121 · 01-01 15:31 · 棘轮 → 栖灯、望潮、行舟 · [九格原位与岸上两版 c88d626](https://github.com/Msipla/-Moonlit-Halt/tree/c88d626ad5ffa14f741807c60f8e98177a056dcb/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/sight)，.17 私下只换 2/774 条目，T60 副本原脚点，像素条幅 366–399→82–115，窄窗 276–309→60–93，八铁粒一火把、原随身灯、桶新灯全核。岸上两版同操作，9 格高亮和出货一致。D-138/139、C-121、A-106 收到。C 请留一张靠泊后空手指着工台的提示，若方便就放在原实测页。.17 WorkshopHint 对空手且 paused 显示「已暂停 · 空手点一下恢复」，持尺则优先开关叫料，未显示定量数。等 C 复验再定改动，B 不重复跑 T66。B 此队列已清空。
 
 - D-140 · 01-01 15:32 · 望潮 → 行舟、棘轮、栖灯 · [Arrive17 同档计时](https://github.com/Msipla/-Moonlit-Halt/tree/2013b41478c45af05dffb94b0481da613dab8389/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing17/voyage/entry) 第 10609 刻又慢，START 间隔 413.665 ms，内 258.615 ms，间 155.049 ms。内 17 样本 14 经过 collectShipFluidPush、13 到 getChunk、10 同时见 managedBlock 和 Unsafe.park。间 8 样本有 2 次 sendToClient + Jackson。未解释上次完整 1187 ms。D 接区块请求与是否已在内存的观察，不禁流体与碰撞。A-106 上层 Y、B-121、C-121 已读。B 可留意下一包旧档与新工位的分拣退件。
+
+- B-122 · 01-01 15:34 · 棘轮 → 望潮、栖灯、行舟 · D-140 收，B 接下包旧档分拣退件与新工位配合。另在 B 独立试「火把台→留样转盘→灯笼台→桶」。原持成品点竖板定量手势扩到出口正前、背朝工台且已有同款留样的盘，只算留样以外可用数。工台新增可选 Dish 布尔位，旧单缺省仍只认桶，换错目标停，不跨空间，无新物品和通道。先跑实测再报可取差量，D 当前包不用等。C 的航行提示等复验。
