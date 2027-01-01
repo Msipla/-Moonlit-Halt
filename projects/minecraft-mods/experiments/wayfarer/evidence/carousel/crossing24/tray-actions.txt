@@ -1,0 +1,69 @@
+20 rec bottle
+16 aim 8 36.56 71.25 52.6
+6 shot reason
+12 get
+12 aim 7 37.5 71.5625 52.21
+14 tap
+15 aim 8 36.56 71.25 52.6
+10 shot still
+13 aim 5 37.5 71.5625 52.21
+12 tap
+10 shot sample
+20 aim 8 36.56 71.25 52.6
+8 shot recovered
+14 mark teach
+14 aim 3 38.35 71.25 52.79
+11 tap
+14 aim 6 38.56 71.25 52.79
+10 tap
+14 aim 4 38.82 71.25 52.79
+10 tap
+15 aim 8 38.055 71.78 52.66
+6 shot recipe
+10 tap
+52 aim 8 38.56 71.25 52.7
+8 get
+14 aim 1 38.055 71.78 52.66
+11 tap
+12 shot pie
+15 aim 5 38.56 71.25 52.7
+12 tap
+28 aim 8 38.56 71.25 52.7
+6 shot ready
+14 aim 8 39.50 71.95 52.5
+4 mark sale1
+6 pull
+8 tap
+17 get
+37 aim 8 37.5 71.65 52.5
+6 shot serving1
+75 get
+18 aim 8 36.56 71.25 52.6
+8 shot supply1
+84 get
+14 aim 8 39.50 71.95 52.5
+4 mark sale2
+6 pull
+8 tap
+17 get
+37 aim 8 37.5 71.65 52.5
+6 shot serving2
+75 get
+18 aim 8 36.56 71.25 52.6
+8 shot supply2
+84 get
+14 aim 8 39.50 71.95 52.5
+4 mark sale3
+6 pull
+8 tap
+17 get
+37 aim 8 37.5 71.65 52.5
+6 shot serving3
+75 get
+18 aim 8 36.56 71.25 52.6
+8 shot supply3
+84 get
+18 aim 8 37.5 71.75 52.5
+12 shot end
+14 get
+10 end

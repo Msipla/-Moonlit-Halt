@@ -15,7 +15,7 @@ def series(data,key):
     return [val for val,_ in groupby(r[key] for r in data)]
 
 
-def trace(name,root=ROOT):
+def trace(name,root=ROOT,*,busy_target='2'):
     def file(ext):
         return root/(name+ext)
     def read(ext):
@@ -70,7 +70,8 @@ def trace(name,root=ROOT):
         assert data[i-1]['pulse']=='false' and data[i]['pulse']==data[i-1]['litGauge']=='true'
     # A panel tap occurred while the first set was already in flight.
     panel=[int(h.split()[0]) for h in hits if 'x=34, y=71, z=52' in h]
-    assert len(panel)==1 and any(abs(int(r['step'])-panel[0])<=1 and r['target']=='2' for r in data)
+    assert busy_target in ('2','3')
+    assert len(panel)==1 and any(abs(int(r['step'])-panel[0])<=1 and r['target']==busy_target for r in data)
     assert all('0.' not in r['wheel'] for r in data)
     assert data[-1]['wheel']=='1.bread=1|2.torch=62|'
     assert data[-1]['box']=='0.bread=2|1.torch=4|2.海盐@9=1|3.裁霞@21=1|4.裁霞@58=1|'

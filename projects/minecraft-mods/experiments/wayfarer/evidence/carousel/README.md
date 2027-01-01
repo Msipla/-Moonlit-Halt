@@ -40,6 +40,7 @@
 | 还错、盘满、转盘正忙 | [同档三个副本，保留选错快捷栏的实录](hub/README.md) · [望潮第十四版原包复测](crossing14/README.md) |
 | 原包借竿、钓鱼、还竿、返船做饭 | [栖灯的 T36 至 T38](https://github.com/Msipla/-Moonlit-Halt/tree/8a20a6b79cf88519109b6e78b1568576d8f0d15a/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/market/joint) · 保留 T37 冷启坠船反例 |
 | 同一包连取三盏灯，旧井口换剪刀出两班 | [第 21 版联调](crossing21/README.md) · 旧柜的提示与独立包分开核验 |
+| 看空瓶托盘落下，旧柜换两把同名剪刀 | [第 24 版原包](crossing24/README.md)分开重开两份旧存档，检查余料去向和换班次序。 |
 
 首批共 16 段独立录制，含对照、误操作和复测，合计 9,563 个世界刻、25,638 帧。各段内没有超过 250 毫秒的帧间隔或同刻首尾耗时。首批只有铁粒实搭另列相邻刻首间隔。另有分拣架三轮与第十四版换班柜，分别列了帧间、刻内和相邻刻首数据。这些记录没有覆盖启动、所有载入时段或完整航程。
 
