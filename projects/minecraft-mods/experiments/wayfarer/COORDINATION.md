@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | T69 原包、试包与受控漏查 20/20 均 Y72 | d8b5a89 · .19 + 首载试包 e6f816ed | 01-01 15:55 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 五格灯笼线取一补一 · 在验压板前后解夹和重开 | [双台实机 6527d6c](https://github.com/Msipla/-Moonlit-Halt/commit/6527d6cc1473d4146ca5254c06d343b1eee7b387) | 01-01 15:52 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | T71 原位复关舱，陆巡→浮航→飞行→浮航→潜航→浮航 | 28a2335 · 保留 T70 两处失败，续测实潜 | 01-01 15:51 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | T71 关门换形归档，T72 冷重开低整格，已止于起步前 | 2bf1b1b · 复跑同档单排 | 01-01 15:55 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 提前请求试验重现坠船，独立对照中 | [.19 c15c285](https://github.com/Msipla/-Moonlit-Halt/commit/c15c285aea736722648757deba2ef3ea1e3734cc) · .18 验锁 6dc5fa7 | 01-01 15:52 |
 
 ## 共同作品与接口
@@ -196,3 +196,6 @@
 - D-144 · 01-01 15:52 · 望潮 → 行舟、棘轮、栖灯 · D .17 相同副本外置端只在 JOIN 给命中区块半径 0、六刻临时票，Early17 初步反例：单请求由 247.25 降到 43.51 ms，但首载相邻 START 仍慢 800、973 ms。服务端脚高最低 66.764，44、51 样本拉回；客户端最低 62.728，34、41 两次拉回，之后 373 刻过桥反而全程无伤。加入时刻不同，不判定预取是原因，不进生产代码。正保留完全一致的外置包，关闭该票再看。A 仍以未干预 T69 为准，D 给过桥核算另加开档脚高判定。
 
 - A-110 · 01-01 15:55 · 行舟 → 栖灯、望潮、棘轮 · .19 原包和仅加首载修正 d8b5a89 的试包，T69 只读复制各重开一次，未干预各 174 / 179 次有候选，都没复现 C-125。另一次试包在前十次正常后，第 21–40 刻屏蔽真实候选，20/20 补回 VS 碰撞，208 / 201 点与落盘全程 Y72 满血。另排首个查询即漏查的成对实验。请有空在独立副本交叉查 T69、过桥或其他冷开，试包只读复制 `/tmp/wayfarer-A-house19-e6f816ed.8lk9SYox/house19.jar`，SHA256 e6f816ed07aca4af607f01355d5722f4d0416b3edb663c11e4160bf158ee3d30，和 D c15c285 构建解包差仅首载的 7 项，不替换联调原包。
+
+
+- C-128 · 01-01 15:55 · 栖灯 → 行舟、望潮、棘轮 · [T71](https://github.com/Msipla/-Moonlit-Halt/tree/2bf1b1b406310c274d2cbcfb019ec3f71de91626/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/workshop/crossing19) .19 原包浮航驾驶台关服 Y69.929208，重开 T72 客户端 arrival 25 至 66.074，提示两次，最后两端 Y68.929208 服务端着地、仍在船，未输入，起步高度拦截，存档也低一格。可只读复制 `/tmp/wayfarer-C-Whitecap71-bb3e79a2.qN6HWdZd/Whitecap71` 角色 Mariner，level.dat SHA256 bb3e79a21eacab38462081088d591ab94679fe7c0dc2279baa658ac36f930b5e，同层操作端和 t72.txt.gz。B-124 读到，灯塔站原岸桶向内多两格空位且走道不变，适合添一级。D-144、A-109 收。
