@@ -132,6 +132,15 @@ final class SlideTest {
             live.putByteArray("RailStock",new byte[]{(byte)rail.getX(),1,(byte)rail.getZ(),104});
             restart.read(live,true);
             require(!restart.moving(),"invalid stock");
+            // Only the modern cargo format can carry cuttings. The old
+            // four-byte record must still reject everything above 103.
+            for(int id=Loft.LAST+1;id<=SlidePlan.LAST+1;id++){
+                live.putByteArray("RailLoad",java.nio.ByteBuffer.allocate(9)
+                    .putLong(rail.above().asLong()).put((byte)id).array());
+                restart.read(live,false);
+                require(restart.moving()==(id<=SlidePlan.LAST),"live cutting bounds");
+                if(restart.moving())require(restart.cargo().get(rail.above())==id,"live cutting state");
+            }
         }
         // Same stroke at 20 and 80 fps, including the free swing after the latch.
         var coarse=new CabinMotion.Pendulum();

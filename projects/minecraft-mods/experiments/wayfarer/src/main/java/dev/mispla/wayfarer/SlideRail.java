@@ -48,7 +48,7 @@ final class SlideRail extends Block {
     /** Retain a solid source, its exact material and no item drop while the renderer moves.
      * Even if the controller is broken or unloaded, the block itself can recover. */
     static final class Shoe extends Block {
-        static final IntegerProperty ID=IntegerProperty.create("stock",1,Loft.LAST);
+        static final IntegerProperty ID=IntegerProperty.create("stock",1,SlidePlan.LAST);
         Shoe(){super(Properties.of().strength(-1,3600000).noOcclusion()
             .lightLevel(s->SlidePlan.material(s.getValue(ID)).getLightEmission())
             .noLootTable().pushReaction(PushReaction.BLOCK));}

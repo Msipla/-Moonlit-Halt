@@ -1,0 +1,10 @@
+{"parent":"minecraft:block/block",
+ "textures":{"pin": "wayfarer:block/nook_brass", "tag": "minecraft:block/red_concrete", "bud": "wayfarer:block/nook_flax"},
+ "elements":[
+  {"from":[10.1,2,12],"to":[13.7,4.3,12.38],"faces":{"north":{"texture":"#pin"},"east":{"texture":"#pin"},"south":{"texture":"#pin"},"west":{"texture":"#pin"},"up":{"texture":"#pin"},"down":{"texture":"#pin"}}},
+  {"from":[10.42,2.36,12.33],"to":[13.38,3.98,12.5],"faces":{"north":{"texture":"#tag"},"east":{"texture":"#tag"},"south":{"texture":"#tag"},"west":{"texture":"#tag"},"up":{"texture":"#tag"},"down":{"texture":"#tag"}}},
+  {"from":[2.4,9.1,9.32],"to":[3.57,10.53,10.38],"faces":{"north":{"texture":"#bud"},"east":{"texture":"#bud"},"south":{"texture":"#bud"},"west":{"texture":"#bud"},"up":{"texture":"#bud"},"down":{"texture":"#bud"}}},
+  {"from":[9.36,8.1,9.25],"to":[10.51,9.55,10.46],"faces":{"north":{"texture":"#bud"},"east":{"texture":"#bud"},"south":{"texture":"#bud"},"west":{"texture":"#bud"},"up":{"texture":"#bud"},"down":{"texture":"#bud"}}},
+  {"from":[5.28,11.2,4.75],"to":[6.42,12.4,5.96],"faces":{"north":{"texture":"#bud"},"east":{"texture":"#bud"},"south":{"texture":"#bud"},"west":{"texture":"#bud"},"up":{"texture":"#bud"},"down":{"texture":"#bud"}}}
+ ]
+}

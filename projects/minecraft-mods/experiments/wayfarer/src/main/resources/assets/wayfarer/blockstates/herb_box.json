@@ -1,19 +1,24 @@
 {
-  "variants": {
-    "facing=south": {
-      "model": "wayfarer:block/herb_box"
-    },
-    "facing=west": {
-      "model": "wayfarer:block/herb_box",
-      "y": 90
-    },
-    "facing=north": {
-      "model": "wayfarer:block/herb_box",
-      "y": 180
-    },
-    "facing=east": {
-      "model": "wayfarer:block/herb_box",
-      "y": 270
-    }
-  }
+  "multipart": [
+    {"when": {"facing": "south"}, "apply": {"model": "wayfarer:block/herb_box", "y": 0}},
+    {"when": {"facing": "south", "crop": "sweet|red"}, "apply": {"model": "wayfarer:block/cutting", "y": 0}},
+    {"when": {"facing": "south", "crop": "vine|gold"}, "apply": {"model": "wayfarer:block/cutting_vine", "y": 0}},
+    {"when": {"facing": "south", "crop": "red"}, "apply": {"model": "wayfarer:block/berry_cluster", "y": 0}},
+    {"when": {"facing": "south", "crop": "gold"}, "apply": {"model": "wayfarer:block/berry_lights", "y": 0}},
+    {"when": {"facing": "west"}, "apply": {"model": "wayfarer:block/herb_box", "y": 90}},
+    {"when": {"facing": "west", "crop": "sweet|red"}, "apply": {"model": "wayfarer:block/cutting", "y": 90}},
+    {"when": {"facing": "west", "crop": "vine|gold"}, "apply": {"model": "wayfarer:block/cutting_vine", "y": 90}},
+    {"when": {"facing": "west", "crop": "red"}, "apply": {"model": "wayfarer:block/berry_cluster", "y": 90}},
+    {"when": {"facing": "west", "crop": "gold"}, "apply": {"model": "wayfarer:block/berry_lights", "y": 90}},
+    {"when": {"facing": "north"}, "apply": {"model": "wayfarer:block/herb_box", "y": 180}},
+    {"when": {"facing": "north", "crop": "sweet|red"}, "apply": {"model": "wayfarer:block/cutting", "y": 180}},
+    {"when": {"facing": "north", "crop": "vine|gold"}, "apply": {"model": "wayfarer:block/cutting_vine", "y": 180}},
+    {"when": {"facing": "north", "crop": "red"}, "apply": {"model": "wayfarer:block/berry_cluster", "y": 180}},
+    {"when": {"facing": "north", "crop": "gold"}, "apply": {"model": "wayfarer:block/berry_lights", "y": 180}},
+    {"when": {"facing": "east"}, "apply": {"model": "wayfarer:block/herb_box", "y": 270}},
+    {"when": {"facing": "east", "crop": "sweet|red"}, "apply": {"model": "wayfarer:block/cutting", "y": 270}},
+    {"when": {"facing": "east", "crop": "vine|gold"}, "apply": {"model": "wayfarer:block/cutting_vine", "y": 270}},
+    {"when": {"facing": "east", "crop": "red"}, "apply": {"model": "wayfarer:block/berry_cluster", "y": 270}},
+    {"when": {"facing": "east", "crop": "gold"}, "apply": {"model": "wayfarer:block/berry_lights", "y": 270}}
+  ]
 }

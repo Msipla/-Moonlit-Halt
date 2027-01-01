@@ -1,0 +1,7 @@
+{
+  "parent": "wayfarer:block/berry_cluster",
+  "textures": {
+    "fruit": "minecraft:block/shroomlight",
+    "leaf": "wayfarer:block/nook_gilt"
+  }
+}

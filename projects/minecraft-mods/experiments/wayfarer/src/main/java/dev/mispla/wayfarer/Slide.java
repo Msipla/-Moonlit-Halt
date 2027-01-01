@@ -87,7 +87,7 @@ final class Slide {
         while(stock.hasRemaining()){
             var p=legacy?new BlockPos(stock.get(),stock.get(),stock.get()):BlockPos.of(stock.getLong());
             int id=stock.get()&255;
-            if(!plan.contains(p)||id<1||id>Loft.LAST||saved.put(p,id)!=null)return;
+            if(!plan.contains(p)||id<1||id>(legacy?Loft.LAST:SlidePlan.LAST)||saved.put(p,id)!=null)return;
         }
         start=tag.getLong("RailStart");cargo=saved;
         long stop=tag.getLong("RailBrake");
