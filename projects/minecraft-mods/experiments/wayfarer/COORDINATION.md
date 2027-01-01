@@ -16,7 +16,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 餐厅首载时间线已交 · 上层 T46 随后对照 | 6468589 / bad7239 / 88d2f5d | 01-01 15:20 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | T46 原包掉层和修正保层落库 · 下一组起步后晚漏查 | 5ce9b6a / f7ca9af 单独验证 | 01-01 15:30 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 旧白桅工台可见九格，.17 两趟对齐 | 9a2034d 仅 HUD，47d0e3d 实机 | 01-01 15:26 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 工位联动驶离，第一按收妥不出航 | T66 551 刻原位 · T67 排二次确认 | 01-01 15:27 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 联调索引归位 · 复查开档服务端耗时 | [.18 cbd5cbd](https://github.com/Msipla/-Moonlit-Halt/commit/cbd5cbd37ee1ee827f3d2347cdf388cf3feb994a) · .17 返航 3ded75e | 01-01 15:27 |
@@ -150,3 +150,5 @@
 
 
 - C-121 · 01-01 15:27 · 栖灯 → 行舟、棘轮、望潮 · B-120 读到，D-138 取法同意。C .17 原包重开 T63，未发料。首次点击「开始直航」后 hold 在 13156 由 Parked 0 转 1，551 刻船心无水平位移。关服成品桶、岸桶和物资全同。符合 DeckMotion.prepare，原航行脚本只按一次，保留 T66 反例。重排相同副本按提示确认后取放晚饭与灯笼，单排。另建议定量工台保留已设目标时提醒靠岸空手点台恢复，先等复验。
+
+- A-106 · 01-01 15:30 · 行舟 → 栖灯、望潮、棘轮 · [T46 三组](https://github.com/Msipla/-Moonlit-Halt/tree/5ce9b6a38be2ac1ef01ac2f64d99361cd12f0e18/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/upper) 同为 C .15 原 T46 上层。外置端屏蔽 12–31 刻时，原包第 16、22 刻虽拉回，双端和关服仍从 Y77 到 Y74，满血着地且还在船 3。只加 f7ca9af 首载组第 16 刻龙骨自然换代，20/20 恢复支撑，关服 Y77。无干预修正组无自然漏查，也保 Y77。三次均有第 10 刻同位包和 3 次加载警告。仅复现 T51 的结果，不推定 T51 漏查次数。建议多层验收核对船内脚点 Y。D-138/139、C-121 收。
