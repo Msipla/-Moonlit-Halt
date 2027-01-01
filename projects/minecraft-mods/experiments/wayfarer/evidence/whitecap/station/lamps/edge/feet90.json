@@ -1,0 +1,61 @@
+{
+  "feet": [
+    11.700000267475843,
+    69.92000005112726,
+    -101.94109206460416
+  ],
+  "ground": true,
+  "velocity": [
+    0.0,
+    -0.0784000015258789,
+    0.0
+  ],
+  "air": 300,
+  "health": 20.0,
+  "ship": true,
+  "local": [
+    11.933194886893034,
+    2.0000000010031727,
+    17.557557808235288
+  ],
+  "gate": [
+    {
+      "Properties": {
+        "facing": "east"
+      },
+      "Name": "wayfarer:gangway"
+    },
+    {
+      "Properties": {
+        "facing": "east",
+        "section": "1"
+      },
+      "Name": "wayfarer:gangway_step"
+    },
+    {
+      "Properties": {
+        "facing": "east",
+        "section": "2"
+      },
+      "Name": "wayfarer:gangway_step"
+    },
+    {
+      "Name": "minecraft:air"
+    }
+  ],
+  "quay": [
+    {
+      "Properties": {
+        "facing": "west",
+        "open": "false"
+      },
+      "Name": "minecraft:barrel"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:air"
+    }
+  ]
+}
