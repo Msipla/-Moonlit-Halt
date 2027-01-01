@@ -1,0 +1,3 @@
+ground items in 3x3 chunks 1
+(34.75438888579533, 72.5625, 57.64488101767522) {id: "minecraft:torch", Count: 1b}
+bag slots 2

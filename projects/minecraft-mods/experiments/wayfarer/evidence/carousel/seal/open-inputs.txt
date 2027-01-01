@@ -1,0 +1,28 @@
+0 READY zh_cn 面包
+1 7 cmd item replace entity @a hotbar.1 with minecraft:coal{display:{Name:'{"text":"船煤"}'}}
+8 50 rec return
+58 16 aim 8 35.5 72 57.5
+74 8 mark open
+82 16 tap
+82 RAY class_2339{x=35, y=71, z=57} (35.5002590134766, 72.0, 57.49968743286787) up 0 air SUCCESS
+98 14 get
+98 bag 1.船煤=1|3.link_rule=1|4.iron_nugget=1| eye (34.95, 72.62000000476837, 59.5) hit (35.5002590134766, 72.0, 57.49968743286787)
+112 12 aim 1 34.5 72.5625 57.5
+124 15 tap
+124 RAY class_2339{x=34, y=72, z=57} (34.499139160330785, 72.5625, 57.49671818113917) up 1 coal SUCCESS
+139 12 aim 8 34.5 72.5625 57.5
+151 7 mark send
+158 12 tap
+158 RAY class_2339{x=34, y=72, z=57} (34.499139160330785, 72.5625, 57.49671818113917) up 0 air SUCCESS
+170 7 aim 8 35.5 72.1 57.5
+177 12 shot near
+178 已将截图保存为near.png
+189 44 get
+189 bag 3.link_rule=1|4.iron_nugget=1| eye (34.95, 72.62000000476837, 59.5) hit (35.605967940051215, 72.0, 57.11541215105763)
+233 13 aim 8 35.5 72 57.5
+246 5 see
+251 10 tap
+251 RAY class_2339{x=35, y=71, z=57} (35.5002590134766, 72.0, 57.49968743286787) up 0 air SUCCESS
+261 18 get
+261 bag 3.link_rule=1|4.iron_nugget=1| eye (34.95, 72.62000000476837, 59.5) hit (35.5002590134766, 72.0, 57.49968743286787)
+279 10 end

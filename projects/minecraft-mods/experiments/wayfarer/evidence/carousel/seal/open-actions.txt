@@ -1,0 +1,19 @@
+7 cmd item replace entity @a hotbar.1 with minecraft:coal{display:{Name:'{"text":"船煤"}'}}
+50 rec return
+16 aim 8 35.5 72 57.5
+8 mark open
+16 tap
+14 get
+12 aim 1 34.5 72.5625 57.5
+15 tap
+12 aim 8 34.5 72.5625 57.5
+7 mark send
+12 tap
+7 aim 8 35.5 72.1 57.5
+12 shot near
+44 get
+13 aim 8 35.5 72 57.5
+5 see
+10 tap
+18 get
+10 end
