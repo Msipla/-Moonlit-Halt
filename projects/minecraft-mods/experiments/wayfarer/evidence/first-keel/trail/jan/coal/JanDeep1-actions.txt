@@ -1,0 +1,59 @@
+stage 2 step=64 ms=3155
+cut class_2338{x=-44, y=63, z=-257} Block{minecraft:stone}
+stage 3 step=81 ms=4019
+south 3 (-43.30000001192093, 63.231523797587016, -256.4051688615789) stone=19
+stage 2 step=92 ms=4548
+cut class_2338{x=-44, y=64, z=-256} Block{minecraft:stone}
+cut class_2338{x=-44, y=63, z=-256} Block{minecraft:stone}
+cut class_2338{x=-44, y=62, z=-256} Block{minecraft:stone}
+stage 3 step=150 ms=7455
+stage 2 step=161 ms=7998
+cut class_2338{x=-44, y=63, z=-255} Block{minecraft:stone}
+south 2 (-43.30000001192093, 62.0, -255.30000001192093) stone=23
+cut class_2338{x=-44, y=62, z=-255} Block{minecraft:stone}
+cut class_2338{x=-44, y=61, z=-255} Block{minecraft:stone}
+stage 3 step=219 ms=10886
+stage 2 step=230 ms=11441
+cut class_2338{x=-44, y=62, z=-254} Block{minecraft:stone}
+cut class_2338{x=-44, y=61, z=-254} Block{minecraft:stone}
+south 2 (-43.30000001192093, 61.0, -254.30000001192093) stone=27
+cut class_2338{x=-44, y=60, z=-254} Block{minecraft:stone}
+stage 3 step=288 ms=14366
+stage 2 step=299 ms=14901
+cut class_2338{x=-44, y=61, z=-253} Block{minecraft:stone}
+cut class_2338{x=-44, y=60, z=-253} Block{minecraft:stone}
+cut class_2338{x=-44, y=59, z=-253} Block{minecraft:stone}
+stage 3 step=357 ms=17785
+south 3 (-43.30000001192093, 60.0, -253.05049199713176) stone=31
+stage 2 step=368 ms=18350
+cut class_2338{x=-44, y=60, z=-252} Block{minecraft:stone}
+cut class_2338{x=-44, y=59, z=-252} Block{minecraft:stone}
+cut class_2338{x=-44, y=58, z=-252} Block{minecraft:stone}
+stage 3 step=426 ms=21246
+stage 2 step=437 ms=21785
+cut class_2338{x=-44, y=59, z=-251} Block{minecraft:stone}
+south 2 (-43.30000001192093, 58.0, -251.30000001192093) stone=35
+cut class_2338{x=-44, y=58, z=-251} Block{minecraft:stone}
+cut class_2338{x=-44, y=57, z=-251} Block{minecraft:stone}
+stage 3 step=495 ms=24689
+stage 2 step=506 ms=25251
+cut class_2338{x=-44, y=58, z=-250} Block{minecraft:stone}
+cut class_2338{x=-44, y=57, z=-250} Block{minecraft:stone}
+south 2 (-43.30000001192093, 57.0, -250.30000001192093) stone=39
+cut class_2338{x=-44, y=56, z=-250} Block{minecraft:stone}
+stage 3 step=564 ms=28134
+stage 2 step=575 ms=28689
+stage 4 step=579 ms=28890
+light class_2338{x=-44, y=57, z=-250} SUCCESS
+stage 5 step=584 ms=29146
+stage 2 step=593 ms=29601
+cut class_2338{x=-44, y=57, z=-249} Block{minecraft:stone}
+cut class_2338{x=-44, y=56, z=-249} Block{minecraft:stone}
+south 2 (-43.30000001192093, 56.0, -249.30000001192093) stone=42
+cut class_2338{x=-44, y=55, z=-249} Block{minecraft:stone}
+stage 3 step=651 ms=32490
+stage 2 step=662 ms=33037
+exposed class_2338{x=-45, y=55, z=-249} Block{minecraft:coal_ore}
+inspect ore at=(-43.30000001192093, 55.0, -248.30000001192093) step=666 stone=44
+stage 9 step=666 ms=33254
+已将截图保存为JanTrail1-mine666.png

@@ -1,0 +1,5 @@
+50 recipes covered by advancements (static)
+tick 4378 18 known ['salon', 'writing_desk']
+new ['wayfarer:cabin_sconce', 'wayfarer:cup_rail', 'wayfarer:day_berth', 'wayfarer:drop_table', 'wayfarer:enamel_panel', 'wayfarer:fitted_locker', 'wayfarer:herb_box', 'wayfarer:log_shelf', 'wayfarer:pantry_hatch', 'wayfarer:pendant', 'wayfarer:ribbed_ceiling', 'wayfarer:roller_blind', 'wayfarer:salon_chair', 'wayfarer:sea_rug', 'wayfarer:sun_rug', 'wayfarer:teak_floor', 'wayfarer:tide_clock', 'wayfarer:writing_desk']
+tick 5045 18 known ['salon', 'writing_desk']
+new []

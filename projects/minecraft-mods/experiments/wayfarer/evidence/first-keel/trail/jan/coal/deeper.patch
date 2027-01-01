@@ -1,0 +1,11 @@
+--- SouthCut.java
++++ SouthCut.java
+@@ -14,7 +14,7 @@
+ public class SouthCut extends Quarry {
+     final int limit=Integer.parseInt(System.getenv().getOrDefault("CUT","14"));
+     int ledge;
+-    int lastLight=-10;
++    int lastLight=7;
+     BlockPos marker;
+     void hand(Minecraft c,Item i){
+         var at=slot(c,i);

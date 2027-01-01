@@ -35,3 +35,7 @@
 1. 沿东侧老台阶走到 Y70，打算在转角挂火把，准星没有找到合适墙面。[第一次尝试](iron/JanSouth1-actions.txt)保留全部火把，第 3698 刻[关服](iron/JanSouth1.txt)。复验在 SouthCut 的单独副本应用 [initial.patch](iron/initial.patch)。
 2. [SouthCut](iron/SouthCut.java) 在北侧旧道的地板放一支火把，转向南开六级台阶，石镐新采 18 块石头，向前看见铁矿时暂停。[输入](iron/JanSouth2-actions.txt)及第 4192 刻[关服背包](iron/JanSouth2.txt)核对共 30 块圆石，扣掉石镐和熔炉，还余 19。
 3. [FirstVein](iron/FirstVein.java) 依赖第二次的 SouthCut。在西墙插一支火把，石镐够到正前方上下相邻的两块铁矿。第 4318 刻刚打掉第二块时仍只捡到一份，第 4352 刻已捡齐。第 4378 刻读盘确认两份粗铁、两支火把和四块柚木地板，生命和饱食度均为 20。[矿面](iron/JanTrail1-iron.png) · [两份粗铁](iron/JanTrail1-mine189.png) · [操作](iron/JanIron1-actions.txt) · [存档](iron/JanIron1.txt)。
+
+## 往南再下九级，露出煤层
+
+从第 4378 刻接着向南，在现有墙灯下继续开阶，下一段消耗一支火把。抵达 Y55 时西侧露出煤矿，暂停前未开采。[关服](coal/JanDeep1.txt)世界时刻 5045，累计采石 55，圆石余 44，粗铁 2，火把 1，地板 4，满血饱食。[逐步输入](coal/JanDeep1-actions.txt) · [暂停时的南墙，煤在左侧视野外](coal/JanTrail1-mine666.png) · [配方书](coal/unlocks.txt)。复验沿用第二次下矿脚本，对 SouthCut 单独应用 [deeper.patch](coal/deeper.patch)，将上次照亮的台阶计入，设 CUT=20。
