@@ -52,7 +52,7 @@ def load(name, build):
         turns = [float(a[1]) for s,a in zip(sea,angles) if
                  int(leg[0]["step"]) <= int(s[1]) < int(leg[0]["step"])+35]
         # The daybed next to the last step is 7/16 above the deck.
-        end = 2.4375 if phase=="19" and name=="riser23" else last
+        end = 2.4375 if phase=="19" and name in ("riser23","stairs24") else last
         require(len(y)>=35 and abs(y[-1]-end)<.001 and abs(y[0]-first)<.5 and
                 any(abs(h-last)<.001 for h in y) and
                 min(y)>1.999 and max(y)<7.001 and
@@ -150,6 +150,40 @@ def second_attempt():
     require(not upper and not outside, "different landing")
     print("arrived, neither previous gap sampled")
 
+
+def crossing24():
+    folder,e,sea,desk,outside = load("stairs24","65b2711b")
+    off = [r for r in sea if r[9]=="false"]
+    require([s[0] for s in off]==["15895","15901"] and outside==["15901"]
+            and all(math.dist(list(map(float,s[6:9])),p)<.0001 for s,p in zip(off,(
+                (5.65049,4.92160,21.34891),(5.656246, 3.921603, 22.41281))))
+            and "驾驶员离开基地" in data(e,"OK")[-1]
+            and next(r for r in sea if int(r[0])>15895 and r[12]=="true")[0]=="15904"
+            and abs(float(sea[-1][4])+65.55)<.01, "incomplete voyage")
+    server = check.rows(folder,"server")
+    ticks = [r for r in server if r["event"]=="server_end"]
+    errors, _, queued = check.pairs(server,ticks)
+    require(len(ticks)==len(sea)==1635 and len(errors)==1395 and queued==1391 and
+            all(t["world"]==s[0] and t["same"]=="true" for t,s in zip(ticks,sea)), "contacts")
+    track = [r for r in server if r["event"] in ("ship_in","ship_out","walk_in","walk_out")]
+    direct, crossed = [], []
+    for first,sent,walk,applied in zip(*(track[i::4] for i in range(4)),strict=True):
+        gap = math.dist(vec(first,"packet_ship_local_"),vec(applied,"local_"))
+        if first["world"]!=walk["world"]:
+            held, = [t for t in ticks if t["world"]==walk["world"]]
+            require(int(sent["elapsed_ns"]) < int(held["elapsed_ns"]) < int(walk["elapsed_ns"])
+                    and vec(held,"queued_")==vec(sent,"queued_") and gap<1e-6, "crossing")
+            crossed.append(first["world"])
+        if math.isfinite(float(sent["queued_z"])):
+            require(gap<1e-6, "unexpected error")
+        else:
+            direct.append((sent["world"],round(gap,6)))
+    end = [r["world"] for r in ticks if math.dist(vec(r,"local_"),vec(r,"contact_"))>1e-6]
+    require(crossed==["14881"] and direct==[("15895",.594653),("15896",.569623),
+            ("15901",.146484),("15902",.083645)] and end==["15896","15897","15902","15903"],
+            "unpaired")
+    print("crossing.24",direct,"crossed",crossed)
+
 if __name__=="__main__":
     if len(sys.argv)>1:
         print(json.dumps(floor(Path(sys.argv[1])),indent=2))
@@ -157,3 +191,4 @@ if __name__=="__main__":
         original()
         first_attempt()
         second_attempt()
+        crossing24()
