@@ -1,0 +1,18 @@
+trace Quay17.txt.gz
+frame 732 median/p95/p99/max ms 30.07 47.705 71.697 148.388 over250 0 at step/tick 309
+start 512 median/p95/p99/max ms 49.997 52.841 84.757 427.937 over250 1 at step/tick 10609
+entry 125 y range 69.92000053686603 69.92000053686606
+arrival 105 y range 69.92000053686604 69.92000053686606
+probe failures []
+arrivals ['lip', 'ashore', 'awning', 'turn', 'tread', 'return']
+cross 373 ticks 10740 11112
+bridge [('2', 10740), ('1', 11019), ('0', 11025)] aboard [('true', 10740), ('false', 10846), ('true', 10948)] water [('false', 10740)]
+ground [('true', 10740), ('false', 10951), ('true', 10952)]
+world Quay17.txt.gz
+entry ground, then aboard if on server [(['true', 'false'], '1'), (['true', 'true'], '26')]
+arrival ground, then aboard if on server [(['true'], '1')]
+section from first sample 10739 11112
+render 588 median/p95/p99/max ms 29.522 43.347 56.388 148.388 over250 0 at step/tick 309
+server START 373 median/p95/p99/max ms 50.01 51.585 54.123 75.943 over250 0 at step/tick 10939
+ashore peak X 14.642433267686737 min Y 69.92000003641219
+off ground [('10951', '11.655694286314771', '70.0')]
