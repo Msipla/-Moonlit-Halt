@@ -1,0 +1,42 @@
+Early17 ms from server START 10600
+arm ['true', '10613', 'false'] 661.725 661.77
+visibility ['0', '10613', 'false', 'none'] 937.284
+visibility ['1', '10614', 'true', 'minecraft:full'] 1821.034
+visibility ['2', '10615', 'true', 'minecraft:full'] 2381.267
+visibility ['3', '10616', 'true', 'minecraft:full'] 2430.405
+visibility ['4', '10617', 'true', 'minecraft:full'] 2441.386
+JOIN during START 10612 first visible relative to JOIN ms 1159.309
+10611 start 508.9 inside 39.429 until next START 43.734
+10612 start 552.634 inside 384.587 until next START 799.945
+10613 start 1352.578 inside 468.324 until next START 972.763
+10614 start 2325.342 inside 55.878 until next START 83.648
+10615 start 2408.99 inside 19.584 until next START 24.192
+10620 start 2459.993 inside 5.294 until next START 6.259
+10640 start 2708.138 inside 53.608 until next START 55.135
+10660 start 3708.353 inside 19.723 until next START 45.04
+10700 start 5701.737 inside 8.648 until next START 50.095
+first frame 1874.078 relative to JOIN 1212.353
+maximum interval 972.763
+entry ground, aboard 1 44
+entry lowest feet 66.7638516362879
+Late17 ms from server START 10600
+arm ['false', '10610', 'false'] 563.755 563.756
+visibility ['0', '10610', 'false', 'none'] 725.441
+visibility ['1', '10611', 'true', 'minecraft:full'] 1039.003
+visibility ['2', '10612', 'true', 'minecraft:full'] 1360.809
+visibility ['3', '10613', 'true', 'minecraft:full'] 1396.054
+visibility ['4', '10614', 'true', 'minecraft:full'] 1414.115
+JOIN during START 10609 first visible relative to JOIN ms 475.249
+10608 start 359.082 inside 58.802 until next START 59.477
+10609 start 418.559 inside 306.748 until next START 349.078
+10610 start 767.638 inside 271.338 until next START 408.084
+10611 start 1175.722 inside 185.038 until next START 205.001
+10612 start 1380.723 inside 15.279 until next START 17.676
+10620 start 1493.273 inside 6.39 until next START 7.584
+10640 start 1962.996 inside 34.743 until next START 45.764
+10660 start 2958.906 inside 12.031 until next START 49.972
+10700 start 4958.786 inside 9.364 until next START 50.039
+first frame 1903.662 relative to JOIN 1339.907
+maximum interval 408.084
+entry ground, aboard 1 32
+entry lowest feet 69.92000053686603

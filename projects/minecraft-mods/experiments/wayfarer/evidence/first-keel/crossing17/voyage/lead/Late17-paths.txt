@@ -1,0 +1,9 @@
+10609 gap 349.078
+tick 17 {'dev.mispla.wayfarer.': 1, 'sendToClient': 1, 'jackson': 1}
+following 3 {}
+10610 gap 408.084
+tick 17 {'toDenseVoxelUpdate': 1, 'ship fluid': 13, 'fluid with getChunk': 13, 'fluid with getChunk and parked managedBlock': 11, 'dev.mispla.wayfarer.': 1}
+following 8 {'postTickGame': 2, 'sendToClient': 2, 'jackson': 2, 'kotlin.reflect': 1}
+10611 gap 205.001
+tick 11 {'toDenseVoxelUpdate': 9, 'dev.mispla.wayfarer.': 1}
+following 2 {'postTickGame': 1}

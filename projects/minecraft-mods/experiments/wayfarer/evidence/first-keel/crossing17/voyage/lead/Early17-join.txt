@@ -1,0 +1,20 @@
+[15:51:42] [Server thread/INFO]: [STDOUT]: CHECK/ lead true 10613 false 12408320849325 12408320893901
+[15:51:43] [Server thread/INFO]: [STDOUT]: CHECK/ visible 0 10613 false none 12408596408694
+[15:51:43] [Server thread/INFO]: [STDOUT]: CHECK/ entry 1 (7.537133187055588, 69.92000053686606, -13.31874143704772) true false -0.0784000015258789
+[15:51:43] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[15:51:43] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[15:51:43] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[15:51:43] [Server thread/INFO]: [STDOUT]: CHECK/ visible 1 10614 true minecraft:full 12409480158175
+[15:51:43] [Render thread/INFO]: [STDOUT]: CHECK/ frame 1 12409533202332
+[15:51:44] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[15:51:44] [Server thread/INFO]: [STDOUT]: CHECK/ visible 2 10615 true minecraft:full 12410040390926
+[15:51:44] [Server thread/INFO]: [STDOUT]: CHECK/ visible 3 10616 true minecraft:full 12410089529432
+[15:51:44] [Server thread/INFO]: [STDOUT]: CHECK/ visible 4 10617 true minecraft:full 12410100510038
+[15:51:44] [Server thread/INFO]: [STDOUT]: CHECK/ visible 5 10618 true minecraft:full 12410107005635
+[15:51:44] [Server thread/INFO]: [STDOUT]: CHECK/ visible 6 10619 true minecraft:full 12410112952574
+[15:51:44] [Server thread/INFO]: [STDOUT]: CHECK/ visible 7 10620 true minecraft:full 12410118173025
+[15:51:44] [Server thread/INFO]: [STDOUT]: CHECK/ visible 8 10621 true minecraft:full 12410124431763
+[15:51:44] [Server thread/INFO]: [STDOUT]: CHECK/ visible 9 10622 true minecraft:full 12410136634507
+[15:51:44] [Server thread/INFO]: [STDOUT]: CHECK/ visible 10 10623 true minecraft:full 12410144033663
+[15:51:44] [Server thread/INFO]: [STDOUT]: CHECK/ visible 11 10624 true minecraft:full 12410165687782
+[15:51:44] [Server thread/INFO]: [STDOUT]: CHECK/ visible 12 10625 true minecraft:full 12410175579867

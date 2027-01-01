@@ -1,0 +1,8 @@
+world Early17.txt.gz
+entry ground, then aboard if on server [(['true', 'false'], '1'), (['false', 'false'], '34'), (['false', 'true'], '44'), (['true', 'true'], '53')]
+arrival ground, then aboard if on server [(['false'], '1'), (['true'], '42')]
+section from first sample 10732 11105
+render 567 median/p95/p99/max ms 30.055 48.429 65.25 152.207 over250 0 at step/tick 138
+server START 373 median/p95/p99/max ms 49.996 51.84 53.692 107.419 over250 0 at step/tick 10760
+ashore peak X 14.64243342042364 min Y 69.92000003641219
+off ground [('10944', '11.655694439051674', '70.0')]

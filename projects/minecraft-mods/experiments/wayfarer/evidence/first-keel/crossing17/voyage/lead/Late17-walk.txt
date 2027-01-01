@@ -1,0 +1,8 @@
+world Late17.txt.gz
+entry ground, then aboard if on server [(['true', 'false'], '1'), (['true', 'true'], '32')]
+arrival ground, then aboard if on server [(['true'], '1')]
+section from first sample 10743 11117
+render 580 median/p95/p99/max ms 29.809 45.292 57.487 111.156 over250 0 at step/tick 195
+server START 374 median/p95/p99/max ms 49.999 52.096 54.052 66.306 over250 0 at step/tick 10829
+ashore peak X 14.642433263961447 min Y 69.92000003641219
+off ground [('10955', '11.655694282589481', '70.0')]

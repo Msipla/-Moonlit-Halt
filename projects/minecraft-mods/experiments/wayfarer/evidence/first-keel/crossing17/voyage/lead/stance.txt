@@ -1,0 +1,16 @@
+Early17.txt.gz
+entry minimum Y 66.763852 at 42 max error vs saved Y 3.156149
+restored height changes >0.2 [(44, 66.76385, 69.96), (51, 69.19152, 69.96)]
+cold FAIL
+arrival minimum Y 62.728498 at 33 max error vs saved Y 7.191502
+restored height changes >0.2 [(34, 62.7285, 69.96), (41, 68.3674, 69.96)]
+cold FAIL
+later crossing samples 373
+Late17.txt.gz
+entry minimum Y 69.920001 at 31 max error vs saved Y 0.0
+restored height changes >0.2 []
+cold within 0.1
+arrival minimum Y 69.920001 at 1 max error vs saved Y 0.0
+restored height changes >0.2 []
+cold within 0.1
+later crossing samples 374

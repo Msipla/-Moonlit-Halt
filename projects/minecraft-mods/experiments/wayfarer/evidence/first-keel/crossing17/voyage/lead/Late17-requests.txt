@@ -1,0 +1,15 @@
+requests observed 18259 recorded if pending or >= 1 ms 2
+tick 10610 coords -1791872 768129 keel-relative lower X,Z 0 16
+wanted, load, holder visible, best status, hasChunk ['minecraft:full', 'true', 'false', 'null', 'false']
+future status -1 no future, 0 pending, 1 ready 0 returned true depth 0
+wall ms START to END, END to next START 271.338 136.746
+relative begin/end ms 38.141 254.895
+request ms 216.754 after future sample 206.83
+ship fluid caller True
+tick 10611 coords -1791872 768128 keel-relative lower X,Z 0 0
+wanted, load, holder visible, best status, hasChunk ['minecraft:full', 'false', 'true', 'minecraft:initialize_light', 'true']
+future status -1 no future, 0 pending, 1 ready 0 returned true depth 0
+wall ms START to END, END to next START 185.038 19.963
+relative begin/end ms 151.853 176.991
+request ms 25.138 after future sample 25.133
+ship fluid caller False
