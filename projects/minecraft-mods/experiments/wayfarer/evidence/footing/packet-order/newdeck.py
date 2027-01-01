@@ -1,4 +1,4 @@
-"""Reopen Whitecap69 and follow support from query through final player NBT."""
+"""Reopen a saved deck and follow support from query through final player NBT."""
 import json
 import math
 from boarding import report
@@ -7,22 +7,22 @@ from epoch import epochs
 from whitecap.quay.span import corner
 
 BASE = ROOT / "whitecap"
-BERTH = json.loads((BASE / "newdeck/berth.json").read_text())
 
 
 def position(r):
     return [float(r[k]) for k in "xyz"]
 
 
-def verify(name, patched, mask, stable=True, native=()):
+def verify(name, patched, mask, stable=True, native=(), parent="newdeck", probe="ede3a463"):
+    berth = json.loads((BASE / parent / "berth.json").read_text())
     folder = BASE / name
-    start = json.loads((BASE / "newdeck/pose.json").read_text())
-    require(start["level"] == BERTH["sha256"] and
-            math.dist(corner(start, BERTH["feet"]), BERTH["position"]) < 1e-5, "source")
+    start = json.loads((BASE / parent / "pose.json").read_text())
+    require(start["level"] == berth["sha256"] and
+            math.dist(corner(start, berth["feet"]), berth["position"]) < 1e-5, "source")
     route = (folder / "route.txt").read_text().splitlines()
-    require(route[1].startswith("e6f816ed" if patched else "6a0cede3") and route[2].startswith("ede3a463")
+    require(route[1].startswith("e6f816ed" if patched else "6a0cede3") and route[2].startswith(probe)
             and "All dimensions are saved" in route[-1], "build or shutdown")
-    report(folder, stable, BERTH)
+    report(folder, stable, berth)
     saved = json.loads((folder / "after.json").read_text())
     require(saved["ship"] == 3 and saved["ground"] and saved["hp"] == 20 and
             math.dist(corner(saved, saved["feet"]), saved["position"]) < 1e-5, "saved state")
@@ -30,8 +30,8 @@ def verify(name, patched, mask, stable=True, native=()):
         samples = rows(folder, side)
         require(math.dist(position(samples[-1]), saved["position"]) < .001, "save after last sample")
         if stable:
-            require(all(math.dist(position(r), BERTH["position"]) < .001 for r in samples)
-                    and math.dist(saved["feet"], BERTH["feet"]) < .001, "wrong storey")
+            require(all(math.dist(position(r), berth["position"]) < .001 for r in samples)
+                    and math.dist(saved["feet"], berth["feet"]) < .001, "wrong storey")
     index = rows(folder, "index")
     solves = [r for r in rows(folder, "depth") if r["client"] == "true"]
     require(len(index) == len(solves) >= 100, "missing query")
@@ -49,7 +49,7 @@ def verify(name, patched, mask, stable=True, native=()):
         for line in route:
             if line.startswith("correction "):
                 target = list(map(float, line.split(" -> ")[1].split()[:3]))
-                require(math.dist(target, BERTH["position"]) < .001, "server pulled back")
+                require(math.dist(target, berth["position"]) < .001, "server pulled back")
     if patched:
         changes, gaps, unresolved, missing = epochs(folder)
         require(gaps == sorted(set(times + natural)) and not unresolved and not missing, "gap or support")
