@@ -146,8 +146,8 @@ def gallery():
     for z in range(15,18):
         fit(-6,3,z,'valance',facing='east',stage=0,latched=False,reverse=z==16)
     for x in (-4,4):
-        put(x,3,18,'chain',axis='y',waterlogged=False)
-        fit(x,2,18,'pendant',light=1)
+        fit(x,3,18,'pendant',light=1)
+        put(x,2,18,'air')
     # North-facing chain: first lamp, five shades, last lamp.
     for x in range(-3,4):
         lamp = abs(x)==3
