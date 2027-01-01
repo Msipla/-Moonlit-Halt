@@ -1,0 +1,44 @@
+{
+  "time": 25226,
+  "feet": [
+    16.48055365770744,
+    65.43926518748177,
+    -88.60196021695151
+  ],
+  "velocity": [
+    0.0,
+    -0.04822707342983891,
+    0.0
+  ],
+  "oxygen": 292,
+  "health": 20.0,
+  "ground": false,
+  "mode": 0,
+  "ship": false,
+  "column": [
+    {
+      "Properties": {
+        "level": "0"
+      },
+      "Name": "minecraft:water"
+    },
+    {
+      "Properties": {
+        "level": "0"
+      },
+      "Name": "minecraft:water"
+    },
+    {
+      "Properties": {
+        "level": "0"
+      },
+      "Name": "minecraft:water"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:air"
+    }
+  ]
+}
