@@ -1,0 +1,7 @@
+side class_2338{x=-45, y=71, z=-266} held=5
+side class_2338{x=-45, y=70, z=-266} held=5
+side class_2338{x=-45, y=71, z=-265} held=6
+side class_2338{x=-45, y=70, z=-265} held=6
+no more exposed stone at=(-43.30000001192093, 70.0, -265.69999998807907) step=191 stone=6
+stage 9 step=191 ms=9521
+已将截图保存为JanTrail1-mine191.png

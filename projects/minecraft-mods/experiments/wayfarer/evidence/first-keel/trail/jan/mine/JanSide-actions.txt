@@ -1,0 +1,3 @@
+side stopped at=(-43.30000001192093, 70.0, -265.69999998807907) step=34 stone=5
+stage 9 step=34 ms=1658
+已将截图保存为JanTrail1-mine34.png
