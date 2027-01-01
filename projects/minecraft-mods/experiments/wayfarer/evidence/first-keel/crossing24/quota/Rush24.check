@@ -1,0 +1,17 @@
+Whitecap87 time 20228 target 1 offhand 1 keel (0.518368, 68.42, -118.639794) recorded False
+level.dat f64f60b51995fa815dd04be390f5fd579aa62451eec9fa793ad1a68a7e1dd9b7 items {'minecraft:lantern': 5, 'wayfarer:link_rule': 1, 'minecraft:torch': 10, 'minecraft:stick': 1, 'minecraft:coal': 1}
+Rush24 time 23733 target 1 offhand 2 keel (0.491199, 68.42, -118.65179) recorded True
+level.dat 7ca78616e35b63247ccf93314e5ef3fa907bbdf49657f13442eac785d9377a92 items {'minecraft:lantern': 5, 'wayfarer:link_rule': 1, 'minecraft:torch': 10, 'minecraft:stick': 1, 'minecraft:coal': 1}
+Rush24 samples 3362
+cruising with passage open 140
+world shore aboard player offhand cursor [(20371, 1, 1, 2, 1, 0), (20482, 1, 1, 1, 1, 1), (20505, 1, 1, 2, 2, 0)]
+press torch, wheel torch, wheel coal [(20371, (0, 5, 1))]
+keel travel 175.988251 horizontal error 0.0297
+static cruise docked [(20371, ('true', 'false', 'true')), (21216, ('false', 'true', 'false')), (21781, ('true', 'false', 'true')), (22367, ('false', 'true', 'false')), (23089, ('true', 'false', 'true'))]
+notice step 1428 near world 21688 false true false
+frame 4713 median/p95/p99/max ms 33.286 54.768 72.092 183.038 over250 0 at step/tick 475
+start 3504 median/p95/p99/max ms 50.0 52.724 54.927 595.336 over250 1 at step/tick 20238
+frame after step 163 4481 median/p95/p99/max ms 33.432 54.962 72.092 183.038 over250 0 at step/tick 475
+server START observed 3361 median/p95/p99/max ms 50.001 52.717 54.813 91.399 over250 0 at step/tick 20651
+server START to END 3505 median/p95/p99/max ms 2.511 7.202 22.396 427.067 over250 1 at tick 20238
+long start gap 20238 595.336 tick 427.067 to next 168.269 preceding frames 0 during tick 0
