@@ -60,4 +60,10 @@ if __name__ == '__main__':
         print(json.dumps([extract(Path(name)) for name in sys.argv[1:]], indent=2))
     else:
         for data in json.loads(Path(__file__).with_name('poses.json').read_text()):
-            span(data)
+            boxes = span(data)
+            margin = 12 - boxes[0][1]
+            if data['level'][:8] in ('54ffe5c0', '5bbdf94e'):
+                if not .0019 < margin < .002:
+                    raise ValueError("span would reach the quay")
+            elif margin >= 0:
+                raise ValueError("missed an obstructed approach")

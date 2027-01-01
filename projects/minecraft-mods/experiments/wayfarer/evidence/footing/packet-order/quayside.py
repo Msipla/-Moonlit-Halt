@@ -61,6 +61,10 @@ def voyage(path, reference=False):
     else:
         require(not data(entries, "FAIL") and s[-1][13] == "2", "no second span")
         require(error < .12, "outside docking tolerance")
+        if path.parent.name == "approach2":
+            require(error < .01 and not any(int(r[13]) > 2 for r in s), "wrong berth")
+            require(any("第 3 格未伸出" in " ".join(row) for row in data(entries, "notice")),
+                    "missing limit notice")
         require(["bridge", "relocked"] in data(entries, "OK"), "lock not checked")
 
 
