@@ -22,18 +22,19 @@ def report(folder, strict, berth):
         start=y(a[0])
         require(distance(a[0])<.001, "wrong saved position")
         require(all(int(b["ticks"])==int(x["ticks"])+1 for x,b in zip(a,a[1:])), "missing samples")
-        release=next((i for i,r in enumerate(a) if r["unloaded"]=="false" and r["solid"]=="true"),None)
+        solid=next((r["ticks"] for r in a if r["solid"]=="true"),None)
+        release=next((i for i,r in enumerate(a) if r["unloaded"]=="false"),None)
         require(release is not None and release>0, "no observed wait and release")
         supporting=a[release]
         previous=a[release-1]
         require(previous["unloaded"]=="true", "no release from VS hold")
-        require(supporting["block"]=="block.wayfarer.teak_floor" and supporting["ship"]==ship,
+        require(supporting["solid"]=="true" and supporting["block"]=="block.wayfarer.teak_floor" and supporting["ship"]==ship,
                 "different floor")
         delta=y(supporting)-y(previous)
         changes=[round(y(r)-start,8) for r in a]
         low=min(changes)
         peak=max(map(distance,a))
-        print(f'  {side} n={len(a)} solid at {supporting["ticks"]}, preceding vy={float(previous["vy"]):.6f}, '
+        print(f'  {side} n={len(a)} solid at {solid}, release at {supporting["ticks"]}, preceding vy={float(previous["vy"]):.6f}, '
               f'first dy={delta:.6f}, low={low:.6f}, high={max(changes):.6f}, end={changes[-1]:.6f}, peak 3D={peak:.6f}')
         if side=="client" and folder.name in ("release","drift"):
             action="remove " if folder.name=="release" else "held "
