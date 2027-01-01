@@ -1,0 +1,18 @@
+--- T66
++++ T67
+@@ -109,8 +109,13 @@
+     }
+     if(t==62)shoot(c,home?"homeMap":"outMap");
+     if(t==53)key(c,home?"沿航点返航":"开始直航");
+-    if(t==30&&c.screen instanceof Chart)c.screen.onClose();
+-    if(t==22&&c.screen!=null)c.screen.onClose();
++    if(!home&&t==39){
++       log("ready "+tick+" "+Cockpit.running+" "+Cockpit.notice);
++       shoot(c,"latch");
++    }
++    if(!home&&t==32&&!Cockpit.running&&c.screen instanceof Chart)key(c,"开始直航");
++    if(t==18&&c.screen instanceof Chart)c.screen.onClose();
++    if(t==13&&c.screen!=null)c.screen.onClose();
+     if(t==4){
+        started=Cockpit.running;
+        check(started,"started "+(home?"return":"out")+" "+tick+" "+Cockpit.fix.target());

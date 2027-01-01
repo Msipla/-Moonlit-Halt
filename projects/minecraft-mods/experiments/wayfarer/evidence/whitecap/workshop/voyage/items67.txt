@@ -1,0 +1,1 @@
+Whitecap67 [{'Slot': 0, 'id': 'minecraft:lantern', 'Count': 1}, {'Slot': 3, 'id': 'minecraft:glow_berries', 'Count': 1}, {'Slot': 4, 'id': 'wayfarer:link_rule', 'Count': 1}, {'Slot': 5, 'id': 'minecraft:cooked_salmon', 'Count': 1}] [7.4645, 69.92, -13.5047] 15034
