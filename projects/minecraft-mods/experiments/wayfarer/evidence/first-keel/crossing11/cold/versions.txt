@@ -14,3 +14,8 @@ ContactJ11 warnings=87
 2a7b05378d1ea786b32245e74f6c2918dff9a05e413d7c6c17c6bad5104f23c5  contactWalk/mods/probe.jar
 5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  contactWalk/mods/valkyrien-skies-qJr3y5vI.jar
 WalkJ11 warnings=86
+0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb  contactCore/mods/fabric-api-0.92.6+1.20.1.jar
+b3ccef0bad4067e29d22267f3b36c8d0a555d6e80fec747ef00bb49b51803b1d  contactCore/mods/keel3.jar
+2a7b05378d1ea786b32245e74f6c2918dff9a05e413d7c6c17c6bad5104f23c5  contactCore/mods/probe.jar
+5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  contactCore/mods/valkyrien-skies-qJr3y5vI.jar
+CoreJ11 warnings=79

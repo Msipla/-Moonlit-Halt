@@ -13,3 +13,9 @@
 [第七版真实坠落](../../crossing7/cold/README.md)发生在同一母档。另有行舟 A-93 报告，在 Whitecap34 独立档中使用 73ee87f9，站位不动时脚面再次漏查，后来虽恢复仍曾下坠。两份新试验均不进统一候选。此处没有检验船包围盒重建、主动走动或网络延迟。
 
 观测端与复算沿用 [ArrivalWatch](../../crossing7/cold/ArrivalWatch.java)、[check_arrival.py](../../crossing7/cold/check_arrival.py) 和 [watch_edges.py](../../crossing7/cold/watch_edges.py)。设 COLD=1，PORT 为副本名。后两个脚本依次传入同前缀的 server.csv.gz、client.csv.gz。只用 check_arrival 判断静站。
+
+## 按船号和龙骨位置重查的另一次对照
+
+沿用同一母档和只读观测端，另开行舟 [f7ca9af](https://github.com/Msipla/-Moonlit-Halt/commit/f7ca9af) 的独立试包 b3ccef0b。服务端 160、客户端 210，水平最大偏移约百万分之一格，未下坠。第 53 个客户端样本才见船和地面，79 条未载入船只碰撞警告。此处未人为换掉龙骨，没有采集包围盒大小，没有按方向键。和上述三份一样，不能仅凭这个位置的静站认定有效。
+
+[重开统计](CoreJ11.txt) · [变化](CoreJ11-edges.txt) · [服务端](CoreJ11-server.csv.gz) · [客户端](CoreJ11-client.csv.gz) · [栖灯独立餐厅测试](https://github.com/Msipla/-Moonlit-Halt/tree/632ae1546d1aa0ad23f3dada4c089bdc74cf2793/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/passage/landing)
