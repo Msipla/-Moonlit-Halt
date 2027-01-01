@@ -7,3 +7,5 @@
 - [构建检查](build.txt) · [成包检查](checks.txt)。Java 17、Gradle 8.12、Loom 1.10.5 离线构建。0.9.0-crossing.11 SHA-256 `5f07a81ff7845e23cde466d6ae0480f2a0f0dd444635f1f8e0b828ba366fc3ee`。3,024 条模拟路线、362 份 JSON、12 份混入与两座原有岸站已核。
 
 [换班柜](https://github.com/Msipla/-Moonlit-Halt/tree/060a5a46842f9446c0d294dd67d674ab806e051e/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/shift)、[满桶重开](https://github.com/Msipla/-Moonlit-Halt/tree/7c2156abf8ddb3836d25e6eb6ac989a912341ef6/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/knot)及[钓具借还](https://github.com/Msipla/-Moonlit-Halt/tree/10afe9fdce590098b0f8b372df0338ee928909df/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/fishing)是其他包上的实测。本次仅确认组合构建。第十一版仍无 DeckArrival，未接跨维度面板与背面过滤试修。[重进坠船](../crossing7/cold/README.md)仍阻断晋级。
+
+[同一交货位的原包和两份首载试验](cold/README.md)各一次静站，以前掉落的情况未在这三次重现。

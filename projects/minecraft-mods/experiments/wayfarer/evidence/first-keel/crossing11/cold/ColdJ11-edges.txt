@@ -1,0 +1,18 @@
+ColdJ11-server.csv.gz end samples 160
+sample, player tick, y, vy, unloaded, shape, support, grounded, attempts left, crew, stationary
+1 0 69.92023 -0.0784 true false false true 1 false true
+2 1 69.92023 -0.15523 true true true true 1 false true
+3 2 69.92023 -0.0784 false true true true 1 false true
+4 3 69.92023 -0.0784 false true true true 1 true true
+122 121 69.92023 -0.0784 false true true true -1 true true
+first drop > 0.1 None
+first drop > 1.05 None
+first drop > 3.0 None
+ColdJ11-client.csv.gz end samples 210
+sample, player tick, y, vy, unloaded, shape, support, grounded, attempts left, crew, stationary
+1 0 69.92023 0.0 true false false false - - -
+53 2 69.92023 -0.0784 false true true false - - -
+54 3 69.92023 -0.0784 false true true true - - -
+first drop > 0.1 None
+first drop > 1.05 None
+first drop > 3.0 None
