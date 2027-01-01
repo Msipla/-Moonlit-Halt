@@ -1,0 +1,104 @@
+{
+  "time": 7803,
+  "pos": [
+    0.5090279765427113,
+    69.9082812871321,
+    -48.50575702637434
+  ],
+  "player": [
+    {
+      "Slot": 2,
+      "id": "wayfarer:link_rule",
+      "Count": 1
+    },
+    {
+      "Slot": 4,
+      "id": "minecraft:torch",
+      "Count": 7
+    }
+  ],
+  "bridge": null,
+  "post": {
+    "Name": "minecraft:torch"
+  },
+  "quay": {
+    "keepPacked": 0,
+    "x": 13,
+    "y": 72,
+    "Items": [],
+    "z": -15,
+    "id": "minecraft:barrel"
+  },
+  "wheel": {
+    "state": {
+      "Properties": {
+        "facing": "west"
+      },
+      "Name": "wayfarer:carousel"
+    },
+    "contents": {
+      "Front": 2,
+      "Selection": -1,
+      "Ticks": 0,
+      "Stopping": 0,
+      "Clock": 6542,
+      "Waiting": 0,
+      "keepPacked": 0,
+      "x": -28669956,
+      "y": 121,
+      "Items": [],
+      "z": 12290064,
+      "id": "wayfarer:carousel",
+      "Powered": 0
+    }
+  },
+  "press": {
+    "state": {
+      "Properties": {
+        "facing": "west"
+      },
+      "Name": "wayfarer:pattern_press"
+    },
+    "contents": {
+      "Pattern": [
+        "minecraft:air",
+        "minecraft:coal",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:stick",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "Recipe": "minecraft:torch",
+      "keepPacked": 0,
+      "x": -28669957,
+      "Parked": 0,
+      "y": 121,
+      "Items": [],
+      "Time": 6542,
+      "z": 12290064,
+      "Step": 0,
+      "id": "wayfarer:pattern_press"
+    }
+  },
+  "barrel": {
+    "state": {
+      "Properties": {
+        "facing": "north",
+        "open": "false"
+      },
+      "Name": "minecraft:barrel"
+    },
+    "contents": {
+      "keepPacked": 0,
+      "x": -28669958,
+      "y": 121,
+      "Items": [],
+      "z": 12290064,
+      "id": "minecraft:barrel"
+    }
+  },
+  "clear": true
+}

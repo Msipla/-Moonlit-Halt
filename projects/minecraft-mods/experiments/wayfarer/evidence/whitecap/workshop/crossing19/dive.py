@@ -60,7 +60,11 @@ def replay(n,strict=True):
         start=misses[0][0]-int(r[0][0])
         before,after=r[start-1],r[start+2]
         assert all(e[3]=='true' and e in deep for e in r[start-1:start+3])
-        assert abs(float(before[8])-2.4375)<.001 and abs(float(after[8])-2.046875)<.001
+        # T73 landed directly on the rug. T74 touched deck before the rug.
+        t,landing={'73':(7344,2.046875),'74':(7343,2.0)}[n]
+        assert misses[0][0]==t and abs(float(before[8])-2.4375)<.001
+        assert abs(float(after[8])-landing)<.001
+        assert abs(float(r[start+4][8])-2.046875)<.001
         assert all(3.25<x<3.85 and 2<y<2.44 and -13.4<z<-13 for _,x,y,z in misses)
     return (not find('FAIL') and (support or not strict) and all(e[10:12]==['true','false'] and e[13:16]==['20.0','true','300'] for e in r)
         and all(b[2]=='false' for b in bins) and [v for v,t in runs(bins,1)]==['0','7','0']
