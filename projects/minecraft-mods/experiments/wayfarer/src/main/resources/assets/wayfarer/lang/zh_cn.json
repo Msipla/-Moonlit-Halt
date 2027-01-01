@@ -1,4 +1,12 @@
 {
+  "advancement.wayfarer.journey.root.title": "带着家去远行",
+  "advancement.wayfarer.journey.root.description": "烧出铜锭，翻配方书找联动尺。做出指南针，再找航行控制台。",
+  "advancement.wayfarer.journey.measure.title": "一把尺，两种用法",
+  "advancement.wayfarer.journey.measure.description": "拿到联动尺。在岸上按尺子提示的键看自建图纸。依次点两座递送台，还能把它们连起来。",
+  "advancement.wayfarer.journey.helm.title": "替家选个方向",
+  "advancement.wayfarer.journey.helm.description": "拿到航行控制台。把铁块嵌在甲板底层，控制台装在铁块上。船头朝北，给岸边留出空隙。",
+  "advancement.wayfarer.journey.motor.title": "准备离岸",
+  "advancement.wayfarer.journey.motor.description": "拿到巡航推进器，接入船体。拆掉临时支架，站在船外，主手拿联动尺右击控制台，先看预览。",
   "block.wayfarer.promenade_rail": "舷边扶栏",
   "block.wayfarer.landing_sill": "翻舷座",
   "tooltip.wayfarer.landing_sill.place": "面朝舷外嵌入地板，外一格立五宽四高的木墙或玻璃窗。",

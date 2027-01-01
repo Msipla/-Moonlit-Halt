@@ -1,0 +1,30 @@
+{
+  "parent": "wayfarer:journey/root",
+  "display": {
+    "icon": {
+      "item": "wayfarer:link_rule"
+    },
+    "title": {
+      "translate": "advancement.wayfarer.journey.measure.title"
+    },
+    "description": {
+      "translate": "advancement.wayfarer.journey.measure.description"
+    },
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wayfarer:link_rule"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "wayfarer:journey/root",
+  "display": {
+    "icon": {
+      "item": "wayfarer:helm"
+    },
+    "title": {
+      "translate": "advancement.wayfarer.journey.helm.title"
+    },
+    "description": {
+      "translate": "advancement.wayfarer.journey.helm.description"
+    },
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wayfarer:helm"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

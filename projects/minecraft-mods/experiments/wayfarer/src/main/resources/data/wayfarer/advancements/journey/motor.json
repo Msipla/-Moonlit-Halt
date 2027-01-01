@@ -1,0 +1,30 @@
+{
+  "parent": "wayfarer:journey/helm",
+  "display": {
+    "icon": {
+      "item": "wayfarer:motor"
+    },
+    "title": {
+      "translate": "advancement.wayfarer.journey.motor.title"
+    },
+    "description": {
+      "translate": "advancement.wayfarer.journey.motor.description"
+    },
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wayfarer:motor"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

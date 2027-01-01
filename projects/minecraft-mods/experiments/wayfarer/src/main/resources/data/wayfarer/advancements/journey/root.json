@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "item": "wayfarer:teak_floor"
+    },
+    "title": {
+      "translate": "advancement.wayfarer.journey.root.title"
+    },
+    "description": {
+      "translate": "advancement.wayfarer.journey.root.description"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "minecraft:planks"
+          }
+        ]
+      }
+    }
+  }
+}

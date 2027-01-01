@@ -1,4 +1,12 @@
 {
+  "advancement.wayfarer.journey.root.title": "A Home on the Move",
+  "advancement.wayfarer.journey.root.description": "Smelt copper to find the linking rule in your recipe book. Craft a compass to reveal the helm.",
+  "advancement.wayfarer.journey.measure.title": "One Rule, Two Jobs",
+  "advancement.wayfarer.journey.measure.description": "Get a linking rule. Its tooltip shows how to open building plans ashore. Use it on two serving slides to link them.",
+  "advancement.wayfarer.journey.helm.title": "Set Your Heading",
+  "advancement.wayfarer.journey.helm.description": "Get a helm. Set an iron block into the bottom deck and put the helm on top. Face the bow north and leave a gap to shore.",
+  "advancement.wayfarer.journey.motor.title": "Ready to Cast Off",
+  "advancement.wayfarer.journey.motor.description": "Get a propulsor and fit it to the hull. Remove the supports. Stand outside and use the linking rule on the helm to preview.",
   "block.wayfarer.promenade_rail": "Promenade Rail",
   "block.wayfarer.landing_sill": "Folding bulwark hinge",
   "tooltip.wayfarer.landing_sill.place": "Face out. Inset in floor. Build a 5×4 wall of planks or glass one cell out.",
