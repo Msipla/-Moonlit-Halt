@@ -1,0 +1,49 @@
+0 READY zh_cn 面包
+1 9 rec reopen
+10 67 aim 8 35.52 72.56 57.5
+77 16 aim 8 34.5 72.56 57.5
+93 8 shot arrived
+94 已将截图保存为arrived.png
+101 12 shift on
+113 12 aim 8 34.5 72.56 57.5
+125 6 shot take
+126 已将截图保存为take.png
+131 6 mark collect
+137 13 tap
+137 RAY class_2339{x=34, y=72, z=57} (34.503238628501485, 72.5625, 57.509016580466074) up 0 air SUCCESS
+150 10 shift off
+160 10 get
+160 bag 0.北堤潮记@2=1|1.bread=3|2.iron_nugget=5|3.link_rule=1| eye (35.55, 73.62000000476837, 60.25) hit (34.30884894701456, 72.78111315794382, 57.0)
+170 5 mark signal
+175 13 aim 8 34.5 72.2 58.5
+188 8 tap
+188 RAY class_2339{x=34, y=72, z=58} (34.61245513359144, 72.35228329072687, 58.6875) south 0 air SUCCESS
+196 8 tap
+196 RAY class_2339{x=34, y=72, z=58} (34.61245513359144, 72.35228329072687, 58.6875) south 0 air SUCCESS
+204 63 aim 8 35.55 72.62 57.5
+267 16 aim 1 37.5 72.625 57.5
+283 7 shot bread
+283 已将截图保存为bread.png
+290 5 mark stack
+295 6 tap
+295 RAY class_2339{x=37, y=72, z=57} (37.50048671016358, 72.625, 57.49960979473364) up 3 bread SUCCESS
+301 6 aim 8 34.5 72.18 58.5
+307 6 tap
+307 RAY class_2339{x=34, y=72, z=58} (34.61245513783571, 72.33431138875723, 58.6875) south 0 air SUCCESS
+313 10 tap
+313 RAY class_2339{x=34, y=72, z=58} (34.61245513783571, 72.33431138875723, 58.6875) south 0 air SUCCESS
+323 52 aim 8 34.5 72.56 57.5
+375 8 shot single
+375 已将截图保存为single.png
+383 6 mark resend
+389 12 tap
+389 RAY class_2339{x=34, y=72, z=57} (34.5022391226582, 72.5625, 57.50639946599444) up 0 air SUCCESS
+401 38 aim 8 35.9 72.61 57.5
+439 12 shot serve
+440 已将截图保存为serve.png
+451 77 get
+451 bag 0.北堤潮记@2=1|1.bread=2|2.iron_nugget=5|3.link_rule=1| eye (35.55, 73.62000000476837, 60.25) hit (35.938320549228266, 72.5, 57.20030202530779)
+528 15 aim 8 34.5 72.56 57.5
+543 7 shot clear
+543 已将截图保存为clear.png
+550 7 end

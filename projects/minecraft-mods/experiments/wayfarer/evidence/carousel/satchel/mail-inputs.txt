@@ -1,0 +1,72 @@
+0 READY zh_cn 面包
+1 4 cmd gamerule sendCommandFeedback false
+5 4 cmd gamerule announceAdvancements false
+9 4 cmd gamemode spectator @a
+13 28 cmd tp @a 35.5 75 60.3 180 15
+41 6 cmd clear @a
+47 6 cmd time set 12700
+53 4 cmd fill 30 70 55 41 71 62 minecraft:spruce_planks
+57 4 cmd fill 31 72 55 40 76 61 minecraft:air
+61 4 cmd fill 31 72 55 40 76 55 minecraft:dark_oak_planks
+65 4 cmd fill 32 72 56 39 74 56 minecraft:bookshelf
+69 4 cmd fill 32 75 56 39 75 57 minecraft:dark_oak_slab
+73 4 cmd setblock 35 74 57 wayfarer:shutter[facing=down]{Travel:2}
+77 4 cmd setblock 34 72 57 wayfarer:shuttle[facing=east]{Travel:3}
+81 4 cmd setblock 37 71 57 minecraft:barrel[facing=up]{Items:[{Slot:0b,id:"minecraft:paper",Count:7b}]}
+85 4 cmd setblock 34 72 58 minecraft:lever[face=floor,facing=east]
+89 4 cmd setblock 33 72 57 minecraft:lantern
+93 4 cmd setblock 38 72 57 minecraft:lantern
+97 4 cmd setblock 37 74 57 minecraft:lantern[hanging=true]
+101 4 cmd setblock 33 74 57 minecraft:lantern[hanging=true]
+105 4 cmd item replace entity @a hotbar.0 with minecraft:written_book{title:"北堤潮记",author:"栈桥抄写员",pages:['{"text":"望潮渡口，初一。"}','{"text":"白桅靠岸后，借阅灯亮。"}'],Binding:51}
+109 4 cmd item replace entity @a hotbar.1 with minecraft:bread 3
+113 4 cmd item replace entity @a hotbar.2 with minecraft:iron_nugget 5
+117 4 cmd item replace entity @a hotbar.3 with wayfarer:link_rule
+121 12 cmd tp @a 35.55 72 60.25 180 12
+133 70 cmd gamemode survival @a
+203 10 rec shutter
+213 18 aim 8 35.5 74.4 57.6
+231 36 tap
+231 RAY class_2339{x=35, y=74, z=57} (35.507498887206, 74.28222380984501, 58.0) south 0 air SUCCESS
+267 13 aim 3 35.5 74.4 57.6
+280 11 tap
+280 RAY class_2339{x=35, y=74, z=57} (35.507498887206, 74.28222380984501, 58.0) south 1 link_rule SUCCESS
+291 12 aim 3 34.5 72.56 57.5
+303 13 tap
+303 RAY class_2339{x=34, y=72, z=57} (34.5022391226582, 72.5625, 57.50639946599444) up 1 link_rule SUCCESS
+316 6 shot linked
+316 已将截图保存为linked.png
+322 11 aim 8 34.5 72.56 57.5
+333 5 mark open
+338 9 tap
+338 RAY class_2339{x=34, y=72, z=57} (34.5022391226582, 72.5625, 57.50639946599444) up 0 air SUCCESS
+347 60 aim 8 35.82 72.61 57.5
+407 14 aim 8 37.5 72.625 57.5
+421 6 shot invitation
+421 已将截图保存为invitation.png
+427 4 mark settings
+431 12 aim 2 37.5 72.625 57.5
+443 14 tap
+443 RAY class_2339{x=37, y=72, z=57} (37.50048671016358, 72.625, 57.49960979473364) up 5 iron_nugget SUCCESS
+457 12 tap
+457 RAY class_2339{x=37, y=72, z=57} (37.50048671016358, 72.625, 57.49960979473364) up 5 iron_nugget SUCCESS
+469 12 aim 3 37.5 72.625 57.5
+481 13 tap
+481 RAY class_2339{x=37, y=72, z=57} (37.50048671016358, 72.625, 57.49960979473364) up 1 link_rule SUCCESS
+494 14 tap
+494 RAY class_2339{x=37, y=72, z=57} (37.50048671016358, 72.625, 57.49960979473364) up 1 link_rule SUCCESS
+508 4 mark rail
+512 12 aim 0 36.5 72.5 57.5
+524 14 tap
+524 RAY class_2339{x=36, y=72, z=57} (36.50038997475583, 72.5, 57.4994272737019) up 1 written_book SUCCESS
+538 6 get
+538 bag 0.北堤潮记@2=1|1.bread=3|2.iron_nugget=5|3.link_rule=1| eye (35.55, 73.62000000476837, 60.25) hit (36.50038997475583, 72.5, 57.4994272737019)
+544 5 mark letter
+549 15 aim 0 37.5 72.625 57.5
+564 7 shot name
+565 已将截图保存为name.png
+571 8 tap
+571 RAY class_2339{x=37, y=72, z=57} (37.50048671016358, 72.625, 57.49960979473364) up 1 written_book SUCCESS
+579 3 shot loaded
+579 已将截图保存为loaded.png
+582 2 end

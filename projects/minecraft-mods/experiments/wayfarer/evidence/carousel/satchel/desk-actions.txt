@@ -1,0 +1,33 @@
+9 rec reopen
+67 aim 8 35.52 72.56 57.5
+16 aim 8 34.5 72.56 57.5
+8 shot arrived
+12 shift on
+12 aim 8 34.5 72.56 57.5
+6 shot take
+6 mark collect
+13 tap
+10 shift off
+10 get
+5 mark signal
+13 aim 8 34.5 72.2 58.5
+8 tap
+8 tap
+63 aim 8 35.55 72.62 57.5
+16 aim 1 37.5 72.625 57.5
+7 shot bread
+5 mark stack
+6 tap
+6 aim 8 34.5 72.18 58.5
+6 tap
+10 tap
+52 aim 8 34.5 72.56 57.5
+8 shot single
+6 mark resend
+12 tap
+38 aim 8 35.9 72.61 57.5
+12 shot serve
+77 get
+15 aim 8 34.5 72.56 57.5
+7 shot clear
+7 end
