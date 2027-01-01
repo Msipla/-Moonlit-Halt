@@ -124,14 +124,23 @@ final class PatternPress extends BaseEntityBlock {
         // Save the target kind and minimum. Never cache items or count across a move.
         static final int NO_BARREL=-1, NO_ROOM=-2, NO_RECIPE=-3, NO_DISH=-4, NO_SAMPLE=-5;
         private int minimum,reading;
-        private boolean jam;
+        // Blocking belongs to the attempted output, never to the next stack.
+        private int blockedSlot=-1;
         // Visual event only, never written into the saved inventory.
         private long handoff=-1,arrival=-1;
         private int incoming=-1;
         private Direction source=Direction.UP;
         private final Cue lift=new Cue(),supply=new Cue();
+        private int tray,previousTray;
+        float offered(float partial){
+            return SlidePlan.ease((previousTray+(tray-previousTray)*partial)/6);
+        }
         void animate(){
             lift.tick();supply.tick();
+            // Raise the actual refused output, and reverse from wherever it was
+            // when room opens. Repeated display updates must not restart it.
+            previousTray=tray;
+            tray+=Integer.compare(jammed()?6:0,tray);
             if(step>0&&visual<(step<PRESS?PRESS:END))visual++;
         }
         Bed(BlockPos pos,BlockState s){super(TYPE,pos,s);}
@@ -141,7 +150,7 @@ final class PatternPress extends BaseEntityBlock {
         boolean dish(){return dish;}
         int minimum(){return minimum;}
         int reading(){return reading;}
-        boolean jammed(){return jam&&output()>=0;}
+        boolean jammed(){return blockedSlot>=0&&output()==blockedSlot;}
         boolean waiting(){return minimum>0&&(reading<0||reading>=minimum);}
         boolean ordering(){return callsForParts()&&!parked&&stowed()&&output()<0&&!waiting();}
 
@@ -235,6 +244,7 @@ final class PatternPress extends BaseEntityBlock {
             for(int i:INPUT)if(wants(i)==item&&stock.get(i).isEmpty())n++;
             return n;
         }
+        boolean remainder(){return output()>OUTPUT[0];}
         int output(){
             for(int i:OUTPUT)if(!stock.get(i).isEmpty())return i;
             return -1;
@@ -332,6 +342,7 @@ final class PatternPress extends BaseEntityBlock {
                 stock.set(i,ItemStack.EMPTY);
                 stock.set(10+i,remainders.get(i).copy());
             }
+            blockedSlot=-1;
             stock.set(9,product);sound(Wayfarer.JOIN,.93f);sync();
         }
         void tick(){
@@ -353,7 +364,7 @@ final class PatternPress extends BaseEntityBlock {
                 boolean accepts=!dish||box instanceof Carousel.Wheel wheel&&marked(wheel,stock.get(i));
                 if(box!=null&&accepts&&Linkage.deposit(box,stock.get(i).copyWithCount(1),face.getOpposite())){
                     if(box instanceof Shuttle.Unit)handoff=level.getGameTime();
-                    jam=false;
+                    blockedSlot=-1;
                     // The empty output reveals the supply hint. Send the new stock
                     // reading with that update, before the next eight-tick poll.
                     if(minimum>0&&stock.get(i).getCount()==1)reading=measure(box,product(),minimum);
@@ -361,7 +372,8 @@ final class PatternPress extends BaseEntityBlock {
                 }else{
                     boolean blocked=minimum>0||box!=null;
                     if(dish&&accepts&&box instanceof Carousel.Wheel wheel&&!wheel.stowed()&&!wheel.waiting())blocked=false;
-                    if(jam!=blocked){jam=blocked;sync();}
+                    int failed=blocked?i:-1;
+                    if(blockedSlot!=failed){blockedSlot=failed;sync();}
                 }
             }else if(taught()){
                 refresh();
@@ -428,9 +440,12 @@ final class PatternPress extends BaseEntityBlock {
             if(!result.isEmpty())sync();return result;
         }
         @Override public ItemStack removeItemNoUpdate(int i){return ContainerHelper.takeItem(stock,i);}
-        @Override public void setItem(int i,ItemStack item){stock.set(i,item);sync();}
+        @Override public void setItem(int i,ItemStack item){
+            if(i==blockedSlot)blockedSlot=-1;
+            stock.set(i,item);sync();
+        }
         @Override public boolean stillValid(Player p){return false;}
-        @Override public void clearContent(){stock.clear();sync();}
+        @Override public void clearContent(){blockedSlot=-1;stock.clear();sync();}
         @Override protected void saveAdditional(CompoundTag n){
             super.saveAdditional(n);
             writeState(n,false);
@@ -468,7 +483,7 @@ final class PatternPress extends BaseEntityBlock {
             supply.read(n.contains("Arrival")?n.getLong("Arrival"):-1,time);
             incoming=n.contains("Arrival")?n.getInt("Slot"):-1;
             source=Direction.from3DDataValue(n.getInt("From"));
-            jam=n.getBoolean("Jam");dish=false;minimum=reading=0;
+            blockedSlot=n.getBoolean("Jam")?output():-1;dish=false;minimum=reading=0;
             recipe=null;pattern.clear();
             var card=n.getList("Pattern",Tag.TAG_STRING);
             if(card.size()!=9)return;

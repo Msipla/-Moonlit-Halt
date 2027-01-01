@@ -255,6 +255,8 @@
   "hint.wayfarer.workshop.reserve": "留样之外不足 %s 件时补整批 · 同数再点取消",
   "hint.wayfarer.workshop.reserved": "留样之外已备足 %s 件 · 取用后自动复查",
   "hint.wayfarer.workshop.dish_jam": "盘未接收 · 查朝向、空位和留样，或空手取走",
+  "hint.wayfarer.workshop.dish_return": "余料 %s · 给转盘留样或空手取走",
+  "hint.wayfarer.workshop.remainder": "余料 %s · 检查出口或空手取走",
   "hint.wayfarer.workshop.minimum": "桶里不足 %s 件时补整批 · 同数再点取消",
   "hint.wayfarer.workshop.unlimited": "已取消定量 · 有料就做",
   "hint.wayfarer.workshop.room": "桶里放不下一批 · 腾出空位",

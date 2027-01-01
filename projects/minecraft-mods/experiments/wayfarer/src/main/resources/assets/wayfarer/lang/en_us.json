@@ -255,6 +255,8 @@
   "hint.wayfarer.workshop.reserve": "Keep %s spare beyond pins · repeat to clear",
   "hint.wayfarer.workshop.reserved": "At least %s ready beyond pins · waiting for use",
   "hint.wayfarer.workshop.dish_jam": "Check facing, space and pins or take by hand",
+  "hint.wayfarer.workshop.dish_return": "%s left over · Pin a sample or take by hand",
+  "hint.wayfarer.workshop.remainder": "%s left over · Make space or take by hand",
   "hint.wayfarer.workshop.minimum": "Below %s, make a full batch · repeat to clear",
   "hint.wayfarer.workshop.unlimited": "Limit cleared · craft whenever supplied",
   "hint.wayfarer.workshop.room": "No room for a batch · clear space in the barrel",
