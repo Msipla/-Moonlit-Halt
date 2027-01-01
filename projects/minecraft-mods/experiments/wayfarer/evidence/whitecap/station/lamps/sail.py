@@ -41,14 +41,33 @@ def replay(n,trace=False):
     print('xz',round(length,6),'return',round(error,6),'peak',round(max(math.dist(p,pos[0]) for p in pos),6))
     print('off ground',[(r[0],r[20]) for r in trip if r[12]!='true'][:8])
     assert len(holds)==len(trip)>1200
-    assert length>160 and error<.12
-    assert [v for v,t in runs(holds,1)]==['2','1','0','1','2']
-    assert all(row[3]!='-1' for row in holds)
+    away = n=='90'
+    if away:
+        assert 527<length<528 and .52<error<.54
+        assert [v for v,t in runs(holds,1)]==['2','1','0','-1','0','1','2']
+        missing=[int(c[0]) for c in holds if c[1]=='-1']
+        assert missing==list(range(22133,24881))
+        assert all((c[1]=='-1')==(c[i]=='-1') for c in holds for i in [3,8,9,10])
+        assert read('away/marks87')=={'Mooring0':[0,0,-32]}
+        assert read('away/marks90')=={'Mooring0':[0,0,-32],'Mooring1':[0,0,-120]}
+        assert [r[-1] for r in data('OK') if r[0]=='started']==['z=-208}','z=-296}','z=-384}','z=-120}']
+        assert data('spawn')==[['512,','71,','4']]
+        chunks={(str(x),str(z)) for x in range(3) for z in (-7,-6)}
+        port=data('port')
+        for kind in ['in','out']:
+            assert {(x,z) for t,k,x,z in port if k==kind}==chunks
+        assert len(port)==12 and not any(int(trip[0][0])<=int(r[0])<=int(trip[-1][0]) for r in port)
+        print(len(missing),'unreadable samples, NO unload during voyage')
+    else:
+        assert length>160 and error<.12
+        assert [v for v,t in runs(holds,1)]==['2','1','0','1','2']
+        assert all(row[3]!='-1' for row in holds)
+    legs=4 if away else 2
     assert all(row[14]=='true' for row in (trip[0],trip[-1]))
     assert [v for v,t in runs(trip,14)]==['true']+['false','true']*4
     assert read('ship'+n)['mode']==0 and read('ship'+n)['door 2']['Properties']['open']=='false'
     assert all(row[5]=='2' and row[6]=='2' for row in holds if int(row[0])>=runs(holds,6)[-1][1])
-    assert [v for v,t in runs(trip,19)]==['true','false','true','false','true']
+    assert [v for v,t in runs(trip,19)]==['true']+['false','true']*legs
     for i,(r,c) in enumerate(zip(trip,holds)):
         assert r[0]==c[0] and int(r[0])==int(trip[0][0])+i
         assert r[2]=='SEA' and r[11]=='false' and r[13]=='20.0'
@@ -56,9 +75,9 @@ def replay(n,trace=False):
         if r[18]=='true':assert r[10]=='true' and c[2]=='0'
         assert int(c[5])+int(c[7])==2
         if c[3]!='-1':assert int(c[3])+int(c[4])==2
-    assert [v for v,t in runs(trip,10)]==['false','true','false']
+    assert [v for v,t in runs(trip,10)]==(['false','true'] if away else ['false','true','false'])
     assert [v for v,t in runs(holds,2)]==['2','-1','0','-1','2']
-    assert [v for v,t in runs(trip,18)]==['false','true','false','true','false']
+    assert [v for v,t in runs(trip,18)]==['false']+['true','false']*legs
     assert [v for v,t in runs(holds,6)]==['1','2']
     click,=[int(r[0]) for r in data('RMB') if 'link_rule' in r]
     action=next(i for i,r in enumerate(trip) if int(r[1])>=click)
@@ -80,7 +99,16 @@ def replay(n,trace=False):
         assert trace,'T88 setting was rejected while moving'
         print('Rejected change, original order intact')
         return
-    assert not data('FAIL') and trip[action][18:20]==['false','true']
+    assert trip[action][18:20]==['false','true']
+    if away:
+        fail,=data('FAIL')
+        assert fail[:2]==['stuck','work'] and holds[action][3]=='-1'
+        x,y,z=read('t90')['pos']
+        assert abs(x-11.7)<.001 and abs(y-69.92)<.001 and z-.30<-102
+        assert all(abs(float(r[7])-11.9332)<.001 and r[12]=='true' for r in trip[-200:])
+        assert trace,'T90 delivered but blocked at the barrel on the way ashore'
+    else:
+        assert not data('FAIL')
     assert any('船桶补到2件就停' in ''.join(r) for r in data('notice'))
     ship=runs(holds,4)
     assert [v for v,t in ship]==['1','2']
@@ -94,6 +122,8 @@ def replay(n,trace=False):
     assert not stop['quay_items'] and stop['ship_items']==[{'id':'minecraft:lantern','Count':2,'Slot':0}]
     assert stop['offhand']==[{'id':'minecraft:lantern','Count':2,'Slot':-106}]
     assert ship[1][1]==runs(holds,1)[-1][1] and holds[moment][2]=='0'
+    # Compare the two readable segments. Do not infer shore inventory during the gap.
+    holds=[c for c in holds if c[3]!='-1']
     assert [v for v,t in runs(holds,3)]==['1','0']
     assert [v for v,t in runs(holds,8)]==['0','1']
     assert [v for v,t in runs(holds,9)]==['5','4','5','6','7','8']

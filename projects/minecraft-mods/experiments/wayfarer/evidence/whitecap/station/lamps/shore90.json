@@ -1,0 +1,270 @@
+{
+  "crossing": [
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air"
+  ],
+  "ceiling": [
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:waxed_oxidized_cut_copper"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Properties": {
+        "waterlogged": "false",
+        "hanging": "true"
+      },
+      "Name": "minecraft:lantern"
+    },
+    {
+      "Properties": {
+        "axis": "y"
+      },
+      "Name": "minecraft:stripped_spruce_wood"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:air"
+    }
+  ],
+  "landing": {
+    "Properties": {
+      "axis": "y"
+    },
+    "Name": "minecraft:stripped_spruce_wood"
+  },
+  "cabinet": [
+    {
+      "block": {
+        "Properties": {
+          "facing": "west",
+          "open": "false"
+        },
+        "Name": "minecraft:barrel"
+      },
+      "data": {
+        "keepPacked": 0,
+        "x": 12,
+        "y": 70,
+        "Items": [],
+        "z": -103,
+        "id": "minecraft:barrel",
+        "paired": true
+      }
+    },
+    {
+      "block": {
+        "Properties": {
+          "facing": "west"
+        },
+        "Name": "wayfarer:pattern_press"
+      },
+      "data": {
+        "Call": 1,
+        "Pattern": [
+          "minecraft:iron_nugget",
+          "minecraft:iron_nugget",
+          "minecraft:iron_nugget",
+          "minecraft:iron_nugget",
+          "minecraft:torch",
+          "minecraft:iron_nugget",
+          "minecraft:iron_nugget",
+          "minecraft:iron_nugget",
+          "minecraft:iron_nugget"
+        ],
+        "Minimum": 1,
+        "Recipe": "minecraft:lantern",
+        "Time": 26292,
+        "Step": 0,
+        "keepPacked": 0,
+        "x": 13,
+        "Parked": 0,
+        "y": 70,
+        "Items": [
+          {
+            "Slot": 4,
+            "id": "minecraft:torch",
+            "Count": 1
+          }
+        ],
+        "z": -103,
+        "id": "wayfarer:pattern_press"
+      }
+    },
+    {
+      "block": {
+        "Properties": {
+          "facing": "west"
+        },
+        "Name": "wayfarer:carousel"
+      },
+      "data": {
+        "Clips": 8,
+        "Front": 3,
+        "Selection": -1,
+        "Ticks": 0,
+        "Stopping": 0,
+        "Clock": 26292,
+        "Waiting": 0,
+        "keepPacked": 0,
+        "x": 14,
+        "y": 70,
+        "Items": [
+          {
+            "Slot": 3,
+            "id": "minecraft:torch",
+            "Count": 8
+          }
+        ],
+        "z": -103,
+        "id": "wayfarer:carousel",
+        "Powered": 0
+      }
+    },
+    {
+      "block": {
+        "Properties": {
+          "facing": "west"
+        },
+        "Name": "wayfarer:pattern_press"
+      },
+      "data": {
+        "Call": 1,
+        "Pattern": [
+          "minecraft:air",
+          "minecraft:coal",
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:stick",
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "Minimum": 4,
+        "Recipe": "minecraft:torch",
+        "Time": 26292,
+        "Step": 0,
+        "keepPacked": 0,
+        "x": 15,
+        "Parked": 0,
+        "y": 70,
+        "Items": [],
+        "Dish": 1,
+        "z": -103,
+        "id": "wayfarer:pattern_press"
+      }
+    },
+    {
+      "block": {
+        "Properties": {
+          "facing": "west"
+        },
+        "Name": "wayfarer:carousel"
+      },
+      "data": {
+        "Front": 2,
+        "Selection": -1,
+        "Ticks": 0,
+        "Stopping": 0,
+        "Clock": 26091,
+        "Waiting": 0,
+        "keepPacked": 0,
+        "x": 16,
+        "y": 70,
+        "Items": [],
+        "z": -103,
+        "id": "wayfarer:carousel",
+        "Powered": 0
+      }
+    }
+  ],
+  "terrace": [
+    {
+      "Properties": {
+        "facing": "west",
+        "signal": "2"
+      },
+      "Name": "wayfarer:berth_lamp"
+    },
+    {
+      "Properties": {
+        "facing": "south",
+        "folded": "false"
+      },
+      "Name": "wayfarer:drop_table"
+    },
+    {
+      "Properties": {
+        "facing": "south",
+        "folded": "false"
+      },
+      "Name": "wayfarer:drop_table"
+    },
+    {
+      "Properties": {
+        "light": "2"
+      },
+      "Name": "wayfarer:reading_lamp"
+    },
+    {
+      "Properties": {
+        "facing": "south",
+        "crop": "herbs"
+      },
+      "Name": "wayfarer:herb_box"
+    }
+  ]
+}
