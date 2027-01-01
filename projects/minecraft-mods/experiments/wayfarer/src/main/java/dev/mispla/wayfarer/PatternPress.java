@@ -213,7 +213,7 @@ final class PatternPress extends BaseEntityBlock {
                 useDish=dest instanceof Carousel.Wheel;
                 var box=target(dest,useDish);
                 if(box==null||box instanceof Carousel.Wheel wheel&&!marked(wheel,product())){
-                    String key=box!=null?"sample":useDish?"dish":"outlet";
+                    String key=box!=null?"dish_sample":useDish?"dish":"outlet";
                     p.displayClientMessage(Component.translatable("hint.wayfarer.workshop."+key),true);return;
                 }
             }

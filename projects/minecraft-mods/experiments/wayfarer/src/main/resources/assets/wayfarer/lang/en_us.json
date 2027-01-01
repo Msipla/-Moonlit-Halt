@@ -242,7 +242,7 @@
   "hint.wayfarer.workshop.barrel": "Place an ordinary barrel opposite the upright lid",
   "hint.wayfarer.workshop.outlet": "Attach a barrel or a carousel with a pinned product",
   "hint.wayfarer.workshop.dish": "Face the carousel away from the press",
-  "hint.wayfarer.workshop.sample": "Put a product on the carousel and pin it with the rule",
+  "hint.wayfarer.workshop.dish_sample": "Put a product on the carousel and pin it with the rule",
   "hint.wayfarer.workshop.dish_room": "Batch too large · take some or pin another dish",
   "hint.wayfarer.workshop.reserve": "Keep %s spare beyond pins · repeat to clear",
   "hint.wayfarer.workshop.reserved": "At least %s ready beyond pins · waiting for use",

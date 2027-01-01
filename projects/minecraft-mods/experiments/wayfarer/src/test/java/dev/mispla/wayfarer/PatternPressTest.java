@@ -1,5 +1,10 @@
 package dev.mispla.wayfarer;
 
+import com.google.gson.Gson;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.ListTag;
@@ -15,7 +20,22 @@ final class PatternPressTest {
     private static PatternPress.Bed bed(){
         return new PatternPress.Bed(BlockPos.ZERO,Blocks.FURNACE.defaultBlockState());
     }
+    private static void stockHints(String lang){
+        String file="/assets/wayfarer/lang/"+lang+".json";
+        // Parsing to a map rejects duplicate keys that a normal JSON tree silently replaces.
+        try(var in=PatternPressTest.class.getResourceAsStream(file)){
+            check(in!=null,file);
+            var words=new Gson().fromJson(new InputStreamReader(in,StandardCharsets.UTF_8),Map.class);
+            String key="hint.wayfarer.workshop.";
+            check(words.get(key+"sample") instanceof String need&&need.split("%s",-1).length==3,
+                    lang+" input shortage needs a material and count");
+            check(words.get(key+"dish_sample") instanceof String mark&&!mark.contains("%s"),
+                    lang+" missing output sample");
+        }catch(IOException e){throw new AssertionError(file,e);}
+    }
     static void check(){
+        stockHints("zh_cn");
+        stockHints("en_us");
         for(var face:Direction.Plane.HORIZONTAL)for(int i=0;i<9;i++){
             Vec3 point=Vec3.ZERO.relative(face,(i/3-1)*.283+.03).relative(face.getCounterClockWise(),(i%3-1)*.283);
             check(PatternPress.slot(face,point)==i,"grid orientation "+face+" "+i);

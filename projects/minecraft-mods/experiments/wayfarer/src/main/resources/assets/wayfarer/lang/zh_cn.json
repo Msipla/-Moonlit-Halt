@@ -242,7 +242,7 @@
   "hint.wayfarer.workshop.barrel": "出口要接普通木桶 · 检查竖板对面",
   "hint.wayfarer.workshop.outlet": "出口接普通木桶，或接留有成品样品的转盘",
   "hint.wayfarer.workshop.dish": "转盘背面接出口 · 让两边朝向一致",
-  "hint.wayfarer.workshop.sample": "放一件成品到转盘 · 拿联动尺点它留样",
+  "hint.wayfarer.workshop.dish_sample": "放一件成品到转盘 · 拿联动尺点它留样",
   "hint.wayfarer.workshop.dish_room": "留样碟放不下一批 · 取走一些或再夹一碟",
   "hint.wayfarer.workshop.reserve": "留样之外不足 %s 件时补整批 · 同数再点取消",
   "hint.wayfarer.workshop.reserved": "留样之外已备足 %s 件 · 取用后自动复查",

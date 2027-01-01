@@ -74,7 +74,7 @@ final class WorkshopHint {
             title=text(switch(n){
                 case PatternPress.Bed.NO_BARREL -> "barrel";
                 case PatternPress.Bed.NO_DISH -> "dish";
-                case PatternPress.Bed.NO_SAMPLE -> "sample";
+                case PatternPress.Bed.NO_SAMPLE -> "dish_sample";
                 case PatternPress.Bed.NO_ROOM -> bed.dish()?"dish_room":"room";
                 case PatternPress.Bed.NO_RECIPE -> "lost";
                 default -> bed.dish()?"reserved":"enough";
