@@ -1,0 +1,18 @@
+Whitecap40 [] [0.52, 72.0, -45.42] 2848
+0 2 -11 {'Properties': {'hinge': 'left', 'half': 'lower', 'powered': 'false', 'facing': 'north', 'open': 'false'}, 'Name': 'minecraft:warped_door'}
+0 3 -11 {'Properties': {'hinge': 'left', 'half': 'upper', 'powered': 'false', 'facing': 'north', 'open': 'false'}, 'Name': 'minecraft:warped_door'}
+-3 9 3 {'Name': 'minecraft:dark_prismarine'}
+-3 9 9 {'Name': 'minecraft:dark_prismarine'}
+-6 9 3 {'Name': 'minecraft:dark_prismarine'}
+-6 9 9 {'Name': 'minecraft:dark_prismarine'}
+{'id': 'minecraft:warped_door', 'Count': 1} [0.125, 72.0, -41.3125] 990
+Whitecap46 [{'Slot': 0, 'id': 'minecraft:diamond_pickaxe', 'Count': 1, 'tag': {'Damage': 2}}] [-4.33, 77.0, -24.5] 3576
+0 2 -11 {'Properties': {'hinge': 'left', 'half': 'lower', 'powered': 'false', 'facing': 'north', 'open': 'false'}, 'Name': 'minecraft:warped_door'}
+0 3 -11 {'Properties': {'hinge': 'left', 'half': 'upper', 'powered': 'false', 'facing': 'north', 'open': 'false'}, 'Name': 'minecraft:warped_door'}
+-3 9 3 {'Name': 'minecraft:warped_planks'}
+-3 9 9 {'Name': 'minecraft:warped_planks'}
+-6 9 3 {'Name': 'minecraft:dark_prismarine'}
+-6 9 9 {'Name': 'minecraft:dark_prismarine'}
+{'id': 'minecraft:dark_prismarine', 'Count': 1} [-2.90808, 77.0, -28.125] 492
+{'id': 'minecraft:dark_prismarine', 'Count': 1} [-1.875, 78.0, -21.61056] 382
+{'id': 'minecraft:warped_door', 'Count': 1} [0.125, 72.0, -41.3125] 1717

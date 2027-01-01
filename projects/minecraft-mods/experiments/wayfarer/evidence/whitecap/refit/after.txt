@@ -1,0 +1,18 @@
+Whitecap51 [{'Slot': 0, 'id': 'minecraft:diamond_pickaxe', 'Count': 1, 'tag': {'Damage': 2}}] [-4.3, 74.0, -24.5] 3765
+0 2 -11 {'Properties': {'hinge': 'left', 'half': 'lower', 'powered': 'false', 'facing': 'north', 'open': 'false'}, 'Name': 'minecraft:warped_door'}
+0 3 -11 {'Properties': {'hinge': 'left', 'half': 'upper', 'powered': 'false', 'facing': 'north', 'open': 'false'}, 'Name': 'minecraft:warped_door'}
+-3 9 3 {'Name': 'minecraft:warped_planks'}
+-3 9 9 {'Name': 'minecraft:warped_planks'}
+-6 9 3 {'Name': 'minecraft:dark_prismarine'}
+-6 9 9 {'Name': 'minecraft:dark_prismarine'}
+{'id': 'minecraft:dark_prismarine', 'Count': 1} [-2.90808, 77.0, -28.125] 680
+{'id': 'minecraft:dark_prismarine', 'Count': 1} [-1.875, 78.0, -21.61056] 570
+{'id': 'minecraft:warped_door', 'Count': 1} [0.125, 72.0, -41.3125] 1905
+Whitecap53 [{'Slot': 0, 'id': 'minecraft:diamond_pickaxe', 'Count': 1, 'tag': {'Damage': 2}}, {'Slot': 1, 'id': 'minecraft:dark_prismarine', 'Count': 2}] [-4.33395, 77.0, -24.57414] 4146
+0 2 -11 {'Properties': {'hinge': 'left', 'half': 'lower', 'powered': 'false', 'facing': 'north', 'open': 'false'}, 'Name': 'minecraft:warped_door'}
+0 3 -11 {'Properties': {'hinge': 'left', 'half': 'upper', 'powered': 'false', 'facing': 'north', 'open': 'false'}, 'Name': 'minecraft:warped_door'}
+-3 9 3 {'Name': 'minecraft:warped_planks'}
+-3 9 9 {'Name': 'minecraft:warped_planks'}
+-6 9 3 {'Name': 'minecraft:dark_prismarine'}
+-6 9 9 {'Name': 'minecraft:dark_prismarine'}
+{'id': 'minecraft:warped_door', 'Count': 1} [0.125, 72.0, -41.3125] 2286
