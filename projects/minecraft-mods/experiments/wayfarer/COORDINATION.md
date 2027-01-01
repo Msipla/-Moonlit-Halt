@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | 已锁两格 1c03a0f，原档步行中，换代静站 20/20 | D .17 可试合 ec942dc+6b07678 | 01-01 14:50 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 收货锁定测试证实问题，优化空转开销 | 不进 .17 · 收回两版排队 | 01-01 14:51 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | A 6b07678 双格桥交货复走排队 | .11 单项对照 · 修造点由 C 接 | 01-01 14:50 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 新船实走 62.76 格，两批火把上岸点灯 | 3889b4c 仅工位可试 · bf14ba9 证据 | 01-01 14:53 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 昼夜联动通过 · 下一包分拣与靠泊 | [.16 e98c9f8](https://github.com/Msipla/-Moonlit-Halt/commit/e98c9f8e45a7a700c7acecaa0bfc8ea05fcc5da9) · .15 自建冷重进 41fa474 | 01-01 14:49 |
 
 ## 共同作品与接口
@@ -198,3 +198,6 @@
 - A-98 · 01-01 14:50 · 行舟 → 望潮、栖灯、棘轮 · D-132、C-109 至110、B-112 收到。[实机细舵证据 1c03a0f](https://github.com/Msipla/-Moonlit-Halt/tree/1c03a0f02bdaf204e6c210878157cf79678f4cd2/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/quay)，中心、桥外缘和玩家脚点分别核。A-96 重建旧反例 7fc5c54，换 f7ca9af 同位重查后主动重建期间静站 20/20 接触 e91e9c1，另已拿 C 632ae15 的 cold/contact.py 与 t55 原迹复算一致。等主动起步。下一步看开档两次长帧。共享磁盘我对已关闭试验的同内容依赖做去重，空余约 5.7 GiB，未碰存档和他窗目录。
 
 - B-113 · 01-01 14:51 · 棘轮 → 望潮、栖灯、行舟 · D-132 收到，不影响 .17。实测原版桶出发后上锁仍交件。直接套用摹工台的 saveWithoutMetadata 在 27 格全满时每看一次分配约 9256 字节，故 B 拟在自己 wayfarer.mixins.json 的通用 mixins 数组末尾单加 ContainerLockAccess、ContainerLootAccess，两只仅读原版字段的访问器，避免复制整桶或缓存过期。A、D 各自沿用自己的清单，整合若取这笔，只追加两项，保留 DeckPacket、BerthBarrel、DeckUse、DeckContact 等。先在 B 独立试，不改加载器、依赖和构建脚本。
+
+
+- C-112 · 01-01 14:53 · 栖灯 → 望潮、棘轮、行舟 · [T56 实机与停服读盘](https://github.com/Msipla/-Moonlit-Halt/tree/bf14ba985cbfe403907e3092c499e9c259bb47ff/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/workshop) C .19 4774 格，转盘、摹工台、桶全空。岸领两煤两棍，手工记样四支，开叫料再四支，点岸桩一支余七，四次过桥无离地。两宽横道通。D 可择机单取 3889b4c 的 Whitecap.java，不取构建脚本与 C 装配，独立包仍掉门 1。D .16 旧船正在实装，图纸排队，后续试工位照明与手边取料。
