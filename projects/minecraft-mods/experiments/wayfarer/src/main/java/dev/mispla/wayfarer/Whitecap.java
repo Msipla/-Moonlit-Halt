@@ -253,7 +253,7 @@ final class Whitecap extends Yacht {
             for(int z=15;z<=16;z++){
                 box(s*3,2,z,s<0?EAST:WEST);
                 if(z==16){
-                    for(int y=3;y<=5;y++)put(s*3,y,z,y==4?WARM:OAK);
+                    for(int y=3;y<=5;y++)put(s*3,y,z,s>0&&y==4?WARM:OAK);
                 }else place(s*3,3,z,HATCH,s<0?EAST:WEST);
             }
             // Twin broad stairs. Freight enters between the starboard stair
@@ -269,7 +269,9 @@ final class Whitecap extends Yacht {
                     put(x*s,step+3,z,step==0||step==4?WARM:GLASS_BAND);
                 }
             }
-            for(int z=13;z<=16;z++)put(s*6,5,z,z==15?WARM:WHITE);
+            // Keep the port passage lit without washing out the adjustable bench light.
+            int overhead=s<0?13:15;
+            for(int z=13;z<=16;z++)put(s*6,5,z,z==overhead?WARM:WHITE);
             place(s*3,2,22,GARDEN,SOUTH);place(s*6,2,22,GARDEN,SOUTH);
         }
         put(-7,2,14,SMITHING_TABLE);put(-7,2,15,CRAFTING_TABLE);put(-7,2,16,STONECUTTER);
