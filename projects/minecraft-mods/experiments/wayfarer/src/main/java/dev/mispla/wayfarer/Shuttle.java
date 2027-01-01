@@ -179,6 +179,11 @@ final class Shuttle extends BaseEntityBlock {
         Route route(){return route;}
         Linkage.Signal signal(){return signal;}
         boolean awaitingBin(){return distributing()&&stop==0&&!empty()&&step==0&&obstruction!=null&&obstruction.getY()<0;}
+        boolean waitingAlone(){
+            // A linked group may already have opened a gate. It must return in reverse order.
+            return awaitingBin()&&before==null&&after==null&&job==Linkage.Job.OUT&&!moving()&&!parked;
+        }
+        boolean carryingTo(int n){return !empty()&&stop!=0&&stop==n;}
         List<BlockPos> sweep(){
             var path=new ArrayList<BlockPos>(reach());
             for(int n=1;n<=reach();n++)path.add(worldPosition.relative(face(),n));
@@ -305,6 +310,17 @@ final class Shuttle extends BaseEntityBlock {
                 hint(p,"行程经过受保护区域");return;
             }
             if(moving()){hint(p,obstruction==null?"行进中，请稍候":"请清理 "+location(blockedAt()));return;}
+            if(item.isEmpty()&&waitingAlone()){
+                if(p.isShiftKeyDown()){
+                    // No stroke was reserved. Finish the stalled order before giving the load back.
+                    var name=load.getHoverName();
+                    job=Linkage.Job.IDLE;
+                    obstruction=null;
+                    take(p);
+                    p.displayClientMessage(Component.translatable("message.wayfarer.shuttle.collected",name),true);
+                }else p.displayClientMessage(Component.translatable("hint.wayfarer.workshop.collect",load.getHoverName()),true);
+                return;
+            }
             if(end&&!gate()&&extended()&&!empty()&&item.isEmpty()){
                 take(p);block(null);return;
             }

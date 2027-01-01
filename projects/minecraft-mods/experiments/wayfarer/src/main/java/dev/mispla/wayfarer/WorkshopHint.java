@@ -89,8 +89,11 @@ final class WorkshopHint {
         boolean shift=mc.player.isShiftKeyDown();
         String title;
         int tint=FOAM;
-        if(unit.blockedAt()!=null){
-            tint=ALERT;
+        if(unit.waitingAlone()){
+            tint=GOLD;
+            title=text("collect",unit.getItem(0).getHoverName().getString(24));
+        }else if(unit.blockedAt()!=null){
+            tint=unit.awaitingBin()?GOLD:ALERT;
             int n=unit.blockedAt().distManhattan(unit.getBlockPos());
             if(n==0)title=text("base");
             else title=unit.awaitingBin()?text("bin"):n>unit.length()?text("full"):text("wait",n);

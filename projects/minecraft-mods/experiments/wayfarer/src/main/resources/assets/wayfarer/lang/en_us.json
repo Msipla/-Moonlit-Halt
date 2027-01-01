@@ -256,6 +256,8 @@
   "hint.wayfarer.workshop.adjust": "%s blocks · Tap to lengthen, wraps after six",
   "hint.wayfarer.workshop.back": "Extended %s blocks · Tap empty-handed to retract",
   "hint.wayfarer.workshop.deliver": "%s on board · Tap empty-handed to send",
+  "message.wayfarer.shuttle.collected": "Retrieved %s · Delivery cancelled",
+  "hint.wayfarer.workshop.collect": "No takers · Sneak with an empty hand to retrieve %s",
   "hint.wayfarer.workshop.bin": "No stop accepts this · Check samples and free space",
   "hint.wayfarer.workshop.base": "Interlocked · Stop the base and check the mounting point",
   "hint.wayfarer.workshop.wait": "Blocked at block %s · Clear it to resume",

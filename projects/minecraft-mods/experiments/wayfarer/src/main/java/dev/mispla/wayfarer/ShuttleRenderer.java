@@ -32,7 +32,9 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
         float tick=u.getLevel().getGameTime()%120+partial;
         pose.pushPose();
         pose.translate(.5,.5,.5);
-        if(u.blockedAt()!=null)mark(mesh,pose,u.blockedAt().subtract(u.getBlockPos()),true,tick);
+        // A refused load has no single bad destination. Mark the tray instead of a guessed bin.
+        boolean waiting=u.awaitingBin();
+        if(!waiting&&u.blockedAt()!=null)mark(mesh,pose,u.blockedAt().subtract(u.getBlockPos()),true,tick);
         if(rule){
             for(int i=1;i<=u.length();i++)mark(mesh,pose,BlockPos.ZERO.relative(d,i),false,tick);
             if(u.after!=null){
@@ -47,7 +49,7 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
         else pose.mulPose(Axis.YP.rotationDegrees(-d.toYRot()));
         if(u.distributing()&&rule){
             for(int i=1;i<=u.length();i++){
-                boolean target=!u.empty()&&i==u.reach()&&!u.awaitingBin();
+                boolean target=u.carryingTo(i);
                 var lamp=target?SEA_LANTERN:HONEYCOMB_BLOCK;
                 for(int side:new int[]{-1,1}){
                     mesh.box(pose.last(),lamp,LightTexture.FULL_BRIGHT,side*.34f,-.452f,i,.05f,.045f,.64f);
@@ -57,8 +59,9 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
         }
         var ink=pose.last();
         boolean near=rule||detailed(ink,u.length());
-        boolean blocked=u.blockedAt()!=null;
-        mesh.box(ink,blocked?REDSTONE_BLOCK:u.moving()?HONEYCOMB_BLOCK:SEA_LANTERN,LightTexture.FULL_BRIGHT,
+        boolean jammed=u.blockedAt()!=null&&!waiting;
+        var indicator=waiting||u.moving()?HONEYCOMB_BLOCK:SEA_LANTERN;
+        mesh.box(ink,jammed?REDSTONE_BLOCK:indicator,LightTexture.FULL_BRIGHT,
             0,u.gate()?.36f:-.2f,.508f,.32f,.065f,.034f);
         if(u.gate()){
             for(int n=0;n<u.length();n++){
@@ -109,7 +112,7 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
             if(u.distributing())for(int side:new int[]{-1,1})for(int i=-1;i<=1;i++){
                 // A descending row of lights points from the first bin to the last.
                 boolean priority=u.route()==Shuttle.Route.NEAREST;
-                var lamp=priority?SEA_LANTERN:i==0?SEA_LANTERN:HONEYCOMB_BLOCK;
+                var lamp=!waiting&&(priority||i==0)?SEA_LANTERN:HONEYCOMB_BLOCK;
                 mesh.box(pose.last(),lamp,LightTexture.FULL_BRIGHT,
                     side*.46f,.075f,i*.146f,.026f,.052f,priority?.088f-i*.035f:.084f);
             }
