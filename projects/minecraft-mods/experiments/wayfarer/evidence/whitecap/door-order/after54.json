@@ -1,0 +1,277 @@
+{
+  "time": 2093,
+  "inventory": [
+    {
+      "Slot": 0,
+      "id": "wayfarer:kit",
+      "Count": 1,
+      "tag": {
+        "Blueprint": 29
+      }
+    }
+  ],
+  "fixtures": {
+    "201": {
+      "lower": [
+        -28665856,
+        128,
+        12290047
+      ],
+      "column": [
+        {
+          "Name": "minecraft:spruce_planks"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "lower",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "upper",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        }
+      ]
+    },
+    "102": {
+      "lower": [
+        -28661760,
+        128,
+        12290047
+      ],
+      "column": [
+        {
+          "Name": "minecraft:spruce_planks"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "lower",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "upper",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        }
+      ]
+    },
+    "210": {
+      "lower": [
+        -28657664,
+        128,
+        12290047
+      ],
+      "column": [
+        {
+          "Name": "minecraft:spruce_planks"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "lower",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "upper",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        }
+      ]
+    },
+    "120": {
+      "lower": [
+        -28653568,
+        128,
+        12290047
+      ],
+      "column": [
+        {
+          "Name": "minecraft:spruce_planks"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "lower",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "upper",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        }
+      ]
+    },
+    "021": {
+      "lower": [
+        -28649472,
+        128,
+        12290047
+      ],
+      "column": [
+        {
+          "Name": "minecraft:spruce_planks"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "lower",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "upper",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        }
+      ]
+    },
+    "012": {
+      "lower": [
+        -28645376,
+        128,
+        12290047
+      ],
+      "column": [
+        {
+          "Name": "minecraft:spruce_planks"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "lower",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "upper",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        }
+      ]
+    },
+    "whitecap": {
+      "lower": [
+        -28669952,
+        121,
+        12290037
+      ],
+      "column": [
+        {
+          "Name": "wayfarer:teak_floor"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "lower",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        },
+        {
+          "Properties": {
+            "hinge": "left",
+            "half": "upper",
+            "powered": "false",
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:warped_door"
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "stack": {
+        "id": "minecraft:warped_door",
+        "Count": 1
+      },
+      "pos": [
+        -5.89625524908928,
+        43.04873636587519,
+        14.36413156342967
+      ],
+      "age": 139
+    },
+    {
+      "stack": {
+        "id": "minecraft:warped_door",
+        "Count": 1
+      },
+      "pos": [
+        -14.122100055217743,
+        72.0,
+        12.6875
+      ],
+      "age": 179
+    },
+    {
+      "stack": {
+        "id": "minecraft:warped_door",
+        "Count": 1
+      },
+      "pos": [
+        6.635358183743561,
+        45.59551192864329,
+        11.033586138345196
+      ],
+      "age": 99
+    }
+  ]
+}

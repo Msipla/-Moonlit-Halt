@@ -17,10 +17,10 @@ def ground(w):
                 for e in chunk['Entities']:
                     if e['id']=='minecraft:item':
                         yield dict(stack=e['Item'].unpack(),pos=e['Pos'].unpack(),age=int(e['Age']))
-def snapshot(w):
+def snapshot(w, run):
     data=n.load(w/'level.dat')['Data']
     found={}
-    rows=Path(__file__).with_name('t52.txt').read_text(encoding='utf-8').splitlines()
+    rows=Path(__file__).with_name(f't{run}.txt').read_text(encoding='utf-8').splitlines()
     for line in rows:
         cells=line.split()
         if cells[2]=='mini':
@@ -36,4 +36,4 @@ def snapshot(w):
         found[name]=dict(lower=[x,base,z],column=[column[base+i] for i in (-1,0,1)])
     return dict(time=int(data['Time']),inventory=data['Player']['Inventory'].unpack(),fixtures=found,items=list(ground(w)))
 if __name__=='__main__':
-    print(json.dumps(snapshot(Path(sys.argv[1])),ensure_ascii=False,indent=2))
+    print(json.dumps(snapshot(Path(sys.argv[1]),sys.argv[2] if len(sys.argv)>2 else '52'),ensure_ascii=False,indent=2))
