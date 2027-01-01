@@ -85,6 +85,12 @@ final class CarouselTest {
                 wheel.clip(i);
             }
             int batch=panel.batch(lead);
+            require(panel.missingKeys(null)==0&&panel.missingKeys(wheel)==0,"no false restock guide");
+            for(int shortMask=1;shortMask<16;shortMask++){
+                for(int i=0;i<4;i++)wheel.getItem(i).setCount((shortMask&(1<<i))==0?2:1);
+                require(panel.missingKeys(wheel)==(shortMask&mask),"only shortage keys light up");
+            }
+            for(int i=0;i<4;i++)wheel.getItem(i).setCount(2);
             for(int i=0;i<4;i++)if(panel.watches(i)){
                 wheel.getItem(i).shrink(1);
                 require(!wheel.pulse(lead,batch)&&wheel.stowed(),"no partial kit even if other dishes full");
@@ -93,6 +99,7 @@ final class CarouselTest {
             panel.teach(lead,false);
             require(panel.signal(true)==lead&&wheel.pulse(lead,batch)&&!wheel.pulse(lead,batch),"one pulse");
             require(panel.signal(true)<0,"power held");
+            require(panel.missingKeys(wheel)==0,"no restock guide during a stroke");
             panel.toggleWatch(lead);
             require(panel.batch(lead)==0&&!panel.getUpdateTag().contains("Knot"),"detach knot without rewriting job");
             var box=new net.minecraft.world.SimpleContainer(4);

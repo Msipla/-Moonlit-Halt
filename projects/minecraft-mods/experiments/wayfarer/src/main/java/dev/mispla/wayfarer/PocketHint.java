@@ -145,8 +145,23 @@ final class PocketHint {
             }else if(holding(stock,slot)){
                 label(g,mc,slot,GOLD,text("cargo_held"));
             }else if(panel.batch(slot)!=0&&stock.stowed()&&!mc.player.isShiftKeyDown()){
-                int n=panel.sets(stock);
-                label(g,mc,slot,n>0?FOAM:GOLD,text(n>0?"send_set":"short",n));
+                // Leave both rows of keys visible. Reflect the shortage, not the aimed key.
+                int missing=panel.missingKeys(stock);
+                int y=Math.min(g.guiHeight()/2+46,g.guiHeight()-88);
+                if(missing==0){
+                    keys(g,mc,panel.batch(slot),FOAM,text("send_set",panel.sets(stock)),y);
+                }else{
+                    String hint;
+                    if(Integer.bitCount(missing)==1){
+                        int i=Integer.numberOfTrailingZeros(missing);
+                        var rest=stock.rest(i);
+                        trace(panel,stock,i,mc.player.tickCount);
+                        if(rest!=null)hint=text("return_tool",fit(mc.font,rest.label().getString(),84));
+                        else if(stock.clipped(i))hint=text("refill",fit(mc.font,stock.getItem(i).getHoverName().getString(),84));
+                        else hint=text("fill_dish");
+                    }else hint=text("short",Integer.bitCount(missing));
+                    keys(g,mc,missing,ALERT,hint,y);
+                }
             }else if(stock.rest(slot)!=null&&stock.getItem(slot).isEmpty()){
                 label(g,mc,slot,GOLD,text("away",stock.rest(slot).label().getString()));
             }else if(stock.clipped(slot)&&stock.available(slot)==0){
@@ -196,8 +211,11 @@ final class PocketHint {
     }
 
     static int card(GuiGraphics g,Minecraft mc,int tint,String title){
+        return card(g,mc,tint,title,g.guiHeight()/2+18);
+    }
+    private static int card(GuiGraphics g,Minecraft mc,int tint,String title,int y){
         String line=fit(mc.font,title,g.guiWidth()-48);
-        int width=mc.font.width(line)+27, x=(g.guiWidth()-width)/2, y=g.guiHeight()/2+18;
+        int width=mc.font.width(line)+27, x=(g.guiWidth()-width)/2;
         g.fill(x,y,x+width,y+17,0xe10c1b1f);
         g.fill(x,y,x+1,y+17,tint);
         g.drawString(mc.font,line,x+19,y+4,IVORY,false);
@@ -205,10 +223,13 @@ final class PocketHint {
     }
 
     private static void label(GuiGraphics g,Minecraft mc,int key,int tint,String title){
-        int x=card(g,mc,tint,title),y=g.guiHeight()/2+18;
+        keys(g,mc,key<0?0:1<<key,tint,title,g.guiHeight()/2+18);
+    }
+    private static void keys(GuiGraphics g,Minecraft mc,int mask,int tint,String title,int y){
+        int x=card(g,mc,tint,title,y);
         for(int i=0;i<4;i++){
             int u=x+(i%2)*5,v=y+4+(i/2)*5;
-            g.fill(u,v,u+4,v+4,i==key?tint:EDGE);
+            g.fill(u,v,u+4,v+4,(mask&(1<<i))!=0?tint:EDGE);
         }
     }
 }

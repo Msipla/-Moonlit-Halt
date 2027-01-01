@@ -184,6 +184,12 @@ final class OrderPanel extends BaseEntityBlock {
         boolean watches(int slot){return (watched&(1<<slot))!=0;}
         boolean readable(){return watched!=0||bell>=0;}
         int batch(int slot){return slot==knot&&knot>=0?watched:0;}
+        int missingKeys(Carousel.Wheel wheel){
+            if(wheel==null||knot<0||!wheel.stowed())return 0;
+            int missing=0;
+            for(int i=0;i<4;i++)if(watches(i)&&wheel.available(i)<=0)missing|=1<<i;
+            return missing;
+        }
         boolean canTie(int slot){
             return slot>=0&&slot<4&&watches(slot)&&Integer.bitCount(watched)>=2;
         }
