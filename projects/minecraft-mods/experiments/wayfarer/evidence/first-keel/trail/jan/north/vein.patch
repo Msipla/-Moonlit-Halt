@@ -1,0 +1,56 @@
+--- a/SouthCut.java
++++ b/SouthCut.java
+@@ -12,2 +12 @@
+-/** Follow the old stair to the foot, turn south away from the two gravel faces.
+- * Use only the crosshair and key input. Do not punch the floor we stand on. */
++/** Continue along a lit stair to Y16, then stay at that height. Check only exposed faces for ore. */
+@@ -42 +41 @@
+-        return corner.south(25).below(25).west(7).north(n-25).below(n-25);
++        return corner.south(25).below(25).west(7).north(n-25).below(Math.min(n,54)-25);
+@@ -46 +45 @@
+-        for(var side:new Direction[]{Direction.EAST,Direction.WEST,Direction.NORTH}){
++        for(var side:new Direction[]{Direction.EAST,Direction.WEST,Direction.NORTH,Direction.UP,Direction.DOWN}){
+@@ -48,0 +48 @@
++                if(face.equals(feet)||face.equals(feet.above()))continue;
+@@ -74,2 +74,3 @@
+-                if(!p.getInventory().contains(new ItemStack(Items.TORCH))||p.getBlockZ()<-264){
+-                    stop(c,"need lights or starting point");return;
++                ledge=Integer.parseInt(System.getenv("STAIR"));
++                if(ledge<46||!p.blockPosition().equals(stair(ledge))||p.getInventory().countItem(Items.IRON_INGOT)!=2){
++                    stop(c,"check start");return;
+@@ -77,5 +78,5 @@
+-                hand(c,Items.STONE_PICKAXE);
+-                if(p.getBlockZ()>-264||p.blockPosition().equals(corner)){
+-                    ledge=p.getBlockZ()+264;next(2);
+-                }else if(p.getBlockX()>=-52&&p.getBlockX()<=-44)next(1);
+-                else stop(c,"wrong start");
++                lastLight=ledge-(ledge%7);
++                log("resume "+p.position()+" t="+c.level.getGameTime());
++                if(p.getInventory().countItem(Items.TORCH)==2&&slot(c,Items.STICK)>=0&&slot(c,Items.COAL)>=0){
++                    put(c,Items.COAL,1);put(c,Items.STICK,3);next(10);
++                }else next(11);
+@@ -83,8 +84,5 @@
+-            case 1 -> {
+-                boolean go=p.getX()<-43.66;
+-                walk(c,-90,go);
+-                if(!go&&p.onGround()&&p.getDeltaMovement().horizontalDistance()<.03){
+-                    if(!p.blockPosition().equals(corner)){stop(c,"lost turn");return;}
+-                    next(2);
+-                }
+-                if(age>160)stop(c,"descent blocked");
++            case 10 -> finish(c,Items.TORCH,11);
++            case 11 -> {
++                if(age<8)return;
++                if(p.getInventory().countItem(Items.TORCH)<3){stop(c,"check lights");return;}
++                hand(c,Items.STONE_PICKAXE);next(2);
+@@ -108,0 +107,7 @@
++                var pick=p.getMainHandItem();
++                if(!pick.is(Items.STONE_PICKAXE)||pick.getMaxDamage()-pick.getDamageValue()<9){
++                    hand(c,Items.STONE_PICKAXE);
++                    var fresh=p.getMainHandItem();
++                    if(fresh.getMaxDamage()-fresh.getDamageValue()<9)stop(c,"reserve eight uses");
++                    return;
++                }
+@@ -110 +115 @@
+-                for(int h=2;h>=0;h--){
++                for(int h=ledge<54?2:1;h>=0;h--){

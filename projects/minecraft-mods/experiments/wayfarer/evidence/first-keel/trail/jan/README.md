@@ -80,3 +80,11 @@
 第六版原生存档续。重开第一次[撤退采样](north/JanNorth1-actions.txt)仍在水里，空气 300。沿来路向东跳上三阶，第二次采样已离水，第 9790 刻在 (−50.46,45,−238.43) 转向北。向下 21 阶，开采 63 格，沿路点亮三支火把。这一段没有采到新矿，未做水下勘探。
 
 [第 11321 刻关服](north/JanNorth1.txt)，[末帧](north/JanTrail1-mine1503.png)在 (−50.42,24,−259.70)。生命、饱食均 20，空气 300。背包两锭铁、五块煤、两支火把、一根木棍、130 块圆石、20 块闪长岩、15 块花岗岩和四块拼花柚木地板。石镐槽 1 已耗 94，槽 6 已耗 93。离岸仍缺铁、铜、红石、玻璃和木板。[配方书](north/book.txt)。沿用西支 SouthCut 加[方向修改](north/north.patch)，入口换成 [AboveWater](north/AboveWater.java)，STAIR=25、CUT=46、RESUME=1。
+
+## 第一批铜
+
+第六版同一世界，普通难度，仍无命令与奖励箱。用最后一根木棍和一块煤合成四支火把，在 (−51,22,−263) 补一支。沿北支[再下五阶](north/JanOre1-actions.txt)，准星从干燥台阶打到西侧露出的铜矿。[第 11756 刻](north/JanOre1.txt)关服。
+
+[再进游戏](north/JanCopper1-actions.txt)，对准[第一块的东面](north/JanTrail1-copper0.png)敲下，向西走半步，捡到两份粗铜。再对准[第二块的顶面](north/JanTrail1-copper1.png)取到三份。未挖掉脚下台阶。[第 11958 刻关服](north/JanCopper1.txt)在 (−50.64,19,−264.70)，两把石镐各已耗 102。生命、饱食各 20，空气 300。背包有粗铜 5、铁锭 2、煤 4、火把 5、圆石 137 和拼花柚木地板 4。画面出现新配方通知，[本模组配方书](north/copper-book.txt)仍为 18 条。粗铜尚未烧成铜锭，尚未制尺。
+
+沿用此前北支 SouthCut 加[续挖补丁](north/vein.patch)。先以它为入口，STAIR=46，再以 [Copper](north/Copper.java) 为入口，STAIR=51。两次 CUT=66、RESUME=1。第一块坐标来自前一次瞄准记录，此后只检查准星能打到的相邻矿面。

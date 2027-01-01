@@ -1,0 +1,19 @@
+stage 1 step=40 ms=1934
+dry (-50.424877648898345, 19.0, -264.69999998807907) copper=0 broken=0
+ore class_2338{x=-52, y=20, z=-265} side=east
+stage 2 step=52 ms=2545
+已将截图保存为JanTrail1-copper0.png
+stage 3 step=93 ms=4608
+collected 2
+stage 1 step=114 ms=5632
+dry (-50.63501763354412, 19.0, -264.69999998807907) copper=2 broken=1
+ore class_2338{x=-52, y=19, z=-265} side=up
+stage 2 step=126 ms=6253
+已将截图保存为JanTrail1-copper1.png
+stage 3 step=172 ms=8539
+collected 5
+stage 1 step=193 ms=9581
+dry (-50.63501763354412, 19.0, -264.69999998807907) copper=5 broken=2
+inspect bag at=(-50.63501763354412, 19.0, -264.69999998807907) step=205 stone=137
+stage 9 step=205 ms=10207
+已将截图保存为JanTrail1-mine205.png

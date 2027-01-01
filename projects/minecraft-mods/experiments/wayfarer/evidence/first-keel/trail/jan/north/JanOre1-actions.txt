@@ -1,0 +1,47 @@
+resume (-50.424877648898345, 24.0, -259.69999998807907) t=11354
+stage 10 step=64 ms=3158
+result 4 torch
+stage 11 step=68 ms=3331
+stage 2 step=76 ms=3737
+cut class_2338{x=-51, y=25, z=-261} Block{minecraft:granite}
+north 2 (-50.424877648898345, 24.0, -259.69999998807907) stone=130
+cut class_2338{x=-51, y=24, z=-261} Block{minecraft:granite}
+cut class_2338{x=-51, y=23, z=-261} Block{minecraft:granite}
+floor class_2338{x=-51, y=22, z=-261} up
+stage 3 step=129 ms=6391
+stage 2 step=140 ms=6943
+cut class_2338{x=-51, y=24, z=-262} Block{minecraft:granite}
+cut class_2338{x=-51, y=23, z=-262} Block{minecraft:granite}
+north 2 (-50.424877648898345, 23.0, -260.69999998807907) stone=130
+cut class_2338{x=-51, y=22, z=-262} Block{minecraft:andesite}
+floor class_2338{x=-51, y=21, z=-262} up
+stage 3 step=198 ms=9851
+stage 2 step=209 ms=10383
+cut class_2338{x=-51, y=23, z=-263} Block{minecraft:andesite}
+cut class_2338{x=-51, y=22, z=-263} Block{minecraft:andesite}
+cut class_2338{x=-51, y=21, z=-263} Block{minecraft:stone}
+floor class_2338{x=-51, y=20, z=-263} up
+stage 3 step=267 ms=13298
+north 3 (-50.424877648898345, 22.0, -261.94950800286824) stone=130
+stage 2 step=278 ms=13834
+stage 4 step=282 ms=14047
+light class_2338{x=-51, y=22, z=-263} SUCCESS
+stage 5 step=287 ms=14302
+stage 2 step=296 ms=14733
+cut class_2338{x=-51, y=22, z=-264} Block{minecraft:stone}
+cut class_2338{x=-51, y=21, z=-264} Block{minecraft:stone}
+cut class_2338{x=-51, y=20, z=-264} Block{minecraft:stone}
+floor class_2338{x=-51, y=19, z=-264} up
+stage 3 step=354 ms=17636
+north 3 (-50.424877648898345, 20.92159999847412, -263.4342909281994) stone=133
+stage 2 step=365 ms=18197
+cut class_2338{x=-51, y=21, z=-265} Block{minecraft:stone}
+cut class_2338{x=-51, y=20, z=-265} Block{minecraft:stone}
+cut class_2338{x=-51, y=19, z=-265} Block{minecraft:stone}
+floor class_2338{x=-51, y=18, z=-265} up
+stage 3 step=423 ms=21096
+stage 2 step=434 ms=21647
+exposed class_2338{x=-52, y=20, z=-265} Block{minecraft:copper_ore}
+inspect ore at=(-50.424877648898345, 19.0, -264.69999998807907) step=438 stone=137
+stage 9 step=438 ms=21850
+已将截图保存为JanTrail1-mine438.png
