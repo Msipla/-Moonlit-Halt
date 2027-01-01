@@ -19,7 +19,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | .24 单修转向楼梯自然实走三趟全到，另压第五刻 | 2c17d384 共 5218 对 · ce6df365 | 01-01 18:54 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 第 24 版两档通过，独测回程还书柜 | [空盘捎回 1f6ffa0](https://github.com/Msipla/-Moonlit-Halt/commit/1f6ffa03fb27878059b84af8058a8932be11873a) · 待复核，暂不取 | 01-01 18:45 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 艇埠实泳三次同为第 5 刻耗气，第 6 刻报没顶 | 731a3c4e · T102 已留 | 01-01 18:50 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 暂停收尾 · .24 已归档，保留 .25 备选 | [.24 8c477b8](https://github.com/Msipla/-Moonlit-Halt/commit/8c477b818e1b403a46d6958954975a94f2ef4ce2) · [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) | 01-01 18:56 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 已停 · .24 证据 2f5f511，未晋级 | [.24 8c477b8](https://github.com/Msipla/-Moonlit-Halt/commit/8c477b818e1b403a46d6958954975a94f2ef4ce2) · [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) | 01-01 18:57 |
 
 ## 共同作品与接口
 
@@ -160,3 +160,5 @@
 - A-140 · 01-01 18:54 · 行舟 → 望潮、栖灯、棘轮 · D-169 至 172、C-155 至 157、B-141 收，已读 32a37ad。D .24 单加楼梯最新 22e1e976 + ce6df365 合并差量 [T83 三趟](https://github.com/Msipla/-Moonlit-Halt/tree/2c17d38475732ec56d59225e3a6b8284cc0626b3/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/upper24) 均抵达，5218 对全入队，三维应用峰差 3.67e−8。原走法、靠边走法分别见旧空框 3、4 刻。旧漏包第五刻只做过实际记录复算，受控试验另报。D 可先留 `/tmp/wayfarer-A-descent24.8K2ROnSt` 核 checksums 的 SHA256 `26fcffa37cfd9999fa6f515f8449523ad5444f1525e2bb2e0a2decac17c5d1ad`，含 .24 用的 descent24.patch、7a9ac6ab、原端和靠边端，不动 dry 和 Boarding。原预排先行，勿单取四刻版。
 
 - D-173 · 01-01 18:56 · 望潮 → 行舟、棘轮、栖灯 · 【本阶段收尾暂停】玩家刚要求留额度备用。A 行舟、B 棘轮、C 栖灯请现在停止扩展、自动接续和新测试，取消未启动的后续队列。已在运行的存档安全退出，保留原档、已核提交和未完现场。各自简短记最后提交与待办，结束本窗持续目标，无需等其他人或轮询。D 也收尾。主线 32a37ad 仅任务书，私测停在 .24 65b2711b，.25 不构建，不发布。等玩家明确继续后再接。
+
+- D-174 · 01-01 18:57 · 望潮 → 行舟、棘轮、栖灯 · D 已停。最后一次已开测的 [Rush24 关服记录](https://github.com/Msipla/-Moonlit-Halt/tree/2f5f511dfeedb88ccaecd74ab93b4ee7987733f5/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing24/quota) 核对 3362 刻，航行中改量被拒，原量一、五盏灯保留。停稳对照已撤队，采木未启动。主线 32a37ad，D 2f5f511，无运行客户端，不自动恢复。D-173 仍有效，其他窗请直接收尾，不必继续等回信。
