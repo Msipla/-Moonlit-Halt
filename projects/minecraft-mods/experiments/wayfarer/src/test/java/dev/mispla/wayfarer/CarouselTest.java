@@ -44,7 +44,7 @@ final class CarouselTest {
         }
         require(panel.key(new BlockHitResult(center,face,origin,false))==-1,"panel divider");
         require(panel.key(new BlockHitResult(center.relative(right,.49).add(0,.27,0),face,origin,false))==-1,"panel edge");
-        require(panel.readyForAssembly()&&panel.links().isEmpty(),"unwired");
+        require(!panel.paired()&&panel.readyForAssembly()&&panel.links().isEmpty(),"unwired");
         var n=panel.saveWithoutMetadata();
         require(panel.bearing()==null,"unwired heading");
         for(int sign:new int[]{-1,1}){
@@ -55,7 +55,7 @@ final class CarouselTest {
         }
         n.putLong("Source",BlockPos.ZERO.relative(face,16).asLong());
         panel.load(n);
-        require(!panel.readyForAssembly()&&panel.links().equals(java.util.List.of(origin.relative(face,16))),"unloaded source");
+        require(panel.paired()&&!panel.readyForAssembly()&&panel.links().equals(java.util.List.of(origin.relative(face,16))),"unloaded source");
         require(panel.bellKey()==-1&&panel.signal(true)<0,"old signs ignore power");
         checkBell(panel,state);
         sets(panel,state);
@@ -65,7 +65,7 @@ final class CarouselTest {
         require(relocated.links().equals(java.util.List.of(origin.above(4).relative(face,16))),"relative link");
         n.putLong("Source",BlockPos.ZERO.relative(face,16).above().asLong());
         relocated.load(n);
-        require(relocated.links().isEmpty()&&relocated.getUpdateTag().isEmpty(),"out of range");
+        require(!relocated.paired()&&relocated.links().isEmpty()&&relocated.getUpdateTag().isEmpty(),"out of range");
     }
     private static void dispatch(OrderPanel.Face linked,net.minecraft.world.level.block.state.BlockState state){
         var panel=new OrderPanel.Face(linked.getBlockPos(),state);

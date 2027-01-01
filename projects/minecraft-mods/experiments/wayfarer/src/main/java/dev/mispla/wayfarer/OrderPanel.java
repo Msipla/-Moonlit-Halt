@@ -160,7 +160,8 @@ final class OrderPanel extends BaseEntityBlock {
         private boolean powered;
         Face(BlockPos p,BlockState s){super(TYPE,p,s);}
         public boolean stowed(){return true;}
-        public boolean readyForAssembly(){return offset==null||source()!=null;}
+        boolean paired(){return offset!=null;}
+        public boolean readyForAssembly(){return !paired()||source()!=null;}
         public List<BlockPos> links(){return offset==null?List.of():List.of(worldPosition.offset(offset));}
         static boolean reachable(BlockPos delta){return !delta.equals(BlockPos.ZERO)&&delta.distSqr(BlockPos.ZERO)<=16*16;}
         Carousel.Wheel source(){
@@ -253,6 +254,8 @@ final class OrderPanel extends BaseEntityBlock {
                 }
                 return;
             }
+            // The divider is where a first-time visitor tends to aim. Linking needs no key.
+            if(!paired()){hint(p,"setup");return;}
             int slot=key(hit);
             if(slot<0){hint(p,"aim");return;}
             var wheel=source();
@@ -268,7 +271,7 @@ final class OrderPanel extends BaseEntityBlock {
             if(compare||p.getMainHandItem().is(Items.REDSTONE)){
                 boolean remove=compare?watches(slot):slot==bell;
                 if(!remove&&(wheel==null||!wheel.canOperate(p,slot))){
-                    hint(p,offset==null?"setup":"missing");
+                    hint(p,"missing");
                     return;
                 }
                 Linkage.take(p);
@@ -285,7 +288,7 @@ final class OrderPanel extends BaseEntityBlock {
                 click(slot);
                 return;
             }
-            if(wheel==null){hint(p,offset==null?"setup":"missing");return;}
+            if(wheel==null){hint(p,"missing");return;}
             // A late withdrawal must never turn into a second order.
             if(p.isShiftKeyDown()){wheel.recall(p,slot);return;}
             if(batch(slot)!=0){
