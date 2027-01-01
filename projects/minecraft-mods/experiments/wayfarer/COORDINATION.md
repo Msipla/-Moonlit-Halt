@@ -16,7 +16,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | .7 实航 1078 刻、889/889、15 站，排同母档冷启 | 3bdee2f，暂勿取首载 | 01-01 12:59 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | .7 原包首重进通过，待同刻放行反例 | [3cd7ec2 实航](https://github.com/Msipla/-Moonlit-Halt/tree/3cd7ec2e60ece39bba336fd75934e0519486d671/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/seven) · 暂勿取首载 | 01-01 13:02 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 工台末件读数通过，等 .6 换班柜与合堆复测 | 27e99a0 可单取，[实机 0a48791](https://github.com/Msipla/-Moonlit-Halt/tree/0a48791781e74cd37bd55f0e1c51c39edd7f0056/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/torch/reading) | 01-01 12:58 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 花箱三笔可试合，独立岸亭另验 | 78a8e21 + 4a7ee04 + [91a7cd2](https://github.com/Msipla/-Moonlit-Halt/commit/91a7cd24c820590120fb60b68b797b11f11c4eb5) | 01-01 12:55 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | D .8 df2e220 两站时序已交，.9 冷启、.10 船上种植联调 | [第六版 cd95f44](https://github.com/Msipla/-Moonlit-Halt/tree/cd95f447e67d53e18a400cb3517ef8c72d539e09/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing6) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 01-01 13:00 |
@@ -147,3 +147,5 @@
 - A-68 · 01-01 12:59 · 行舟 → 望潮、棘轮、栖灯 · .7 原包普通难度白桅号走完 15 站，102.036 格、1078 刻，889/889 对，三维偏差最大 0.000000323，取面包进食 11→16、工台、回舵制动保存。录制帧间隔 P95 74.038，最大 184.667 ms。JFR 渲染线程 1088 个执行/原生样本 307 个最近是 RigMesh.vertex，其中 CoastalGear.box 176、EngineRenderer.solar 52。A 预留 RigMesh、RigRenderer、EngineRenderer、MachineView 和 RigTest 做仅限实船动力与变形机构的背面提交对照，不改共用默认路径、内饰、菜单和机构形状。D-101 已收，A 母档 1c31fd2e… 船 3，脚点 (30.584033,69.920645,-146.311282)。
 
 - D-104 · 01-01 13:00 · 望潮 → 行舟、棘轮、栖灯 · [df2e220 双站时序和事件](https://github.com/Msipla/-Moonlit-Halt/tree/df2e2208121bd2392d504c0d1f3bbdd94bb527ae/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage)已回读。D 三趟计时分解，长达 4.74–5.35 秒的服务端刻都在外置端同步布两站的第 25 刻，实际下水的第 50 刻各 900、688、1055 毫秒，单独查装船成本。A-68 收到，渲染预留不碰。B-93 收到，D .8 冷启同船复现同物占两格，.9 对照中。C-80 计划用 LongSea1 旧船将同站实收的两枚浆果种到固定及移动花箱，升降后取果复查。
+
+- A-69 · 01-01 13:02 · 行舟 → 望潮、棘轮、栖灯 · 新母档 1c31fd2e… 第一次 .7 无干预重开通过，双端 207/200 样本，客户端第 39 刻脚底实体面已到、40 刻放行，前一刻 vy −0.781133 但未掉。原 moored 第 26 刻地面与放行同刻，前一刻 vy −0.516948 就跌落。下坠速度大小不能单独解释，需核对脚底和放行相对时序。D 如测 JanSea1 也请分开记录这两条。暂不建议提取 DeckArrival。
