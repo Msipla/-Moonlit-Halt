@@ -20,12 +20,13 @@ final class PocketHint {
     private static WeakReference<OrderPanel.Face> sign=new WeakReference<>(null);
     private static WeakReference<Carousel.Wheel> marked=new WeakReference<>(null);
     private static int key, seen, previous;
-    private static boolean direct;
+    private static boolean direct, material;
 
     private static void trace(OrderPanel.Face panel,Carousel.Wheel wheel,int slot,int tick){
         if(!sign.refersTo(panel))sign=new WeakReference<>(panel);
         if(!marked.refersTo(wheel))marked=new WeakReference<>(wheel);
         direct=panel==null;
+        material=direct&&wheel.rest(slot)==null;
         key=slot;
         previous=wheel.getItem(slot).getCount();
         seen=tick;
@@ -35,6 +36,12 @@ final class PocketHint {
         if(!marked.refersTo(wheel))return -1;
         var panel=sign.get();
         int count=wheel.getItem(key).getCount();
+        // A suggested empty dish is valid only while aiming, unlike a tool rest.
+        if(material){
+            if(tick>=seen&&tick-seen<2&&wheel.stowed()&&wheel.rest(key)==null&&count==0)return key;
+            marked.clear();
+            return -1;
+        }
         boolean lost=direct?wheel.rest(key)==null||!wheel.stowed():
                 panel==null||panel.isRemoved()||panel.source()!=wheel;
         if(tick<seen||tick-seen>=(direct?40:300)||count>previous||lost){
@@ -187,6 +194,19 @@ final class PocketHint {
         if(ruler&&mc.player.isShiftKeyDown()){
             label(g,mc,slot,GOLD,text(slot<0?"aim_rim":slot==wheel.front()?"same":"turn"));
             return;
+        }
+        if(!ruler&&wheel.receipt()<0&&(slot<0||wheel.rest(slot)==null)){
+            int spare=wheel.spare(held,slot);
+            if(spare>=0){
+                int missing=wheel.partNeed(held);
+                if(missing>0){
+                    trace(null,wheel,spare,mc.player.tickCount);
+                    String name=fit(mc.font,held.getItem().getDescription().getString(),72);
+                    keys(g,mc,1<<spare,spare==slot?FOAM:GOLD,
+                            text(spare==slot?"feed_here":"feed",name,missing),g.guiHeight()/8);
+                    return;
+                }
+            }
         }
         if(slot<0){
             if(ruler){

@@ -228,7 +228,36 @@ final class CarouselTest {
         var bed=new PatternPress.Bed(port,Blocks.FURNACE.defaultBlockState().setValue(PatternPress.FRONT,face));
         require(PocketHint.outletHint(face,bed).equals("teach"),"untaught bed");
     }
+    private static void handLoad(Direction face){
+        var w=wheel(face);
+        var iron=new ItemStack(Items.IRON_NUGGET);
+        var torch=new ItemStack(Items.TORCH,5);
+        w.setItem(1,torch);
+        require(w.clip(1),"keep the torch");
+        var turn=w.getUpdateTag();
+        turn.putInt("Front",3);
+        w.load(turn);
+        require(w.spare(iron,1)==3&&w.spare(iron,-1)==3,"old position and hub suggest the cleared outlet");
+        require(w.spare(iron,0)==0&&w.spare(iron,2)==2,"respect hand placement before outlet");
+        require(w.spare(ItemStack.EMPTY,-1)<0&&w.spare(new ItemStack(Items.SHEARS),2)<0,"no tool guide replacement");
+        var other=torch.copy();
+        other.setHoverName(net.minecraft.network.chat.Component.literal("other"));
+        require(w.spare(other,0)<0,"do not bypass a sample with unknown tags");
+        w.setItem(3,new ItemStack(Items.IRON_PICKAXE));
+        require(w.toggleRest(3),"reserved outlet");
+        w.removeItem(3,1);
+        require(w.spare(iron,3)==0,"absent tool still owns its dish");
+        w.setItem(0,new ItemStack(Items.GOLD_NUGGET));
+        w.setItem(2,new ItemStack(Items.STICK));
+        require(w.spare(iron,-1)<0,"no free dish");
+        w.removeItem(0,1);
+        require(w.spare(iron,-1)==0&&w.returnToMark(iron)<0&&w.getItem(0).isEmpty()
+                &&iron.getCount()==1&&w.available(1)==4,"guidance never makes the hub accept unmarked cargo");
+        turn.putInt("Selection",1);w.load(turn);
+        require(w.spare(iron,2)<0,"no moving target");
+    }
     private static void pressOrders(Direction face) {
+        handLoad(face);
         var wheel=wheel(face);
         var pos=wheel.getBlockPos().relative(face);
         var state=Blocks.FURNACE.defaultBlockState().setValue(PatternPress.FRONT,face);
@@ -244,7 +273,8 @@ final class CarouselTest {
         data.putString("Recipe","test:pastry");
         data.put("Pattern",pattern);
         bed.load(data);
-        require(wheel.selectFor(bed)==-1,"a remembered recipe is not permission to order");
+        var part=new ItemStack(Items.WHEAT);
+        require(wheel.selectFor(bed)==-1&&wheel.missingAt(bed,part)==0,"a remembered recipe is not permission to order");
         data.putBoolean("Call",true);
         bed.load(data);
         require(wheel.selectFor(bed)==3,"first usable ingredient skips the sample");
@@ -253,16 +283,22 @@ final class CarouselTest {
         for(var front:Direction.Plane.HORIZONTAL){
             var side=new PatternPress.Bed(pos,state.setValue(PatternPress.FRONT,front));
             side.load(data);
+            require(wheel.missingAt(side,part)==(front==face.getOpposite()?0:1)
+                    &&wheel.missingAt(side,new ItemStack(Items.GOLD_NUGGET))==0,"intake and ingredient");
             require(wheel.selectFor(side)==(front==face.getOpposite()?-1:2),"no intake at output "+front);
         }
         require(Linkage.deposit(bed,new ItemStack(Items.WHEAT),Direction.UP)&&wheel.selectFor(bed)==3,"someone else supplied wheat");
+        require(wheel.missingAt(bed,part)==0,"another wheel supplied it");
         require(Linkage.deposit(bed,new ItemStack(Items.EGG),Direction.UP)&&wheel.selectFor(bed)==0,"sugar last");
         require(Linkage.deposit(bed,new ItemStack(Items.SUGAR),Direction.UP)&&wheel.selectFor(bed)==-1,"no empty target");
         data.putBoolean("Parked",true);bed.load(data);
-        require(wheel.selectFor(bed)==-1&&PocketHint.outletHint(face,bed).equals("resume_press"),"parked press");
+        require(wheel.missingAt(bed,part)==0&&wheel.selectFor(bed)==-1&&PocketHint.outletHint(face,bed).equals("resume_press"),"parked press");
         data.putBoolean("Parked",false);bed.load(data);
         bed.setItem(9,new ItemStack(Items.BREAD));
-        require(PocketHint.outletHint(face,bed).equals("take"),"await collection");
+        require(wheel.missingAt(bed,part)==0&&PocketHint.outletHint(face,bed).equals("take"),"await collection");
+        var enough=data.copy();enough.putInt("Minimum",2);enough.putInt("Reading",2);
+        bed.load(enough);
+        require(wheel.missingAt(bed,part)==0,"quota met");
         bed.load(data);
         require(PocketHint.outletHint(face,bed).equals("check_bin"),"avoid guesses about missing stock");
         var order=wheel.saveWithoutMetadata();

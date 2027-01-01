@@ -297,7 +297,10 @@ final class Carousel extends BaseEntityBlock {
                     if(!hasMarks()||Math.abs(hit.x-center.x)>=.115||Math.abs(hit.z-center.z)>=.115){say(p,"edge");return;}
                     int before=held.getCount();
                     int home=returnToMark(held);
-                    if(home<0){say(p,returnMiss(held));return;}
+                    if(home<0){
+                        say(p,spare(held,-1)>=0&&partNeed(held)>0?"feed_rim":returnMiss(held));
+                        return;
+                    }
                     showReceipt(home);
                     sound(Wayfarer.PAWL,1.24f);
                     say(p,"returned",getItem(home).getHoverName(),before-held.getCount(),held.getCount());
@@ -389,6 +392,28 @@ final class Carousel extends BaseEntityBlock {
         // before handing over, since another feeder may fill the last space in flight.
         private boolean feeds(PatternPress.Bed bed) {
             return bed.ordering()&&bed.getBlockState().getValue(PatternPress.FRONT)!=outlet().getOpposite();
+        }
+        // A hint for hand loading only. A hub tap still requires a mark.
+        // Display stacks omit tags, so never infer a merge from an item id.
+        int spare(ItemStack held,int aim){
+            if(!stowed()||held.isEmpty()||held.getMaxStackSize()<2)return -1;
+            for(var item:items)if(item.is(held.getItem()))return -1;
+            if(aim>=0&&vacant(aim))return aim;
+            if(vacant(front))return front;
+            for(int i=0;i<items.size();i++)if(vacant(i))return i;
+            return -1;
+        }
+        private boolean vacant(int i){
+            return getItem(i).isEmpty()&&rest(i)==null;
+        }
+        int partNeed(ItemStack held){
+            var dest=worldPosition.relative(outlet());
+            if(level==null||!ShuttleSpace.local(level,worldPosition,dest)
+                    ||!(level.getBlockEntity(dest) instanceof PatternPress.Bed bed))return 0;
+            return missingAt(bed,held);
+        }
+        int missingAt(PatternPress.Bed bed,ItemStack held){
+            return feeds(bed)&&!held.isEmpty()?bed.missing(held.getItem()):0;
         }
         int selectFor(PatternPress.Bed bed) {
             if(!stowed()||!feeds(bed))return -1;
