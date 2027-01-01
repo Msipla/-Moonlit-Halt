@@ -1,6 +1,6 @@
 # 从船上走进两座岸站
 
-[玩家仿建图和用料](BUILD.md) · [小亭实景](small-quayWide.jpg) · [收货区](small-look.jpg) · [灯塔站手记](../station/) · [返程和岸站卸载记录（待复核）](return/)
+[玩家仿建图和用料](BUILD.md) · [小亭实景](small-quayWide.jpg) · [收货区](small-look.jpg) · [灯塔站手记](../station/) · [返程和岸站卸载记录](return/)
 
 ![无临时踏板，桥端接住浅色木带](small-open19.jpg)
 
