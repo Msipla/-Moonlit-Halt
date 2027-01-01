@@ -1,0 +1,33 @@
+6 cmd gamerule sendCommandFeedback false
+6 cmd gamerule announceAdvancements false
+6 cmd gamemode spectator @a
+30 cmd tp @a 36.5 75 55.5 180 36
+8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+6 cmd time set 5100
+6 cmd clear @a
+6 cmd setblock 35 71 52 wayfarer:carousel[facing=east]{Selection:-1,Items:[{Slot:0b,id:"minecraft:coal",Count:4b},{Slot:1b,id:"minecraft:stick",Count:4b}],Clips:3b}
+6 cmd setblock 36 71 52 wayfarer:pattern_press[facing=east]{Pattern:["minecraft:air","minecraft:coal","minecraft:air","minecraft:air","minecraft:stick","minecraft:air","minecraft:air","minecraft:air","minecraft:air"],Recipe:"minecraft:torch",Parked:1b,Minimum:1,Dish:1b,Items:[{Slot:1b,id:"minecraft:coal",Count:1b},{Slot:4b,id:"minecraft:stick",Count:1b}]}
+6 cmd setblock 37 71 52 wayfarer:carousel[facing=east]{Selection:-1,Clips:2b,Items:[{Slot:1b,id:"minecraft:torch",Count:1b}]}
+6 cmd setblock 38 71 52 wayfarer:pattern_press[facing=east]{Call:1b,Parked:1b,Pattern:["minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:torch","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget"],Recipe:"minecraft:lantern",Minimum:1}
+6 cmd setblock 39 71 52 minecraft:barrel[facing=up]{Items:[{Slot:0b,id:"minecraft:lantern",Count:1b}]}
+6 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+12 cmd tp @a 37.25 71 54.73 180 36
+72 cmd gamemode survival @a
+15 rec armed
+20 aim 8 36.57 71.25 52.5
+4 tap
+6 aim 5 37.5 71.5625 52.79
+5 tap
+5 mark release
+32 aim 8 36.55 71.25 52.5
+9 shot still
+16 get
+15 aim 5 37.5 71.5625 52.79
+5 mark arm
+26 tap
+6 tap
+6 mark hold
+40 aim 8 36.55 71.25 52.5
+9 shot held
+36 get
+12 end

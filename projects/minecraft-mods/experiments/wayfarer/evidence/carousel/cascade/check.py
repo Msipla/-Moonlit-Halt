@@ -91,5 +91,36 @@ def supply():
     print('take, last loose torch, call, refill, done',*[data[i]['world'] for i in (take,last,feed,refill,done)])
 
 
+
+
+def faults():
+    cut=trace("cut")
+    assert seq(cut,'clips')==['2','0','2','0']
+    strokes=[list(group) for pressed,group in groupby(cut,lambda r:int(r['progress'])>0) if pressed]
+    assert len(strokes)==2
+    for stroke in strokes:
+        assert [int(r['progress']) for r in stroke]==list(range(1,32))
+    first,second=strokes
+    assert first[15]['clips']=='0' and first[15]['reading']=='-5'
+    assert all(r['press']==cut[0]['press'] for r in first+second[:15])
+    assert second[15]['press']=='9.torch=4|' and second[15]['clips']=='2' and second[-1]['clips']=='0'
+    assert seq(cut,'press')==["1.coal=1|4.stick=1|","9.torch=4|"]
+    assert seq(cut,'jam')==['false','true']
+    assert seq(cut,'wheel')==['1.torch=1|']
+    assert all(r['dish']=='true' and r['minimum']=='1' for r in cut)
+    resumed=trace("rejoin")
+    assert all(cut[-1][k]==resumed[0][k] for k in boxes+['clips','dish','minimum'])
+    assert seq(resumed,'clips')==['0','2']
+    assert seq(resumed,amount('wheel','torch'))==[1,2,3,4,5]
+    assert seq(resumed,amount('press','torch'))==[4,3,2,1,0]
+    assert all(r['progress']=='0' and r['rawTurn']=='-1' and r['dish']=='true' for r in resumed)
+    assert all(r['press']=='9.torch=4|' for r in resumed if r['clips']=='0')
+    assert resumed[-1]['jam']=='false' and resumed[-1]['reading']=='1'
+    print('strike skipped, committed, unpinned, restored, delivered',
+          first[15]['world'],second[15]['world'],next(r['world'] for r in second if r['clips']=='0'),
+          next(r['world'] for r in resumed if r['clips']=='2'),next(r['world'] for r in resumed if r['press']=='-'))
+
+
 if __name__=="__main__":
     supply()
+    faults()

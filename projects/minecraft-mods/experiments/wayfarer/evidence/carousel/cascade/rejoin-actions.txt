@@ -1,0 +1,13 @@
+55 rec reopen
+30 aim 8 36.55 71.25 52.5
+10 shot loaded
+16 aim 5 37.5 71.5625 52.79
+5 mark allow
+12 tap
+8 shot fill
+14 aim 8 37.5 71.5625 52.79
+16 shot count
+36 aim 8 36.55 71.25 52.5
+8 shot rest
+12 get
+8 end

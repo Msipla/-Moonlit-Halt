@@ -1,0 +1,42 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 30 cmd tp @a 36.5 75 55.5 180 36
+49 8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+57 6 cmd time set 5100
+63 6 cmd clear @a
+69 6 cmd setblock 35 71 52 wayfarer:carousel[facing=east]{Selection:-1,Items:[{Slot:0b,id:"minecraft:coal",Count:4b},{Slot:1b,id:"minecraft:stick",Count:4b}],Clips:3b}
+75 6 cmd setblock 36 71 52 wayfarer:pattern_press[facing=east]{Pattern:["minecraft:air","minecraft:coal","minecraft:air","minecraft:air","minecraft:stick","minecraft:air","minecraft:air","minecraft:air","minecraft:air"],Recipe:"minecraft:torch",Parked:1b,Minimum:1,Dish:1b,Items:[{Slot:1b,id:"minecraft:coal",Count:1b},{Slot:4b,id:"minecraft:stick",Count:1b}]}
+81 6 cmd setblock 37 71 52 wayfarer:carousel[facing=east]{Selection:-1,Clips:2b,Items:[{Slot:1b,id:"minecraft:torch",Count:1b}]}
+87 6 cmd setblock 38 71 52 wayfarer:pattern_press[facing=east]{Call:1b,Parked:1b,Pattern:["minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:torch","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget"],Recipe:"minecraft:lantern",Minimum:1}
+93 6 cmd setblock 39 71 52 minecraft:barrel[facing=up]{Items:[{Slot:0b,id:"minecraft:lantern",Count:1b}]}
+99 6 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+105 12 cmd tp @a 37.25 71 54.73 180 36
+117 72 cmd gamemode survival @a
+189 15 rec armed
+204 20 aim 8 36.57 71.25 52.5
+224 4 tap
+224 RAY class_2339{x=36, y=71, z=52} (36.56975064115306, 71.25, 52.49983958680385) up 0 air SUCCESS
+228 6 aim 5 37.5 71.5625 52.79
+234 5 tap
+234 RAY class_2339{x=37, y=71, z=52} (37.50007643103829, 71.5625, 52.78976819745257) up 1 link_rule SUCCESS
+239 5 mark release
+244 32 aim 8 36.55 71.25 52.5
+276 9 shot still
+277 已将截图保存为still.png
+285 16 get
+285 bag 5.link_rule=1| eye (37.25, 72.62000000476837, 54.73) hit (36.54975599006042, 71.25, 52.49958577811378)
+301 15 aim 5 37.5 71.5625 52.79
+316 5 mark arm
+321 26 tap
+321 RAY class_2339{x=37, y=71, z=52} (37.50007643103829, 71.5625, 52.78976819745257) up 1 link_rule SUCCESS
+347 6 tap
+347 RAY class_2339{x=37, y=71, z=52} (37.50007643103829, 71.5625, 52.78976819745257) up 1 link_rule SUCCESS
+353 6 mark hold
+359 40 aim 8 36.55 71.25 52.5
+399 9 shot held
+399 已将截图保存为held.png
+408 36 get
+408 bag 5.link_rule=1| eye (37.25, 72.62000000476837, 54.73) hit (36.54975599006042, 71.25, 52.49958577811378)
+444 12 end

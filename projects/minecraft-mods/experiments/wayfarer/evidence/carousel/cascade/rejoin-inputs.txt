@@ -1,0 +1,20 @@
+0 READY zh_cn 面包
+1 55 rec reopen
+56 30 aim 8 36.55 71.25 52.5
+86 10 shot loaded
+87 已将截图保存为loaded.png
+96 16 aim 5 37.5 71.5625 52.79
+112 5 mark allow
+117 12 tap
+117 RAY class_2339{x=37, y=71, z=52} (37.50007643103829, 71.5625, 52.78976819745257) up 1 link_rule SUCCESS
+129 8 shot fill
+130 已将截图保存为fill.png
+137 14 aim 8 37.5 71.5625 52.79
+151 16 shot count
+151 已将截图保存为count.png
+167 36 aim 8 36.55 71.25 52.5
+203 8 shot rest
+203 已将截图保存为rest.png
+211 12 get
+211 bag 5.link_rule=1| eye (37.25, 72.62000000476837, 54.73) hit (36.54975599006042, 71.25, 52.49958577811378)
+223 8 end
