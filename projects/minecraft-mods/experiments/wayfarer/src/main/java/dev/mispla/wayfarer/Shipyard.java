@@ -232,11 +232,13 @@ final class Shipyard extends Screen {
             x+=38;
         }
         if(section.stops.isEmpty())return;
-        int step=Math.min(68,(split-left-10)/section.stops.size());
+        // The 320-wide menu has 178 pixels here. Eight Chinese labels use
+        // 18 pixels each plus four of padding, so the narrow row shares edges.
+        int step=Math.min(68,(split-left-2)/section.stops.size());
+        int gap=step<24?0:2;
         x=left+(split-left-step*section.stops.size())/2;
         for(var point:section.stops){
-            // At 320 GUI pixels eight labels need 16 px of text and 4 px of padding.
-            option(x,top+27,step-(step<22?1:2),point.name(),()->{
+            option(x,top+27,step-gap,point.name(),()->{
                 stop=stop==point?null:point;
                 resetView();
                 if(stop!=null)zoom=2.5;
