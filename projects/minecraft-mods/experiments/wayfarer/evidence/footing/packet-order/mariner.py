@@ -49,6 +49,15 @@ def diagnose(folder,berth):
         require(all(sizes[i]==(10,1,7) for i in missing) and sizes[11]==sizes[30]==(19,19,63),"different bounds")
         require(all(r["faces"]=="0" for r in solves if int(r["ticks"]) in missing), "unexpected contact")
         require(fixes==[(10,0.0),(18,.04),(26,.04)],"different corrections")
+    if folder.name=="replacement":
+        require(missing==list(range(12,32)) and recovered==list(range(12,17)), "different loss")
+        require(all(sizes[i]==(10,1,11) for i in missing) and sizes[11]==sizes[32]==(19,19,63),
+                "different bounds")
+        require(fixes==[(10,0.0),(21,.04),(27,.04)], "different corrections")
+        require(all(ends[str(i)]["ground"]=="true" for i in recovered)
+                and ends["17"]["ground"]=="false", "different first fall")
+        require("walk 23 screen=false" in (folder/"route.txt").read_text().splitlines(),
+                "different first input")
     if folder.name=="tideglass":
         require(missing==recovered==list(range(20,36)), "natural gap not recovered")
         require(all(sizes[i]==(10,5,16) for i in missing) and sizes[19]==sizes[36]==(19,19,63),
