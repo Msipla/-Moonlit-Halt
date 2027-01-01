@@ -1,0 +1,24 @@
+Ashore22.txt.gz
+failures []
+render 589 median/p95/p99/max ms 29.012 42.235 66.883 152.071 over250 0 at step/tick 13
+server START 402 median/p95/p99/max ms 49.987 53.377 99.427 567.701 over250 2 at step/tick 10610
+ticks 235 10768 11002
+fish, berry, rule, loose [((1, 1, 1, 0), '10768')]
+aboard [('true', '10768'), ('false', '10845')]
+bridge [('2', '10768')]
+life [('20.0', '10768')]
+ground [('true', '10768')]
+steps ['lip', 'ashore', 'awning', 'landing']
+notifications []
+Bell22.txt.gz
+failures []
+render 834 median/p95/p99/max ms 36.061 56.818 96.955 146.446 over250 0 at step/tick 69
+server START 656 median/p95/p99/max ms 49.991 53.236 89.149 455.273 over250 2 at step/tick 11013
+ticks 503 11157 11659
+fish, berry, rule, loose [((0, 0, 0, 3), '11157'), ((0, 0, 0, 2), '11170'), ((0, 1, 0, 2), '11304')]
+aboard [('false', '11157'), ('true', '11468')]
+bridge [('2', '11157'), ('1', '11565'), ('0', '11571')]
+life [('0.0', '11157'), ('20.0', '11210')]
+ground [('true', '11157'), ('false', '11210'), ('true', '11211'), ('false', '11471'), ('true', '11472')]
+steps ['recover', 'awning', 'turn', 'tread', 'deck', 'return']
+notifications ['Mariner被杀死了', '上次在船时的龙骨位置（X, Y, Z）为 0, 68, -31，往西约 45 格。', '舷桥已收回']

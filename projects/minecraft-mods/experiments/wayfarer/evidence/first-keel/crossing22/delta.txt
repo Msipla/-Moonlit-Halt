@@ -1,0 +1,19 @@
+wayfarer-0.9.0-crossing.21.jar a994888745b0d161300489c200a010144212e51535512dc1065c913e74d6efcd
+wayfarer-0.9.0-crossing.22.jar a9d7d82c56c9038e48181748497ac7159ac815893214d61a27c24617c44973e5
+changed
+assets/wayfarer/lang/en_us.json
+assets/wayfarer/lang/zh_cn.json
+dev/mispla/wayfarer/Drive$1.class
+dev/mispla/wayfarer/Drive.class
+dev/mispla/wayfarer/LastKeel$Fix.class
+dev/mispla/wayfarer/LastKeel.class
+dev/mispla/wayfarer/Wayfarer$Control.class
+dev/mispla/wayfarer/Wayfarer$Keel.class
+dev/mispla/wayfarer/Wayfarer$Kit.class
+dev/mispla/wayfarer/Wayfarer.class
+fabric.mod.json
+Drive$1 same instructions, descriptors, constants and locals, line numbers +1
+Wayfarer$Control same instructions, descriptors, constants and locals, line numbers +1
+Wayfarer$Keel same instructions, descriptors, constants and locals, line numbers +1
+Wayfarer$Kit same instructions, descriptors, constants and locals, line numbers +1
+checked 781 entries

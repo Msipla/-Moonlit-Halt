@@ -113,6 +113,47 @@ public final class VoyageTest {
         require(panel.note().isEmpty(), "late manual stop inherited a stale warning");
     }
 
+    private static void lastKeel() {
+        var owner = new java.util.UUID(1, 2);
+        var guest = new java.util.UUID(3, 4);
+        var here = Level.OVERWORLD.location();
+        var away = Level.NETHER.location();
+        var book = LastKeel.load(new CompoundTag());
+        require(book.notice(owner, here, 0, 0) == null, "empty world has no destination");
+        book.mark(owner, here, -100, 68, -11);
+        require(book.isDirty() && book.notice(guest, here, 0, 0) == null, "captain only");
+        book.setDirty(false);
+        book.mark(owner, here, -100, 68, -11);
+        book.mark(owner, here, -100, 4096, -11);
+        require(!book.isDirty(), "stationary and out of range");
+        book.mark(guest, away, 31, -25, 47);
+        var tag = book.save(new CompoundTag());
+        var rows = tag.getList("Fixes", 10);
+        require(rows.size() == 2, "one mark each");
+        var partial = new CompoundTag();
+        partial.putUUID("Captain", owner);
+        partial.putLong("Keel", 0L);
+        partial.putString("Dimension", "no such world");
+        rows.add(partial);
+        var loaded = LastKeel.load(tag);
+        String prefix = "message.wayfarer.last_keel.";
+        require(loaded.notice(owner, here, -99, -10).equals(
+            Component.translatable(prefix+"near", "-100, 68, -11")), "saved berth");
+        require(loaded.notice(guest, here, 10, 20).equals(
+            Component.translatable(prefix+"other", away.toString(), "31, -25, 47")), "no cross-dimension bearing");
+        String[] points = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
+        for (int i = 0; i < points.length; i++) {
+            double angle = Math.toRadians(i * 45);
+            var words = loaded.notice(owner, here, -99.5-100*Math.sin(angle), -10.5+100*Math.cos(angle));
+            require(words.equals(Component.translatable(prefix+"return", "-100, 68, -11",
+                Component.translatable(prefix+points[i]), 100L)), "bearing "+points[i]);
+        }
+        loaded.mark(owner, away, 40, 60, 90);
+        require(loaded.save(new CompoundTag()).getList("Fixes", 10).size() == 2
+            && loaded.notice(owner, away, 40, 90).equals(Component.translatable(prefix+"near", "40, 60, 90")),
+            "replace instead of collecting a travel history");
+    }
+
     private static void compass() {
         var blank = new ItemStack(Items.COMPASS, 6);
         var pier = net.minecraft.core.GlobalPos.of(Level.OVERWORLD, new BlockPos(-143, 67, 613));
@@ -293,6 +334,7 @@ public final class VoyageTest {
         dockedCabins();
         landfall();
         compass();
+        lastKeel();
         routes();
         helm();
         packets();

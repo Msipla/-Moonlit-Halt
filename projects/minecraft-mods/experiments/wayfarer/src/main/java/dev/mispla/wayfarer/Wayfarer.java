@@ -96,6 +96,7 @@ public final class Wayfarer implements ModInitializer {
         BerthLamp.register();
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(Assembly::tick);
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(DeckMotion::support);
+        net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.AFTER_RESPAWN.register(LastKeel::respawn);
         ServerPlayConnectionEvents.DISCONNECT.register((handler,server)->Assembly.forget(handler.player));
         ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->Boarding.join(handler.player));
         for(var sound:new SoundEvent[]{ENGINE,CLUTCH,BRAKE,SERVO,ROLL,WASH,DOWNWASH,BUBBLES,RELEASE,CHIME,JOIN,GLAZE,PAWL})

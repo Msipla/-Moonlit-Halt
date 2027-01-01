@@ -1,0 +1,26 @@
+Meal17 3ce04f0d541c31b3c8a4694ebf775bcd9d48264f250b9b69ba646524b75431d1 10600 commands 1 mode 0 hp 20.0
+bridge 2 feet (7.5371, 69.92, -13.3187)
+plate 1 salmon, bag 1 salmon 1 berry 1 ruler, quay 1 bread and 1 rod damage 2
+Meal17 time 10600
+player [('minecraft:cooked_salmon', 1), ('minecraft:glow_berries', 1), ('wayfarer:link_rule', 1)]
+inventory 12 70 -15 minecraft:barrel [('minecraft:bread', 1)]
+inventory 16 70 -1 wayfarer:carousel [('minecraft:fishing_rod', 1)]
+block Items [('minecraft:bread', 1), ('minecraft:fishing_rod', 1)]
+Ashore22 e701105e3db7bf5329c1f932dc4dd9109cf6530ba1d9f7ff43951cc7a860594a 11003 commands 1 mode 0 hp 20.0
+bridge 2 feet (22.6254, 70.0, -13.4967)
+plate 1 salmon, bag 1 salmon 1 berry 1 ruler, quay 1 bread and 1 rod damage 2
+Ashore22 time 11003
+player [('minecraft:cooked_salmon', 1), ('minecraft:glow_berries', 1), ('wayfarer:link_rule', 1)]
+inventory 12 70 -15 minecraft:barrel [('minecraft:bread', 1)]
+inventory 16 70 -1 wayfarer:carousel [('minecraft:fishing_rod', 1)]
+block Items [('minecraft:bread', 1), ('minecraft:fishing_rod', 1)]
+last keel (0, 68, -31) world spawn (42, 70, -14) keepInventory false
+Bell22 time 11660
+player [('minecraft:glow_berries', 1)]
+inventory 12 70 -15 minecraft:barrel [('minecraft:bread', 1)]
+inventory 16 70 -1 wayfarer:carousel [('minecraft:fishing_rod', 1)]
+block Items [('minecraft:bread', 1), ('minecraft:fishing_rod', 1)]
+item wayfarer:link_rule 1 (20.6203, 70.0, -11.3838) age 504
+item minecraft:cooked_salmon 1 (19.5553, 70.0, -12.0273) age 504
+last keel (0, 68, -31) world spawn (42, 70, -14) keepInventory false
+vanilla last death point Compound({'pos': IntArray([Int(22), Int(70), Int(-14)]), 'dimension': String('minecraft:overworld')})

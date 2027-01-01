@@ -864,6 +864,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
                 ServerPlayNetworking.send(p,Wayfarer.STATUS,data);
             }
         }
+        if(pilot!=null)LastKeel.record(pilot,c);
         deck.tick(this,w,pilot);
         if(settleChecks>0&&pilot!=null&&ship.isStatic()&&power.count()>0&&w.getGameTime()%4==0){
             settle(w,ship,pilot,c);
