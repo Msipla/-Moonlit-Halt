@@ -333,6 +333,9 @@ final class PatternPress extends BaseEntityBlock {
                 if(receiver instanceof Container box&&Linkage.deposit(box,stock.get(i).copyWithCount(1),face.getOpposite())){
                     if(box instanceof Shuttle.Unit)handoff=level.getGameTime();
                     jam=false;
+                    // The empty output reveals the supply hint. Send the new barrel
+                    // reading with that update, before the next eight-tick poll.
+                    if(minimum>0&&stock.get(i).getCount()==1)reading=measure(box,product(),minimum);
                     removeItem(i,1);
                 }else{
                     boolean blocked=minimum>0||receiver instanceof Container;
