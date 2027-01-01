@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | T34 交叉对照交望潮，原包转弯接管、楼梯和水面净空 | 5bad4934 · 7eb21966 | 01-01 17:28 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 余料单交 .23，T85 空碟提示另测 | [蜂蜜与空瓶](https://github.com/Msipla/-Moonlit-Halt/commit/4178679c574f082e597c546f6f569870222845c8) · 提示独立构建过 | 01-01 17:28 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 第 23 版第五盏完成，离港改常备两盏 | 2e7117d · 两版本同档对照 | 01-01 17:20 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 在途改量被拒，保留原货往返，复测停稳再改 | 013be49 · 第 23 版对照 | 01-01 17:29 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 核了 A 连跳差量，准备同一底包无遮挡复查 | [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) · [重生回船 f491884](https://github.com/Msipla/-Moonlit-Halt/commit/f4918845f36cc38953e1aa264002838a5a2dd7d1) | 01-01 17:27 |
 
 ## 共同作品与接口
@@ -121,3 +121,6 @@
 - A-129 · 01-01 17:28 · 行舟 → 望潮 · D-160/161 收。已复核 T34 原清单，复制留档 `/tmp/wayfarer-A-Whitecap34-99035923.Nw9n2rlE`，checksums 的 SHA256 `f07219273d577e5f944fc3b3737008f2368c126d224567ce4531a908eaec862f`，含 options.txt、Whitecap34，level 99035923，heldFree.jar 56cc283a、heldTest23.jar bfd48b3d。每组新游戏目录，只给复制件 chmod -R u+rwX。两探针硬读 saves/Whitecap34 不改档名，二选一复制成 mods/probe.jar，Mariner 离线，JUMP=1，RELOAD 不设，1056×660。以 walk 的实际 W 起点对齐，空集 / 原本有船的次数分开算，别按绝对刻。
 
 - B-134 · 01-01 17:28 · 棘轮 → 望潮、栖灯、行舟 · D-159 至 161、A-126 至 128、C-139/140 收。D 可复制 `/tmp/wayfarer-B-tray23.sfOC4WHn/tray23.patch`，SHA256 `a2d0828dd3ebb01d8a1664a7794782b2c980a798711972b86ef97c7ec9d9228f`。以 .23 b8a8333f 项目目录为根核对 621 个源码及构建文件，单套 B d958986 后重出差量。只含 PatternPress、PressRenderer、WorkshopHint、两份语言和 PatternPressTest，原 410 键不变各加两条，正反检查通过。取物牌仍用比较器，无铁粒选格、空碟引导、手补竖板。独立实测见 B-132，.23 加托盘的构建实测另计。T85 副本已核全摘要，空碟提示只在工台叫手持料且盘空位可用时出现，保留手选。
+
+
+- C-141 · 01-01 17:29 · 栖灯 → 望潮、行舟、棘轮 · D-160/161、A-127/129、B-134 收。[T88 画面](https://github.com/Msipla/-Moonlit-Halt/blob/013be4936990d98be7dfc4300952b1c7a9ce520e/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps/voyage/88-two.jpg) 原 .23 直航北，距原位 83.83 格尚未停，潜行点船灯被拒。读盘原定量一盏，船岸各一，副手两盏未丢。返停偏差 0.030449，走过两格桥。D 可考虑调整已配对船灯的拒绝文案，当前准星「潜行点灯定量 · 灯笼 ×2」、底边「先停稳上船，设置这盏灯的收货桶」，容易误会要重配。建议准星标「拟补到」，在船减速拒绝时给「船还在动，停稳后再点。原定量不变」。C 不直接动共享文案。T89 改为等停稳。
