@@ -1,0 +1,20 @@
+--- SouthCut.java
++++ SouthCut.java
+@@ -127,10 +126,0 @@
+-                if(ledge==0){
+-                    marker=corner.north();
+-                    var foot=marker.below();
+-                    var floor=aim(c,Vec3.atCenterOf(foot));
+-                    if(c.level.getBlockState(marker).isAir()&&inReach(floor,foot)&&floor.getDirection()==Direction.UP){
+-                        log("ground light "+marker+" "+c.gameMode.useItemOn(p,InteractionHand.MAIN_HAND,floor));
+-                        next(5);return;
+-                    }
+-                    marker=p.blockPosition().above();
+-                }
+@@ -144,2 +134 @@
+-                log("no mounting point "+marker);
+-                hand(c,Items.STONE_PICKAXE);next(2);
++                stop(c,"no wall");
+@@ -149 +138 @@
+-                if(!c.level.getBlockState(marker).is(Blocks.WALL_TORCH)&&!c.level.getBlockState(marker).is(Blocks.TORCH)){stop(c,"light missing");return;}
++                if(!c.level.getBlockState(marker).is(Blocks.WALL_TORCH)){stop(c,"light missing");return;}

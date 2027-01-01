@@ -27,3 +27,11 @@
 在造好熔炉的原档继续。用上层 SurvivalTrail、FirstTools 和 [FirstLight](light/FirstLight.java)，保持 TRAIL=JanTrail1 和 RESUME=1。挖下头顶还能摸到的第五块白桦原木，在工作台南侧放熔炉。第 3288 刻放一块原木和一块木板，第 3490 刻取出木炭。回到随身合成格，木炭加一根木棍得到四根火把。第 3557 刻正常关服。剩木板 2、木棍 1、火把 4，拼花柚木地板 4，满血饱食。原有 18 项模组配方不变。此段没有出矿或试装船。
 
 [逐步输入](light/Kindling1-actions.txt) · [熔炉中途](light/JanTrail1-smelting.png) · [手持火把](light/JanTrail1-light10-410.png) · [关服背包与制作统计](light/Kindling1.txt) · [配方书对照](light/Kindling1-unlocks.txt)
+
+## 转弯照明和第一批铁
+
+沿用同一 JanTrail1 和 0.9.0-crossing.6。三次均从上一次正常退出的位置继续，没读地下方块分布来找矿。初始工具继承见上层 SurvivalTrail、FirstTools、FirstStairs 及 [Quarry](mine/Quarry.java)，开启 RESUME=1。三次[配方书](iron/unlocks.txt)核对不变。以下记录区分野外粗铁和用于合成的铁锭。
+
+1. 沿东侧老台阶走到 Y70，打算在转角挂火把，准星没有找到合适墙面。[第一次尝试](iron/JanSouth1-actions.txt)保留全部火把，第 3698 刻[关服](iron/JanSouth1.txt)。复验在 SouthCut 的单独副本应用 [initial.patch](iron/initial.patch)。
+2. [SouthCut](iron/SouthCut.java) 在北侧旧道的地板放一支火把，转向南开六级台阶，石镐新采 18 块石头，向前看见铁矿时暂停。[输入](iron/JanSouth2-actions.txt)及第 4192 刻[关服背包](iron/JanSouth2.txt)核对共 30 块圆石，扣掉石镐和熔炉，还余 19。
+3. [FirstVein](iron/FirstVein.java) 依赖第二次的 SouthCut。在西墙插一支火把，石镐够到正前方上下相邻的两块铁矿。第 4318 刻刚打掉第二块时仍只捡到一份，第 4352 刻已捡齐。第 4378 刻读盘确认两份粗铁、两支火把和四块柚木地板，生命和饱食度均为 20。[矿面](iron/JanTrail1-iron.png) · [两份粗铁](iron/JanTrail1-mine189.png) · [操作](iron/JanIron1-actions.txt) · [存档](iron/JanIron1.txt)。

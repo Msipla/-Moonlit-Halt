@@ -1,0 +1,19 @@
+stage 1 step=55 ms=2702
+wall torch class_2338{x=-45, y=65, z=-258} SUCCESS
+stage 2 step=63 ms=3121
+stage 3 step=86 ms=4286
+已将截图保存为JanTrail1-iron.png
+aimed at class_2338{x=-44, y=65, z=-257} Block{minecraft:iron_ore}
+stage 4 step=93 ms=4619
+broke=1 picked=0 t=4281
+stage 3 step=118 ms=5864
+aimed at class_2338{x=-44, y=64, z=-257} Block{minecraft:iron_ore}
+stage 4 step=125 ms=6197
+broke=2 picked=1 t=4318
+stage 3 step=155 ms=7699
+broke=2 picked=1 t=4325
+stage 5 step=162 ms=8060
+broke=2 picked=2 t=4352
+end of visible ore at=(-43.30000001192093, 64.0, -257.30000001192093) step=189 stone=19
+stage 9 step=189 ms=9395
+已将截图保存为JanTrail1-mine189.png

@@ -1,0 +1,44 @@
+stage 2 step=64 ms=3180
+stage 4 step=68 ms=3372
+ground light class_2338{x=-44, y=70, z=-265} SUCCESS
+stage 5 step=73 ms=3619
+stage 2 step=82 ms=4051
+cut class_2338{x=-44, y=71, z=-263} Block{minecraft:stone}
+south 2 (-43.30000001192093, 70.0, -263.3119744426141) stone=1
+cut class_2338{x=-44, y=70, z=-263} Block{minecraft:stone}
+cut class_2338{x=-44, y=69, z=-263} Block{minecraft:stone}
+stage 3 step=135 ms=6711
+stage 2 step=146 ms=7278
+cut class_2338{x=-44, y=70, z=-262} Block{minecraft:stone}
+cut class_2338{x=-44, y=69, z=-262} Block{minecraft:stone}
+south 2 (-43.30000001192093, 69.0, -262.30000001192093) stone=5
+cut class_2338{x=-44, y=68, z=-262} Block{minecraft:stone}
+stage 3 step=204 ms=10153
+stage 2 step=215 ms=10732
+cut class_2338{x=-44, y=69, z=-261} Block{minecraft:stone}
+cut class_2338{x=-44, y=68, z=-261} Block{minecraft:stone}
+cut class_2338{x=-44, y=67, z=-261} Block{minecraft:stone}
+south 2 (-43.30000001192093, 68.0, -261.30000001192093) stone=9
+stage 3 step=273 ms=13615
+stage 2 step=284 ms=14163
+cut class_2338{x=-44, y=68, z=-260} Block{minecraft:stone}
+cut class_2338{x=-44, y=67, z=-260} Block{minecraft:stone}
+cut class_2338{x=-44, y=66, z=-260} Block{minecraft:stone}
+stage 3 step=342 ms=17046
+stage 2 step=353 ms=17598
+cut class_2338{x=-44, y=67, z=-259} Block{minecraft:stone}
+south 2 (-43.30000001192093, 66.0, -259.30000001192093) stone=13
+cut class_2338{x=-44, y=66, z=-259} Block{minecraft:stone}
+cut class_2338{x=-44, y=65, z=-259} Block{minecraft:stone}
+stage 3 step=411 ms=20501
+stage 2 step=422 ms=21064
+cut class_2338{x=-44, y=66, z=-258} Block{minecraft:stone}
+cut class_2338{x=-44, y=65, z=-258} Block{minecraft:stone}
+south 2 (-43.30000001192093, 65.0, -258.30000001192093) stone=16
+cut class_2338{x=-44, y=64, z=-258} Block{minecraft:stone}
+stage 3 step=480 ms=23950
+stage 2 step=491 ms=24508
+exposed class_2338{x=-44, y=65, z=-257} Block{minecraft:iron_ore}
+inspect ore at=(-43.30000001192093, 64.0, -257.30000001192093) step=495 stone=19
+stage 9 step=495 ms=24734
+已将截图保存为JanTrail1-mine495.png
