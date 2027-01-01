@@ -1,0 +1,49 @@
+--- a/Probe.java
++++ b/Probe.java
+@@ -95,3 +95,3 @@
+  }
+- public static int boxes,quads,vertices,rejects,bad; public static boolean bypass;
++ public static int boxes,quads,vertices,rejects,bad; public static boolean bypass,atHelm;
+  int frame;
+@@ -106,8 +106,8 @@
+     if(i==0)switch(v){
+-        case 0 -> follow(c,.5,3.61,14.5,.5,3.61,-14);
+-        case 1 -> follow(c,.5,3.61,14.5,.5,3.61,28);
+-        case 2 -> follow(c,-16,11,-9,-6,11,-10);
+-        case 3 -> follow(c,18,5,13,5,2,9);
+-        case 4 -> follow(c,.5,20,1,.5,11,-12);
+-        case 5 -> follow(c,.5,3.61,14.5,.5,3.61,-14);
++        case 0 -> follow(c,.5,3.61,-17,.5,2.78,-18.36);
++        case 1 -> follow(c,-.82,3.34,-17.46,.5,2.75,-18.45);
++        case 2 -> follow(c,1.75,3.47,-17.44,.5,2.75,-18.45);
++        case 3 -> follow(c,.32,2.82,-17.52,.32,2.81,-18.42);
++        case 4 -> follow(c,.5,3.5,-19.95,.5,2.75,-18.48);
++        case 5 -> follow(c,.43,3.92,-18.1,.49,2.7,-18.49);
+     }
+--- a/BoxHooks.java
++++ b/BoxHooks.java
+@@ -10,7 +10,7 @@
+     @Inject(method="box", at=@At("HEAD"), remap=false, require=1)
+-    private void count(CallbackInfo ci){Probe.boxes++;}
++    private void count(CallbackInfo ci){if(Probe.atHelm)Probe.boxes++;}
+     @Inject(method="face", at=@At("HEAD"), remap=false, require=1)
+-    private void quad(CallbackInfo ci){Probe.quads++;}
++    private void quad(CallbackInfo ci){if(Probe.atHelm)Probe.quads++;}
+     @Inject(method="vertex", at=@At("HEAD"), remap=false, require=1)
+-    private void submitted(CallbackInfo ci){Probe.vertices++;}
++    private void submitted(CallbackInfo ci){if(Probe.atHelm)Probe.vertices++;}
+ }
+--- a/FaceHooks.java
++++ b/FaceHooks.java
+@@ -26,3 +26,3 @@
+     private void winding(Vector3f a,Vector3f b,Vector3f c,CallbackInfoReturnable<Boolean> result){
+-        if(!result.getReturnValueZ())return;
++        if(!Probe.atHelm || !result.getReturnValueZ())return;
+         if(Probe.bypass){result.setReturnValue(false);return;}
+--- a/contact.mixins.json
++++ b/contact.mixins.json
+@@ -4,3 +4,3 @@
+   "package": "dev.mispla.wayfarer.probes",
+-  "mixins": ["MotionHooks", "PlayerHooks", "PositionHooks", "BoxHooks","FaceHooks"],
++  "mixins": ["MotionHooks", "PlayerHooks", "PositionHooks", "BoxHooks","FaceHooks","DeskHooks"],
+   "injectors": {"defaultRequire": 1}

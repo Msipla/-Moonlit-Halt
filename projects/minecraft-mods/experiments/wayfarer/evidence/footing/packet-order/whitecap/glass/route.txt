@@ -1,0 +1,66 @@
+0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb  mods/api.jar
+409a2f644c7ea60aba3c87f334d5b32620d759e2c8e4ff990c2aeeffdc9eb85f  mods/lamplight.jar
+0dcc89d63c4b0209e6c70b7e43599463e473f689d5c2574028340da0107724d6  mods/probe.jar
+5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  mods/vs.jar
+741bfbfab52e2606136226b23b5fa94ccf78ec9b6a1d87a13fdac4f002688995  saves/Whitecap/level.dat
+
+language zh_cn Bread
+language zh_cn Bread
+blueprint 19 × 63 × 19 blocks=4757
+room 滑舱 null null weight=112
+room 开顶升舱 null null weight=136
+rig 22
+choice 29
+launch null ms=587
+board (0.5, 72.0, -16.5) dev.mispla.wayfarer.Drive@2551ac05
+enter LAND true true true
+mesh,0,8,468,2808,11232,0,0,true
+mesh,0,9,468,2808,5556,2838,0,false
+mesh,0,10,468,2808,11232,0,0,true
+mesh,0,11,468,2808,5560,2836,0,false
+mesh,0,12,468,2808,11232,0,0,true
+mesh,0,13,468,2808,5376,2928,0,false
+Saved screenshot as all0.png
+Saved screenshot as front0.png
+mesh,1,8,468,2808,11232,0,0,true
+mesh,1,9,468,2808,5588,2822,0,false
+mesh,1,10,468,2808,11232,0,0,true
+mesh,1,11,468,2808,5588,2822,0,false
+mesh,1,12,468,2808,11232,0,0,true
+mesh,1,13,468,2808,5588,2822,0,false
+Saved screenshot as all1.png
+Saved screenshot as front1.png
+mesh,2,8,468,2808,11232,0,0,true
+mesh,2,9,468,2808,5612,2810,0,false
+mesh,2,10,468,2808,11232,0,0,true
+mesh,2,11,468,2808,5612,2810,0,false
+mesh,2,12,468,2808,11232,0,0,true
+mesh,2,13,468,2808,5612,2810,0,false
+Saved screenshot as all2.png
+Saved screenshot as front2.png
+mesh,3,8,468,2808,11232,0,0,true
+mesh,3,9,468,2808,5508,2862,0,false
+mesh,3,10,468,2808,11232,0,0,true
+mesh,3,11,468,2808,5508,2862,0,false
+mesh,3,12,468,2808,11232,0,0,true
+mesh,3,13,468,2808,5508,2862,0,false
+Saved screenshot as all3.png
+Saved screenshot as front3.png
+mesh,4,8,702,4212,16848,0,0,true
+mesh,4,9,702,4212,8400,4224,0,false
+mesh,4,10,702,4212,16848,0,0,true
+mesh,4,11,702,4212,8400,4224,0,false
+mesh,4,12,702,4212,16848,0,0,true
+Saved screenshot as all4.png
+mesh,4,13,702,4212,8400,4224,0,false
+Saved screenshot as front4.png
+mesh,5,8,468,2808,11232,0,0,true
+mesh,5,9,468,2808,5592,2820,0,false
+mesh,5,10,468,2808,11232,0,0,true
+mesh,5,11,468,2808,5592,2820,0,false
+mesh,5,12,468,2808,11232,0,0,true
+mesh,5,13,468,2808,5592,2820,0,false
+Saved screenshot as all5.png
+Saved screenshot as front5.png
+[15:16:22] [Server thread/WARN]: Pilot moved while colliding with unloaded ships!
+[15:16:32] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
