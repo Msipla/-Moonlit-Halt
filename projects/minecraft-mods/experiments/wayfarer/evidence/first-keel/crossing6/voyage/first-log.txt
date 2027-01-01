@@ -1,0 +1,42 @@
+PASS awning empty
+PASS lantern empty
+stage=1 at=25
+PASS launch null
+stage=2 at=50
+stage=3 at=108
+id class_2338{x=-28669952, y=119, z=12290048} owner=true berth=class_2338{x=-28669943, y=121, z=12290061} hold=class_2338{x=-28669943, y=121, z=12290064}
+stage=4 at=138
+stage=5 at=243
+PASS idle
+PASS select class_2338{x=-28669943, y=121, z=12290061} and class_2338{x=-28669943, y=121, z=12290064} at (9.199999809265137, 69.92948676641774, -16.299999967217445)
+PASS order 2
+PASS select class_2338{x=12, y=70, z=-18} and class_2338{x=12, y=70, z=-15} at (9.199999809265137, 69.92948676641774, -16.299999967217445)
+PASS route class_2338{x=12, y=70, z=-18}
+stage=6 at=283
+PASS first load 2/2
+stage=7 at=338
+PASS gangway locked
+stage=8 at=370
+PASS departure interlocked 0.001536468043923378
+stage=9 at=420
+gear 36 at=421
+gear 33 at=1171
+gear 0 at=1223
+PASS distant station loaded
+landed -0.005191687494516373 x=9.500663235783577 crew=(9.200668949633837, 69.9200030464305, -224.3036538772285)
+stage=10 at=1241
+PASS unpaired pier waits
+PASS order 5
+PASS select class_2338{x=12, y=70, z=-226} and class_2338{x=12, y=70, z=-223} at (9.200668949633837, 69.92000304643042, -224.3036537244916)
+PASS route class_2338{x=12, y=70, z=-226}
+PASS second load 3/5
+stage=11 at=1356
+gear 30 at=1357
+gear 31 at=2788
+gear 0 at=2856
+PASS distant station loaded
+landed -5.79269602894783E-4 x=9.49959933757782 crew=(9.199585974216461, 69.92023356804567, -16.299044888466597)
+stage=12 at=2871
+PASS old route at quota
+PASS order 7
+PASS old route reused 0/7

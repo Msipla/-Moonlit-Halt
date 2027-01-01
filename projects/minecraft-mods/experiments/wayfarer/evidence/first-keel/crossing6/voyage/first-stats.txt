@@ -1,0 +1,17 @@
+setup frames 425 P50 P95 P99 max 32.35 60.76 141.43 545.94 over250 1
+setup ticks 243 P50 P95 P99 max 6.19 26.6 391.89 4736.47 over250 3
+setup hitch ms 545.94 render CPU 59.97 overlap [66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76]
+after boarding frames 4434 P50 P95 P99 max 28.44 44.16 59.21 151.66 over250 0
+after boarding ticks 2732 P50 P95 P99 max 4.39 9.88 24.78 120.22 over250 0
+outbound frames 1254 P50 P95 P99 max 30.69 46.94 61.39 122.53 over250 0
+outbound ticks 821 P50 P95 P99 max 4.66 11.19 24.74 90.84 over250 0
+return frames 2558 P50 P95 P99 max 27.43 42.31 59.1 151.66 over250 0
+return ticks 1515 P50 P95 P99 max 4.26 9.25 25.43 120.22 over250 0
+rows 2733 ship 3 stage counts [(5, 40), (6, 55), (7, 32), (8, 50), (9, 821), (10, 115), (11, 1515), (12, 105)]
+unloaded transitions (tick, awning absent, lantern absent) [(244, False, True), (667, False, False)]
+transfers (tick, stage, age, awning, lantern, deck) [(287, 6, 4, 3, -1, 1), (295, 6, 12, 2, -1, 2), (1287, 10, 46, 2, 5, 3), (1295, 10, 54, 2, 4, 4), (1303, 10, 62, 2, 3, 5), (2919, 12, 48, 1, 3, 6), (2927, 12, 56, 0, 3, 7)]
+crew minus barrel x range -0.30001401901245117 -0.29999393224716187 spread 2.008676528930664e-05
+crew minus barrel y range -0.5000023876837929 -0.49996324867962016 spread 3.913900417273908e-05
+crew minus barrel z range -1.7984656188637018 -1.79845554754138 spread 1.0071322321891785e-05
+FAIL unload check (10, 'awning')
+disk [0, 3, 7] both targets match deck seal, request 7, player 7
