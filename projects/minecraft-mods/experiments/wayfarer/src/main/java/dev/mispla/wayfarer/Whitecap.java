@@ -278,6 +278,11 @@ final class Whitecap extends Yacht {
         put(-4,2,16,Carousel.BLOCK.defaultBlockState().setValue(Interior.FRONT,WEST));
         put(-5,2,16,PatternPress.BLOCK.defaultBlockState().setValue(PatternPress.FRONT,WEST));
         put(-6,2,16,BARREL.defaultBlockState().setValue(BarrelBlock.FACING,NORTH));
+        // The hatch above the feeder opens the adjacent port locker from
+        // this side too. Leave one clear block above each working surface.
+        place(-4,4,16,HATCH,NORTH);
+        place(-5,4,16,SCONCE,NORTH);
+        place(-6,4,16,CLOCK,NORTH);
         put(0,2,19,Wayfarer.HELM);
         light(0,5,15);
         for(int z=14;z<=18;z++)put(8,1,z,z==16?GLINT:STRIPE);
