@@ -1,0 +1,4 @@
+Whitecap61 [{'Slot': 0, 'id': 'minecraft:iron_nugget', 'Count': 16, 'tag': {'display': {'Name': '{"text":"左舷灯罩"}'}}}] [-4.4796, 72.0, -16.41877] 2643
+{'id': 'minecraft:warped_door', 'Count': 1} [0.875, 72.0, -41.48511] 786
+Whitecap64 [{'Slot': 0, 'id': 'minecraft:iron_nugget', 'Count': 16, 'tag': {'display': {'Name': '{"text":"左舷灯罩"}'}}}] [-4.4796, 72.0, -16.41877] 2642
+{'id': 'minecraft:warped_door', 'Count': 1} [0.125, 72.0, -41.3125] 787

@@ -1,0 +1,70 @@
+{
+  "player": [
+    {
+      "Slot": 0,
+      "id": "minecraft:iron_nugget",
+      "Count": 16,
+      "tag": {
+        "display": {
+          "Name": "{\"text\":\"左舷灯罩\"}"
+        }
+      }
+    }
+  ],
+  "position": [
+    -4.479595355689526,
+    72.0,
+    -16.418767111375928
+  ],
+  "locker -3 15": {
+    "keepPacked": 0,
+    "x": -28669955,
+    "y": 121,
+    "Items": [],
+    "z": 12290063,
+    "id": "wayfarer:parlor"
+  },
+  "locker -3 16": {
+    "keepPacked": 0,
+    "x": -28669955,
+    "y": 121,
+    "Items": [],
+    "z": 12290064,
+    "id": "wayfarer:parlor"
+  },
+  "locker 3 15": {
+    "keepPacked": 0,
+    "x": -28669949,
+    "y": 121,
+    "Items": [],
+    "z": 12290063,
+    "id": "wayfarer:parlor"
+  },
+  "locker 3 16": {
+    "keepPacked": 0,
+    "x": -28669949,
+    "y": 121,
+    "Items": [],
+    "z": 12290064,
+    "id": "wayfarer:parlor"
+  },
+  "wall -4": {
+    "Properties": {
+      "facing": "north"
+    },
+    "Name": "wayfarer:pantry_hatch"
+  },
+  "wall -5": {
+    "Properties": {
+      "light": "2",
+      "facing": "north"
+    },
+    "Name": "wayfarer:cabin_sconce"
+  },
+  "wall -6": {
+    "Properties": {
+      "facing": "north"
+    },
+    "Name": "wayfarer:tide_clock"
+  }
+}
