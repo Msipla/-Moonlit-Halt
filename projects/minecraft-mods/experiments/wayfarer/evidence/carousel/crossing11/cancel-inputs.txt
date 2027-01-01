@@ -1,0 +1,29 @@
+0 READY zh_cn 面包
+1 38 rec restart
+39 10 shift on
+49 14 aim 7 34.28 71.28 52.25
+63 6 shot cancel
+64 已将截图保存为cancel.png
+69 15 tap
+69 RAY class_2339{x=34, y=71, z=52} (34.279830467880934, 71.2801619421502, 52.25) south 0 air SUCCESS
+84 8 shift off
+92 21 aim 7 35.52 71.995 51.72
+113 5 pull
+118 28 tap
+118 RAY class_2339{x=35, y=71, z=51} (35.515490447950114, 72.0, 51.74268362285599) up 0 air SUCCESS
+118 take 1 cobblestone
+118 take 1 cobblestone
+146 47 aim 7 34.72 71.72 52.25
+193 5 shot clear
+193 已将截图保存为clear.png
+198 7 mark signal
+205 12 cmd setblock 33 71 52 minecraft:redstone_block
+217 114 aim 7 34.72 71.72 52.25
+331 5 shot posted
+331 已将截图保存为posted.png
+336 14 cmd setblock 33 71 52 minecraft:air
+350 6 mark shortage
+356 48 cmd setblock 33 71 52 minecraft:redstone_block
+404 5 get
+404 bag 3.comparator=1|4.string=1|5.link_rule=1|6.redstone=1|8.cobblestone=2| eye (34.94, 72.62000000476837, 54.61) hit (34.719890780589985, 71.72002582684908, 52.25)
+409 5 end
