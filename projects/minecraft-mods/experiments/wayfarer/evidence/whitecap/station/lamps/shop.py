@@ -9,7 +9,11 @@ from disk import block_at, read
 
 def cell(world,x):
     state=block_at(world,x,70,-103)
-    return dict(block=state, data=None if state['Name']=='minecraft:air' else read(world,x,70,-103))
+    contents=None if state['Name']=='minecraft:air' else read(world,x,70,-103)
+    # Compare the binding to the beacon in freight.py without printing its UUID.
+    if contents and contents.pop('wayfarer:berth',None) is not None:
+        contents['paired']=True
+    return dict(block=state, data=contents)
 
 
 def snapshot(world):
