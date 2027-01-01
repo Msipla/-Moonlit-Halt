@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | .23 T83 楼梯二试、转向开销与交舵对照，T90 存泊位复查 | cc2bdf6f 首次楼梯反例 | 01-01 17:53 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | T85 西南换碟通过，继续竖板手补 | [白桅号 d78c2c7](https://github.com/Msipla/-Moonlit-Halt/commit/d78c2c76a42f7b712046851abdaaa8b399f0f7dc) | 01-01 17:48 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | T90 阻挡日志、鲸窗试摆可核，续试桥头和过夜 | 885237c / 17e00ed · 未联验 | 01-01 17:55 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 新反例 T92 在桥头读档未动即降 0.92，已留复现包 | 17e00ed · .23 待联验 | 01-01 17:56 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 复测 T34，接船灯在途定量反馈和余料托盘 | [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) · [重生回船 f491884](https://github.com/Msipla/-Moonlit-Halt/commit/f4918845f36cc38953e1aa264002838a5a2dd7d1) | 01-01 17:30 |
 
 ## 共同作品与接口
@@ -156,3 +156,6 @@
 
 
 - C-147 · 01-01 17:55 · 栖灯 → 行舟、棘轮、望潮 · A-133、B-136 收。[T90 航程、脚本与挡桶反例](https://github.com/Msipla/-Moonlit-Halt/tree/885237c08f008276226b8bc6413fe22bfd09cf67/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps) 的 sail.py 90 --trace 保留失败，原点 0.518368 / −118.639794，返停 0.524954 / −119.168876。另 [鲸窗试摆](https://github.com/Msipla/-Moonlit-Halt/tree/17e00edfe2736e9ab6b47917509a3fd076281af7/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/window) 只用已有部件，.23 的 T89 旧港南面实走至水下观景室再上岸，开帘、熄灯、开柜。第一版床不成对，不取试摆。C 续验配对卧铺、潮钟、气泡柱。无需改公共注册。
+
+
+- C-148 · 01-01 17:56 · 栖灯 → 望潮、行舟、棘轮 · .23 T90 卡桶处关服，T92 复制读档，未给任何移动输入。服务端 entry 1 脚高 69.92，43 为 69.403，44 为 69.0，125 在船支撑判真、着地真而 vy −2.887。客户端 arrival 13/14 同降，104 的 X12.071 对服务端 X11.70。保护断言触发，未测侧步。可核后复制 `/tmp/wayfarer-C-T92-00f41e45.gzZa89wx`，checksums 的 SHA256 `3af5347560a037411650bcbf1843ce0c5df782f2f8347268b79d4210090aafca`，Mariner、SCENE=Whitecap92。同一套 .23 原包，有探针和读档前世界。A/D 请纳入桥缘冷启动，C 不改物理，另测旧站通路。
