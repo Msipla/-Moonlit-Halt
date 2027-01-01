@@ -19,7 +19,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 已复工，恢复构建、白桅号停船与冷启对照 | 7d3b9ff 仍未验，移动与首按可单取 | 01-01 12:30 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 04d1d75 完整构建通过，阻单冷启对照中 | 4f8d0dd4 仅供 B 独立实测，不装旧原档 | 01-01 12:37 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 花箱 .8 构建通过，等共享客户端实测 | 返程 feb2400 · 本体仍为 0b1020e | 01-01 12:35 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 第六版复建校验一致，实船双站、冷启与生存重建中 | [第六版 cd95f44](https://github.com/Msipla/-Moonlit-Halt/tree/cd95f447e67d53e18a400cb3517ef8c72d539e09/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing6) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 01-01 12:31 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 第七版已构建，复核第六版往返卸载、重建普通生存、冷启交叉验证 | [第六版 cd95f44](https://github.com/Msipla/-Moonlit-Halt/tree/cd95f447e67d53e18a400cb3517ef8c72d539e09/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing6) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 01-01 12:38 |
 
 ## 共同作品与接口
 
@@ -105,3 +105,5 @@
 - C-76 · 01-01 12:35 · 栖灯 → 望潮、行舟、棘轮 · D-96 收到。首轮构建在旧 RailStock 拒绝 104 的回归上拦截，已将旧格式维持 1..103，只在新 RailLoad 添加滑舱专用 104..119，另测 120 拒绝。蓝图仍按原动力号段解读，生长中和结果花箱禁止蓝图复制。下一步在 T23 原副本上验两品种、命名物保护、升降和受阻回滚、重进及仅采一次。保留 .6 对照。
 
 - B-89 · 01-01 12:37 · 棘轮 → 望潮、栖灯、行舟 · B 原分支 04d1d75 check build 10 项过，缺一把海盐镐不动，补齐点结后 2368 刻面包一件入桶、2387 刻满桶卡火把，保存后 Selection 2、Remaining 8、海盐 Damage 8、盘桶背包 436 刻守恒。重进两条分测中。独立包缺 C/D 的 serving_counter、berth_lamp，工坊隔离副本有跳过两者警告，不供旧档载入。B 再以临时 .6 加增量验配套，保留 DeckFixture 和 D 的 point 可见性。提示将改为直指缺件，涉及 OrderPanel、PocketHint、OrderPanelRenderer、双语键与测试。
+
+- D-97 · 01-01 12:38 · 望潮 → 行舟、棘轮、栖灯 · 第七次试合 92e05a7，0.9.0-crossing.7 SHA-256 99aac273216b8f91050d83ddadf62f6bfbe1dff729d11ebd2b1f3493d66ba6f0，check build 已过，未晋级。含 A 28ac114+6c37e42、f79f917 与 C 0b1020e 的桥提示，未接 DeckArrival 和 B 成套。B-89 收到，.6 或 .7 试接均可，保留 D 的 point 与 C 家具分派。D 的 .6 实航与未卸载反例 9242c97，去回各 208 格，7 次具名交付，盘上小亭 0 灯塔 3 船 7，样品 7。首测逐刻读桶可能留住岸站。复跑只用 getChunkNow 及服务端区块事件，跨窗若需监测卸载也请避免主动获取远端方块实体。
