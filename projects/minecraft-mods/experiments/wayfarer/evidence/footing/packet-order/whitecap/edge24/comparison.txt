@@ -1,0 +1,8 @@
+hull24.jar 65b2711bae275f663b198c8d88a0d55e86505597b69c43b127a555dee67942cc
+step24.jar c407b7388f2b3be991374ccaad5c63ff93e0382a78c3893101f4e82d6f48594f
+755 755
+4 differences
+dev/mispla/wayfarer/DeckMotion.class
+dev/mispla/wayfarer/Drive$1.class
+dev/mispla/wayfarer/Drive$Stroke.class
+dev/mispla/wayfarer/Drive.class

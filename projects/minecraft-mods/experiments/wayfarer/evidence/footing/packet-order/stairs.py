@@ -18,14 +18,14 @@ def floor(world):
                 step=state(world,-28669947,121,12290069).unpack())
 
 
-def load(name, build):
+def load(name, build, observer="4555fb57"):
     folder = BASE / name
     route = (folder / "route.txt").read_text().splitlines()
     start = json.loads((BASE/"lamp23/ledger.json").read_text())[0]
     after, = json.loads((folder/"ledger.json").read_text())
     slab = json.loads((folder/"column.json").read_text())
     saved = json.loads((folder/"after.json").read_text())
-    require(route[1].startswith(build) and route[2].startswith("4555fb57") and
+    require(route[1].startswith(build) and route[2].startswith(observer) and
             route[4].startswith(start["pose"]["level"]) and "All dimensions are saved" in route[-1]
             and not any("moved wrongly" in s or "too quickly" in s for s in route), "build")
     require(slab["level"]==saved["sha256"]==after["pose"]["level"] and

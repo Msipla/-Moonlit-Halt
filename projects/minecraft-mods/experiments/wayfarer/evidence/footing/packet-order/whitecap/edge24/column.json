@@ -1,0 +1,18 @@
+{
+  "level": "5a57c0b33f46aeb02b714bcef9d406d2535967b4e47477a11b941fdbb8734142",
+  "blocks": [
+    "wayfarer:teak_floor",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air"
+  ],
+  "step": {
+    "Properties": {
+      "waterlogged": "false",
+      "half": "bottom",
+      "shape": "straight",
+      "facing": "north"
+    },
+    "Name": "minecraft:spruce_stairs"
+  }
+}
