@@ -187,6 +187,8 @@ final class PocketHint {
         if(slot<0){
             if(ruler){
                 label(g,mc,-1,FOAM,text(wheel.filtered()?"open":wheel.hasMarks()?"sort":"mark_first"));
+            }else if(!held.isEmpty()&&wheel.hasMarks()){
+                label(g,mc,-1,FOAM,text("return_hub"));
             }else if(wheel.filtered()&&!wheel.hasMarks()){
                 label(g,mc,-1,ALERT,text("closed"));
             }else if(held.isEmpty()&&!mc.player.isShiftKeyDown()&&wheel.next()>=0)

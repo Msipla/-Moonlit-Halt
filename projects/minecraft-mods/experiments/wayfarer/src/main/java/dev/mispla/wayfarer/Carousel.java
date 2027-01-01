@@ -100,13 +100,22 @@ final class Carousel extends BaseEntityBlock {
         // Clients count their own short strokes. Server clock corrections may jump
         // across an entire turn. Neither display field is a second inventory or job.
         private int pose, sinceDispatch=8;
+        private static final int RECEIPT=1;
+        private int received, glow;
 
         Wheel(BlockPos pos,BlockState s){super(TYPE,pos,s);}
         Direction outlet(){return getBlockState().getValue(FRONT);}
         boolean waiting(){return waiting;}
         int target(){return target;}
         int front(){return front;}
+        int receipt(){return glow>0?received:-1;}
+        @Override public boolean triggerEvent(int event,int slot){
+            if(event!=RECEIPT||slot<0||slot>=items.size())return super.triggerEvent(event,slot);
+            if(level!=null&&level.isClientSide){received=slot;glow=16;}
+            return true;
+        }
         void animate(){
+            if(glow>0)glow--;
             if(sinceDispatch<8)sinceDispatch++;
             if(!stowed()&&!waiting)pose+=Integer.compare(stopping?turnTime():duration(),pose);
         }
@@ -204,6 +213,22 @@ final class Carousel extends BaseEntityBlock {
             for(int n=1;n<=4;n++)if(available((front+n)&3)>0)return (front+n)&3;
             return -1;
         }
+        // A blind return may top up one taught dish, never a spare. Use the
+        // same port rules as a hopper, even when general intake is open.
+        int returnToMark(ItemStack held){
+            if(held.isEmpty()||!hasMarks())return -1;
+            int slot=Linkage.receiver(this,held.copyWithCount(1),Direction.UP);
+            if(slot<0||!clipped(slot)&&rest(slot)==null)return -1;
+            loadDish(slot,held);
+            return slot;
+        }
+        private ItemStack loadDish(int slot,ItemStack held){
+            int count=getItem(slot).getCount();
+            var stack=held.split(Math.min(held.getMaxStackSize()-count,held.getCount()));
+            stack.grow(count);
+            setItem(slot,stack);
+            return stack;
+        }
         private void tap(ServerPlayer p,Vec3 hit) {
             var held=p.getMainHandItem();
             if(held.is(Shuttle.RULE)&&OrderPanel.tryBind(p,this))return;
@@ -234,15 +259,22 @@ final class Carousel extends BaseEntityBlock {
                 return;
             }
             if(!held.isEmpty()){
-                if(slot<0){say(p,"edge");return;}
+                if(slot<0){
+                    var center=Vec3.atCenterOf(worldPosition);
+                    if(!hasMarks()||Math.abs(hit.x-center.x)>=.115||Math.abs(hit.z-center.z)>=.115){say(p,"edge");return;}
+                    int before=held.getCount();
+                    int home=returnToMark(held);
+                    if(home<0){say(p,"no_room");return;}
+                    level.blockEvent(worldPosition,BLOCK,RECEIPT,home);
+                    sound(Wayfarer.PAWL,1.24f);
+                    say(p,"returned",getItem(home).getHoverName(),before-held.getCount(),held.getCount());
+                    return;
+                }
                 if(rest(slot)!=null&&!rest(slot).fits(held)){say(p,"reserved",rest(slot).label());return;}
                 var old=getItem(slot);
                 int space=held.getMaxStackSize()-old.getCount();
                 if(space<=0||!old.isEmpty()&&!ItemStack.isSameItemSameTags(held,old)){say(p,"occupied");return;}
-                int n=Math.min(space,held.getCount());
-                var stack=held.split(n);
-                stack.grow(old.getCount());
-                setItem(slot,stack);
+                var stack=loadDish(slot,held);
                 sound(Wayfarer.PAWL,1.24f);
                 say(p,"loaded",stack.getHoverName(),stack.getCount());
                 return;

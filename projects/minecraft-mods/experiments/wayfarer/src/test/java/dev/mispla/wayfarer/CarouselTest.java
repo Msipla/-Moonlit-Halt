@@ -364,6 +364,43 @@ final class CarouselTest {
         view.load(wheel(face).saveWithoutMetadata());
         require(view.rest(2)==null&&view.isEmpty(),"old save");
     }
+    private static void hub(Direction face){
+        var w=wheel(face);
+        var pick=new ItemStack(Items.IRON_PICKAXE).setHoverName(Component.literal("Salt"));
+        var stock=new ItemStack(Items.TORCH,5);
+        require(w.returnToMark(stock)<0&&stock.getCount()==5,"no automatic choice on a blank wheel");
+        w.setItem(1,stock.copyWithCount(62));
+        w.setItem(3,pick.copy());
+        require(w.toggleRest(3)&&w.clip(1),"two different marks");
+        var tool=w.removeItem(3,1);
+        tool.setDamageValue(14);
+        tool.enchant(Enchantments.UNBREAKING,2);
+        tool.getOrCreateTag().putInt("Private",77);
+        var expected=tool.copy();
+        var saved=w.saveWithoutMetadata();
+        saved.putInt("Front",2);
+        w.load(saved);
+        var wrong=pick.copy().setHoverName(Component.literal("Sugar"));
+        var special=stock.copy();
+        special.getOrCreateTag().putInt("Private",55);
+        require(w.returnToMark(wrong)<0&&w.returnToMark(special)<0&&w.returnToMark(ItemStack.EMPTY)<0
+                &&wrong.getCount()==1&&special.getCount()==5&&w.saveWithoutMetadata().equals(saved),
+                "wrong name and hidden tag both stay in hand with open intake");
+        require(w.returnToMark(stock)==1&&stock.getCount()==3&&w.clipped(1)&&w.available(1)==63,
+                "one dish takes only what fits");
+        require(w.returnToMark(stock)<0&&stock.getCount()==3&&w.getItem(0).isEmpty(),"no overflow into spare");
+        require(w.toggleFilter()&&w.pulse(1)&&w.returnToMark(tool)<0&&tool.getCount()==1,"busy return stays in hand");
+        saved=w.saveWithoutMetadata();
+        saved.putInt("Ticks",99);
+        w.load(saved);
+        require(w.deliverTo(new net.minecraft.world.SimpleContainer(1))&&w.returnToMark(tool)==3
+                &&tool.isEmpty()&&ItemStack.isSameItemSameTags(w.getItem(3),expected),"post-turn return keeps real tool");
+        require(w.returnToMark(pick)<0&&!pick.isEmpty()&&w.getItem(2).isEmpty(),"occupied rest refuses another tool");
+        var cold=wheel(face);
+        cold.load(w.saveWithoutMetadata());
+        require(cold.filtered()&&cold.front()==1&&cold.receipt()==-1&&cold.rest(3).fits(expected)
+                &&ItemStack.isSameItemSameTags(cold.getItem(3),expected),"reload saves item, never a receipt light");
+    }
     private static void sorting(Direction face) {
         var wheel=wheel(face);
         var coal=new ItemStack(Items.COAL);
@@ -533,6 +570,7 @@ final class CarouselTest {
             blockedOutlet(face);
             clips(face);
             sorting(face);
+            hub(face);
             redirect(face);
             toolRest(face);
             pressOrders(face);
