@@ -3,6 +3,7 @@ package dev.mispla.wayfarer;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
@@ -19,7 +20,9 @@ public final class DeckArrival {
     private LocalPlayer rider;
     private Vec3 held;
     private boolean done;
-    private Drive keel;
+    // Chunk updates can rebuild a block entity without changing the deck.
+    private record Keel(long shipId, BlockPos pos) {}
+    private Keel keel;
 
     private DeckArrival(){}
 
@@ -65,10 +68,11 @@ public final class DeckArrival {
         }
         var w=p.level();
         if(keel!=null){
-            var pos=keel.getBlockPos();
-            if(!keel.isRemoved() && w.hasChunkAt(pos) && w.getBlockEntity(pos)==keel){
+            var pos=keel.pos;
+            if(w.hasChunkAt(pos) && w.getBlockEntity(pos) instanceof Drive d && !d.isRemoved()){
                 var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,pos);
-                if(supported(ship,p) && keel.contains(ship,p))return List.of(ship);
+                if(ship!=null && ship.getId()==keel.shipId && supported(ship,p) && d.contains(ship,p))
+                    return List.of(ship);
             }
             keel=null;
             return ships;
@@ -85,7 +89,10 @@ public final class DeckArrival {
                 if(c==null)return;
                 for(var b:c.getBlockEntities().values()){
                     if(b instanceof Drive d && !d.isRemoved() && VSGameUtilsKt.getLoadedShipManagingPos(w,b.getBlockPos())==ship
-                            && d.contains(ship,p)){keel=d;break;}
+                            && d.contains(ship,p)){
+                        keel=new Keel(ship.getId(),d.getBlockPos());
+                        break;
+                    }
                 }
             });
             if(keel!=null)return List.of(ship);
