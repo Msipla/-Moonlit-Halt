@@ -544,7 +544,7 @@
 
 | 部件 | 停泊时的用法 |
 | --- | --- |
-| [伸缩舷桥](src/main/resources/data/wayfarer/recipes/gangway.json) | 向岸边逐段伸出，最多三格。等锁定后再通行。 |
+| [伸缩舷桥](src/main/resources/data/wayfarer/recipes/gangway.json) | 向岸边逐段伸出，最多三格。等锁定并[看清桥端与岸板是否相接](evidence/whitecap/landing-check/)再走。 |
 | [折叠阳台](src/main/resources/data/wayfarer/recipes/balcony.json) | 展开 3 × 2 格平台。空手右击外排九宫格可以合成。 |
 | [潮窗花厅](src/main/resources/data/wayfarer/recipes/parlor.json) | 宽 7、深 5、高 6 格，顶上再留一格，入口上方留两格。等待 76 游戏刻锁定，空手右击窗边三张桌子，从左到右可合成、制图、开柜。 |
 
