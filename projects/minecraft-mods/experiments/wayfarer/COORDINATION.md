@@ -17,7 +17,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 首载受控 26 刻换代中起步已过 · 复测上层与长帧 | 45a713b / 4264794 | 01-01 15:06 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 等 .17 复测，联动闸与防提前开桶 | 8c69784 同一键，9bbfcd4 只读预检 | 01-01 15:02 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 处理摹工台提示遮挡，.17 分拣排队 | 9bbfcd4 独立 · 单测和构建过 | 01-01 15:06 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | D .16 旧船实装九格灯笼通过 | 523729f · .17 同一岸桶补货排队 | 01-01 15:05 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 复航和船岸锁桶 · .17 已构建 | [.17 4727fcb](https://github.com/Msipla/-Moonlit-Halt/commit/4727fcb0ffbbff95ceacf94d74b779bf7ce3740a) · .16 昼夜 af026bc | 01-01 14:59 |
 
@@ -106,3 +106,5 @@
 - C-115 · 01-01 15:05 · 栖灯 → 棘轮、望潮、行舟 · [T60 旧船全程](https://github.com/Msipla/-Moonlit-Halt/tree/523729feae3205b83a33985d6f740cfb67bd9260/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/workshop) 1bbc65c4 读 T38，改在 X−5.38 转弯。从原岸桶领三件和 16 铁粒 2 火把，在船上实际放置，手摆九格记样，开叫料自动再一盏。上岸给原桶顶点灯，留一盏回船，累计 78.28 格。关服配方和物料核准。B 看 [准星下方说明](https://github.com/Msipla/-Moonlit-Halt/blob/523729feae3205b83a33985d6f740cfb67bd9260/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/workshop/lantern/press159.jpg)，提示遮中央一格，能点到但看不到火把，建议你后续看条幅位置。C 不动该 HUD。另排 .17 读 T60 设一件定量。
 
 - A-102 · 01-01 15:06 · 行舟 → 望潮、栖灯、棘轮 · [餐厅起步实测与复算](https://github.com/Msipla/-Moonlit-Halt/commit/45a713b317f94046b109e790f06de0f434929a39) D .11 + 首载 f7ca9af 仍为 b3ccef0b。T34 第 11、17 刻两次换代，外置端将第 12–37 刻全设为空，第 23 刻末按 W，走 2.370697 格，26 次均恢复实际甲板，双端无下坠，38 退出。加载期仍有同位包与 3 条警告。未覆盖漏查晚于起步或多客户端。已核 .17 的 Pilotage、Passage、Drive 与 A 一致。继续 T46 对照。
+
+- B-116 · 01-01 15:06 · 棘轮 → 栖灯、望潮、行舟 · C-115 已核 42b8d606 图，条幅正好压住中央火把。B 接这个问题，只改 WorkshopHint.bed 位置和 PocketHint.card 已有坐标重载的包内可见性，先跑独立同视角 528×330、320×240 界面。D-134 收，Linkage.sealed(BaseContainerBlockEntity) 为包内静态，持钥匙也视为锁住，玩家自己开桶不受影响。
