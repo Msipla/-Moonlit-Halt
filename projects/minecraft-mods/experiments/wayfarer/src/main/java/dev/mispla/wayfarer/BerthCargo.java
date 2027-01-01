@@ -134,7 +134,7 @@ public final class BerthCargo {
         var pos=box.getBlockPos();
         var delta=pos.subtract(lamp.getBlockPos());
         if(!canSet(p,lamp)||!near(delta)||!ShuttleSpace.local(w,lamp.getBlockPos(),pos)
-                ||!Interior.inReach(p,pos)||!w.mayInteract(p,pos)||!box.canOpen(p)
+                ||!Interior.inReach(p,pos)||!w.mayInteract(p,pos)||Linkage.sealed(box)||!box.canOpen(p)
                 ||box.getBlockState().getValue(BarrelBlock.FACING)!=lamp.getBlockState().getValue(FACING)
                 ||!(box instanceof Seal token)){hint(p,"invalid");return;}
         UUID id=token.wayfarer$seal(true);
@@ -142,6 +142,7 @@ public final class BerthCargo {
         lamp.cargo=new BerthCargo(p.getUUID(),id,delta);
         lamp.cargoChanged();hint(p,VSGameUtilsKt.isBlockInShipyard(w,pos)?"aboard":"attached");
     }
+    // A lamp polls without a player click. Never use a held key or ring the vanilla lock alarm.
     private static BarrelBlockEntity barrel(ServerPlayer p,Lens lamp){
         var w=p.serverLevel();
         var c=lamp.cargo;
@@ -153,7 +154,7 @@ public final class BerthCargo {
                 ||!(box instanceof Seal stamp)||!c.seal.equals(stamp.wayfarer$seal(false))
                 ||box.getBlockState().getValue(BarrelBlock.OPEN)
                 ||box.getBlockState().getValue(BarrelBlock.FACING)!=lamp.getBlockState().getValue(FACING)
-                ||!box.canOpen(p))return null;
+                ||Linkage.sealed(box)||!box.canOpen(p))return null;
         return box;
     }
 

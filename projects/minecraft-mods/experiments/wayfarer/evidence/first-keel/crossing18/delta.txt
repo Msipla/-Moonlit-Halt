@@ -1,0 +1,18 @@
+wayfarer-0.9.0-crossing.17.jar c08c21bffbea7282bda1e345b7f1b0e655926f98cc61fd2c0ca98d16834fd372
+wayfarer-0.9.0-crossing.18.jar d72e3efa26c406005441796cde5b678d1935fdb7d2708f9336ba235fa0b23323
+changed dev/mispla/wayfarer/BerthCargo$Result.class
+changed dev/mispla/wayfarer/BerthCargo.class
+changed dev/mispla/wayfarer/Linkage$1.class
+changed dev/mispla/wayfarer/Linkage$Job.class
+changed dev/mispla/wayfarer/Linkage$Pick.class
+changed dev/mispla/wayfarer/Linkage$Signal.class
+changed dev/mispla/wayfarer/Linkage.class
+changed dev/mispla/wayfarer/PatternPress$Bed.class
+changed dev/mispla/wayfarer/PatternPress$Cue.class
+changed dev/mispla/wayfarer/PatternPress.class
+changed fabric.mod.json
+changed wayfarer-refmap.json
+changed wayfarer.mixins.json
+mappings [{'lockKey': 'field_12045:Lnet/minecraft/class_1273;'}, {'lootTable': 'field_12037:Lnet/minecraft/class_2960;'}]
+mappings [{'lockKey': 'field_12045:Lnet/minecraft/class_1273;'}, {'lootTable': 'field_12037:Lnet/minecraft/class_2960;'}]
+all other entries match, no probe in 776 entries

@@ -8,6 +8,7 @@ import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
@@ -179,6 +180,26 @@ final class LinkageTest {
         barrel.setItem(3,ItemStack.EMPTY);
         require(Linkage.deposit(barrel,book,Direction.UP)&&barrel.getItem(0).hasCustomHoverName(),
                 "recheck destination and fall back to first empty slot");
+        // A blocked tray can look several times before moving. Even the preview must leave
+        // the player's first opening intact. An arrival rechecks a lock added in transit.
+        var sealed=new BarrelBlockEntity(BlockPos.ZERO,Blocks.BARREL.defaultBlockState());
+        require(Linkage.receiver(sealed,book,Direction.UP)==0,"open on departure");
+        var locked=new CompoundTag();
+        locked.putString("Lock","owner");
+        sealed.load(locked);
+        require(!Linkage.deposit(sealed,book,Direction.UP)&&sealed.isEmpty(),"locked while moving");
+        sealed.setLootTable(new ResourceLocation("minecraft","empty"),13);
+        var untouched=sealed.saveWithoutMetadata();
+        require(untouched.contains("LootTable"),"unopened fixture");
+        require(Linkage.receiver(sealed,book,Direction.UP)<0,"locked loot table");
+        untouched.remove("Lock");
+        sealed.load(untouched);
+        require(Linkage.receiver(sealed,book,Direction.UP)<0
+                &&!Linkage.deposit(sealed,book,Direction.UP)
+                &&sealed.saveWithoutMetadata().equals(untouched),"do not open an unexplored container");
+        sealed.setLootTable(null,0); // Model the empty loot table after normal opening.
+        require(Linkage.deposit(sealed,book,Direction.UP)&&sealed.getItem(0).getCount()==1,
+                "accept after the player opens the container");
         var ordered=new SimpleContainer(2);
         ordered.setItem(1,bread.copy());
         require(Linkage.receiver(ordered,bread,Direction.UP)==0,"preserve other receivers' slot order");
