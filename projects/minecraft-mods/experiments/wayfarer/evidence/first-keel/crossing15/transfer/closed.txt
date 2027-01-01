@@ -16,3 +16,13 @@ iron pair OK, open false
 (-28669955, 128, 12290046) minecraft:barrel [('minecraft:warped_door', 3, '留船 0')]
 ground [(('minecraft:warped_door', 1, '岸上原物'), 1)] old UUID (1177577069, -950845389, -1920437810, -192573231)
 extra doors 0
+Deck15B
+warped pair OK, open false
+spruce pair OK, open true
+iron pair OK, open false
+(-28669951, 128, 12290046) minecraft:furnace [('minecraft:raw_iron', 5, '留船 2')]
+(-28669953, 128, 12290046) minecraft:chest [('minecraft:bread', 17, '留船 1')]
+(-28669955, 128, 12290046) minecraft:barrel [('minecraft:warped_door', 3, '留船 0')]
+ground [(('minecraft:warped_door', 1, '岸上原物'), 1)] old UUID (1177577069, -950845389, -1920437810, -192573231)
+extra doors 0
+same loose item through reload
