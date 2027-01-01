@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import static dev.mispla.wayfarer.Shuttle.Unit;
 
@@ -203,6 +204,9 @@ final class Linkage {
         if(item.isEmpty()||item.getCount()!=1)return -1;
         WorldlyContainer sided=box instanceof WorldlyContainer wc?wc:null;
         int[] slots=sided==null?null:sided.getSlotsForFace(side);
+        // Save empty barrel slots for the next different item. Other inventories may depend on port order.
+        boolean consolidate=box.getClass()==BarrelBlockEntity.class&&item.isStackable();
+        int empty=-1;
         for(int n=0;n<(slots==null?box.getContainerSize():slots.length);n++){
             int i=slots==null?n:slots[n];
             if(i<0||i>=box.getContainerSize()||!box.canPlaceItem(i,item)
@@ -210,9 +214,13 @@ final class Linkage {
             var existing=box.getItem(i);
             if(!existing.isEmpty()&&!ItemStack.isSameItemSameTags(existing,item))continue;
             if(existing.getCount()>=Math.min(box.getMaxStackSize(),item.getMaxStackSize()))continue;
+            if(consolidate&&existing.isEmpty()){
+                if(empty<0)empty=i;
+                continue;
+            }
             return i;
         }
-        return -1;
+        return empty;
     }
     /** Recheck the actual destination at arrival. A preview never reserves an inventory slot. */
     static boolean deposit(Container box,ItemStack item,Direction side){
