@@ -24,7 +24,8 @@ def intervention(folder, previous):
 def report(folder, strict, berth):
     failed=[]
     route=(folder/"route.txt").read_text().splitlines()
-    digests=[l.split()[0] for l in route if l.endswith("saves/Whitecap/level.dat")]
+    world=berth.get("world","Whitecap")
+    digests=[l.split()[0] for l in route if l.endswith(f"saves/{world}/level.dat")]
     require(digests==[berth["sha256"]], "different source level.dat")
     ship=str(berth["ship"])
     def distance(r):
@@ -37,14 +38,20 @@ def report(folder, strict, berth):
         require(len(a)>=10 and all(int(b["ns"])>int(x["ns"]) for x,b in zip(a,a[1:])), "clock")
         start=y(a[0])
         require(distance(a[0])<.001, "wrong saved position")
-        require(all(int(b["ticks"])==int(x["ticks"])+1 for x,b in zip(a,a[1:])), "missing samples")
+        phase=side=="client" and (folder/"phase.csv.gz").is_file()
+        if phase:
+            clocks=rows(folder,"phase")
+            require([r["ticks"] for r in clocks]==[r["ticks"] for r in a], "phase alignment")
+        require(all(int(b["ticks"])==int(x["ticks"])+1 or
+                    (phase and b["ticks"]==x["ticks"]=="0")
+                    for x,b in zip(a,a[1:])), "missing samples")
         solid=next((r["ticks"] for r in a if r["solid"]=="true"),None)
         release=next((i for i,r in enumerate(a) if r["unloaded"]=="false"),None)
         require(release is not None and release>0, "no observed wait and release")
         supporting=a[release]
         previous=a[release-1]
         require(previous["unloaded"]=="true", "no release from VS hold")
-        require(supporting["solid"]=="true" and supporting["block"]=="block.wayfarer.teak_floor" and supporting["ship"]==ship,
+        require(supporting["solid"]=="true" and supporting["block"]==berth.get("block","block.wayfarer.teak_floor") and supporting["ship"]==ship,
                 "different floor")
         delta=y(supporting)-y(previous)
         changes=[round(y(r)-start,8) for r in a]
@@ -58,7 +65,7 @@ def report(folder, strict, berth):
             require(len(events)==(1 if folder.name=="release" else 25), "intervention count")
             require(events[-1][0]==previous["ticks"] and events[-1][1]==previous["vy"],
                     "wrong release step or velocity")
-        if side=="client" and (folder/"arrival.csv.gz").exists():
+        if side=="client" and (folder/"arrival.csv.gz").exists() and not (folder/"depth.csv.gz").exists():
             intervention(folder,previous)
         if strict:
             good=len(a)>=150 and all(abs(v)<=.1 for v in changes)
