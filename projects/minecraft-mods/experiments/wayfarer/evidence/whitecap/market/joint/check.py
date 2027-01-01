@@ -51,6 +51,12 @@ def verify_walk(n, folded):
         [] if folded else ['bridge fold', 'back with supper'])
     clicks = [e[-1] for e in events if e[0] == 'RMB' and e[2] == '-28669943,']
     assert clicks == ['air', 'air' if folded else 'glow_berries']
+    notices = [' '.join(e[2:]) for e in events if e[0] == 'notice']
+    assert ('舷桥已收回' in notices) == folded
+    assert any('已给 金梭 留位' in msg for msg in notices)
+    assert any('蓝圈分拣' in msg for msg in notices)
+    assert '送出一件 金梭' in notices
+    assert any('已出炉' in msg for msg in notices)
     assert all(len(r) == 25 for r in obs)
     def seq(i):
         return changes(r[i] for r in obs)
@@ -93,3 +99,4 @@ def verify_walk(n, folded):
 
 verify_fall()
 verify_walk(36, False)
+verify_walk(38, True)
