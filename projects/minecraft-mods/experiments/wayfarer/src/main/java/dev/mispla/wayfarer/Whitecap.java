@@ -320,7 +320,8 @@ final class Whitecap extends Yacht {
             put(x,6,z,a+b==0||edge?STRIPE:TEAK.block());
             put(x,10,z,edge?WHITE:a==0||b==0?GLASS:SKY);
             if(a==3&&b==3){
-                put(x,5,z,Wayfarer.RAIL);put(x,7,z,STRIPE);put(x,8,z,WHITE);put(x,9,z,x<0?SEA:WARM);
+                // Only the inner posts move. Dark prismarine belongs on the fixed frame.
+                put(x,5,z,Wayfarer.RAIL);put(x,7,z,STRIPE);put(x,8,z,WHITE);put(x,9,z,x<0?STRIPE:WARM);
             }else if(edge&&!(b==0||z==9&&a<=1)){
                 put(x,7,z,GLASS_BAND);
             }

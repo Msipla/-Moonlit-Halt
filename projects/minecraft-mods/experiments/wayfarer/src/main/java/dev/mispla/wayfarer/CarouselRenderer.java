@@ -15,6 +15,7 @@ final class CarouselRenderer implements BlockEntityRenderer<Carousel.Wheel> {
         if(level==null)return;
         var mc=Minecraft.getInstance();
         int mark=mc.player==null||mc.options.hideGui?-1:PocketHint.markedSlot(wheel,mc.player.tickCount);
+        if(wheel.receipt()>=0)mark=wheel.receipt();
         float index=wheel.index(partial), push=wheel.push(partial);
         var mesh=new RigMesh(buffers,overlay);
         pose.pushPose();

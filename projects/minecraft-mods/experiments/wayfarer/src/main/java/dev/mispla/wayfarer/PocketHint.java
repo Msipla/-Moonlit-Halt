@@ -107,6 +107,10 @@ final class PocketHint {
         var held=mc.player.getMainHandItem();
         boolean ruler=held.is(Shuttle.RULE);
         if(at instanceof OrderPanel.Face panel){
+            if(!panel.paired()){
+                if(hit.getDirection()==panel.facing())label(g,mc,-1,FOAM,text("pair"));
+                return;
+            }
             int slot=panel.key(hit);
             boolean dust=held.is(net.minecraft.world.item.Items.REDSTONE);
             boolean compare=held.is(net.minecraft.world.item.Items.COMPARATOR);
@@ -128,7 +132,7 @@ final class PocketHint {
             }else if(dust&&panel.bellKey()==slot){
                 label(g,mc,slot,ALERT,text("forget"));
             }else if(stock==null){
-                label(g,mc,-1,ALERT,text(panel.readyForAssembly()?"pair":"lost"));
+                label(g,mc,-1,ALERT,text("lost"));
             }else if(compare){
                 label(g,mc,slot,FOAM,text("watch"));
             }else if(dust){
@@ -183,6 +187,8 @@ final class PocketHint {
         if(slot<0){
             if(ruler){
                 label(g,mc,-1,FOAM,text(wheel.filtered()?"open":wheel.hasMarks()?"sort":"mark_first"));
+            }else if(!held.isEmpty()&&wheel.hasMarks()){
+                label(g,mc,-1,FOAM,text("return_hub"));
             }else if(wheel.filtered()&&!wheel.hasMarks()){
                 label(g,mc,-1,ALERT,text("closed"));
             }else if(held.isEmpty()&&!mc.player.isShiftKeyDown()&&wheel.next()>=0)

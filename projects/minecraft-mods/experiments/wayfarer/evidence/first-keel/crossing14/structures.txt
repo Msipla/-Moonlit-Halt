@@ -1,0 +1,19 @@
+fishing_pier 233 0f7ab0149ba4d57f9af85c3390c92be5838cb336d7bdaf0415bcdc174bfd89e6
+berry_pier 136 107113a55c6fbfbb730dc750677180bcb07e0bbdb103c84fac5eec979322af4f
+lantern 2081 16035332066a132314042a94399a600d7573f2b062944c86e9d3c646e9263929
+awning 98 8255454bef14fc7dd5ea19e06eec755ba5ee44a990b3b5d7e542f27cbcf824d6
+30 minecraft:spruce_planks
+22 minecraft:stripped_spruce_wood
+16 minecraft:cyan_wool
+12 minecraft:white_wool
+5 minecraft:birch_planks
+3 wayfarer:valance
+2 minecraft:lantern
+1 wayfarer:berth_lamp
+1 wayfarer:drop_table
+1 wayfarer:reading_lamp
+1 wayfarer:herb_box
+1 minecraft:barrel
+1 wayfarer:pattern_press
+1 wayfarer:carousel
+1 minecraft:crafting_table
