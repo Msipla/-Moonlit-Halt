@@ -116,5 +116,37 @@ def desk(previous):
     assert tag in next(x for x in disk.splitlines() if x.startswith('body '))
 
 
-if __name__=='__main__':
+
+def pair(name):
+    rows,frames=trace(name)
+    hits=[l for l in read(name,'inputs').splitlines() if ' RAY ' in l]
+    assert len(hits)==9
+    assert hits[4].split(' ',1)[1]==hits[7].split(' ',1)[1]
+    assert 'x=37, y=72, z=57' in hits[4] and '1 written_book' in hits[4]
+    assert 'x=37, y=74, z=57' in hits[5] and '0 air' in hits[5]
+    assert seq(rows,'root')==['IDLE','OUT','SERVE','BACK','IDLE','OUT','IDLE','BACK','IDLE']
+    assert seq(rows,'tray')==['-',BOOK,'-']
+    assert seq(rows,'upper')==['-',BREAD,'-']
+    assert seq(rows,'bin')==['0.paper=7|']
+    assert seq(rows,'linked')==['false','true']
+    assert seq(rows,'rest')==seq(rows,'power')==seq(rows,'stop')==['false']
+    for field,n in [('gate',28),('travel',37)]:
+        assert seq(rows,field)==list(map(str,[*([*range(n),*range(n,0,-1)]*2),0]))
+        assert motion(frames,field)==[1,-1,1,-1]
+    busy=[r for r in rows if r['mark']=='busy']
+    assert busy and all(r['root']=='SERVE' and r['tray']=='-' and r['upper']==BREAD and
+                        '北堤潮记@2=1' in r['bag'] and r['travel']=='37' for r in busy)
+    accepted=[r for r in rows if r['tray']==BOOK]
+    assert accepted and all(r['upper']=='-' and r['mark']=='accepted' for r in accepted)
+    assert accepted[0]['root']=='BACK' and accepted[-1]['root']=='IDLE'
+    assert rows[-1]['bag']==rows[0]['bag']
+    assert any(r['tray']=='-' and r['mark']=='accepted' and r['sneak']=='true' for r in rows)
+    disk=read(name,'disk')
+    assert 'Cargo:' not in disk and disk.count('Job: "IDLE"')==2
+    assert 'path minecraft:air minecraft:air minecraft:air' in disk
+    return rows,frames
+
+
+if __name__=="__main__":
     desk(mail())
+    pair("pair")

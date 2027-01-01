@@ -1,0 +1,7 @@
+(34, 72, 57) {Before: 274877906946L, Motion: 0, Step: 0, Clock: 2603L, Travel: 3, Rest: 0b, keepPacked: 0b, x: 34, Parked: 0b, y: 72, z: 57, id: "wayfarer:shuttle", Job: "IDLE", Power: 0b, Feed: 0b}
+(35, 74, 57) {Motion: 0, Step: 0, Clock: 2603L, Travel: 2, Rest: 0b, keepPacked: 0b, After: -274877902850L, x: 35, Parked: 0b, y: 74, z: 57, id: "wayfarer:shuttle", Job: "IDLE", Power: 0b, Feed: 0b}
+(37, 71, 57) {keepPacked: 0b, x: 37, y: 71, Items: [{Slot: 0b, id: "minecraft:paper", Count: 7b}], z: 57, id: "minecraft:barrel"}
+path minecraft:air minecraft:air minecraft:air
+world 2603
+body [{Slot: 0b, id: "minecraft:written_book", Count: 1b, tag: {Binding: 51, pages: ['{"text":"望潮渡口，初一。"}', '{"text":"白桅靠岸后，借阅灯亮。"}'], title: "北堤潮记", author: "栈桥抄写员"}}, {Slot: 1b, id: "minecraft:bread", Count: 3b}, {Slot: 2b, id: "minecraft:iron_nugget", Count: 5b}, {Slot: 3b, id: "wayfarer:link_rule", Count: 1b}]
+ground items in 3x3 chunks 0

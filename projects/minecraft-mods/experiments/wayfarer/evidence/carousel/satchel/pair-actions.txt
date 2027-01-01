@@ -1,0 +1,61 @@
+4 cmd gamerule sendCommandFeedback false
+4 cmd gamerule announceAdvancements false
+4 cmd gamemode spectator @a
+28 cmd tp @a 35.5 75 60.3 180 15
+6 cmd clear @a
+6 cmd time set 12700
+4 cmd fill 30 70 55 41 71 62 minecraft:spruce_planks
+4 cmd fill 31 72 55 40 76 61 minecraft:air
+4 cmd fill 31 72 55 40 76 55 minecraft:dark_oak_planks
+4 cmd fill 32 72 56 39 74 56 minecraft:bookshelf
+4 cmd fill 32 75 56 39 75 57 minecraft:dark_oak_slab
+4 cmd setblock 35 74 57 wayfarer:shuttle[facing=east]{Travel:2}
+4 cmd setblock 34 72 57 wayfarer:shuttle[facing=east]{Travel:3}
+4 cmd setblock 37 71 57 minecraft:barrel[facing=up]{Items:[{Slot:0b,id:"minecraft:paper",Count:7b}]}
+4 cmd setblock 34 72 58 minecraft:lever[face=floor,facing=east]
+4 cmd setblock 33 72 57 minecraft:lantern
+4 cmd setblock 38 72 57 minecraft:lantern
+4 cmd setblock 33 74 57 minecraft:lantern[hanging=true]
+4 cmd item replace entity @a hotbar.0 with minecraft:written_book{title:"北堤潮记",author:"栈桥抄写员",pages:['{"text":"望潮渡口，初一。"}','{"text":"白桅靠岸后，借阅灯亮。"}'],Binding:51}
+4 cmd item replace entity @a hotbar.1 with minecraft:bread 3
+4 cmd item replace entity @a hotbar.2 with minecraft:iron_nugget 5
+4 cmd item replace entity @a hotbar.3 with wayfarer:link_rule
+12 cmd tp @a 35.55 72 60.25 180 12
+70 cmd gamemode survival @a
+18 rec link
+14 aim 3 35.5 74.32 57.55
+13 tap
+12 aim 3 34.5 72.56 57.5
+13 tap
+12 aim 1 35.5 74.32 57.55
+15 tap
+10 aim 8 34.5 72.56 57.5
+6 mark open
+10 tap
+71 aim 8 36.3 73.2 57.5
+6 shot twins
+5 mark busy
+15 aim 0 37.5 72.625 57.5
+14 tap
+8 shot refused
+12 get
+7 mark bread
+15 aim 8 37.5 74.315 57.5
+9 tap
+71 aim 8 35.8 73.26 57.5
+5 mark open2
+12 aim 8 34.5 72.56 57.5
+9 tap
+75 aim 8 36.15 73.15 57.5
+12 aim 0 37.5 72.625 57.5
+5 mark accepted
+11 tap
+14 aim 8 36.04 72.6 57.5
+7 shot carrying
+55 get
+11 shift on
+14 aim 8 34.5 72.56 57.5
+10 tap
+9 shift off
+10 get
+8 end
