@@ -197,7 +197,7 @@ final class Passage {
         double delta = Pilotage.wrap(pilot.bearing - heading);
         if (Math.abs(delta) > 2 && sweptTurn(w, ship, delta, road))
             return "转向净空不足  ·  已制动";
-        if (advancing && blocked(w, ship, road)) {
+        if (advancing && blocked(w, ship, road, precise)) {
             if(road)return pilot.astern?"后方受阻  ·  已制动":"前方受阻  ·  已制动，停稳后可勘路";
             return pilot.astern ? "船尾受阻  ·  已制动" : "前方受阻  ·  已制动";
         }
@@ -265,7 +265,7 @@ final class Passage {
         return false;
     }
 
-    private boolean blocked(LevelReader w, Ship ship,boolean road) {
+    private boolean blocked(LevelReader w, Ship ship, boolean road, boolean precise) {
         var box = ship.getShipAABB();
         if (box == null) return true;
         var v = new Vector3d();
@@ -273,7 +273,10 @@ final class Passage {
         int reach = Mth.clamp((int)Math.ceil(ship.getVelocity().length() * .8) + 2, 3, 10);
         int width = box.maxX() - box.minX(), high = box.maxY() - box.minY();
         if (width <= 0 || high <= 0) return true;
-        double travel = Math.min(reach, pilot.distance - Pilotage.radius(leg == course.size() - 1) + .3);
+        // A precise return coasts into the original berth. Check the last
+        // fractional cell too, without projecting through the quay beyond it.
+        double travel = Math.min(reach, precise ? pilot.distance
+                : pilot.distance - Pilotage.radius(leg == course.size() - 1) + .3);
         for (int z = 1; z <= Math.ceil(travel); z++) {
             double step = Math.min(z, travel);
             double front = pilot.astern ? box.maxZ() - .5 + step : box.minZ() + .5 - step;

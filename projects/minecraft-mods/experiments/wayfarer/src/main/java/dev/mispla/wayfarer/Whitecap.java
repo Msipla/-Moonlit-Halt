@@ -253,7 +253,7 @@ final class Whitecap extends Yacht {
             for(int z=15;z<=16;z++){
                 box(s*3,2,z,s<0?EAST:WEST);
                 if(z==16){
-                    for(int y=3;y<=5;y++)put(s*3,y,z,y==4?WARM:OAK);
+                    for(int y=3;y<=5;y++)put(s*3,y,z,s>0&&y==4?WARM:OAK);
                 }else place(s*3,3,z,HATCH,s<0?EAST:WEST);
             }
             // Twin broad stairs. Freight enters between the starboard stair
@@ -269,10 +269,22 @@ final class Whitecap extends Yacht {
                     put(x*s,step+3,z,step==0||step==4?WARM:GLASS_BAND);
                 }
             }
-            for(int z=13;z<=16;z++)put(s*6,5,z,z==15?WARM:WHITE);
+            // Keep the port passage lit without washing out the adjustable bench light.
+            int overhead=s<0?13:15;
+            for(int z=13;z<=16;z++)put(s*6,5,z,z==overhead?WARM:WHITE);
             place(s*3,2,22,GARDEN,SOUTH);place(s*6,2,22,GARDEN,SOUTH);
         }
         put(-7,2,14,SMITHING_TABLE);put(-7,2,15,CRAFTING_TABLE);put(-7,2,16,STONECUTTER);
+        // Feed from the back, collect on the left. Keep the whole north edge
+        // open so the player can reach all nine squares and the upright plate.
+        put(-4,2,16,Carousel.BLOCK.defaultBlockState().setValue(Interior.FRONT,WEST));
+        put(-5,2,16,PatternPress.BLOCK.defaultBlockState().setValue(PatternPress.FRONT,WEST));
+        put(-6,2,16,BARREL.defaultBlockState().setValue(BarrelBlock.FACING,NORTH));
+        // The hatch above the feeder opens the adjacent port locker from
+        // this side too. Leave one clear block above each working surface.
+        place(-4,4,16,HATCH,NORTH);
+        place(-5,4,16,SCONCE,NORTH);
+        place(-6,4,16,CLOCK,NORTH);
         put(0,2,19,Wayfarer.HELM);
         light(0,5,15);
         for(int z=14;z<=18;z++)put(8,1,z,z==16?GLINT:STRIPE);

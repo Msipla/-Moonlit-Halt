@@ -1,0 +1,20 @@
+wayfarer-0.9.0-crossing.18.jar d72e3efa26c406005441796cde5b678d1935fdb7d2708f9336ba235fa0b23323
+wayfarer-0.9.0-crossing.19.jar 6a0cede381265ac7ea859fac897009e8ed5b857965e7a3d47ab6c56a78e46ffa
+changed assets/wayfarer/lang/en_us.json
+changed assets/wayfarer/lang/zh_cn.json
+changed dev/mispla/wayfarer/HelmRenderer$Desk.class
+changed dev/mispla/wayfarer/HelmRenderer.class
+changed dev/mispla/wayfarer/Passage.class
+changed dev/mispla/wayfarer/PocketHint.class
+changed dev/mispla/wayfarer/Shipyard.class
+changed dev/mispla/wayfarer/ShipyardSection$Stop.class
+changed dev/mispla/wayfarer/ShipyardSection.class
+changed dev/mispla/wayfarer/Shuttle$2.class
+changed dev/mispla/wayfarer/Shuttle$Stroke.class
+changed dev/mispla/wayfarer/Shuttle$Unit.class
+changed dev/mispla/wayfarer/ShuttleRenderer$1.class
+changed dev/mispla/wayfarer/ShuttleRenderer.class
+changed dev/mispla/wayfarer/Whitecap.class
+changed dev/mispla/wayfarer/WorkshopHint.class
+changed fabric.mod.json
+checked 776 entries

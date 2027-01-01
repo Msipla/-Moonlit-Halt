@@ -237,10 +237,13 @@ final class Shipyard extends Screen {
             x+=38;
         }
         if(section.stops.isEmpty())return;
-        int step=Math.min(68,(split-left-10)/section.stops.size());
+        // The 320-wide menu has 178 pixels here. Eight Chinese labels use
+        // 18 pixels each plus four of padding, so the narrow row shares edges.
+        int step=Math.min(68,(split-left-2)/section.stops.size());
+        int gap=step<24?0:2;
         x=left+(split-left-step*section.stops.size())/2;
         for(var point:section.stops){
-            option(x,top+27,step-2,point.name(),()->{
+            option(x,top+27,step-gap,point.name(),()->{
                 stop=stop==point?null:point;
                 resetView();
                 if(stop!=null)zoom=2.5;
@@ -377,7 +380,7 @@ final class Shipyard extends Screen {
         int bottom=top+h;
         Brass.base(g,left,top,w,h);
         Brass.chart(g,left+7,viewTop(),split-left-8,bottom-36-viewTop());
-        g.drawString(font,"远行屋    /    工坊",left+30,top+10,Instruments.IVORY,false);
+        g.drawString(font,"远行屋  /  工坊",left+30,top+10,Instruments.IVORY,false);
         g.drawString(font,guideOpen?"自建  /  "+(lesson+1)+"  ·  4":revision!=null?"自建基地   /   整备":motors>0?"自建基地   /   预览":"0"+(type+1)+"   "+Design.title(settings()),split+11,top+10,0xffffd794);
         float roomTravel=net.minecraft.util.Mth.clamp((now-started-300)/(Parlor.TICKS*50f),0,1);
         String guide = guideOpen?"拖动旋转 · 联动尺可重复用":inspectMode==TRIAL ?

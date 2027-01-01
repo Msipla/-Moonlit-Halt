@@ -281,6 +281,8 @@
   "hint.wayfarer.workshop.out": "行程 %s 格 · 空手点一下试动",
   "hint.wayfarer.workshop.adjust": "行程 %s 格 · 再点加一格，最多六格",
   "hint.wayfarer.workshop.back": "已伸出 %s 格 · 空手点一下收回",
+  "message.wayfarer.shuttle.collected": "已取回 %s · 本次递送结束",
+  "hint.wayfarer.workshop.collect": "等待空位或留样 · 潜行空手取回 %s",
   "hint.wayfarer.workshop.deliver": "装好 %s · 空手点一下送出",
   "hint.wayfarer.workshop.bin": "沿途接不了货 · 核对留样和容器空位",
   "hint.wayfarer.workshop.wait": "第 %s 格受阻 · 清障后继续",
