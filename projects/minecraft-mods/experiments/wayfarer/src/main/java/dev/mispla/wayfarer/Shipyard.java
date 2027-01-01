@@ -373,7 +373,7 @@ final class Shipyard extends Screen {
         int bottom=top+h;
         Brass.base(g,left,top,w,h);
         Brass.chart(g,left+7,viewTop(),split-left-8,bottom-36-viewTop());
-        g.drawString(font,"远行屋    /    工坊",left+30,top+10,Instruments.IVORY,false);
+        g.drawString(font,"远行屋  /  工坊",left+30,top+10,Instruments.IVORY,false);
         g.drawString(font,guideOpen?"自建  /  "+(lesson+1)+"  ·  4":revision!=null?"自建基地   /   整备":motors>0?"自建基地   /   预览":"0"+(type+1)+"   "+Design.title(settings()),split+11,top+10,0xffffd794);
         float roomTravel=net.minecraft.util.Mth.clamp((now-started-300)/(Parlor.TICKS*50f),0,1);
         String guide = guideOpen?"示例可旋转 · 不消耗展开器":inspectMode==TRIAL ?
