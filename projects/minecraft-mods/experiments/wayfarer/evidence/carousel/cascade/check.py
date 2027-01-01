@@ -43,13 +43,16 @@ def trace(name):
         assert r['mode']=='survival' and r['hp']=='20.0'
         count=sum((contents(r[k]) for k in boxes),Counter())
         # Reverse completed recipes only. A part in flight still belongs to one inventory.
-        if name=='supply':
+        if name=='shop':
+            a,b=3-count['coal'],count['lantern']-1
+            expected=Counter(coal=3-a,stick=3-a,torch=2+4*a-b,iron_nugget=25-8*b,lantern=1+b)
+        elif name=='supply':
             a,b=4-count['coal'],count['lantern']-1
             expected=Counter(coal=4-a,stick=4-a,torch=3+4*a-b,iron_nugget=17-8*b,lantern=1+b,link_rule=1)
         else:
             a,b=5-count['coal'],0
             expected=Counter(coal=5-a,stick=5-a,torch=1+4*a,lantern=1,link_rule=1)
-        assert a in (0,1) and b in (0,1) and count==expected,(ticks[0],r['world'],count,expected)
+        assert a in (0,1) and 0<=b<=(3 if name=='shop' else 1) and count==expected,(ticks[0],r['world'],count,expected)
     n=len(read('-frames.csv'))
     assert 'ground items in 3x3 chunks 0' in file('-world.txt').read_text(encoding='utf-8')
     print(name,len(ticks),ticks[0],ticks[-1])
@@ -121,6 +124,27 @@ def faults():
           next(r['world'] for r in resumed if r['clips']=='2'),next(r['world'] for r in resumed if r['press']=='-'))
 
 
+
+
+def shop():
+    data=trace("shop")
+    assert seq(data,"dish")==["true"] and seq(data,"minimum")==["1"]
+    assert seq(data,"clips")==["3"] and seq(data,"jam")==["false"]
+    assert seq(data,amount("box","lantern"))==[1,0,1,0,1,0,1]
+    assert seq(data,amount("bag","lantern"))==[0,1,2,3]
+    assert seq(data,amount("wheel","iron_nugget"))==[*range(17,0,-1),*range(9,0,-1)]
+    assert seq(data,amount("wheel","torch"))==[2,1,2,3,4,5,4,3]
+    assert seq(data,lambda r:int(r["stamp"]))==[*range(32),*range(32),*range(32),0]
+    assert seq(data,lambda r:int(r["progress"]))==[*range(32),0]
+    assert all(r["rawTurn"]=="-1" and r["press"]=="-" for r in data if amount("bag","lantern")(r)>=2)
+    pending=[r for r in data if amount("bag","lantern")(r)==3 and amount("bag","iron_nugget")(r)==8]
+    assert len(pending)>60 and all(amount("wheel","iron_nugget")(r)==1 and r["stamp"]=="0" for r in pending)
+    assert amount("lantern","torch")(pending[-1])==1
+    print("waiting for spare iron",pending[0]["world"],pending[-1]["world"])
+    print("barrel transitions",[(next(rs)["world"],k) for k,rs in groupby(data,key=lambda r:r["box"])])
+
+
 if __name__=="__main__":
     supply()
     faults()
+    shop()
