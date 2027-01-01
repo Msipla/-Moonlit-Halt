@@ -52,6 +52,8 @@ def report(name,fresh):
                      int(r["status"])>0 and r["pilot"]=="true" and r["last"]==str(to))
                 for r in client[-30:]),"client arrival")
     if nether:
+        require(client[0]["level"]==q["level"] and client[0]["last"]==origin
+                and int(client[0]["status"])>0 and client[0]["pilot"]=="true","no live helm before switch")
         landed=[r for r in client if r["level"]==dest["level"]]
         live=sum(int(r["status"])>0 for r in landed)
         flagged=sum(r["pilot"]=="true" for r in landed)
