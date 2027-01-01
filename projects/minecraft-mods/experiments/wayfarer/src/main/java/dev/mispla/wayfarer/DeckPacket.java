@@ -8,6 +8,7 @@ import org.joml.Matrix4dc;
 import org.joml.Vector3dc;
 import org.valkyrienskies.core.api.ships.LoadedServerShip;
 import org.valkyrienskies.mod.common.VSGameUtilsKt;
+import org.valkyrienskies.mod.common.util.EntityDraggingInformation;
 import org.valkyrienskies.mod.common.util.IEntityDraggingInformationProvider;
 import org.valkyrienskies.mod.mixinducks.world.entity.PlayerDuck;
 
@@ -15,6 +16,7 @@ import org.valkyrienskies.mod.mixinducks.world.entity.PlayerDuck;
 public record DeckPacket(ServerPlayer rider, ServerLevel level, LoadedServerShip ship, int tick,
                          int teleport, Vec3 queued, Vector3dc feet) {
     public interface Receiver {
+        boolean wayfarer$inTransit(long ship);
         void wayfarer$shipMotion(long ship);
     }
 
@@ -33,6 +35,13 @@ public record DeckPacket(ServerPlayer rider, ServerLevel level, LoadedServerShip
         return hull!=null&&hull.getId()==id?hull:null;
     }
 
+    public static long departure(ServerPlayer p){
+        var drive=Drive.aboard(p);
+        if(drive==null)return -1;
+        var hull=VSGameUtilsKt.getLoadedShipManagingPos(p.serverLevel(),drive.getBlockPos());
+        return hull==null?-1:hull.getId();
+    }
+
     private static Vector3dc contact(ServerPlayer p){
         return ((IEntityDraggingInformationProvider)p).getDraggingInformation().getServerRelativePlayerPosition();
     }
@@ -45,23 +54,29 @@ public record DeckPacket(ServerPlayer rider, ServerLevel level, LoadedServerShip
                 p.server.getTickCount(),teleport,state.vs_getQueuedPositionUpdate(),contact(p));
     }
 
+    // Bound the receipt as well as the contact. Standing still on a ship
+    // can keep the VS contact alive indefinitely.
+    static boolean fresh(int age,Vec3 queue){
+        return age==0 || age>0 && age<EntityDraggingInformation.TICKS_TO_DRAG_ENTITIES && queue!=null;
+    }
+
     public boolean current(ServerPlayer p,int lastTeleport){
         int age=p.server.getTickCount()-tick;
         return p==rider && p.serverLevel()==level && teleport==lastTeleport
-            && (age==0 || age>0 && age<=2 && queued!=null) && aboard(p,ship.getId())==ship;
+            && fresh(age,queued) && aboard(p,ship.getId())==ship;
     }
 
     // A server tick may separate two adjacent packets. VS queued a world point
     // before the hull advanced. Only refresh that exact, unconsumed queue entry.
-    public boolean prepare(ServerPlayer p,int lastTeleport,PlayerDuck state){
+    public DeckPacket prepare(ServerPlayer p,int lastTeleport,PlayerDuck state){
         if(state.vs_handledMovePacket() || state.vs_getQueuedPositionUpdate()!=queued
-                || !current(p,lastTeleport))return false;
-        if(p.server.getTickCount()==tick)return true;
-        if(contact(p)!=feet)return false;
+                || !current(p,lastTeleport))return null;
+        if(p.server.getTickCount()==tick)return this;
+        if(contact(p)!=feet)return null;
         var target=project(feet,ship.getShipToWorld(),p.getBoundingBox());
-        if(target==null)return false;
+        if(target==null)return null;
         state.vs_setQueuedPositionUpdate(target);
-        return true;
+        return new DeckPacket(rider,level,ship,tick,teleport,target,feet);
     }
 
     static Vec3 project(Vector3dc feet,Matrix4dc transform,AABB body){

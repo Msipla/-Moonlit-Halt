@@ -1,0 +1,8 @@
+zh_cn 328 先教摹工台配方 先用尺点物品留样或留位，再点中心分拣
+en_us 328 Teach the press a recipe Mark a stack or tool first, then tap the hub
+mixins 4 8
+link_rule {'minecraft:glass': 1, 'minecraft:iron_ingot': 18, '#minecraft:planks': 1, 'minecraft:copper_ingot': 3, 'minecraft:redstone': 10}
+kit {'minecraft:glass': 1, 'minecraft:iron_ingot': 57, '#minecraft:planks': 1, 'minecraft:copper_ingot': 2, 'minecraft:phantom_membrane': 1, 'minecraft:barrel': 2, 'minecraft:redstone': 20}
+wayfarer-0.9.0-crossing.7.jar 99aac273216b8f91050d83ddadf62f6bfbe1dff729d11ebd2b1f3493d66ba6f0
+awning 98 blocks, four port fixtures with matching positions and no block data, facing west
+lantern 2081 blocks, four port fixtures with matching positions and no block data, facing west

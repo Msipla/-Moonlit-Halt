@@ -34,6 +34,8 @@ abstract class ShipMotionMixin {
 
     @org.spongepowered.asm.mixin.Unique
     private static Unit wayfarer$apply(ServerPlayer p,PacketPlayerShipMotion motion,VsiPlayer peer,Operation<Unit> original){
+        if(p.connection instanceof DeckPacket.Receiver receiver && receiver.wayfarer$inTransit(motion.getShipID()))
+            return Unit.INSTANCE;
         var result=original.call(motion,peer);
         if(p.connection instanceof DeckPacket.Receiver receiver)receiver.wayfarer$shipMotion(motion.getShipID());
         return result;
