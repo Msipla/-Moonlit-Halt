@@ -199,7 +199,7 @@ final class Slide {
         sound(d,ship,Wayfarer.BRAKE,1.21f);
         d.say(pilot,cause+" · 正在退回");
     }
-    // The fixed deck stays in place. A clock can change the lights and a
+    // The fixed deck stays in place. Clocks can move blinds and dim lamps. A
     // planted cutting can ripen. Do not accept harvesting, swapping or rotation.
     static boolean unchanged(BlockState before,BlockState now){
         if(before==now)return true;
@@ -208,7 +208,11 @@ final class Slide {
             var crop=before.getValue(BerryBox.CROP);
             return crop.growing()&&before.setValue(BerryBox.CROP,crop.bloom())==now;
         }
-        if(before.getBlock() instanceof Interior.Lamp)return before.setValue(Interior.LIGHT,now.getValue(Interior.LIGHT))==now;
+        if(before.getBlock() instanceof Furniture f&&f.kind==Furnishing.BLIND)
+            return before.setValue(Furniture.FOLDED,now.getValue(Furniture.FOLDED))==now;
+        if(before.getBlock() instanceof Interior.Lamp||before.getBlock() instanceof Furniture f&&
+            (f.kind==Furnishing.SCONCE||f.kind==Furnishing.PENDANT))
+            return before.setValue(Interior.LIGHT,now.getValue(Interior.LIGHT))==now;
         return before.getBlock() instanceof Valance&&before.setValue(Valance.STAGE,now.getValue(Valance.STAGE))==now;
     }
     void tick(Drive d,ServerLevel w,LoadedServerShip ship,ServerPlayer pilot){

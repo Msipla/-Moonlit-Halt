@@ -237,7 +237,7 @@ final class Shipyard extends Screen {
             x+=38;
         }
         if(section.stops.isEmpty())return;
-        int step=Math.min(68,(split-left-16)/section.stops.size());
+        int step=Math.min(68,(split-left-10)/section.stops.size());
         x=left+(split-left-step*section.stops.size())/2;
         for(var point:section.stops){
             option(x,top+27,step-2,point.name(),()->{

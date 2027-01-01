@@ -1,0 +1,4 @@
+wayfarer-0.9.0-crossing.15.jar 75a82f653f8704c40d62e7a231ebd594f5e1678a3fd2983dd8455b3b366e4bd6
+wayfarer-0.9.0-crossing.16.jar 1bbc65c49ad4268c82f9d3a3fdcddc82442d9d45334b2a971fa2b2142c174c6c
+only modified entries ['assets/wayfarer/lang/zh_cn.json', 'dev/mispla/wayfarer/Gangway$Span.class', 'dev/mispla/wayfarer/Shipyard.class', 'dev/mispla/wayfarer/ShipyardSection$Stop.class', 'dev/mispla/wayfarer/ShipyardSection.class', 'dev/mispla/wayfarer/Slide.class', 'dev/mispla/wayfarer/Valance.class', 'dev/mispla/wayfarer/Whitecap.class', 'fabric.mod.json']
+no other changes among 772 entries

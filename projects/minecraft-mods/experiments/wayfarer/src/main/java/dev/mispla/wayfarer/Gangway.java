@@ -106,7 +106,7 @@ final class Gangway {
             String problem=clearance(d,ship,player,1,true);
             if (problem!=null) {d.say(player,problem);return;}
             advance(d,1);
-            d.say(player,"舷桥展开中  ·  听到锁定声后通行");
+            d.say(player,"舷桥展开中  ·  请在甲板上等候");
         }
 
         void stow(Drive d,ServerPlayer player,LoadedServerShip ship) {
@@ -155,7 +155,9 @@ final class Gangway {
             length++;
             String stop=length==REACH?null:clearance(d,ship,player,length+1,true);
             if (length==REACH || stop!=null) {
-                halt(d,player,"舷桥已锁定 "+length+" 格 · "+(stop==null?"":"第 "+(length+1)+" 格受阻（"+stop+"） · ")+"空手点桥座收回");
+                // Keep the crossing and retraction cues visible even if a rig reports a long fault.
+                String locked="舷桥锁定"+length+"格 · 确认接岸再走 · 空手点桥座收回";
+                halt(d,player,stop==null?locked:locked+" · "+stop);
             } else advance(d,1);
         }
 

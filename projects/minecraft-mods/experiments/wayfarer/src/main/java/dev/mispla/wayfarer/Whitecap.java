@@ -117,11 +117,27 @@ final class Whitecap extends Yacht {
             for(int z=-21;z<=-11;z++)put(6*s,5,z,z==-18||z==-13?WARM:LIP);
             for(int z=-20;z<=-17;z++)for(int y=0;y<=1;y++)put(s,y,z,GLASS);
             place(s*2,2,-18,CHAIR,NORTH);
-            box(s*4,2,-12,NORTH);place(s*4,3,-12,s>0?CLOCK:JOURNALS,NORTH);
-            place(s*4,2,-15,BUNK,s>0?WEST:EAST);
-            place(s*4,3,-15,BLIND,s>0?WEST:EAST);
-            place(s*4,4,-16,SCONCE,s>0?WEST:EAST);
+            box(s*4,2,-12,NORTH);place(s*4,3,-12,JOURNALS,NORTH);
+            watchBerth(s*4,s>0?WEST:EAST);
             put(s*2,2,-14,SEA_RUG);light(s*2,4,-14);
+        }
+    }
+
+    // Face each wall from the centre aisle. The clock leads the two privacy
+    // blinds, then the bedside light comes on only after both slats settle.
+    private void watchBerth(int x,Direction face){
+        int step=face.getCounterClockWise().getStepZ();
+        int clock=step>0?-16:-13;
+        place(x,3,clock,CLOCK,face);
+        put(x,3,clock+3*step,SCONCE.state(SCONCE.start+face.get2DDataValue()));
+        var header=Wayfarer.VALANCE.defaultBlockState().setValue(Valance.FACING,face);
+        for(int z=-16;z<=-13;z++){
+            boolean bed=z==-15||z==-14;
+            put(x,4,z,header.setValue(Valance.REVERSE,bed));
+            if(bed){
+                place(x,2,z,BUNK,face);
+                put(x,3,z,BLIND.state(BLIND.start+4+face.get2DDataValue()));
+            }
         }
     }
 
