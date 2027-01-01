@@ -65,6 +65,20 @@ def inspect(folder, gap, strict):
             retire=[r for r in calls if r["retired"]=="false" and r["done"]=="true"]
             require(len(retire)==1 and retire[0]["ticks"]=="100", "unexpected guard retirement")
         print("  vertical edits",[(r["ticks"],r["vy"],r["y2"]) for r in calls if r["vy"]!=r["y2"]][:10])
+    if folder.name=="twice":
+        fixes=[int(line.split()[2]) for line in (folder/"route.txt").read_text().splitlines()
+               if line.startswith("correction ") and int(line.split()[2])>=2]
+        require(fixes==[9,15], "different corrections")
+        hit=next(r for r in solved if r["ticks"]=="21")
+        require(hit["vx"]==hit["vz"]=="0.0" and hit["faces"]=="14", "different movement request")
+        dx,dz=float(hit["out_x"]),float(hit["out_z"])
+        shift=math.hypot(dx,dz)
+        require(.7798<shift<.7799, "horizontal response")
+        for side in ("client","server"):
+            a=rows(folder,side)
+            final=[float(a[-1][k])-float(a[0][k]) for k in "xz"]
+            require(math.dist(final,(dx,dz))<.00001, "offset did not persist")
+        print(f"  corrections at {fixes}, horizontal response {shift:.6f} at tick 21, retained on both sides")
     if folder.name=="lost":
         require([r["ticks"] for r in through[:2]]==["38","39"],"missing loss")
         require(all(by_tick[r["ticks"]]["unloaded"]=="false" and by_tick[r["ticks"]]["drive"]==
