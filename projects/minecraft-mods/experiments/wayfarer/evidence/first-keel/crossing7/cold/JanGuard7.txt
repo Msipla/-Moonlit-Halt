@@ -1,0 +1,7 @@
+ref 9.199585244059563 69.92023356804741 -16.299044588580728 20.0 1
+server owner 2 aboard 4 drop envelope None
+server entry transitions [(0, '1'), (243, '-1')]
+server floor collision shape first 2 release(s) row, player tick, previous vy, delta from first shape [(3, '2', -0.155232, 1)]
+server 160 first ship 1 solid floor 2 both 2 lowest vy before both -0.0784000015258789 max drop 0.0 max dxz 1e-06 end 69.92023356805014 hp 20.0
+client floor collision shape first 53 release(s) row, player tick, previous vy, delta from first shape [(53, '2', -0.0784, 0)]
+client 210 first ship 53 solid floor 53 both 53 lowest vy before both -0.0784000015258789 max drop 0.0 max dxz 1e-06 end 69.92023356803679 hp 20.0
