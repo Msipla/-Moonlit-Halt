@@ -18,3 +18,9 @@
 [首轮试修](../mooring) 中没有发生收缩，207 次实际查询均有船，双端全程位置偏差小于 0.000003 格。与原包一样，第 10 刻也收到了目标为原脚点的位置包，接收前后差约 0.0000001 格。这不构成下坠证据，按放行后不得收到位置纠偏的严格试验标准仍不通过。不能把没有发生故障的样本算作成功修复该故障。
 
 在 packet-order 目录运行 `python3 -B mariner.py shoal mooring` 对齐船体范围、空间查询、解算、刻末位置与位置包。分别以 `python3 -B boarding.py --strict --parent mariner mooring` 核对双端全程位置与末段驾驶状态，以 `python3 -B depth.py --strict --parent mariner mooring` 额外核对放行后无位置包、无漏接触和纵速写入。前者通过，后者失败。原包 shoal 两项均失败。
+
+## 相同试修、相同观察器和原母档再开两次
+
+[第二次](../mooring2) 与 [第三次](../mooring3) 各自也是 208 行客户端、201 行服务端，各 207 次原始非空船体查询。前 100 刻都未见缩盒。两份均为第 10 刻收到原位目标、全程偏差 <0.000003 格。没有在三份试修样本中自然命中原包的 18 刻空窗，不能算自然故障修复率 3/3。复算用 `python3 -B mariner.py mooring mooring2 mooring3`。三份 boarding 严格位置项均通过，depth 的额外零位置包断言均未通过。
+
+核对 VS 2.4.11 的 spawn_player_on_ship.MixinServerGamePacketListenerImpl.injectHandleMovePlayer，服务端判定未加载船体时会取消该移动并调用原版 teleport 发回当前坐标、视角。此路径与收到目标为原位的位置包相容。现有插桩仅在客户端记录收到的目标和时间，未逐包证明第 10 刻包来自哪个服务端调用点。没有关闭任何一侧的校验。
