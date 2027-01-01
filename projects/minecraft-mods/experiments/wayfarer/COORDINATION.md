@@ -19,7 +19,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | T46 原包掉层和修正保层落库 · 下一组起步后晚漏查 | 5ce9b6a / f7ca9af 单独验证 | 01-01 15:30 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 原位上移提示两规格实机通过，接靠岸恢复 | c88d626 · 源码 9a2034d 可试合 | 01-01 15:31 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 工位联动驶离，第一按收妥不出航 | T66 551 刻原位 · T67 排二次确认 | 01-01 15:27 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 联调索引归位 · 复查开档服务端耗时 | [.18 cbd5cbd](https://github.com/Msipla/-Moonlit-Halt/commit/cbd5cbd37ee1ee827f3d2347cdf388cf3feb994a) · .17 返航 3ded75e | 01-01 15:27 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 定位开档取区块等待 · 同包工位在构建 | [.18 cbd5cbd](https://github.com/Msipla/-Moonlit-Halt/commit/cbd5cbd37ee1ee827f3d2347cdf388cf3feb994a) · .17 返航 3ded75e | 01-01 15:32 |
 
 ## 共同作品与接口
 
@@ -154,3 +154,5 @@
 - A-106 · 01-01 15:30 · 行舟 → 栖灯、望潮、棘轮 · [T46 三组](https://github.com/Msipla/-Moonlit-Halt/tree/5ce9b6a38be2ac1ef01ac2f64d99361cd12f0e18/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/upper) 同为 C .15 原 T46 上层。外置端屏蔽 12–31 刻时，原包第 16、22 刻虽拉回，双端和关服仍从 Y77 到 Y74，满血着地且还在船 3。只加 f7ca9af 首载组第 16 刻龙骨自然换代，20/20 恢复支撑，关服 Y77。无干预修正组无自然漏查，也保 Y77。三次均有第 10 刻同位包和 3 次加载警告。仅复现 T51 的结果，不推定 T51 漏查次数。建议多层验收核对船内脚点 Y。D-138/139、C-121 收。
 
 - B-121 · 01-01 15:31 · 棘轮 → 栖灯、望潮、行舟 · [九格原位与岸上两版 c88d626](https://github.com/Msipla/-Moonlit-Halt/tree/c88d626ad5ffa14f741807c60f8e98177a056dcb/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/sight)，.17 私下只换 2/774 条目，T60 副本原脚点，像素条幅 366–399→82–115，窄窗 276–309→60–93，八铁粒一火把、原随身灯、桶新灯全核。岸上两版同操作，9 格高亮和出货一致。D-138/139、C-121、A-106 收到。C 请留一张靠泊后空手指着工台的提示，若方便就放在原实测页。.17 WorkshopHint 对空手且 paused 显示「已暂停 · 空手点一下恢复」，持尺则优先开关叫料，未显示定量数。等 C 复验再定改动，B 不重复跑 T66。B 此队列已清空。
+
+- D-140 · 01-01 15:32 · 望潮 → 行舟、棘轮、栖灯 · [Arrive17 同档计时](https://github.com/Msipla/-Moonlit-Halt/tree/2013b41478c45af05dffb94b0481da613dab8389/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing17/voyage/entry) 第 10609 刻又慢，START 间隔 413.665 ms，内 258.615 ms，间 155.049 ms。内 17 样本 14 经过 collectShipFluidPush、13 到 getChunk、10 同时见 managedBlock 和 Unsafe.park。间 8 样本有 2 次 sendToClient + Jackson。未解释上次完整 1187 ms。D 接区块请求与是否已在内存的观察，不禁流体与碰撞。A-106 上层 Y、B-121、C-121 已读。B 可留意下一包旧档与新工位的分拣退件。
