@@ -39,3 +39,18 @@
 ## 往南再下九级，露出煤层
 
 从第 4378 刻接着向南，在现有墙灯下继续开阶，下一段消耗一支火把。抵达 Y55 时西侧露出煤矿，暂停前未开采。[关服](coal/JanDeep1.txt)世界时刻 5045，累计采石 55，圆石余 44，粗铁 2，火把 1，地板 4，满血饱食。[逐步输入](coal/JanDeep1-actions.txt) · [暂停时的南墙，煤在左侧视野外](coal/JanTrail1-mine666.png) · [配方书](coal/unlocks.txt)。复验沿用第二次下矿脚本，对 SouthCut 单独应用 [deeper.patch](coal/deeper.patch)，将上次照亮的台阶计入，设 CUT=20。
+
+## 四块煤与缺掉的一阶
+
+在原生存档继续，使用原来的石镐。脚本随视线检查露出的煤面，沿旧路走到转角。没有重置存档。[台阶读盘](coal/stair.txt)仅看已走过的转角和脚下，使用 [door_disk.py](../../crossing14/garden/door_disk.py) 的 state 读取关服副本。这里记录了脚本两次误判，核对总量用游戏保存的开采、拾取与背包。
+
+- [第一次回程](coal/JanBars1-actions.txt)只记了三次目标消失，实际矿道第 14 阶原来也是煤，持续挖掘时脚下少了一阶。第 5592 刻[原版统计](coal/JanBars1.txt)采煤矿四次，拾取四块煤，背包四块。遇到[两格高差](coal/JanTrail1-mine542.png)，人没有跳上去。对照端为 [CoalReturn](coal/CoalReturn.java)。
+- [第二次回程](coal/JanBars2-actions.txt)后退，对准第 13 阶朝南的一面，用一份圆石[补回台阶](coal/JanTrail1-repair.png)，余 43 份。走上 Y70，转向时人物还压在北侧两格高的支路口，[跳起碰头](coal/JanTrail1-mine422.png)。第 6019 刻[正常保存](coal/JanBars2.txt)两份粗铁和四块煤仍在。[输入修订](coal/repair.patch) · [配方书](coal/coal-known.txt)。
+
+以上阶段和下次复验都用同一个 JanTrail1。入口 dev.mispla.wayfarer.CoalReturn，继承原版 SouthCut 和上文的前置脚本，TRAIL=JanTrail1、RESUME=1。第一次使用原文件，第二次在外置端副本应用 repair.patch，第三次在第二次的基础上再应用 turn.patch。
+
+## 带煤回家，炼出两锭铁
+
+[第三次回程](coal/JanBars3-actions.txt)从上次碰头的转角继续。往南轻点一下，从 Z−263.79 移到 −263.58，离开低顶后向西跳上原来的石阶和土阶。工作台南边仍是自己安放的熔炉，坐标 (−53,78,−263)。第 6179 刻放入两份粗铁和一块煤。第 6580 刻[熔炉中出现两锭铁](coal/JanTrail1-bars.png)，实际取出后出现[原版进度提示](coal/JanTrail1-mine632.png)。第 6658 刻[正常保存](coal/JanBars3.txt)，满血饱食，持有铁锭 2、煤 3、圆石 43、火把 1、木棍 1、白桦木板 2 和拼花柚木地板 4。[客户端输入](coal/turn.patch) · [模组配方仍为 18 项](coal/bar-known.txt)。
+
+无赠送零件，尚未完成生存装配。沿用[配方成本](../first_route.py)，只算联动尺、铁块、舵台和一台巡航推进器，还要再备 16 锭铁、3 锭铜、10 份红石粉和一块玻璃。制作铁镐等工具须另计。

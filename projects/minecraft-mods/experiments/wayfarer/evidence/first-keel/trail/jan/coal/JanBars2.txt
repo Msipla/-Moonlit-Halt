@@ -1,0 +1,6 @@
+seed 20261231 difficulty 2 time 6019
+pos (-43.7, 70.0, -263.79) health 20.0 food 20
+inventory [('minecraft:dirt', 15), ('minecraft:cobblestone', 43), ('minecraft:raw_iron', 2), ('minecraft:torch', 1), ('wayfarer:teak_floor', 4), ('minecraft:stick', 1), ('minecraft:stone_pickaxe', 1), ('minecraft:wooden_pickaxe', 1), ('minecraft:birch_planks', 2), ('minecraft:coal', 4)]
+mined {'minecraft:grass_block': 3, 'minecraft:coal_ore': 4, 'minecraft:dirt': 12, 'minecraft:birch_log': 5, 'minecraft:iron_ore': 2, 'minecraft:stone': 55}
+picked_up {'minecraft:birch_log': 5, 'minecraft:raw_iron': 2, 'minecraft:coal': 4, 'minecraft:dirt': 15, 'minecraft:cobblestone': 55}
+crafted {'minecraft:furnace': 1, 'minecraft:torch': 4, 'minecraft:charcoal': 1, 'minecraft:birch_planks': 16, 'minecraft:crafting_table': 1, 'minecraft:stick': 8, 'minecraft:stone_pickaxe': 1, 'minecraft:air': 0, 'minecraft:wooden_pickaxe': 1, 'wayfarer:teak_floor': 4}

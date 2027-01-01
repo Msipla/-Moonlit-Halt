@@ -1,0 +1,25 @@
+--- CoalReturn.java
++++ CoalReturn.java
+@@ -41,6 +41,7 @@
+             switch(stage){
+             case 0 -> {
+                 if(age<65||!p.onGround()||c.getOverlay()!=null)return;
++                if(p.blockPosition().equals(corner)){next(14);return;}
+                 if(p.getY()==55&&p.getBlockZ()==-250&&bag.countItem(Items.COAL)>0){
+                     hand(c,Items.COBBLESTONE);next(11);
+                 }
+@@ -110,6 +111,14 @@
+                 }
+                 if(age>300)stop(c,"north stairs");
+             }
++            case 14 -> {
++                // The two-high gallery has dirt above its torch. Centre in the junction before jumping.
++                walk(c,0,age==1);
++                if(age<10)return;
++                log("align at "+p.position());
++                if(p.getZ()<=-263.7||p.getZ()>=-263.3){stop(c,"not clear");return;}
++                next(5);
++            }
+             case 5 -> {
+                 if(p.getX()<-51.32){
+                     drive(c,false,false);

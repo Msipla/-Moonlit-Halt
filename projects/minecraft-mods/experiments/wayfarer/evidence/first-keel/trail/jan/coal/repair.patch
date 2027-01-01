@@ -1,0 +1,45 @@
+--- CoalReturn.java
++++ CoalReturn.java
+@@ -41,7 +41,10 @@
+             switch(stage){
+             case 0 -> {
+                 if(age<65||!p.onGround()||c.getOverlay()!=null)return;
+-                if(p.blockPosition().equals(base)&&bag.countItem(Items.COAL)==0){hand(c,Items.STONE_PICKAXE);next(1);}
++                if(p.getY()==55&&p.getBlockZ()==-250&&bag.countItem(Items.COAL)>0){
++                    hand(c,Items.COBBLESTONE);next(11);
++                }
++                else if(p.blockPosition().equals(base)&&bag.countItem(Items.COAL)==0){hand(c,Items.STONE_PICKAXE);next(1);}
+                 else if(p.getBlockX()==-44&&p.getBlockZ()>=-264)next(4);
+                 else if(p.getBlockZ()==-264&&p.getBlockX()<=-44)next(5);
+                 else stop(c,"unexpected position");
+@@ -72,6 +75,30 @@
+                 if(bag.countItem(Items.COAL)<1||p.getBlockX()!=-44){stop(c,"check pickups");return;}
+                 next(4);
+             }
++            case 11 -> {
++                boolean back=p.getZ()<-248.83;
++                walk(c,0,back);
++                if(age>80)stop(c,"retreat");
++                else if(!back&&p.onGround()&&p.getDeltaMovement().horizontalDistance()<.02)next(12);
++            }
++            case 12 -> {
++                var missing=stair(14).below();
++                var support=missing.north();
++                var hit=aim(c,Vec3.atCenterOf(support).add(0,0,.48));
++                if(age<5)return;
++                log("support "+hit.getBlockPos()+" "+hit.getDirection()+" feet "+p.position());
++                if(!inReach(hit,support)||hit.getDirection()!=Direction.SOUTH||
++                   !c.level.getBlockState(missing).isAir()||!p.getMainHandItem().is(Items.COBBLESTONE)){
++                    stop(c,"bad stair target");return;
++                }
++                log("repair "+c.gameMode.useItemOn(p,InteractionHand.MAIN_HAND,hit));next(13);
++            }
++            case 13 -> {
++                if(age<16)return;
++                if(!c.level.getBlockState(stair(14).below()).is(Blocks.COBBLESTONE)||
++                    bag.countItem(Items.COBBLESTONE)!=43){stop(c,"repair missing");return;}
++                shot(c,"repair");next(4);
++            }
+             case 4 -> {
+                 if(p.getZ()>-263.35)ascend(c,180);
+                 else{

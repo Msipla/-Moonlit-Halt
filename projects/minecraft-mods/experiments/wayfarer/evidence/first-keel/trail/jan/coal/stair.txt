@@ -1,0 +1,13 @@
+JanCoalFace 5045
+step 15 -44 54 -249 minecraft:coal_ore minecraft:air minecraft:air minecraft:air
+step 14 -44 55 -250 minecraft:coal_ore minecraft:air minecraft:wall_torch minecraft:air
+step 13 -44 56 -251 minecraft:stone minecraft:air minecraft:air minecraft:air
+JanLoadedCoal 5592
+step 15 -44 54 -249 minecraft:coal_ore minecraft:air minecraft:air minecraft:air
+step 14 -44 55 -250 minecraft:air minecraft:air minecraft:wall_torch minecraft:air
+step 13 -44 56 -251 minecraft:stone minecraft:air minecraft:air minecraft:air
+
+JanRepair 6019
+-44 55 -250 minecraft:cobblestone minecraft:air minecraft:wall_torch
+-44 70 -264 minecraft:air minecraft:air minecraft:air
+-44 70 -265 minecraft:torch minecraft:air minecraft:dirt
