@@ -46,7 +46,7 @@ def check(name):
             first = next(j for j in range(i, len(data)) if data[j]["reading"] == expected)
             print(name, field, "handed over", data[i].get("world", i), "displayed", expected,
                   "after", first-i, "ticks" if field=="press" else "frames")
-            assert (first == i) == (name == "fixed")
+            assert (first == i) == (name in ("fixed", "sealed"))
             if field == "press":
                 assert data[i]["box"] == ("0.torch=4|" if expected == "4" else "0.torch=8|")
             elif expected == "6":
@@ -65,3 +65,7 @@ def check(name):
 if __name__ == "__main__":
     check("before")
     check("fixed")
+    check("sealed")
+    def stock(name):
+        return re.sub(r"Clock: \d+L", "Clock", (ROOT / (name + "-disk.txt")).read_text(encoding="utf-8"))
+    assert stock("fixed") == stock("sealed")

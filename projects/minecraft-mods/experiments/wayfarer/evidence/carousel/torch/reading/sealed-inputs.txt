@@ -1,0 +1,47 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 30 cmd tp @a 36.5 75 55.5 180 36
+49 8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+57 4 cmd time set 5000
+61 4 cmd clear @a
+65 8 cmd place template minecraft:torch 35 71 52
+73 4 cmd setblock 35 71 52 wayfarer:carousel[facing=north]
+77 4 cmd item replace entity @a hotbar.0 with minecraft:torch 6
+81 4 cmd item replace entity @a hotbar.3 with minecraft:coal 3
+85 4 cmd item replace entity @a hotbar.4 with minecraft:stick 3
+89 4 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+93 10 cmd tp @a 35.87 71 53.85 180 44
+103 100 cmd gamemode survival @a
+203 15 rec target
+218 13 aim 0 36.07 71.68 52.6
+231 19 tap
+231 RAY class_2339{x=36, y=71, z=52} (36.00601382686488, 71.98080939957218, 53.0) south 6 torch SUCCESS
+250 12 aim 3 35.81 71.56 52.5
+262 16 tap
+262 RAY class_2339{x=35, y=71, z=52} (35.81003627715923, 71.5625, 52.5029488969346) up 3 coal SUCCESS
+278 14 aim 4 35.5 71.56 52.79
+292 12 tap
+292 RAY class_2339{x=35, y=71, z=52} (35.50083407191962, 71.5625, 52.79242956997207) up 3 stick SUCCESS
+304 11 aim 5 35.5 71.56 52.79
+315 15 tap
+315 RAY class_2339{x=35, y=71, z=52} (35.50083407191962, 71.5625, 52.79242956997207) up 1 link_rule SUCCESS
+330 11 aim 5 35.81 71.56 52.5
+341 15 tap
+341 RAY class_2339{x=35, y=71, z=52} (35.81003627715923, 71.5625, 52.5029488969346) up 1 link_rule SUCCESS
+356 10 aim 5 35.5 71.56 52.5
+366 14 tap
+366 RAY class_2339{x=35, y=71, z=52} (35.50074862269865, 71.5625, 52.50314666692583) up 1 link_rule SUCCESS
+380 7 shift on
+387 11 aim 5 35.81 71.5625 52.5
+398 12 tap
+398 RAY class_2339{x=35, y=71, z=52} (35.80989494045974, 71.5625, 52.499773964683584) up 1 link_rule SUCCESS
+410 6 shift off
+416 5 mark first
+421 298 aim 7 36.45 71.25 52.52
+719 8 shot done
+720 已将截图保存为done.png
+727 5 get
+727 bag 0.torch=6|5.link_rule=1| eye (35.87, 72.62000000476837, 53.85) hit (36.450175798935426, 71.25, 52.51985845327813)
+732 5 end
