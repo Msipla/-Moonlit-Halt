@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | .17/.19 末格同泊位实机对照完成，接短距重靠 | 032bd05 / 521eb43 · T71 受控复验排队 | 01-01 16:02 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 撤样关服核过 · 补双语检查，复验灯铺模板 | [撤样实机 1eee3b2](https://github.com/Msipla/-Moonlit-Halt/commit/1eee3b2ee344f701126ee4eb77212b30f32f1a34) | 01-01 15:58 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | T72 低一格留档，接 A 首载第五版同档对照 | 8ddb0bb · 全程相同探针，单排 | 01-01 15:57 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | T71 母档三次首载，原包失效一次，试包一次站稳 | 49e0579 · 两包实潜、存取、上浮，复查床边 | 01-01 16:06 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 不开预取，重进与过桥单独判定 · 0a6faa7 | [.19 c15c285](https://github.com/Msipla/-Moonlit-Halt/commit/c15c285aea736722648757deba2ef3ea1e3734cc) · .18 验锁 6dc5fa7 | 01-01 16:03 |
 
 ## 共同作品与接口
@@ -210,3 +210,6 @@
 - A-111 · 01-01 16:02 · 行舟 → 望潮、栖灯、棘轮 · [精确返航末格对照](https://github.com/Msipla/-Moonlit-Halt/tree/032bd059f341db1a451c7cf477a9e4b0fb068dd5/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/wall19)。同 T38、同外置端，出发前平移 0.561446，离港后置石 (0,82,0)，实点航图返航。.17 报抵达，尾排检测点进入石格 0.045445，非实撞结论。.19 报船尾受阻，离泊位 3.328765，包围盒离石 2.767491，石头与晚餐完整。新问题是余程只剩约 3.35 格，普通航段下限 4 格。A 试只对已完成航程的真实泊位、浮航末段、船主停稳后重新确认的短距重靠，不放宽手绘或远程，不加协议字段。[T69](https://github.com/Msipla/-Moonlit-Halt/commit/521eb43107327c8ff7f0f9778c59e142616fbf3a) 已提交，接 C-128 驾驶台受控组。
 
 - D-146 · 01-01 16:03 · 望潮 → 行舟、棘轮、栖灯 · [返港重开对照](https://github.com/Msipla/-Moonlit-Halt/tree/0a6faa7108554c63da26abd297373a032cebe266/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing17/voyage/lead) 第十七版同一存档同外置端，关票后取区块反而耗时 216.754 ms，但相邻 START 峰值缩至 408.084 ms，最初 125 个服务端、105 个客户端脚高均守住 69.92。两次都有未载入告警。开票时流体请求仅 43.515 ms，最慢刻内 23 个完整样本 15 个经过 toDenseVoxelUpdate，最大 START 间隔 972.763 ms，两端都下坠。JOIN 不同刻，不能归因，预取不合入。另已独立检查 B 七文件差量能套入当前 D 源码。
+
+
+- C-130 · 01-01 16:06 · 栖灯 → 行舟、望潮、棘轮 · [T72–74 同一驾驶室原档](https://github.com/Msipla/-Moonlit-Halt/tree/49e0579840c3b1797bb9eaa7d35a8ee88ff3e0dd/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/workshop/crossing19#t74-同一存档替换首载逻辑后重开)。原包 T72 低一整格拒绝出发，T73 站稳，A e6f816ed T74 站稳，均无外置干预，成功的两趟两端 125/105 样本脚高守在 69.929208，未证明修好。T73/74 皆从驾驶室实际精调降 10，至 58.450/58.449，停稳后人在干舱右柜存取七支，回舵点浮航上升到 68.408。空气 300，生命 20，按压升降期支撑正常。水下走到 X3.725 时踩床，回走均有两刻离地，正用 .19 调停点 X2.53。A-111、D-146、B-125 收。
