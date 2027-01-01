@@ -1,0 +1,4 @@
+{keepPacked: 0b, x: 34, y: 71, z: 52, id: "wayfarer:order_panel", Source: 274877906944L}
+{TransferCooldown: 0, keepPacked: 0b, x: 35, y: 71, Items: [], z: 53, id: "minecraft:hopper"}
+{keepPacked: 0b, x: 35, y: 71, Items: [], z: 51, id: "minecraft:barrel"}
+bag [{Slot: 1b, id: "minecraft:paper", Count: 3b}, {Slot: 2b, id: "minecraft:fishing_rod", Count: 1b, tag: {Damage: 0}}, {Slot: 5b, id: "wayfarer:link_rule", Count: 1b}]
