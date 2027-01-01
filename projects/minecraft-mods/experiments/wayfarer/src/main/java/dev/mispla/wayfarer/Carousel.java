@@ -109,6 +109,9 @@ final class Carousel extends BaseEntityBlock {
         int target(){return target;}
         int front(){return front;}
         int receipt(){return glow>0?received:-1;}
+        void showReceipt(int slot){
+            if(level!=null&&!level.isClientSide)level.blockEvent(worldPosition,BLOCK,RECEIPT,slot);
+        }
         @Override public boolean triggerEvent(int event,int slot){
             if(event!=RECEIPT||slot<0||slot>=items.size())return super.triggerEvent(event,slot);
             if(level!=null&&level.isClientSide){received=slot;glow=16;}
@@ -265,7 +268,7 @@ final class Carousel extends BaseEntityBlock {
                     int before=held.getCount();
                     int home=returnToMark(held);
                     if(home<0){say(p,"no_room");return;}
-                    level.blockEvent(worldPosition,BLOCK,RECEIPT,home);
+                    showReceipt(home);
                     sound(Wayfarer.PAWL,1.24f);
                     say(p,"returned",getItem(home).getHoverName(),before-held.getCount(),held.getCount());
                     return;

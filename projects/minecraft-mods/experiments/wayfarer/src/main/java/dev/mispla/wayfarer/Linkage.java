@@ -244,6 +244,7 @@ final class Linkage {
         var result=item.copyWithCount(box.getItem(i).getCount()+1);
         if(box instanceof PatternPress.Bed bed)bed.delivered(i,side,result);
         else box.setItem(i,result);
+        if(box instanceof Carousel.Wheel wheel)wheel.showReceipt(i);
         box.setChanged();
         return true;
     }

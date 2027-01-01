@@ -1,0 +1,10 @@
+wayfarer-0.9.0-crossing.19.jar 6a0cede381265ac7ea859fac897009e8ed5b857965e7a3d47ab6c56a78e46ffa
+wayfarer-0.9.0-crossing.20.jar dfddea9aaa23957d0afd7a15863ec5ca52706ab288920f3e8d2cab8a7f8681ef
+changed assets/wayfarer/lang/en_us.json
+changed assets/wayfarer/lang/zh_cn.json
+changed dev/mispla/wayfarer/Carousel$Wheel.class
+changed dev/mispla/wayfarer/Linkage.class
+changed dev/mispla/wayfarer/PatternPress$Bed.class
+changed dev/mispla/wayfarer/WorkshopHint.class
+changed fabric.mod.json
+checked 776 entries

@@ -56,18 +56,29 @@ final class WorkshopHint {
         String title;
         var missing=bed.shortage(aim);
         int tint=FOAM;
-        if(held.is(Shuttle.RULE)&&bed.taught())title=text(bed.callsForParts()?"cancel":"request");
+        boolean rule=held.is(Shuttle.RULE)&&bed.taught();
+        if(bed.paused()&&bed.minimum()>0){
+            title=text(rule?bed.callsForParts()?"paused_cancel":"paused_request":"paused_stock",bed.minimum());
+            tint=GOLD;
+        }
+        else if(rule)title=text(bed.callsForParts()?"cancel":"request");
         else if(bed.paused()){title=text("restore");tint=GOLD;}
         else if(held.isEmpty()&&mc.player.isShiftKeyDown()&&bed.taught())title=text("wipe");
         else if(aim==PatternPress.LID&&bed.sample(held))
             title=text(held.getCount()==bed.minimum()?"unset":"set",held.getCount());
-        else if(bed.jammed()){tint=ALERT;title=text("jam");}
+        else if(bed.jammed()){tint=ALERT;title=text(bed.dish()?"dish_jam":"jam");}
         else if(bed.output()>=0)title=text("take",bed.getItem(bed.output()).getHoverName().getString());
         else if(bed.waiting()){
             int n=bed.reading();
             tint=n<0?ALERT:FOAM;
-            title=text(n==PatternPress.Bed.NO_BARREL?"barrel":n==PatternPress.Bed.NO_ROOM?"room":
-                    n==PatternPress.Bed.NO_RECIPE?"lost":"enough",bed.minimum());
+            title=text(switch(n){
+                case PatternPress.Bed.NO_BARREL -> "barrel";
+                case PatternPress.Bed.NO_DISH -> "dish";
+                case PatternPress.Bed.NO_SAMPLE -> "dish_sample";
+                case PatternPress.Bed.NO_ROOM -> bed.dish()?"dish_room":"room";
+                case PatternPress.Bed.NO_RECIPE -> "lost";
+                default -> bed.dish()?"reserved":"enough";
+            },bed.minimum());
         }
         else if(!bed.taught())title=text(bed.isEmpty()?"fill":"start");
         else if(missing!=Items.AIR){
