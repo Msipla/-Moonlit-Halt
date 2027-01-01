@@ -3,15 +3,15 @@ from pathlib import Path
 import gzip,json,sys
 base=Path(__file__).resolve().parent
 
-def snapshot(i):
-    return json.loads((base/f't{i}.json').read_text(encoding='utf-8'))
+def snapshot(i,folder=base):
+    return json.loads((folder/f't{i}.json').read_text(encoding='utf-8'))
 
-def entry(n):
-    with gzip.open(base/f't{n}.txt.gz','rt',encoding='utf-8') as f:
+def entry(n,folder=base):
+    with gzip.open(folder/f't{n}.txt.gz','rt',encoding='utf-8') as f:
         rows=[line.split()[2:] for line in f if line.strip()]
     find=lambda key:[e[1:] for e in rows if e[0]==key]
     origin=snapshot('71')
-    end=snapshot(n)
+    end=snapshot(n,folder)
     y0=origin['pos'][1]
     print('T'+n,'expected',y0)
     passed=True

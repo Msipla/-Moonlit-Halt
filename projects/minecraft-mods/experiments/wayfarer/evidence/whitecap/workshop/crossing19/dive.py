@@ -4,8 +4,8 @@ from itertools import groupby
 from math import dist
 import gzip,sys,json
 root=Path(__file__).resolve().parent
-def replay(n,strict=True):
-    with gzip.open(root/f't{n}.txt.gz','rt',encoding='utf-8') as f:
+def replay(n,strict=True,folder=root):
+    with gzip.open(folder/f't{n}.txt.gz','rt',encoding='utf-8') as f:
         rows=[r.split()[2:] for r in f if r.strip()]
     find=lambda tag:[r[1:] for r in rows if r[0]==tag]
     for key in ['entry','arrival']:
@@ -38,14 +38,14 @@ def replay(n,strict=True):
         t=[(int(t),int(v)) for t,v in find(tag) if int(t)>=(164 if tag=='frame' else int(r[0][0]))]
         d=[((b-a)/1e6,i,j) for (i,a),(j,b) in zip(t,t[1:])]
         if d:print(tag,len(d),max(d),'over 250ms',sum(dt>250 for dt,*_ in d))
-    read=lambda fn:json.loads((root/(fn+'.json')).read_text(encoding='utf-8'))
-    before,end=read('t71'),read('t'+n)
+    read=lambda fn,path=root:json.loads((path/(fn+'.json')).read_text(encoding='utf-8'))
+    before,end=read('t71'),read('t'+n,folder)
     for item in [before,end]:
         item.pop('time');item.pop('pos');item['wheel']['contents'].pop('Clock');item['press']['contents'].pop('Time')
     assert before==end
-    old,ship=read('ship71'),read('ship'+n)
+    old,ship=read('ship71'),read('ship'+n,folder)
     assert old['spawn']==ship['spawn'] and ship['mode']==0
-    assert len((root/f'items{n}.txt').read_text().splitlines())==1
+    assert len((folder/f'items{n}.txt').read_text().splitlines())==1
     assert all(e[17:20]==['1','true','true'] and e[21]=='true' for e in r)
     assert all(int(a[16])+int(b[1])==7 for a,b in zip(r,bins))
     forms=[form for form,g in groupby(line[2] for line in r)]
