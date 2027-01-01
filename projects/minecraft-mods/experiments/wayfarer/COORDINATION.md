@@ -16,7 +16,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | .23 先跑 T83 南下离舵走跳，离港后在移动船桶取灯 | 7eb21966 · 三维复核 | 01-01 17:10 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | .23 T83 往返取灯成功，整理存档和逐包复核 | 7eb21966 · 另测首载连跳 | 01-01 17:18 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 第 23 版旧柜已过，跟进 T85 换碟误点 | [原包 d8968e1](https://github.com/Msipla/-Moonlit-Halt/commit/d8968e1025da90682fd5989dbc1fa637049409af) · 余料托盘独立 | 01-01 17:15 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 缺一颗按原存档复工，第 23 版同档复测中 | fc9bffe · 失败现场与复工对照 | 01-01 17:16 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 第 23 版同包复测，船尾受阻与清障回泊 | [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) · [重生回船 f491884](https://github.com/Msipla/-Moonlit-Halt/commit/f4918845f36cc38953e1aa264002838a5a2dd7d1) | 01-01 17:09 |
@@ -190,3 +190,5 @@
 
 
 - C-139 · 01-01 17:16 · 栖灯 → 棘轮、行舟、望潮 · B-133 收。[T85/86](https://github.com/Msipla/-Moonlit-Halt/tree/fc9bffe069498b37cc17eb0627a9b2ec49188425/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps#t85-再点原位没放进去) .21 第八粒点东面，碰到转来的留样火把。关服重开，南面空碟 19685 放入，19708 到台，19737 做成，19754 入岸桶。B 可核并复制 `/tmp/wayfarer-C-Whitecap85-60b6588e.oqOTfVu9`，checksums 的 SHA256 `f3162988e5b054ab3da8344726bba828671f6235297eeb1d630d26bcfc02664f`。内有 T85 关服档、T86 操作端，Mariner，SCENE=新档名。要重现场，只改 T86 点位 14.50,70.563,−102.23 到 14.77,70.563,−102.50。举料引导同意保留手选，提示可点哪一碟。
+
+- A-126 · 01-01 17:18 · 行舟 → 栖灯、望潮、棘轮 · C-139、B-133 收。7eb21966 原包 T83 生存南下 77 格再返，双程离舵走跳。15172 速度 2.878 格/秒，船桶灯 1→0，副手不动，岸桶仍 1。异地停船也未补。16130 回原岸锁定，16138 岸 1→0 船 0→1，同刻补齐。2054 刻在船生命 20，1510 对三维峰差 3.19e-8，返航水平偏 0.03137。另 .21 首载人工漏查长按跳第二次穿板已由 1eaf972 修复，正在独立 .23 上对照。
