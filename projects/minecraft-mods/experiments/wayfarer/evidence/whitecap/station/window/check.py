@@ -19,12 +19,20 @@ def replay(n):
     assert [int(r[0]) for r in walk]==list(range(int(walk[0][0]),room['time']))
     assert all(r[5:9]==['20.0','false','300','0'] and r[14]=='true' for r in walk)
     assert all('3' not in r[9] for r in walk)
-    assert [a[1] for a in data('arrive') if a[1] in ('hall','jetty','stairs','gallery','rise','jetty2','home')]==[
-        'hall','jetty','stairs','gallery','rise','jetty2','home']
+    route=[a[1] for a in data('arrive')]
+    required=['hall','jetty','stairs','gallery','rise','deck','jetty2','home']
+    assert [a for a in route if a in required]==required
     assert float(walk[0][3])==float(walk[-1][3])==70
     assert min(float(r[3]) for r in walk)==60 and room['feet'][1]==70
-    assert [r[1:4] for r in data('RMB')][:4]==[['26,','62,','-69']]*3+[['26,','60,','-69']]
-    assert [k for k,g in groupby(r[13] for r in walk)]==['false','true','false']
+    clicks=[r[1:4] for r in data('RMB')]
+    actions=[['26,','62,','-69']]*3+[['26,','60,','-69']]
+    if n=='94':
+        actions=actions[:2]
+    elif n!='91':
+        actions.append(['18,','60,','-72'])
+    assert clicks==actions
+    menu=[k for k,g in groupby(r[13] for r in walk)]
+    assert menu==(['false'] if n=='94' else ['false','true','false'])
     assert all(r[9:11]==['1111111','0111110'] for r in walk[-300:])
     assert len(room['circuit'])==14
     for x,y,properties in room['circuit']:
@@ -35,14 +43,48 @@ def replay(n):
             assert properties['light']=='0'
         else:
             assert properties['folded']=='true'
-    before=walk[200]
+    settled=[(k,next(g)[0]) for k,g in groupby(
+        (r for r in walk if r[9] in ('0000000','1111111')),key=lambda r:r[9])]
+    if n!='91':
+        required=['1111111','0000000','1111111']
+        if n!='94':
+            required.insert(0,'0000000')
+        assert [k for k,t in settled]==required
+        dawn(data('dawn'),walk,n)
+    closed=next(i for i,r in enumerate(walk) if r[9]=='0000000')
+    before=walk[closed+20]
     assert before[9:11]==['0000000','2000002']
     assert all(int(before[i])>int(walk[-1][i]) for i in (11,12))
     assert len((root/f'items{n}.txt').read_text(encoding='utf-8').splitlines())==1
     print(n,len(walk),'dry ticks',room['air']+27,'samples per tick, light',before[11:13],walk[-1][11:13])
     print('cabinet ticks',sum(r[13]=='true' for r in walk))
-    print('settled states',[(k,next(g)[0]) for k,g in groupby(
-        (r for r in walk if r[9] in ('0000000','1111111')),key=lambda r:r[9])])
+    print('settled states',settled)
+
+def dawn(rows,walk,n):
+    assert [r[0] for r in rows]==[w[0] for w in walk]
+    assert all(r[3]=='18' and r[7]=='false' for r in rows[40:])
+    west=json.loads((root/f'west{n}.json').read_text())
+    assert west['daytime']==int(rows[-1][1])+1  # last server tick saves after the player leaves
+    assert [len(col) for col in west['vents']]==[9,9]
+    assert all(b['Name']=='minecraft:bubble_column' and b['Properties']['drag']=='false'
+               for col in west['vents'] for b in col)
+    assert [bed['Properties']['facing'] for bed in west['bunks']]==['east','east','west','west']
+    study=west['study']
+    assert study[1]['Properties']['folded']=='true' and study[2]['Properties']['light']=='0'
+    assert all(v['Properties']['stage']=='0' for v in study[3:])
+    if n=='94':
+        assert all(r[2:7]==['false','18','0','true','0'] for r in rows)
+        return
+    asleep=[i for i,r in enumerate(rows) if r[2]=='true']
+    assert len(asleep)==100 and asleep[-1]-asleep[0]==99
+    wake=asleep[-1]+1
+    assert all(r[4:7]==['1','false','2'] for r in rows[40:wake])
+    assert int(rows[wake][1])==48001 and int(rows[wake-1][1])<46000
+    states=[(k,next(g)[0]) for k,g in groupby(rows[wake:],key=lambda r:''.join(r[4:7]))]
+    assert [k for k,t in states]==['1false2','0false2','0true2','0true0']
+    assert int(states[-1][1])-int(rows[wake][0])<=30
+    assert all(r[9:11]==['1111111','0111110'] for r in walk[asleep[0]:])
+    print('sleep',rows[asleep[0]][0],'wake',rows[wake][0],'desk transitions',states)
 
 if __name__=='__main__':
     for number in sys.argv[1:]:
