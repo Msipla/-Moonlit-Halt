@@ -90,6 +90,12 @@ def descent():
     e,server,holes=replay("descent24","7a9ac6ab","1724a317",[],[],1734)
     require(not holes and all(r[1]=="true" for r in data(e,"edge")),"different route")
     shadow(e,server,6,(3,3,0,0))
+    _,_,holes=replay("lower24","7a9ac6ab","4555fb57",[("15237","15238")],[],1750)
+    require(holes==[("15898","2"),("15903","1"),("15904","2")],"actual stairs")
+    e,server,holes=replay("upper24","7a9ac6ab","1724a317",[],[],1734)
+    require(holes==[("15894","2"),("15895","3"),("15900","1"),("15901","2")] and
+            [s[0] for s in data(e,"edge") if s[1]=="false"]==[t for t,_ in holes],"actual edge")
+    shadow(e,server,6,(7,8,8,8))
 
 
 if __name__=="__main__":
