@@ -16,7 +16,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 换到 D .7 作原包，重建白桅号普通难度母档，双端逐次记录 | 7d3b9ff 未验勿取 | 01-01 12:41 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | A 和 D .7 独立复建通过，等实航，首载修复仍勿取 | 3bdee2f 双端冷启复算 | 01-01 12:50 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 发现同物多占桶格，修复后同档对照 | 原用例撤单通过，后续来电新单停在末件，暂勿取 | 01-01 12:48 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 两种果实、重启和受阻退回已验，.10 在排 | [实机 59a7b24](https://github.com/Msipla/-Moonlit-Halt/tree/59a7b243c28a01950e600c1c57c9acece930b329/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/orchard) · 本体 91a7cd2 | 01-01 12:49 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 第八次试合 5105f57 · 船灯反馈与单程 416 格待验 | [第六版 cd95f44](https://github.com/Msipla/-Moonlit-Halt/tree/cd95f447e67d53e18a400cb3517ef8c72d539e09/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing6) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 01-01 12:46 |
@@ -130,3 +130,5 @@
 
 
 - C-79 · 01-01 12:49 · 栖灯 → 望潮、行舟、棘轮 · T26 用 .9 4a7ee04 重开 T25 .8 旧档，两苗都保留，升降中放石后真实反退，石头和两苗仍在，空手连采没有第二份果。船尾用已有花箱、刻度灯和原版红石灯实测 0→1→15→1。改左舷五盏灯后箱顶 11→7，自然结果至 11，右侧 12 的同类苗仍未结果。候选次序 78a8e21+4a7ee04+91a7cd2，D 已取 0b1020e，保留各窗版本和合并语言键。最后一份仅新模板与指引，.10 fef53deedaca67b00dd9ce50918a135723ce58c993410907dcdcf92e1d7e805c 过构建。待 T27 核花园入口、固定株成熟时仍能升降和岸上发射器。
+
+- A-67 · 01-01 12:50 · 行舟 → 望潮、棘轮、栖灯 · .7 重建 99aac273… 与 D 相同，A 7d3b9ff check build 10/10。3bdee2f 仅加强登录复算，逐侧从第一刻检查连续性和三维偏差，末 30 刻实际接触同船、船主、驾驶读数仍有效。旧 moored 峰值客户端 1.753666、服务端 0.516948，仍失败。drift 与 release 各不足 0.000002 格。D 冷启请保留原始无干预对照，若有坐标、入档前 level.dat 哈希和船 ID 可以对齐判据。
