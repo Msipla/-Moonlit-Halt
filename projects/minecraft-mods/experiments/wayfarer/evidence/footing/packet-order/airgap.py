@@ -1,0 +1,80 @@
+"""Cold T34 jump. Keep actual misses separate from observer omissions."""
+import hashlib
+import json
+import math
+import sys
+from pathlib import Path
+from check import rows, require
+from newdeck import position
+from walk import BASE, BERTH
+
+
+def saved(world):
+    import nbtlib
+    level = world / "level.dat"
+    player = nbtlib.load(level)["Data"]["Player"]
+    return dict(position=list(map(float,player["Pos"])), hp=float(player["Health"]),
+                ground=bool(player["OnGround"]), ship=int(player.get("LastShipId",-1)),
+                sha256=hashlib.sha256(level.read_bytes()).hexdigest())
+
+
+def replay(name, build, observer):
+    folder = BASE / name
+    route = (folder / "route.txt").read_text().splitlines()
+    start, = [int(s.split()[1]) for s in route if s.startswith("walk ")]
+    require(f"walk {start} screen=false" in route and f"stop {start+11}" in route and
+            f"jump {start+1}" in route and route[4].startswith(BERTH["sha256"]) and
+            route[1].startswith(build) and route[2].startswith(observer) and
+            "All dimensions are saved" in route[-1], "fixture")
+    require(not any("moved wrongly" in s or "moved too quickly" in s or
+                    s.startswith("correction ") and int(s.split()[2])>=start for s in route), "correction")
+    a = rows(folder, "arrival")
+    retired, = [int(q["ticks"]) for q in a if q["retired"]=="false" and q["done"]=="true"]
+    require(all(r["move2"]=="0.0" and all(r["v"+k]==r[k+"2"] for k in "xyz") for r in a), "edits")
+    client, server = [rows(folder, side) for side in ("client","server")]
+    by = {int(r["ticks"])-start:r for r in client}
+    path = [position(by[i]) for i in range(38)]
+    x, y, z = BERTH["position"]
+    require(abs(path[2][1]-y-.42)<.001 and all(len(side)>=180 for side in (client,server)) and
+            all(float(r["hp"])==20 for r in client+server), "launch or health")
+    disk = json.loads((folder / "after.json").read_text())
+    require(disk["hp"]==20 and math.dist(disk["position"], position(server[-1]))<.001, "save")
+    solves = [r for r in rows(folder,"depth") if r["client"]=="true"]
+    index = rows(folder,"index")
+    seen = rows(folder,"epoch")
+    require(len(index)==len(solves) and len(seen)==sum(int(q["ticks"])<=100 for q in index), "samples")
+    masked, erased, restored, absent = [], [], [], []
+    for q,c,s in zip(index,seen,solves):
+        t = int(q["ticks"])
+        require(q["ticks"]==c["ticks"]==s["ticks"] and int(q["ns"])<int(c["ns"])<int(s["ns"]), "order")
+        if q["omit"]=="true":
+            masked.append(t-start)
+            if q["nearby"]=="true":
+                erased.append(t-start)
+        require((c["raw"]=="true")== (q["nearby"]=="true" and q["omit"]=="false"), "mask")
+        if c["raw"]=="true":
+            require(c["resolved"]=="true", "native result changed")
+        elif c["resolved"]=="true":
+            require(c["ship"]=="3" and c["exists"]==c["contains"]=="true" and
+                    c["removed"]=="false", "invalid keel")
+            restored.append(t-start)
+        else:
+            absent.append(t-start)
+    print(name, "start",start,"exit",retired,"masked",len(masked),"actual removals",len(erased),
+          "peak",round(max(p[1] for p in path)-y,6),"disk delta Y",round(disk["position"][1]-y,6))
+    if name == "gap21":
+        require(start==23 and retired==25 and masked==list(range(4,22)) and erased==list(range(10,21)) and
+                restored==list(range(-12,2)) and absent==list(range(2,101-start)), "different gap")
+        launch, = [r for r in rows(folder,"touch") if r["phase"]=="solve" and r["ticks"]=="25"]
+        require(launch["ground"]==launch["jumping"]=="true" and launch["age"]=="15", "contact")
+        require(all(int(s["faces"])==0 for s in solves if 25<=int(s["ticks"])<=44) and
+                path[12][1]>y>path[13][1] and server[-1]["aboard"]=="false" and
+                disk["position"][1]<y-10 and not disk["ground"] and disk["ship"]==-1, "fall")
+    return path
+
+
+if __name__ == "__main__":
+    if len(sys.argv)>1:
+        print(json.dumps(saved(Path(sys.argv[1])),indent=2))
+    else:
+        replay("gap21","a9948887","b655f63e")
