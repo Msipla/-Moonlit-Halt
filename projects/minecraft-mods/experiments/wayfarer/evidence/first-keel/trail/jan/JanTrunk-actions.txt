@@ -1,0 +1,100 @@
+stage 1 step=35 ms=1706
+at 60 (-51.487122021658934, 78.0, -262.69999998807907) stage=1 log=0
+at 120 (-51.487122021658934, 78.0, -262.69999998807907) stage=1 log=1
+at 180 (-51.487122021658934, 78.0, -262.69999998807907) stage=1 log=2
+at 240 (-51.487122021658934, 78.0, -262.69999998807907) stage=1 log=2
+stage 2 step=249 ms=12394
+wood 4
+stage 3 step=269 ms=13394
+result 4 birch_planks
+stage 4 step=273 ms=13599
+stage 5 step=281 ms=14001
+result 1 crafting_table
+stage 6 step=285 ms=14203
+stage 7 step=293 ms=14599
+result 4 stick
+stage 8 step=297 ms=14805
+at 300 (-51.49414016569926, 78.0, -263.5570300874538) stage=8 log=0
+place class_2338{x=-53, y=78, z=-264} SUCCESS
+stage 10 step=305 ms=15210
+open SUCCESS
+stage 11 step=318 ms=15840
+stage 12 step=324 ms=16155
+result 1 wooden_pickaxe
+stage 13 step=328 ms=16365
+wooden pickaxe 1 bench class_2338{x=-53, y=78, z=-264}
+at 360 (-51.49414016569926, 78.0, -263.5570300874538) stage=13 log=0
+checkpoint
+stage 9 step=365 ms=18203
+已将截图保存为JanTrail1-tools13.png
+continue FirstStairs t=1592
+stage 1 step=35 ms=1712
+stage 2 step=36 ms=1766
+stage 1 step=42 ms=2076
+dig class_2338{x=-50, y=76, z=-264} Block{minecraft:grass_block}[snowy=false]
+stage 2 step=67 ms=3307
+step=70 pos=(-49.99841615531994, 77.0, -263.5570300874538) depth=2 stone=0 stage=2
+stage 1 step=72 ms=3569
+dig class_2338{x=-49, y=76, z=-264} Block{minecraft:grass_block}[snowy=false]
+dig class_2338{x=-49, y=75, z=-264} Block{minecraft:dirt}
+stage 2 step=123 ms=6118
+stage 1 step=128 ms=6373
+dig class_2338{x=-48, y=76, z=-264} Block{minecraft:grass_block}[snowy=false]
+step=140 pos=(-48.30000001192093, 75.0, -263.5570300874538) depth=4 stone=0 stage=1
+dig class_2338{x=-48, y=75, z=-264} Block{minecraft:dirt}
+dig class_2338{x=-48, y=74, z=-264} Block{minecraft:dirt}
+stage 2 step=200 ms=9960
+stage 1 step=205 ms=10242
+step=210 pos=(-47.360985503064285, 74.0, -263.5570300874538) depth=5 stone=0 stage=1
+dig class_2338{x=-47, y=75, z=-264} Block{minecraft:dirt}
+dig class_2338{x=-47, y=74, z=-264} Block{minecraft:dirt}
+dig class_2338{x=-47, y=73, z=-264} Block{minecraft:dirt}
+stage 2 step=274 ms=13668
+stage 1 step=279 ms=13914
+step=280 pos=(-46.565709071800626, 73.92159999847412, -263.5570300874538) depth=6 stone=0 stage=1
+dig class_2338{x=-46, y=74, z=-264} Block{minecraft:dirt}
+dig class_2338{x=-46, y=73, z=-264} Block{minecraft:dirt}
+dig class_2338{x=-46, y=72, z=-264} Block{minecraft:dirt}
+stage 2 step=348 ms=17367
+step=350 pos=(-46.20200000855327, 73.0, -263.5570300874538) depth=6 stone=0 stage=2
+stage 1 step=353 ms=17618
+dig class_2338{x=-45, y=73, z=-264} Block{minecraft:dirt}
+dig class_2338{x=-45, y=72, z=-264} Block{minecraft:dirt}
+dig class_2338{x=-45, y=71, z=-264} Block{minecraft:stone}
+step=420 pos=(-45.30000001192093, 72.0, -263.5570300874538) depth=7 stone=0 stage=1
+stage 2 step=430 ms=21464
+stage 1 step=435 ms=21718
+dig class_2338{x=-44, y=72, z=-264} Block{minecraft:dirt}
+dig class_2338{x=-44, y=71, z=-264} Block{minecraft:stone}
+step=490 pos=(-44.30000001192093, 71.0, -263.5570300874538) depth=8 stone=1 stage=1
+dig class_2338{x=-44, y=70, z=-264} Block{minecraft:stone}
+stage 2 step=520 ms=25961
+stage 1 step=525 ms=26212
+dig class_2338{x=-43, y=71, z=-264} Block{minecraft:stone}
+step=560 pos=(-43.30000001192093, 70.0, -263.5570300874538) depth=9 stone=3 stage=1
+unsafe or different tool Block{minecraft:gravel} at=(-43.30000001192093, 70.0, -263.5570300874538) step=560 stone=3
+stage 9 step=560 ms=27986
+已将截图保存为JanTrail1-mine560.png
+continue HomeStairs t=2174
+stage 3 step=33 ms=1648
+step=70 pos=(-46.69999998807907, 73.0, -263.5570300874538) depth=1 stone=4 stage=3
+stage 4 step=127 ms=6348
+open SUCCESS
+stage 5 step=139 ms=6969
+step=140 pos=(-51.58099020274343, 78.0, -263.5570300874538) depth=1 stone=4 stage=5
+stage 6 step=144 ms=7201
+result 1 stone_pickaxe
+stage 7 step=148 ms=7390
+stage 10 step=156 ms=7792
+pick confirmed t=2368 (-51.58099020274343, 78.0, -263.5570300874538)
+已将截图保存为JanTrail1-stone.png
+stage 4 step=30 ms=1465
+stage 5 step=38 ms=1862
+result 4 stick
+stage 6 step=42 ms=2064
+stage 7 step=50 ms=2446
+result 4 teak_floor
+stage 8 step=54 ms=2650
+first part pos=(-51.58099020274343, 78.0, -263.5570300874538) step=82 floor=4
+stage 9 step=82 ms=4049
+已将截图保存为JanTrail1-floor82.png

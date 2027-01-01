@@ -1,0 +1,13 @@
+# JanTrail1 · 新开档遇到的第一处失误
+
+2027-01-01，望潮。[昨日 Trail01](../README.md) 的临时工作区已清理。此处是同种子另开一档，没有接用旧背包或计时。三个进程在同一新世界依次正常保存退出。0.9.0-crossing.6，SHA-256 `023b866d391eaee067acc36a1bf529a286998117d9b5af6f69a58f7f45d958d1`，软件绘制，单人普通难度，原版噪声地形，种子 20261231，作弊、奖励箱均关闭。外置脚本只用客户端操作和只读观测。无服务端发物资、改方块、传送、创造、赠箱或整船模板。
+
+| 关服世界时间 | 发生了什么 | 记录 |
+|---|---|---|
+| 618 | 从空背包出生于白桦林。走近后准星击中下方一节，脚本仍盯着上面一节，没有砍到树。 | [输入](JanWood-actions.txt) · [读盘](JanWood.txt) |
+| 1234 | 改瞄 Y80 后砍下一块原木，走到树前仍没捡到。读取独立副本的掉落实体，原木确实在树干另一边。 | [输入](JanTools-actions.txt) · [读盘](JanTools.txt) · [掉落坐标](drop.txt) |
+| 2480 | 接着砍掉下段再向前走，先后捡起四块原木。合成工作台和木镐，向东挖台阶至 Y70 遇到沙砾后折返，做出石镐和四块拼花柚木地板。生命和饱食均为 20。 | [输入](JanTrunk-actions.txt) · [读盘](JanTrunk.txt) · [原始画面](JanTrail1-floor82.png) |
+
+[配方书与进度核验](JanUnlocks.txt)显示本档自然解锁 18 项，包括花箱、挂灯、橱柜和地板。累计到第 2480 刻约 124 个游戏秒，含两次失败等待，不含重进加载。脚本已知目标地点和合成形状，不能证明普通玩家已能自行发现操作。还未取得铁、铜和红石，也未装配离岸。
+
+复验入口依次为上层 [SurvivalTrail](../SurvivalTrail.java)、本目录 [NewTrail](NewTrail.java)、[Trunk](Trunk.java)。第一次只设 TRAIL=JanTrail1，后两次另设 RESUME=1。第二次依赖上层四个 FirstTools、FirstStairs、HomeStairs、FirstFloor 助手。第三次使用本目录的 [FirstTools](FirstTools.java)，将木材门槛从 2 块原木改为 3 块，以便空背包一次做出工作台、木棍和镐，其他依赖不变。使用上层 check_start.py、known_recipes.py 和本目录 [ground.py](ground.py) 读关服副本。所有脚本均不随本体分发。

@@ -1,0 +1,1 @@
+minecraft:birch_log 1 (-51.759, 78.0, -264.668) age 526
