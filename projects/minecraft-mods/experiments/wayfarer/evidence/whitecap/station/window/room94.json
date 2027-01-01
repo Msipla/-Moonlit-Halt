@@ -1,0 +1,141 @@
+{
+  "time": 27896,
+  "mode": 0,
+  "feet": [
+    17.461489446139865,
+    70.0,
+    -101.63329266813199
+  ],
+  "cells": 1774,
+  "air": 478,
+  "stairs": 27,
+  "changes": [],
+  "circuit": [
+    [
+      20,
+      61,
+      {
+        "light": "0",
+        "facing": "north"
+      }
+    ],
+    [
+      20,
+      62,
+      {
+        "stage": "1",
+        "facing": "north",
+        "latched": "false",
+        "reverse": "true"
+      }
+    ],
+    [
+      21,
+      61,
+      {
+        "facing": "north",
+        "folded": "true"
+      }
+    ],
+    [
+      21,
+      62,
+      {
+        "stage": "1",
+        "facing": "north",
+        "latched": "false",
+        "reverse": "false"
+      }
+    ],
+    [
+      22,
+      61,
+      {
+        "facing": "north",
+        "folded": "true"
+      }
+    ],
+    [
+      22,
+      62,
+      {
+        "stage": "1",
+        "facing": "north",
+        "latched": "false",
+        "reverse": "false"
+      }
+    ],
+    [
+      23,
+      61,
+      {
+        "facing": "north",
+        "folded": "true"
+      }
+    ],
+    [
+      23,
+      62,
+      {
+        "stage": "1",
+        "facing": "north",
+        "latched": "false",
+        "reverse": "false"
+      }
+    ],
+    [
+      24,
+      61,
+      {
+        "facing": "north",
+        "folded": "true"
+      }
+    ],
+    [
+      24,
+      62,
+      {
+        "stage": "1",
+        "facing": "north",
+        "latched": "false",
+        "reverse": "false"
+      }
+    ],
+    [
+      25,
+      61,
+      {
+        "facing": "north",
+        "folded": "true"
+      }
+    ],
+    [
+      25,
+      62,
+      {
+        "stage": "1",
+        "facing": "north",
+        "latched": "false",
+        "reverse": "false"
+      }
+    ],
+    [
+      26,
+      61,
+      {
+        "light": "0",
+        "facing": "north"
+      }
+    ],
+    [
+      26,
+      62,
+      {
+        "stage": "1",
+        "facing": "north",
+        "latched": "true",
+        "reverse": "true"
+      }
+    ]
+  ]
+}
