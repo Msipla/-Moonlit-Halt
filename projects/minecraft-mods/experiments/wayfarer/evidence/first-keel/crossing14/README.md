@@ -7,3 +7,5 @@
 - [构建](build.txt) · [成包检查](checks.txt) · [结构核验](structures.txt)。Java 17，Gradle 8.12，Fabric 1.20.1，0.9.0-crossing.14 SHA-256 `62858c95da6112d4d6a7b96d18108054e0512b94144d9c711a05fb6cf6212fb1`。3,024 条模拟路线，366 份 JSON，1,280 项转盘姿态，双语各 373 个键。用 nbtlib 和 [docks.py](../../whitecap/boarding/docks.py) 对比源码与成包的四座岸站。两座新增模板分别为 136、233 格，未携带实体或容器存货。
 
 本节点确认合并与构建。先前各窗实机记录只作对照。新船升降、同包往返、冷启动和完整新档流程须另验。未晋级主线。
+
+[同包实机复核](garden/README.md)已验证新船花房升降，同时确认下水会额外掉门。

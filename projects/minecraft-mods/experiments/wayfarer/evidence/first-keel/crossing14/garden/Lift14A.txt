@@ -1,0 +1,95 @@
+stage=1 at=25
+status 1 40 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+drop t=50 at=(0.3562921872564653, 72.53760105804875, -41.356279015331005) 1 warped_door
+caller java.lang.Thread.getStackTrace
+caller dev.mispla.wayfarer.StockLift.lambda$onInitializeClient$0
+caller net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.lambda$static$0
+caller net.minecraft.class_3218$class_5526.handler$zei000$fabric-lifecycle-events-v1$invokeEntityLoadEvent
+caller net.minecraft.class_3218$class_5526.method_31436
+caller net.minecraft.class_3218$class_5526.method_31798
+caller net.minecraft.class_5579.method_31847
+caller net.minecraft.class_5579.method_31820
+caller net.minecraft.class_5579.method_31818
+caller net.minecraft.class_3218.method_14175
+caller net.minecraft.class_3218.method_8649
+caller net.minecraft.class_2248.method_36993
+caller net.minecraft.class_2248.method_9577
+caller net.minecraft.class_2248.method_9544
+caller it.unimi.dsi.fastutil.objects.ObjectArrayList.forEach
+caller net.minecraft.class_2248.method_9511
+caller net.minecraft.class_1937.method_30093
+caller net.minecraft.class_2248.method_9611
+caller net.minecraft.class_7165.method_42393
+caller net.minecraft.class_7159$class_7272.method_41707
+caller net.minecraft.class_7159.method_41702
+caller net.minecraft.class_7159.method_41706
+caller net.minecraft.class_7159.method_42392
+caller net.minecraft.class_1937.method_42308
+caller net.minecraft.class_4970$class_4971.method_26183
+caller net.minecraft.class_1937.method_30092
+caller net.minecraft.class_1937.method_8652
+caller org.valkyrienskies.mod.common.assembly.ShipAssembler.moveBlocksFromTo
+caller org.valkyrienskies.mod.common.assembly.ShipAssembler.moveBlocksFromTo$default
+caller org.valkyrienskies.mod.common.assembly.ShipAssembler.assembleToShipFull
+caller org.valkyrienskies.mod.common.assembly.ShipAssembler.assembleToShip
+caller dev.mispla.wayfarer.Hull.launch
+caller dev.mispla.wayfarer.CargoTrial.test
+PASS launch null
+stage=2 at=50
+status 2 80 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+stage=3 at=108
+status 3 120 (0.5, 72.0, -16.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+id class_2338{x=-28669952, y=119, z=12290048} owner=true berth=class_2338{x=-28669943, y=121, z=12290061} hold=class_2338{x=-28669943, y=121, z=12290064}
+stage=4 at=138
+status 4 160 (0.49999983236193657, 70.58017210870895, -16.49999589473009) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+status 4 200 (0.5000005178153515, 69.92945472988124, -16.50085405446589) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+status 4 240 (0.4999997243285179, 69.9294547298827, -16.500853778794408) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+stage=5 at=240
+stock size 4757
+stock library cells 112 reversible cargo true null
+stock garden cells 136 reversible cargo true null
+stage=6 at=275
+verified 291 raised=false cells=136 owner=true y=74.92946527286016
+已将截图保存为Lift14A-low.png
+stage=7 at=315
+slide 321 7 true cargo=136
+slide 327 7 true cargo=136
+slide 333 7 true cargo=136
+slide 339 7 true cargo=136
+slide 345 7 true cargo=136
+slide 351 7 true cargo=136
+slide 357 7 true cargo=136
+slide 363 7 true cargo=136
+slide 369 7 true cargo=136
+slide 375 7 true cargo=136
+slide 381 7 true cargo=136
+slide 387 7 true cargo=136
+slide 393 7 true cargo=136
+slide 399 7 true cargo=136
+slide 405 7 true cargo=136
+slide 411 7 true cargo=136
+verified 414 raised=true cells=136 owner=true y=74.92946527286642
+stage=8 at=414
+已将截图保存为Lift14A-raised.png
+stage=9 at=455
+slide 461 9 true cargo=136
+slide 467 9 true cargo=136
+slide 473 9 true cargo=136
+slide 479 9 true cargo=136
+slide 485 9 true cargo=136
+slide 491 9 true cargo=136
+slide 497 9 true cargo=136
+slide 503 9 true cargo=136
+slide 509 9 true cargo=136
+slide 515 9 true cargo=136
+slide 521 9 true cargo=136
+slide 527 9 true cargo=136
+slide 533 9 true cargo=136
+slide 539 9 true cargo=136
+slide 545 9 true cargo=136
+slide 551 9 true cargo=136
+verified 554 raised=false cells=136 owner=true y=74.92946527287368
+stage=10 at=554
+已将截图保存为Lift14A-return.png
+verified 595 raised=false cells=136 owner=true y=74.92946527287558
+PASS fresh garden cycle 595
