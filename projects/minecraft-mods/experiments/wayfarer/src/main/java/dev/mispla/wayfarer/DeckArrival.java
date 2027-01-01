@@ -10,15 +10,17 @@ import org.joml.Vector3d;
 import org.valkyrienskies.core.api.ships.LoadedShip;
 import org.valkyrienskies.mod.common.VSGameUtilsKt;
 import org.valkyrienskies.mod.common.util.EntityShipCollisionUtils;
+import org.valkyrienskies.mod.common.util.IEntityDraggingInformationProvider;
 
 /** A loaded keel can disappear from the spatial query several ticks after
- * login. Only acquire it under the original feet. Let the rider walk while
- * the same deck is missing, handing back to VS as soon as the query recovers. */
+ * login. Before the first step, identify the deck under the saved feet.
+ * After walking, only follow uninterrupted contact with that same ship. */
 public final class DeckArrival {
     public static final DeckArrival INSTANCE=new DeckArrival();
     private static final int LOGIN_TICKS=100;
     private LocalPlayer rider;
     private Vec3 held;
+    private Long originalDeck;
     private boolean done;
     // Chunk updates can rebuild a block entity without changing the deck.
     private record Keel(long shipId, BlockPos pos) {}
@@ -28,16 +30,30 @@ public final class DeckArrival {
 
     void tick(Minecraft mc){
         var p=mc.player;
-        if(rider!=p){rider=p;held=null;keel=null;done=false;}
+        if(rider!=p){rider=p;held=null;originalDeck=null;keel=null;done=false;}
         if(p==null || done || mc.isPaused())return;
         if(held==null){
             if(EntityShipCollisionUtils.isCollidingWithUnloadedShips(p))held=p.position();
             else done=true;
         }
-        if(p.tickCount>=LOGIN_TICKS || !standing(p) || held!=null && keel==null && moved(p)){
+        if(p.tickCount>=LOGIN_TICKS || !standing(p)){
             keel=null;
             done=true;
+        }else if(held!=null){
+            if(!moved(p)){
+                if(originalDeck==null)originalDeck=contact(p);
+            }else if(keel==null && (originalDeck==null || !originalDeck.equals(contact(p)))){
+                done=true;
+            }
         }
+    }
+
+    // EntityDragger increments the counter between the last ground solve
+    // and the next movement. Do not adopt the longer VS airborne grace.
+    private static Long contact(LocalPlayer p){
+        if(!p.onGround() || !(p instanceof IEntityDraggingInformationProvider rider))return null;
+        var ride=rider.getDraggingInformation();
+        return ride.getTicksSinceStoodOnShip()<=1 ? ride.getLastShipStoodOn() : null;
     }
 
     private boolean moved(LocalPlayer p){
@@ -77,9 +93,10 @@ public final class DeckArrival {
             keel=null;
             return ships;
         }
-        if(moved(p))return ships;
+        if(moved(p) && (originalDeck==null || !originalDeck.equals(contact(p))))return ships;
         var dimension=VSGameUtilsKt.getDimensionId(w);
         for(var ship:VSGameUtilsKt.getShipObjectWorld(w).getLoadedShips()){
+            if(originalDeck!=null && ship.getId()!=originalDeck)continue;
             if(!dimension.equals(ship.getChunkClaimDimension()) || !supported(ship,p))continue;
             // Search loaded chunks once per gap. The ordinary VS narrow phase
             // still checks the actual shapes and resolves the requested motion.
