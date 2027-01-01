@@ -1,0 +1,41 @@
+Whitecap38 21fe2b98aab8dc45b308806bb245f8e285f9a74e62d7ecd2ab858da9f51af013 9673 commands 1 mode 0 hp 20.0
+bridge 0 feet (0.4972, 69.92, -50.8649)
+plate 1 salmon, bag 1 salmon 1 berry 1 ruler, quay 1 bread and 1 rod damage 2
+Whitecap38 time 9673
+player [('minecraft:cooked_salmon', 1), ('minecraft:glow_berries', 1), ('wayfarer:link_rule', 1)]
+inventory 12 70 -15 minecraft:barrel [('minecraft:bread', 1)]
+inventory 16 70 -1 wayfarer:carousel [('minecraft:fishing_rod', 1)]
+block Items [('minecraft:bread', 1), ('minecraft:fishing_rod', 1)]
+centre (0.476981827348589, -33.85453813122673) target (0.4775903669336398, -30.52577291127579, 359.9999935526219) home [(0, -47), (0, -31)] draft [(0, -31)]
+Hold23 94315613c6088ff5a9caef4529c18c4fe42f01710678877658ebb71d4deafbb5 10326 commands 1 mode 0 hp 20.0
+bridge 0 feet (0.4972, 69.92, -50.8649)
+plate 1 salmon, bag 1 salmon 1 berry 1 ruler, quay 1 bread and 1 rod damage 2
+Hold23 time 10326
+player [('minecraft:cooked_salmon', 1), ('minecraft:glow_berries', 1), ('wayfarer:link_rule', 1)]
+inventory 12 70 -15 minecraft:barrel [('minecraft:bread', 1)]
+inventory 16 70 -1 wayfarer:carousel [('minecraft:fishing_rod', 1)]
+block Items [('minecraft:bread', 1), ('minecraft:fishing_rod', 1)]
+centre (0.476981827348589, -33.85453813122673) target (0.4775903669336398, -30.52577291127579, 359.9999935526219) home [(0, -47), (0, -31)] draft [(0, -31)]
+last known keel (0, 68, -34) projected from disk (0.499472, 68.42, -33.268797)
+frame 840 median/p95/p99/max ms 35.504 48.0 78.35 119.711 over250 0 at step/tick 363
+server START 652 median/p95/p99/max ms 49.996 53.496 62.345 497.848 over250 2 at step/tick 9682
+frame during observed steps 717 median/p95/p99/max ms 35.311 44.22 50.329 119.711 over250 0 at step/tick 363
+server START during observed ticks 515 median/p95/p99/max ms 50.001 53.035 54.844 66.326 over250 0 at step/tick 10062
+samples 516 cruise 8 peak travel 0.0 error 3.328765 messages ['', '船尾受阻 · 已制动']
+max vertical drift 5.172950068299542e-08 final speed 1.2755663192365319e-07
+Clear23 6c760eff9c8255229c99e06924e7f77d6efea5acb03d9e2ce6f3a8a41befa791 10328 commands 1 mode 0 hp 20.0
+bridge 0 feet (0.4996, 69.92, -47.5387)
+plate 1 salmon, bag 1 salmon 1 berry 1 ruler, quay 1 bread and 1 rod damage 2
+Clear23 time 10328
+player [('minecraft:cooked_salmon', 1), ('minecraft:glow_berries', 1), ('wayfarer:link_rule', 1)]
+inventory 12 70 -15 minecraft:barrel [('minecraft:bread', 1)]
+inventory 16 70 -1 wayfarer:carousel [('minecraft:fishing_rod', 1)]
+block Items [('minecraft:bread', 1), ('minecraft:fishing_rod', 1)]
+centre (0.4770936931571909, -30.52831355295268) target (0.476981827348589, -33.85453813122673, 359.9921196538036) home [(0, -31), (0, -34)] draft []
+last known keel (0, 68, -30) projected from disk (0.499506, 68.42, -29.94257)
+frame 839 median/p95/p99/max ms 35.208 50.968 85.947 144.033 over250 0 at step/tick 4
+server START 654 median/p95/p99/max ms 49.989 52.791 74.235 418.627 over250 2 at step/tick 9682
+frame during observed steps 721 median/p95/p99/max ms 34.659 45.506 55.337 108.071 over250 0 at step/tick 251
+server START during observed ticks 516 median/p95/p99/max ms 50.001 52.395 55.099 69.546 over250 0 at step/tick 9952
+samples 517 cruise 97 peak travel 3.326225 error 0.002589 messages ['', '抵达 · 自动制动']
+max vertical drift 8.739874601815245e-08 final speed 0.0
