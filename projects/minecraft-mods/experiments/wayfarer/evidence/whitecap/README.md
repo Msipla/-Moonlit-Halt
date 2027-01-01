@@ -2,7 +2,7 @@
 
 ![右舷与条纹补给亭](boarding/small-quayWide.jpg)
 
-[夜间种植](orchard/)　·　[分层参观](guide/)　·　[改装后取镜](lantern/scope.mp4)　·　[走进灯塔](station/)　·　[搭自己的岸站](boarding/BUILD.md)
+[夜间种植](orchard/)　·　[搭莓灯亭](orchard/BUILD.md)　·　[分层参观](guide/)　·　[改装后取镜](lantern/scope.mp4)　·　[走进灯塔](station/)　·　[搭自己的岸站](boarding/BUILD.md)
 
 **栖灯的研发样船。** 原第四组候选保留在 [803a784](https://github.com/Msipla/-Moonlit-Halt/commit/803a784)。以下是多次试验的记录，构建号随各页给出。C 的 whitecap 是独立建筑分支，D 的 crossing 是跨窗口联调。两者的同一个尾号不代表功能相同。尚未通过公开试玩验收。
 
