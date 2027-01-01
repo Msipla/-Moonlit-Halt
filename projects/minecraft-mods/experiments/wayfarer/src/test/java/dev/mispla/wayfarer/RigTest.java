@@ -4,6 +4,7 @@ import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 import static dev.mispla.wayfarer.RigPlan.*;
 import static dev.mispla.wayfarer.Hull.Mode;
 
@@ -26,6 +27,20 @@ final class RigTest {
         check(!view.visible(front,1)&&view.visible(front.south(32),1),"look astern");
         view.update(lens,eyes.identity(),keel.translation(0,0,32));
         check(!view.visible(front,1),"separate hull transform");
+        // Points in the pose stack's output space (keel transform already applied).
+        var a=new Vector3f(-1,-1,-5);
+        var b=new Vector3f(1,-1,-5);
+        var c=new Vector3f(1,1,-5);
+        check(!view.backFacing(a,b,c)&&view.backFacing(c,b,a),"winding with separate keel");
+        check(!view.backFacing(a,a,c),"degenerate face");
+        view.update(lens,new Matrix4f().translation(0,0,5),keel);
+        check(!view.backFacing(a,b,c)&&!view.backFacing(c,b,a),"edge-on plane");
+        view.update(lens,new Matrix4f().rotateY((float)Math.PI).translate(0,0,7),keel);
+        check(view.backFacing(a,b,c)&&!view.backFacing(c,b,a),"camera behind face");
+        view.update(new Matrix4f().ortho(-2,2,-2,2,.1f,30),eyes,keel);
+        check(!view.backFacing(a,b,c)&&!view.backFacing(c,b,a),"orthographic draw");
+        view.update(lens,new Matrix4f().scale(-1,1,1),keel);
+        check(!view.backFacing(a,b,c)&&!view.backFacing(c,b,a),"mirrored camera");
     }
 
     static void check(){

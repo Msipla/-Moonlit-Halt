@@ -19,8 +19,13 @@ final class RigMesh {
     private final Vector3f normal=new Vector3f();
     private final VertexConsumer sink;
     private final int overlay;
+    private final MachineView view;
 
     RigMesh(MultiBufferSource buffers,int overlay){
+        this(buffers,overlay,null);
+    }
+    RigMesh(MultiBufferSource buffers,int overlay,MachineView view){
+        this.view=view;
         this.overlay=overlay;
         sink=buffers.getBuffer(Sheets.cutoutBlockSheet());
         for(int i=0;i<8;i++)points[i]=new Vector3f();
@@ -54,6 +59,8 @@ final class RigMesh {
         face(pose.normal().transform(0,0,1,normal),tile,light,0,1,2,3);
     }
     private void face(Vector3f n,TextureAtlasSprite t,int light,int a,int b,int c,int d){
+        if(view!=null && view.backFacing(points[a],points[b],points[c])
+                      && view.backFacing(points[c],points[d],points[a]))return;
         vertex(points[a],n,t.getU0(),t.getV0(),light);
         vertex(points[b],n,t.getU0(),t.getV1(),light);
         vertex(points[c],n,t.getU1(),t.getV1(),light);

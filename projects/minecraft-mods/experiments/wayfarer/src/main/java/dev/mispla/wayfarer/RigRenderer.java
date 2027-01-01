@@ -19,10 +19,13 @@ final class RigRenderer {
     float walking=1;
     Stride.Pad[] feet;
     RigRenderer(PoseStack p,MultiBufferSource out,int light,int overlay,boolean detail){
+        this(p,out,light,overlay,detail,null);
+    }
+    private RigRenderer(PoseStack p,MultiBufferSource out,int light,int overlay,boolean detail,MachineView view){
         this.p=p;
         this.detail=detail;
         lit=light;
-        mesh=new RigMesh(out,overlay);
+        mesh=new RigMesh(out,overlay,view);
         arm=new Outrigger(p,out,light,overlay,detail);
     }
     static final class Travel {
@@ -50,7 +53,7 @@ final class RigRenderer {
             }
             float rotation=fan.advance(now,r.clutch()*(2.35+Math.abs(load)*.38));
             view.update(pose);
-            var renderer=new RigRenderer(pose,out,lit,overlay,near);
+            var renderer=new RigRenderer(pose,out,lit,overlay,near,view);
             renderer.walking=Math.min(1,(float)(Math.abs(speed)*2+Math.abs(ship.getAngularVelocity().y())*3));
             for(int i=0;i<fitted.mounts().size();i++){
                 var m=fitted.mounts().get(i);
