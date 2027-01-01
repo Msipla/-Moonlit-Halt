@@ -1,0 +1,14 @@
+stage 21 step=60 ms=2955
+leave (-51.58099020274343, 78.0, -263.5615172722407) coal=5 torches=7
+stage 22 step=72 ms=3562
+stage 23 step=138 ms=6882
+last tread (-43.30000001192093, 45.0, -238.26018314993001) t=8800
+stage 2 step=0 ms=18312
+cut class_2338{x=-45, y=46, z=-239} Block{minecraft:stone}
+cut class_2338{x=-45, y=45, z=-239} Block{minecraft:stone}
+floor class_2338{x=-45, y=44, z=-239} up
+stage 3 step=35 ms=1708
+west 3 (-43.69999998807907, 45.0, -238.21547571233856) stone=73
+step blocked at=(-43.69999998807907, 45.0, -238.21547571233856) step=91 stone=73
+stage 9 step=91 ms=4516
+已将截图保存为JanTrail1-mine91.png

@@ -1,0 +1,16 @@
+--- a/BelowCoal.java
++++ b/BelowCoal.java
+@@ -49,0 +50,3 @@
++                if(target==25&&p.blockPosition().equals(stair(25))){
++                    hand(c,Items.STONE_PICKAXE);next(24);return;
++                }
+@@ -73,0 +77,9 @@
++            }
++            case 24 -> {
++                walk(c,180,age==1&&p.getZ()>-238.34);
++                if(age<14)return;
++                log("junction "+p.position()+" tool="+p.getMainHandItem().getDamageValue()+" t="+c.level.getGameTime());
++                if(p.getZ()>-238.32||p.getZ()<-238.68||!p.blockPosition().equals(stair(25))){
++                    stop(c,"not clear to turn");return;
++                }
++                ledge=25;lastLight=21;depart=true;step=0;next(2);

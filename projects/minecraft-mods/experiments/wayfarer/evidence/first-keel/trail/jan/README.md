@@ -68,3 +68,9 @@
 ## 回到第一张工作台
 
 [沿刚才的矿道折返](deeper/JanCamp1-actions.txt)，经过修好的台阶，在岔路口朝南挪半步让开低顶。两块白桦木板合四根木棍。回到原工作台，三块圆石和两根木棍换第二把石镐，一根木棍和一块煤补四支火把。第 8434 刻背包两把石镐，七支火把。[地表画面](deeper/JanTrail1-mine541.png) · [关服 8463](deeper/JanCamp1.txt)，生命、饱食都是 20，余两锭铁、五块煤、一根木棍。旧镐槽 6 已耗 93，新镐槽 35 未使用。[配方书](deeper/camp-book.txt)未变。外置端替换为 [StairHome](deeper/StairHome.java)，前置类仍为上一节的版本。
+
+## 从水面上方绕行
+
+同一档沿台阶下到第 25 阶，往西挖。第一次[脚卡在转角](west/JanTrail1-mine91.png)，停在 Z−238.215，第 8920 刻保存。[第二次](west/JanWest2-actions.txt)朝北点一下，Z−238.426 后转过去。水平走十格再下三阶，挖开西面石壁时[水流进了矿道](west/JanTrail1-mine738.png)，立即停镐。未探测水后地形。
+
+[第 9730 刻保存](west/JanWest2.txt)在 (−56.3,42,−238.43)，空气 300，生命和饱食各 20，铁锭 2、煤 5、火把 5、圆石 102、拼花柚木地板 4。新石镐已耗 31，旧镐已耗 93。还需退出水流、另找干燥矿面。[第一次输入](west/JanWest1-actions.txt) · [第一次关服](west/JanWest1.txt) · [配方书](west/book.txt)。外置客户端沿用上文前置，替换 [SouthCut](west/SouthCut.java) 和 [BelowCoal](west/BelowCoal.java)，STAIR=25、CUT=49、RESUME=1，第二次加[转角补丁](west/turn.patch)。
