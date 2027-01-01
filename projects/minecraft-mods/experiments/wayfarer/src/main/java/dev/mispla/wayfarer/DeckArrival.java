@@ -66,7 +66,8 @@ public final class DeckArrival {
     private boolean eligible(LocalPlayer p){
         return p.isAlive() && !p.isSleeping() && !p.isPassenger() && !p.isSpectator()
             && !p.getAbilities().flying && !p.isFallFlying() && !p.isInWater()
-            && (Double.isNaN(launchY) ? p.getDeltaMovement().y<=.001 && !p.input.jumping
+            // A held key is still down on the tick that lands between jumps.
+            && (Double.isNaN(launchY) ? p.getDeltaMovement().y<=.001 && (!p.input.jumping || p.onGround())
                 : p.getY()>=launchY-.08 && p.getY()<=launchY+1.35);
     }
 
