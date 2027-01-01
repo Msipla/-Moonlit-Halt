@@ -27,14 +27,31 @@ final class Passage {
     private boolean advancing;
     private int leg;
     private double peak, departureHeading, homeHeading = Double.NaN, approach;
-    // The chart and network still carry cells. Only a completed voyage can
-    // retain the fractional origin used for its own final sea approach.
+    // The chart still carries cells. Recorded sea marks have a server-side
+    // pose, separate from the origin of the last completed voyage.
     private record Berth(double x, double z) {
         boolean in(BlockPos cell) {
             return Math.floor(x) == cell.getX() && Math.floor(z) == cell.getZ();
         }
     }
-    private Berth castOff, berth;
+    private Berth castOff, berth, destination;
+    private record Mooring(Berth point, double heading) {}
+    private final Mooring[] moorings = new Mooring[SLOTS];
+
+    void mark(int slot, double x, double z, double heading, Hull.Mode mode) {
+        log[slot] = BlockPos.containing(x, 0, z);
+        moorings[slot] = mode == Hull.Mode.SEA ? new Mooring(new Berth(x,z), heading) : null;
+    }
+
+    // The packet identifies only a cell. Do not guess between duplicate slots.
+    private Mooring mooring(BlockPos end) {
+        int slot = -1;
+        for (int i = 0; i < SLOTS; i++) if (end.equals(log[i])) {
+            if (slot >= 0) return null;
+            slot = i;
+        }
+        return slot < 0 ? null : moorings[slot];
+    }
     private VoyageBook.Entry latest;
     private final List<LogStamp> stamps = new ArrayList<>();
     BlockPos target;
@@ -42,8 +59,18 @@ final class Passage {
     int warningTime;
 
     void write(CompoundTag tag) {
-        for (int i = 0; i < SLOTS; i++)
+        for (int i = 0; i < SLOTS; i++) {
             if (log[i] != null) tag.putLong("Mooring" + i, log[i].asLong());
+            var m = moorings[i];
+            if (m == null) tag.remove("MooringPose" + i);
+            else {
+                var pose = new CompoundTag();
+                pose.putDouble("X", m.point.x);
+                pose.putDouble("Z", m.point.z);
+                pose.putDouble("Heading", m.heading);
+                tag.put("MooringPose" + i, pose);
+            }
+        }
         if (latest != null) latest.write(tag);
         if (unfinished.isEmpty()) tag.remove("UnfinishedStops");
         else tag.putLongArray("UnfinishedStops", unfinished.stream().mapToLong(BlockPos::asLong).toArray());
@@ -60,8 +87,19 @@ final class Passage {
     }
 
     void read(CompoundTag tag) {
-        for (int i = 0; i < SLOTS; i++)
-            log[i] = tag.contains("Mooring" + i) ? BlockPos.of(tag.getLong("Mooring" + i)) : null;
+        for (int i = 0; i < SLOTS; i++) {
+            log[i] = tag.contains("Mooring" + i, net.minecraft.nbt.Tag.TAG_LONG)
+                ? BlockPos.of(tag.getLong("Mooring" + i)) : null;
+            moorings[i] = null;
+            if (log[i] == null || log[i].getY() != 0 || !tag.contains("MooringPose" + i)) continue;
+            var pose = tag.getCompound("MooringPose" + i);
+            if (!pose.contains("X", net.minecraft.nbt.Tag.TAG_DOUBLE)
+                    || !pose.contains("Z", net.minecraft.nbt.Tag.TAG_DOUBLE)
+                    || !pose.contains("Heading", net.minecraft.nbt.Tag.TAG_DOUBLE)) continue;
+            var point = new Berth(pose.getDouble("X"), pose.getDouble("Z"));
+            double yaw = pose.getDouble("Heading");
+            if (point.in(log[i]) && yaw >= 0 && yaw < 360) moorings[i] = new Mooring(point, yaw);
+        }
         latest = VoyageBook.Entry.read(tag);
         target = null;
         leg = warningTime = 0;
@@ -77,7 +115,7 @@ final class Passage {
         long[] track = tag.getLongArray("ReturnTrack");
         home = track.length >= 2 && track.length <= SailingPlan.MAX_POINTS
             ? Arrays.stream(track).mapToObj(BlockPos::of).toList() : List.of();
-        berth = castOff = null;
+        berth = castOff = destination = null;
         if (!home.isEmpty() && tag.contains("ReturnX", net.minecraft.nbt.Tag.TAG_DOUBLE)
                 && tag.contains("ReturnZ", net.minecraft.nbt.Tag.TAG_DOUBLE)) {
             var savedPoint = new Berth(tag.getDouble("ReturnX"), tag.getDouble("ReturnZ"));
@@ -124,15 +162,17 @@ final class Passage {
 
     void start(BlockPos origin, List<BlockPos> stops, long tick, LogStamp departure,
                double heading, boolean alignBerth) {
-        start(origin.getX() + .5, origin.getZ() + .5, stops, tick, departure, heading, alignBerth);
+        start(origin.getX() + .5, origin.getZ() + .5, stops, tick, departure, heading, alignBerth, Hull.Mode.SEA);
     }
 
     void start(double x, double z, List<BlockPos> stops, long tick, LogStamp departure,
-               double heading, boolean alignBerth) {
+               double heading, boolean returning, Hull.Mode mode) {
         castOff = new Berth(x, z);
         var origin = BlockPos.containing(x, 0, z);
         departureHeading = (Pilotage.wrap(heading) + 360) % 360;
-        approach = alignBerth ? homeHeading : Double.NaN;
+        var mark = !returning && mode == Hull.Mode.SEA ? mooring(stops.get(stops.size()-1)) : null;
+        destination = mark != null ? mark.point : returning && mode == Hull.Mode.SEA ? berth : null;
+        approach = mark != null ? mark.heading : returning && mode == Hull.Mode.SEA ? homeHeading : Double.NaN;
         stamps.clear();
         stamps.add(departure);
         var path = new ArrayList<BlockPos>(stops.size() + 1);
@@ -161,7 +201,7 @@ final class Passage {
 
     boolean preciseBerth(Hull.Mode mode) {
         return target != null && leg == course.size() - 1 && mode == Hull.Mode.SEA
-                && Double.isFinite(approach) && berth != null && berth.in(target);
+                && Double.isFinite(approach) && destination != null && destination.in(target);
     }
 
     String steer(LevelAccessor w, Ship ship, Hull.Mode mode, double heading) {
@@ -172,8 +212,8 @@ final class Passage {
         peak = Math.max(peak, speed);
         boolean last = leg == course.size() - 1;
         boolean precise = preciseBerth(mode);
-        double x = precise ? berth.x : target.getX() + .5;
-        double z = precise ? berth.z : target.getZ() + .5;
+        double x = precise ? destination.x : target.getX() + .5;
+        double z = precise ? destination.z : target.getZ() + .5;
         var step = pilot.step(x - pt.x(), z - pt.z(), heading, speed, last, precise);
         if (step == Pilotage.Step.NEXT || step == Pilotage.Step.ARRIVED)
             stamps.add(LogStamp.observe(w, BlockPos.containing(pt.x(), pt.y(), pt.z())));

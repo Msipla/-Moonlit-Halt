@@ -193,7 +193,48 @@ final class PassageTest {
         pilot.step(0, 20, 180, 0, true);
         if (pilot.gear <= 0) throw new AssertionError("old voyage without heading");
         checkBerth();
+        checkMooring();
         System.out.println("Passage checks passed: bow, stern, turn, unloaded, four stops, cold return, fractional berth");
+    }
+
+    private void checkMooring() {
+        var mark = new BlockPos(0, 0, -119);
+        var from = mark.north(264);
+        var source = new Passage();
+        source.mark(1, .47, -118.64, .62, Hull.Mode.SEA);
+        var original = new CompoundTag();
+        source.write(original);
+        if (original.getLong("Mooring1") != mark.asLong() || original.contains("ReturnTrack"))
+            throw new AssertionError("mark must not publish a return voyage");
+        rock = null;
+        velocity.zero();
+        for (var edit : List.of("saved","legacy","nan","crossCell","heading","wrongType","duplicate","land")) {
+            var tag = original.copy();
+            var pose = tag.getCompound("MooringPose1");
+            switch (edit) {
+                case "legacy" -> tag.remove("MooringPose1");
+                case "nan" -> pose.putDouble("Z", Double.NaN);
+                case "crossCell" -> pose.putDouble("Z", -119.1);
+                case "heading" -> pose.putDouble("Heading", 360);
+                case "wrongType" -> pose.putInt("X", 0);
+                case "duplicate" -> tag.putLong("Mooring2", mark.asLong());
+                case "land" -> {
+                    source.mark(1, .43, -118.66, 2, Hull.Mode.LAND);
+                    source.write(tag);
+                    if (tag.contains("MooringPose1")) throw new AssertionError("stale mark");
+                }
+            }
+            trip.read(tag);
+            dock(from,0);
+            trip.start(from,List.of(mark),now,LogStamp.observe(sea,from),0,false);
+            boolean exact = edit.equals("saved");
+            if (trip.preciseBerth(Hull.Mode.SEA)!=exact || trip.preciseBerth(Hull.Mode.LAND)
+                    || tick()!=null || Math.abs(trip.pilot.distance-(exact ?
+                    Math.hypot(.47-centre.x,-118.64-centre.z):264))>1e-8)
+                throw new AssertionError("mark target " + edit);
+            trip.end("test");
+            if (!trip.returnTrack(centre.x,centre.z).isEmpty()) throw new AssertionError("false return");
+        }
     }
 
     private void checkBerth() {
@@ -202,7 +243,7 @@ final class PassageTest {
         dock(from, 0);
         rock = null;
         velocity.zero();
-        trip.start(.47759, -31.087219, List.of(to), now, LogStamp.observe(sea, from), 0, false);
+        trip.start(.47759, -31.087219, List.of(to), now, LogStamp.observe(sea, from), 0, false, Hull.Mode.SEA);
         var tag = new CompoundTag();
         trip.write(tag);
         if (tag.getDouble("ReturnZ") == -31.087219) throw new AssertionError("published unfinished berth");
@@ -214,6 +255,19 @@ final class PassageTest {
         trip.write(tag);
         if (tag.getDouble("ReturnX") != .47759 || tag.getDouble("ReturnZ") != -31.087219)
             throw new AssertionError("lost cast-off position");
+
+        // A chart return retraces the completed voyage, even when another
+        // landing has since been logged in the very same chart cell.
+        trip.read(tag);
+        trip.mark(2, .9, -31.90, 45, Hull.Mode.SEA);
+        var overlap = tag.copy();
+        trip.write(overlap);
+        trip.read(overlap);
+        trip.start(to, List.of(from), now, LogStamp.observe(sea, to), 0, true);
+        if (tick() != null || Math.abs(trip.pilot.distance -
+                Math.hypot(.47759-centre.x, -31.087219-centre.z)) > 1e-8)
+            throw new AssertionError("mark replaced voyage origin");
+        trip.end("manual brake");
 
         // Last .26 blocks before the saved berth. Each end of the hull can
         // enter one more cell before coming to rest, even when backing in.

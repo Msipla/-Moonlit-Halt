@@ -260,7 +260,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if(action>=0 && action<Passage.SLOTS){
             if (!target.equals(BlockPos.ZERO) && !target.equals(worldPosition)) return;
             if(active || !ship.isStatic()){say(p,"请先停稳再记下泊位");return;}
-            trip.log[action]=BlockPos.containing(center.x(),0,center.z());
+            trip.mark(action,center.x(),center.z(),heading(ship),mode);
             setChanged();say(p,"泊位 "+(action+1)+" 已记录");return;
         }
         if (active || !ship.isStatic()) { say(p, "请先停稳"); return; }
@@ -293,7 +293,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if (active) {
             trip.start(center.x(), center.z(), stops, level.getGameTime(),
                 LogStamp.observe(p.serverLevel(), BlockPos.containing(center.x(), center.y(), center.z())),
-                heading(ship), returning && mode == Mode.SEA);
+                heading(ship), returning, mode);
             setChanged();
         }
     }
