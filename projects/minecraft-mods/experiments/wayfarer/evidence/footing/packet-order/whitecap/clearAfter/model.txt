@@ -1,0 +1,6 @@
+[17:37:28] [main/INFO]: [STDOUT]: Clear water columns 213, block reads 11928
+[17:37:28] [main/INFO]: [STDOUT]: Clear water columns 6308, block reads 353248
+[17:37:28] [main/INFO]: [STDOUT]: Passage checks passed: bow, stern, turn, unloaded, four stops, cold return, fractional berth
+[17:37:32] [main/INFO]: [STDOUT]: Clear water columns 213, block reads 639
+[17:37:32] [main/INFO]: [STDOUT]: Clear water columns 6308, block reads 18924
+[17:37:32] [main/INFO]: [STDOUT]: Passage checks passed: bow, stern, turn, unloaded, four stops, cold return, fractional berth

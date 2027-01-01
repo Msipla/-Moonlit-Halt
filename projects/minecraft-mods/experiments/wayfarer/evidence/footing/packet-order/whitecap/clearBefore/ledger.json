@@ -1,0 +1,117 @@
+[
+  {
+    "pose": {
+      "level": "80752465462f2c36bfa0657d712066718be6f34fa00692ca126c7fa7437d7e5e",
+      "vs": "b7cf71bb78e9d62c5adb0200510916153ba8f5944cfaa666d10093c372059eb1",
+      "origin": [
+        -78.164870873563,
+        71.4621558456927,
+        -65.4913948007559
+      ],
+      "pivot": [
+        -28669951.528781142,
+        122.54215557904303,
+        12290047.904918887
+      ],
+      "rotation": [
+        -4.388445778055045e-07,
+        0.7762534232837074,
+        -3.420466937040225e-07,
+        0.63042098857828
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "feet_error": 2.1704763430570606e-09
+    },
+    "time": 15979,
+    "survival": true,
+    "health": 20.0,
+    "position": [
+      -94.64778909087181,
+      69.92000090472978,
+      -62.07636417448521
+    ],
+    "inventory": [
+      [
+        -106,
+        "minecraft:lantern",
+        1
+      ],
+      [
+        2,
+        "wayfarer:link_rule",
+        1
+      ],
+      [
+        3,
+        "minecraft:torch",
+        1
+      ],
+      [
+        4,
+        "minecraft:torch",
+        4
+      ]
+    ],
+    "aboard": [
+      "minecraft:barrel",
+      [
+        [
+          0,
+          "minecraft:lantern",
+          1
+        ]
+      ]
+    ],
+    "shore": [
+      [
+        "minecraft:barrel",
+        [
+          [
+            0,
+            "minecraft:lantern",
+            1
+          ]
+        ]
+      ],
+      [
+        "wayfarer:pattern_press",
+        []
+      ],
+      [
+        "wayfarer:carousel",
+        [
+          [
+            3,
+            "minecraft:torch",
+            6
+          ]
+        ]
+      ],
+      [
+        "wayfarer:pattern_press",
+        []
+      ],
+      [
+        "wayfarer:carousel",
+        [
+          [
+            2,
+            "minecraft:stick",
+            1
+          ],
+          [
+            3,
+            "minecraft:coal",
+            1
+          ]
+        ]
+      ]
+    ],
+    "light": "minecraft:lantern",
+    "dropped": 0
+  }
+]
