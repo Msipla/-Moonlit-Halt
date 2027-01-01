@@ -150,6 +150,7 @@ public final class Cockpit implements ClientModInitializer {
     }
 
     public void onInitializeClient() {
+        ClientTickEvents.START_CLIENT_TICK.register(DeckArrival.INSTANCE::tick);
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(Carousel.TYPE,ctx->new CarouselRenderer());
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(OrderPanel.TYPE,ctx->new OrderPanelRenderer());
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(BerthLamp.TYPE,ctx->new BerthRenderer());

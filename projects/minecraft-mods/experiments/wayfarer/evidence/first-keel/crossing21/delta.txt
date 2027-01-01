@@ -1,0 +1,11 @@
+wayfarer-0.9.0-crossing.20.jar dfddea9aaa23957d0afd7a15863ec5ca52706ab288920f3e8d2cab8a7f8681ef
+wayfarer.jar e6f816ed07aca4af607f01355d5722f4d0416b3edb663c11e4160bf158ee3d30
+wayfarer-0.9.0-crossing.21.jar a994888745b0d161300489c200a010144212e51535512dc1065c913e74d6efcd
+matches trial dev/mispla/wayfarer/Cockpit$1.class
+matches trial dev/mispla/wayfarer/Cockpit$Panel.class
+matches trial dev/mispla/wayfarer/Cockpit.class
+matches trial dev/mispla/wayfarer/DeckArrival$Keel.class
+matches trial dev/mispla/wayfarer/DeckArrival.class
+matches trial dev/mispla/wayfarer/mixin/DeckContactMixin.class
+matches trial wayfarer.mixins.json
+checked 779 entries
