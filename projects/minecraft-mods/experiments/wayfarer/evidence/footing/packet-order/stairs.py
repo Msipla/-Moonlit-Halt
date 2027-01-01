@@ -1,0 +1,104 @@
+"""Separate lost membership on the last tread from a real cross-tick packet pair."""
+from pathlib import Path
+import sys
+import check
+from quayside import ROOT, data, events, json, math, require, sequence, stats
+from underway import trace, vec
+
+BASE = ROOT / "whitecap"
+
+
+def floor(world):
+    import hashlib
+    from whitecap.door.audit import state
+    def block(y):
+        return str(state(world, -28669947, 119+y, 12290070)["Name"])
+    return dict(level=hashlib.sha256((world/"level.dat").read_bytes()).hexdigest(),
+                blocks=[block(y) for y in range(1,5)])
+
+
+def load(name, build):
+    folder = BASE / name
+    route = (folder / "route.txt").read_text().splitlines()
+    start = json.loads((BASE/"lamp23/ledger.json").read_text())[0]
+    after, = json.loads((folder/"ledger.json").read_text())
+    slab = json.loads((folder/"column.json").read_text())
+    saved = json.loads((folder/"after.json").read_text())
+    require(route[1].startswith(build) and route[2].startswith("4555fb57") and
+            route[4].startswith(start["pose"]["level"]) and "All dimensions are saved" in route[-1]
+            and not any("moved wrongly" in s or "too quickly" in s for s in route), "build")
+    require(slab["level"]==saved["sha256"]==after["pose"]["level"] and
+            slab["blocks"]==["wayfarer:teak_floor"]+["minecraft:air"]*3 and
+            after["pose"]["feet_error"]<1e-6 and saved["ship"]==3 and saved["ground"] and
+            all(start[k]==after[k] for k in ("health","survival","inventory","light","dropped",
+                                              "aboard","shore")), "save")
+    e = events(folder/"journal.txt.gz")
+    stats(e)
+    sea, desk, angles = (data(e,k) for k in ("sea","desk","bend"))
+    require(not data(e,"FAIL") and data(e,"done") and
+            [r[1] for r in data(e,"climb")]==["2","3"] and
+            sequence(desk,2)==["0","1","2","3","0"], "route")
+    require(sequence(sea,12)==["true","false","true"] and
+            all(s[0]==b[0] and int(s[0])==int(sea[0][0])+i and float(s[10])==20
+                for i,(s,b) in enumerate(zip(sea,angles,strict=True))) and
+            after["time"]==int(sea[-1][0])+1 and
+            math.dist(list(map(float,sea[-1][18:21])),saved["position"])<.001, "samples")
+    client = check.rows(folder,"client")
+    steps = [r for r in client if r["event"]=="step"]
+    for phase,first,last in (("18",2,7),("19",7,2)):
+        leg = [r for r in steps if r["phase"]==phase]
+        y = [float(r["local_y"]) for r in leg]
+        turns = [float(a[1]) for s,a in zip(sea,angles) if
+                 int(leg[0]["step"]) <= int(s[1]) < int(leg[0]["step"])+35]
+        require(len(y)>=35 and abs(y[-1]-last)<.001 and abs(y[0]-first)<.5 and
+                min(y)>1.999 and max(y)<7.001 and
+                max(abs(b-a) for a,b in zip(y,y[1:]))<.501 and
+                (turns[0]-turns[-1])*(last-first)>100, "stairs")
+        print(phase, len(leg), "Y",min(y),max(y),"turn",turns[0],turns[-1])
+    # In this footprint the old search examines only the two air cells.
+    outside = [s[0] for s in sea if 5.26<float(s[6])<5.74 and 3.65<float(s[7])<4
+               and 22.26<float(s[8])<22.74]
+    print("outside ordinary support",outside,"off ship",[s[0] for s in sea if s[9]=="false"])
+    return folder,e,sea,desk,outside
+
+
+def original():
+    folder,e,sea,desk,outside = load("stairs23","7eb21966")
+    require(outside==[s[0] for s in sea if s[9]=="false"]==["15901"] and
+            any("驾驶员离开基地" in r for r in desk) and
+            next(r for r in sea if int(r[0])>15901 and r[12]=="true")[0]=="15910" and
+            abs(float(sea[-1][4])+65.55)<.01, "missed interruption")
+    server = check.rows(folder,"server")
+    ticks = [r for r in server if r["event"]=="server_end"]
+    require(len(ticks)==len(sea)==1637 and all(t["world"]==s[0] and t["same"]=="true"
+            for t,s in zip(ticks,sea)), "lost VS contact")
+    errors, _, queued = check.pairs(server,ticks)
+    require(len(errors)==1396 and queued==1395, "queue")
+    track = [r for r in server if r["event"] in ("ship_in","ship_out","walk_in","walk_out")]
+    crossed, missing = [], []
+    for incoming, sent, walk, out in zip(*(track[i::4] for i in range(4)),strict=True):
+        gap = math.dist(vec(incoming,"packet_ship_local_"),vec(out,"local_"))
+        if incoming["world"]!=walk["world"]:
+            held, = [r for r in ticks if r["world"]==walk["world"]]
+            require(int(sent["elapsed_ns"]) < int(held["elapsed_ns"]) < int(walk["elapsed_ns"])
+                    and vec(held,"queued_")==vec(sent,"queued_")!=vec(walk,"queued_")
+                    and math.dist(vec(held,"contact_"),vec(incoming,"packet_ship_local_"))<1e-6
+                    and .01913<math.dist(vec(held,"local_"),vec(held,"contact_"))<.01914,
+                    "transient while queued")
+            crossed.append(incoming["world"])
+        if not math.isfinite(float(sent["queued_z"])):
+            require(incoming["same"]==incoming["handled"]=="true" and
+                    incoming["age"]=="3" and .51006<gap<.51007,"unpaired")
+            missing.append(sent["world"])
+        else:
+            require(gap<1e-6, "other discrepancy")
+    end = [r["world"] for r in ticks if math.dist(vec(r,"local_"),vec(r,"contact_"))>1e-6]
+    require(crossed==["15111"] and missing==["15901"] and end==["15112","15902"],"order")
+    print("crossed",crossed,"not queued",missing,"displaced at end",end)
+
+
+if __name__=="__main__":
+    if len(sys.argv)>1:
+        print(json.dumps(floor(Path(sys.argv[1])),indent=2))
+    else:
+        original()
