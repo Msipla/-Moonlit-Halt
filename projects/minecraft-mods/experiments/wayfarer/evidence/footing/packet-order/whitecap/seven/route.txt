@@ -1,0 +1,52 @@
+0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb  mods/api.jar
+99aac273216b8f91050d83ddadf62f6bfbe1dff729d11ebd2b1f3493d66ba6f0  mods/lamplight.jar
+4015d6e51e353cb88321ae2757d8a53ab9e82f4b162116457c733ac2b5e4d945  mods/probe.jar
+5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  mods/vs.jar
+741bfbfab52e2606136226b23b5fa94ccf78ec9b6a1d87a13fdac4f002688995  saves/Whitecap/level.dat
+
+language zh_cn Bread
+language zh_cn Bread
+blueprint 19 × 63 × 19 blocks=4757
+room 滑舱 null null weight=112
+room 开顶升舱 null null weight=136
+rig 22
+choice 29
+launch null ms=741
+Saved screenshot as stern.png
+Saved screenshot as bow.png
+board (0.5, 72.0, -16.5) dev.mispla.wayfarer.Drive@7558719f
+enter LAND true true true
+wall 1798779442588 406
+reach passage 411 ( 5.243E-1  2.000E+0  1.367E+1)
+reach crossing 460 ( 8.475E+0  2.000E+0  1.356E+1)
+reach store 482 ( 8.510E+0  2.000E+0  1.556E+1)
+use 494 net.minecraft.class_3965@730335c6
+Saved screenshot as store.png
+remove 513 白桅号的午饭
+reach meal 553 ( 8.499E+0  2.000E+0  1.370E+1)
+eat 561 1 bread
+Saved screenshot as meal.png
+food 612 16
+reach shop 688 (-5.490E+0  2.000E+0  1.356E+1)
+use 699 net.minecraft.class_3965@da8bd0d
+work 712 net.minecraft.class_4895@46f73f2d
+Saved screenshot as work.png
+reach cross 781 ( 5.437E+0  2.000E+0  1.355E+1)
+reach galley 811 ( 5.471E+0  2.000E+0  9.724E+0)
+reach port 875 (-5.632E+0  2.000E+0  9.594E+0)
+reach salon 925 (-5.632E+0  2.000E+0  1.493E+0)
+reach mid 965 ( 3.590E-1  2.047E+0  1.519E+0)
+reach central 1009 ( 5.004E-1  2.047E+0 -5.344E+0)
+reach bunk 1042 (-3.993E+0  2.000E+0 -5.450E+0)
+Saved screenshot as bunk.png
+reach back 1076 ( 4.456E-1  2.047E+0 -5.446E+0)
+reach door 1106 ( 5.023E-1  2.000E+0 -9.323E+0)
+use 1115 net.minecraft.class_3965@148718af
+reach helm 1166 ( 5.006E-1  2.000E+0 -1.687E+1)
+Saved screenshot as helm.png
+press 157 254 航行控制台 true
+click 1198 制动驻停
+park (30.584032710641623, 69.92064506609736, -146.31128198932856) true
+observed 1209 render samples
+[12:57:07] [Server thread/WARN]: Pilot moved while colliding with unloaded ships!
+[12:58:09] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved

@@ -127,3 +127,13 @@
 | newburst · 6c37e42 | 125 | 156 / 16 | 0.3606 / 0.4009 | 0 |
 
 在旧版两次 Z=−32.808 后，确认回到 3.5 时还有 Z=−32.808 的队列。修后两次 Z=−30.601 及确认到岸时队列都已空。这个回归只覆盖同维度停船后传送至码头，跨维度、换乘第二条船和多人实服仍需单测。
+
+### 第七次试合的舱内实航与冷重进母档
+
+[seven](seven/route.txt) 直接使用 [92e05a7](https://github.com/Msipla/-Moonlit-Halt/commit/92e05a742069e52787fdb6264d2a38ea2f42f4a8) 的 crossing.7。独立构建 check build 10 项，358 份 JSON，JAR 与望潮登记的 99aac273… 相同。包含三刻配对、传送清退与首按 G，未接 DeckArrival。原 tour 临时世界没有保留，重新用原版工坊副本的 level.dat 经 ocean.py 生成平海，将 Difficulty 设为 Byte(2)。全新地形，创造搭试验台，登船后切生存。外置观察器为 probe 依次应用 fixtures/normal.patch 和 film.patch。仅做单人集成服验证。
+
+- 在 packet-order 目录运行 `python3 -B life.py --strict seven`。连续 1078 刻，889 对全部按序且入队，其中一次跨一刻。三维接触残差在配对后最大 0.000000031 格，刻末最大 0.000000323 格。未触发三刻人为分包。
+- 航行约 102.036 格，走完 15 个点位。依次[开桶](seven/store.png)、[吃掉具名午饭](seven/meal.png)、[用锻造台](seven/work.png)、经过[卧铺](seven/bunk.png)、开门[回舵制动](seven/helm.png)。面包数量从桶 1、背包 0 变为 0、1，再变为 0、0，饥饿从 11 到 16。状态均为本船生存船主，满血。造场时有一次 VS 等待未加载船的警告，保留在记录里。
+- [连续无声回看](seven/review.mp4) 1024×640。用 times 前两列按第一帧归零，重封装后转码，解码逐帧核对 1208 个时间戳，首末相隔 53.789 秒，误差取整到毫秒。另有一帧先于录制起点，仅在 contact-client 中。视距 2，模拟距离 5，外部远机位的船体受雾遮挡，不作外观验收。测试机离线，未装可选资源包、主菜单全景或音频，不评音效。
+- Linux 软件绘制、Java 17 C1、四逻辑核、堆上限 1100 MiB、上限 60 FPS，录制与 JFR profile 同开。帧间隔中位 / P95 / P99 / 峰值为 41.000 / 74.038 / 99.164 / 184.667 ms。服务端刻内相应为 6.953 / 19.354 / 31.031 / 64.079 ms。两者均无超过 250 ms 的样本。以 wall 标记近似对齐录制时段，JFR 主线程执行和原生样本 1088 个，其中 307 个最近的模组方法为 RigMesh.vertex。上层调用含 CoastalGear.box 176、EngineRenderer.solar 52、HelmRenderer 的 Desk.box 49。采样用于选取优化方向，不能直接换算提速比例。
+- 全部维度正常保存后从 [level.dat 的玩家数据](seven/berth.json) 取 Pos、LastShipId 与 RelativeShipX/Y/Z。扣除最后的船内相对脚点还原龙骨，脚点下探 0.21 格取地板。二者与 moored 观察器预设相同。后续从这份关服存档分别完整复制，经 `python3 -B boarding.py --parent seven --strict 目录名` 校验来源摘要、双端首帧、连续采样、等待释放、三维偏差与末段接触。未进入等待的样本不能据此声称修复生效。
