@@ -155,7 +155,7 @@ final class Gangway {
             length++;
             String stop=length==REACH?null:clearance(d,ship,player,length+1,true);
             if (length==REACH || stop!=null) {
-                halt(d,player,"舷桥已锁定 "+length+" 格"+(stop==null?"":"  ·  第 "+(length+1)+" 格未伸出（"+stop+"）"));
+                halt(d,player,"舷桥已锁定 "+length+" 格 · "+(stop==null?"":"第 "+(length+1)+" 格受阻（"+stop+"） · ")+"空手点桥座收回");
             } else advance(d,1);
         }
 

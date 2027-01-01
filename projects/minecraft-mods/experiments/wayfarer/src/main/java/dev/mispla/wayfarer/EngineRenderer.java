@@ -28,7 +28,7 @@ final class EngineRenderer {
             if(unit.kind!=Power.STEAM)
                 leaves[i]=Mth.lerp(blend,leaves[i],sun?1:0);
             if(!view.visible(off,1))continue;
-            if(mesh==null)mesh=new RigMesh(out,overlay);
+            if(mesh==null)mesh=new RigMesh(out,overlay,view);
             p.pushPose();
             p.translate(off.getX()+.5,off.getY(),off.getZ()+.5);
             p.scale(.0625f,.0625f,.0625f);
