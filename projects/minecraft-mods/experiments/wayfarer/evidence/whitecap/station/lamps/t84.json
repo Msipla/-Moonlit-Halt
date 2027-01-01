@@ -1,0 +1,123 @@
+{
+  "time": 17956,
+  "pos": [
+    18.85456459481707,
+    70.0,
+    -101.4484725387577
+  ],
+  "player": [
+    {
+      "Slot": 0,
+      "id": "minecraft:lantern",
+      "Count": 1
+    },
+    {
+      "Slot": 2,
+      "id": "wayfarer:link_rule",
+      "Count": 1
+    },
+    {
+      "Slot": 3,
+      "id": "minecraft:torch",
+      "Count": 1
+    },
+    {
+      "Slot": 4,
+      "id": "minecraft:torch",
+      "Count": 4
+    },
+    {
+      "Slot": -106,
+      "id": "minecraft:lantern",
+      "Count": 1
+    }
+  ],
+  "bridge": {
+    "Side": 3,
+    "Root": 2473901232129,
+    "Length": 2
+  },
+  "post": {
+    "Name": "minecraft:torch"
+  },
+  "quay": {
+    "keepPacked": 0,
+    "x": 13,
+    "y": 72,
+    "Items": [],
+    "z": -15,
+    "id": "minecraft:barrel"
+  },
+  "wheel": {
+    "state": {
+      "Properties": {
+        "facing": "west"
+      },
+      "Name": "wayfarer:carousel"
+    },
+    "contents": {
+      "Front": 2,
+      "Selection": -1,
+      "Ticks": 0,
+      "Stopping": 0,
+      "Clock": 14302,
+      "Waiting": 0,
+      "keepPacked": 0,
+      "x": -28669956,
+      "y": 121,
+      "Items": [],
+      "z": 12290064,
+      "id": "wayfarer:carousel",
+      "Powered": 0
+    }
+  },
+  "press": {
+    "state": {
+      "Properties": {
+        "facing": "west"
+      },
+      "Name": "wayfarer:pattern_press"
+    },
+    "contents": {
+      "Pattern": [
+        "minecraft:air",
+        "minecraft:coal",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:stick",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "Recipe": "minecraft:torch",
+      "keepPacked": 0,
+      "x": -28669957,
+      "Parked": 0,
+      "y": 121,
+      "Items": [],
+      "Time": 14302,
+      "z": 12290064,
+      "Step": 0,
+      "id": "wayfarer:pattern_press"
+    }
+  },
+  "barrel": {
+    "state": {
+      "Properties": {
+        "facing": "north",
+        "open": "false"
+      },
+      "Name": "minecraft:barrel"
+    },
+    "contents": {
+      "keepPacked": 0,
+      "x": -28669958,
+      "y": 121,
+      "Items": [],
+      "z": 12290064,
+      "id": "minecraft:barrel"
+    }
+  },
+  "clear": true
+}
