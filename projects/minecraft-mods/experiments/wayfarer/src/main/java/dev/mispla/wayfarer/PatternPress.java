@@ -268,7 +268,8 @@ final class PatternPress extends BaseEntityBlock {
             if(hand.is(Shuttle.RULE)){
                 if(!taught()){tip(p,"先照配方摆好，空手点竖板记样");return;}
                 call=!call;sync();sound(Wayfarer.PAWL,call?1.36f:.88f);
-                tip(p,!call?"已停叫料 · 仍可手放或接漏斗":parked?"已开叫料 · 空手点台恢复加工":"按样叫料 · 转盘出口对着工台侧面或背面，再点关闭");
+                if(parked)tip(p,(call?"已开叫料":"已停叫料")+" · 空手点台恢复加工");
+                else tip(p,call?"按样叫料 · 转盘出口对着工台侧面或背面，再点关闭":"已停叫料 · 仍可手放或接漏斗");
                 return;
             }
             if(parked){parked=false;sync();tip(p,"已恢复加工");return;}

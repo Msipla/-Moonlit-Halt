@@ -56,7 +56,12 @@ final class WorkshopHint {
         String title;
         var missing=bed.shortage(aim);
         int tint=FOAM;
-        if(held.is(Shuttle.RULE)&&bed.taught())title=text(bed.callsForParts()?"cancel":"request");
+        boolean rule=held.is(Shuttle.RULE)&&bed.taught();
+        if(bed.paused()&&bed.minimum()>0){
+            title=text(rule?bed.callsForParts()?"paused_cancel":"paused_request":"paused_stock",bed.minimum());
+            tint=GOLD;
+        }
+        else if(rule)title=text(bed.callsForParts()?"cancel":"request");
         else if(bed.paused()){title=text("restore");tint=GOLD;}
         else if(held.isEmpty()&&mc.player.isShiftKeyDown()&&bed.taught())title=text("wipe");
         else if(aim==PatternPress.LID&&bed.sample(held))
