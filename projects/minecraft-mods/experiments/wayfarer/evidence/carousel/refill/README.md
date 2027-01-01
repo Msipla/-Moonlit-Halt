@@ -11,6 +11,8 @@
 - [上一条盘心回执](returned.png)也加了材料名。换成金粒后，即使上条消息还没有淡出，也能看清刚才说的是铁粒。
 - [手补源码](https://github.com/Msipla/-Moonlit-Halt/commit/79f72a14cbe4b78ea986328959f171140485ad38)和[回执改字](https://github.com/Msipla/-Moonlit-Halt/commit/f5fcd0e5f53689c9d41b5e69957e77a3a37cae0c)分开提交。没有增加存档字段、按键或在途订单。
 
+[白桅号的旧岸站](shore/README.md)也试过。拿着十一粒铁点竖板，岸桶补一盏，手里剩三粒。
+
 ## 两边同时送料
 
 [49 秒原速实录](tray.mp4) · [输入](tray-actions.txt) · [实际点击](tray-inputs.txt) · [逐刻库存](tray.csv) · [逐帧时标](tray-frames.csv) · [停服读盘](tray-disk.txt) · [掉落检查](tray-world.txt)

@@ -1,0 +1,136 @@
+{
+  "level": "9989680e32d0201f0656f7c956a0f38ef251b86815d3e9123310547c7e37c8b8",
+  "12": {
+    "keepPacked": 0,
+    "x": 12,
+    "y": 70,
+    "Items": [
+      {
+        "Slot": 0,
+        "id": "minecraft:lantern",
+        "Count": 1
+      }
+    ],
+    "z": -103,
+    "id": "minecraft:barrel"
+  },
+  "13": {
+    "Call": 1,
+    "Pattern": [
+      "minecraft:iron_nugget",
+      "minecraft:iron_nugget",
+      "minecraft:iron_nugget",
+      "minecraft:iron_nugget",
+      "minecraft:torch",
+      "minecraft:iron_nugget",
+      "minecraft:iron_nugget",
+      "minecraft:iron_nugget",
+      "minecraft:iron_nugget"
+    ],
+    "Minimum": 1,
+    "Recipe": "minecraft:lantern",
+    "Step": 0,
+    "keepPacked": 0,
+    "x": 13,
+    "Parked": 0,
+    "y": 70,
+    "Items": [],
+    "z": -103,
+    "id": "wayfarer:pattern_press"
+  },
+  "14": {
+    "Clips": 8,
+    "Front": 3,
+    "Selection": -1,
+    "Ticks": 0,
+    "Stopping": 0,
+    "Waiting": 0,
+    "keepPacked": 0,
+    "x": 14,
+    "y": 70,
+    "Items": [
+      {
+        "Slot": 3,
+        "id": "minecraft:torch",
+        "Count": 8
+      }
+    ],
+    "z": -103,
+    "id": "wayfarer:carousel",
+    "Powered": 0
+  },
+  "15": {
+    "Call": 1,
+    "Pattern": [
+      "minecraft:air",
+      "minecraft:coal",
+      "minecraft:air",
+      "minecraft:air",
+      "minecraft:stick",
+      "minecraft:air",
+      "minecraft:air",
+      "minecraft:air",
+      "minecraft:air"
+    ],
+    "Minimum": 4,
+    "Recipe": "minecraft:torch",
+    "Step": 0,
+    "keepPacked": 0,
+    "x": 15,
+    "Parked": 0,
+    "y": 70,
+    "Items": [],
+    "Dish": 1,
+    "z": -103,
+    "id": "wayfarer:pattern_press"
+  },
+  "16": {
+    "Front": 2,
+    "Selection": -1,
+    "Ticks": 0,
+    "Stopping": 0,
+    "Waiting": 0,
+    "keepPacked": 0,
+    "x": 16,
+    "y": 70,
+    "Items": [],
+    "z": -103,
+    "id": "wayfarer:carousel",
+    "Powered": 0
+  },
+  "ship": [
+    {
+      "Slot": 0,
+      "id": "minecraft:lantern",
+      "Count": 2
+    }
+  ],
+  "carried": [
+    {
+      "Slot": 2,
+      "id": "wayfarer:link_rule",
+      "Count": 1
+    },
+    {
+      "Slot": 3,
+      "id": "minecraft:torch",
+      "Count": 1
+    },
+    {
+      "Slot": 4,
+      "id": "minecraft:torch",
+      "Count": 4
+    },
+    {
+      "Slot": 6,
+      "id": "minecraft:iron_nugget",
+      "Count": 3
+    },
+    {
+      "Slot": -106,
+      "id": "minecraft:lantern",
+      "Count": 2
+    }
+  ],
+  "ground": []
+}
