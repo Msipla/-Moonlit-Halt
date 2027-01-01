@@ -1,0 +1,11 @@
+--- T73
++++ T75
+@@ -80,7 +80,7 @@
+  }
+  record Stop(double x,double z,String name){}
+  Stop[] path={
+-    new Stop(.5,-17.29,"down"),new Stop(.5,-13.2,"aisle"),new Stop(3.51,-13.21,"locker"),
++    new Stop(.5,-17.29,"down"),new Stop(.5,-13.2,"aisle"),new Stop(2.53,-13.21,"locker"),
+     new Stop(.5,-13.19,"turn"),new Stop(.5,-17.28,"up")
+  };
+  int next,walked,rest,finish;
