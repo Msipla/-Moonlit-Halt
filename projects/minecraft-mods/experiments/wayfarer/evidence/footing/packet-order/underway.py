@@ -27,15 +27,15 @@ def run(name):
             math.dist(saved["position"],list(map(float,sea[-1][18:21])))<.001, "save")
 
 
-def crossing(folder, e, sea, *, min_moving):
+def trace(folder, sea):
     server, client = (check.rows(folder, side) for side in ("server", "client"))
     ticks = [r for r in server if r["event"]=="server_end"]
     frames = [r for r in client if r["event"]=="render"]
     steps = [r for r in client if r["event"]=="step"]
-    require([r["world"] for r in ticks] == [r[0] for r in sea] and len(ticks)>1900 and
+    require([r["world"] for r in ticks] == [r[0] for r in sea] and
             all(r["same"]=="true" and float(r["health"])==20 for r in ticks), "missing tick or ship")
-    require(len(steps)>1900 and all(int(a["step"])+1==int(b["step"]) for a,b in zip(steps,steps[1:]))
-            and len(frames)>2400 and all(r["first_person"]=="true" for r in frames), "client")
+    require(all(int(a["step"])+1==int(b["step"]) for a,b in zip(steps,steps[1:]))
+            and all(r["first_person"]=="true" for r in frames), "client")
     print("ticks",len(ticks),"steps",len(steps),"frames",len(frames))
     print("render",check.gaps(frames,"elapsed_ns"))
     print("server",check.server_times(server))
@@ -50,10 +50,22 @@ def crossing(folder, e, sea, *, min_moving):
     end = [math.dist(vec(r,"local_"),vec(r,"contact_")) for r in ticks]
     moving = sum(r["moving"]=="true" for r in track[3::4])
     print("pairs",len(offsets),"queued",queues,"moving",moving,"3D max",max(offsets),"end",max(end))
-    require(queues==len(errors)==len(offsets)>1400 and moving>=min_moving and max(offsets+end)<1e-6,
+    require(queues==len(errors)==len(offsets) and max(offsets+end)<1e-6,
             "unpaired or displaced")
+    return ticks, steps, frames, len(offsets), moving
+
+
+def crossing(folder, e, sea, *, min_moving):
+    ticks, steps, frames, pairs, moving = trace(folder,sea)
+    require(len(ticks)>1900 and len(steps)>1900 and len(frames)>2400 and
+            pairs>1400 and moving>=min_moving, "incomplete voyage")
     leaps = data(e,"leap")
     require([r[1:] for r in leaps] == [["away","true","true"],["in","true","true"]], "leaps")
+    arcs(leaps,ticks,steps,frames)
+    return pairs, moving
+
+
+def arcs(leaps, ticks, steps, frames):
     for leap in leaps:
         t = int(leap[0])
         # END_CLIENT_TICK observer registered before the driver increments its counter.
@@ -68,7 +80,6 @@ def crossing(folder, e, sea, *, min_moving):
                 max(float(r["local_y"]) for r in server_jump)>3.15, "server jump")
         print(leap[1],"server airborne",sum(r["ground"]=="false" for r in server_jump),
               "camera peak Y",max(float(r["camera_local_y"]) for r in camera))
-    return len(offsets), moving
 
 
 if __name__=="__main__":
