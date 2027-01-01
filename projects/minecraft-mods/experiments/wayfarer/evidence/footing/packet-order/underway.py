@@ -18,6 +18,16 @@ def run(name):
     voyage(folder/"journal.txt.gz")
     e = events(folder/"journal.txt.gz")
     sea = data(e,"sea")
+    crossing(folder,e,sea,min_moving=1201)
+    saved = json.loads((folder / "after.json").read_text())
+    pose = json.loads((folder / "pose.json").read_text())
+    require(saved["hp"]==20 and saved["ship"]==3 and saved["ground"] and
+            saved["food"]=={"minecraft:glow_berries":1,"minecraft:cooked_salmon":1} and
+            saved["sha256"]==pose["level"] and pose["feet_error"]<.001 and
+            math.dist(saved["position"],list(map(float,sea[-1][18:21])))<.001, "save")
+
+
+def crossing(folder, e, sea, *, min_moving):
     server, client = (check.rows(folder, side) for side in ("server", "client"))
     ticks = [r for r in server if r["event"]=="server_end"]
     frames = [r for r in client if r["event"]=="render"]
@@ -40,7 +50,7 @@ def run(name):
     end = [math.dist(vec(r,"local_"),vec(r,"contact_")) for r in ticks]
     moving = sum(r["moving"]=="true" for r in track[3::4])
     print("pairs",len(offsets),"queued",queues,"moving",moving,"3D max",max(offsets),"end",max(end))
-    require(queues==len(errors)==len(offsets)>1400 and moving>1200 and max(offsets+end)<1e-6,
+    require(queues==len(errors)==len(offsets)>1400 and moving>=min_moving and max(offsets+end)<1e-6,
             "unpaired or displaced")
     leaps = data(e,"leap")
     require([r[1:] for r in leaps] == [["away","true","true"],["in","true","true"]], "leaps")
@@ -58,12 +68,7 @@ def run(name):
                 max(float(r["local_y"]) for r in server_jump)>3.15, "server jump")
         print(leap[1],"server airborne",sum(r["ground"]=="false" for r in server_jump),
               "camera peak Y",max(float(r["camera_local_y"]) for r in camera))
-    saved = json.loads((folder / "after.json").read_text())
-    pose = json.loads((folder / "pose.json").read_text())
-    require(saved["hp"]==20 and saved["ship"]==3 and saved["ground"] and
-            saved["food"]=={"minecraft:glow_berries":1,"minecraft:cooked_salmon":1} and
-            saved["sha256"]==pose["level"] and pose["feet_error"]<.001 and
-            math.dist(saved["position"],list(map(float,sea[-1][18:21])))<.001, "save")
+    return len(offsets), moving
 
 
 if __name__=="__main__":
