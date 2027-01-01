@@ -283,7 +283,9 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             if (!level.getWorldBorder().isWithinBounds(dest)) { say(p, "航点超出世界边界"); return; }
         }
         if (mode == Mode.DIVE && !readyToDive(p)) return;
-        input(p, 34);
+        // The first status can precede the pilot's first course and gear.
+        // Release in neutral so an astern departure never announces forward thrust.
+        input(p, 32);
         if (active) {
             trip.start(center.x(), center.z(), stops, level.getGameTime(),
                 LogStamp.observe(p.serverLevel(), BlockPos.containing(center.x(), center.y(), center.z())),

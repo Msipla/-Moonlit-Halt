@@ -655,6 +655,8 @@ public final class Cockpit implements ClientModInitializer {
             String progress = fix.progress(gear, heading, course);
             String aim=pilot&&!deckOut()?desk.hint(mx-x,my-y,precise):null;
             if(aim!=null&&fix.target()!=null)aim="接管航线  ·  "+aim;
+            else if(aim!=null && !progress.isEmpty() && (running || mode>=2))
+                aim=progress+"    "+aim;
             String msg=confirm?"解除定程，舱体留在当前位置。再次确认或等待取消。":leaking()?alarm():
                 leg!=null?leg.label(Hull.Mode.values()[mode],Cockpit.height)+"  ·  "+(leg.lift(Hull.Mode.values()[mode])?
                     "升高后悬停":"到位转"+leg.target().title)+"，可中止":
