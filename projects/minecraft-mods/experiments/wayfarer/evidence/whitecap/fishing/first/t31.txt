@@ -1,0 +1,11 @@
+13:13:52 Server OK bench class_2382{x=9, y=7, z=7}
+13:13:55 Render RMB 120 3, 69, 3 south held=0 air
+13:13:55 Render notice 121 请瞄准牌子正面的四块按键
+13:13:56 Render hand 0 air null
+13:13:58 Render RMB 182 3, 69, 3 south held=3 paper
+13:13:59 Render hand 3 paper null
+13:14:01 Render RMB 243 3, 69, 3 south held=1 fishing_rod
+13:14:02 Render hand 1 fishing_rod null
+13:14:05 Render RMB 311 4, 69, 3 up held=0 air
+13:14:05 Render notice 312 手持物品点击托碟放入，空手点中心可轮送
+13:14:05 Render hand 0 air null
