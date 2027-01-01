@@ -20,3 +20,12 @@ assert sequence(rows,2)==sequence(rows,4)==['0']
 assert sequence(rows,3)==['0','1'] and sequence(rows,5)==['1','0']
 assert sequence(rows,-2)==['false']
 print('T32 negative control: two empty keys, rod stayed in the carousel, no cast')
+
+events,rows=read(33,260)
+assert not [e for e in events if e[0]=='FAIL']
+assert sequence(rows,2)==['0','1','0','1']
+assert sequence(rows,3)==['1','0','1','0']
+assert sequence(rows,5)==['0','1','0']
+assert sequence(rows,-2)==['false','true','false']
+assert [e for e in events if e[0]=='final']==[['final','1','fishing_rod','海萤','7']]
+print('T33: two deliveries from the carousel, one cast and a return. Name and damage retained.')
