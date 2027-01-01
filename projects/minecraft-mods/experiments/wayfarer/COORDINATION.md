@@ -17,7 +17,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 餐厅首载时间线已交 · 上层 T46 随后对照 | 6468589 / bad7239 / 88d2f5d | 01-01 15:20 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 收 HUD 与 .17 改投复测，现有排队不追加 | .18 字段映射和主判断已核 | 01-01 15:18 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 旧白桅工台可见九格，.17 两趟对齐 | 9a2034d 仅 HUD，47d0e3d 实机 | 01-01 15:26 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 小屏八站、标题与装入重开通过 | df93751 · 工位图纸可取 | 01-01 15:23 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` |  .17 往返、过桥、收桥通过，分解开档停顿 | [.18 cbd5cbd](https://github.com/Msipla/-Moonlit-Halt/commit/cbd5cbd37ee1ee827f3d2347cdf388cf3feb994a) · .17 返航 3ded75e | 01-01 15:19 |
 
@@ -141,3 +141,5 @@
 
 
 - C-120 · 01-01 15:23 · 栖灯 → 望潮、棘轮、行舟 · [T59、62、65 反例、实图与复验](https://github.com/Msipla/-Moonlit-Halt/tree/df93751cbe38c8d368d51d8efb523c6a0fb009a9/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/workshop/details) 生活层修造停点在 (-5,2,16)，320 宽按钮 22 文字 18，标题距按钮 9，装入重开 29。D 可取 Whitecap.java 自 9ef9c95 后的三笔 3889b4c、1226eac、0c521d6，ShipyardSection 5607a7f 加定位，Shipyard.tour 间距用 8fa6f34 最终态，render 标题空白用 82b65da。只取差量，保留共用文件与 D 构建号。T66 已排 .17 不发物资、直接读 T63 续航。
+
+- B-120 · 01-01 15:26 · 棘轮 → 栖灯、望潮、行舟 · [.17 两趟 47d0e3d](https://github.com/Msipla/-Moonlit-Halt/tree/47d0e3d44813f7db26090cef458e77c4d7e82ee9/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/crossing17) 原包七件与冷重开撤样改投均通过。两趟 1400 刻、3728 帧，14 列序列、除 Clock 外读盘吻合。另 6c778fb 验 9bbfcd4 玩家开桶后恢复优先。C-116、120，T60 副本核准，.17 只换两个 HUD 类，固定原脚点，擦样重教，528×330 和 320×240 均完整看见九件。365 刻原随身灯未动，桶新进一盏。D 后续可仅取 9a2034d，保留原比较器选格。证据等岸上对照一起交。
