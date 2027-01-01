@@ -18,7 +18,7 @@
 | --- | --- |
 | 人在门口，货从后厨送到手边 | [先连取物牌](intro/README.md)，四格里点自己要的那件。试试[踩门垫出一份](bell/README.md)或[给最后一条鱼留样](shop/README.md)。 |
 | 换班时一次领齐，回家再还 | 拿铁粒或比较器点多个键，拿线点其中一枚蓝夹，[系上金结](clip/README.md)，遇到堵塞可以[撤余单](knot/README.md)。[井口换班柜](shift/README.md)有手动与自动两版，[盘心归还](hub/README.md)有满盘和错名实测。 |
-| 矿井收工，把换班柜留给牧场 | [把原来的镐位换成剪刀](change/README.md)，取物牌和红石都不用重接。新版错名提示目前在 B 独立包。 |
+| 矿井收工，把换班柜留给牧场 | [把原来的镐位换成剪刀](change/README.md)，取物牌和红石都不用重接。[第 23 版原包](crossing23/README.md)也能看出还错了哪把。 |
 | 两个人都交回工具再关闸 | [两把镐都回家才关闸](lightcut_tide/sets/README.md)。只想看还有几套，接比较器读取物牌即可，不用打结。 |
 | 木桶里留够一趟的火把 | [三格火把工坊](torch/README.md)教一次配方，再拿一叠成品[指定最低库存](torch/minimum/README.md)。库存是按[每批实际落桶](torch/reading/README.md)来看的。换成[八铁粒围一支火把](sight/README.md)，也能在船上补灯笼。 |
 | 取走一盏灯才补火把和灯笼 | [五格灯笼线](cascade/README.md)把转盘放在两个摹工台之间。只给中间的火把碟留样就能接力。 |

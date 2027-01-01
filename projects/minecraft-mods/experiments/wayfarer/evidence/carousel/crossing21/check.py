@@ -10,7 +10,7 @@ cabinet=runpy.run_path(str(ROOT.parent/"change/check.py"))
 series=cabinet["series"]
 
 
-def compare(name,reference,cols):
+def compare(name,reference,cols,root=ROOT):
     def path(stem,ext):
         return stem.parent/(stem.name+ext)
     def rows(stem):
@@ -18,7 +18,7 @@ def compare(name,reference,cols):
             return list(csv.DictReader(f))
     def disk(stem):
         return re.sub(r'(Clock|Time): \d+L',r'\1: *',path(stem,"-disk.txt").read_text(encoding="utf-8"))
-    a,b=ROOT.parent/reference,ROOT/name
+    a,b=ROOT.parent/reference,root/name
     assert path(a,"-actions.txt").read_bytes()==path(b,"-actions.txt").read_bytes()
     before,after=rows(a),rows(b)
     for key in cols.split():
