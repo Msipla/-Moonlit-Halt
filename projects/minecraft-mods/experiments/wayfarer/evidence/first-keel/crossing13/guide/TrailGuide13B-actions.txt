@@ -1,0 +1,30 @@
+start (-55.5, 78.0, -262.5507268770273) mode=SURVIVAL empty=true cheat=false seed=20261231 bonus=false
+stage 1 step=40 ms=2000
+已将截图保存为TrailGuide13-start.png
+tree=class_2338{x=-56, y=79, z=-264}
+stage 2 step=55 ms=2712
+at 60 (-55.5, 78.0, -262.5507268770273) hit=class_2339{x=-56, y=79, z=-264} stage=2
+stage 3 step=118 ms=5863
+at 120 (-55.5, 78.0, -262.6487268803949) hit=class_2338{x=-56, y=79, z=-268} stage=3
+picked 1 oak_log
+stage 4 step=128 ms=6377
+craft 4 oak_planks
+stage 5 step=132 ms=6573
+new planks 4 oak_planks
+已将截图保存为TrailGuide13-notice.png
+selected 带着家去远行 t=842
+stage 6 step=132 ms=12682
+hover root 235,168 烧出铜锭，翻配方书找联动尺。做出指南针，再找航行控制台。
+已将截图保存为TrailGuide13-root.png
+hover measure 263,155 拿到联动尺。在岸上按尺子提示的键看自建图纸。依次点两座递送台，还能把它们连起来。
+已将截图保存为TrailGuide13-measure.png
+hover helm 263,182 拿到航行控制台。把铁块嵌在甲板底层，控制台装在铁块上。船头朝北，给岸边留出空隙。
+已将截图保存为TrailGuide13-helm.png
+hover motor 291,182 拿到巡航推进器，接入船体。拆掉临时支架，站在船外，主手拿联动尺右击控制台，先看预览。
+已将截图保存为TrailGuide13-motor.png
+stock size 4757
+stock library cells 112 reversible cargo true null
+stock garden closed rejected 请移出暗海晶石 · -3, 9, 3
+scratch posts 2
+scratch garden cells 136 reversible cargo true null
+stage 9 step=132 ms=17370

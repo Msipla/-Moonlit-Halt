@@ -1,0 +1,9 @@
+seed 20261231 difficulty 2 time 618
+pos (-55.5, 78.0, -262.55) health 20.0 food 20
+inventory []
+mined {}
+picked_up {}
+crafted {}
+50 recipes covered by advancements (static)
+tick 618 0 known []
+new []

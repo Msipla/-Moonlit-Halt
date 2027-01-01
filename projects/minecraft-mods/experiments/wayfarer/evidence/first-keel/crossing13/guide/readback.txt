@@ -1,0 +1,6 @@
+changed files ['assets/wayfarer/lang/en_us.json', 'assets/wayfarer/lang/zh_cn.json', 'data/wayfarer/advancements/journey/helm.json', 'data/wayfarer/advancements/journey/measure.json', 'data/wayfarer/advancements/journey/motor.json', 'data/wayfarer/advancements/journey/root.json', 'fabric.mod.json']
+zh_cn 370 unchanged 362
+en_us 370 unchanged 362
+SHA256 5aa7207dde492318a54db0e96b1783616ea92c6d1e0c78bec1c81e54f26690b4
+TrailGuide13 ['wayfarer:journey/root']
+ReadGuide13 ['wayfarer:journey/root']

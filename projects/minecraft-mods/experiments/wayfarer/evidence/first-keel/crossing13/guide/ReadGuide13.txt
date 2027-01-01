@@ -1,0 +1,9 @@
+seed 20261231 difficulty 2 time 996
+pos (-55.5, 78.0, -262.7) health 20.0 food 20
+inventory [('minecraft:oak_planks', 4)]
+mined {'minecraft:oak_log': 1}
+picked_up {'minecraft:oak_log': 1}
+crafted {'minecraft:oak_planks': 4}
+50 recipes covered by advancements (static)
+tick 996 17 known ['salon']
+new ['wayfarer:cabin_sconce', 'wayfarer:cup_rail', 'wayfarer:day_berth', 'wayfarer:drop_table', 'wayfarer:enamel_panel', 'wayfarer:fitted_locker', 'wayfarer:herb_box', 'wayfarer:log_shelf', 'wayfarer:pantry_hatch', 'wayfarer:pendant', 'wayfarer:ribbed_ceiling', 'wayfarer:roller_blind', 'wayfarer:salon_chair', 'wayfarer:sea_rug', 'wayfarer:sun_rug', 'wayfarer:teak_floor', 'wayfarer:tide_clock']

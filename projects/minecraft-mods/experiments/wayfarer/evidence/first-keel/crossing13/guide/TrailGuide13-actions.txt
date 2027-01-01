@@ -1,0 +1,18 @@
+start (-55.5, 77.0, -260.5) mode=SURVIVAL empty=true cheat=false seed=20261231 bonus=false
+stage 1 step=40 ms=1997
+已将截图保存为TrailGuide13-start.png
+tree=class_2338{x=-56, y=78, z=-264}
+stage 2 step=55 ms=2771
+at 60 (-55.5, 77.0, -261.1269063862485) hit=class_2339{x=-56, y=78, z=-264} stage=2
+at 120 (-55.5, 78.0, -262.5507268770273) hit=class_2339{x=-56, y=79, z=-264} stage=2
+at 180 (-55.5, 78.0, -262.5507268770273) hit=class_2339{x=-56, y=79, z=-264} stage=2
+at 240 (-55.5, 78.0, -262.5507268770273) hit=class_2339{x=-56, y=79, z=-264} stage=2
+at 300 (-55.5, 78.0, -262.5507268770273) hit=class_2339{x=-56, y=79, z=-264} stage=2
+at 360 (-55.5, 78.0, -262.5507268770273) hit=class_2339{x=-56, y=79, z=-264} stage=2
+at 420 (-55.5, 78.0, -262.5507268770273) hit=class_2339{x=-56, y=79, z=-264} stage=2
+at 480 (-55.5, 78.0, -262.5507268770273) hit=class_2339{x=-56, y=79, z=-264} stage=2
+at 540 (-55.5, 78.0, -262.5507268770273) hit=class_2339{x=-56, y=79, z=-264} stage=2
+at 600 (-55.5, 78.0, -262.5507268770273) hit=class_2339{x=-56, y=79, z=-264} stage=2
+incomplete
+stage 9 step=621 ms=31003
+已将截图保存为TrailGuide13-pause.png
