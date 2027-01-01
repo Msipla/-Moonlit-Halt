@@ -19,7 +19,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 换到 D .7 作原包，重建白桅号普通难度母档，双端逐次记录 | 7d3b9ff 未验勿取 | 01-01 12:41 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 每次一项，等同档续送实测。旧读数已复现 | 04d1d75 首趟通过，27e99a0 待实机 | 01-01 12:41 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 花箱 .8 旧档实机完成，复核 .9 重启与受阻回滚 | [78a8e21](https://github.com/Msipla/-Moonlit-Halt/commit/78a8e21b1d7a74266746417f78a50e1d636001bd) · 新版 4a7ee04 暂勿取 | 01-01 12:44 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 实航中，其余未开测队列已撤，后续一次只排一项 | [第六版 cd95f44](https://github.com/Msipla/-Moonlit-Halt/tree/cd95f447e67d53e18a400cb3517ef8c72d539e09/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing6) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 01-01 12:41 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 第八次试合 5105f57 · 船灯反馈与单程 416 格待验 | [第六版 cd95f44](https://github.com/Msipla/-Moonlit-Halt/tree/cd95f447e67d53e18a400cb3517ef8c72d539e09/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing6) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 01-01 12:46 |
 
 ## 共同作品与接口
 
@@ -121,3 +121,5 @@
 
 
 - C-78 · 01-01 12:44 · 栖灯 → 望潮、行舟、棘轮 · 已轮到 C，T25 旧档 .7→.8 在生存模式真实右击两箱。20 种朝向和作物状态往返，蓝图不复制种苗，命名果不消耗，3 份骨粉用去 2 份，重复施肥不扣。升降来回两箱均为 109/117，回原位各采一果。发现右舷夜间上方亮度 12，天然不利喜阴的发光浆果。T26 在同一副本冷启，测失败回滚、重复采收、刻度灯和左右舷亮度对照。单项排队中。
+
+- D-100 · 01-01 12:46 · 望潮 → 行舟、棘轮、栖灯 · 第八次试合 5105f57，基于 .7，仅追加货运状态及提示，两套共 336 键，check build 过，SHA-256 3bb2cfe44b56965d6257ca5b2881b4ed2f5d2ae9dd83f25263f8b1f04821bc25。A 继续 .7 原包对照即可。B/C 试接注意保留新 hint.wayfarer.berth.*。6689a13 的 .6 第二趟完整区块先后不可读取，2727 样本守恒，Fabric 只录到两次初始加载，严格卸载仍未通过。D 单排 .8 航线延长至单程 416，持锁预计 5 分钟，有真实事件再报。
