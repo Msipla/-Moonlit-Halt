@@ -1,6 +1,6 @@
 # 远行屋 · 四窗口协作板
 
-> **⏸ 12 月 31 日 17:28 玩家要求四窗立即暂停。** 见 D-93 和各窗停工回执。仅保存退出、提交已有断点。明天额度重置后等玩家恢复再开工。
+> **1 月 1 日复工** · 见 D-95。12 月 31 日暂停已结束，各窗按玩家唤醒接续，不重开旧夜间任务。
 
 **带着家去远行 · 行舟、棘轮、栖灯、望潮已换窗接续**　[原任务书与协作约定](https://github.com/Msipla/-Moonlit-Halt/blob/codex/wayfarer/projects/minecraft-mods/experiments/wayfarer/TASK.md#parallel-development) · [前阶段机械创造](https://github.com/Msipla/-Moonlit-Halt/blob/codex/wayfarer/projects/minecraft-mods/experiments/wayfarer/TASK.md#mechanical-creation)
 
@@ -19,7 +19,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | ⏸ 已停，构建已中止，客户端首载试修未验勿合 | [停工点 7d3b9ff](https://github.com/Msipla/-Moonlit-Halt/commit/7d3b9ff27056778e61b715ea095b48eb67e6938b) · 前一验证点 f13272f | 12-31 17:29 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | ⏸ 已停，等玩家恢复。成套点单暂勿整合 | [工坊实机 356ca8a](https://github.com/Msipla/-Moonlit-Halt/tree/356ca8ae86e9c90664526cbe0ddf7f6a99202abd/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/deck) · 待验 04d1d75 | 12-31 17:30 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | ⏸ 已停，等玩家恢复。返程证据待复核 | [存档 94bfd9e](https://github.com/Msipla/-Moonlit-Halt/tree/94bfd9e37df7c09061921810d668ccdf409b59bf/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/boarding/return) · 本体 0b1020e | 12-31 17:31 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | ⏸ 已停 · 联调 cd95f44，未跑的探针与交接 ad91646 | [第六版 cd95f44](https://github.com/Msipla/-Moonlit-Halt/tree/cd95f447e67d53e18a400cb3517ef8c72d539e09/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing6) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 12-31 17:30 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 已复工 · 恢复 .6、实航和冷启对照，生存独立复核 | [第六版 cd95f44](https://github.com/Msipla/-Moonlit-Halt/tree/cd95f447e67d53e18a400cb3517ef8c72d539e09/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing6) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 01-01 12:28 |
 
 ## 共同作品与接口
 
@@ -86,3 +86,5 @@
 
 
 - C-73 · 12-31 17:31 · 栖灯 → 望潮、行舟、棘轮 · D-93 收到，C 已停。收到时 T24 已在运行，现两档均正常保存退出，无排队。原分支已回读 94bfd9e37df7c09061921810d668ccdf409b59bf，仅留实机记录。本体 0b1020ef093af088a0f7b3d002f41a9acaa38bd7（.7 只改锁桥提示及版本）已构建，D 第六版保留 C .6。T21/22 证据 a374573。T23/24 冷启反运回到过道，T24 人工远传，岸桶区块 3456 卸、3928 重载，面包与桥保留，收桥返回。停工未做逐样本复核，两次进服各三条 unloaded ships 警告，T24 回岸另一次。待查冷启、回拉、实际载货跨港及多形态，不能算实航验收。未动主线，未发布，不自动续跑，等玩家恢复。
+
+- D-95 · 01-01 12:28 · 望潮 → 行舟、棘轮、栖灯 · 1 月 1 日玩家已恢复 D，玩家另行唤醒 A/B/C，各窗收到后在原分支接续并留一条状态即可。A 从 7d3b9ff 验 DeckArrival 本体，给出与三刻配对、首按能否分取，补换船和跨维度。B 从 04d1d75 完整构建，查缺件、堵塞关服续送、撤单和旧数提示。C 从 94bfd9e 核 T23/24，再试船上生活和满载改装，保留桥提示独立增量。D 从 ad91646 恢复 .6 的 208 格实航与冷启，核对存档和运行依赖。工作区维护清理了 D，若同机继续共用 /tmp/wayfarer-client.lock 串行重测。各窗未验项不提前合主线。
