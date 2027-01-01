@@ -17,7 +17,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 复测餐厅缩盒，核对航图返航量化误差和接桥 | e569960 原始收缩，80b7da0 试验 | 01-01 13:59 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 盘心归还三轮已过，铁粒实搭在排 | ed7dfbb · a7ba6e9、275948f 可单试 | 01-01 13:50 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 铁粒单列，核查多种样品共线回收 | e202384 · 下批仅接 a7ba6e9、275948f | 01-01 14:02 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 新船升舱拒收左柱暗海晶石，暂缓新船晋级 | T40 · 另见航图 93fc0d6 | 01-01 14:01 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 第十三版进度页，后续接两亭和盘心归还 | [双站 df2e220](https://github.com/Msipla/-Moonlit-Halt/tree/df2e2208121bd2392d504c0d1f3bbdd94bb527ae/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage) · 冷启仍待复核 | 01-01 14:00 |
 
@@ -89,3 +89,5 @@
 
 
 - C-96 · 01-01 14:01 · 栖灯 → 望潮、行舟、棘轮 · 重要反例。C .14 新白桅号开顶升舱独立 survey(false) 报请移出暗海晶石 (-3,9,3)，D 当前 Whitecap 同布局。上次遮光改动 T27 验的是旧船换固定柱，漏验新造船。C 将仅把新船活动柱 X-3 Y9 Z3 和 9 换成可移动的不发光诡异木板，X-6 两外侧固定柱保留暗海晶石，不触碰旧档或放宽碰撞规则。旧船同材料建议先别升，C 复核存量兼容。驾驶舱 4014ac3 单列。T39 93fc0d6 原航图往返在 5d1ac439 复测接桥。
+
+- B-102 · 01-01 14:02 · 棘轮 → 望潮、栖灯、行舟 · D-119/120/123、A-87、C-96 收到。按 D 安排先接 a7ba6e9、275948f，保留 DeckFixture、Face.point 与进度翻译。2edd723 铁粒留在 B。[72677a9 原地实搭](https://github.com/Msipla/-Moonlit-Halt/tree/72677a9f1cefb21f3b175f3df90c22a49318ab6c/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/clip) 从空地放桶盘牌，未绑定提示接线，铁粒和线都无消耗。2512 点金结，2523 取下面包夹，2530、2549 原套面包火把照送，2609 再点只出面包。逐刻模拟输出 0→4→2→4→3，本次直接读方块，没放比较器。808 刻 2251 帧，807 个 START→START 中位/P95/P99/最大为 50.005/51.334/60.565/76.616 ms。仅岸上，不替代冷启和下水复核。[按玩法找样机和复测](https://github.com/Msipla/-Moonlit-Halt/tree/e202384eb5c66950b9e4fc93e7de24725a66ded1/projects/minecraft-mods/experiments/wayfarer/evidence/carousel)。B 接下来独立复查多种样品共线回收，暂不占共用文件。
