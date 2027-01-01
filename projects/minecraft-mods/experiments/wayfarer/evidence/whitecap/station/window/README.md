@@ -67,3 +67,18 @@ T93 的关服副本，原包 crossing.23。先核对已有的 1774 个方块，*
 - [命令及输入](water/MarinerProbe.java) · [逐刻](t97.txt.gz) · [靠站房间](room97.json) · [侧帘与双气泡](west97.json) · [两侧水量](water97.json) · [掉落](items97.txt)。运行 `python3 check.py 97`，或用 `python3 water.py <关服世界> <whale_window.nbt>` 重读两处。外置端 SHA-256 为 `43e22cbd4419210b3996c3672cbb5e985f63b6b4b4b05804ab551126fcda2c32`。输出 level.dat 为 `5536831b55b8e74bd3d8c8f5c54266740ffbaf7be22b72eb841134232b092101`。
 
 C 独立 whitecap.27 通过 Java 17、Gradle 8.12 的 `check build`。整包 SHA-256 为 `4bbe6b45fabc070fbc5cbc9fa28ce5150af7910fe6b403b88b9f7b48bfb0c690`。相比 whitecap.26，730 个非目录条目只改 fabric.mod.json，另加 [whale_steps.nbt](../../../../src/main/resources/data/wayfarer/structures/whale_steps.nbt)，224 字节，SHA-256 为 `ddd00285dd79e5cc8ccbcd5c5106283b87299e8d278e4fa1d45576838ed92526`。两个模板与 T97 实用的逐字节相同。用 `python3 blueprint.py` 检查二者能从源文件重建，玻璃只占楼梯的位置，与原站无重叠。没有用 C 的独立包打开联调存档。
+
+## T96 与 T98 从鲸窗回白桅号，再走回候船厅
+
+![从站厅回望舷桥](upgrade/return.jpg)
+
+两次分别复制相同的 T95 停服档，从 crossing.23 换到 T97 所列的 crossing.24 原包。只查现有房间，不再放结构。无传送、改地形、加物资或改变姿态。T95 的船停在 [T89 返港](../lamps/#t89-去时一盏回程两盏) 的位置。没有重演 T90 的远航，也没有在舷桥上读档。
+
+**第一次在艇埠停下。** 外置端把厅口的高度检查提前了一段。在 Y69 的艇埠刚要北上就报低于 69.3，未走到桥。保留 [T96 逐刻](t96.txt.gz)、[房间](room96.json)、[西窗](west96.json)、[背包](items96.txt)。`python3 check.py 96` 应失败。该端与 [T98](upgrade/MarinerProbe.java) 仅一处不同，原来是 `next>=13`，应在抵达候船厅后才用 `next>=14`。探针 SHA-256 为 `cbfbf2f52441a95a66e386af74e74f45128d48f3a1e3e6f2af95a4472c539b58`。
+
+**重走全程。** 从候船厅下到鲸窗，关帘再打开，查看嵌墙柜。沿原路回到岸桶，面朝海顺柜台旁的柚木地板走，过桥到[右舷](upgrade/ship.jpg)。开[船桶](upgrade/holdopen.jpg)，回来再开[岸桶](upgrade/goodsopen.jpg)，沿白桦木带走回大厅。
+
+- T98 从 26147 到 27691 共 1545 刻，全程生命 20，气息 300。1774 个位置的方块种类不变，每刻核对 507 处无水，双气泡柱和清晨书桌保留。主窗于 26618 合好，26725 再次打开。三个容器合计开启 150 刻。
+- 每刻核对停船和两节踏板、岸灯信号 2、船桶两灯、岸桶空、副手两件、五支火把、鼠标空。27267 在船，27500 离船。以人物中心 X 在 11.7 至 13.3 内的服务端采样估算，北侧身体边缘到桶的净距离为 Z + 101.7。去程 8 点最小 0.19943，回程 7 点最小 0.22733 格。关服核对[货位](route98.json)及[岸站](shore98.json)，和 T89 相同，岸站工台和盘子只略过计时字段。
+- 冷开相邻开刻最大间隔 613.412 毫秒，刻内最高 237.374。操作段刻内 P95 6.705，最高 71.401 毫秒。2130 个渲染间隔 P95 52.723，峰值 154.097 毫秒。
+- [逐刻](t98.txt.gz) · [房间](room98.json) · [西窗](west98.json) · [物品](items98.txt)。运行 `python3 check.py 95 97 98`。T98 探针 SHA-256 为 `f3ad9ee7513d0dad886351ec263e30853070ea310ddffb073e59799ccc795809`，输出 level.dat 为 `a43d0c0d3d05664110bb26ebcf8cb0f43683131271eedbfe2a57704532b3d5c6`。

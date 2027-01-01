@@ -1,0 +1,192 @@
+{
+  "daytime": 49965,
+  "study": [
+    {
+      "Properties": {
+        "facing": "east"
+      },
+      "Name": "wayfarer:tide_clock"
+    },
+    {
+      "Properties": {
+        "facing": "east",
+        "folded": "true"
+      },
+      "Name": "wayfarer:roller_blind"
+    },
+    {
+      "Properties": {
+        "light": "0",
+        "facing": "east"
+      },
+      "Name": "wayfarer:cabin_sconce"
+    },
+    {
+      "Properties": {
+        "stage": "0",
+        "facing": "east",
+        "latched": "false",
+        "reverse": "false"
+      },
+      "Name": "wayfarer:valance"
+    },
+    {
+      "Properties": {
+        "stage": "0",
+        "facing": "east",
+        "latched": "false",
+        "reverse": "true"
+      },
+      "Name": "wayfarer:valance"
+    },
+    {
+      "Properties": {
+        "stage": "0",
+        "facing": "east",
+        "latched": "false",
+        "reverse": "false"
+      },
+      "Name": "wayfarer:valance"
+    }
+  ],
+  "vents": [
+    [
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      }
+    ],
+    [
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      },
+      {
+        "Properties": {
+          "drag": "false"
+        },
+        "Name": "minecraft:bubble_column"
+      }
+    ]
+  ],
+  "bunks": [
+    {
+      "Properties": {
+        "facing": "east"
+      },
+      "Name": "wayfarer:day_berth"
+    },
+    {
+      "Properties": {
+        "facing": "east"
+      },
+      "Name": "wayfarer:day_berth"
+    },
+    {
+      "Properties": {
+        "facing": "west"
+      },
+      "Name": "wayfarer:day_berth"
+    },
+    {
+      "Properties": {
+        "facing": "west"
+      },
+      "Name": "wayfarer:day_berth"
+    }
+  ]
+}

@@ -41,13 +41,17 @@ def replay(n):
     assert min(float(r[3]) for r in walk)==60 and room['feet'][1]==70
     clicks=[r[1:4] for r in data('RMB')]
     actions=[['26,','62,','-69']]*3+[['26,','60,','-69']]
-    if n=='94':
+    if n=='98':
+        actions=actions[:2]+[actions[3],['-28669943,','121,','12290064'],['12,','70,','-103']]
+        crossing(walk,data)
+    elif n=='94':
         actions=actions[:2]
     elif n!='91':
         actions.append(['18,','60,','-72'])
     assert clicks==actions
     menu=[k for k,g in groupby(r[13] for r in walk)]
-    assert menu==(['false'] if n=='94' else ['false','true','false'])
+    opens={'94':0,'98':3}.get(n,1)
+    assert menu==['false']+['true','false']*opens
     assert all(r[9:11]==['1111111','0111110'] for r in walk[-300:])
     assert len(room['circuit'])==14
     for x,y,properties in room['circuit']:
@@ -62,7 +66,7 @@ def replay(n):
         (r for r in walk if r[9] in ('0000000','1111111')),key=lambda r:r[9])]
     if n!='91':
         required=['1111111','0000000','1111111']
-        if n!='94':
+        if n not in ('94','98'):
             required.insert(0,'0000000')
         assert [k for k,t in settled]==required
         dawn(data('dawn'),walk,n)
@@ -89,6 +93,35 @@ def replay(n):
     print('cabinet ticks',sum(r[13]=='true' for r in walk))
     print('settled states',settled)
 
+def crossing(walk,data):
+    # Compare the returning ship and the original shore store, ignoring only the ticking clocks.
+    for key in ('shore','route'):
+        previous=json.loads((root.parent/'lamps'/f'{key}89.json').read_text())
+        current=json.loads((root/f'{key}98.json').read_text())
+        if key=='shore':
+            for item in (previous,current):
+                for cell in item['cabinet']:
+                    for field in ('Time','Clock'):
+                        cell.get('data',{}).pop(field,None)
+        assert previous==current
+
+    pier=data('pier')
+    assert [r[0] for r in pier]==[w[0] for w in walk]
+    assert [e[0] for e in data('OK')]==['aboard','ashore']
+    assert [e[1] for e in data('arrive')][-6:]==['desk','ship','hold','guard','goods','return']
+    assert all(r[3:]==['2','2','0','2','5','0'] for r in pier)
+    states=[(k,next(g)[0]) for k,g in groupby(pier,key=lambda r:r[1])]
+    assert [k for k,t in states]==['false','true','false']
+    assert {r[1] for r,w in zip(pier,walk) if w[13]=='true'}=={'false','true'}
+    at={e[1]:int(e[0]) for e in data('arrive')}
+    for src,dest in [('desk','ship'),('guard','goods')]:
+        # The north edge of the player must pass south of the end of the barrel (Z -102).
+        over=[w for w in walk if at[src]<=int(w[1])<=at[dest] and 11.7<=float(w[2])<=13.3]
+        margin=min(float(w[4])-.3-(-102) for w in over)
+        assert len(over)>=5 and margin>0 and min(float(w[3]) for w in over)>69.8
+        print(src,dest,len(over),'near barrel, minimum clearance',round(margin,5))
+    print('on ship',states)
+
 def dawn(rows,walk,n):
     assert [r[0] for r in rows]==[w[0] for w in walk]
     assert all(r[3]=='18' and r[7]=='false' for r in rows[40:])
@@ -101,7 +134,7 @@ def dawn(rows,walk,n):
     study=west['study']
     assert study[1]['Properties']['folded']=='true' and study[2]['Properties']['light']=='0'
     assert all(v['Properties']['stage']=='0' for v in study[3:])
-    if n=='94':
+    if n in ('94','98'):
         assert all(r[2:7]==['false','18','0','true','0'] for r in rows)
         return
     asleep=[i for i,r in enumerate(rows) if r[2]=='true']
