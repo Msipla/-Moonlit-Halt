@@ -1,0 +1,4 @@
+wayfarer-0.9.0-crossing.14.jar 62858c95da6112d4d6a7b96d18108054e0512b94144d9c711a05fb6cf6212fb1
+wayfarer-0.9.0-crossing.15.jar 75a82f653f8704c40d62e7a231ebd594f5e1678a3fd2983dd8455b3b366e4bd6
+only modified entries ['dev/mispla/wayfarer/Assembly.class', 'dev/mispla/wayfarer/Hull.class', 'fabric.mod.json']
+no other changes among 772 entries

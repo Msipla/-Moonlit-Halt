@@ -351,18 +351,28 @@ final class Hull {
         return new Site(origin, area, null, null);
     }
 
+    // VS 2.4.11 replaces source cells in iteration order after copying. Replacing
+    // the upper door first breaks the lower half and drops a second door.
+    static void select(LinkedHashSet<BlockPos> selection,BlockPos pos,BlockState state) {
+        selection.add(pos);
+        if(state.getBlock() instanceof DoorBlock && state.getValue(DoorBlock.HALF)==DoubleBlockHalf.LOWER) {
+            var upper=pos.above();
+            if(selection.remove(upper))selection.add(upper);
+        }
+    }
+
     static String launch(ServerLevel w, BlockPos click, Player player,int options) {
         Design plan=Design.setting(options);
         var kit=build(options);
         var site=survey(w, click, player, plan, kit);
         if (!site.clear()) return site.reason();
         var origin=site.origin();
-        Set<BlockPos> selection = new HashSet<>();
+        var selection = new LinkedHashSet<BlockPos>();
         try {
             kit.blocks.forEach((p,state)-> {
                 var dest = origin.offset(p);
                 if(!w.setBlock(dest,state,Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE)) throw new IllegalStateException("Deployment blocked");
-                selection.add(dest);
+                select(selection,dest,state);
             });
             var drive=(Drive)w.getBlockEntity(origin);
             drive.claim(player);

@@ -3,6 +3,7 @@ package dev.mispla.wayfarer;
 import io.netty.buffer.Unpooled;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
@@ -14,6 +15,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.WrittenBookItem;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.border.WorldBorder;
 
 /** In-memory vanilla item, NBT and packet checks. Does not open a save or a window. */
@@ -28,6 +32,22 @@ public final class VoyageTest {
 
     private static final LogStamp DAWN = new LogStamp(0,
         new net.minecraft.resources.ResourceLocation("minecraft", "ocean"), "雨");
+
+    private static void doorOrder() {
+        var bottom = new BlockPos(-16, 72, -42);
+        var lower = Blocks.WARPED_DOOR.defaultBlockState();
+        var upper = lower.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER);
+        for (boolean descending : new boolean[]{true, false}) {
+            var order = new LinkedHashSet<BlockPos>();
+            Hull.select(order, descending ? bottom.above() : bottom, descending ? upper : lower);
+            require(order.size() == 1, "selection must not pull in unselected neighbours");
+            Hull.select(order, bottom.west(), Blocks.STONE.defaultBlockState());
+            Hull.select(order, descending ? bottom : bottom.above(), descending ? lower : upper);
+            var positions = List.copyOf(order);
+            require(positions.size() == 3 && positions.contains(bottom.west()) && positions.contains(bottom)
+                && positions.indexOf(bottom) < positions.indexOf(bottom.above()), "move lower door first");
+        }
+    }
 
     private static void dockedCabins() {
         var windows = new Waterline.Volumes();
@@ -269,6 +289,7 @@ public final class VoyageTest {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
         damage();
+        doorOrder();
         dockedCabins();
         landfall();
         compass();

@@ -421,7 +421,9 @@ final class Assembly {
             drive.custom(plan.room,plan.motors);
             drive.rig=rig;
             drive.terrace.survey(plan);
-            var ship=ShipAssembler.assembleToShip(w,new HashSet<>(plan.blocks.keySet()),1.0);
+            var selection=new LinkedHashSet<BlockPos>();
+            plan.blocks.forEach((pos,state)->Hull.select(selection,pos,state));
+            var ship=ShipAssembler.assembleToShip(w,selection,1.0);
             ship.setStatic(true);
             id=ship.getId();
         } catch(RuntimeException | AssertionError ex){
