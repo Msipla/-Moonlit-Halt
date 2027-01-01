@@ -146,7 +146,7 @@
   "hint.wayfarer.pocket.return_here": "Tap hub to return %s to the lit dish",
   "hint.wayfarer.pocket.check_tools": "Several rests · Aim at a dish to check its name",
   "message.wayfarer.carousel.returned": "Put back %s × %s · %s left in hand",
-  "message.wayfarer.carousel.feed_rim": "Press calling · Tap an empty dish, no sample needed",
+  "message.wayfarer.carousel.feed_rim": "Press needs %s · Tap an empty dish, no sample needed",
   "hint.wayfarer.pocket.feed": "Press needs %s × %s · Aim at the lit rim",
   "hint.wayfarer.pocket.feed_here": "Press needs %s × %s · Fill this dish",
   "hint.wayfarer.pocket.return_hub": "Tap the hub to return a tool or refill a sample",

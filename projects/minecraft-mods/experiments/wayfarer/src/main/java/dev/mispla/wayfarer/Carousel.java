@@ -298,7 +298,8 @@ final class Carousel extends BaseEntityBlock {
                     int before=held.getCount();
                     int home=returnToMark(held);
                     if(home<0){
-                        say(p,spare(held,-1)>=0&&partNeed(held)>0?"feed_rim":returnMiss(held));
+                        if(spare(held,-1)>=0&&partNeed(held)>0)say(p,"feed_rim",held.getItem().getDescription());
+                        else say(p,returnMiss(held));
                         return;
                     }
                     showReceipt(home);
