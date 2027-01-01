@@ -1,0 +1,5 @@
+{Motion: 0, LastStop: 1, Port: 0, Step: 0, Clock: 3440L, Distribute: 1b, Travel: 3, Rest: 0b, Nearest: 1b, keepPacked: 0b, x: 34, Parked: 0b, y: 72, z: 57, id: "wayfarer:shuttle", Job: "IDLE", Power: 0b, Feed: 0b}
+{keepPacked: 0b, x: 35, y: 71, Items: [{Slot: 0b, id: "minecraft:coal", Count: 1b, tag: {display: {Name: '{"text":"船煤"}'}}}], z: 57, id: "minecraft:barrel"}
+{keepPacked: 0b, x: 36, y: 71, Items: [], z: 57, id: "minecraft:barrel", Lock: "试验封条"}
+{keepPacked: 0b, x: 37, y: 71, Items: [], z: 57, id: "minecraft:barrel"}
+bag [{Slot: 3b, id: "wayfarer:link_rule", Count: 1b}, {Slot: 4b, id: "minecraft:iron_nugget", Count: 1b}]

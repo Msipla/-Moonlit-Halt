@@ -1,0 +1,34 @@
+0 READY zh_cn 面包
+1 8 cmd tp @a 34.95 71 59.5 180 10
+9 6 cmd setblock 34 71 57 minecraft:cut_copper
+15 6 cmd setblock 34 72 57 wayfarer:shuttle[facing=east]{Travel:3,Distribute:1b,Nearest:1b}
+21 8 cmd setblock 35 71 57 minecraft:barrel[facing=up]{LootTable:"minecraft:empty",LootTableSeed:13L}
+29 6 cmd setblock 36 71 57 minecraft:barrel[facing=up]{Lock:"试验封条"}
+35 6 cmd setblock 37 71 57 minecraft:barrel[facing=up]
+41 6 cmd setblock 35 72 57 minecraft:torch
+47 6 cmd item replace entity @a hotbar.1 with minecraft:coal{display:{Name:'{"text":"船煤"}'}}
+53 40 rec still
+93 12 aim 1 34.5 72.5625 57.5
+105 15 tap
+105 RAY class_2339{x=34, y=72, z=57} (34.499139160330785, 72.5625, 57.49671818113917) up 1 coal SUCCESS
+120 12 aim 8 34.5 72.5625 57.5
+132 12 mark send
+144 16 tap
+144 RAY class_2339{x=34, y=72, z=57} (34.499139160330785, 72.5625, 57.49671818113917) up 0 air SUCCESS
+160 16 shot stopped
+161 已将截图保存为stopped.png
+176 17 get
+176 bag 3.link_rule=1|4.iron_nugget=1| eye (34.95, 72.62000000476837, 59.5) hit (34.499139160330785, 72.5625, 57.49671818113917)
+193 15 aim 8 35.5 72.45 57.5
+208 7 mark clear
+215 8 mine start
+215 Mine class_2339{x=35, y=72, z=57} -
+223 12 aim 8 36.31 72.2 57.5
+235 11 shot out
+236 已将截图保存为out.png
+246 21 get
+246 bag 3.link_rule=1|4.iron_nugget=1| eye (34.95, 72.62000000476837, 59.5) hit (37.33010848609126, 71.88515595352456, 56.0)
+267 30 aim 8 35.5 72.1 57.5
+297 40 get
+297 bag 3.link_rule=1|4.iron_nugget=1| eye (34.95, 72.62000000476837, 59.5) hit (35.605967940051215, 72.0, 57.11541215105763)
+337 10 end

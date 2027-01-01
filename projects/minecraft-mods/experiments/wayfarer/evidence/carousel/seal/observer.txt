@@ -1,0 +1,17 @@
+ String sealed(ServerLevel w,BlockPos pos){
+  if(!(w.getBlockEntity(pos) instanceof BarrelBlockEntity barrel))return "-";
+  var state=barrel.saveWithoutMetadata();
+  var list=state.getList("Items",10);
+  var out=(state.contains("LootTable")?"loot":state.contains("Lock")?"lock":"open")+":"+list.size();
+  for(int i=0;i<list.size();i++)out+="|"+item(ItemStack.of(list.getCompound(i)));
+  return out;
+ }
+ void sample(net.minecraft.server.MinecraftServer srv){
+  if(!record||srv.getPlayerList().getPlayers().isEmpty())return;
+  var w=srv.overworld();var p=srv.getPlayerList().getPlayers().get(0);
+  try{
+   if(states==null){states=new PrintWriter("states.csv");states.println("world,step,mark,mode,hp,distribute,nearest,job,motion,travel,port,last,tray,first,second,third,stop,block,bag,startGapNs,tickNs");}
+   var r=w.getBlockEntity(b)==null?new net.minecraft.nbt.CompoundTag():w.getBlockEntity(b).saveWithoutMetadata();
+   states.println(String.join(",",String.valueOf(w.getGameTime()),""+step,mark,p.gameMode.getGameModeForPlayer().getName(),""+p.getHealth(),""+r.getBoolean("Distribute"),""+r.getBoolean("Nearest"),r.getString("Job"),""+r.getInt("Motion"),""+r.getInt("Step"),""+r.getInt("Port"),""+r.getInt("LastStop"),inv((Container)w.getBlockEntity(b)),sealed(w,a),sealed(w,bench),sealed(w,bench.east()),""+r.contains("Stop"),w.getBlockState(a.above()).getBlock().toString(),inv(p.getInventory()),""+startGap,""+(System.nanoTime()-serverStart)));states.flush();
+  }catch(Exception e){log(e);}
+ }
