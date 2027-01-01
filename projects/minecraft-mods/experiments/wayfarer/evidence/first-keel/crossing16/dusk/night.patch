@@ -1,0 +1,68 @@
+--- StockLift.java
++++ StockLift.java
+@@ -17,6 +17,7 @@
+     volatile Vec3 focus;
+     volatile String request;
+     String painted;
++    boolean widths;
+     void require(boolean valid,String why){if(!valid)throw new IllegalStateException(why);}
+     @Override public void onInitializeClient(){
+         super.onInitializeClient();
+@@ -34,6 +35,14 @@
+         ClientTickEvents.END_CLIENT_TICK.register(c->{
+             var aim=focus;
+             if(aim==null||c.player==null||c.screen!=null||done)return;
++            if(!widths){
++                widths=true;
++                String hint="舷桥锁定1格 · 确认接岸再走 · 空手点桥座收回";
++                for(String stop:new String[]{"","岸边净空不足","桥面有人或物品，请先让开","舷桥超出本船已加载范围"}){
++                    String message=hint+(stop.isEmpty()?"":" · "+stop);
++                    say("width "+c.font.width(message)+" panel="+Instruments.fit(c.font,message,274));
++                }
++            }
+             var v=aim.subtract(c.player.getEyePosition());
+             c.player.setYRot((float)Math.toDegrees(Math.atan2(-v.x,v.z)));
+             c.player.setXRot((float)Math.toDegrees(-Math.atan2(v.y,v.horizontalDistance())));
+@@ -64,6 +73,34 @@
+         var q=ship.getShipToWorld().transformPosition(new Vector3d(k.getX()+x,k.getY()+y,k.getZ()+z));
+         if(player)move(p,q.x,q.y,q.z);else focus=new Vec3(q.x,q.y,q.z);
+     }
++    int samplesEvening,samplesMorning;
++    // Fixed items on both walls are outside the moving glasshouse. Test actual scheduled ticks.
++    void watch(ServerPlayer p){
++        var w=p.serverLevel();var k=d.getBlockPos();
++        if((stage==7||stage==9)&&age==10){
++            require(d.slide.moving(),"no active slide");
++            w.setDayTime(stage==7?14500:6000);
++            say("sky "+w.getDayTime()+" during "+stage+" t="+tick);
++        }
++        int slats=0,lights=0;
++        for(int x:new int[]{-4,4}){
++            for(int z:new int[]{-15,-14})
++                if(w.getBlockState(k.offset(x,3,z)).getValue(Furniture.FOLDED))slats++;
++            for(int z:new int[]{-16,-13}){
++                var s=w.getBlockState(k.offset(x,3,z));
++                if(s.is(Furnishing.SCONCE.block())&&s.getValue(Interior.LIGHT)==2)lights++;
++            }
++        }
++        if(age%10==0)say("watch "+tick+" folded="+slats+" lit="+lights+" moving="+d.slide.moving());
++        if(stage==6&&age==39)require(slats==4&&lights==0,"daylight");
++        if(stage==7&&d.slide.moving()&&slats==0&&lights==2)samplesEvening++;
++        if(stage==9&&d.slide.moving()&&slats==4&&lights==0)samplesMorning++;
++        if(stage==8&&age==40)require(slats==0&&lights==2&&samplesEvening>0,"night");
++        if(stage==10&&age==40){
++            say("concurrent night="+samplesEvening+" day="+samplesMorning);
++            require(slats==4&&lights==0&&samplesMorning>0,"dawn");
++        }
++    }
+     @Override void test(ServerPlayer p){
+         if(stage<5){super.test(p);return;}
+         tick++;age++;
+@@ -78,6 +115,7 @@
+             target(p,4.5,7.04,12.5,true);target(p,0,8.7,6,false);next();return;
+         }
+         require(Drive.aboard(p)==d&&d.ownedBy(p)&&d.docked(),"not the original owner, ship or berth");
++        watch(p);
+         if(stage==6){
+             if(age==16){inspect(p,false);request="low";}
+             if(age==40){

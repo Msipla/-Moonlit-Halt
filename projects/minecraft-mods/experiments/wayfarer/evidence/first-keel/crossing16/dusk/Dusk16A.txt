@@ -1,0 +1,98 @@
+stage=1 at=25
+status 1 40 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+PASS launch null
+stage=2 at=50
+status 2 80 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+stage=3 at=108
+status 3 120 (0.5, 72.0, -16.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+id class_2338{x=-28669952, y=119, z=12290048} owner=true berth=class_2338{x=-28669943, y=121, z=12290061} hold=class_2338{x=-28669943, y=121, z=12290064}
+stage=4 at=138
+status 4 160 (0.49999989941716194, 70.5300864881321, -16.49999599903822) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+status 4 200 (0.5000007078051567, 69.9321332601117, -16.500879604369402) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+status 4 240 (0.49999992176890373, 69.93213326011409, -16.500879218801856) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+stage=5 at=241
+stock size 4771
+stock library cells 112 reversible cargo true null
+stock garden cells 136 reversible cargo true null
+stage=6 at=276
+width 188 panel=舷桥锁定1格 · 确认接岸再走 · 空手点桥座收回
+width 252 panel=舷桥锁定1格 · 确认接岸再走 · 空手点桥座收回 · 岸边净空不足
+width 306 panel=舷桥锁定1格 · 确认接岸再走 · 空手点桥座收回 · 桥面有人或物品…
+width 297 panel=舷桥锁定1格 · 确认接岸再走 · 空手点桥座收回 · 舷桥超出本船已…
+watch 286 folded=4 lit=0 moving=false
+verified 292 raised=false cells=136 owner=true y=74.93214408672917
+已将截图保存为Dusk16A-low.png
+watch 296 folded=4 lit=0 moving=false
+watch 306 folded=4 lit=0 moving=false
+watch 316 folded=4 lit=0 moving=false
+stage=7 at=316
+slide 322 7 true cargo=136
+sky 14500 during 7 t=326
+watch 326 folded=4 lit=0 moving=true
+slide 328 7 true cargo=136
+slide 334 7 true cargo=136
+watch 336 folded=2 lit=0 moving=true
+slide 340 7 true cargo=136
+watch 346 folded=1 lit=0 moving=true
+slide 346 7 true cargo=136
+slide 352 7 true cargo=136
+watch 356 folded=0 lit=0 moving=true
+slide 358 7 true cargo=136
+slide 364 7 true cargo=136
+watch 366 folded=0 lit=2 moving=true
+slide 370 7 true cargo=136
+watch 376 folded=0 lit=2 moving=true
+slide 376 7 true cargo=136
+slide 382 7 true cargo=136
+watch 386 folded=0 lit=2 moving=true
+slide 388 7 true cargo=136
+slide 394 7 true cargo=136
+watch 396 folded=0 lit=2 moving=true
+slide 400 7 true cargo=136
+watch 406 folded=0 lit=2 moving=true
+slide 406 7 true cargo=136
+slide 412 7 true cargo=136
+verified 415 raised=true cells=136 owner=true y=74.93214408673333
+stage=8 at=415
+watch 425 folded=0 lit=2 moving=false
+已将截图保存为Dusk16A-raised.png
+watch 435 folded=0 lit=2 moving=false
+watch 445 folded=0 lit=2 moving=false
+watch 455 folded=0 lit=2 moving=false
+stage=9 at=456
+slide 462 9 true cargo=136
+sky 6000 during 9 t=466
+watch 466 folded=0 lit=2 moving=true
+slide 468 9 true cargo=136
+slide 474 9 true cargo=136
+watch 476 folded=2 lit=2 moving=true
+slide 480 9 true cargo=136
+watch 486 folded=3 lit=2 moving=true
+slide 486 9 true cargo=136
+slide 492 9 true cargo=136
+watch 496 folded=4 lit=2 moving=true
+slide 498 9 true cargo=136
+slide 504 9 true cargo=136
+watch 506 folded=4 lit=0 moving=true
+slide 510 9 true cargo=136
+watch 516 folded=4 lit=0 moving=true
+slide 516 9 true cargo=136
+slide 522 9 true cargo=136
+watch 526 folded=4 lit=0 moving=true
+slide 528 9 true cargo=136
+slide 534 9 true cargo=136
+watch 536 folded=4 lit=0 moving=true
+slide 540 9 true cargo=136
+watch 546 folded=4 lit=0 moving=true
+slide 546 9 true cargo=136
+slide 552 9 true cargo=136
+verified 555 raised=false cells=136 owner=true y=74.93214408673985
+stage=10 at=555
+watch 565 folded=4 lit=0 moving=false
+已将截图保存为Dusk16A-return.png
+watch 575 folded=4 lit=0 moving=false
+watch 585 folded=4 lit=0 moving=false
+watch 595 folded=4 lit=0 moving=false
+concurrent night=51 day=51
+verified 596 raised=false cells=136 owner=true y=74.93214408674193
+PASS fresh garden cycle 596

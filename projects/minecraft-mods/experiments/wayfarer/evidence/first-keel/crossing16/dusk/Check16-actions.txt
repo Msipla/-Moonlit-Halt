@@ -1,0 +1,21 @@
+stage 5 step=0 ms=0
+new planks 4 oak_planks
+已将截图保存为Check16-notice.png
+selected 带着家去远行 t=967
+stage 6 step=0 ms=6087
+hover root 235,168 烧出铜锭，翻配方书找联动尺。做指南针再找航行控制台。
+seen root raw mouse=470.0,336.0
+已将截图保存为Check16-root.png
+hover measure 263,155 拿到联动尺。在岸上按尺子提示的键看自建图纸。依次点两座递送台，还能把它们连起来。
+seen measure raw mouse=526.0,310.0
+已将截图保存为Check16-measure.png
+hover helm 263,182 拿到航行控制台。把铁块嵌在甲板底层，控制台装在铁块上。船头朝北，给岸边留出空隙。
+seen helm raw mouse=526.0,364.0
+已将截图保存为Check16-helm.png
+hover motor 291,182 拿到巡航推进器，接入船体。拆掉临时支架，站在船外，主手拿联动尺右击控制台，先看预览。
+seen motor raw mouse=582.0,364.0
+已将截图保存为Check16-motor.png
+stock size 4771
+stock library cells 112 reversible cargo true null
+stock garden cells 136 reversible cargo true null
+stage 9 step=0 ms=10777

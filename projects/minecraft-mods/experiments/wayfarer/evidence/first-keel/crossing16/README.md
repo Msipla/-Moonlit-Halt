@@ -8,3 +8,5 @@
 - 不含首载支撑、精确停靠、铁粒分拣和退货试验。冷启坠落和长帧仍阻断试玩。未晋级主线。
 
 [构建](build.txt) · [成包检查](checks.txt) · [改动边界](delta.txt) · [逐条目对比](check16.py)。Minecraft 1.20.1 Fabric，Java 17，Gradle 8.12，3,024 条航行模拟与 366 份 JSON 通过。0.9.0-crossing.16 SHA-256 为 `1bbc65c49ad4268c82f9d3a3fdcddc82442d9d45334b2a971fa2b2142c174c6c`。772 项中九项变化，Hull 和 Assembly 与第十五版逐字节相同。此处只报告构建和内容核对。
+
+[同包实机复核](dusk/README.md)已覆盖升降中切换暮色与白天、门的关服读盘，以及第十三版进度页重开。
