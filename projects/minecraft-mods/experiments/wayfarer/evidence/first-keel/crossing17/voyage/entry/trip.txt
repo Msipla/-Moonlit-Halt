@@ -1,0 +1,18 @@
+trace Arrive17.txt.gz
+frame 716 median/p95/p99/max ms 30.548 47.16 71.537 217.743 over250 0 at step/tick 5
+start 511 median/p95/p99/max ms 49.994 52.39 86.173 413.671 over250 1 at step/tick 10609
+entry 125 y range 69.92000053686603 69.92000053686606
+arrival 105 y range 69.92000053686604 69.92000053686606
+probe failures []
+arrivals ['lip', 'ashore', 'awning', 'turn', 'tread', 'return']
+cross 374 ticks 10738 11111
+bridge [('2', 10738), ('1', 11018), ('0', 11024)] aboard [('true', 10738), ('false', 10845), ('true', 10946)] water [('false', 10738)]
+ground [('true', 10738), ('false', 10950), ('true', 10951)]
+world Arrive17.txt.gz
+entry ground, then aboard if on server [(['true', 'false'], '1'), (['true', 'true'], '24')]
+arrival ground, then aboard if on server [(['true'], '1')]
+section from first sample 10737 11111
+render 577 median/p95/p99/max ms 29.983 45.74 60.325 107.363 over250 0 at step/tick 337
+server START 374 median/p95/p99/max ms 50.003 52.094 54.87 72.806 over250 0 at step/tick 10964
+ashore peak X 14.642433267686737 min Y 69.92000003641219
+off ground [('10950', '11.655694286314771', '70.0')]
