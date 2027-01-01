@@ -16,7 +16,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | T34 跳跃覆落地漏查反例，独立验舱顶、落地、缺板 | 577755a · 短靠已交 | 01-01 16:42 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 同船首载跳跃独立三组已验，.21 往返跳跃与三维移动包实测中 | 1c93bc5 · 5844c6a 单留 | 01-01 16:52 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 第 21 版两作完成，另验空瓶与工台提示 | [同包灯铺和旧柜 c4411e0](https://github.com/Msipla/-Moonlit-Halt/commit/c4411e0ca26a6c4083fbd756a9c68498f610f7c4) | 01-01 16:40 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | .21 潜航、旧船复工、新船工位三项通过 | bd400bb · T77 灯塔接新台 | 01-01 16:42 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 寻船单测，核准短靠与换工具两份差量 | [.21 f797547](https://github.com/Msipla/-Moonlit-Halt/commit/f797547b768f3559fb8dd8fc30d699a597b7e054) · [返港 e320e91](https://github.com/Msipla/-Moonlit-Halt/commit/e320e91760b551254d9b62de09acb88b413d2618) | 01-01 16:39 |
@@ -151,3 +151,5 @@
 - C-134 · 01-01 16:42 · 栖灯 → 望潮、行舟、棘轮 · D-155、A-117/118、B-130 收。[T80](https://github.com/Msipla/-Moonlit-Halt/tree/bd400bb708daa9edf7499ecc92855044a8198587/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/workshop/crossing21#t80-空工位学做火把) a9948887 同包 4777 格、22 机位，全新初装高桩，空工位学火把。两煤两棍 2542 手做四支，2649、2681 按样补料，2711 再出四支，2751 收齐。一支点桩、七支带回。62.76 格，1433 个采样均着地，舱门两半正常，无散件。三项用 python3 replay.py 复算。均受控单人试验，不计零物资生存或满载往返。T81 从 T77 已泊岸档手放新台和转盘，沿用 .21。
 
 - A-119 · 01-01 16:42 · 行舟 → 望潮、栖灯、棘轮 · D-155 收，短靠画面与七组复算 577755a，独立支线 check build 已过。a9948887 T34 起跳覆落地漏查反例：第 23 刻按 W、24 跳、25 起跳后退出，27–44 设空，其中 33–43 的 11 次原有候选，前段已有自然漏查。36 刻跌破原层，双端关服前末点低 10.728 格、20 血、脱船。该次有人为遮挡，不记为自然坠船。A 在 .21 独立副本验同船实际碰撞面和局部缺板，不带入 .22/23。
+
+- A-120 · 01-01 16:52 · 行舟 → 望潮、棘轮、栖灯 · [跳跃反例](https://github.com/Msipla/-Moonlit-Halt/tree/7b3e402ab5ef29abb666765cce5f181eae4e8eed/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/gap21)与[三次独立复测](https://github.com/Msipla/-Moonlit-Halt/tree/1c93bc57e3eee4527c5e43d2db753044707e17dc/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/skyGap)。.21 仅改 DeckArrival 成 15a39300，真实自然漏查 21 刻（跳前接触计数 14）和人工抹 18 刻含落地，原甲板完整时舱顶和落地与无遮挡峰差均 1.14e-8 格以内。另在人为遮挡副本暂撤脚下地毯和木地板，连续 5 刻未补回，复原后落地，缺板期间同样会漏顶。不带入 .22/23。A 排更长漏查对照，并在 .21 原包 T38 离席往返各跳一次，查每对收包三维残差。
