@@ -1,0 +1,105 @@
+{
+  "landing": {
+    "Properties": {
+      "axis": "y"
+    },
+    "Name": "minecraft:stripped_spruce_wood"
+  },
+  "cabinet": [
+    {
+      "block": {
+        "Properties": {
+          "facing": "west",
+          "open": "false"
+        },
+        "Name": "minecraft:barrel"
+      },
+      "data": {
+        "keepPacked": 0,
+        "x": 12,
+        "y": 70,
+        "Items": [],
+        "z": -103,
+        "id": "minecraft:barrel"
+      }
+    },
+    {
+      "block": {
+        "Properties": {
+          "facing": "west"
+        },
+        "Name": "wayfarer:pattern_press"
+      },
+      "data": {
+        "keepPacked": 0,
+        "x": 13,
+        "Parked": 0,
+        "y": 70,
+        "Items": [],
+        "Time": 9206,
+        "z": -103,
+        "Step": 0,
+        "id": "wayfarer:pattern_press"
+      }
+    },
+    {
+      "block": {
+        "Properties": {
+          "facing": "west"
+        },
+        "Name": "wayfarer:carousel"
+      },
+      "data": {
+        "Front": 0,
+        "Selection": -1,
+        "Ticks": 0,
+        "Stopping": 0,
+        "Clock": 9206,
+        "Waiting": 0,
+        "keepPacked": 0,
+        "x": 14,
+        "y": 70,
+        "Items": [],
+        "z": -103,
+        "id": "wayfarer:carousel",
+        "Powered": 0
+      }
+    }
+  ],
+  "terrace": [
+    {
+      "Properties": {
+        "facing": "west",
+        "signal": "2"
+      },
+      "Name": "wayfarer:berth_lamp"
+    },
+    {
+      "Properties": {
+        "facing": "south",
+        "folded": "false"
+      },
+      "Name": "wayfarer:drop_table"
+    },
+    {
+      "Properties": {
+        "facing": "south",
+        "folded": "false"
+      },
+      "Name": "wayfarer:drop_table"
+    },
+    {
+      "Properties": {
+        "light": "2"
+      },
+      "Name": "wayfarer:reading_lamp"
+    },
+    {
+      "Properties": {
+        "facing": "south",
+        "crop": "herbs"
+      },
+      "Name": "wayfarer:herb_box"
+    }
+  ]
+}
