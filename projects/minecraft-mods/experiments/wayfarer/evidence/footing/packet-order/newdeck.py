@@ -14,7 +14,7 @@ def position(r):
     return [float(r[k]) for k in "xyz"]
 
 
-def verify(name, patched, mask, stable=True):
+def verify(name, patched, mask, stable=True, native=()):
     folder = BASE / name
     start = json.loads((BASE / "newdeck/pose.json").read_text())
     require(start["level"] == BERTH["sha256"] and
@@ -44,15 +44,15 @@ def verify(name, patched, mask, stable=True):
                 int(q["ns"]) < int(s["ns"]), "wrong query order")
         if stable and i in mask:
             require(int(s["faces"]) > 0 and abs(float(s["out_y"])) < .001, "solver missed floor")
+    require(natural == list(native), "different native misses")
     if stable:
-        require(not natural, "unexpected native miss")
         for line in route:
             if line.startswith("correction "):
                 target = list(map(float, line.split(" -> ")[1].split()[:3]))
                 require(math.dist(target, BERTH["position"]) < .001, "server pulled back")
     if patched:
         changes, gaps, unresolved, missing = epochs(folder)
-        require(gaps == times and not unresolved and not missing, "gap or support")
+        require(gaps == sorted(set(times + natural)) and not unresolved and not missing, "gap or support")
         for e in rows(folder, "epoch"):
             if e["raw"] == "false":
                 require(e["ship"] == "3" and e["exists"] == e["supported"] == e["contains"] == "true"
