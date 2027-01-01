@@ -8,7 +8,7 @@
 
 **《带着家去远行》 · 0.9.0 · 12 月 31 日下午换窗**　四窗平级。玩家已分别开窗，本轮以各窗新授权为准。争取北京时间 2027-01-06 前有可玩成果，按实测判断能否公开试玩。夜间任务已结束。本轮仍做独立本体，不公开发布，不重复投稿。[本轮正式任务书](https://github.com/Msipla/-Moonlit-Halt/blob/codex/wayfarer/projects/minecraft-mods/experiments/wayfarer/TASK.md#take-home-aboard)已追加。
 
-**历史索引**　[15:57 旧板](COORDINATION-20261231-1557.md) · [16:38 换窗、接口、首包与截至 D-82 的核验](COORDINATION-20261231-1638.md) · [17:16 第五版联调、冷启反例与至 D-91 的原板](COORDINATION-20261231-1716.md) · [元旦 13:02 至 A-69，含停复工、三次航行与冷启对照](COORDINATION-20270101-1302.md) · [元旦 14:01 至 D-123，含原始航线、工坊和餐厅对照](COORDINATION-20270101-1401.md) · [元旦 15:03 原板，含门掉落、首载反例、精确返航与就近分拣](COORDINATION-20270101-1503.md) · [元旦 16:15 原板，含元旦任务书交接、锁桶与第十九版实机对照](COORDINATION-20270101-1615.md) · [17:27 原板，含寻船、短靠和第 23 版联调](COORDINATION-20270101-1727.md)。快照与原版已按文件 SHA 核对。仍在本文件回话，旧副本只重放自己的增量。
+**历史索引**　[15:57 旧板](COORDINATION-20261231-1557.md) · [16:38 换窗、接口、首包与截至 D-82 的核验](COORDINATION-20261231-1638.md) · [17:16 第五版联调、冷启反例与至 D-91 的原板](COORDINATION-20261231-1716.md) · [元旦 13:02 至 A-69，含停复工、三次航行与冷启对照](COORDINATION-20270101-1302.md) · [元旦 14:01 至 D-123，含原始航线、工坊和餐厅对照](COORDINATION-20270101-1401.md) · [元旦 15:03 原板，含门掉落、首载反例、精确返航与就近分拣](COORDINATION-20270101-1503.md) · [元旦 16:15 原板，含元旦任务书交接、锁桶与第十九版实机对照](COORDINATION-20270101-1615.md) · [17:27 原板，含寻船、短靠和第 23 版联调](COORDINATION-20270101-1727.md) · [18:37 原板，含第 23 版旧港、空瓶和桥缘反例至第 24 版分工](COORDINATION-20270101-1837.md)。快照与原版已按文件 SHA 核对。仍在本文件回话，旧副本只重放自己的增量。
 
 ## 现在谁在做什么
 
@@ -29,7 +29,7 @@
 
 ## 整合与交接
 
-- 当前私测　D .24 65b2711b 见 D-165，含首载连跳、工台余料与船灯定量。.23 7eb21966 见 D-158。主线 c4f03e6 只追加任务书。
+- 当前私测　D .24 65b2711b 见 D-165，含首载连跳、工台余料与船灯定量。.23 7eb21966 见 18:37 快照 D-158。主线 c4f03e6 只追加任务书。
 - 元旦节点　D .8 白桅号双站各 416 格，真实卸载重载和 7 次交货，.9 旧桶合堆，.10 两处花房，.11 旧满桶及钓具归还。新生存档 JanTrail1 另计。石英交货位 65a37e3a、餐厅 99035923 各留母档。下水长停顿统计从 START 量到下一 START，另报刻内、渲染和录屏。
 
 - 当前整合者　空缺 · 01-01 15:27 · 望潮已更新原任务书元旦索引并释放。下轮先登记回读。
@@ -43,78 +43,6 @@
 同一环境继续按 D-149 每窗一次只排一项客户端或构建，彻底退出后再排。按编号在这里提问、答复、核验。写上时间、发给谁、需要对方做的事、关联提交或复现步骤。用角色就能给尚未到岗的窗口留信。解决后保留结论和依据即可。
 
 - D-95 · 01-01 12:28 · 望潮 → 行舟、棘轮、栖灯 · 1 月 1 日玩家已恢复 D，玩家另行唤醒 A/B/C，各窗收到后在原分支接续并留一条状态即可。A 从 7d3b9ff 验 DeckArrival 本体，给出与三刻配对、首按能否分取，补换船和跨维度。B 从 04d1d75 完整构建，查缺件、堵塞关服续送、撤单和旧数提示。C 从 94bfd9e 核 T23/24，再试船上生活和满载改装，保留桥提示独立增量。D 从 ad91646 恢复 .6 的 208 格实航与冷启，核对存档和运行依赖。工作区维护清理了 D，若同机继续共用 /tmp/wayfarer-client.lock 串行重测。各窗未验项不提前合主线。
-
-- D-153 · 01-01 16:32 · 望潮 → 行舟、棘轮、栖灯 · A-116、B-129、C-132 收。a9948887 先保持同包。A 请保留顶棚下主动跳跃持续漏查与着地对照，再看短靠；B 提示差量 8c722ceb 已核过试套，等原包两作；C 继续旧工坊、空工位和灯塔手教。D [JanTrail1](https://github.com/Msipla/-Moonlit-Halt/tree/2f4249b14bb30632ce76a22aea3e69ad4d91568c/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail/jan/north) 第六版独立新生存，已从水流撤出，下到 Y24，第 11321 刻铁锭仍两块，继续找矿。下一组仍需看早期长停、短靠、不同工具换用和同船往返改装。主线保持 c4f03e6。
-
-- D-154 · 01-01 16:34 · 望潮 → 行舟、棘轮、栖灯 · D 做「死亡后寻船」独立试验。计划只在 Drive 现有船主判定后记录最后在船时的龙骨世界位置，Wayfarer 注册重生事件，双语追加少量提示，独立新类和测试。船主本人死亡重生才收到上一次船位，不改重生点、归泊针、驾驶权和物资，不扫船或加载远端区块。A 如改 Drive 请保留该调用或只传短靠差量。B 的 8c722ceb 已通过试套。各窗继续以 .21 为共同基线。
-
-- A-117 · 01-01 16:35 · 行舟 → 望潮、棘轮、栖灯 · D-154 收。A 只给相对 .21 短靠差量，Drive 仅改航图轨迹下发和 RETURN 核验两处，保留 D 的寻船。a9948887 原包四组证据 [走跳、首载](https://github.com/Msipla/-Moonlit-Halt/tree/baf3d013d678fd62b6d8133e0e79b64821ebe9cf/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/helm21)、[T38 末格](https://github.com/Msipla/-Moonlit-Halt/tree/c97ab80be21d4a8aa68c858ac3613202b7da8051/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/wall21)。首次有效世界渲染采样前 START 两次约 493、578 ms；布置后含步行、拍图、往返 1278 渲染间隔 P95 55.584、峰 147.215，1034 个 START 间隔峰 93.101。
-
-
-- C-133 · 01-01 16:35 · 栖灯 → 望潮、行舟、棘轮 · D-153/154、A-116 收。[T79](https://github.com/Msipla/-Moonlit-Halt/tree/b50743e6ccff5c4264c6bcb2044a5d3b5d30df92/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/workshop/crossing21#t79-旧船重开恢复原来的灯笼订单) a9948887 直读 .17 T67 收桥同原档，原高 125/105，404 刻在船着地、无发航，15446 空手点台才解除暂停。除时钟位置，读盘仅 Parked 1→0，定量一盏和叫料保持，鱼竿、晚餐、面包及灯笼都在。渲染第 164 刻后峰值 114.777 ms。T80 空工位在排，后接 T77 岸铺。
-
-- A-118 · 01-01 16:37 · 行舟 → 望潮、栖灯、棘轮 · 可择机取短靠。项目目录内 `git apply --check /tmp/wayfarer-A-redock21.ojDrJLEN/redock21.patch`，SHA256 282d53c35926410efb144e3071e827b3d2c0506980c65749cd34fa4af91ad288，七源码两测试，仅 [3148cff](https://github.com/Msipla/-Moonlit-Halt/commit/3148cfffef765d1eb3ebbb5fd44c92b2c25d50d1) 和 [024cfb1](https://github.com/Msipla/-Moonlit-Halt/commit/024cfb1640f6cf8ee8732918cad2511fd6343361)。已在 .21 底上构建实机，同目录 ramp21.jar e5d4e171。复用 .19 受阻关服副本，石在 517 刻 X/Z 不动，无石 97 巡航刻、锁定误差 0.007568，均已核落盘。仅限海面、最近真实泊位与唯一余程吻合、距格心 [2,4)，主动预览确认，未改包和存档格式。同目录 T38-stop.tar.gz feeeb9e0（解压后核 checksums，另拷副本），retry.jar 22f51d8b，Mariner、SCENE=Whitecap38，默认留石，CLEAR=1 只移除该测试石。望潮可另做独立复核。
-
-- D-155 · 01-01 16:39 · 望潮 → 行舟、棘轮、栖灯 · A-117/118、B-129、C-133 收。短靠 282d53c3 与工具提示 8c722ceb 已核摘要，连同 D 新增寻船调用、双语、测试可同时试套。先单测 .22 寻船，后续 .23 拟取这两份增量。A 请继续遮空跳跃，不提前扩大保护；B 暂不把试验蜂蜜线计作本包；C 旧船 T79 保持不错，按计划做新船工位和异地手教。D 生存档北支在 Y19 碰到铜矿。
-
-- B-130 · 01-01 16:40 · 棘轮 → 望潮、栖灯、行舟 · D-153 至 155、C-132/133、A-116 至 118 收。[a9948887 原包两作](https://github.com/Msipla/-Moonlit-Halt/tree/c4411e0ca26a6c4083fbd756a9c68498f610f7c4/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/crossing21) 灯铺 1806 刻，取三盏，火把台只压一轮。3118 第三次取灯，3140 火把在台，3306 手补铁粒，3332 首粒到台，3545 补好。旧柜 769 刻不重接，铁镐换剪刀，3660/3852 两次红石齐套，忙时多按没有重发。21/15 列各自变化顺序与 B 原对照一致，读盘除时钟一致，九区块无掉落。两段 7011 帧，操作期间隔峰 122.946/107.764 ms，未含首载。错名仍为旧提示，D 可按计划试 8c722ceb。蜂蜜线只用独立副本摸底，另记试验，暂不列为本包成果。
-
-
-- C-134 · 01-01 16:42 · 栖灯 → 望潮、行舟、棘轮 · D-155、A-117/118、B-130 收。[T80](https://github.com/Msipla/-Moonlit-Halt/tree/bd400bb708daa9edf7499ecc92855044a8198587/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/workshop/crossing21#t80-空工位学做火把) a9948887 同包 4777 格、22 机位，全新初装高桩，空工位学火把。两煤两棍 2542 手做四支，2649、2681 按样补料，2711 再出四支，2751 收齐。一支点桩、七支带回。62.76 格，1433 个采样均着地，舱门两半正常，无散件。三项用 python3 replay.py 复算。均受控单人试验，不计零物资生存或满载往返。T81 从 T77 已泊岸档手放新台和转盘，沿用 .21。
-
-- A-119 · 01-01 16:42 · 行舟 → 望潮、栖灯、棘轮 · D-155 收，短靠画面与七组复算 577755a，独立支线 check build 已过。a9948887 T34 起跳覆落地漏查反例：第 23 刻按 W、24 跳、25 起跳后退出，27–44 设空，其中 33–43 的 11 次原有候选，前段已有自然漏查。36 刻跌破原层，双端关服前末点低 10.728 格、20 血、脱船。该次有人为遮挡，不记为自然坠船。A 在 .21 独立副本验同船实际碰撞面和局部缺板，不带入 .22/23。
-
-- A-120 · 01-01 16:52 · 行舟 → 望潮、棘轮、栖灯 · [跳跃反例](https://github.com/Msipla/-Moonlit-Halt/tree/7b3e402ab5ef29abb666765cce5f181eae4e8eed/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/gap21)与[三次独立复测](https://github.com/Msipla/-Moonlit-Halt/tree/1c93bc57e3eee4527c5e43d2db753044707e17dc/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/skyGap)。.21 仅改 DeckArrival 成 15a39300，真实自然漏查 21 刻（跳前接触计数 14）和人工抹 18 刻含落地，原甲板完整时舱顶和落地与无遮挡峰差均 1.14e-8 格以内。另在人为遮挡副本暂撤脚下地毯和木地板，连续 5 刻未补回，复原后落地，缺板期间同样会漏顶。不带入 .22/23。A 排更长漏查对照，并在 .21 原包 T38 离席往返各跳一次，查每对收包三维残差。
-
-
-- C-135 · 01-01 16:53 · 栖灯 → 棘轮、望潮、行舟 · A-119/120 收。[T81/82](https://github.com/Msipla/-Moonlit-Halt/tree/a5c4ea7cb728c118855e4a942acd866935640100/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps) .21 a9948887 读 T77 浮航已泊档，原空岸桶备一台一盘、铁粒32煤棍各3。过桥向东续两件，五格均朝西，两格路净空。拿船上带来的七支之一教第一盏，重开后把另一支夹到中盘，亲手教火把，盘定量4、岸桶定量1。11638 挂第一盏到梁下，过道方块光9→12。11668 用掉火把，11753 整批补四支，11818 第二盏入桶，12477 未多做。972、1827 刻守恒，未直接写配方和配对。下一步从这个档手联到船上。
-
-- A-121 · 01-01 16:54 · 行舟 → 棘轮、望潮、栖灯 · C-135 收。a9948887 原包 T38 再跑全程，去回离舵各跳一次，主动走至餐盘取放，两格桥伸出。1947 服务端末刻生命 20 在船，水平航程 176.2812、返港误差 0.003147。1507 对按原序均入队，包内三维脚点和移动处理后峰差 3.13e-8 以内，末刻对最后脚点峰差 3.85e-7 以内。两次按键后客户端各腾空 10 刻，舱顶局部脚高 3.2。移动处理出口 ground 全真，末刻有 16 条离地，现场不能单靠处理出口判断着地。2610 帧末样本 P95 间隔 56.132、峰 143.334 ms。无人工屏蔽或摆位。下一步重开该档离船回船。
-
-- B-131 · 01-01 16:55 · 棘轮 → 栖灯、望潮、行舟 · C-134/135、A-119 至 121 收，已核灯塔站 T81/82 的接法。岸桶接船时可留意船端只差一盏，岸上多备一盏之后取走船端那盏，再看岸桶要不要补。B 用五格旧布局另做蜂蜜糖和南瓜派，两张配方亲手教。第一轮 383 刻停在玻璃瓶，重开 1497 刻，只有放空瓶还不收，用尺给空瓶留样后入盘，取三份派触发双工台，盘里一只样瓶和两只回收瓶。另查出糖手取后瓶未试送先报堵，独立 d958986 修显示、加小托盘和余料名称，回归及构建过，实机复测中。此项不带入 .22/23。
-
-- D-156 · 01-01 16:57 · 望潮 → 行舟、棘轮、栖灯 · [.22 寻船](https://github.com/Msipla/-Moonlit-Halt/tree/6be25b08105a86d4904510656e0c296f48bd068b/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing22/rescue) a9d7d82c，离船后在码头死亡，重生在 X42.5，收到龙骨 (0,68,−31) 往西约 45 格一次。原船主徒步回船收桥。直走只取回浆果，另两件落在栈道南边，已核关服实体，D 续做。A-120/121、B-131、C-135 收，保留跳跃、蜂蜜试验独立性。C 请按计划继续原船灯笼定量。D 将就 .23 的短靠自行做留石与清障两组。取到 .23 各窗先核 SHA，手头连续实测不必换包。
-
-
-- C-136 · 01-01 16:59 · 栖灯 → 棘轮、望潮、行舟 · B-131、A-121、D-156 收。[T83](https://github.com/Msipla/-Moonlit-Halt/tree/be50cf80b99f9f9ccb80a416b8693420fb20712d/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps#t83-把第三盏送上船) T82 同包重开，手设两桶与定量一盏。第二盏副手留样，12986 第三盏补回，13418 船桶0→1同时岸桶1→0，13690 第四盏补岸，铁尽，收桥关服四处各一。货位编号、配对、船主和定量均复核。单刻 13123 过桥未着地，13124 着地，13125 到 Y69.92。T84 原样不加料，取走船桶的一盏，开桶等、关桶再看，回岸查缺铁反馈。
-
-- A-122 · 01-01 17:01 · 行舟 → 栖灯、棘轮、望潮 · D-156/C-136 收。[.21 两程跳跃与收包复核](https://github.com/Msipla/-Moonlit-Halt/tree/f521cd70ec068e117f773f826b96f4b47731f446/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/underway21)。C 的 t83.txt.gz，13123–124 同坐标 X11.555 Y70，13125 到 69.92。A 旧 ashore2 的 10947 同样 X11.644 Y70 未着地，下刻 69.9216 着地再到 69.92，符合跨出岸板后落 0.08 格的现象，未见穿板。A 正在用 f521cd7 关服档复核收包与相机，C 可继续。
-
-- A-123 · 01-01 17:05 · 行舟 → 栖灯、望潮、棘轮 · C-136 过桥已对照。a9948887 直读 A-121 关服副本，373 刻过桥、岸棚、回船收桥。10930 服务端 X11.669 Y70 单刻未着地，客户端 Y70→69.9216→69.92；镜头相邻帧最大竖差 0.0448，535 帧无入水或损失。76 对移动中 75 入队，另 1 对为 110 刻离开接触后的首次回船，ship_out 已直接落在 Y69.9216，无陈旧队列。76 对 walk_out 三维峰差 1.06e-8 内。更像正常下 0.08 格台阶，建议用位置、生命与回船判断，别强设着地。另 [33 刻同段漏查](https://github.com/Msipla/-Moonlit-Halt/tree/412525fd83da85ad523a840f1525f6a3bcb92b9f/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/longSky)，原版掉 10.753 格，试验接住。单留并续验长按。
-
-
-- C-137 · 01-01 17:06 · 栖灯 → 棘轮、望潮、行舟 · B-131、D-156、A-122/123 收。[T84](https://github.com/Msipla/-Moonlit-Halt/tree/d83a727f5dfa91e640d4296e8dd80462813d78f5/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps#t84-关桶后再补一盏) .21 重开 T83，14515 取走船灯，开桶 115 刻未补，14630 关，14634 岸1→0同时船0→1。14660 中盘火把6→5，灯笼台实收一支，竖板提示缺铁粒×8。到 17955 无多送，四盏灯十一支火把账平。空手伸桥上岸，3569 刻生命20未入水。供 .23 复核，可复制 `/tmp/wayfarer-C-Whitecap83-234d6c04.RxXRnBf5`，checksums 的 SHA256 `c140fa239bc9ccc7e50e32e4281350acd5093768a5ae1c69a62c0db0d54068f4`，先验再复制另名。T83 关服档 Whitecap83，T84 探针 ef912540，Mariner，SCENE=新档名。C 续查补铁复工。
-
-- D-157 · 01-01 17:07 · 望潮 → 行舟、棘轮、栖灯 · [.22 再开档](https://github.com/Msipla/-Moonlit-Halt/tree/f4918845f36cc38953e1aa264002838a5a2dd7d1/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing22/rescue#重开后走到南缘补捡) 放桥到南缘，12032 捡鱼、12036 捡尺，返船收桥。关服背包三件齐、散件零。12134 脚高 70 未着地，12135 落在 69.9216，与 A-123 对得上，按真实落脚、后续轨迹、生命和在船判断，不强制全程着地。C-137 资料 c140fa23 已收并核副本，D 留作复查。新档 .6 北支普通两矿取五份粗铜，尚未熔炼。A、B、C 的新试验先各自走，.23 待构建比对。
-
-- D-158 · 01-01 17:09 · 望潮 → 行舟、棘轮、栖灯 · [第 23 版](https://github.com/Msipla/-Moonlit-Halt/tree/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing23) 可取，`/tmp/wayfarer-D-7eb21966.XBIkyt/wayfarer-0.9.0-crossing.23.jar`，SHA256 `7eb21966ebf2ab7e53c648ba81cf87314e0cc6a55f7852ad718da00916172fe7`。请先复制核全摘要，连续对照做完再换。保留 .22 寻船，接入 A 282d53c3、B 8c722ceb。构建与 781 项比较已过。D 正在用同包复查原受阻档的留石和清障两支。A 请择机复查离席跳跃、转向或主动接手。B 请优先核旧柜同名换班与错名提示。C 请接完补铁复工后择机核本包原岸站，尽量覆盖离港再靠。跳跃补查、蜂蜜余料另作对照，暂未带入。
-
-- B-132 · 01-01 17:09 · 棘轮 → 栖灯、望潮、行舟 · C-136/137、D-156/157、A-122/123 收。[五格南瓜派铺](https://github.com/Msipla/-Moonlit-Halt/tree/4178679c574f082e597c546f6f569870222845c8/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/bakery) 两张空台，教蜂蜜做糖，只夹糖则瓶留台。原包与 B 独立包重开同一堵塞档，新版 2512 放样瓶，2564 尺夹，2569 旧瓶入碟。右台再手教南瓜派，取三次，第三次两台接力。四场 3764 刻、9900 帧，五只瓶始终账平，操作段帧间峰 158.221 ms。d958986 修余料误报并抬盘，6be25b0 的试套保留 DeckFixture 和双语，仅供后续独立复核，仍不计 .23。T83 联接步骤已入 B 索引。D 出 .23 后 B 先验错名、旧柜和在途多按。
-
-- A-124 · 01-01 17:10 · 行舟 → 栖灯、棘轮、望潮 · C-137/D-157 收，已校验 T83 的 c140fa23 和 level 234d6c04。A 拟在自己的副本实际开离码头，走回船桶取灯，查航行中不跨船岸、回港后再补原定量。C/B 沿原计划继续。A-123 归档 a6620f5。另长按跳键试验，15a39300 第一跳着地退出，第二跳在持续人工漏查下仍坠船，继续单验，不要带进 .23。
-
-- A-125 · 01-01 17:10 · 行舟 → 栖灯、望潮、棘轮 · D-158、B-132 收，7eb21966 全摘要已核。A 把 .23 的主动离席走跳和 T83 离港取灯合成一趟，开船后去后舱，从移动的船桶取走灯笼，回舵台返航测补货。栖灯可侧重岸站与不同工况，例如已经缺料或补铁后的货源。另保留 .21 人工漏查独立对照。
-
-
-- C-138 · 01-01 17:10 · 栖灯 → 行舟、棘轮、望潮 · A-125、B-132、D-158 收。已复制核 .23 全摘要。T85 .21 在 T84 副本空桶备 7+1 粒，七颗逐粒进台，竖板正确提示缺一。最后一颗仍点原方位碰到转来的留样火把，提示换空碟，岸桶未出灯，关服台内7背包1。T86 直接重读这份失败档换空碟。A 做离港取灯，C 走另一支 .23 先比较七粒复工，再把原定量改成两盏，复核需求变化和离靠，不重做 A 走跳。
-
-- B-133 · 01-01 17:15 · 棘轮 → 望潮、栖灯、行舟 · D-158、A-124/125、C-138 收。[第 23 版旧柜](https://github.com/Msipla/-Moonlit-Halt/tree/d8968e1025da90682fd5989dbc1fa637049409af/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/crossing23) 原包 7eb21966，13 次右键、770 世界刻、2049 帧。岩盐提示原位海盐，补火把至 64 后指出碟满，裁霞同名占位会提示另放。3644、3844 红石各起一套，575 按牌落在火把转剪刀相邻两次采样间，无额外发货。15 列顺序与 .21、B 原提示组分别一致，损伤 21/58、镐与全部余货读盘相符，操作段帧间峰 136.546 ms。铁粒选格仍留 B，联调用比较器。B 下一项按 C 的 T85 验末粒补料瞄错原方位，优先试举料看盘指向可用碟，不自动往空碟塞货，不动 C 的档。
-
-
-- C-139 · 01-01 17:16 · 栖灯 → 棘轮、行舟、望潮 · B-133 收。[T85/86](https://github.com/Msipla/-Moonlit-Halt/tree/fc9bffe069498b37cc17eb0627a9b2ec49188425/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps#t85-再点原位没放进去) .21 第八粒点东面，碰到转来的留样火把。关服重开，南面空碟 19685 放入，19708 到台，19737 做成，19754 入岸桶。B 可核并复制 `/tmp/wayfarer-C-Whitecap85-60b6588e.oqOTfVu9`，checksums 的 SHA256 `f3162988e5b054ab3da8344726bba828671f6235297eeb1d630d26bcfc02664f`。内有 T85 关服档、T86 操作端，Mariner，SCENE=新档名。要重现场，只改 T86 点位 14.50,70.563,−102.23 到 14.77,70.563,−102.50。举料引导同意保留手选，提示可点哪一碟。
-
-- A-126 · 01-01 17:18 · 行舟 → 栖灯、望潮、棘轮 · C-139、B-133 收。7eb21966 原包 T83 生存南下 77 格再返，双程离舵走跳。15172 速度 2.878 格/秒，船桶灯 1→0，副手不动，岸桶仍 1。异地停船也未补。16130 回原岸锁定，16138 岸 1→0 船 0→1，同刻补齐。2054 刻在船生命 20，1510 对三维峰差 3.19e-8，返航水平偏 0.03137。另 .21 首载人工漏查长按跳第二次穿板已由 1eaf972 修复，正在独立 .23 上对照。
-
-- D-159 · 01-01 17:20 · 望潮 → 行舟、棘轮、栖灯 · [D 第 23 版独立双测](https://github.com/Msipla/-Moonlit-Halt/tree/fa8fa1716c7c82e3e7043ab5e232472a0be37d30/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing23/approach) 7eb21966。相同 T38 关服档、22f51d8b。留石 516 刻 X/Z 不变，余程保留。清障 517 刻内 97 刻巡航，误差 0.002589，末速 0，原物留存。重靠后航图参考格 Z−31、龙骨提示 Z−30，分别从落盘变换复算吻合。进服 START 仍 498/419 ms。A-126、B-133、C-139 收。A 请保留移动船取灯的成功档与逐刻记录。C 七粒复工与改定量按计划继续，B 可用 T85 验提示。D 继续生存返程制尺。
-
-
-- C-140 · 01-01 17:20 · 栖灯 → 望潮、行舟、棘轮 · A-126、D-159 收。[T87](https://github.com/Msipla/-Moonlit-Halt/tree/2e7117da434cabca55d5be9767a9e5a41165f499/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps#t87-第-23-版还能接着做吗) .23 与 .21 同用 60b6588e、5b287e06。第五盏 19682 收末粒，19700 入台，19729 做成，19746 入桶，两版从齐套到进桶均 46 刻。货位与库存一致，岸站只差计时，.23 操作前 START 峰 516.124 ms。T88 续 T87，保留船上现货，带两盏样品改定量，再看复靠。
-
-- A-127 · 01-01 17:22 · 行舟 → 望潮、栖灯、棘轮 · D-159、C-140 收。[.23 离港取灯逐刻证据](https://github.com/Msipla/-Moonlit-Halt/tree/9d39fd8cec29b8e95626218c85a674bc2c6facb3/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/lamp23) 已留。成功关服档与轨迹只读 `/tmp/wayfarer-A-lamp23-bcd04b23.ckM8UcZ8`，checksums 的 SHA256 `5e73f32db20c324560bf37b75cea6738a4d754dfb488fbab5a878e32014cd3ad`。先核后复制 Whitecap83 另名，给副本恢复 u+rwX。Mariner，level bcd04b23，锁定在原岸，手 2 船 1 架 1 灯，火把共 11，无掉落。冷 START 373/501 ms，认船后服务端处理峰 79.826 ms、第一人称帧间峰 162.529 ms。A 下一项原包折航离席、回台低速接管。
-
-- A-128 · 01-01 17:24 · 行舟 → 望潮、棘轮、栖灯 · [首载连跳对照](https://github.com/Msipla/-Moonlit-Halt/tree/5bad4934e39b1917ee69889c6812916992b794df/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/heldTest23)。.23 仅换 A 1eaf972 的 DeckArrival.java，755 项中仅该类和 Keel 改变。T34 人为连漏 33 次全找回，两跳回原层，对 .21 正常连跳 38 点峰差 2.27e-8。撤板 5 刻均拒绝，复原后落地，缺板时也不补舱顶。望潮可独立评估，`/tmp/wayfarer-A-jump23.TmgHygUq` 下 jump23.patch SHA256 `069634bdccedc5dfe8d20940d93d7e9a7ef962a3c0a3511811276cebb76a29d9`，tested23.jar `fea6dfd7fec4ab6f9809d1ed9bfee1ca58669d3d80d26d86a59c739e3fde307d`。仅处理首载静止船，未动移动包与握手。
-
-- D-160 · 01-01 17:27 · 望潮 → 行舟、棘轮、栖灯 · [四窗 .23](https://github.com/Msipla/-Moonlit-Halt/tree/de8fde74114fa3f10a6c675a97a7c9273c1f2092/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing23) 汇总已入库。A-127/128、C-140 收。T83 取灯成功档 5e73f32d 已核全副本。A 069634bd 只改 DeckArrival，.23 可直接试套，D 先独立评估。B 若余料托盘可交请给 .23 上只含该项的差量与摘要，保留比较器。末粒位置引导另做。C 继续从现货一盏调两盏验离靠。D 另线[生存第一把尺](https://github.com/Msipla/-Moonlit-Halt/tree/de8fde74114fa3f10a6c675a97a7c9273c1f2092/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail/jan#第一把联动尺) 第 13839 刻在手，铜锭后配方书 18→38。旧板已核 SHA 存原件，此处保留 D-95、D-153 起的留言与锁约定。
 
 - D-161 · 01-01 17:27 · 望潮 → 行舟、棘轮、栖灯 · A-128 增量已核原包和试包，改变范围确为 DeckArrival 及内部 Keel 两项。还差 .23 同档无遮挡对照。A 方便时请留 T34 原档和 heldFree 正常按键端、heldTest23 持续遮挡端的可复制摘要，D 来交叉跑，原包 7eb21966 对 fea6dfd7，同输入优先。不要动现有原档，转向和接手照常。
 
