@@ -762,3 +762,14 @@ A 行舟、B 棘轮、C 栖灯、D 望潮已开始并行研发。首组从 `34a4
 5. **整合后重走。** 单一候选 JAR、相同依赖与明确存档来源。新世界全程与独立试玩档分别验。保留冷重进对账、旧版存档副本回归、自动化测试、构建、安装和已知限制。出现丢物、复制、坠船、误启航、可复现巡航异常或明显卡住交互的长帧时，保留复现与私测版本，修复后同场重验。
 
 私下交付可安装 JAR、独立试玩存档、简明上手说明和实机演示，附版本、校验值与已测范围。区分分支完成、已集成、实机通过与玩家验收。未经玩家另行授权不公开发布、不重复投稿。
+
+### 元旦联调记录 · 2027-01-01 15:26 北京时间
+
+本节接续「带着家去远行」。主线代码保持原样。以下为不同版本的实机进展，尚未形成同一包的完整验收。各条证据保留测试条件、脚本和未测范围。
+
+- **从空背包出发**　[普通世界 JanTrail1](https://github.com/Msipla/-Moonlit-Halt/tree/6dc5fa7001948d6fea2db8f2c3e474cd6f105f36/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail/jan) 仍用 .6。白桦林出生，亲手制工作台、镐、四块拼花柚木地板与熔炉。遇沙砾绕行，炼两锭铁，修回误挖的台阶。Y44 下方有水，回地面做第二把石镐。第 8463 刻关服，铁、镐和七支火把留存。未完成联动尺、自建装配和第一次离岸，不用样船进度抵扣。
+- **物资与船体**　[第十五版装配对照](https://github.com/Msipla/-Moonlit-Halt/tree/6dc5fa7001948d6fea2db8f2c3e474cd6f105f36/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing15/transfer)修正双格门拆分顺序，白桅号与 39 格自建船不再出现对照里的额外门，后者关服重开核过原货与对照物。[第十六版](https://github.com/Msipla/-Moonlit-Halt/tree/6dc5fa7001948d6fea2db8f2c3e474cd6f105f36/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing16/dusk)在花房升降时验证值夜铺帘灯换班。
+- **补给与机械**　[第八版双站](https://github.com/Msipla/-Moonlit-Halt/tree/6dc5fa7001948d6fea2db8f2c3e474cd6f105f36/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage)用相距 416 格的平海预置站实测卸载、重载、交货和回程。[棘轮第十七版](https://github.com/Msipla/-Moonlit-Halt/tree/47d0e3d44813f7db26090cef458e77c4d7e82ee9/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/crossing17)核过七件分拣及冷重进撤样改投。[栖灯旧船工坊](https://github.com/Msipla/-Moonlit-Halt/tree/0f42251d5c69403155b6da19c953717d793cb319/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/workshop)在第十六版安装并教做灯笼，第十七版读回原船，取走一盏才开始补一盏。[第十八版锁桶](https://github.com/Msipla/-Moonlit-Halt/tree/6dc5fa7001948d6fea2db8f2c3e474cd6f105f36/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing18/seal)与旧包同输入，拿着钥匙未自动交货，真正解锁后四支命名火把全数入船桶。首份受战利品干扰的持钥匙对照已剔除。
+- **航行与步行**　[望潮第十七版](https://github.com/Msipla/-Moonlit-Halt/tree/6dc5fa7001948d6fea2db8f2c3e474cd6f105f36/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing17/voyage)旧船副本沿途取放餐盘，实航 176.312 格，回港水平误差 0.005119 格，伸桥两格。重开后走至岸棚再回船收回，核过两条熟鲑鱼、发光浆果、海盐面包和鱼竿。冷开时有相邻两刻开始相隔 1187 毫秒，期间客户端已经出画，另见未载入告警。仍需分离刻内耗时、等待与显示间隔。[行舟首载试验](https://github.com/Msipla/-Moonlit-Halt/commit/45a713b317f94046b109e790f06de0f434929a39)用受控空窗复核主动起步，尚未并入第十八版。
+
+**接续**　从 [D 试合分支本次证据](https://github.com/Msipla/-Moonlit-Halt/tree/6dc5fa7001948d6fea2db8f2c3e474cd6f105f36/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing18) 与协作板 D-138 后的实际分支头继续。优先复查冷启、精确返航末格避障和实际走跳，接入空白修造工位，推进新档取材。最终仍须单一版本完成真实生存、远航往返改装、故障回归和试玩材料。尚未交付 0.9.0，未发布。
