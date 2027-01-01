@@ -1,0 +1,10 @@
+trace Pier19.txt.gz
+frame 734 median/p95/p99/max ms 29.343 49.806 71.755 265.071 over250 1 at step/tick 3
+start 510 median/p95/p99/max ms 49.993 52.627 91.795 432.702 over250 1 at step/tick 10610
+entry 125 y range 69.92000053686603 69.92000053686606
+arrival 105 y range 69.92000053686604 69.92000053686606
+probe failures []
+arrivals ['lip', 'ashore', 'awning', 'turn', 'tread', 'return']
+cross 373 ticks 10738 11110
+bridge [('2', 10738), ('1', 11017), ('0', 11023)] aboard [('true', 10738), ('false', 10844), ('true', 10946)] water [('false', 10738)]
+ground [('true', 10738), ('false', 10949), ('true', 10950)]

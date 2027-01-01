@@ -1,0 +1,21 @@
+Pier19 ms from server START 10600
+arm ['false', '10610', 'false'] 471.357 471.358
+visibility ['0', '10610', 'false', 'none'] 587.965
+visibility ['1', '10611', 'true', 'minecraft:full'] 899.076
+visibility ['2', '10612', 'true', 'minecraft:full'] 1159.612
+visibility ['3', '10613', 'true', 'minecraft:full'] 1185.845
+visibility ['4', '10614', 'true', 'minecraft:full'] 1193.243
+JOIN during START 10609 first visible relative to JOIN ms 427.718
+10608 start 350.136 inside 42.505 until next START 49.918
+10609 start 400.054 inside 187.849 until next START 208.006
+10610 start 608.06 inside 290.981 until next START 432.687
+10611 start 1040.747 inside 118.836 until next START 132.488
+10612 start 1173.235 inside 12.575 until next START 14.054
+10620 start 1246.373 inside 6.449 until next START 7.756
+10640 start 1949.956 inside 23.479 until next START 52.705
+10660 start 2951.379 inside 12.716 until next START 49.958
+10700 start 4950.042 inside 3.649 until next START 49.887
+first frame 1411.149 relative to JOIN 939.791
+maximum interval 432.687
+entry ground, aboard 1 25
+entry lowest feet 69.92000053686603

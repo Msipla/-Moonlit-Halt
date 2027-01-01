@@ -1,0 +1,10 @@
+trace House19.txt.gz
+frame 726 median/p95/p99/max ms 30.614 48.174 64.903 96.603 over250 0 at step/tick 228
+start 517 median/p95/p99/max ms 49.995 53.011 70.663 371.03 over250 1 at step/tick 10612
+entry 125 y range 69.92000053686603 69.92000053686606
+arrival 105 y range 69.92000053686604 69.92000053686604
+probe failures []
+arrivals ['lip', 'ashore', 'awning', 'turn', 'tread', 'return']
+cross 374 ticks 10744 11117
+bridge [('2', 10744), ('1', 11023), ('0', 11029)] aboard [('true', 10744), ('false', 10850), ('true', 10952)] water [('false', 10744)]
+ground [('true', 10744), ('false', 10955), ('true', 10956)]

@@ -1,0 +1,21 @@
+House19 ms from server START 10600
+arm ['false', '10612', 'false'] 571.156 571.157
+visibility ['0', '10612', 'false', 'none'] 710.339
+visibility ['1', '10613', 'true', 'minecraft:full'] 986.152
+visibility ['2', '10614', 'true', 'minecraft:full'] 1238.986
+visibility ['3', '10615', 'true', 'minecraft:full'] 1267.661
+visibility ['4', '10616', 'true', 'minecraft:full'] 1274.183
+JOIN during START 10611 first visible relative to JOIN ms 414.996
+10610 start 443.82 inside 39.659 until next START 49.973
+10611 start 493.794 inside 216.48 until next START 239.292
+10612 start 733.086 inside 252.882 until next START 371.019
+10613 start 1104.105 inside 134.835 until next START 151.451
+10614 start 1255.556 inside 12.076 until next START 13.531
+10620 start 1298.069 inside 3.801 until next START 4.549
+10640 start 1943.736 inside 28.433 until next START 50.233
+10660 start 2943.72 inside 16.444 until next START 49.984
+10700 start 4943.688 inside 4.3 until next START 49.951
+first frame 1796.491 relative to JOIN 1225.335
+maximum interval 371.019
+entry ground, aboard 1 20
+entry lowest feet 69.92000053686603

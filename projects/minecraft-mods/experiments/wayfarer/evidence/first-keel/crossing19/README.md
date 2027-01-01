@@ -10,3 +10,5 @@
 [构建](build.txt) · [资源与配方](checks.txt) · [成包差异](delta.txt) · [比较脚本](check19.py)。Java 17、Gradle 8.12、Minecraft 1.20.1 Fabric，3,024 条航行模拟与专项操控、366 份 JSON、双语各 381 条。共 776 项。wayfarer-0.9.0-crossing.19.jar 的 SHA-256 为 `6a0cede381265ac7ea859fac897009e8ed5b857965e7a3d47ab6c56a78e46ffa`。
 
 [同包新船](bench/README.md)已核对空修造间、原位升降、帘灯与物品掉落。
+
+[旧船返港档重开与收桥](berth/README.md)比对本版原包与行舟首载试包，保留开档和走动两段时序。

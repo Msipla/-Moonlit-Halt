@@ -1,0 +1,24 @@
+../../crossing17/voyage/lead/Early17.txt.gz
+first five grounded near berth start 42 initial ground, dy False -0.7811331932098841
+render starts after samples 1..105 122 distinct ticks 92
+samples >0.1 10 associated render starts 9
+associated frame intervals ms 414.705
+render run after ticks 30 33 starts 2 ms from first START 3357.348 3522.801 lowest tick Y 62.728498
+render run after ticks 36 40 starts 7 ms from first START 3615.346 3864.598 lowest tick Y 68.367396
+notice 33 基地已就绪 · 已回到登录位置
+notice 40 基地已就绪 · 已回到登录位置
+../../crossing17/voyage/lead/Late17.txt.gz
+first five grounded near berth start 1 initial ground, dy True -0.0784000015258789
+render starts after samples 1..105 132 distinct ticks 96
+samples >0.1 0 associated render starts 0
+associated frame intervals ms 0.0
+Pier19.txt.gz
+first five grounded near berth start 2 initial ground, dy False -0.7170746714356033
+render starts after samples 1..105 138 distinct ticks 97
+samples >0.1 0 associated render starts 0
+associated frame intervals ms 0.0
+House19.txt.gz
+first five grounded near berth start 1 initial ground, dy True -0.0784000015258789
+render starts after samples 1..105 140 distinct ticks 99
+samples >0.1 0 associated render starts 0
+associated frame intervals ms 0.0

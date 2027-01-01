@@ -1,0 +1,9 @@
+world Pier19.txt.gz
+entry ground, then aboard if on server [(['true', 'false'], '1'), (['true', 'true'], '25')]
+arrival ground, then aboard if on server [(['false'], '1'), (['true'], '2')]
+section from first sample 10737 11110
+render 590 median/p95/p99/max ms 28.701 46.572 62.834 170.447 over250 0 at step/tick 419
+server START 373 median/p95/p99/max ms 49.999 52.383 59.958 93.26 over250 0 at step/tick 11048
+ashore peak X 14.642433271412028 min Y 69.92000003641219
+off ground [('10949', '11.655694290040062', '70.0')]
+render gap ms 265.071 client 3 8 server window 10631 10637 longest overlapping START ms 74.027

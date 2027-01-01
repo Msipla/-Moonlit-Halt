@@ -1,0 +1,8 @@
+Pier19.txt.gz
+entry minimum Y 69.920001 at 29 max error vs saved Y 0.0
+restored height changes >0.2 []
+cold within 0.1
+arrival minimum Y 69.920001 at 4 max error vs saved Y 0.0
+restored height changes >0.2 []
+cold within 0.1
+later crossing samples 373

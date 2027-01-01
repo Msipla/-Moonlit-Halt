@@ -1,0 +1,8 @@
+world House19.txt.gz
+entry ground, then aboard if on server [(['true', 'false'], '1'), (['true', 'true'], '20')]
+arrival ground, then aboard if on server [(['true'], '1')]
+section from first sample 10743 11117
+render 580 median/p95/p99/max ms 30.245 44.879 55.464 96.603 over250 0 at step/tick 228
+server START 374 median/p95/p99/max ms 50.0 52.848 54.063 70.663 over250 0 at step/tick 10861
+ashore peak X 14.642433245334995 min Y 69.92000003641219
+off ground [('10955', '11.65569426396303', '70.0')]

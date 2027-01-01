@@ -1,0 +1,20 @@
+t72.txt.gz
+first five grounded near berth start None initial ground, dy False -0.7811331932098841
+render starts after samples 1..105 121 distinct ticks 96
+samples >0.1 78 associated render starts 98
+associated frame intervals ms 3950.189
+render run after ticks 24 25 starts 2 ms from first START 2893.068 3051.813 lowest tick Y 66.074055
+render run after ticks 28 32 starts 6 ms from first START 3107.087 3349.076 lowest tick Y 68.376603
+render run after ticks 35 105 starts 90 ms from first START 3432.561 6982.016 lowest tick Y 68.824101
+notice 25 基地已就绪 · 已回到登录位置
+notice 32 基地已就绪 · 已回到登录位置
+t73.txt.gz
+first five grounded near berth start 7 initial ground, dy False -0.5169479491049732
+render starts after samples 1..105 123 distinct ticks 96
+samples >0.1 0 associated render starts 0
+associated frame intervals ms 0.0
+t74.txt.gz
+first five grounded near berth start 14 initial ground, dy False -0.8439105457704985
+render starts after samples 1..105 111 distinct ticks 89
+samples >0.1 0 associated render starts 0
+associated frame intervals ms 0.0
