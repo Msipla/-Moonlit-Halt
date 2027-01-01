@@ -1,0 +1,92 @@
+0 READY zh_cn 面包
+1 30 cmd item replace entity @a hotbar.0 with minecraft:iron_pickaxe{display:{Name:'{"text":"岩盐"}'},Damage:9}
+31 50 cmd item replace entity @a hotbar.1 with minecraft:torch 64
+81 10 cmd item replace entity @a hotbar.2 with minecraft:shears{display:{Name:'{"text":"裁霞"}'},Damage:21}
+91 42 cmd item replace entity @a hotbar.7 with minecraft:shears{display:{Name:'{"text":"裁霞"}'},Damage:58}
+133 18 rec mine
+151 18 aim 8 34.72 71.72 52.25
+169 8 shot order
+170 已将截图保存为order.png
+177 14 aim 0 35.5 71.5625 52.5
+191 10 tap
+191 RAY class_2339{x=35, y=71, z=52} (35.500246871723235, 71.5625, 52.49977878783098) up 1 iron_pickaxe SUCCESS
+201 16 shot wrong
+202 已将截图保存为wrong.png
+217 15 aim 1 35.5 71.5625 52.5
+232 13 tap
+232 RAY class_2339{x=35, y=71, z=52} (35.500246871723235, 71.5625, 52.49977878783098) up 64 torch SUCCESS
+245 10 tap
+245 RAY class_2339{x=35, y=71, z=52} (35.500246871723235, 71.5625, 52.49977878783098) up 2 torch SUCCESS
+255 15 shot full
+255 已将截图保存为full.png
+270 14 aim 2 35.5 71.5625 52.19
+284 10 tap
+284 RAY class_2339{x=35, y=71, z=52} (35.50019423058055, 71.5625, 52.189661270112325) up 1 shears SUCCESS
+294 12 shot reserved
+294 已将截图保存为reserved.png
+306 7 get
+306 bag 0.岩盐@9=1|1.torch=2|2.裁霞@21=1|3.comparator=1|4.string=1|5.link_rule=1|6.redstone=1|7.裁霞@58=1| eye (34.94, 73.62000000476837, 54.22) hit (35.50019423058055, 71.5625, 52.189661270112325)
+313 5 mark change
+318 16 aim 5 35.5 71.5625 52.19
+334 10 tap
+334 RAY class_2339{x=35, y=71, z=52} (35.50019423058055, 71.5625, 52.189661270112325) up 1 link_rule SUCCESS
+344 9 shot empty
+344 已将截图保存为empty.png
+353 13 aim 2 35.5 71.5625 52.19
+366 11 tap
+366 RAY class_2339{x=35, y=71, z=52} (35.50019423058055, 71.5625, 52.189661270112325) up 1 shears SUCCESS
+377 16 aim 5 35.5 71.5625 52.19
+393 8 shot pin
+393 已将截图保存为pin.png
+401 9 tap
+401 RAY class_2339{x=35, y=71, z=52} (35.50019423058055, 71.5625, 52.189661270112325) up 1 link_rule SUCCESS
+410 11 shot assigned
+411 已将截图保存为assigned.png
+421 16 aim 7 35.5 71.5625 52.5
+437 12 tap
+437 RAY class_2339{x=35, y=71, z=52} (35.500246871723235, 71.5625, 52.49977878783098) up 1 shears SUCCESS
+449 12 shot duplicate
+449 已将截图保存为duplicate.png
+461 12 aim 2 35.52 71.995 51.72
+473 4 loaf
+477 5 pull
+482 17 tap
+482 RAY class_2339{x=35, y=71, z=51} (35.51833520293887, 72.0, 51.72741172727045) up 0 air SUCCESS
+482 borrow bread=2
+499 7 get
+499 bag 0.岩盐@9=1|1.torch=2|3.comparator=1|4.string=1|5.link_rule=1|6.redstone=1|7.裁霞@58=1|8.bread=2| eye (34.94, 73.62000000476837, 54.22) hit (35.51833520293887, 72.0, 51.72741172727045)
+506 14 aim 8 35.5 71.5625 52.5
+520 8 tap
+520 RAY class_2339{x=35, y=71, z=52} (35.500246871723235, 71.5625, 52.49977878783098) up 2 bread SUCCESS
+528 10 shot food
+528 已将截图保存为food.png
+538 23 aim 2 34.72 71.72 52.25
+561 8 shot complete
+562 已将截图保存为complete.png
+569 6 mark ship
+575 9 tap
+575 RAY class_2339{x=34, y=71, z=52} (34.71981019866483, 71.72000280197535, 52.25) south 0 air SUCCESS
+584 18 aim 2 35.5 71.5625 52.5
+602 7 shot turn
+602 已将截图保存为turn.png
+609 57 get
+609 bag 0.岩盐@9=1|1.torch=2|3.comparator=1|4.string=1|5.link_rule=1|6.redstone=1|7.裁霞@58=1| eye (34.94, 73.62000000476837, 54.22) hit (35.500246871723235, 71.5625, 52.49977878783098)
+666 18 aim 2 34.72 71.72 52.25
+684 10 shot away
+685 已将截图保存为away.png
+694 5 mark spare
+699 18 aim 7 35.5 71.5625 52.5
+717 9 tap
+717 RAY class_2339{x=35, y=71, z=52} (35.500246871723235, 71.5625, 52.49977878783098) up 1 shears SUCCESS
+726 12 shot return
+727 已将截图保存为return.png
+738 24 aim 7 34.72 71.72 52.25
+762 10 shot ready
+762 已将截图保存为ready.png
+772 17 aim 7 35.52 71.995 51.72
+789 5 see
+794 19 tap
+794 RAY class_2339{x=35, y=71, z=51} (35.51833520293887, 72.0, 51.72741172727045) up 0 air SUCCESS
+813 12 get
+813 bag 0.岩盐@9=1|1.torch=2|3.comparator=1|4.string=1|5.link_rule=1|6.redstone=1| eye (34.94, 73.62000000476837, 54.22) hit (35.51833520293887, 72.0, 51.72741172727045)
+825 8 end

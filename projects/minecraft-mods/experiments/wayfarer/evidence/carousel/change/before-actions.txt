@@ -1,0 +1,59 @@
+30 cmd item replace entity @a hotbar.0 with minecraft:iron_pickaxe{display:{Name:'{"text":"岩盐"}'},Damage:9}
+50 cmd item replace entity @a hotbar.1 with minecraft:torch 64
+10 cmd item replace entity @a hotbar.2 with minecraft:shears{display:{Name:'{"text":"裁霞"}'},Damage:21}
+42 cmd item replace entity @a hotbar.7 with minecraft:shears{display:{Name:'{"text":"裁霞"}'},Damage:58}
+18 rec mine
+18 aim 8 34.72 71.72 52.25
+8 shot order
+14 aim 0 35.5 71.5625 52.5
+10 tap
+16 shot wrong
+15 aim 1 35.5 71.5625 52.5
+13 tap
+10 tap
+15 shot full
+14 aim 2 35.5 71.5625 52.19
+10 tap
+12 shot reserved
+7 get
+5 mark change
+16 aim 5 35.5 71.5625 52.19
+10 tap
+9 shot empty
+13 aim 2 35.5 71.5625 52.19
+11 tap
+16 aim 5 35.5 71.5625 52.19
+8 shot pin
+9 tap
+11 shot assigned
+16 aim 7 35.5 71.5625 52.5
+12 tap
+12 shot duplicate
+12 aim 2 35.52 71.995 51.72
+4 loaf
+5 pull
+17 tap
+7 get
+14 aim 8 35.5 71.5625 52.5
+8 tap
+10 shot food
+23 aim 2 34.72 71.72 52.25
+8 shot complete
+6 mark ship
+9 tap
+18 aim 2 35.5 71.5625 52.5
+7 shot turn
+57 get
+18 aim 2 34.72 71.72 52.25
+10 shot away
+5 mark spare
+18 aim 7 35.5 71.5625 52.5
+9 tap
+12 shot return
+24 aim 7 34.72 71.72 52.25
+10 shot ready
+17 aim 7 35.52 71.995 51.72
+5 see
+19 tap
+12 get
+8 end
