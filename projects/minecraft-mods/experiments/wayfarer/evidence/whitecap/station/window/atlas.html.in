@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>远行屋 · 鲸窗施工图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#143b3c;font:15px/1.6 system-ui,sans-serif}
+main,header div{max-width:1000px;margin:auto;padding:22px}header{background:linear-gradient(90deg,#092b32 7%,#0b2733b9 48%,#0e2a3726),url(data:image/jpeg;base64,PHOTO_DATA) center 55%/cover;color:white}
+header div{padding-block:38px}h1{font:600 clamp(34px,5vw,54px)/1.25 serif;letter-spacing:.1em;margin:.25em 0}
+header small{color:#ffdda9;letter-spacing:.14em}header p{margin:0}h2{font:600 21px serif;margin:0 0 10px}
+button,input{color:inherit;font:inherit}button{background:transparent;border:1px solid #9baea5;border-radius:5px;padding:7px 14px;cursor:pointer}
+button:disabled{opacity:.35;cursor:auto}button[aria-pressed=true]{background:#183e40;color:#fff}
+button:hover:not(:disabled),button:focus-visible{outline:2px solid #d47138;outline-offset:1px}
+nav,.controls,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{margin:0 0 16px}nav button{flex:auto}
+article{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:27px}
+.controls{justify-content:space-between}input[type=range]{width:100%;accent-color:#1a6365}
+.panel{background:#12363c;padding:14px;border-radius:8px;color:#fff}
+#drawing{display:grid;gap:1px;max-width:420px;margin:auto}
+#drawing button{aspect-ratio:1;padding:0;border:0;border-radius:1px;background:var(--ink);color:#092f37;
+ font:700 clamp(9px,2.85vw,13px)/1 system-ui;display:grid;place-items:center}
+#drawing.elevation button{font-size:clamp(16px,4vw,21px);aspect-ratio:1.05}
+#drawing button[data-pick]{box-shadow:inset 0 0 0 2px #fff;outline:2px solid #ed7733;z-index:1}
+#drawing .faded{opacity:.22}.line{justify-content:space-between;margin:0 0 8px}.muted,small{font-size:13px}small{color:#4a6965}
+.panel small{display:block;color:#d1e1d8;margin-top:12px}
+#detail{padding:10px 0 14px;border-bottom:1px solid #bbc2b8;margin-bottom:18px}
+strong{font-size:17px}code{overflow-wrap:anywhere;color:#506861;font-size:13px}
+p{margin:6px 0 14px}#parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#parts button{font-size:14px;padding:6px 8px}
+i{display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--ink);border:1px solid #607570;vertical-align:middle}
+details,footer{border-top:1px solid #bcc5ba;padding-top:14px;margin-top:20px}summary{cursor:pointer;font-weight:bold}
+#stock{columns:210px;column-gap:24px}#stock div{display:flex;justify-content:space-between;border-bottom:1px dotted #c6c7b8;break-inside:avoid;padding:4px}
+[hidden]{display:none!important}footer{color:#4a6965}
+@media(max-width:690px){main,header div{padding:13px}header div{padding-block:25px}article{display:block}
+nav button{padding:8px 5px;font-size:14px}.panel{padding:10px}#drawing{max-width:360px}
+#detail{position:sticky;top:0;background:#f6f2e8;z-index:2}h2{font-size:19px}}
+</style>
+<header><div><small>远行屋　/　白桅号母港　　01</small><h1>鲸窗施工图</h1><p>灯塔站 · 小艇埠下的海底观景室</p></div></header>
+<main>
+<nav aria-label="选择图纸">
+<button data-mode="front">七格观景窗</button><button data-mode="side">值夜书桌</button><button data-mode="plan">逐层搭建</button>
+</nav>
+<article><section>
+<div id="level" hidden>
+<div class="controls"><button id="lower" aria-label="下一层">−</button><b id="height"></b><button id="higher" aria-label="上一层">＋</button></div>
+<input id="slider" aria-label="切换高度" type="range" min="0" max="16" value="3">
+</div>
+<div class="panel"><div class="line"><b id="title"></b><span class="muted" id="direction"></span></div>
+<div id="drawing" role="group" aria-label="点选方块"></div><small id="legend"></small></div>
+<div id="detail" aria-live="polite"></div>
+</section><section><h2 id="topic"></h2><p id="note"></p>
+<h2 id="partsTitle"></h2><small>点材料突出显示，再点一次还原。</small><div id="parts"></div>
+</section></article>
+<details><summary>整间备料　·　1305 件成品</summary><p>按实际放置量清点。海泡菜共 20 根，分放在 9 格。工具、脚手架和临时排水材料另备。</p><div id="stock"></div></details>
+<footer>图纸以北站的最小角 (14, 57, −91) 为基准，水面 Y68。坐标按 X、Y、Z 排列。所有层均未旋转。主窗和侧窗是从房间里看过去的正视图。<br>依据 whitecap.27 与 crossing.24 实测外载结构绘制。照片来自实机。离线图纸只供仿建，不会修改存档。</footer>
+</main>
+<script>
+'use strict';
+const data=/*STRUCTURE*/null;
+const el=id=>document.getElementById(id), draw=el('drawing'), slider=el('slider');
+const spots=new Map(data.cells.map(([x,y,z,i])=>[[x,y,z].join(),data.palette[i]]));
+const offset=[14,57,-91], air='minecraft:air';
+const directions={north:'北',east:'东',west:'西',south:'南'};
+const colors={air:'42626a',glass:'bbebec',dark_prismarine:'367474',prismarine:'70bcaa',prismarine_bricks:'8ec4aa',
+ waxed_cut_copper:'de8657',waxed_weathered_cut_copper:'4e9e85',smooth_quartz:'eee4cf',soul_sand:'886c62',
+ birch_planks:'efd29a',birch_stairs:'f4e2ae',spruce_stairs:'c7945b',sea_lantern:'f1fff1',sea_pickle:'afcd63',
+ sea_rug:'56aec1',sun_rug:'d87848',teak_floor:'c68561',ribbed_ceiling:'dbcca7',tide_clock:'d38f64',
+ valance:'91c4ad',roller_blind:'e4bd80',salon_chair:'67b39d',day_berth:'f2d9aa',fitted_locker:'ad936a'};
+const ink=key=>'#'+(colors[key]||(/lamp|pendant|lantern|sconce/.test(key)?'ffcf56':
+ key.includes('coral')?({brain:'fd87a1',bubble:'bb92e0',tube:'748fe1',horn:'ecbf52',fire:'ea6359'})[key.split('_')[0]]:
+ key.startsWith('stripped')?'96694b':'e9a477'));
+const keyOf=name=>name.split(':')[1];
+let mode='front', selected=null, filter=null;
+const range=n=>Array.from({length:n},(_,i)=>i);
+function label(cell){
+ const p=cell.Properties||{}, attrs=[];
+ if(p.facing) attrs.push('朝'+directions[p.facing]);
+ if(p.axis) attrs.push(p.axis==='x'?'沿东西铺':'沿南北铺');
+ if(p.reverse) attrs.push(p.reverse==='true'?'反向，蹲下空手点一次':'保持正向');
+ if(p.pickles) attrs.push(p.pickles+' 根');
+ if(p.waterlogged) attrs.push(p.waterlogged==='true'?'含水':'排水');
+ if(p.half) attrs.push('下半格直梯');
+ if(p.hanging) attrs.push('落地放置');
+ if(p.light) attrs.push('初始灯档 '+p.light);
+ return data.labels[cell.Name]+(attrs.length?' · '+attrs.join(' · '):'');
+}
+function pick(b,coords,cell){
+ if(selected) selected.removeAttribute('data-pick');
+ selected=b;b.dataset.pick='';
+ const abs=coords.map((v,i)=>v+offset[i]);
+ const detail=el('detail');
+ detail.replaceChildren();
+ for(const [tag,txt] of [['strong',label(cell)],['div','坐标 ('+abs.join(', ')+')　相对 ('+coords.join(', ')+')'],['code',cell.Name]]){
+  const line=document.createElement(tag);line.textContent=txt;detail.append(line);
+ }
+}
+function tile(coords,counts){
+ const cell=spots.get(coords.join()), b=document.createElement('button');
+ draw.append(b);
+ if(!cell){b.disabled=true;b.style.background='#29494e';b.setAttribute('aria-label','保留原地');return;}
+ const name=cell.Name,key=keyOf(name),p=cell.Properties||{};
+ const symbol=({air:'·',valance:p.reverse==='true'?'反':'正',roller_blind:'帘',cabin_sconce:'灯',tide_clock:'钟',day_berth:'卧',salon_chair:'椅',writing_desk:'桌',fitted_locker:'柜',glass:'╱',birch_stairs:'↑',spruce_stairs:'↑',sea_pickle:p.pickles})[key];
+ b.dataset.name=name;b.textContent=symbol||'';
+ b.title=label(cell)+' ('+coords.join(', ')+')';b.setAttribute('aria-label',b.title);
+ b.style.setProperty('--ink',ink(key));b.onclick=()=>pick(b,coords,cell);
+ if(name!==air) counts[name]=(counts[name]||0)+Number(p.pickles||1);
+}
+function highlight(name){
+ filter=filter===name?null:name;
+ for(const b of draw.children) b.classList.toggle('faded',Boolean(filter&&b.dataset.name!==filter));
+ for(const b of el('parts').children) b.setAttribute('aria-pressed',b.dataset.name===filter);
+ const first=Array.from(draw.children).find(b=>b.dataset.name===filter);if(first)first.click();
+}
+function change(view){
+ mode=view;
+ filter=null;selected=null;draw.replaceChildren();el('parts').replaceChildren();
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===view));
+ const y=Number(slider.value),flat=view==='plan',front=view==='front',cols=flat?19:front?7:3,counts={};
+ el('level').hidden=!flat;
+ el('lower').disabled=y===0;el('higher').disabled=y===16;
+ el('height').textContent='第 '+(y+1)+' / 17 层　Y '+(57+y);
+ const rows=data.cells.filter(c=>c[1]===y).map(c=>c[2]);
+ const firstZ=Math.min(...rows),lastZ=Math.max(...rows);
+ el('title').textContent=flat?'Z '+(firstZ+offset[2])+' 至 '+(lastZ+offset[2]):front?'面朝南看海':'面朝西看书桌';
+ el('direction').textContent=flat?'↑ 北　东 →':front?'东在左　西在右':'南在左　北在右';
+ draw.classList.toggle('elevation',!flat);
+ draw.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';
+ for(const z of range(flat?lastZ-firstZ+1:2))for(const x of range(cols))
+   tile(flat?[x,y,z+firstZ]:front?[12-x,5-z,22]:[3,5-z,17-x],counts);
+ el('legend').textContent=flat?'横向为 X14 至 32。深底留原状，圆点处排水。斜线为玻璃，箭头为楼梯上行方向。':'上排是灯楣。正为正向，反为反向。点任意一格查看位置。';
+ el('topic').textContent=flat?'先封壳，再排水':front?'第一盏灯熄灭，帘子依次卷起':'天亮，给书桌留一道光';
+ el('note').textContent=flat?'灵魂沙上方保留水源。用整块临时占住楼梯位置，封住顶和两侧，排干后再换木梯。珊瑚在窗外，留在水里。Y60 是卧铺，Y61 是帘子，Y62 能看到两条独立的灯楣。':front?'在玻璃前装五道帘和两盏壁灯，上面连七段灯楣，所有部件朝北。蹲下空手点两端灯楣设为反向。站起来空手点最左端，等最后一盏灯灭。再点一次恢复照明。':'从左往右装航海挂钟、百叶帘和壁灯。上方三段灯楣都朝东，只反转中段。入夜或当地下雨时，帘合灯亮。晴天清晨帘开灯灭，观景窗仍按你上次的选择。';
+ el('partsTitle').textContent=flat?'本层用料 · '+Object.values(counts).reduce((a,b)=>a+b,0)+' 件':'这一组机关';
+ if(front){
+   el('note').textContent+=' 只做这组机关要木板 8、铜锭 4、红石火把 2、木棍 18、羊毛 10、灯笼 1。';
+ }
+ for(const [name,num] of Object.entries(counts).sort((a,b)=>b[1]-a[1])){
+  const b=document.createElement('button'),i=document.createElement('i');
+  i.style.setProperty('--ink',ink(keyOf(name)));b.dataset.name=name;
+  b.append(i,data.labels[name]+' × '+num);
+  b.onclick=()=>highlight(name);el('parts').append(b);
+ }
+ const focus=flat && (draw.querySelector('[data-name="wayfarer:valance"]') ||
+   draw.querySelector('[data-name="wayfarer:day_berth"]') || draw.querySelector('[data-name="wayfarer:roller_blind"]'));
+ (focus||draw.querySelector('button:not(:disabled)')).click();
+}
+for(const [name,num] of Object.entries(data.stock).sort((a,b)=>b[1]-a[1])){
+ const row=document.createElement('div'),qty=document.createElement('b');
+ qty.textContent=num;row.append(data.labels[name],qty);el('stock').append(row);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>change(b.dataset.mode));
+slider.oninput=()=>change('plan');
+el('lower').onclick=()=>{slider.stepDown();change('plan')};
+el('higher').onclick=()=>{slider.stepUp();change('plan')};
+change('front');
+</script>
+</html>
