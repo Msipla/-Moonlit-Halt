@@ -5,8 +5,8 @@ from itertools import groupby
 import json,sys,gzip
 
 base=Path(__file__).resolve().parent
-def verify(n):
-    folder=base/'resume' if n=='68' else base
+def verify(n,folder=None):
+    if folder is None:folder=base/'resume' if n=='68' else base
     with gzip.open(folder/f't{n}.txt.gz','rt',encoding='utf-8') as stream:
         log=[line.split()[2:] for line in stream if line.strip()]
     def rows(tag):return [line[1:] for line in log if line[0]==tag]
@@ -27,14 +27,19 @@ def verify(n):
         times=[(int(i),int(t)) for i,t in rows(key) if lo<=int(i)<=hi]
         d=[((u-t)/1e6,i,j) for (i,t),(j,u) in zip(times,times[1:])]
         print(key,len(d),'max',max(d),'above 250ms',sum(t>250 for t,i,j in d))
-    if n=='68':
+    if n in ('68','79'):
         assert not rows('FAIL') and len(a)==404
+        assert len((folder/f'items{n}.txt').read_text().splitlines())==1
+        first='15179' if n=='68' else '15178'
+        assert runs(b,5)==[('true',first),('false','15446')]
         assert len(rows('RMB'))==1 and rows('RMB')[0][-2:]==['held=0','air']
-        assert runs(b,5)==[('true','15179'),('false','15446')]
         assert all(r[1:5]==['1','1','true','true'] and r[6:]==['true','false','true'] for r in b)
         assert all(r[9:14]==['true','20.0','false','true','0'] for r in a)
         before=json.loads((base/'t67.json').read_text())
-        end=json.loads((folder/'t68.json').read_text())
+        end=json.loads((folder/f't{n}.json').read_text())
+        for key,count in [('entry',125),('arrival',105)]:
+            assert [int(row[0]) for row in rows(key)]==list(range(1,count+1))
+            assert all(abs(float(row[2].rstrip(','))-before['pos'][1])<.001 for row in rows(key))
         for snapshot in (before,end):
             for key in ('time','pos'):snapshot.pop(key)
             snapshot['rod'].pop('Clock')
@@ -91,4 +96,5 @@ def verify(n):
     assert end['press']['contents']['Parked']==1 and end['press']['contents']['Minimum']==1
     assert end['wheel']['contents']['Items']==end['press']['contents']['Items']==[]
     print('Inventory, plate, quay and reserve match')
-for n in sys.argv[1:] or ['66','67','68']:verify(n)
+if __name__=='__main__':
+    for n in sys.argv[1:] or ['66','67','68']:verify(n)
