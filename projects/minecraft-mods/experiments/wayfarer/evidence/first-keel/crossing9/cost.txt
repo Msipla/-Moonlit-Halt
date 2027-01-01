@@ -1,0 +1,16 @@
+first-times.csv.gz tick: wall ms / server CPU ms
+25: 4736.47 / 647.22
+50: 900.42 / 362.18
+68: 391.89 / 27.28
+108: 6.87 / 6.86
+138: 14.80 / 11.96
+passive-times.csv.gz tick: wall ms / server CPU ms
+25: 4828.58 / 1010.73
+50: 687.92 / 299.13
+108: 6.45 / 6.05
+138: 13.49 / 13.36
+times.csv.gz tick: wall ms / server CPU ms
+25: 5347.94 / 905.19
+50: 1054.57 / 463.64
+108: 6.78 / 5.77
+138: 13.10 / 13.07

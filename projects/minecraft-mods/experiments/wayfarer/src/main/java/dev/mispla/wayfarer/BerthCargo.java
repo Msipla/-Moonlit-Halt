@@ -4,6 +4,7 @@ import dev.mispla.wayfarer.BerthLamp.Lens;
 import java.util.UUID;
 import net.fabricmc.fabric.api.transfer.v1.item.*;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil;
 import net.minecraft.core.*;
 import net.minecraft.nbt.*;
 import net.minecraft.network.chat.Component;
@@ -214,7 +215,7 @@ public final class BerthCargo {
             var item=slot.getResource();
             if(item.isBlank()||filter!=null&&!filter.equals(item))continue;
             try(var tx=Transaction.openOuter()){
-                if(sink.insert(item,1,tx)!=1){failure=Result.SPACE;continue;}
+                if(StorageUtil.insertStacking(sink.getSlots(),item,1,tx)!=1){failure=Result.SPACE;continue;}
                 if(slot.extract(item,1,tx)!=1){failure=Result.BARRELS;continue;}
                 tx.commit();
             }

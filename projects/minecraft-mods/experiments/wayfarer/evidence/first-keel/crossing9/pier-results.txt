@@ -1,0 +1,6 @@
+before.txt 189 ticks {21: ['ENOUGH', 'IDLE', 'ENOUGH'], 22: ['IDLE', 'STOCK'], 23: ['STOCK', 'BLOCKED'], 24: ['BLOCKED', 'SPACE'], 25: ['SPACE', 'BARRELS'], 26: ['BARRELS', 'MOVED', 'ENOUGH'], 27: ['IDLE', 'MOVED', 'ENOUGH']}
+merge check failed as expected
+Gap8 bread {1: 1, 26: 1} sample 2, named torches 7 + 7, matching seal, transient state not saved
+after.txt 189 ticks {21: ['ENOUGH', 'IDLE', 'ENOUGH'], 22: ['STOCK'], 23: ['BLOCKED'], 24: ['SPACE'], 25: ['BARRELS'], 26: ['MOVED', 'ENOUGH'], 27: ['MOVED', 'ENOUGH']}
+merge check pass
+Gap9 bread {26: 2} sample 2, named torches 7 + 7, matching seal, transient state not saved

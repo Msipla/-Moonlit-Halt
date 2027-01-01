@@ -1,0 +1,226 @@
+status 20 40 (9.19958495721221, 69.92023356803516, -16.29904448799789) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+id class_2338{x=-28669952, y=119, z=12290048} owner=true berth=class_2338{x=-28669943, y=121, z=12290061} hold=class_2338{x=-28669943, y=121, z=12290064}
+stage=21 at=55
+result 4844 ENOUGH
+audit 4844 21 0 0 ENOUGH
+audit 4845 21 0 0 ENOUGH
+audit 4846 21 0 0 ENOUGH
+audit 4847 21 0 0 ENOUGH
+audit 4848 21 0 0 ENOUGH
+audit 4849 21 0 0 ENOUGH
+audit 4850 21 0 0 ENOUGH
+audit 4851 21 0 0 ENOUGH
+audit 4852 21 0 0 ENOUGH
+audit 4853 21 0 0 ENOUGH
+audit 4854 21 0 0 ENOUGH
+audit 4855 21 0 0 ENOUGH
+audit 4856 21 0 0 ENOUGH
+audit 4857 21 0 0 ENOUGH
+result 4858 IDLE
+audit 4858 21 0 0 IDLE
+audit 4859 21 0 0 IDLE
+audit 4860 21 0 0 IDLE
+audit 4861 21 0 0 IDLE
+audit 4862 21 0 0 IDLE
+audit 4863 21 0 0 IDLE
+audit 4864 21 0 0 IDLE
+audit 4865 21 0 0 IDLE
+audit 4866 21 0 0 IDLE
+audit 4867 21 0 0 IDLE
+audit 4868 21 0 0 IDLE
+audit 4869 21 0 0 IDLE
+audit 4870 21 0 0 IDLE
+audit 4871 21 0 0 IDLE
+audit 4872 21 0 0 IDLE
+audit 4873 21 0 0 IDLE
+result 4874 ENOUGH
+audit 4874 21 0 0 ENOUGH
+audit 4875 21 0 0 ENOUGH
+audit 4876 21 0 0 ENOUGH
+audit 4877 21 0 0 ENOUGH
+audit 4878 21 0 0 ENOUGH
+audit 4879 21 0 0 ENOUGH
+audit 4880 21 0 0 ENOUGH
+audit 4881 21 0 0 ENOUGH
+audit 4882 21 0 0 ENOUGH
+audit 4883 21 0 0 ENOUGH
+audit 4884 21 0 0 ENOUGH
+audit 4885 21 0 0 ENOUGH
+audit 4886 21 0 0 ENOUGH
+audit 4887 21 0 0 ENOUGH
+audit 4888 21 0 0 ENOUGH
+PASS cold start
+stage=22 at=55
+result 4889 IDLE
+audit 4889 22 0 0 IDLE
+result 4890 STOCK
+audit 4890 22 0 0 STOCK
+audit 4891 22 0 0 STOCK
+audit 4892 22 0 0 STOCK
+audit 4893 22 0 0 STOCK
+audit 4894 22 0 0 STOCK
+audit 4895 22 0 0 STOCK
+audit 4896 22 0 0 STOCK
+display STOCK quota=1 lamp=true running=false warning=已制动
+audit 4897 22 0 0 STOCK
+audit 4898 22 0 0 STOCK
+已将截图保存为Gap8-STOCK1.png
+audit 4899 22 0 0 STOCK
+audit 4900 22 0 0 STOCK
+audit 4901 22 0 0 STOCK
+audit 4902 22 0 0 STOCK
+audit 4903 22 0 0 STOCK
+audit 4904 22 0 0 STOCK
+audit 4905 22 0 0 STOCK
+audit 4906 22 0 0 STOCK
+audit 4907 22 0 0 STOCK
+audit 4908 22 0 0 STOCK
+audit 4909 22 0 0 STOCK
+audit 4910 22 0 0 STOCK
+audit 4911 22 0 0 STOCK
+audit 4912 22 0 0 STOCK
+stage=23 at=55
+audit 4913 23 1 0 STOCK
+result 4914 BLOCKED
+audit 4914 23 1 0 BLOCKED
+audit 4915 23 1 0 BLOCKED
+audit 4916 23 1 0 BLOCKED
+audit 4917 23 1 0 BLOCKED
+audit 4918 23 1 0 BLOCKED
+audit 4919 23 1 0 BLOCKED
+audit 4920 23 1 0 BLOCKED
+display BLOCKED quota=1 lamp=true running=false warning=已制动
+audit 4921 23 1 0 BLOCKED
+已将截图保存为Gap8-BLOCKED1.png
+audit 4922 23 1 0 BLOCKED
+audit 4923 23 1 0 BLOCKED
+audit 4924 23 1 0 BLOCKED
+audit 4925 23 1 0 BLOCKED
+audit 4926 23 1 0 BLOCKED
+audit 4927 23 1 0 BLOCKED
+audit 4928 23 1 0 BLOCKED
+audit 4929 23 1 0 BLOCKED
+audit 4930 23 1 0 BLOCKED
+audit 4931 23 1 0 BLOCKED
+audit 4932 23 1 0 BLOCKED
+audit 4933 23 1 0 BLOCKED
+audit 4934 23 1 0 BLOCKED
+audit 4935 23 1 0 BLOCKED
+audit 4936 23 1 0 BLOCKED
+stage=24 at=55
+audit 4937 24 1 0 BLOCKED
+result 4938 SPACE
+audit 4938 24 1 0 SPACE
+audit 4939 24 1 0 SPACE
+audit 4940 24 1 0 SPACE
+audit 4941 24 1 0 SPACE
+audit 4942 24 1 0 SPACE
+audit 4943 24 1 0 SPACE
+display SPACE quota=1 lamp=true running=false warning=已制动
+audit 4944 24 1 0 SPACE
+audit 4945 24 1 0 SPACE
+已将截图保存为Gap8-SPACE1.png
+audit 4946 24 1 0 SPACE
+audit 4947 24 1 0 SPACE
+audit 4948 24 1 0 SPACE
+audit 4949 24 1 0 SPACE
+audit 4950 24 1 0 SPACE
+audit 4951 24 1 0 SPACE
+audit 4952 24 1 0 SPACE
+audit 4953 24 1 0 SPACE
+audit 4954 24 1 0 SPACE
+audit 4955 24 1 0 SPACE
+audit 4956 24 1 0 SPACE
+audit 4957 24 1 0 SPACE
+audit 4958 24 1 0 SPACE
+audit 4959 24 1 0 SPACE
+audit 4960 24 1 0 SPACE
+stage=25 at=55
+audit 4961 25 1 0 SPACE
+result 4962 BARRELS
+audit 4962 25 1 0 BARRELS
+audit 4963 25 1 0 BARRELS
+audit 4964 25 1 0 BARRELS
+audit 4965 25 1 0 BARRELS
+audit 4966 25 1 0 BARRELS
+audit 4967 25 1 0 BARRELS
+display BARRELS quota=1 lamp=true running=false warning=
+audit 4968 25 1 0 BARRELS
+audit 4969 25 1 0 BARRELS
+audit 4970 25 1 0 BARRELS
+audit 4971 25 1 0 BARRELS
+audit 4972 25 1 0 BARRELS
+audit 4973 25 1 0 BARRELS
+audit 4974 25 1 0 BARRELS
+audit 4975 25 1 0 BARRELS
+audit 4976 25 1 0 BARRELS
+audit 4977 25 1 0 BARRELS
+audit 4978 25 1 0 BARRELS
+audit 4979 25 1 0 BARRELS
+audit 4980 25 1 0 BARRELS
+audit 4981 25 1 0 BARRELS
+audit 4982 25 1 0 BARRELS
+audit 4983 25 1 0 BARRELS
+audit 4984 25 1 0 BARRELS
+stage=26 at=55
+audit 4985 26 1 0 BARRELS
+result 4986 MOVED
+audit 4986 26 0 1 MOVED
+audit 4987 26 0 1 MOVED
+audit 4988 26 0 1 MOVED
+audit 4989 26 0 1 MOVED
+audit 4990 26 0 1 MOVED
+audit 4991 26 0 1 MOVED
+audit 4992 26 0 1 MOVED
+audit 4993 26 0 1 MOVED
+result 4994 ENOUGH
+audit 4994 26 0 1 ENOUGH
+audit 4995 26 0 1 ENOUGH
+audit 4996 26 0 1 ENOUGH
+audit 4997 26 0 1 ENOUGH
+audit 4998 26 0 1 ENOUGH
+audit 4999 26 0 1 ENOUGH
+audit 5000 26 0 1 ENOUGH
+audit 5001 26 0 1 ENOUGH
+display ENOUGH quota=1 lamp=true running=false warning=
+audit 5002 26 0 1 ENOUGH
+已将截图保存为Gap8-ENOUGH1.png
+audit 5003 26 0 1 ENOUGH
+audit 5004 26 0 1 ENOUGH
+audit 5005 26 0 1 ENOUGH
+audit 5006 26 0 1 ENOUGH
+audit 5007 26 0 1 ENOUGH
+audit 5008 26 0 1 ENOUGH
+PASS one after opening
+stage=27 at=55
+result 5009 IDLE
+audit 5009 27 1 1 IDLE
+result 5010 MOVED
+audit 5010 27 0 2 MOVED
+audit 5011 27 0 2 MOVED
+audit 5012 27 0 2 MOVED
+audit 5013 27 0 2 MOVED
+audit 5014 27 0 2 MOVED
+audit 5015 27 0 2 MOVED
+audit 5016 27 0 2 MOVED
+audit 5017 27 0 2 MOVED
+result 5018 ENOUGH
+audit 5018 27 0 2 ENOUGH
+audit 5019 27 0 2 ENOUGH
+audit 5020 27 0 2 ENOUGH
+audit 5021 27 0 2 ENOUGH
+audit 5022 27 0 2 ENOUGH
+audit 5023 27 0 2 ENOUGH
+audit 5024 27 0 2 ENOUGH
+display ENOUGH quota=2 lamp=true running=false warning=
+audit 5025 27 0 2 ENOUGH
+已将截图保存为Gap8-ENOUGH2.png
+audit 5026 27 0 2 ENOUGH
+audit 5027 27 0 2 ENOUGH
+audit 5028 27 0 2 ENOUGH
+audit 5029 27 0 2 ENOUGH
+audit 5030 27 0 2 ENOUGH
+audit 5031 27 0 2 ENOUGH
+audit 5032 27 0 2 ENOUGH
+PASS second order received
+FAIL merge first / front 1 back 1

@@ -303,6 +303,10 @@ final class Instruments {
 
     private static void toolHint(GuiGraphics g,Minecraft mc){
         PocketHint.draw(g,mc);
+        berthHint(g,mc);
+    }
+
+    private static void berthHint(GuiGraphics g,Minecraft mc){
         if(mc.player==null||mc.level==null||mc.player.isSpectator()||!mc.player.mayBuild()
                 ||!mc.player.getMainHandItem().is(Shuttle.RULE)
                 ||!(mc.hitResult instanceof BlockHitResult hit)||hit.getType()!=HitResult.Type.BLOCK)return;
@@ -394,6 +398,10 @@ final class Instruments {
         if (quiet && !atHelm && !RecorderRenderer.reading(g,mc)) {
             benchHint(g, mc);
             toolHint(g,mc);
+        }else if(!leak&&!Cockpit.running&&!nav.warning().isEmpty()){
+            // A recent stop still occupies the top strip. Keep it and show the
+            // lamp's result independently below the crosshair at the berth.
+            berthHint(g,mc);
         }
         // A parked home should stay quiet once the boarding hint has passed.
         if (parked > 100 && progress.isEmpty() && !leak && Cockpit.mode != 3) return;
