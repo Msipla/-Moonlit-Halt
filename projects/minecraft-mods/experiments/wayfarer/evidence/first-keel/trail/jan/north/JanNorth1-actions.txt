@@ -1,0 +1,164 @@
+retreat (-56.30000001192093, 42.40437599579859, -238.42561569698435) wet=true air=300
+retreat (-55.36897027629084, 43.0, -238.42561569698435) wet=false air=300
+retreat (-54.67428491883174, 44.0, -238.42561569698435) wet=false air=300
+retreat (-53.86647456496198, 45.0, -238.42561569698435) wet=false air=300
+retreat (-51.75989641898228, 45.0, -238.42561569698435) wet=false air=300
+dry turn (-50.46337706464324, 45.0, -238.42561569698435) t=9790
+stage 2 step=0 ms=4347
+cut class_2338{x=-51, y=46, z=-240} Block{minecraft:stone}
+cut class_2338{x=-51, y=45, z=-240} Block{minecraft:stone}
+cut class_2338{x=-51, y=44, z=-240} Block{minecraft:stone}
+floor class_2338{x=-51, y=43, z=-240} up
+stage 3 step=53 ms=2608
+stage 2 step=65 ms=3198
+cut class_2338{x=-51, y=45, z=-241} Block{minecraft:stone}
+cut class_2338{x=-51, y=44, z=-241} Block{minecraft:stone}
+north 2 (-50.424877648898345, 44.0, -239.69999998807907) stone=105
+cut class_2338{x=-51, y=43, z=-241} Block{minecraft:stone}
+floor class_2338{x=-51, y=42, z=-241} up
+stage 3 step=123 ms=6103
+stage 2 step=134 ms=6649
+cut class_2338{x=-51, y=44, z=-242} Block{minecraft:stone}
+cut class_2338{x=-51, y=43, z=-242} Block{minecraft:stone}
+cut class_2338{x=-51, y=42, z=-242} Block{minecraft:stone}
+north 2 (-50.424877648898345, 43.0, -240.69999998807907) stone=109
+floor class_2338{x=-51, y=41, z=-242} up
+stage 3 step=192 ms=9564
+stage 2 step=203 ms=10119
+stage 4 step=207 ms=10301
+light class_2338{x=-51, y=43, z=-242} SUCCESS
+stage 5 step=212 ms=10556
+stage 2 step=221 ms=11002
+cut class_2338{x=-51, y=43, z=-243} Block{minecraft:stone}
+cut class_2338{x=-51, y=42, z=-243} Block{minecraft:stone}
+cut class_2338{x=-51, y=41, z=-243} Block{minecraft:stone}
+north 2 (-50.424877648898345, 42.0, -241.69999998807907) stone=112
+floor class_2338{x=-51, y=40, z=-243} up
+stage 3 step=279 ms=13919
+stage 2 step=290 ms=14461
+cut class_2338{x=-51, y=42, z=-244} Block{minecraft:stone}
+cut class_2338{x=-51, y=41, z=-244} Block{minecraft:stone}
+cut class_2338{x=-51, y=40, z=-244} Block{minecraft:stone}
+floor class_2338{x=-51, y=39, z=-244} up
+stage 3 step=348 ms=17347
+stage 2 step=359 ms=17901
+north 2 (-50.424877648898345, 40.0, -243.69999998807907) stone=117
+cut class_2338{x=-51, y=41, z=-245} Block{minecraft:stone}
+cut class_2338{x=-51, y=40, z=-245} Block{minecraft:stone}
+cut class_2338{x=-51, y=39, z=-245} Block{minecraft:stone}
+floor class_2338{x=-51, y=38, z=-245} up
+stage 3 step=417 ms=20810
+stage 2 step=428 ms=21363
+cut class_2338{x=-51, y=40, z=-246} Block{minecraft:stone}
+north 2 (-50.424877648898345, 39.0, -244.69999998807907) stone=120
+cut class_2338{x=-51, y=39, z=-246} Block{minecraft:stone}
+cut class_2338{x=-51, y=38, z=-246} Block{minecraft:stone}
+floor class_2338{x=-51, y=37, z=-246} up
+stage 3 step=486 ms=24259
+stage 2 step=497 ms=24806
+cut class_2338{x=-51, y=39, z=-247} Block{minecraft:stone}
+cut class_2338{x=-51, y=38, z=-247} Block{minecraft:stone}
+cut class_2338{x=-51, y=37, z=-247} Block{minecraft:stone}
+north 2 (-50.424877648898345, 38.0, -245.69999998807907) stone=124
+floor class_2338{x=-51, y=36, z=-247} up
+stage 3 step=555 ms=27714
+stage 2 step=566 ms=28266
+cut class_2338{x=-51, y=38, z=-248} Block{minecraft:stone}
+cut class_2338{x=-51, y=37, z=-248} Block{minecraft:stone}
+cut class_2338{x=-51, y=36, z=-248} Block{minecraft:stone}
+floor class_2338{x=-51, y=35, z=-248} up
+stage 3 step=624 ms=31164
+north 3 (-50.424877648898345, 36.92159999847412, -247.43429092819937) stone=128
+stage 2 step=635 ms=31711
+cut class_2338{x=-51, y=37, z=-249} Block{minecraft:stone}
+cut class_2338{x=-51, y=36, z=-249} Block{minecraft:diorite}
+cut class_2338{x=-51, y=35, z=-249} Block{minecraft:diorite}
+floor class_2338{x=-51, y=34, z=-249} up
+stage 3 step=693 ms=34597
+stage 2 step=704 ms=35150
+stage 4 step=708 ms=35353
+light class_2338{x=-51, y=36, z=-249} SUCCESS
+stage 5 step=713 ms=35604
+north 5 (-50.424877648898345, 35.0, -248.69999998807907) stone=130
+stage 2 step=722 ms=36068
+cut class_2338{x=-51, y=36, z=-250} Block{minecraft:diorite}
+cut class_2338{x=-51, y=35, z=-250} Block{minecraft:diorite}
+cut class_2338{x=-51, y=34, z=-250} Block{minecraft:diorite}
+floor class_2338{x=-51, y=33, z=-250} up
+stage 3 step=780 ms=38948
+stage 2 step=791 ms=39516
+cut class_2338{x=-51, y=35, z=-251} Block{minecraft:diorite}
+north 2 (-50.424877648898345, 34.0, -249.69999998807907) stone=130
+cut class_2338{x=-51, y=34, z=-251} Block{minecraft:diorite}
+cut class_2338{x=-51, y=33, z=-251} Block{minecraft:diorite}
+floor class_2338{x=-51, y=32, z=-251} up
+stage 3 step=849 ms=42418
+stage 2 step=860 ms=42955
+cut class_2338{x=-51, y=34, z=-252} Block{minecraft:diorite}
+cut class_2338{x=-51, y=33, z=-252} Block{minecraft:diorite}
+north 2 (-50.424877648898345, 33.0, -250.69999998807907) stone=130
+cut class_2338{x=-51, y=32, z=-252} Block{minecraft:diorite}
+floor class_2338{x=-51, y=31, z=-252} up
+stage 3 step=918 ms=45868
+stage 2 step=929 ms=46400
+cut class_2338{x=-51, y=33, z=-253} Block{minecraft:diorite}
+cut class_2338{x=-51, y=32, z=-253} Block{minecraft:diorite}
+cut class_2338{x=-51, y=31, z=-253} Block{minecraft:diorite}
+floor class_2338{x=-51, y=30, z=-253} up
+stage 3 step=987 ms=49308
+north 3 (-50.424877648898345, 32.0, -251.94950800286824) stone=130
+stage 2 step=998 ms=49862
+cut class_2338{x=-51, y=32, z=-254} Block{minecraft:diorite}
+cut class_2338{x=-51, y=31, z=-254} Block{minecraft:diorite}
+cut class_2338{x=-51, y=30, z=-254} Block{minecraft:diorite}
+floor class_2338{x=-51, y=29, z=-254} up
+stage 3 step=1056 ms=52763
+stage 2 step=1067 ms=53318
+cut class_2338{x=-51, y=31, z=-255} Block{minecraft:diorite}
+north 2 (-50.424877648898345, 30.0, -253.69999998807907) stone=130
+cut class_2338{x=-51, y=30, z=-255} Block{minecraft:diorite}
+cut class_2338{x=-51, y=29, z=-255} Block{minecraft:granite}
+floor class_2338{x=-51, y=28, z=-255} up
+stage 3 step=1125 ms=56201
+stage 2 step=1136 ms=56755
+cut class_2338{x=-51, y=30, z=-256} Block{minecraft:diorite}
+cut class_2338{x=-51, y=29, z=-256} Block{minecraft:granite}
+north 2 (-50.424877648898345, 29.0, -254.69999998807907) stone=130
+cut class_2338{x=-51, y=28, z=-256} Block{minecraft:granite}
+floor class_2338{x=-51, y=27, z=-256} up
+stage 3 step=1194 ms=59659
+stage 2 step=1205 ms=60212
+stage 4 step=1209 ms=60414
+light class_2338{x=-51, y=29, z=-256} SUCCESS
+stage 5 step=1214 ms=60666
+stage 2 step=1223 ms=61111
+cut class_2338{x=-51, y=29, z=-257} Block{minecraft:granite}
+cut class_2338{x=-51, y=28, z=-257} Block{minecraft:granite}
+north 2 (-50.424877648898345, 28.0, -255.69999998807907) stone=130
+cut class_2338{x=-51, y=27, z=-257} Block{minecraft:granite}
+floor class_2338{x=-51, y=26, z=-257} up
+stage 3 step=1281 ms=64011
+stage 2 step=1292 ms=64553
+cut class_2338{x=-51, y=28, z=-258} Block{minecraft:granite}
+cut class_2338{x=-51, y=27, z=-258} Block{minecraft:granite}
+cut class_2338{x=-51, y=26, z=-258} Block{minecraft:granite}
+north 2 (-50.424877648898345, 27.0, -256.69999998807907) stone=130
+floor class_2338{x=-51, y=25, z=-258} up
+stage 3 step=1350 ms=67451
+stage 2 step=1361 ms=68010
+cut class_2338{x=-51, y=27, z=-259} Block{minecraft:granite}
+cut class_2338{x=-51, y=26, z=-259} Block{minecraft:granite}
+cut class_2338{x=-51, y=25, z=-259} Block{minecraft:granite}
+floor class_2338{x=-51, y=24, z=-259} up
+stage 3 step=1419 ms=70912
+stage 2 step=1430 ms=71460
+cut class_2338{x=-51, y=26, z=-260} Block{minecraft:granite}
+north 2 (-50.424877648898345, 25.0, -258.69999998807907) stone=130
+cut class_2338{x=-51, y=25, z=-260} Block{minecraft:granite}
+cut class_2338{x=-51, y=24, z=-260} Block{minecraft:granite}
+floor class_2338{x=-51, y=23, z=-260} up
+stage 3 step=1488 ms=74359
+stage 2 step=1499 ms=74898
+finished stair at=(-50.424877648898345, 24.0, -259.69999998807907) step=1503 stone=130
+stage 9 step=1503 ms=75117
+已将截图保存为JanTrail1-mine1503.png

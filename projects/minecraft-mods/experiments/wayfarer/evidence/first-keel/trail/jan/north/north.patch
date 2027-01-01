@@ -1,0 +1,32 @@
+--- a/SouthCut.java
++++ b/SouthCut.java
+@@ -40 +40 @@
+-    // Turn west one step above the water. Ten level steps, then resume the staircase.
++    // Descend north from a dry tread, seven blocks west of the old south stair.
+@@ -42,2 +42 @@
+-        if(n<=25)return corner.south(n).below(n);
+-        return corner.south(25).below(25).west(n-25).below(Math.max(0,n-35));
++        return corner.south(25).below(25).west(7).north(n-25).below(n-25);
+@@ -47 +46 @@
+-        for(var side:new Direction[]{Direction.EAST,Direction.WEST,Direction.SOUTH}){
++        for(var side:new Direction[]{Direction.EAST,Direction.WEST,Direction.NORTH}){
+@@ -53 +52 @@
+-                if(b.is(BlockTags.IRON_ORES)||b.is(BlockTags.COAL_ORES)||b.is(BlockTags.COPPER_ORES)||b.is(BlockTags.REDSTONE_ORES)){
++                if(b.is(BlockTags.IRON_ORES)||b.is(BlockTags.COPPER_ORES)||b.is(BlockTags.REDSTONE_ORES)){
+@@ -70 +69 @@
+-        if(step%90==0)log("west "+stage+" "+p.position()+" stone="+stone(c));
++        if(step%90==0)log("north "+stage+" "+p.position()+" stone="+stone(c));
+@@ -111 +110 @@
+-                for(int h=ledge<35?1:2;h>=0;h--){
++                for(int h=2;h>=0;h--){
+@@ -128 +127 @@
+-                var floor=aim(c,Vec3.atCenterOf(land).add(-.26,.485,0));
++                var floor=aim(c,Vec3.atCenterOf(land).add(0,.485,-.26));
+@@ -140,2 +139,2 @@
+-                boolean go=p.getX()>stair(ledge+1).getX()+.70;
+-                walk(c,90,go);
++                boolean go=p.getZ()>stair(ledge+1).getZ()+.70;
++                walk(c,180,go);
+@@ -157 +156 @@
+-                for(var side:new Direction[]{Direction.NORTH,Direction.SOUTH}){
++                for(var side:new Direction[]{Direction.WEST,Direction.EAST}){

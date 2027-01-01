@@ -74,3 +74,9 @@
 同一档沿台阶下到第 25 阶，往西挖。第一次[脚卡在转角](west/JanTrail1-mine91.png)，停在 Z−238.215，第 8920 刻保存。[第二次](west/JanWest2-actions.txt)朝北点一下，Z−238.426 后转过去。水平走十格再下三阶，挖开西面石壁时[水流进了矿道](west/JanTrail1-mine738.png)，立即停镐。未探测水后地形。
 
 [第 9730 刻保存](west/JanWest2.txt)在 (−56.3,42,−238.43)，空气 300，生命和饱食各 20，铁锭 2、煤 5、火把 5、圆石 102、拼花柚木地板 4。新石镐已耗 31，旧镐已耗 93。还需退出水流、另找干燥矿面。[第一次输入](west/JanWest1-actions.txt) · [第一次关服](west/JanWest1.txt) · [配方书](west/book.txt)。外置客户端沿用上文前置，替换 [SouthCut](west/SouthCut.java) 和 [BelowCoal](west/BelowCoal.java)，STAIR=25、CUT=49、RESUME=1，第二次加[转角补丁](west/turn.patch)。
+
+## 退出水流，向北开第二条台阶
+
+第六版原生存档续。重开第一次[撤退采样](north/JanNorth1-actions.txt)仍在水里，空气 300。沿来路向东跳上三阶，第二次采样已离水，第 9790 刻在 (−50.46,45,−238.43) 转向北。向下 21 阶，开采 63 格，沿路点亮三支火把。这一段没有采到新矿，未做水下勘探。
+
+[第 11321 刻关服](north/JanNorth1.txt)，[末帧](north/JanTrail1-mine1503.png)在 (−50.42,24,−259.70)。生命、饱食均 20，空气 300。背包两锭铁、五块煤、两支火把、一根木棍、130 块圆石、20 块闪长岩、15 块花岗岩和四块拼花柚木地板。石镐槽 1 已耗 94，槽 6 已耗 93。离岸仍缺铁、铜、红石、玻璃和木板。[配方书](north/book.txt)。沿用西支 SouthCut 加[方向修改](north/north.patch)，入口换成 [AboveWater](north/AboveWater.java)，STAIR=25、CUT=46、RESUME=1。
