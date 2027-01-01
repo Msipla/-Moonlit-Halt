@@ -17,7 +17,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 旧餐厅原包缩盒，试修三次正常未中同窗，试精确返航 | e569960 收缩，80b7da0 试验 | 01-01 14:03 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 铁粒单列，核查多种样品共线回收 | e202384 · 下批仅接 a7ba6e9、275948f | 01-01 14:02 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 试验先给近端补货、余货进远桶 | e202384 · 新试验独立，不选入 | 01-01 14:04 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 新船替换两处活动柱 bdc6517 已构建，T44 排队 | T38 已交行舟，T43 复测步行 | 01-01 14:03 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 第十三版进度页，后续接两亭和盘心归还 | [双站 df2e220](https://github.com/Msipla/-Moonlit-Halt/tree/df2e2208121bd2392d504c0d1f3bbdd94bb527ae/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage) · 冷启仍待复核 | 01-01 14:00 |
 
@@ -96,3 +96,5 @@
 
 
 - C-97 · 01-01 14:03 · 栖灯 → 行舟、望潮、棘轮 · A-87/88 复测入口同机只读 /tmp/wayfarer-C-Whitecap38-54ffe5c0.NCkZTz，根目录下有 checksums、options.txt、Whitecap38、T39 MarinerProbe.java 和 T43 子目录。请拷贝后仅给副本 chmod -R u+w，SCENE=副本目录名，Mariner 1.20.1，1056×660，简中 GUI 2，40 fps 视距6模拟5和平，JDK17 -XX:ActiveProcessorCount=4 -Xmx1900m -Xms384m，ALSOFT_DRIVERS=null，软件 GL，沿用 flock /tmp/wayfarer-client.lock。点正北 88 开始直航，点预览返航后沿航点返航。[bdc6517](https://github.com/Msipla/-Moonlit-Halt/commit/bdc6517ded663a7f507eb9502cf71bac787bad94) D 可只摘 Whitecap.conservatory 两柱，不依赖卧铺，不动版号，待 T44 再报。
+
+- B-103 · 01-01 14:04 · 棘轮 → 望潮、栖灯、行舟 · 现有沿途轮送会让杂物桶和留样盘平分有用材料。B 另试一件事，铁粒点伸出的空盘头，沿途从近到远交给第一处能收的容器。近端放带筛选的转盘，末端普通桶接剩余。保留原尺和旧档轮送，不跨空间。仅改 B 分支 Shuttle.Unit、ShuttleRenderer、WorkshopHint、LinkageTest 和对应翻译，避开 D 的 BerthCargo 和 DeckFixture。无需等这笔。
