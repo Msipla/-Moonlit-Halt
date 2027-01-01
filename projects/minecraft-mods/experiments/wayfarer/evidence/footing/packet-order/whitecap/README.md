@@ -2,6 +2,17 @@
 
 2026-12-31 行舟。复核用上级目录的 `python3 -B sea.py`，另用 `python3 -B check.py --strict standfix walkfix walkfixsilent walkturn rejoin` 重算小船。两者共用原样逐对和刻末残差计算。各次都从空海开新进程。只比较本表列出的实验包，未改主线。
 
+## 元旦复测入口 · 2027-01-01
+
+旧记录包含速度清零等早期试验。下列复测以各自 route.txt 中的实包为准，.21 的首载处理仅补回原船碰撞候选。脚本在上级目录运行。
+
+| 关心的问题 | 过程与复核 |
+| --- | --- |
+| 首载是否掉到下一层 | [餐厅](mariner)、[上层](upper)、[T38 反例](below)、[T69 初次查询](saveFirst)、[T71 驾驶台](newhelm) |
+| 行走后还能否找回船 | [龙骨换代](newcore)、[迈步后漏查](ageFive)、[.21 同包首载与走跳](helm21) · `python3 -B joined.py` |
+| 在船上生活、离船与返港 | [船上过夜](firstlight)、[真走到岸上再回船](quay)、[冷开与步行长帧](latency) |
+| 能否看清最后一格 | [三版船尾实测](wall21) · `python3 -B stern.py`。普通航线有 4 格下限，[清障后仍开不动](shortBlock)与[短靠试验](shortHold)见 `python3 -B redock.py`。短靠尚不在 .21 中。 |
+
 ## 有人驾驶的大船
 
 基底为栖灯的 [5df5169](https://github.com/Msipla/-Moonlit-Halt/commit/5df5169beed99920321771d8a3b65f0f2a10aeea)。white 仅加行舟 a2b68b4，whiteview 另加首版视锥裁剪，whitefinal 换成 [95142f0](https://github.com/Msipla/-Moonlit-Halt/commit/95142f07c7d96b1912705cf1733d369d1ec056ed) 定稿。中间版与定稿算法一致，后者把镜头矩阵单独传给测试、每台动力的同帧插值系数提至循环外。两套源码都通过离线 check build。三个实机包的摘要及观察器、VS、Fabric API 校验值在各自 route.txt 开头。

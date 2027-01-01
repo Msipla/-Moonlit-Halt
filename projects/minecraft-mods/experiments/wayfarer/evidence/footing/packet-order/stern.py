@@ -1,5 +1,5 @@
 """Check obstruction runs on the same disposable berth."""
-from quayside import ROOT, data, events, json, math, require, sequence
+from quayside import ROOT, data, events, json, math, require, sequence, stats
 
 
 def stern(version):
@@ -48,6 +48,13 @@ def stern(version):
     require(saved["hp"] == 20 and saved["ship"] == 3 and saved["ground"] and
             math.dist(saved["position"], list(map(float, s[-1][18:21]))) < .001, "saved feet")
     if version == "21":
+        starts = {int(t):int(ns) for t, ns in data(e, "start")}
+        first = int(data(e, "frame")[0][1])
+        print("slow START intervals (world, ms from first recorded render)",
+              [(t, round((ns-first)/1e6), round((starts[t+1]-first)/1e6))
+               for t, ns in starts.items() if starts.get(t+1,ns)-ns > 250_000_000])
+        a,b = (starts[int(r[0])] for r in (s[0],s[-1]))
+        stats([r for r in e if r[0] in ("start","frame") and a <= int(r[2]) <= b])
         voyage = json.loads((folder / "voyage.json").read_text())
         require(voyage["level"] == saved["sha256"] and voyage["obstacle"] == "stone" and
                 voyage["keel"] == "keel" and voyage["home"] == [[0,-47],[0,-31]] and
