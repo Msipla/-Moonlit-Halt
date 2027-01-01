@@ -1,0 +1,24 @@
+target class_2338{x=-52, y=82, z=-264}
+stage 1 step=64 ms=3165
+light 1 80 (-51.58099020274343, 78.0, -263.3119744426141)
+stage 2 step=127 ms=6305
+stage 3 step=142 ms=7068
+furnace class_2338{x=-53, y=78, z=-263} SUCCESS
+stage 4 step=150 ms=7474
+light 4 160 (-51.58099020274343, 78.0, -263.3119744426141)
+open SUCCESS
+stage 5 step=162 ms=8065
+load t=3288 1 birch_log / 1 birch_planks
+stage 6 step=168 ms=8383
+light 6 240 (-51.58099020274343, 78.0, -263.3119744426141)
+已将截图保存为JanTrail1-smelting.png
+light 6 320 (-51.58099020274343, 78.0, -263.3119744426141)
+charcoal t=3490
+stage 7 step=370 ms=18471
+stage 8 step=384 ms=19175
+result 4 torch
+stage 10 step=388 ms=19374
+light 10 400 (-51.58099020274343, 78.0, -263.3119744426141)
+first light t=3530 torches=4
+stage 9 step=410 ms=20462
+已将截图保存为JanTrail1-light10-410.png

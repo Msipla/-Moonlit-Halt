@@ -21,3 +21,9 @@
 3. [WalkBack](mine/WalkBack.java) 在侧道转一圈捡齐，沿台阶走回原工作台，把 8 块圆石围成一圈取出熔炉。第 3149 刻[背包和统计](mine/JanHome.txt)为采到并拾取 12 块，石镐用 3、熔炉用 8、剩 1，人物满血、饱食 20，先前做的 4 块拼花柚木地板还在。[逐步输入](mine/JanHome-actions.txt) · [熔炉实机图](mine/JanTrail1-mine257.png) · [配方书仍有 18 项](mine/unlocks.txt)。
 
 熔炉已取得，尚未烧制矿物或玻璃。角色当前仍在地面工作台旁。测试者按当前地形和上次停止位置编写操作，不将它用作其他种子通用的寻矿或玩家耗时证据。
+
+## 原地烧木炭，再进矿道
+
+在造好熔炉的原档继续。用上层 SurvivalTrail、FirstTools 和 [FirstLight](light/FirstLight.java)，保持 TRAIL=JanTrail1 和 RESUME=1。挖下头顶还能摸到的第五块白桦原木，在工作台南侧放熔炉。第 3288 刻放一块原木和一块木板，第 3490 刻取出木炭。回到随身合成格，木炭加一根木棍得到四根火把。第 3557 刻正常关服。剩木板 2、木棍 1、火把 4，拼花柚木地板 4，满血饱食。原有 18 项模组配方不变。此段没有出矿或试装船。
+
+[逐步输入](light/Kindling1-actions.txt) · [熔炉中途](light/JanTrail1-smelting.png) · [手持火把](light/JanTrail1-light10-410.png) · [关服背包与制作统计](light/Kindling1.txt) · [配方书对照](light/Kindling1-unlocks.txt)
