@@ -53,6 +53,15 @@ public final class Cockpit implements ClientModInitializer {
         }
     }
     private PanelRequest opening;
+
+    // A dimension change can replace the player between two ticks without
+    // exposing a null frame. Never lend the new world the previous helm.
+    private void leaveHelm(){
+        ticks=brakeTicks=noticeTicks=bridge=patio=0;
+        pilot=running=sealed=railReady=terraceReady=false;
+        keel=null;fix=null;opening=null;obstruction=null;
+    }
+
     private static int brakeTicks;
     static boolean railReady,terraceReady;
     static Power power=Power.FACTORY;
@@ -253,6 +262,7 @@ public final class Cockpit implements ClientModInitializer {
             float upSpeed=buf.isReadable()?RunLog.decode(buf.readByte()):0;
             var plant=new Power(count,buf.isReadable()?buf.readUnsignedByte():0);
             client.execute(()->{
+                if(client.getConnection()!=handler || client.player==null)return;
                 railReady=balcony==9||balcony==13;
                 terraceReady=balcony==12||balcony==13;
                 if (deckOut() && span==0 && (balcony==0||railReady)) waitForRelease=true;
@@ -275,12 +285,17 @@ public final class Cockpit implements ClientModInitializer {
                 fix=nav;heading=dir;course=target;altitude=level;power=plant;engines=count;pilot=owner;
                 design=hull;mode=m;gear=g;running=active;sealed=dry;speed=v;height=h;ticks=STATUS_TICKS+GRACE_TICKS;
                 brakeTicks=40;
-                if(client.player!=null)Cabin.update(client.player,pos,dry,room);
+                Cabin.update(client.player,pos,dry,room);
             });
         });
-        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{Lamplight.clear();MovingSurfaces.clear();});
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents.ENTITY_LOAD.register((entity,world)->{
+            if(entity instanceof net.minecraft.client.player.LocalPlayer)leaveHelm();
+        });
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{
+            leaveHelm();Lamplight.clear();MovingSurfaces.clear();
+        });
         ClientTickEvents.END_CLIENT_TICK.register(mc->{
-            if (mc.player == null) { ticks=brakeTicks=0; keel=null; fix=null; }
+            if(mc.player==null && keel!=null)leaveHelm();
             if (brakeTicks>0 && !mc.isPaused()) brakeTicks--;
             if (ticks>0 && !mc.isPaused()) ticks--;
             if (ticks>0 && ticks<=GRACE_TICKS && !mc.isPaused()) {
