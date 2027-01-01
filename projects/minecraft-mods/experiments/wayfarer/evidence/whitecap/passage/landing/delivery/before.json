@@ -1,0 +1,195 @@
+{
+  "time": 10583,
+  "player": [
+    {
+      "Slot": 3,
+      "id": "minecraft:glow_berries",
+      "Count": 1
+    },
+    {
+      "Slot": 4,
+      "id": "wayfarer:link_rule",
+      "Count": 1
+    },
+    {
+      "Slot": 5,
+      "id": "minecraft:cooked_salmon",
+      "Count": 1
+    }
+  ],
+  "pos": [
+    7.525376457720995,
+    69.92000053451484,
+    -13.324729530140758
+  ],
+  "rider": {
+    "LastShipId": 3,
+    "Air": 300,
+    "OnGround": 1,
+    "Motion": [
+      0.0,
+      -0.0784000015258789,
+      0.0
+    ],
+    "RelativeShipX": -28669944.47468329,
+    "RelativeShipY": 121.00000049859767,
+    "RelativeShipZ": 12290065.688001582
+  },
+  "floor": [
+    {
+      "Name": "wayfarer:teak_floor"
+    },
+    {
+      "Name": "wayfarer:sun_rug"
+    },
+    {
+      "Name": "minecraft:air"
+    },
+    {
+      "Name": "minecraft:air"
+    }
+  ],
+  "bridge": {
+    "Side": 3,
+    "Root": 2473901232129,
+    "Length": 2
+  },
+  "crop": {
+    "Properties": {
+      "facing": "east",
+      "crop": "vine"
+    },
+    "Name": "wayfarer:herb_box"
+  },
+  "out": {
+    "keepPacked": 0,
+    "x": 16,
+    "y": 70,
+    "Items": [],
+    "z": -2,
+    "id": "minecraft:barrel"
+  },
+  "wheel": {
+    "Front": 0,
+    "Selection": -1,
+    "Ticks": 0,
+    "Filtered": 1,
+    "Stopping": 0,
+    "Clock": 10423,
+    "ToolRest0": {
+      "Type": "minecraft:fishing_rod",
+      "Name": "金梭"
+    },
+    "Waiting": 0,
+    "keepPacked": 0,
+    "x": 16,
+    "y": 70,
+    "Items": [
+      {
+        "Slot": 0,
+        "id": "minecraft:fishing_rod",
+        "Count": 1,
+        "tag": {
+          "Damage": 2,
+          "display": {
+            "Name": "{\"text\":\"金梭\"}"
+          },
+          "Enchantments": [
+            {
+              "lvl": 3,
+              "id": "minecraft:lure"
+            }
+          ]
+        }
+      }
+    ],
+    "z": -1,
+    "id": "wayfarer:carousel",
+    "Powered": 0
+  },
+  "return": {
+    "TransferCooldown": 0,
+    "keepPacked": 0,
+    "x": 16,
+    "y": 70,
+    "Items": [],
+    "z": 0,
+    "id": "minecraft:hopper"
+  },
+  "panel": {
+    "keepPacked": 0,
+    "x": 15,
+    "y": 70,
+    "z": -1,
+    "id": "wayfarer:order_panel",
+    "Source": 274877906944
+  },
+  "store": {
+    "keepPacked": 0,
+    "x": 12,
+    "y": 70,
+    "Items": [
+      {
+        "Slot": 0,
+        "id": "minecraft:bread",
+        "Count": 1,
+        "tag": {
+          "display": {
+            "Name": "{\"text\":\"海盐面包\"}"
+          }
+        }
+      }
+    ],
+    "z": -15,
+    "id": "minecraft:barrel"
+  },
+  "feed": {
+    "keepPacked": 0,
+    "x": 13,
+    "y": 71,
+    "Items": [],
+    "z": -7,
+    "id": "minecraft:barrel"
+  },
+  "drop": {
+    "TransferCooldown": 0,
+    "keepPacked": 0,
+    "x": 13,
+    "y": 70,
+    "Items": [],
+    "z": -7,
+    "id": "minecraft:hopper"
+  },
+  "dispenser": {
+    "keepPacked": 0,
+    "x": 13,
+    "y": 70,
+    "Items": [],
+    "z": -8,
+    "id": "minecraft:dispenser"
+  },
+  "stove": {
+    "CookTime": 0,
+    "keepPacked": 0,
+    "BurnTime": 0,
+    "x": -28669946,
+    "y": 121,
+    "Items": [],
+    "z": 12290055,
+    "id": "wayfarer:galley",
+    "CookTimeTotal": 100,
+    "RecipesUsed": {}
+  },
+  "plate": {
+    "Serving": {
+      "id": "minecraft:cooked_salmon",
+      "Count": 1
+    },
+    "keepPacked": 0,
+    "x": -28669951,
+    "y": 121,
+    "z": 12290054,
+    "Step": 20,
+    "id": "wayfarer:serving_counter"
+  }
+}
