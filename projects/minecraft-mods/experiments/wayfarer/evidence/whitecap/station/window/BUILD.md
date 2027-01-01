@@ -22,9 +22,21 @@
 | 开窗的第一段灯楣 | (26,62,−69) | (+14,−1,+43) |
 | 桌边航海挂钟 | (17,61,−74) | (+5,−2,+38) |
 
-C 的独立 whitecap.26 构建收录 `wayfarer:whale_window`。它不自动生成，也不更新已放置的老站。原版结构方块的默认保留液体行为可能使楼梯含水。实测走外置端，逐格确认原地为空气或水，再用 `StructureTemplate` 关闭保留液体。没有验证直接用结构方块放在海水里的效果。
+C 的独立 whitecap.27 内含两份结构。它们不自动生成，也不更新老站。使用其他联调包时，先确认有同样的家具和机关，并在试验档的 `generated/wayfarer/structures/` 下备好 [whale_steps.nbt](../../../../src/main/resources/data/wayfarer/structures/whale_steps.nbt) 和 [whale_window.nbt](../../../../src/main/resources/data/wayfarer/structures/whale_window.nbt)。别替换已有的同名文件。
 
-[生成器](window.py) 和 [检查](blueprint.py) 使用 Python 3 与 nbtlib。在本目录执行 `python3 blueprint.py`，会在临时目录重建模板，比对资源、检查旧站重叠和入口净空，再检查两张卧铺、外壳和上升水道。模板 19 × 17 × 28，共写 1774 格、69 种方块状态，无预装物资。独立分支用 Java 17、Gradle 8.12 执行 `check build`。
+**在空海试验档里先铺玻璃，再下水。** 先确认 X14 至 32、Y57 至 73、Z−91 至 −64 范围内只有水和空气。两条命令都会覆盖相应格子，不能用来修补有人住的房间。以下按北站举例，需要命令权限。换位置时两条命令的坐标要一起改。到站旁，等区块加载好后输入第一条。
+
+```mcfunction
+/place template wayfarer:whale_steps 14 57 -91
+```
+
+从小艇埠向下看，出现三格宽、九级的玻璃阶梯后，在**同一位置**输入第二条。
+
+```mcfunction
+/place template wayfarer:whale_window 14 57 -91
+```
+
+第一步排掉台阶里的水。第二步把玻璃换成木楼梯，同时封住外壳。单用第二条，原版会保留水下楼梯里的水，水会沿楼梯流进房间。手搭时先用整块占位，封顶、排干，再从里面逐级换成楼梯。实测用 Java 1.20.1 的服务端命令，未验结构方块界面。
 
 ## 先在自己家试一扇窗
 

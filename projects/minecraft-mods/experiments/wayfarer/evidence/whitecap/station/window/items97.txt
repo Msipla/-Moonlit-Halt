@@ -1,0 +1,13 @@
+Whitecap97 [{'Slot': 2, 'id': 'wayfarer:link_rule', 'Count': 1}, {'Slot': 3, 'id': 'minecraft:torch', 'Count': 1}, {'Slot': 4, 'id': 'minecraft:torch', 'Count': 4}, {'Slot': -106, 'id': 'minecraft:lantern', 'Count': 2}] [17.46145, 70.0, -101.63294] 26100
+{'id': 'wayfarer:sea_rug', 'Count': 1} [51.125, 60.0, -72.84996] 2108
+{'id': 'wayfarer:sun_rug', 'Count': 1} [59.8557, 60.0, -73.38755] 2108
+{'id': 'wayfarer:sun_rug', 'Count': 1} [57.58285, 60.0, -71.1618] 2103
+{'id': 'wayfarer:sun_rug', 'Count': 4} [54.51547, 60.0, -70.34064] 2083
+{'id': 'wayfarer:sea_rug', 'Count': 1} [52.42004, 60.0, -72.21085] 2098
+{'id': 'wayfarer:sea_rug', 'Count': 1} [53.42681, 60.0, -71.62675] 2093
+{'id': 'wayfarer:sea_rug', 'Count': 1} [59.16133, 60.0, -73.29833] 2093
+{'id': 'wayfarer:sun_rug', 'Count': 2} [51.91015, 60.0, -72.87353] 2088
+{'id': 'wayfarer:sea_rug', 'Count': 3} [55.90637, 60.0, -70.69295] 2082
+{'id': 'wayfarer:salon_chair', 'Count': 1} [51.61817, 60.0, -73.61015] 2083
+{'id': 'wayfarer:sun_rug', 'Count': 3} [55.7516, 60.0, -70.68261] 2083
+{'id': 'wayfarer:salon_chair', 'Count': 1} [59.89668, 60.002, -74.875] 2083

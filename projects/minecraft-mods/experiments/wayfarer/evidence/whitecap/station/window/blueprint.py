@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import nbtlib as n
+import steps
 import window
 
 structures=Path(__file__).resolve().parents[4]/'src/main/resources/data/wayfarer/structures'
@@ -26,9 +27,17 @@ def check():
         window.reef()
         window.save(dest)
         assert n.load(dest)==source
+        blank=Path(temp)/'steps.nbt'
+        steps.prepare(dest,blank)
+        assert n.load(blank)==n.load(structures/'whale_steps.nbt')
     station=blocks(n.load(structures/'lantern.nbt'),(12,63,-112))
     room=blocks(source,(14,57,-91))
     assert room.keys().isdisjoint(station)
+    glass=blocks(n.load(structures/'whale_steps.nbt'),(14,57,-91))
+    stairs={p for p,b in room.items() if b['Name'].endswith('_stairs')}
+    assert len(stairs)==27 and stairs==glass.keys()
+    assert all(b=={'Name':'minecraft:glass'} for b in glass.values())
+    assert sum(y<68 for x,y,z in stairs)==24
     for x in (22,23):
         assert (x,68,-92) in station and (x,68,-91) in room
         for z in (-92,-91):

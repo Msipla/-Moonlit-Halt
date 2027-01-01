@@ -16,6 +16,21 @@ def replay(n):
     assert int(data('shore')[0][0])==room['cells']
     assert int(data('ready')[0][2])==room['air']+room['stairs']
     assert len(walk)>1200 and not data('FAIL')
+    if n=='97':
+        assert data('steps')[0][0]=='27' and data('shore')[0][2:]==['direct','1704']
+        assert [r[1:] for r in data('build')]==[
+            ['place','template','wayfarer:whale_window','46','57','-91','1'],
+            ['place','template','wayfarer:whale_steps','14','57','-91','1'],
+            ['place','template','wayfarer:whale_window','14','57','-91','1']]
+        control=data('control')
+        assert [r[0] for r in control]==[w[0] for w in walk]
+        assert all(r[1:]==['74','24','27'] for r in control)
+        saved=json.loads((root/'water97.json').read_text())
+        assert saved['staged']=={'room':{'minecraft:air':480},'waterlogged':{'false':27},'changes':{}}
+        assert saved['direct']['waterlogged']=={'true':24,'false':3}
+        assert saved['direct']['room']=={'minecraft:air':430,'minecraft:water':50}
+        assert sum(saved['direct']['changes'].values())==70
+        print('direct water',control[0],control[-1])
     assert [int(r[0]) for r in walk]==list(range(int(walk[0][0]),room['time']))
     assert all(r[5:9]==['20.0','false','300','0'] and r[14]=='true' for r in walk)
     assert all('3' not in r[9] for r in walk)
@@ -55,7 +70,21 @@ def replay(n):
     before=walk[closed+20]
     assert before[9:11]==['0000000','2000002']
     assert all(int(before[i])>int(walk[-1][i]) for i in (11,12))
-    assert len((root/f'items{n}.txt').read_text(encoding='utf-8').splitlines())==1
+    items=(root/f'items{n}.txt').read_text(encoding='utf-8').splitlines()
+    if n=='97':
+        from ast import literal_eval
+        from collections import Counter
+        lost=Counter()
+        for line in items[1:]:
+            raw,coords=line.split('} ')
+            stack=literal_eval(raw+'}')
+            x,y,z=literal_eval(coords.rsplit(' ',1)[0])
+            assert 46<=x<65 and 57<=y<74 and -91<=z<-63
+            lost[stack['id']]+=stack['Count']
+        assert lost=={'wayfarer:salon_chair':2,'wayfarer:sea_rug':7,'wayfarer:sun_rug':11}
+        assert all(saved['direct']['changes'][k+' to minecraft:water']==v for k,v in lost.items())
+    else:
+        assert len(items)==1
     print(n,len(walk),'dry ticks',room['air']+27,'samples per tick, light',before[11:13],walk[-1][11:13])
     print('cabinet ticks',sum(r[13]=='true' for r in walk))
     print('settled states',settled)

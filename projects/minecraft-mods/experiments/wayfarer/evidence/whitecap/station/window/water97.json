@@ -1,0 +1,27 @@
+{
+  "direct": {
+    "changes": {
+      "minecraft:air to minecraft:water": 50,
+      "wayfarer:salon_chair to minecraft:water": 2,
+      "wayfarer:sea_rug to minecraft:water": 7,
+      "wayfarer:sun_rug to minecraft:water": 11
+    },
+    "room": {
+      "minecraft:air": 430,
+      "minecraft:water": 50
+    },
+    "waterlogged": {
+      "false": 3,
+      "true": 24
+    }
+  },
+  "staged": {
+    "changes": {},
+    "room": {
+      "minecraft:air": 480
+    },
+    "waterlogged": {
+      "false": 27
+    }
+  }
+}

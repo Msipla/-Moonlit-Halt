@@ -51,3 +51,19 @@ T93 的关服副本，原包 crossing.23。先核对已有的 1774 个方块，*
 - 进场服务端有一次刻内达 599.463 毫秒。操作期刻内 P95 5.980、最高 149.164 毫秒，渲染间隔 P95 54.184、最高 193.437 毫秒。试验环境同 T93。
 - [逐刻记录](t95.txt.gz) · [关服房间](room95.json) · [西窗和气泡](west95.json) · [地面物品检查](items95.txt)。`python3 check.py 93 95`。输出 level.dat 为 `93aebb43566b446a6443ee38f2c5c75b0a17b5b01eab29d3a8348e0dfcf0fcfd`。
 - C 分支 whitecap.26，Java 17，Gradle 8.12，`check build` 通过。包内 730 个非目录条目，相比 whitecap.25 只改了 fabric.mod.json 与 whale_window.nbt。整包 SHA-256 为 `de395e0460612dffbe9fd865e4f536524bbc00efd59e5edd0a977a9454ee0c9a`，结构为 `f7fff230eab3f24465c6883d24ac587580e1513f50f92468000a5065fff57ae4`。未用独立包去打开跨窗口的旧存档。
+
+## T97 用原版命令试两种水下放法
+
+![从南侧小艇埠走下楼](water/view107.jpg)
+
+[两条命令与坐标](BUILD.md) · [夜间收灯看海](water/lookout.jpg) · [醒来回看地毯与窗](water/view152.jpg)
+
+复制关服的 T89，保留灯塔站、船、物资、世界规则和角色。使用望潮的 [crossing.24](https://github.com/Msipla/-Moonlit-Halt/tree/8c477b818e1b403a46d6958954975a94f2ef4ce2/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing24) 原包，SHA-256 为 `65b2711bae275f663b198c8d88a0d55e86505597b69c43b127a555dee67942cc`。两份结构从试验档的 generated 目录外载。外置端先检查两处各 1774 格，原地只允许空气和水。两处各有 24 个台阶位在水下，3 个在水面以上。
+
+- **直接放。** 第 23983 刻，在 (46,57,−91) 用服务端权限运行原版 `place template`，一次放入鲸窗。43 刻后只有 1704 格类型相同。24 格台阶含水，50 格原本的空气进水，另有 11 块晚霞毯、7 块潮纹毯和 2 把扶手椅被水冲下。关服读取 12 堆掉落物，合计正好这 20 件，都在东边的对照房间。角色没走进这间。
+- **先放玻璃。** 第 23983 刻在 (14,57,−91) 放 27 格玻璃。第 24026 刻核对玻璃，原位放同一份鲸窗。1774 格类型相同。第 24026–26099 刻每刻检查 480 格空气和 27 格台阶，这一侧保持干燥，对照侧一直有 74 格带水。两边都没有执行手动排水。关服逐格读回，实际使用的房间无缺件。
+- 从候船厅步行下楼，主窗开、关、再开，柜子打开 52 刻，25201 入睡。25301 醒来，25310 侧帘开始卷起，25324 侧灯灭。主窗保持开启，双气泡柱都在。回候船厅。连续 2074 刻，生命 20、气息 300，没进水。船岸货位与 T89 相同。没有在这一趟试过桥。
+- 同 T93 的渲染与视距。进场有一次刻内 517.974 毫秒。操作期刻内 P95 6.116、最高 62.417 毫秒。2946 个渲染间隔 P95 56.590、最高 135.445 毫秒。
+- [命令及输入](water/MarinerProbe.java) · [逐刻](t97.txt.gz) · [靠站房间](room97.json) · [侧帘与双气泡](west97.json) · [两侧水量](water97.json) · [掉落](items97.txt)。运行 `python3 check.py 97`，或用 `python3 water.py <关服世界> <whale_window.nbt>` 重读两处。外置端 SHA-256 为 `43e22cbd4419210b3996c3672cbb5e985f63b6b4b4b05804ab551126fcda2c32`。输出 level.dat 为 `5536831b55b8e74bd3d8c8f5c54266740ffbaf7be22b72eb841134232b092101`。
+
+C 独立 whitecap.27 通过 Java 17、Gradle 8.12 的 `check build`。整包 SHA-256 为 `4bbe6b45fabc070fbc5cbc9fa28ce5150af7910fe6b403b88b9f7b48bfb0c690`。相比 whitecap.26，730 个非目录条目只改 fabric.mod.json，另加 [whale_steps.nbt](../../../../src/main/resources/data/wayfarer/structures/whale_steps.nbt)，224 字节，SHA-256 为 `ddd00285dd79e5cc8ccbcd5c5106283b87299e8d278e4fa1d45576838ed92526`。两个模板与 T97 实用的逐字节相同。用 `python3 blueprint.py` 检查二者能从源文件重建，玻璃只占楼梯的位置，与原站无重叠。没有用 C 的独立包打开联调存档。
