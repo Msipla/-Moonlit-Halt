@@ -1,0 +1,7 @@
+Deck15A time 1969
+player [('wayfarer:link_rule', 1)]
+inventory -28669951 128 12290046 minecraft:furnace [('minecraft:raw_iron', 5)]
+inventory -28669953 128 12290046 minecraft:chest [('minecraft:bread', 17)]
+inventory -28669955 128 12290046 minecraft:barrel [('minecraft:warped_door', 3)]
+block Items [('minecraft:bread', 17), ('minecraft:raw_iron', 5), ('minecraft:warped_door', 3)]
+item minecraft:warped_door 1 (15.0, 112.0, 5.0) age 168

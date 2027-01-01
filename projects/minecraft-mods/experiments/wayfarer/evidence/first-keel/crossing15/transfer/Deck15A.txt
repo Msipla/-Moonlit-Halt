@@ -1,0 +1,10 @@
+entity t=24 1 warped_door at (15.0, 112.0, 5.0) old=true
+plan cells=39 upper index=36 lower index=37
+keel class_2338{x=-28669953, y=127, z=12290049}
+door 0 Block{minecraft:warped_door}[facing=north,half=lower,hinge=left,open=false,powered=false] Block{minecraft:warped_door}[facing=north,half=upper,hinge=left,open=false,powered=false]
+cargo 0 3 warped_door 留船 0 at class_2338{x=-28669955, y=128, z=12290046}
+door 1 Block{minecraft:spruce_door}[facing=north,half=lower,hinge=left,open=true,powered=false] Block{minecraft:spruce_door}[facing=north,half=upper,hinge=left,open=true,powered=false]
+cargo 1 17 bread 留船 1 at class_2338{x=-28669953, y=128, z=12290046}
+door 2 Block{minecraft:iron_door}[facing=north,half=lower,hinge=left,open=false,powered=false] Block{minecraft:iron_door}[facing=north,half=upper,hinge=left,open=false,powered=false]
+cargo 2 5 raw_iron 留船 2 at class_2338{x=-28669951, y=128, z=12290046}
+PASS source empty and stock intact, unexpected=0 cold=false

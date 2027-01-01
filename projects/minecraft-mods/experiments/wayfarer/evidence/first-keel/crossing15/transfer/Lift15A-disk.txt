@@ -1,0 +1,6 @@
+Lift15A time 2393
+player [('wayfarer:link_rule', 1)]
+inventory 12 70 -15 minecraft:barrel [('minecraft:torch', 4)]
+block Items [('minecraft:torch', 4)]
+-28669952 121 12290037 minecraft:warped_door lower false
+-28669952 122 12290037 minecraft:warped_door upper false

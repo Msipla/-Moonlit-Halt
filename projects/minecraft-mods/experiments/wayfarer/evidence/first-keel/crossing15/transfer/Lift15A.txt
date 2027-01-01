@@ -1,0 +1,61 @@
+stage=1 at=25
+status 1 40 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+PASS launch null
+stage=2 at=50
+status 2 80 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+stage=3 at=108
+status 3 120 (0.5, 72.0, -16.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+id class_2338{x=-28669952, y=119, z=12290048} owner=true berth=class_2338{x=-28669943, y=121, z=12290061} hold=class_2338{x=-28669943, y=121, z=12290064}
+stage=4 at=138
+status 4 160 (0.49999986588954926, 70.57832418035022, -16.499995918944478) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+status 4 200 (0.5000013336539268, 69.93098751408392, -16.501496812328696) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+status 4 240 (0.500001534819603, 69.93098751408371, -16.501496920362115) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+stage=5 at=242
+stock size 4757
+stock library cells 112 reversible cargo true null
+stock garden cells 136 reversible cargo true null
+stage=6 at=277
+verified 293 raised=false cells=136 owner=true y=74.9309933501119
+已将截图保存为Lift15A-low.png
+stage=7 at=317
+slide 323 7 true cargo=136
+slide 329 7 true cargo=136
+slide 335 7 true cargo=136
+slide 341 7 true cargo=136
+slide 347 7 true cargo=136
+slide 353 7 true cargo=136
+slide 359 7 true cargo=136
+slide 365 7 true cargo=136
+slide 371 7 true cargo=136
+slide 377 7 true cargo=136
+slide 383 7 true cargo=136
+slide 389 7 true cargo=136
+slide 395 7 true cargo=136
+slide 401 7 true cargo=136
+slide 407 7 true cargo=136
+slide 413 7 true cargo=136
+verified 416 raised=true cells=136 owner=true y=74.93099335011192
+stage=8 at=416
+已将截图保存为Lift15A-raised.png
+stage=9 at=457
+slide 463 9 true cargo=136
+slide 469 9 true cargo=136
+slide 475 9 true cargo=136
+slide 481 9 true cargo=136
+slide 487 9 true cargo=136
+slide 493 9 true cargo=136
+slide 499 9 true cargo=136
+slide 505 9 true cargo=136
+slide 511 9 true cargo=136
+slide 517 9 true cargo=136
+slide 523 9 true cargo=136
+slide 529 9 true cargo=136
+slide 535 9 true cargo=136
+slide 541 9 true cargo=136
+slide 547 9 true cargo=136
+slide 553 9 true cargo=136
+verified 556 raised=false cells=136 owner=true y=74.93099335011004
+stage=10 at=556
+已将截图保存为Lift15A-return.png
+verified 597 raised=false cells=136 owner=true y=74.93099335010965
+PASS fresh garden cycle 597

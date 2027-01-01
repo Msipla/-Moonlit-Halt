@@ -11,3 +11,5 @@ VS 2.4.11 的 ShipAssembler.moveBlocksFromTo 先保存结构，随后按集合�
 [构建](build.txt) · [成包检查](checks.txt) · [逐项对比](delta.txt) · [复算脚本](deck-delta.py)。Java 17、Gradle 8.12、Fabric 1.20.1。VoyageTest 覆盖先上和先下两种次序，夹入普通方块，并确认单独一半不会扩大选区。与第十四版的 772 个 JAR 条目相比，只改了 Hull.class、Assembly.class 和版本声明。0.9.0-crossing.15 SHA-256 为 `75a82f653f8704c40d62e7a231ebd594f5e1678a3fd2983dd8455b3b366e4bd6`。保留 Gradle 过时特性提醒。
 
 这是独立验证用的窄改动，暂未升入主线。构建通过不证明 VS 实际搬运顺序或物资守恒。新造白桅号和自建带货甲板需要各自重测。
+
+[两条实际装配路径与物资对照](transfer/README.md)已观察到多余门消失，保留岸上原物，未测场景见各小节。

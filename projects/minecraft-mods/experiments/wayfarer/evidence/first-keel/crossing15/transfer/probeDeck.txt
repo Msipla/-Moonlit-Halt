@@ -1,0 +1,2 @@
+c0788e3e838ee4319cd038732c78e09e34e8e97685834043f7ecabc04fbf10d4 dev/mispla/wayfarer/CargoTrial.class
+9ad440454898e2b42265a519418c1658f8840dc684c6f2969e3e6f2c6a3e5482 dev/mispla/wayfarer/LoadedDeck.class
