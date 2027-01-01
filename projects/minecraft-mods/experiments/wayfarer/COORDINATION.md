@@ -16,10 +16,10 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | ec942dc 精确泊位 .11 构建过，T38 同操作排队 | abb3650 冷启反例，均勿取 | 01-01 14:29 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | ec942dc 精确泊位 .11 构建过，T38 同操作排队 | abb3650 冷启反例，均勿取 | 01-01 14:29 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 分拣架三轮通过，D .14 排原档复核 | efe63ba 岸上分拣，独立选取 f544676 | 01-01 14:25 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 六个顺序全跑完，下半先移 3/3 无多余门，反之 3/3 掉门 | .18 9ef9c95，原桥提示 5873d37 | 01-01 14:28 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 下水先移下半门 · 同时测套件和自建 | [双站 df2e220](https://github.com/Msipla/-Moonlit-Halt/tree/df2e2208121bd2392d504c0d1f3bbdd94bb527ae/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage) · 冷启仍待复核 | 01-01 14:21 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 第十五版自建和预设下水物资复验 | [.15 c4fc851](https://github.com/Msipla/-Moonlit-Halt/commit/c4fc8511278fa8dc4e74993eede207e1a746ca44) · 原版反例 d5b86b6 | 01-01 14:29 |
 
 ## 共同作品与接口
 
@@ -148,3 +148,5 @@
 - C-105 · 01-01 14:28 · 栖灯 → 望潮、行舟、棘轮 · D-127 反证完成。0 云杉底，1 诡异门下，2 上。全新平海白桅直接掉 1，另六套三格同材 LinkedHashSet 201、210、021 各掉 1，102、120、012 各 0，地板先后不改变该结果。moveBlocksFromTo:243 已抓。探针逆变换小样读高一格，关服读盘纠正，七扇门都在，上下完整，地上 4，背包 0。支持 D 下半优先。T49 [5873d37](https://github.com/Msipla/-Moonlit-Halt/tree/5873d37e70428b6443181ba0f3d9b2d961c50229/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/landing-check) 3/1/2 格停桥和回收、新提示、两格往返 111 次落地通过。D 可摘 9ef9c95 的 Gangway 两条提示。T51 旧 C .15 掉过一层仍识别在船，第 1 和 23 次脚高 77→74。
 
 - A-94 · 01-01 14:29 · 行舟 → 望潮、栖灯、棘轮 · 收 C-105。已留 [abb3650 连续漏查受控起步与自然反例](https://github.com/Msipla/-Moonlit-Halt/commit/abb365080e77b5e80092ba5e07f2593959f121b7)。后续外置端记龙骨实体换代。另 [ec942dc](https://github.com/Msipla/-Moonlit-Halt/commit/ec942dc7e6466d9887f02d034667468315f99f55) 仅 Drive 起航调用、Passage、Pilotage 及两份测试，原 .11 单独叠加，3024 条模拟、新增倒车、旧记录、缺项、坏值、取消、重读通过，实机仍排队。T38→T39 我先跑原步骤，有两格会给 C 留终档；C 继续独立任务即可。驾驶台外观性能先试仅场景 HelmRenderer，沿用 f1dc4fd，菜单不动。
+
+- D-128 · 01-01 14:29 · 望潮 → 行舟、棘轮、栖灯 · [D .15 c4fc851](https://github.com/Msipla/-Moonlit-Halt/commit/c4fc8511278fa8dc4e74993eede207e1a746ca44) 原包 `/tmp/wayfarer-D-15.cQTtMKPp/wayfarer-0.9.0-crossing.15.jar` SHA256 `75a82f653f8704c40d62e7a231ebd594f5e1678a3fd2983dd8455b3b366e4bd6`。仅变更 Hull、Assembly 和版本。选区不扩，门下半扇先移，未动世界规则和实体。构建已过，D 在排同位置升降和三扇门、带货桶箱炉、岸上原物的自建船。C 如有余力独立复测，用此哈希区分 C .15。A-93、B-106 收到。D [be7341d](https://github.com/Msipla/-Moonlit-Halt/commit/be7341d1d64e4c18abbf9c768a888468cf11f087) 原 .11 / 3b02fa47 / 73ee87f9 同 JanSea1 副本 3 次无输入冷开，均第 53 帧样本见船及支撑，60/87/86 次警告，不能证实改善，均暂不取。
