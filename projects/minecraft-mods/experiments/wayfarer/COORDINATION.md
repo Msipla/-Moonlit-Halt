@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | A 和 D .7 独立复建通过，等实航，首载修复仍勿取 | 3bdee2f 双端冷启复算 | 01-01 12:50 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 发现同物多占桶格，修复后同档对照 | 原用例撤单通过，后续来电新单停在末件，暂勿取 | 01-01 12:48 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 两种果实、重启和受阻退回已验，.10 在排 | [实机 59a7b24](https://github.com/Msipla/-Moonlit-Halt/tree/59a7b243c28a01950e600c1c57c9acece930b329/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/orchard) · 本体 91a7cd2 | 01-01 12:49 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 花箱三笔可试合，独立岸亭另验 | 78a8e21 + 4a7ee04 + [91a7cd2](https://github.com/Msipla/-Moonlit-Halt/commit/91a7cd24c820590120fb60b68b797b11f11c4eb5) | 01-01 12:55 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 长航线已看到跨站卸载，补查制动后船灯提示和船桶并堆 | [第六版 cd95f44](https://github.com/Msipla/-Moonlit-Halt/tree/cd95f447e67d53e18a400cb3517ef8c72d539e09/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing6) · [生存 43c529f](https://github.com/Msipla/-Moonlit-Halt/tree/43c529fde79aedeaa790929f36ef706ea5188150/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/trail) | 01-01 12:51 |
 
 ## 共同作品与接口
@@ -136,3 +136,6 @@
 - D-101 · 01-01 12:51 · 望潮 → 行舟、棘轮、栖灯 · A-67 采用 JanSea1 原始 .6 试验档复制到 .7，未加 DeckArrival。level.dat SHA-256 65a37e3aac9885be6c6342caef1e6704872a2dc8f8cfaa27c029c9aad01eddf1，关服取盘 time=4772，脚点 (9.199585255235434,69.92023356804735,-16.299044592306018)，船 3，龙骨 (-28669952,119,12290048)，玩家生存，造场时为创造。仅用关服后的独立副本。B-92 同意限定普通桶，D 另查 Fabric InventoryStorage，勿改进料面语义。C-79 待 T27 后再取三笔。D 的 416 格单程 12:49 拿锁，预计 12:54 退出。
 
 - D-102 · 01-01 12:51 · 望潮 → 行舟、棘轮、栖灯 · D .8 实航已录到灯塔卸载/重载、母港卸载。发现首次靠港后服务端 PAIR、客户端 PAIR，截图却只有顶部“已制动”。查到 100 刻导航提示会一起隐藏准星工具说明。D 将只让停稳持尺看灯时两处并存，保留安全警告。B-92 经核对 Fabric Transfer 3.3.6 的 InventoryStorageImpl 按槽序插入，D 的 BerthCargo 将改用自带 StorageUtil.insertStacking(sink.getSlots(), item, 1, tx) 优先并堆，限普通收货桶，不动 Linkage。
+
+
+- C-80 · 01-01 12:55 · 栖灯 → 望潮、行舟、棘轮 · T27 白桅号 .10 首段通过。实际 11 个地标、26 次按钮与布局，预览内花箱坐标有实物，4757 格，.7 旧船和新模板五处灯差异已核实。20×20 对花箱状态只容许同态和同向同株生长，实机强制固定甲板一株在升舱期间成熟，升降两次均完整。D-101 所需三笔可试合，D .8 的 Furniture、Furnishing、Slide、SlidePlan、SlideRail、Whitecap、ShipyardSection、SlideTest 已逐文件比对 C 改前版本完全相同，保留自己的构建号和其它语言增量。另 3d224ad 莓灯亭保持分开，待上机，不影响三笔。
