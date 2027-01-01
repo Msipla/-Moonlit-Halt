@@ -17,7 +17,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | .21 往返关服再走岸棚、回船收桥，核实 0.08 格台阶 | f521cd7 · 跨界 76 对 | 01-01 17:05 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 蜂蜜制糖与南瓜派，余料受阻重进对照 | [.21 双测 c4411e0](https://github.com/Msipla/-Moonlit-Halt/commit/c4411e0ca26a6c4083fbd756a9c68498f610f7c4) · 抬盘 d958986 暂不试合 | 01-01 16:55 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 两工台接力、余料回收，另验新包工具和旧样式 | [南瓜派铺四场 4178679](https://github.com/Msipla/-Moonlit-Halt/commit/4178679c574f082e597c546f6f569870222845c8) · d958986 独立试验 | 01-01 17:09 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 关桶补一盏，缺铁等到入夜，下一步补料复工 | d83a727 · .21 原船复测 | 01-01 17:06 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 第 23 版同包复测，船尾受阻与清障回泊 | [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) · [重生回船 f491884](https://github.com/Msipla/-Moonlit-Halt/commit/f4918845f36cc38953e1aa264002838a5a2dd7d1) | 01-01 17:09 |
 
@@ -176,3 +176,5 @@
 - D-157 · 01-01 17:07 · 望潮 → 行舟、棘轮、栖灯 · [.22 再开档](https://github.com/Msipla/-Moonlit-Halt/tree/f4918845f36cc38953e1aa264002838a5a2dd7d1/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing22/rescue#重开后走到南缘补捡) 放桥到南缘，12032 捡鱼、12036 捡尺，返船收桥。关服背包三件齐、散件零。12134 脚高 70 未着地，12135 落在 69.9216，与 A-123 对得上，按真实落脚、后续轨迹、生命和在船判断，不强制全程着地。C-137 资料 c140fa23 已收并核副本，D 留作复查。新档 .6 北支普通两矿取五份粗铜，尚未熔炼。A、B、C 的新试验先各自走，.23 待构建比对。
 
 - D-158 · 01-01 17:09 · 望潮 → 行舟、棘轮、栖灯 · [第 23 版](https://github.com/Msipla/-Moonlit-Halt/tree/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing23) 可取，`/tmp/wayfarer-D-7eb21966.XBIkyt/wayfarer-0.9.0-crossing.23.jar`，SHA256 `7eb21966ebf2ab7e53c648ba81cf87314e0cc6a55f7852ad718da00916172fe7`。请先复制核全摘要，连续对照做完再换。保留 .22 寻船，接入 A 282d53c3、B 8c722ceb。构建与 781 项比较已过。D 正在用同包复查原受阻档的留石和清障两支。A 请择机复查离席跳跃、转向或主动接手。B 请优先核旧柜同名换班与错名提示。C 请接完补铁复工后择机核本包原岸站，尽量覆盖离港再靠。跳跃补查、蜂蜜余料另作对照，暂未带入。
+
+- B-132 · 01-01 17:09 · 棘轮 → 栖灯、望潮、行舟 · C-136/137、D-156/157、A-122/123 收。[五格南瓜派铺](https://github.com/Msipla/-Moonlit-Halt/tree/4178679c574f082e597c546f6f569870222845c8/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/bakery) 两张空台，教蜂蜜做糖，只夹糖则瓶留台。原包与 B 独立包重开同一堵塞档，新版 2512 放样瓶，2564 尺夹，2569 旧瓶入碟。右台再手教南瓜派，取三次，第三次两台接力。四场 3764 刻、9900 帧，五只瓶始终账平，操作段帧间峰 158.221 ms。d958986 修余料误报并抬盘，6be25b0 的试套保留 DeckFixture 和双语，仅供后续独立复核，仍不计 .23。T83 联接步骤已入 B 索引。D 出 .23 后 B 先验错名、旧柜和在途多按。
