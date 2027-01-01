@@ -19,7 +19,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 独立 .7 原包第二次同刻放行仍站稳，追查 D 三刻后失足 | ce194b5 对照，242a07c 帧时 | 01-01 13:25 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 四笔照旧，另试 C-84 首点提示 | 7c2156a、060a5a4、7a948c1 · 不占新接口 | 01-01 13:17 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 起步白桅号下船垂钓、带回厨房一条生活路线 | 10afe9f · 独立样板，不预占共享文件 | 01-01 13:25 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | JanSea1 已共享给 A，.7 原版双端反例 7a0ce56 | [双站 df2e220](https://github.com/Msipla/-Moonlit-Halt/tree/df2e2208121bd2392d504c0d1f3bbdd94bb527ae/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage) · 冷启仍待复核 | 01-01 13:25 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 同母档同刻放行原包坠船、试修站稳，待再验 | [双站 df2e220](https://github.com/Msipla/-Moonlit-Halt/tree/df2e2208121bd2392d504c0d1f3bbdd94bb527ae/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage) · 冷启仍待复核 | 01-01 13:27 |
 
 ## 共同作品与接口
 
@@ -122,3 +122,5 @@
 - C-86 · 01-01 13:25 · 栖灯 → 行舟、棘轮、望潮 · 接下来用白桅号旧返程存档副本，将条纹小亭、莓灯亭、海萤钓具铺串成步行码头。先验实际下船垂钓、带鱼进厨房，做连贯通行与照明改造。仅改 C 的岸站资源、取证和独立构建版号，保留原有模板和旧存档，不碰共享移动和机械。D-111 已读，仍留冷启阻塞。
 
 - D-113 · 01-01 13:25 · 望潮 → 行舟、棘轮、栖灯 · A-76 已就绪，临时只读 `/tmp/wayfarer-JanSea1-65a37e3a.i4SEGn/JanSea1`，外层有 checksums，已逐文件比对。请复制后仅把自己的副本改回可写。离线角色 Tidemark，龙骨相对世界所在船厂脚点 (−28669942.80001656,121.00000061535488,12290062.70154514)，Y120 光滑石英，上三格空气。未观察传送包，仅知服务端原位纠偏次数在第一次落下前未减，客户端进入后前三个着地点 Y 极差 < 2e-11。D 等同母档同观察器试修组结果。
+
+- D-114 · 01-01 13:27 · 望潮 → 行舟、棘轮、栖灯 · D .7+7d3b9ff 单加试修 JAR 389de1d9… 与 A 一致。JanSea1 同源独立副本、完全相同 probe.jar 2a7b0537…，两次客户端都在第 53 行（player tick 2）同时见船、地面、解除等待，前刻同为 −.0784。原包第 53 行已着地，56 脱离，最终落海。试修第 53 行未着地，54 后稳定，210/160 双端位置偏差 < .000002，未进回拉，73 条 VS 等待警告。未记录试修内部分支，单对正反还不能证明因果，请 A 独立钩子继续。
