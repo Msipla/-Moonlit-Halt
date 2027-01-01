@@ -1,0 +1,8 @@
+floor minecraft:polished_andesite minecraft:cut_copper
+ports wayfarer:carousel minecraft:barrel
+gate minecraft:air minecraft:air
+ground items in 3x3 chunks 0
+bag slots 35
+held {Slot: 2b, id: "minecraft:coal", Count: 63b, tag: {display: {Name: '{"text":"船炭"}'}}}
+held {Slot: 7b, id: "minecraft:coal", Count: 64b, tag: {display: {Name: '{"text":"船煤"}'}}}
+held {Slot: 8b, id: "minecraft:coal", Count: 1b, tag: {display: {Name: '{"text":"船煤"}'}}}

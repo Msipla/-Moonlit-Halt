@@ -27,7 +27,12 @@ def trace(name):
     rec = next(i for i, s in enumerate(script) if " rec " in s)
     assert not any(" cmd " in s for s in script[rec:])
     hits = [s for s in log if " RAY " in s]
-    assert len(hits)==sum(s.endswith(" tap") for s in script) and all(s.endswith(" SUCCESS") for s in hits)
+    outcomes = ["SUCCESS" for s in script if s.endswith(" tap")]
+    if name=="bag":
+        # Vanilla shift-use with a held stack does not activate the block.
+        outcomes[1] = "PASS"
+        assert hits[1].endswith("east 64 coal PASS")
+    assert [s.split()[-1] for s in hits]==outcomes
     rows = read(".csv")
     ticks = [int(r["world"]) for r in rows]
     assert ticks==list(range(ticks[0],ticks[-1]+1))
@@ -36,10 +41,16 @@ def trace(name):
         expected["cobblestone"] = 24 * 64
     if name=="gate":
         expected["船煤"] = 1
+    if name=="bag":
+        expected.update(船煤=64, 船炭=63, cobblestone=30*64)
     for r in rows:
         assert r["mode"]=="survival" and r["hp"]=="20.0"
         assert r["nearest"]==r["filtered"]==r["distribute"]=="true"
         stock = sum((contents(r[k]) for k in ("bag","hopper","tray","wheel","box")),Counter())
+        if name=="bag":
+            # The two building materials are checked against their exact slots and placed blocks.
+            for block in ("polished_andesite", "cut_copper"):
+                stock.pop(block, None)
         assert stock==expected, (r["world"],stock)
         assert r["tray"] in ("-", "0.船煤=1|") and r["hopper"]=="-"
     gaps = sorted(int(r["startGapNs"])/1e6 for r in rows[1:])

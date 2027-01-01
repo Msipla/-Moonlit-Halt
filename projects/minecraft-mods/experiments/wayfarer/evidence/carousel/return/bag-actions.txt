@@ -1,0 +1,71 @@
+3 cmd item replace entity @a hotbar.0 with minecraft:cobblestone 64
+3 cmd item replace entity @a hotbar.1 with minecraft:cobblestone 64
+3 cmd item replace entity @a hotbar.2 with minecraft:coal{display:{Name:'{"text":"船炭"}'}} 63
+3 cmd item replace entity @a hotbar.5 with minecraft:cobblestone 64
+3 cmd item replace entity @a hotbar.6 with minecraft:cut_copper
+3 cmd item replace entity @a hotbar.7 with minecraft:coal{display:{Name:'{"text":"船煤"}'}} 64
+3 cmd item replace entity @a hotbar.8 with minecraft:polished_andesite
+3 cmd item replace entity @a inventory.0 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.1 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.2 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.3 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.4 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.5 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.6 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.7 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.8 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.9 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.10 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.11 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.12 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.13 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.14 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.15 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.16 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.17 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.18 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.19 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.20 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.21 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.22 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.23 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.24 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.25 with minecraft:cobblestone 64
+3 cmd item replace entity @a inventory.26 with minecraft:cobblestone 64
+55 rec full
+14 aim 7 34.5 72.5625 52.5
+14 get
+10 shot filled
+12 tap
+11 shift on
+10 aim 7 34.5 72.5625 52.5
+13 tap
+9 shift off
+12 get
+12 aim 8 37.5 71 53.5
+17 tap
+13 get
+10 shift on
+14 aim 8 34.5 72.5625 52.5
+6 mark only
+13 tap
+7 shot first
+11 shift off
+11 get
+14 aim 7 34.5 72.5625 52.5
+14 tap
+13 get
+18 aim 6 37.5 72 53.5
+12 tap
+10 aim 6 34.5 72.5625 52.5
+15 tap
+8 shot stuck
+22 get
+10 shift on
+13 aim 6 34.5 72.5625 52.5
+6 mark merge
+17 tap
+7 shot second
+11 shift off
+24 get
+7 end
