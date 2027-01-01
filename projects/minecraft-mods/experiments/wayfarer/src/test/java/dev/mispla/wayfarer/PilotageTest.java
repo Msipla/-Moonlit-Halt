@@ -39,7 +39,11 @@ public final class PilotageTest {
                 require(error < .5, "stopped in adjacent cell");
                 if (berth) {
                     require(error < .12, "missed gangway " + error);
-                    require(pilot.astern && Math.abs(Pilotage.wrap(yaw)) < .3, "swung across quay " + yaw);
+                    double angle = Math.toRadians(yaw) - angular / 6;
+                    double drift = x + vx / 3.3;
+                    require(pilot.astern && Math.abs(angle) < .0001, "swung across quay " + yaw);
+                    require(Math.abs(drift) + Math.abs(Math.sin(angle)) * 18 < .002,
+                            "bridge footprint crossed quay " + drift + " / " + yaw);
                 }
                 return;
             }
@@ -49,7 +53,7 @@ public final class PilotageTest {
                 pilot.beginLeg();
             }
             double err = Pilotage.wrap(yaw - pilot.bearing);
-            double turn = Math.abs(err) < .15 && Math.abs(angular) < .018 ? 0 : clamp(Math.toRadians(err) * 1.65, .53);
+            double turn = Pilotage.aligned(err, angular, berth) ? 0 : clamp(Math.toRadians(err) * 1.65, .53);
             double set = clamp(pilot.gear * speed * .25, pilot.limit);
             require(Math.abs(set) <= .75 * speed, "throttle");
             delayLine[tick % delayLine.length] = new Command(set, turn);
@@ -119,6 +123,8 @@ public final class PilotageTest {
         require(p.step(0, 1.4, 0, .1, true) == Pilotage.Step.STALLED, "drifted past berth");
         run(new int[][]{{0, -80}, {24, -80}, {24, -24}, {0, -24}, {0, 0}}, 6, 0, 0);
         run(new int[][]{{0, 80}}, 6, 0, 1);
+        require(Pilotage.aligned(.07175, 0, false) && !Pilotage.aligned(.07175, 0, true), "berth yaw resolution");
+        require(!Pilotage.aligned(0, .001, true) && Pilotage.aligned(.0005, 0, true), "berth yaw rate");
         // Whitecap's return from 88 blocks north, including command lag.
         for (int delay : new int[]{0, 1, 3})
             for (double yaw : new double[]{0, .5, -.5})

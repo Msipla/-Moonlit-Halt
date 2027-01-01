@@ -34,6 +34,12 @@ final class Pilotage {
         return degrees - 360 * Math.floor((degrees + 180) / 360);
     }
 
+    // At a gangway 18 blocks aft, even 0.07 degrees leaves 0.022 blocks
+    // of sideways swing. Allow fine corrections only on a saved sea return.
+    static boolean aligned(double error, double yawRate, boolean precise) {
+        return Math.abs(error) < (precise ? .001 : .15) && Math.abs(yawRate) < (precise ? .0001 : .018);
+    }
+
     static double azimuth(double dx, double dz) {
         return (Math.toDegrees(Math.atan2(dx, -dz)) + 360) % 360;
     }

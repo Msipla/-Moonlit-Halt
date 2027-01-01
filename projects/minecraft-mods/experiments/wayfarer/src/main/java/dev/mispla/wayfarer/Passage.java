@@ -146,6 +146,11 @@ final class Passage {
         warningTime = 100;
     }
 
+    boolean preciseBerth(Hull.Mode mode) {
+        return target != null && leg == course.size() - 1 && mode == Hull.Mode.SEA
+                && Double.isFinite(approach) && berth != null && berth.in(target);
+    }
+
     String steer(LevelAccessor w, Ship ship, Hull.Mode mode, double heading) {
         long now = w.getLevelData().getGameTime();
         var pt = ship.getTransform().getPositionInWorld();
@@ -153,8 +158,7 @@ final class Passage {
         double speed = Math.hypot(velocity.x(), velocity.z());
         peak = Math.max(peak, speed);
         boolean last = leg == course.size() - 1;
-        boolean precise = last && mode == Hull.Mode.SEA && Double.isFinite(approach)
-                && berth != null && berth.in(target);
+        boolean precise = preciseBerth(mode);
         double x = precise ? berth.x : target.getX() + .5;
         double z = precise ? berth.z : target.getZ() + .5;
         var step = pilot.step(x - pt.x(), z - pt.z(), heading, speed, last, precise);

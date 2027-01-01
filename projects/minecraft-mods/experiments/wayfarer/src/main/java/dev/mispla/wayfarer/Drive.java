@@ -911,7 +911,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         double turn=steer*.53;
         if(Double.isFinite(course)){
             double error=Mth.wrapDegrees(heading(ship)-course);
-            if(Math.abs(error)<.15 && Math.abs(ship.getAngularVelocity().y())<.018)course=Double.NaN;
+            if(Pilotage.aligned(error,ship.getAngularVelocity().y(),trip.preciseBerth(mode)))course=Double.NaN;
             else turn=Mth.clamp(Math.toRadians(error)*1.65,-.53,.53);
         }
         double vertical=lift;
