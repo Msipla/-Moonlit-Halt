@@ -86,4 +86,4 @@ def replay(path):
 
 if __name__=='__main__':
     for i,d in enumerate(sys.argv[1:]):read(Path(d),i==0)
-    for path in sorted(here.glob('*.txt.gz')):replay(path)
+    for path in sorted(here.glob('*24.txt.gz')):replay(path)

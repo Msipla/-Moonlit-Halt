@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"mariner_probe","version":"1.0","name":"Test voyage","environment":"client","entrypoints":{"client":["dev.mispla.wayfarer.MarinerProbe","dev.mispla.wayfarer.LipClock"]},"mixins":["edge.d.json"],"depends":{"wayfarer":"*"}}

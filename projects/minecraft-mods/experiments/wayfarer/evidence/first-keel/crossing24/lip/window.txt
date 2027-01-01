@@ -1,0 +1,31 @@
+Ghost24 query count 69 first entity tick 32
+at entity tick 32 raw/out/done/held/ship/tread/support/aboard false false false true 3 true false true client sample 12 feet Y 69.54336955288858
+at entity tick 33 raw/out/done/held/ship/tread/support/aboard false false true true 3 true false true client sample 13 feet Y 69.09587165590516
+at entity tick 34 raw/out/done/held/ship/tread/support/aboard false false true true 3 false false true client sample 14 feet Y 69.0
+at entity tick 35 raw/out/done/held/ship/tread/support/aboard false false true true 3 false false true client sample 15 feet Y 69.0
+at entity tick 36 raw/out/done/held/ship/tread/support/aboard false false true true 3 false false true client sample 16 feet Y 69.0
+at entity tick 37 raw/out/done/held/ship/tread/support/aboard false false true true 3 false false true client sample 17 feet Y 69.0
+at entity tick 38 raw/out/done/held/ship/tread/support/aboard false false true true 3 false false true client sample 18 feet Y 69.0
+at entity tick 39 raw/out/done/held/ship/tread/support/aboard false false true true 3 false false true client sample 19 feet Y 69.0
+at entity tick 40 raw/out/done/held/ship/tread/support/aboard false false true true 3 false false true client sample 20 feet Y 69.0
+at entity tick 41 raw/out/done/held/ship/tread/support/aboard false false true true 3 false false true client sample 21 feet Y 69.0
+at entity tick 42 raw/out/done/held/ship/tread/support/aboard false false true true 3 false false true client sample 22 feet Y 69.0
+at entity tick 43 raw/out/done/held/ship/tread/support/aboard false false true true 3 false false true client sample 23 feet Y 69.0
+naturally absent [] masked non-empty [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43] restored []
+first 180, peak tick 26560 wall ms 1119.129 thread CPU ms 437.061 samples 67
+sample counts {'other': 7, 'dry': 22, 'fluid': 38}
+dry getChunk 22 states {'RUNNABLE': 18, 'WAITING': 3, 'TIMED_WAITING': 1}
+fluid getChunk 38 states {'RUNNABLE': 11, 'WAITING': 2, 'TIMED_WAITING': 25}
+sample query max ms 59.682
+Rail24 query count 62 first entity tick 39
+at entity tick 39 raw/out/done/held/ship/tread/support/aboard false true false true 3 true true true client sample 18 feet Y 69.92000005112723
+at entity tick 40 raw/out/done/held/ship/tread/support/aboard false true false true 3 true true true client sample 19 feet Y 69.92000005112723
+at entity tick 41 raw/out/done/held/ship/tread/support/aboard false true false true 3 true true true client sample 20 feet Y 69.92000005112723
+at entity tick 42 raw/out/done/held/ship/tread/support/aboard false true false true 3 true true true client sample 21 feet Y 69.92000005112723
+at entity tick 43 raw/out/done/held/ship/tread/support/aboard false true false true 3 true true true client sample 22 feet Y 69.92000005112723
+naturally absent [] masked non-empty [39, 40, 41, 42, 43] restored [39, 40, 41, 42, 43]
+first 180, peak tick 26561 wall ms 1116.782 thread CPU ms 539.216 samples 64
+sample counts {'dry': 31, 'other': 7, 'fluid': 26}
+dry getChunk 31 states {'RUNNABLE': 26, 'WAITING': 2, 'TIMED_WAITING': 3}
+fluid getChunk 26 states {'RUNNABLE': 7, 'WAITING': 1, 'TIMED_WAITING': 18}
+sample query max ms 15.508

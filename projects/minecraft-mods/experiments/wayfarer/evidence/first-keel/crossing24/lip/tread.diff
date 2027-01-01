@@ -1,0 +1,21 @@
+--- a/src/main/java/dev/mispla/wayfarer/Boarding.java
++++ b/src/main/java/dev/mispla/wayfarer/Boarding.java
+@@ -38 +38 @@
+-        if(Loft.fixedStep(state)){
++        if(Loft.fixedStep(state)||state.getBlock() instanceof Gangway.Tread){
+--- a/src/test/java/dev/mispla/wayfarer/RefitTest.java
++++ b/src/test/java/dev/mispla/wayfarer/RefitTest.java
+@@ -185,0 +186,13 @@
++        var lip=new Vector3d(-28669940.06680512,121,12290065.55755781);
++        var section=Boarding.footing(lip);
++        // Vanilla bootstrap freezes the block registry. Check the top face here,
++        // and the actual two-section gangway in the T92 Fabric client.
++        var tread=slab.setValue(net.minecraft.world.level.block.SlabBlock.TYPE,
++            net.minecraft.world.level.block.state.properties.SlabType.TOP);
++        require(section.equals(new BlockPos(-28669941,120,12290065))
++            &&Boarding.supported(tread,empty,section,lip),"outer gangway coordinates on the top face");
++        require(!Boarding.supported(tread,empty,section,new Vector3d(lip).add(.09,0,0))
++            &&!Boarding.supported(tread,empty,section,new Vector3d(lip).sub(0,.25,0))
++            &&!Boarding.supported(tread,empty,section,new Vector3d(lip).add(0,.21,0))
++            &&!Boarding.supported(Blocks.AIR.defaultBlockState(),empty,section,lip),"no support beyond, below or above the tread");
++        require(!Boarding.dropped(feet,feet.add(0,-.92,0)),"do not widen server correction");

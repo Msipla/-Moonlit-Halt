@@ -1,0 +1,66 @@
+T92in closed at 26551 00f41e45974fe5e89f126b055388637fd1ad7928c083227e239bb8fef2b74714
+world (11.700000267475843, 69.92000005112726, -101.94109206460416) local (11.933194878226532, 2.0000000010032006, 17.55755780845353) vy -0.0784000015258789 ground True ship 3
+tread remaining east 0.0668051217734682 min body z -102.24109206460416 distance to clear south 0.24109206460416316
+saves closed at 27196 4f8a70ca7ad6a0f76df5bae535fa1f1e57c3d008125fbde5eaef0c8dfec262f8
+world (16.62631223089319, 70.0, -101.48597635964569) local (16.86580142055802, 2.079999949260643, 17.93844173362726) vy -0.0784000015258789 ground True ship -1
+saves closed at 27202 611e1ab5a01d73fe54be9c8243562d7d941ea3e93441d64ab57c30ad6f5f7ec7
+world (16.62631220854145, 70.0, -101.4859763726842) local (16.865801398012483, 2.079999949260643, 17.938441720926797) vy -0.0784000015258789 ground True ship -1
+saves closed at 27084 e91adcc85d33f831365154df6d87012f86ea2fd15e9e4c7fac2a58ba2bb8bfbb
+world (11.700000237673521, 69.0, -101.94109205156565) local (11.933194848728307, 1.0799999498759403, 17.557557819101287) vy -3.9198069953837544 ground True ship -1
+saves closed at 27197 3e053194c2ac49e6113923f44ccdf8e728a338854d2ec4b46af7234dacbb6f79
+world (16.62631223461848, 70.0, -101.48597636150834) local (16.865801424254844, 2.079999949260643, 17.938441731708732) vy -0.0784000015258789 ground True ship -1
+Edge24.txt.gz
+entry 125 first drop over .01 [] max drop -0.0
+entry last 125 (11.700000587850809, 69.92000005112719, -101.94109213165939) true true -0.0784000015258789
+entry first grounded (server also aboard) 53
+arrival 105 first drop over .01 [] max drop -0.0
+arrival last 105 (11.700000587850809, 69.92000005112723, -101.94109212420881) true -0.0784000015258789
+arrival first grounded (server also aboard) 19
+failures [] steps ['step', 'work', 'hall', 'lane', 'lip', 'deck', 'turn', 'quay', 'hall2'] [['OK', 'ashore'], ['OK', 'aboard'], ['OK', 'ashore']]
+frame 780 median/p95/p99/max ms 36.255 58.911 84.356 139.024 over250 0 at step/tick 14
+start 644 median/p95/p99/max ms 49.99 52.377 67.826 1267.491 over250 1 at step/tick 26561
+server START to END 645 median/p95/p99/max ms 3.824 22.897 57.576 1100.05 over250 1 at tick 26561
+long start gap 26561 1267.491 tick 1100.05 to next 167.441 preceding frames 0 during tick 4
+passing the barrel n, southern clearance 55 0.13600853709645833
+trim 503 y range 69.92000005112668 70.0
+Ghost24.txt.gz
+entry 125 first drop over .01 [36] max drop 0.92
+entry last 125 (11.700000237673521, 69.0, -101.94109205156565) true true -3.296469804331696
+entry first grounded (server also aboard) 37
+arrival 105 first drop over .01 [12] max drop 0.92
+arrival last 105 (12.07124666979055, 69.0, -101.93550120574862) false -0.0784000015258789
+arrival first grounded (server also aboard) 14
+failures [['FAIL', 'java.lang.IllegalStateException:', 'not', 'at', 'the', 'old', 'stop', '(11.700000237673521,', '69.0,', '-101.94109205156565)']] steps [] []
+frame 740 median/p95/p99/max ms 31.783 47.216 75.38 118.083 over250 0 at step/tick 401
+start 532 median/p95/p99/max ms 49.988 52.587 70.19 1273.453 over250 1 at step/tick 26560
+server START to END 533 median/p95/p99/max ms 3.911 30.774 55.109 1118.332 over250 1 at tick 26560
+long start gap 26560 1273.453 tick 1118.332 to next 155.121 preceding frames 0 during tick 5
+Rail24.txt.gz
+entry 125 first drop over .01 [] max drop -0.0
+entry last 125 (11.700000658631325, 69.92000005112665, -101.94109211675823) true true -0.0784000015258789
+entry first grounded (server also aboard) 45
+arrival 105 first drop over .01 [] max drop -0.0
+arrival last 105 (11.7000005915761, 69.92000005112723, -101.94109212420881) true -0.0784000015258789
+arrival first grounded (server also aboard) 18
+failures [] steps ['step', 'work', 'hall', 'lane', 'lip', 'deck', 'turn', 'quay', 'hall2'] [['OK', 'ashore'], ['OK', 'aboard'], ['OK', 'ashore']]
+frame 774 median/p95/p99/max ms 36.099 56.85 70.774 115.735 over250 0 at step/tick 20
+start 645 median/p95/p99/max ms 49.987 52.453 56.93 1388.616 over250 2 at step/tick 26561
+server START to END 646 median/p95/p99/max ms 3.707 18.884 49.411 1116.683 over250 2 at tick 26561
+long start gap 26560 288.035 tick 262.212 to next 25.823 preceding frames 0 during tick 0
+long start gap 26561 1388.616 tick 1116.683 to next 271.933 preceding frames 0 during tick 4
+passing the barrel n, southern clearance 58 0.13600853523381318
+trim 502 y range 69.92000005112668 70.0
+Tread24.txt.gz
+entry 125 first drop over .01 [] max drop -0.0
+entry last 125 (11.700000561773777, 69.92000005112725, -101.94109213165939) true true -0.0784000015258789
+entry first grounded (server also aboard) 56
+arrival 105 first drop over .01 [] max drop -0.0
+arrival last 105 (11.700000550597906, 69.92000005112729, -101.94109213910997) true -0.0784000015258789
+arrival first grounded (server also aboard) 18
+failures [] steps ['step', 'work', 'hall', 'lane', 'lip', 'deck', 'turn', 'quay', 'hall2'] [['OK', 'ashore'], ['OK', 'aboard'], ['OK', 'ashore']]
+frame 778 median/p95/p99/max ms 35.64 60.432 76.31 143.415 over250 0 at step/tick 18
+start 650 median/p95/p99/max ms 49.989 52.502 55.606 1544.139 over250 1 at step/tick 26563
+server START to END 651 median/p95/p99/max ms 3.926 20.145 49.5 1397.243 over250 1 at tick 26563
+long start gap 26563 1544.139 tick 1397.243 to next 146.895 preceding frames 0 during tick 8
+passing the barrel n, southern clearance 56 0.1468311930579631
+trim 503 y range 69.92000005112673 70.0
