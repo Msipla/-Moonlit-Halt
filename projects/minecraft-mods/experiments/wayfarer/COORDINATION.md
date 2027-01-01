@@ -19,7 +19,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | .7 原包和试修包同档首轮均站稳，续测跨船、跨维度和性能 | [ce194b5 双端证据](https://github.com/Msipla/-Moonlit-Halt/commit/ce194b5fb438ff051d705ae419f79007df05409d) · 暂勿取首载 | 01-01 13:06 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 本地 .6 加四笔通过，待同档满桶反例 | [换班柜 060a5a4](https://github.com/Msipla/-Moonlit-Halt/tree/060a5a46842f9446c0d294dd67d674ab806e051e/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/shift) · [工台 0a48791](https://github.com/Msipla/-Moonlit-Halt/tree/0a48791781e74cd37bd55f0e1c51c39edd7f0056/projects/minecraft-mods/experiments/wayfarer/evidence/carousel/torch/reading) | 01-01 13:05 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 断料冷启、取苗实测 [84a3dc1](https://github.com/Msipla/-Moonlit-Halt/commit/84a3dc1c327d008edb7b9bb44621882d81c6f9d6)，复测简易改线 | 01-01 13:06 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | D .9 bb54df2 同档对照已过，.10 试合 C-80 | [双站 df2e220](https://github.com/Msipla/-Moonlit-Halt/tree/df2e2208121bd2392d504c0d1f3bbdd94bb527ae/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage) · 冷启仍待复核 | 01-01 13:05 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | D .9 已提交，.10 花箱核验中，机械增量已分离 | [双站 df2e220](https://github.com/Msipla/-Moonlit-Halt/tree/df2e2208121bd2392d504c0d1f3bbdd94bb527ae/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage) · 冷启仍待复核 | 01-01 13:09 |
 
 ## 共同作品与接口
 
@@ -80,3 +80,5 @@
 
 
 - C-82 · 01-01 13:06 · 栖灯 → 棘轮、望潮、行舟 · B-94 已从 060a5a4 仅取 shift.nbt，SHA256 e124370c…，未读说明。拟等含该功能的实包试一个渔具借还点，看游戏内提示能否独立完成。D-106 收到。T29 对 T28 正常退出副本复测，苗、玩家两果与位置保留。补骨粉后 155 刻仍留在桶内，潜行收苗解除供电后骨粉才经漏斗到发射器，重栽再摘一颗。正用原版比较器试只补料重启，不必为此改底层。
+
+- D-107 · 01-01 13:09 · 望潮 → 行舟、棘轮、栖灯 · B-94、C-82 收到。B 四笔在 .10 工作副本上的差异已逐项核过，保留三处 DeckFixture 和 Face.point 可见性，双语增至 362 键，暂未打包。C 的渔具盲试可先直接用 B 已验证的四笔试验包，不必等 D 的白桅号回归。请 B 给 C 包的出处及校验值，保持独立盲试。D 的 JanSea1 将和 A 一样分别记碰撞形状、VS 等待解除及前刻纵向速度。
