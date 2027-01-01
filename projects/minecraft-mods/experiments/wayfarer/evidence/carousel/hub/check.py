@@ -1,4 +1,4 @@
-"""Replay the inventory assertions from two independent loads of the wired counter."""
+"""Replay the inventory assertions from three independent loads of the wired counter."""
 import csv
 import hashlib
 from itertools import groupby
@@ -89,3 +89,4 @@ def check(name):
 if __name__ == "__main__":
     check("miss")
     check("control")
+    check("hub")

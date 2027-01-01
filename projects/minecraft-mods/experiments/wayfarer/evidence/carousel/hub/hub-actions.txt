@@ -1,0 +1,47 @@
+30 cmd item replace entity @a hotbar.0 with minecraft:iron_pickaxe{display:{Name:'{"text":"岩盐"}'},Damage:9}
+50 cmd item replace entity @a hotbar.1 with minecraft:torch 64
+10 rec cold
+22 aim 2 34.72 71.72 52.25
+7 shot missing
+15 aim 0 35.5 71.5625 52.5
+7 shot hub
+15 tap
+12 shot wrong
+9 get
+18 aim 1 35.5 71.5625 52.5
+8 tap
+20 shot near
+16 tap
+6 shot full
+9 get
+12 aim 2 35.52 71.995 51.72
+5 pull
+24 tap
+10 get
+14 aim 8 35.5 71.5625 52.5
+6 mark tool
+8 tap
+16 shot home
+18 aim 2 34.72 71.72 52.25
+7 shot loaf
+17 aim 2 35.52 71.995 51.72
+5 loaf
+5 pull
+24 tap
+9 get
+15 aim 8 35.5 71.5625 52.5
+5 mark feed
+6 tap
+5 shot lamp
+4 aim 1 35.5 71.5625 52.5
+9 tap
+8 shot busy
+78 aim 2 35.42 71.5625 52.5
+15 aim 2 34.72 71.72 52.25
+6 shot arrived
+15 aim 1 35.5 71.5625 52.5
+8 tap
+7 shot refill
+35 aim 2 34.72 71.72 52.25
+8 get
+8 end
