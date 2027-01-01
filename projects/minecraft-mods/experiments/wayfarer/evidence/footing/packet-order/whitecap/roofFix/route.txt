@@ -1,0 +1,14 @@
+0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb  mods/api.jar
+f4e3f272ca8f940164ed67ccd8cbf3307825bc89f046ccedef9f1647303095ee  mods/lamplight.jar
+955ce860d2849b57949990e9f2c80f7537eb7d776bd7c81a8d7aadbdb21c5bec  mods/probe.jar
+5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  mods/vs.jar
+7896cd169f74e4de86f9bb6bff6f6314773f7cdd068bc5668ae0acd0bfb782da  saves/Whitecap46/level.dat
+
+correction 10972881479977 0 (8.5, 65.0, 8.5) -> -4.329999998211861 77.0 -24.5 []
+correction 10972930365542 0 (-4.329999998211861, 77.0, -24.5) -> -4.329999998211861 77.0 -24.5 []
+correction 10973004617407 0 (-4.329999998211861, 77.0, -24.5) -> -4.329999998211861 77.0 -24.5 []
+correction 10973244789398 10 (-4.329999998211861, 77.0, -24.5) -> -4.329999998211861 77.0 -24.5 []
+[15:27:47] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[15:27:47] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[15:27:47] [Server thread/WARN]: Mariner moved while colliding with unloaded ships!
+[15:27:58] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
