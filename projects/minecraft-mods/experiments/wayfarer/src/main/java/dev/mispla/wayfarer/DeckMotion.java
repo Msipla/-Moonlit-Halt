@@ -141,6 +141,25 @@ final class DeckMotion {
         return ride.getServerRelativePlayerPosition();
     }
 
+    // Turning on the outer stair can leave the feet almost two blocks above
+    // the lower deck. This is a membership check only, never a ground contact.
+    static boolean aboveLanding(ServerPlayer p,LoadedServerShip ship,Vector3d feet){
+        if(ship.isStatic()||!p.isAlive()||p.isSpectator()||p.isPassenger()||p.isSleeping()
+                ||p.getAbilities().flying||p.isFallFlying()||p.isInWater())return false;
+        var cell=landing(feet,contact(p,ship,4));
+        var w=p.serverLevel();
+        if(cell==null||!w.hasChunkAt(cell)||VSGameUtilsKt.getLoadedShipManagingPos(w,cell)!=ship)return false;
+        // Test the actual upper face under the feet, including the upper
+        // tread of a stair. Air and the low side cannot fill this gap.
+        var top=new Vector3d(feet.x,cell.getY()+1,feet.z);
+        return Boarding.supported(w.getBlockState(cell),w,cell,top);
+    }
+
+    static BlockPos landing(Vector3dc feet,Vector3dc contact){
+        if(contact==null||!(contact.distanceSquared(feet)<=1))return null;
+        return BlockPos.containing(feet.x(),feet.y()-2.01,feet.z());
+    }
+
     static AABB carriedBox(Vector3dc feet,Matrix4dc toWorld,AABB body){
         if(feet==null)return null;
         var delta=toWorld.transformPosition(feet,new Vector3d())

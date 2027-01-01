@@ -218,7 +218,11 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
             if(level.hasChunkAt(b) && !level.getBlockState(b).getCollisionShape(level,b).isEmpty()
                && VSGameUtilsKt.getLoadedShipManagingPos(level,b)==ship)return true;
         }
-        return false;
+        // A descending rider can clear the last tread before reaching the deck.
+        // Never use this to board, wake a parked hull or claim a new pilot.
+        return active && plan==Design.CUSTOM && p instanceof ServerPlayer rider
+            && worldPosition.equals(CREW.get(rider)) && ship instanceof LoadedServerShip hull
+            && DeckMotion.aboveLanding(rider,hull,feet);
     }
     private Vector3d at(Ship ship,double x,double z) {
         return ship.getShipToWorld().transformPosition(new Vector3d(worldPosition.getX()+.5+x,worldPosition.getY()+.5,worldPosition.getZ()+.5+z));

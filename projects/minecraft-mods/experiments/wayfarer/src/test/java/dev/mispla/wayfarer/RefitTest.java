@@ -139,9 +139,23 @@ final class RefitTest {
             &&!Boarding.supported(slab,empty,deck,savedFeet),"no landing in open air or through a step");
         var half=new Vector3d(savedFeet).sub(0,.5,0);
         require(Boarding.supported(slab,empty,Boarding.footing(half),half),"raised slab login");
+        var stepFeet=new Vector3d(-28669952+5.6212,119+3.7664,12290048+22.3757);
+        var landing=new BlockPos(-28669947,120,12290070);
+        require(DeckMotion.landing(stepFeet,stepFeet).equals(landing)
+            &&DeckMotion.landing(new Vector3d(stepFeet).add(0,.25,0),stepFeet).equals(landing.above()),
+            "turning stair landing bounds");
+        require(DeckMotion.landing(stepFeet,null)==null
+            &&DeckMotion.landing(stepFeet,new Vector3d(stepFeet).add(1.1,0,0))==null
+            &&DeckMotion.landing(stepFeet,new Vector3d(Double.NaN))==null,"unrelated stair contact");
         var stair=Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING,Direction.NORTH);
         require(Boarding.supported(stair,empty,BlockPos.ZERO,new Vector3d(.5,.5,.75))
             &&!Boarding.supported(stair,empty,BlockPos.ZERO,new Vector3d(.5,.5,.25)),"stair footprint");
+        var highTread=new Vector3d(5.652,4.922,21.328);
+        var treadCell=DeckMotion.landing(highTread,highTread);
+        var top=new Vector3d(highTread.x,treadCell.getY()+1,highTread.z);
+        require(treadCell.equals(new BlockPos(5,2,21))&&Boarding.supported(stair,empty,treadCell,top)
+            &&!Boarding.supported(stair,empty,treadCell,new Vector3d(top).add(0,0,.4))
+            &&!Boarding.supported(Blocks.AIR.defaultBlockState(),empty,treadCell,top),"last tread or open side");
         var edge=new Road.Window(69,50,8);
         require(edge.valid()&&edge.pages()==9&&edge.x()==64&&edge.y()==48&&edge.width()==5&&edge.height()==2
             &&!new Road.Window(69,50,9).valid(),"far survey and last partial window");
