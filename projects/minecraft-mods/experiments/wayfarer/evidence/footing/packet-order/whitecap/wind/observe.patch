@@ -1,0 +1,25 @@
+--- a/Probe.java
++++ b/Probe.java
+@@ -36 +36 @@
+- public void onInitializeClient(){net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.START.register(ctx->boxes=0);
++ public void onInitializeClient(){net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.START.register(ctx->{boxes=quads=vertices=rejects=bad=0;bypass=frame%2==0;});
+@@ -96 +96 @@
+- public static int boxes;
++ public static int boxes,quads,vertices,rejects,bad; public static boolean bypass;
+@@ -114,2 +114,2 @@
+-    if(i>=8)log("mesh,"+v+","+i+","+boxes);
+-    if(i==12)shot(c,"view"+v);
++    if(i>=8)log("mesh,"+v+","+i+","+boxes+","+quads+","+vertices+","+rejects+","+bad+","+bypass);
++    if(i>=12)shot(c,(bypass?"all":"front")+v);
+--- a/BoxHooks.java
++++ b/BoxHooks.java
+@@ -11,0 +12,4 @@
++    @Inject(method="face", at=@At("HEAD"), remap=false, require=1)
++    private void quad(CallbackInfo ci){Probe.quads++;}
++    @Inject(method="vertex", at=@At("HEAD"), remap=false, require=1)
++    private void submitted(CallbackInfo ci){Probe.vertices++;}
+--- a/contact.mixins.json
++++ b/contact.mixins.json
+@@ -5 +5 @@
+-  "mixins": ["MotionHooks", "PlayerHooks", "PositionHooks", "BoxHooks"],
++  "mixins": ["MotionHooks", "PlayerHooks", "PositionHooks", "BoxHooks","FaceHooks"],
