@@ -9,6 +9,8 @@ final class Pilotage {
     // room inside the actual chart cell, so the log and HUD agree on the berth.
     static final double ARRIVAL = .42;
     private static final double WAYPOINT = .85;
+    // The last .45 blocks/s coast about .14 blocks at the 3.3 braking gain.
+    private static final double BERTH_BRAKE = .16;
     static double radius(boolean last) { return last ? ARRIVAL : WAYPOINT; }
     static final double LOCAL = 140;
     static final double LIMIT = 2048;
@@ -39,11 +41,16 @@ final class Pilotage {
     // Commit to a direction for the whole leg. A ship backing out of a
     // berth must not flip its bow at the first small cross-track error.
     Step step(double dx, double dz, double yaw, double speed, boolean last) {
+        return step(dx, dz, yaw, speed, last, false);
+    }
+
+    Step step(double dx, double dz, double yaw, double speed, boolean last, boolean preciseBerth) {
         distance = Math.hypot(dx, dz);
         gear = 0;
         limit = 0;
         bearing = yaw;
-        if (settle > 0 || distance < radius(last) || (speed > 1 && distance < WAYPOINT)) {
+        double brake = last && preciseBerth ? BERTH_BRAKE : radius(last);
+        if (settle > 0 || distance < brake || (speed > 1 && distance < WAYPOINT)) {
             // Cut thrust, let VS damp the old velocity, then choose the next
             // bearing from the actual stop. Never pivot through a berth at speed.
             if (++settle > 40 || distance > 2) return Step.STALLED;
@@ -65,6 +72,11 @@ final class Pilotage {
             }
         }
         if (astern) bearing = (bearing + 180) % 360;
+        // Keep the last metres of a straight return parallel to the dock.
+        // A small cross-track error should not swing the ends of a long hull.
+        if (last && preciseBerth && distance < 4 && Math.abs(wrap(bearing - berthHeading)) < 10
+                && Math.abs(Math.sin(Math.toRadians(bearing - berthHeading)) * distance) < .08)
+            bearing = berthHeading;
         if (distance < best - .25) {
             best = distance;
             stalled = 0;

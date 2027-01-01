@@ -26,6 +26,14 @@ final class Passage {
     private boolean advancing;
     private int leg;
     private double peak, departureHeading, homeHeading = Double.NaN, approach;
+    // The chart and network still carry cells. Only a completed voyage can
+    // retain the fractional origin used for its own final sea approach.
+    private record Berth(double x, double z) {
+        boolean in(BlockPos cell) {
+            return Math.floor(x) == cell.getX() && Math.floor(z) == cell.getZ();
+        }
+    }
+    private Berth castOff, berth;
     private VoyageBook.Entry latest;
     private final List<LogStamp> stamps = new ArrayList<>();
     BlockPos target;
@@ -40,6 +48,13 @@ final class Passage {
         else tag.putLongArray("UnfinishedStops", unfinished.stream().mapToLong(BlockPos::asLong).toArray());
         // Return privileges belong only to a completed passage.
         if (!home.isEmpty() && Double.isFinite(homeHeading)) tag.putDouble("ReturnHeading", homeHeading);
+        if (berth != null && !home.isEmpty() && berth.in(home.get(home.size() - 1))) {
+            tag.putDouble("ReturnX", berth.x);
+            tag.putDouble("ReturnZ", berth.z);
+        } else {
+            tag.remove("ReturnX");
+            tag.remove("ReturnZ");
+        }
         if (!home.isEmpty()) tag.putLongArray("ReturnTrack", home.stream().mapToLong(BlockPos::asLong).toArray());
     }
 
@@ -61,6 +76,12 @@ final class Passage {
         long[] track = tag.getLongArray("ReturnTrack");
         home = track.length >= 2 && track.length <= SailingPlan.MAX_POINTS
             ? Arrays.stream(track).mapToObj(BlockPos::of).toList() : List.of();
+        berth = castOff = null;
+        if (!home.isEmpty() && tag.contains("ReturnX", net.minecraft.nbt.Tag.TAG_DOUBLE)
+                && tag.contains("ReturnZ", net.minecraft.nbt.Tag.TAG_DOUBLE)) {
+            var savedPoint = new Berth(tag.getDouble("ReturnX"), tag.getDouble("ReturnZ"));
+            if (savedPoint.in(home.get(home.size() - 1))) berth = savedPoint;
+        }
     }
 
     String copyBook(net.minecraft.server.level.ServerPlayer player, Design design) {
@@ -90,6 +111,13 @@ final class Passage {
 
     void start(BlockPos origin, List<BlockPos> stops, long tick, LogStamp departure,
                double heading, boolean alignBerth) {
+        start(origin.getX() + .5, origin.getZ() + .5, stops, tick, departure, heading, alignBerth);
+    }
+
+    void start(double x, double z, List<BlockPos> stops, long tick, LogStamp departure,
+               double heading, boolean alignBerth) {
+        castOff = new Berth(x, z);
+        var origin = BlockPos.containing(x, 0, z);
         departureHeading = (Pilotage.wrap(heading) + 360) % 360;
         approach = alignBerth ? homeHeading : Double.NaN;
         stamps.clear();
@@ -124,8 +152,12 @@ final class Passage {
         var velocity = ship.getVelocity();
         double speed = Math.hypot(velocity.x(), velocity.z());
         peak = Math.max(peak, speed);
-        var step = pilot.step(target.getX() + .5 - pt.x(), target.getZ() + .5 - pt.z(),
-                              heading, speed, leg == course.size() - 1);
+        boolean last = leg == course.size() - 1;
+        boolean precise = last && mode == Hull.Mode.SEA && Double.isFinite(approach)
+                && berth != null && berth.in(target);
+        double x = precise ? berth.x : target.getX() + .5;
+        double z = precise ? berth.z : target.getZ() + .5;
+        var step = pilot.step(x - pt.x(), z - pt.z(), heading, speed, last, precise);
         if (step == Pilotage.Step.NEXT || step == Pilotage.Step.ARRIVED)
             stamps.add(LogStamp.observe(w, BlockPos.containing(pt.x(), pt.y(), pt.z())));
         switch (step) {
@@ -135,6 +167,7 @@ final class Passage {
                 home = List.copyOf(reverse);
                 unfinished = List.of();
                 homeHeading = departureHeading;
+                berth = castOff;
                 latest = new VoyageBook.Entry(w.dayTime(), (int)((now - start) / 20), mode.ordinal(), peak, stamps);
                 return ARRIVED;
             }

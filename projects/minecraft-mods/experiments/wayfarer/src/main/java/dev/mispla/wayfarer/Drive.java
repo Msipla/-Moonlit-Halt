@@ -285,7 +285,7 @@ final class Drive extends BlockEntity implements BlockEntityPhysicsListener {
         if (mode == Mode.DIVE && !readyToDive(p)) return;
         input(p, 34);
         if (active) {
-            trip.start(BlockPos.containing(center.x(), 0, center.z()), stops, level.getGameTime(),
+            trip.start(center.x(), center.z(), stops, level.getGameTime(),
                 LogStamp.observe(p.serverLevel(), BlockPos.containing(center.x(), center.y(), center.z())),
                 heading(ship), returning && mode == Mode.SEA);
             setChanged();

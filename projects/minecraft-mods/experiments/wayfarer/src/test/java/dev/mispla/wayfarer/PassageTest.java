@@ -163,6 +163,54 @@ final class PassageTest {
         pilot.beginLeg();
         pilot.step(0, 20, 180, 0, true);
         if (pilot.gear <= 0) throw new AssertionError("old voyage without heading");
-        System.out.println("Passage checks passed: bow, stern, turn, unloaded, four stops, cold return");
+        checkBerth();
+        System.out.println("Passage checks passed: bow, stern, turn, unloaded, four stops, cold return, fractional berth");
+    }
+
+    private void checkBerth() {
+        var from = new BlockPos(0, 0, -32);
+        var to = from.north(88);
+        dock(from, 0);
+        rock = null;
+        velocity.zero();
+        trip.start(.47759, -31.087219, List.of(to), now, LogStamp.observe(sea, from), 0, false);
+        var tag = new CompoundTag();
+        trip.write(tag);
+        if (tag.getDouble("ReturnZ") == -31.087219) throw new AssertionError("published unfinished berth");
+        dock(to, 0);
+        for (int i = 0; i < 4; i++) if (tick() != null) throw new AssertionError("early stop");
+        String result = tick();
+        if (!Passage.ARRIVED.equals(result)) throw new AssertionError(result);
+        trip.end(result);
+        trip.write(tag);
+        if (tag.getDouble("ReturnX") != .47759 || tag.getDouble("ReturnZ") != -31.087219)
+            throw new AssertionError("lost cast-off position");
+
+        for (String edit : List.of("intact", "manual", "old", "half", "invalid", "outside", "type", "noHeading")) {
+            var saved = tag.copy();
+            switch (edit) {
+                case "old" -> { saved.remove("ReturnX"); saved.remove("ReturnZ"); }
+                case "half" -> saved.remove("ReturnX");
+                case "invalid" -> saved.putDouble("ReturnX", Double.NaN);
+                case "outside" -> saved.putDouble("ReturnZ", -30.99);
+                case "type" -> saved.putInt("ReturnX", 0);
+                case "noHeading" -> saved.remove("ReturnHeading");
+            }
+            trip.read(saved);
+            dock(to, 0);
+            if (trip.target != null || !trip.returnTrack(centre.x, centre.z).equals(List.of(to, from)))
+                throw new AssertionError("reload " + edit);
+            trip.start(to, List.of(from), now, LogStamp.observe(sea, to), 0, !edit.equals("manual"));
+            dock(from, 0);
+            centre.set(.478, 63.5, -31.75);
+            double expected = edit.equals("intact") ? Math.hypot(.47759 - centre.x, -31.087219 - centre.z)
+                                                    : Math.hypot(.5 - centre.x, -31.5 - centre.z);
+            if (tick() != null || Math.abs(trip.pilot.distance - expected) > 1e-8)
+                throw new AssertionError("wrong final point " + edit);
+            trip.end("manual brake");
+            trip.write(saved);
+            if (edit.equals("intact") && saved.getDouble("ReturnZ") != -31.087219)
+                throw new AssertionError("manual stop replaced berth");
+        }
     }
 }
