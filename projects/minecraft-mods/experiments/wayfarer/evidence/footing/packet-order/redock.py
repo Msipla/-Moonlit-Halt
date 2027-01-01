@@ -55,7 +55,15 @@ def check(name, build, stone, legacy=False):
     require(all(p[9] == "true" and float(p[10]) == 20 and p[15:18] == ["1"]*3 and
                 abs(float(p[19])-69.92) < .001 for p in sea), "passenger or supper")
     require(all(p[11] == "false" and p[12] == "true" for p in sea if int(p[1]) < 277), "auto-start")
-    require(sea[-1][12] == "true" and float(sea[-1][5]) == 0 and
+    # VS can retain a tiny vertical velocity after locking. In the blocked
+    # retry we also require identical X/Z and bound the full 3D trace.
+    if name == "shortHold":
+        require(all(p[2] == sea[0][2] and p[4] == sea[0][4] and
+                    abs(float(p[3])-float(sea[0][3])) < 1e-7 and float(p[5]) < 2e-7 for p in sea),
+                "moved before checking clearance")
+    else:
+        require(float(sea[-1][5]) == 0, "residual speed")
+    require(sea[-1][12] == "true" and
             saved["ground"] and saved["ship"] == 3 and saved["hp"] == 20 and
             math.dist(saved["position"],list(map(float,sea[-1][18:21]))) < .001, "passenger on disk")
     require(sequence(tips,5) == [str(stone).lower()], "stone")
@@ -90,3 +98,5 @@ if __name__ == "__main__":
         check("shortOld","e6f816ed",False,True)
         check("shortBlock","4555ab1a",True)
         check("shortGo","4555ab1a",False)
+        check("shortHold","62f4381a",True)
+        check("shortFinal","62f4381a",False)
