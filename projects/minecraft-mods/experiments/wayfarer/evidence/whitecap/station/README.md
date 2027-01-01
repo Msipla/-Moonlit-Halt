@@ -1,5 +1,7 @@
 # 灯塔站 · 拱顶候船厅与南侧小艇埠
 
+[给旧站添两件设备，用随船的火把做灯](lamps/)
+
 ![夜间客港](quay.jpg)
 
 [空站 lantern.nbt](lantern.nbt) · SHA-256 `16035332066a132314042a94399a600d7573f2b062944c86e9d3c646e9263929`。Minecraft Java 1.20.1 结构模板，需远行屋 [5df5169](https://github.com/Msipla/-Moonlit-Halt/commit/5df5169beed99920321771d8a3b65f0f2a10aeea) 同等部件。只写 2081 个独立方格，46 种状态，不含实体、方块实体数据、船、货物、已记配方、配对、临时踏板或整片空气。实机从文件读回后调用原版 StructureTemplate 放入空海，按每格方块类型复查 2081/2081。实际部署代码在 [Pier.java](Pier.java)。
