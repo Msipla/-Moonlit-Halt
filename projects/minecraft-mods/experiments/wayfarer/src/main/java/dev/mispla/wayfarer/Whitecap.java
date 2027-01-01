@@ -312,20 +312,22 @@ final class Whitecap extends Yacht {
     }
 
     private void conservatory(){
+        // Four warm posts keep the starboard bench lit. Leave the port
+        // bench in shade after dusk so glow berries can ripen without meal.
         for(int z=3;z<=9;z++)for(int x=-3;x<=3;x++){
             int a=Math.abs(x),b=Math.abs(z-6);
             boolean edge=a==3||b==3;
-            put(x,6,z,a+b==0?WARM:edge?STRIPE:TEAK.block());
+            put(x,6,z,a+b==0||edge?STRIPE:TEAK.block());
             put(x,10,z,edge?WHITE:a==0||b==0?GLASS:SKY);
             if(a==3&&b==3){
-                put(x,5,z,Wayfarer.RAIL);put(x,7,z,STRIPE);put(x,8,z,WHITE);put(x,9,z,WARM);
+                put(x,5,z,Wayfarer.RAIL);put(x,7,z,STRIPE);put(x,8,z,WHITE);put(x,9,z,x<0?SEA:WARM);
             }else if(edge&&!(b==0||z==9&&a<=1)){
                 put(x,7,z,GLASS_BAND);
             }
         }
         for(int s:SIDES){
             for(int z:new int[]{3,9}){
-                for(int y=7;y<=9;y++)put(6*s,y,z,y==9?WARM:WHITE);
+                for(int y=7;y<=9;y++)put(6*s,y,z,y<9?WHITE:s<0?SEA:WARM);
             }
             for(int z=4;z<=8;z++){
                 if(z==6)continue;

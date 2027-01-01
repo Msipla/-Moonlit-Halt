@@ -14,6 +14,72 @@
           "condition": "minecraft:survives_explosion"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sweet_berries"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:any_of",
+          "terms": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "wayfarer:herb_box",
+              "properties": {
+                "crop": "sweet"
+              }
+            },
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "wayfarer:herb_box",
+              "properties": {
+                "crop": "red"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glow_berries"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:any_of",
+          "terms": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "wayfarer:herb_box",
+              "properties": {
+                "crop": "vine"
+              }
+            },
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "wayfarer:herb_box",
+              "properties": {
+                "crop": "gold"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

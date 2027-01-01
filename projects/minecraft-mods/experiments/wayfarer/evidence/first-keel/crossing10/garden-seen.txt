@@ -1,0 +1,3 @@
+tick, (shore, deck, bag excluding sample, cuttings) [(7107, (2, 0, 0, 0)), (7114, (1, 1, 0, 0)), (7122, (0, 2, 0, 0)), (7137, (0, 0, 2, 0)), (7161, (0, 0, 0, 2)), (7359, (0, 0, 1, 2))]
+harvest 1, sample 2, rule in barrel, torches 7 + 7
+fixed, cabin, upper stop, old light ('wayfarer:herb_box', 'sweet', 'south') ('wayfarer:herb_box', 'sweet', 'west') ('minecraft:light_blue_stained_glass', '-', '-') ('minecraft:ochre_froglight', '-', '-')

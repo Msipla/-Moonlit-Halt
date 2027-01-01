@@ -87,7 +87,7 @@ final class Slide {
         while(stock.hasRemaining()){
             var p=legacy?new BlockPos(stock.get(),stock.get(),stock.get()):BlockPos.of(stock.getLong());
             int id=stock.get()&255;
-            if(!plan.contains(p)||id<1||id>Loft.LAST||saved.put(p,id)!=null)return;
+            if(!plan.contains(p)||id<1||id>(legacy?Loft.LAST:SlidePlan.LAST)||saved.put(p,id)!=null)return;
         }
         start=tag.getLong("RailStart");cargo=saved;
         long stop=tag.getLong("RailBrake");
@@ -199,11 +199,15 @@ final class Slide {
         sound(d,ship,Wayfarer.BRAKE,1.21f);
         d.say(pilot,cause+" · 正在退回");
     }
-    // A clock may light the cabin while a room moves. Only the two display
-    // properties may drift. Mounting, manual settings and all supports must match.
+    // The fixed deck stays in place. A clock can change the lights and a
+    // planted cutting can ripen. Do not accept harvesting, swapping or rotation.
     static boolean unchanged(BlockState before,BlockState now){
         if(before==now)return true;
         if(before.getBlock()!=now.getBlock())return false;
+        if(before.getBlock() instanceof BerryBox){
+            var crop=before.getValue(BerryBox.CROP);
+            return crop.growing()&&before.setValue(BerryBox.CROP,crop.bloom())==now;
+        }
         if(before.getBlock() instanceof Interior.Lamp)return before.setValue(Interior.LIGHT,now.getValue(Interior.LIGHT))==now;
         return before.getBlock() instanceof Valance&&before.setValue(Valance.STAGE,now.getValue(Valance.STAGE))==now;
     }

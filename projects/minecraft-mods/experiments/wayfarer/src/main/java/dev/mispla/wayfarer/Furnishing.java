@@ -32,6 +32,7 @@ enum Furnishing {
     boolean moving(){return this==TABLE||this==CLOCK||this==BLIND;}
     Block block(){return Wayfarer.FITTINGS[ordinal()];}
     int encode(BlockState s){
+        if(this==GARDEN&&BerryBox.planted(s))return -1;
         int n=start;
         if(count>=4)n+=s.getValue(FRONT).get2DDataValue();
         if(count==8&&s.getValue(Furniture.FOLDED))n+=4;

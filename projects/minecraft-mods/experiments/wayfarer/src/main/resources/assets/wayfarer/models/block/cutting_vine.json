@@ -1,0 +1,7 @@
+{
+  "parent": "wayfarer:block/cutting",
+  "textures": {
+    "tag": "minecraft:block/honeycomb_block",
+    "bud": "wayfarer:block/nook_amber"
+  }
+}

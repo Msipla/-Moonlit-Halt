@@ -145,16 +145,26 @@ record SlidePlan(BlockPos low,BlockPos high,Direction face,int travel,boolean sp
         t=Math.max(0,Math.min(1,t));
         return (float)(t*t*t*(10+t*(-15+6*t)));
     }
+    // Slide stock has its own byte domain. Never pass these additional IDs
+    // to the blueprint decoder (104 and above mean propulsion there).
+    static final int LAST=Loft.LAST+16;
     // Two legacy slide-only colours are not in the blueprint palette.
     static int code(BlockState state){
         if(state==Blocks.CYAN_WOOL.defaultBlockState())return 31;
         if(state==Blocks.GRAY_WOOL.defaultBlockState())return 32;
+        if(BerryBox.planted(state))return Loft.LAST+1+4*(state.getValue(BerryBox.CROP).ordinal()-1)
+            +state.getValue(Interior.FRONT).get2DDataValue();
         int id=Loft.code(state);
         return id>0&&id<=Loft.LAST?id:-1;
     }
     static BlockState material(int code){
         if(code==31)return Blocks.CYAN_WOOL.defaultBlockState();
         if(code==32)return Blocks.GRAY_WOOL.defaultBlockState();
+        if(code>Loft.LAST&&code<=LAST){
+            int i=code-Loft.LAST-1;
+            return Furnishing.GARDEN.state(Furnishing.GARDEN.start+i%4)
+                .setValue(BerryBox.CROP,BerryBox.Crop.values()[1+i/4]);
+        }
         return Loft.material(code);
     }
     record Survey(Map<BlockPos,Integer> cargo,BlockPos rail,String error,BlockPos fault){

@@ -30,6 +30,7 @@ class Furniture extends Block {
         return be==null||be instanceof Pivot pivot&&!pivot.settling();
     }
     static Block create(Furnishing part){
+        if(part==Furnishing.GARDEN)return new BerryBox();
         if(part==Furnishing.CLOCK)return new Clock();
         if(part.moving())return new Moving(part);
         if(part==Furnishing.PENDANT)return new Pendant();
@@ -40,6 +41,7 @@ class Furniture extends Block {
         var props=Properties.of().strength(1.5f).sound(SoundType.WOOD);
         if(k.start>=101)return props;
         props.noOcclusion();
+        if(k==Furnishing.GARDEN)return props.lightLevel(s->s.getValue(BerryBox.CROP)==BerryBox.Crop.GOLD?12:0);
         if(k==Furnishing.PENDANT||k==Furnishing.SCONCE)
             return props.sound(SoundType.LANTERN).lightLevel(s->emission(s.getValue(LIGHT)));
         if(k==Furnishing.CHAIR||k==Furnishing.BUNK||k==Furnishing.SEA_RUG||k==Furnishing.SUN_RUG)
@@ -106,7 +108,8 @@ class Furniture extends Block {
         LANTERN=wall(4,2,14,7),DIAL=wall(1,0,16,4),RAIL=wall(0,10.25,16,3),
         SHADE=wall(0,0,16,3),BRACKET=wall(.5,0,10,3),DOOR=wall(0,0,16,4);
     private static final VoxelShape CUSHION=box(1,0,1,15,6,15),MATTRESS=box(0,0,.5,16,7,15.5),
-        TOP=box(.5,8,1,15.5,10,10.75),GARDEN=box(.5,0,3,15.5,12,13),
+        TOP=box(.5,8,1,15.5,10,10.75),GARDEN=box(.5,0,3,15.5,13,13),
+        SIDE_GARDEN=box(3,0,.5,13,13,15.5),
         PENDANT=box(3,5,3,13,16,13),RUG=box(0,0,0,16,.75,16);
     public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext ctx){
         int dir=s.hasProperty(FRONT)?s.getValue(FRONT).get2DDataValue():0;
@@ -119,7 +122,7 @@ class Furniture extends Block {
             case HATCH -> DOOR[dir];
             case CLOCK -> DIAL[dir];
             case BLIND -> s.getValue(FOLDED)?RAIL[dir]:SHADE[dir];
-            case GARDEN -> GARDEN;
+            case GARDEN -> (dir&1)==0?GARDEN:SIDE_GARDEN;
             case CUPS,JOURNALS -> RACK[dir];
             case SEA_RUG,SUN_RUG -> RUG;
             default -> Shapes.block();
