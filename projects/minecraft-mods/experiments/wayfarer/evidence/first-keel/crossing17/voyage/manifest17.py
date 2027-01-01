@@ -41,8 +41,9 @@ def check(path,n):
     return (plated,bread,rod),tuple(p['UUID'])
 
 
-for i,path in enumerate(sys.argv[1:]):
-    snapshot=check(path,i)
-    if not i:
-        first=snapshot
-    assert snapshot==first
+if __name__=='__main__':
+    for i,path in enumerate(sys.argv[1:]):
+        snapshot=check(path,i)
+        if not i:
+            first=snapshot
+        assert snapshot==first

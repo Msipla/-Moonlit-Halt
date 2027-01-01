@@ -1,0 +1,20 @@
+Lock17A time 2332
+player [('minecraft:paper', 1), ('wayfarer:link_rule', 1)]
+inventory -28669943 121 12290064 minecraft:barrel [('minecraft:acacia_log', 2), ('minecraft:apple', 3), ('minecraft:birch_log', 3), ('minecraft:stick', 11), ('minecraft:torch', 4), ('minecraft:wooden_axe', 1), ('minecraft:wooden_pickaxe', 1)]
+block Items [('minecraft:acacia_log', 2), ('minecraft:apple', 3), ('minecraft:birch_log', 3), ('minecraft:stick', 11), ('minecraft:torch', 4), ('minecraft:wooden_axe', 1), ('minecraft:wooden_pickaxe', 1)]
+pier lock False loot False
+hold lock False loot False
+hold 0 minecraft:torch 4 {"text":"白桅 · 夜泊"}
+hold 1 minecraft:stick 3 (unnamed)
+hold 3 minecraft:stick 1 (unnamed)
+hold 4 minecraft:apple 1 (unnamed)
+hold 7 minecraft:wooden_pickaxe 1 (unnamed)
+hold 9 minecraft:stick 1 (unnamed)
+hold 10 minecraft:acacia_log 1 (unnamed)
+hold 12 minecraft:apple 1 (unnamed)
+hold 14 minecraft:wooden_axe 1 (unnamed)
+hold 16 minecraft:birch_log 1 (unnamed)
+hold 19 minecraft:acacia_log 1 (unnamed)
+hold 20 minecraft:apple 1 (unnamed)
+hold 23 minecraft:stick 6 (unnamed)
+hold 25 minecraft:birch_log 2 (unnamed)

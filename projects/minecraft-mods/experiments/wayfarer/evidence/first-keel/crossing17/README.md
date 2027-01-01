@@ -10,3 +10,5 @@ Java 17、Gradle 8.12、Minecraft 1.20.1 Fabric。[构建记录](build.txt)通�
 内部联调包 wayfarer-0.9.0-crossing.17.jar，SHA-256 为 `c08c21bffbea7282bda1e345b7f1b0e655926f98cc61fd2c0ca98d16834fd372`。此处仅为构建和内容核验。未晋级主线，冷启动支撑、长帧、物资与全程自建仍待验证。
 
 [白桅号旧船实航](voyage/README.md)包括餐厅取放、返航伸桥与冷启间隔。
+
+[船岸桶上锁](seal/README.md)留下连续八次提示和一次失效对照。

@@ -1,0 +1,14 @@
+stage 21 step=60 ms=2965
+leave (-43.30000001192093, 44.0, -237.30000001192093) coal=6 torches=4
+stage 23 step=72 ms=3561
+last tread (-43.30000001192093, 44.0, -237.30000001192093) t=7853
+stage 2 step=0 ms=3613
+stage 4 step=4 ms=155
+light class_2338{x=-44, y=45, z=-238} SUCCESS
+stage 5 step=9 ms=404
+stage 2 step=18 ms=839
+landing MISS class_2338{x=-44, y=41, z=-236} up
+landing MISS class_2338{x=-44, y=41, z=-236} up
+no visible landing at=(-43.30000001192093, 44.0, -237.30000001192093) step=40 stone=74
+stage 9 step=40 ms=1956
+已将截图保存为JanTrail1-mine40.png

@@ -1,0 +1,137 @@
+stage=1 at=25
+status 1 40 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+PASS launch null
+stage=2 at=50
+status 2 80 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+stage=3 at=108
+status 3 120 (0.5, 72.0, -16.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+id class_2338{x=-28669952, y=119, z=12290048} owner=true berth=class_2338{x=-28669943, y=121, z=12290061} hold=class_2338{x=-28669943, y=121, z=12290064}
+stage=4 at=138
+status 4 160 (0.4999998137354851, 70.56254755831011, -16.499995969235897) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+status 4 200 (0.5000011213123798, 69.9332992893682, -16.50146435573697) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+status 4 240 (0.5000005103647709, 69.93329928936978, -16.501464068889618) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+stage=5 at=241
+ledger 2019 5 4 0
+ledger 2020 5 4 0
+ledger 2021 5 4 0
+ledger 2022 5 4 0
+ledger 2023 5 4 0
+ledger 2024 5 4 0
+ledger 2025 5 4 0
+ledger 2026 5 4 0
+ledger 2027 5 4 0
+ledger 2028 5 4 0
+ledger 2029 5 4 0
+ledger 2030 5 4 0
+ledger 2031 5 4 0
+ledger 2032 5 4 0
+ledger 2033 5 4 0
+ledger 2034 5 4 0
+ledger 2035 5 4 0
+ledger 2036 5 4 0
+ledger 2037 5 4 0
+ledger 2038 5 4 0
+ledger 2039 5 4 0
+ledger 2040 5 4 0
+ledger 2041 5 4 0
+ledger 2042 5 4 0
+ledger 2043 5 4 0
+ledger 2044 5 4 0
+ledger 2045 5 4 0
+ledger 2046 5 4 0
+ledger 2047 5 4 0
+ledger 2048 5 4 0
+PASS two green lights idle t=2048 shore=4 deck=0
+PASS select class_2338{x=-28669943, y=121, z=12290061} and class_2338{x=-28669943, y=121, z=12290064} at (7.499999552965164, 69.93329989214894, -16.499999774619937)
+stage=6 at=271
+overlay 271 潜行点六格内的同向木桶 · 桶口朝对岸
+overlay 271 船桶已选 · 副手拿样品，潜行点船灯定量
+ledger 2049 6 4 0
+ledger 2050 6 4 0
+ledger 2051 6 4 0
+ledger 2052 6 4 0
+ledger 2053 6 4 0
+ledger 2054 6 4 0
+ledger 2055 6 4 0
+ledger 2056 6 4 0
+status 6 280 (12.499999985098839, 70.0, -16.499999994412065) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+ledger 2057 6 4 0
+ledger 2058 6 4 0
+ledger 2059 6 4 0
+ledger 2060 6 4 0
+ledger 2061 6 4 0
+ledger 2062 6 4 0
+ledger 2063 6 4 0
+ledger 2064 6 4 0
+ledger 2065 6 4 0
+ledger 2066 6 4 0
+PASS select class_2338{x=12, y=70, z=-18} and class_2338{x=12, y=70, z=-15} at (12.499999985098839, 70.0, -16.499999994412065)
+stage=7 at=289
+overlay 289 潜行点六格内的同向木桶 · 桶口朝对岸
+overlay 289 岸桶已选 · 两侧就绪后用尺依次点两灯
+ledger 2067 7 4 0
+ledger 2068 7 4 0
+ledger 2069 7 4 0
+ledger 2070 7 4 0
+ledger 2071 7 4 0
+ledger 2072 7 4 0
+ledger 2073 7 4 0
+ledger 2074 7 4 0
+ledger 2075 7 4 0
+ledger 2076 7 4 0
+ledger 2077 7 4 0
+ledger 2078 7 4 0
+ledger 2079 7 4 0
+ledger 2080 7 4 0
+ledger 2081 7 4 0
+ledger 2082 7 4 0
+ledger 2083 7 4 0
+ledger 2084 7 4 0
+ledger 2085 7 4 0
+ledger 2086 7 4 0
+PASS unpaired t=2086 shore=4 deck=0
+stage=8 at=309
+overlay 309 点对岸灯联通 · 再点本灯解除
+ledger 2087 8 4 0
+ledger 2088 8 4 0
+ledger 2089 8 4 0
+ledger 2090 8 4 0
+ledger 2091 8 4 0
+ledger 2092 8 4 0
+ledger 2093 8 4 0
+ledger 2094 8 4 0
+ledger 2095 8 4 0
+ledger 2096 8 4 0
+status 8 320 (12.499999985098839, 70.0, -16.499999994412065) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+ledger 2097 8 4 0
+ledger 2098 8 4 0
+ledger 2099 8 4 0
+ledger 2100 8 4 0
+ledger 2101 8 4 0
+ledger 2102 8 4 0
+bound {Freight:{Offset:{X:0,Y:0,Z:3},Owner:[I;608336357,-248758879,-1392802897,-1894924035],Seal:[I;376517293,2130922460,-1206475874,-2066084983],Ship:3L,Target:[I;1734191709,-298039576,-1414473497,-915067122]}}
+PASS paired
+stage=9 at=325
+overlay 325 已联通 · 关桶，留空货道，船主留在附近
+PASS blocked before locking t=2122 shore=4 deck=0
+overlay 353 木桶已被上锁！
+overlay 361 木桶已被上锁！
+overlay 369 木桶已被上锁！
+overlay 377 木桶已被上锁！
+refusal locked source BARRELS tick=379
+PASS locked source
+PASS shore t=2156 shore=4 deck=0
+overlay 385 木桶已被上锁！
+overlay 393 木桶已被上锁！
+overlay 401 木桶已被上锁！
+overlay 409 木桶已被上锁！
+refusal locked destination BARRELS tick=414
+PASS locked destination
+PASS deck t=2191 shore=4 deck=0
+refusal ungenerated loot BARRELS tick=447
+PASS ungenerated loot
+PASS loot table untouched
+matching key held 447
+while holding key 489 shore=4 deck=0 result=BARRELS
+PASS unlocked t=2316 shore=0 deck=4
+PASS health

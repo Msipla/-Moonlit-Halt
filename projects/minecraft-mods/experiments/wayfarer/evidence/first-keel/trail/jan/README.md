@@ -60,3 +60,7 @@
 沿用这份普通世界和第六版包。[BelowCoal](deeper/BelowCoal.java) 继承 [SouthCut](iron/SouthCut.java) 及其前置类，设置 STAIR=15、CUT=34、RESUME=1。先用一块煤和最后一根木棍合出四支火把。在第 6908 刻回到从前采煤的第 15 阶，向南继续下挖，顺路取得四块煤，留一支火把在第 21 阶。第 26 阶脚下 Y44，下一阶没有确认落脚面，停止前进。这里尚不能判断是洞穴还是准星没对上。
 
 [关服时刻 7810](deeper/JanReturn1.txt)，生命、饱食均为 20。铁锭仍为 2，煤 6，火把 4，圆石 74，石镐已耗 93 点耐久。[操作](deeper/JanReturn1-actions.txt) · [末帧](deeper/JanTrail1-mine874.png) · [开采前后配方书](deeper/open-book.txt)。未寻找或读取未暴露矿层。
+
+## 水面下有多深
+
+在同一档第 26 阶点上墙灯。[照亮后的画面](deeper/JanTrail1-mine40.png)能看见水。准星瞄向下一阶预期的上表面，4.4 格范围没有命中实体方块。脚本不采集未暴露水下地形，也不猜水深。人停在原阶，没有下水。第 7921 刻[正常保存](deeper/JanReturn2.txt)，满血饱食，余三支火把。沿用 BelowCoal，给原 SouthCut 应用[准星复查](deeper/check.patch)，STAIR=26，CUT=38。[输入](deeper/JanReturn2-actions.txt) · [配方书](deeper/drop-book.txt)。

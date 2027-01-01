@@ -1,0 +1,40 @@
+--- a/SouthCut.java
++++ b/SouthCut.java
+@@ -16,6 +16,7 @@
+     int ledge;
+     int lastLight=-10;
+     BlockPos marker;
++    int trials;
+     void hand(Minecraft c,Item i){
+         var at=slot(c,i);
+         if(at<0)throw new IllegalStateException("missing "+i);
+@@ -86,7 +87,7 @@
+                     if(stage==9)return;
+                 }
+                 if(ledge>=limit){stop(c,"finished stair");return;}
+-                if(ledge%7==0&&ledge!=lastLight){
++                if((ledge==26||ledge%7==0&&ledge!=28)&&ledge!=lastLight){
+                     lastLight=ledge;
+                     if(c.level.getBlockState(p.blockPosition().above()).isAir()&&slot(c,Items.TORCH)>=0){
+                         marker=p.blockPosition().above();
+@@ -111,10 +112,17 @@
+                     drive(c,false,true);return;
+                 }
+                 var land=target.below();
+-                if(!inReach(aim(c,Vec3.atCenterOf(land)),land)||!c.level.getBlockState(land).isCollisionShapeFullBlock(c.level,land)){
+-                    stop(c,"no safe step");return;
++                // Cracks may still be on screen on the last mining tick. Reacquire the upper face.
++                var floor=aim(c,Vec3.atCenterOf(land).add(0,.485,.26));
++                if(!inReach(floor,land)||floor.getDirection()!=Direction.UP||
++                        !c.level.getBlockState(land).isCollisionShapeFullBlock(c.level,land)){
++                    trials++;
++                    if(trials==1||trials==17)log("landing "+floor.getType()+" "+floor.getBlockPos()+" "+floor.getDirection());
++                    if(trials>18)stop(c,"no visible landing");
++                    return;
+                 }
+-                next(3);
++                trials=0;
++                log("floor "+land+" "+floor.getDirection());next(3);
+             }
+             case 3 -> {
+                 boolean go=p.getZ()<stair(ledge+1).getZ()+.30;
