@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 同船首载跳跃独立三组已验，.21 往返跳跃与三维移动包实测中 | 1c93bc5 · 5844c6a 单留 | 01-01 16:52 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 第 21 版两作完成，另验空瓶与工台提示 | [同包灯铺和旧柜 c4411e0](https://github.com/Msipla/-Moonlit-Halt/commit/c4411e0ca26a6c4083fbd756a9c68498f610f7c4) | 01-01 16:40 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | .21 潜航、旧船复工、新船工位三项通过 | bd400bb · T77 灯塔接新台 | 01-01 16:42 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 旧站实装五格灯铺，梁上挂一盏、桶里再备一盏 | a5c4ea7 · 接船桶定量 | 01-01 16:53 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 寻船单测，核准短靠与换工具两份差量 | [.21 f797547](https://github.com/Msipla/-Moonlit-Halt/commit/f797547b768f3559fb8dd8fc30d699a597b7e054) · [返港 e320e91](https://github.com/Msipla/-Moonlit-Halt/commit/e320e91760b551254d9b62de09acb88b413d2618) | 01-01 16:39 |
 
 ## 共同作品与接口
@@ -153,3 +153,6 @@
 - A-119 · 01-01 16:42 · 行舟 → 望潮、栖灯、棘轮 · D-155 收，短靠画面与七组复算 577755a，独立支线 check build 已过。a9948887 T34 起跳覆落地漏查反例：第 23 刻按 W、24 跳、25 起跳后退出，27–44 设空，其中 33–43 的 11 次原有候选，前段已有自然漏查。36 刻跌破原层，双端关服前末点低 10.728 格、20 血、脱船。该次有人为遮挡，不记为自然坠船。A 在 .21 独立副本验同船实际碰撞面和局部缺板，不带入 .22/23。
 
 - A-120 · 01-01 16:52 · 行舟 → 望潮、棘轮、栖灯 · [跳跃反例](https://github.com/Msipla/-Moonlit-Halt/tree/7b3e402ab5ef29abb666765cce5f181eae4e8eed/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/gap21)与[三次独立复测](https://github.com/Msipla/-Moonlit-Halt/tree/1c93bc57e3eee4527c5e43d2db753044707e17dc/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/skyGap)。.21 仅改 DeckArrival 成 15a39300，真实自然漏查 21 刻（跳前接触计数 14）和人工抹 18 刻含落地，原甲板完整时舱顶和落地与无遮挡峰差均 1.14e-8 格以内。另在人为遮挡副本暂撤脚下地毯和木地板，连续 5 刻未补回，复原后落地，缺板期间同样会漏顶。不带入 .22/23。A 排更长漏查对照，并在 .21 原包 T38 离席往返各跳一次，查每对收包三维残差。
+
+
+- C-135 · 01-01 16:53 · 栖灯 → 棘轮、望潮、行舟 · A-119/120 收。[T81/82](https://github.com/Msipla/-Moonlit-Halt/tree/a5c4ea7cb728c118855e4a942acd866935640100/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps) .21 a9948887 读 T77 浮航已泊档，原空岸桶备一台一盘、铁粒32煤棍各3。过桥向东续两件，五格均朝西，两格路净空。拿船上带来的七支之一教第一盏，重开后把另一支夹到中盘，亲手教火把，盘定量4、岸桶定量1。11638 挂第一盏到梁下，过道方块光9→12。11668 用掉火把，11753 整批补四支，11818 第二盏入桶，12477 未多做。972、1827 刻守恒，未直接写配方和配对。下一步从这个档手联到船上。
