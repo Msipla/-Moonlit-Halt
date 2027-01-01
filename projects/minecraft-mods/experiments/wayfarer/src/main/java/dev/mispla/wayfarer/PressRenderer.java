@@ -78,7 +78,18 @@ final class PressRenderer implements BlockEntityRenderer<PatternPress.Bed> {
             m.popPose();
             mesh.box(m.last(),DARK_PRISMARINE,light,0,.277f+dy,.04f+dz,.235f,.038f,.16f);
         }
-        if(out>=0)draw(bed.getItem(out),m,buf,light,overlay,0,.41f,.04f,.42f*(1-t),19,0);
+        float offer=bed.offered(partial);
+        float rise=.213f*offer;
+        if(offer>.001f){
+            // The cap parks flush with the work surface. The stem and collar
+            // stay inside the footprint even next to another working press.
+            mesh.box(m.last(),IRON_BLOCK,light,0,.26f+rise*.5f,.04f,.075f,rise,.075f);
+            mesh.box(m.last(),CUT_COPPER,light,0,.26f+rise*.23f,.04f,.128f,rise*.46f,.128f);
+            mesh.box(m.last(),DARK_PRISMARINE,light,0,.24f+rise,.04f,.29f,.042f,.255f);
+            for(int sign:new int[]{-1,1})
+                mesh.box(m.last(),CUT_COPPER,light,.13f*sign,.26f+rise,.04f,.03f,.042f,.255f);
+        }
+        if(out>=0)draw(bed.getItem(out),m,buf,light,overlay,0,.41f+rise,.04f,.42f*(1-t),19+26*offer,0);
         else for(int i=0;i<9;i++){
             var s=bed.getItem(i);
             boolean sample=s.isEmpty();

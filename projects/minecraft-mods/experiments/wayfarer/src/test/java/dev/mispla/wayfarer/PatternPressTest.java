@@ -31,6 +31,9 @@ final class PatternPressTest {
                     lang+" input shortage needs a material and count");
             check(words.get(key+"dish_sample") instanceof String mark&&!mark.contains("%s"),
                     lang+" missing output sample");
+            for(String name:new String[]{"dish_return","remainder"})
+                check(words.get(key+name) instanceof String msg&&msg.split("%s",-1).length==2,
+                        lang+" blocked remainder needs the name of the held output");
         }catch(IOException e){throw new AssertionError(file,e);}
     }
     static void check(){
@@ -221,6 +224,51 @@ final class PatternPressTest {
         check(copy.output()==12&&!copy.canPlaceItem(3,wheat)&&copy.canTakeItemThroughFace(12,copy.getItem(12),Direction.DOWN),
             "remainder before feed");
         check(copy.removeItem(12,1).is(Items.BUCKET)&&copy.readyForAssembly(),"fully drained");
+        // A full destination can block the sugar without ever seeing the bottle.
+        var stop=bed();
+        stop.setItem(9,new ItemStack(Items.SUGAR,3));
+        stop.setItem(14,new ItemStack(Items.GLASS_BOTTLE));
+        var blocked=stop.getUpdateTag();
+        blocked.putBoolean("Jam",true);
+        for(boolean hand:new boolean[]{true,false}){
+            stop.load(blocked);
+            check(stop.jammed()&&stop.output()==9&&!stop.saveWithoutMetadata().contains("Jam"),"blocked sugar");
+            if(hand)stop.removeItemNoUpdate(9);
+            else{
+                stop.removeItem(9,1);
+                check(stop.jammed()&&stop.output()==9,"same stack is still blocked");
+                stop.removeItem(9,2);
+            }
+            check(stop.output()==14&&!stop.jammed()&&!stop.getUpdateTag().contains("Jam"),
+                    "a new output must not inherit the last jam");
+        }
+        stop.load(blocked);
+        stop.clearContent();
+        stop.setItem(9,new ItemStack(Items.SUGAR,3));
+        check(!stop.jammed(),"a later press stroke is independent");
+        var client=bed();
+        client.load(blocked);
+        check(!client.remainder()&&client.offered(1)==0,"product first, tray down");
+        for(int i=0;i<6;i++){
+            float last=client.offered(1);
+            client.animate();
+            client.load(blocked);
+            check(last==client.offered(0)&&last<client.offered(.5f)&&client.offered(.5f)<client.offered(1),
+                    "lift stays continuous through repeated delivery notifications");
+        }
+        check(client.offered(1)==1,"blocked tray reaches the top");
+        client.removeItemNoUpdate(9);
+        check(client.remainder()&&!client.jammed(),"next item is an untried remainder");
+        for(int i=0;i<3;i++)client.animate();
+        check(client.offered(1)==.5f,"lower halfway");
+        var bottle=client.getUpdateTag();
+        bottle.putBoolean("Jam",true);
+        client.load(bottle);
+        client.animate();
+        check(client.offered(0)==.5f&&client.offered(1)>.5f,"reverse without a jump");
+        client.removeItem(14,1);
+        for(int i=0;i<7;i++)client.animate();
+        check(client.offered(1)==0&&client.isEmpty(),"empty tray retracts");
         System.out.println("Press passed: 36 cells, per-face feed, output and remainder, save and display");
     }
 }

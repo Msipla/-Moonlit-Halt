@@ -1,0 +1,17 @@
+wayfarer-0.9.0-crossing.23.jar 7eb21966ebf2ab7e53c648ba81cf87314e0cc6a55f7852ad718da00916172fe7
+tested23.jar fea6dfd7fec4ab6f9809d1ed9bfee1ca58669d3d80d26d86a59c739e3fde307d
+wayfarer-0.9.0-crossing.24.jar 65b2711bae275f663b198c8d88a0d55e86505597b69c43b127a555dee67942cc
+changed
+assets/wayfarer/lang/en_us.json
+assets/wayfarer/lang/zh_cn.json
+dev/mispla/wayfarer/BerthCargo$Result.class
+dev/mispla/wayfarer/BerthCargo.class
+dev/mispla/wayfarer/DeckArrival$Keel.class
+dev/mispla/wayfarer/DeckArrival.class
+dev/mispla/wayfarer/PatternPress$Bed.class
+dev/mispla/wayfarer/PressRenderer.class
+dev/mispla/wayfarer/WorkshopHint.class
+fabric.mod.json
+assets/wayfarer/lang/en_us.json Proposed %s ×%s · Sneak-tap to confirm Still moving. Moor and try again. Setting unchanged.
+assets/wayfarer/lang/zh_cn.json 拟补到 %s ×%s · 潜行点灯确认 船还在动，停稳后再点。原设置不变。
+checked 781 entries. Both DeckArrival classes equal the separate trial.

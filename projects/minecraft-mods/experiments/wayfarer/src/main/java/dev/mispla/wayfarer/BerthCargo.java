@@ -82,8 +82,13 @@ public final class BerthCargo {
     }
     static void request(ServerPlayer p,Lens lamp){
         Linkage.take(p);
-        if(!canSet(p,lamp)||lamp.cargo==null||!VSGameUtilsKt.isBlockInShipyard(p.serverLevel(),lamp.getBlockPos())){
+        if(lamp.cargo==null||!VSGameUtilsKt.isBlockInShipyard(p.serverLevel(),lamp.getBlockPos())){
             hint(p,"ship_only");return;
+        }
+        if(!canSet(p,lamp)){
+            var ship=VSGameUtilsKt.getLoadedShipManagingPos(p.serverLevel(),lamp.getBlockPos());
+            boolean underway=p.getUUID().equals(lamp.cargo.owner)&&ship!=null&&!ship.isStatic();
+            hint(p,underway?"underway":"denied");return;
         }
         var item=p.getOffhandItem();
         lamp.cargo.request=item.copy();

@@ -66,7 +66,13 @@ final class WorkshopHint {
         else if(held.isEmpty()&&mc.player.isShiftKeyDown()&&bed.taught())title=text("wipe");
         else if(aim==PatternPress.LID&&bed.sample(held))
             title=text(held.getCount()==bed.minimum()?"unset":"set",held.getCount());
-        else if(bed.jammed()){tint=ALERT;title=text(bed.dish()?"dish_jam":"jam");}
+        else if(bed.jammed()){
+            tint=ALERT;
+            int out=bed.output();
+            if(bed.remainder())title=text(bed.dish()?"dish_return":"remainder",
+                    bed.getItem(out).getHoverName().getString(24));
+            else title=text(bed.dish()?"dish_jam":"jam");
+        }
         else if(bed.output()>=0)title=text("take",bed.getItem(bed.output()).getHoverName().getString());
         else if(bed.waiting()){
             int n=bed.reading();
