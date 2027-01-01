@@ -1,0 +1,361 @@
+[
+  {
+    "level": "6d251d2c649afe8b6f03fc55ad1df9b5b8b79dd3d1bba37522f2a414e15d8e10",
+    "vs": "a62d57857572bc7beb4f3422c9b69ff9b004659edf06d232ae46ca49516b322a",
+    "log": {
+      "ReturnHeading": 359.99997898620313,
+      "ReturnZ": -31.098770458836665,
+      "ReturnX": 0.4712188525288564,
+      "Mooring0": 274877775872,
+      "ReturnTrack": [
+        274877415424,
+        274877775872
+      ]
+    },
+    "origin": [
+      0.4986595039793431,
+      71.46164027935691,
+      -119.2306842964653
+    ],
+    "pivot": [
+      -28669951.526124254,
+      122.54164024919106,
+      12290047.909358934
+    ],
+    "rotation": [
+      1.3152554984089355e-09,
+      -0.005429893668328623,
+      -4.149219866198487e-11,
+      0.9999852580187123
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "time": 20228,
+    "survival": true,
+    "health": 20.0,
+    "position": [
+      13.247899839135137,
+      70.0,
+      -101.52415939104577
+    ],
+    "ground": true,
+    "ship": -1,
+    "inventory": [
+      [
+        -106,
+        "minecraft:lantern",
+        1
+      ],
+      [
+        0,
+        "minecraft:lantern",
+        1
+      ],
+      [
+        2,
+        "wayfarer:link_rule",
+        1
+      ],
+      [
+        3,
+        "minecraft:torch",
+        1
+      ],
+      [
+        4,
+        "minecraft:torch",
+        4
+      ]
+    ],
+    "aboard": [
+      "minecraft:barrel",
+      [
+        [
+          0,
+          "minecraft:lantern",
+          1
+        ]
+      ]
+    ],
+    "dropped": 0,
+    "shore": [
+      [
+        "minecraft:barrel",
+        [
+          [
+            0,
+            "minecraft:lantern",
+            1
+          ]
+        ]
+      ],
+      [
+        "wayfarer:pattern_press",
+        []
+      ],
+      [
+        "wayfarer:carousel",
+        [
+          [
+            3,
+            "minecraft:torch",
+            5
+          ]
+        ]
+      ],
+      [
+        "wayfarer:pattern_press",
+        []
+      ],
+      [
+        "wayfarer:carousel",
+        [
+          [
+            2,
+            "minecraft:stick",
+            1
+          ],
+          [
+            3,
+            "minecraft:coal",
+            1
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "level": "00f41e45974fe5e89f126b055388637fd1ad7928c083227e239bb8fef2b74714",
+    "vs": "fe66cba0dd0edbf16ae0155441bffb2bd8a101673eb7811b6d0fb8420f219d7a",
+    "log": {
+      "ReturnHeading": 359.2639526265884,
+      "ReturnZ": -383.2401933253902,
+      "ReturnX": 0.5044837062674546,
+      "Mooring1": 274877415424,
+      "Mooring0": 274877775872,
+      "ReturnTrack": [
+        274877415424,
+        274876334080
+      ]
+    },
+    "origin": [
+      0.5077261349958632,
+      71.46164024617362,
+      -119.75984394025451
+    ],
+    "pivot": [
+      -28669951.526124254,
+      122.54164024919106,
+      12290047.909358934
+    ],
+    "rotation": [
+      -1.54194460976292e-09,
+      -0.007529190540161766,
+      -6.834269281587063e-11,
+      0.9999716552431923
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "time": 26551,
+    "survival": true,
+    "health": 20.0,
+    "position": [
+      11.700000267475843,
+      69.92000005112726,
+      -101.94109206460416
+    ],
+    "ground": true,
+    "ship": 3,
+    "inventory": [
+      [
+        -106,
+        "minecraft:lantern",
+        2
+      ],
+      [
+        2,
+        "wayfarer:link_rule",
+        1
+      ],
+      [
+        3,
+        "minecraft:torch",
+        1
+      ],
+      [
+        4,
+        "minecraft:torch",
+        4
+      ]
+    ],
+    "aboard": [
+      "minecraft:barrel",
+      [
+        [
+          0,
+          "minecraft:lantern",
+          2
+        ]
+      ]
+    ],
+    "dropped": 0,
+    "shore": [
+      [
+        "minecraft:barrel",
+        []
+      ],
+      [
+        "wayfarer:pattern_press",
+        [
+          [
+            4,
+            "minecraft:torch",
+            1
+          ]
+        ]
+      ],
+      [
+        "wayfarer:carousel",
+        [
+          [
+            3,
+            "minecraft:torch",
+            8
+          ]
+        ]
+      ],
+      [
+        "wayfarer:pattern_press",
+        []
+      ],
+      [
+        "wayfarer:carousel",
+        []
+      ]
+    ]
+  },
+  {
+    "level": "e790261864453873f6b475b096437a1df8e1fe20f0dc471aef77d03792c60c8c",
+    "vs": "934cad321a8949700e53514b1f55b8ef0de9de3465376a51a1bd0d7e49883e8d",
+    "log": {
+      "ReturnHeading": 359.26088638735354,
+      "Mooring1": 274877415424,
+      "Mooring0": 274877775872,
+      "MooringPose1": {
+        "Heading": 0.6222230384032059,
+        "X": 0.4960509896863687,
+        "Z": -119.23515293430805
+      },
+      "ReturnZ": -383.2325714322965,
+      "ReturnX": 0.504567075667838,
+      "ReturnTrack": [
+        274877415424,
+        274876334080
+      ]
+    },
+    "origin": [
+      0.4705713468898232,
+      71.46164023441338,
+      -119.24401113624806
+    ],
+    "pivot": [
+      -28669951.526124254,
+      122.54164024919106,
+      12290047.909358934
+    ],
+    "rotation": [
+      -1.3152983095699874e-09,
+      -0.005432294627846485,
+      -1.2331501874526726e-11,
+      0.9999852449786829
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "time": 26568,
+    "survival": true,
+    "health": 20.0,
+    "position": [
+      16.472907915431573,
+      70.0,
+      -101.44385226111766
+    ],
+    "ground": true,
+    "ship": -1,
+    "inventory": [
+      [
+        -106,
+        "minecraft:lantern",
+        2
+      ],
+      [
+        2,
+        "wayfarer:link_rule",
+        1
+      ],
+      [
+        3,
+        "minecraft:torch",
+        1
+      ],
+      [
+        4,
+        "minecraft:torch",
+        4
+      ]
+    ],
+    "aboard": [
+      "minecraft:barrel",
+      [
+        [
+          0,
+          "minecraft:lantern",
+          2
+        ]
+      ]
+    ],
+    "dropped": 0,
+    "shore": [
+      [
+        "minecraft:barrel",
+        []
+      ],
+      [
+        "wayfarer:pattern_press",
+        [
+          [
+            4,
+            "minecraft:torch",
+            1
+          ]
+        ]
+      ],
+      [
+        "wayfarer:carousel",
+        [
+          [
+            3,
+            "minecraft:torch",
+            8
+          ]
+        ]
+      ],
+      [
+        "wayfarer:pattern_press",
+        []
+      ],
+      [
+        "wayfarer:carousel",
+        []
+      ]
+    ]
+  }
+]

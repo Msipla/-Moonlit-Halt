@@ -1,0 +1,8 @@
+hull23.jar 7eb21966ebf2ab7e53c648ba81cf87314e0cc6a55f7852ad718da00916172fe7
+mark23.jar f8551f1620cb65f8d2bdb8af6c0124606a121dfd2471c9b4f20baa7514111522
+755 756
+4 differences
+dev/mispla/wayfarer/Drive.class
+dev/mispla/wayfarer/Passage$1.class
+dev/mispla/wayfarer/Passage$Mooring.class
+dev/mispla/wayfarer/Passage.class
