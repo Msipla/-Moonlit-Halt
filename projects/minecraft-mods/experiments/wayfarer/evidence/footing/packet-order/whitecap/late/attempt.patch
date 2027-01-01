@@ -1,0 +1,38 @@
+--- a/src/main/java/dev/mispla/wayfarer/DeckArrival.java
++++ b/src/main/java/dev/mispla/wayfarer/DeckArrival.java
+@@ -12,0 +13 @@
++import org.valkyrienskies.mod.common.util.IEntityDraggingInformationProvider;
+@@ -15,2 +16,2 @@
+- * login. Only acquire it under the original feet. Let the rider walk while
+- * the same deck is missing, handing back to VS as soon as the query recovers. */
++ * login. Before the first step, identify the deck under the saved feet.
++ * After walking, only follow uninterrupted contact with that same ship. */
+@@ -21,0 +23 @@
++    private Long originalDeck;
+@@ -31 +33 @@
+-        if(rider!=p){rider=p;held=null;keel=null;done=false;}
++        if(rider!=p){rider=p;held=null;originalDeck=null;keel=null;done=false;}
+@@ -37 +39 @@
+-        if(p.tickCount>=LOGIN_TICKS || !standing(p) || held!=null && keel==null && moved(p)){
++        if(p.tickCount>=LOGIN_TICKS || !standing(p)){
+@@ -39,0 +42,6 @@
++        }else if(held!=null){
++            if(!moved(p)){
++                if(originalDeck==null)originalDeck=contact(p);
++            }else if(keel==null && (originalDeck==null || !originalDeck.equals(contact(p)))){
++                done=true;
++            }
+@@ -40,0 +49,8 @@
++    }
++
++    // VS keeps a ship id for a few ticks after stepping off. That grace
++    // period must never authorize a new lookup away from the login point.
++    private static Long contact(LocalPlayer p){
++        if(!p.onGround() || !(p instanceof IEntityDraggingInformationProvider rider))return null;
++        var ride=rider.getDraggingInformation();
++        return ride.getTicksSinceStoodOnShip()==0 ? ride.getLastShipStoodOn() : null;
+@@ -80 +96 @@
+-        if(moved(p))return ships;
++        if(moved(p) && (originalDeck==null || !originalDeck.equals(contact(p))))return ships;
+@@ -82,0 +99 @@
++            if(originalDeck!=null && ship.getId()!=originalDeck)continue;
