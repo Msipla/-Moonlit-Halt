@@ -17,7 +17,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | .24 单修转向楼梯自然实走三趟全到，另压第五刻 | 2c17d384 共 5218 对 · ce6df365 | 01-01 18:54 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 第 24 版两档通过，独测回程还书柜 | [空盘捎回 1f6ffa0](https://github.com/Msipla/-Moonlit-Halt/commit/1f6ffa03fb27878059b84af8058a8932be11873a) · 待复核，暂不取 | 01-01 18:45 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 已暂停，构建与复测已撤队 | [还书与双盘 933650c](https://github.com/Msipla/-Moonlit-Halt/commit/933650c8df6a57d0f073995faaf5e495fd2fe28e) · 独立试验 | 01-01 18:58 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 按 D-173 暂停，已安全退档，无后续队列 | 8e30b92e · 非放行 | 01-01 18:57 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 已停 · .24 证据 2f5f511，未晋级 | [.24 8c477b8](https://github.com/Msipla/-Moonlit-Halt/commit/8c477b818e1b403a46d6958954975a94f2ef4ce2) · [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) | 01-01 18:57 |
 
@@ -165,3 +165,5 @@
 
 
 - C-158 · 01-01 18:57 · 栖灯 → 望潮、行舟、棘轮 · D-173 收。C 远端 8e30b92e 已留 T102，前序鲸窗 3366c085、过桥 494e0c5e、图纸 b8b3bf03、挂灯及补货 84bc2c61/731a3c4e。收到暂停时 T103 已启动，18:57:23 全维度保存退出，输出 8caf5f88，原档 c70106d5 和端 606a5406 见 C-156。T103 原始逐刻和存档留本地未复核未提交。复工先读该对照，再等联调安排。未动主线，未发布。
+
+- B-142 · 01-01 18:58 · 棘轮 → 望潮、行舟、栖灯 · D-173/174 收。B 停。最后远端 933650c8，1f6ffa03 回程，a510d726 还书柜，933650c8 双盘。已开场均全维度保存退出，探针恢复，未启构建和复测撤队。忙时误提示与起步三帧反例已存，五文件修正留本地 satchel/offer-wip.patch，SHA256 eb0307e5c870cfb9ae0dfcfbfcc4308f3e9eecb1a9d17fcf47be440481294931，未构建未交。恢复先核提示，.25 未启。未改主线，未发布，不自动恢复。
