@@ -1,0 +1,72 @@
+6 cmd gamerule sendCommandFeedback false
+6 cmd gamerule announceAdvancements false
+6 cmd gamemode spectator @a
+35 cmd tp @a 35.5 75 58.5 180 16
+8 cmd fill 30 70 48 40 70 61 minecraft:deepslate_bricks
+8 cmd fill 31 71 49 39 75 59 minecraft:air
+8 cmd fill 35 71 54 37 71 55 minecraft:spruce_planks
+6 cmd fill 33 71 52 34 71 52 minecraft:cut_copper
+6 cmd setblock 33 71 53 minecraft:cut_copper
+6 cmd setblock 33 72 53 minecraft:lever[face=floor,facing=east,powered=true]
+8 cmd setblock 33 72 52 minecraft:hopper[facing=east,enabled=false]
+6 cmd item replace block 33 72 52 container.0 with minecraft:coal 2
+6 cmd item replace block 33 72 52 container.1 with minecraft:stick 2
+6 cmd item replace block 33 72 52 container.2 with minecraft:coal{display:{Name:'{"text":"岩炭"}'}}
+6 cmd item replace block 33 72 52 container.3 with minecraft:coal
+6 cmd item replace block 33 72 52 container.4 with minecraft:iron_nugget
+6 cmd time set 4200
+4 cmd clear @a
+4 cmd item replace entity @a hotbar.0 with minecraft:barrel
+4 cmd item replace entity @a hotbar.1 with wayfarer:carousel
+4 cmd item replace entity @a hotbar.2 with wayfarer:shuttle
+4 cmd item replace entity @a hotbar.3 with wayfarer:link_rule
+4 cmd item replace entity @a hotbar.4 with minecraft:iron_nugget
+4 cmd item replace entity @a hotbar.5 with minecraft:coal 62
+4 cmd item replace entity @a hotbar.6 with minecraft:stick
+12 cmd tp @a 36.64 72 54.32 155 38
+100 cmd gamemode survival @a
+8 rec load
+13 aim 0 36.5 71 52.5
+13 tap
+13 aim 1 35.5 71 52.5
+13 tap
+13 aim 2 34.5 72 52.5
+13 tap
+12 aim 5 35.5 71.5625 52.81
+14 tap
+12 aim 6 35.81 71.5625 52.5
+14 tap
+12 aim 3 35.5 71.5625 52.81
+13 tap
+12 aim 3 35.81 71.5625 52.5
+13 tap
+12 aim 3 35.5 71.5625 52.5
+13 tap
+10 shot samples
+13 aim 8 34.5 72.5625 52.5
+45 tap
+13 aim 3 36.50 72.625 52.56
+16 tap
+12 shot loop
+14 aim 4 36.50 72.625 52.56
+10 shot offer
+18 tap
+12 shot choice
+14 aim 8 34.5 72.5625 52.5
+44 tap
+9 shot ready
+16 aim 8 33.50 72.24 53.50
+5 mark sort
+6 tap
+12 aim 8 35.1 72.12 52.45
+6 shot near
+100 get
+10 shot line
+115 get
+10 shot far
+180 get
+15 aim 8 36.5 72.0 52.5
+7 see
+48 tap
+9 get
+7 end

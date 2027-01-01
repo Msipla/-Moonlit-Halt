@@ -1,0 +1,38 @@
+20 cmd item replace entity @a hotbar.6 with minecraft:stick{display:{Name:'{"text":"引火棒"}'}}
+45 cmd item replace entity @a hotbar.7 with minecraft:stick
+12 rec cold
+15 aim 8 34.5 72.5625 52.5
+8 shot saved
+14 aim 6 34.5 72.5625 52.5
+14 tap
+11 aim 8 34.5 72.5625 52.5
+8 tap
+18 aim 8 35.2 72.1 52.4
+7 shot skip
+52 get
+13 aim 7 34.5 72.5625 52.5
+14 tap
+11 aim 8 34.5 72.5625 52.5
+9 tap
+9 aim 8 35.2 72.12 52.4
+9 shot fill
+40 get
+14 aim 4 34.5 72.5625 52.5
+16 tap
+12 aim 8 34.5 72.5625 52.5
+14 tap
+12 aim 8 35.4 72.12 52.4
+9 shot freight
+52 get
+13 aim 8 34.5 72.5625 52.5
+42 tap
+15 aim 3 36.5 72.625 52.56
+19 tap
+8 shot round
+15 aim 3 36.5 72.625 52.56
+18 tap
+8 shot fixed
+12 aim 8 34.5 72.5625 52.5
+41 tap
+9 get
+7 end
