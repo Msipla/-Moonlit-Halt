@@ -1,0 +1,32 @@
+12:43:24 Server OK survival aboard
+12:43:24 Server OK legacy herb box
+12:43:24 Server OK twenty unique box poses
+12:43:24 Server prepared 3805 class_2338{x=-28669952, y=119, z=12290048} old=Block{wayfarer:herb_box}[crop=herbs,facing=west]
+12:43:27 Render RMB 154 -28669950, 126, 12290055 west held=1 sweet_berries
+12:43:27 Render notice 156 请用没有改名或附加数据的普通浆果
+12:43:28 Server box 178 3877 2 1 3 航海纪念 Block{wayfarer:herb_box}[crop=herbs,facing=west] Block{wayfarer:herb_box}[crop=herbs,facing=west] 0 0 12 false false (0.3800019472837448, 74.93088503334059, -23.201465828344226)
+12:43:29 Render RMB 196 -28669950, 126, 12290055 west held=1 sweet_berries
+12:43:29 Render notice 197 甜浆果  ·  上方亮度至少 9，或用骨粉催熟
+12:43:30 Server box 220 3919 1 1 3 航海纪念 Block{wayfarer:herb_box}[crop=sweet,facing=west] Block{wayfarer:herb_box}[crop=herbs,facing=west] 1 0 12 true false (0.3800024800002575, 74.9308850333386, -23.20146588794887)
+12:43:31 Render RMB 238 -28669950, 126, 12290056 west held=1 glow_berries
+12:43:31 Render notice 239 发光浆果  ·  上方亮度低于 9，或用骨粉催熟
+12:43:32 Server box 262 3961 1 0 3 航海纪念 Block{wayfarer:herb_box}[crop=sweet,facing=west] Block{wayfarer:herb_box}[crop=vine,facing=west] 1 1 12 true false (0.3800029754638672, 74.93088503333652, -23.201465940102935)
+12:43:33 Render RMB 280 -28669950, 126, 12290055 west held=3 bone_meal
+12:43:34 Server box 304 4003 1 0 2 航海纪念 Block{wayfarer:herb_box}[crop=red,facing=west] Block{wayfarer:herb_box}[crop=vine,facing=west] 15 1 12 true false (0.38000375032424927, 74.93088503333385, -23.201466048136353)
+12:43:35 Render RMB 322 -28669950, 126, 12290056 west held=2 bone_meal
+12:43:36 Server box 346 4045 1 0 1 航海纪念 Block{wayfarer:herb_box}[crop=red,facing=west] Block{wayfarer:herb_box}[crop=gold,facing=west] 15 15 12 true false (0.38000430166721344, 74.93088503333178, -23.20146611146629)
+12:43:37 Render RMB 364 -28669950, 126, 12290056 west held=1 bone_meal
+12:43:37 Render notice 365 果实已熟  ·  空手采摘，保留种苗
+12:43:38 Server box 388 4087 1 0 1 航海纪念 Block{wayfarer:herb_box}[crop=red,facing=west] Block{wayfarer:herb_box}[crop=gold,facing=west] 15 15 12 true false (0.3800050802528858, 74.93088503333004, -23.201466221362352)
+12:43:41 Server OK started lift
+12:43:41 Server cargo 109 117
+12:43:46 Render notice 532 开顶升舱已展开 · 现在可以入舱
+12:43:47 Server box 561 4260 1 0 1 航海纪念 Block{wayfarer:herb_box}[crop=red,facing=west] Block{wayfarer:herb_box}[crop=gold,facing=west] 15 15 12 false true (4.500003810971975, 74.93087253131304, -18.50146664492786)
+12:43:48 Server OK started lift
+12:43:48 Server cargo 109 117
+12:43:53 Render notice 681 开顶升舱已归位
+12:43:55 Server box 712 4411 1 0 1 航海纪念 Block{wayfarer:herb_box}[crop=red,facing=west] Block{wayfarer:herb_box}[crop=gold,facing=west] 15 15 12 true false (4.500005856156349, 74.93087253130523, -18.50146688707173)
+12:43:59 Render RMB 789 -28669950, 126, 12290056 west held=0 air
+12:44:00 Server box 813 4512 1 1 1 航海纪念 Block{wayfarer:herb_box}[crop=red,facing=west] Block{wayfarer:herb_box}[crop=vine,facing=west] 15 1 12 true false (0.38000209257006645, 74.9308850333407, -23.201465845108032)
+12:44:01 Render RMB 831 -28669950, 126, 12290055 west held=0 air
+12:44:02 Server box 855 4554 2 1 1 航海纪念 Block{wayfarer:herb_box}[crop=sweet,facing=west] Block{wayfarer:herb_box}[crop=vine,facing=west] 1 1 12 true false (0.3800026811659336, 74.93088503333841, -23.201465915888548)
