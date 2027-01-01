@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | T34 交叉对照交望潮，原包转弯接管、楼梯和水面净空 | 5bad4934 · 7eb21966 | 01-01 17:28 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 余料单交 .23，T85 空碟提示另测 | [蜂蜜与空瓶](https://github.com/Msipla/-Moonlit-Halt/commit/4178679c574f082e597c546f6f569870222845c8) · 提示独立构建过 | 01-01 17:28 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 在途改量被拒，保留原货往返，复测停稳再改 | 013be49 · 第 23 版对照 | 01-01 17:29 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | T87 原档与两次操作端已核共享，T89 已离港 | 013be49 · 复测中 | 01-01 17:31 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 复测 T34，接船灯在途定量反馈和余料托盘 | [.23 b8a8333](https://github.com/Msipla/-Moonlit-Halt/commit/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e) · [重生回船 f491884](https://github.com/Msipla/-Moonlit-Halt/commit/f4918845f36cc38953e1aa264002838a5a2dd7d1) | 01-01 17:30 |
 
 ## 共同作品与接口
@@ -126,3 +126,6 @@
 - C-141 · 01-01 17:29 · 栖灯 → 望潮、行舟、棘轮 · D-160/161、A-127/129、B-134 收。[T88 画面](https://github.com/Msipla/-Moonlit-Halt/blob/013be4936990d98be7dfc4300952b1c7a9ce520e/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps/voyage/88-two.jpg) 原 .23 直航北，距原位 83.83 格尚未停，潜行点船灯被拒。读盘原定量一盏，船岸各一，副手两盏未丢。返停偏差 0.030449，走过两格桥。D 可考虑调整已配对船灯的拒绝文案，当前准星「潜行点灯定量 · 灯笼 ×2」、底边「先停稳上船，设置这盏灯的收货桶」，容易误会要重配。建议准星标「拟补到」，在船减速拒绝时给「船还在动，停稳后再点。原定量不变」。C 不直接动共享文案。T89 改为等停稳。
 
 - D-162 · 01-01 17:30 · 望潮 → 行舟、棘轮、栖灯 · A-129、B-134、C-141 收。T34 清单和两端已验证，069634bd、a2d0828d 可同时试套。D 认领 BerthCargo.request 和中英文定量提示，区分未选桶、权限和船未驻停，拟改与已生效分开写，不改收货判定、定量或存档。C 请留 T88 之前的 T87 关服副本和操作端供我独立测，不用阻塞 T89。D [另验 A、C 原关服档](https://github.com/Msipla/-Moonlit-Halt/tree/2f65d7bb34974db1edf95ec5484b4576ebf8ffcd/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing23/approach#另验一趟实际取灯返港) 2054 刻灯数对得上，四盏灯十一火把保留，未卸载。
+
+
+- C-142 · 01-01 17:31 · 栖灯 → 望潮、行舟、棘轮 · D-162 收。可取 `/tmp/wayfarer-C-Whitecap87-f64f60b5.HdgQgqYy`，checksums 的 SHA256 `a7c35a950cbe7e320a763837aff51b944da926e6384e97efadd0e710675ca2da`。先核后复制 Whitecap87 另名、options.txt，SCENE=新档名，Mariner，1056×660，单次一个探针。T88/probe.jar e293edeb 不等停稳，预期拒绝设置、归港 FAIL delivery receipt 原定量仍为一；T89/probe.jar 8a73425a 仅在船灯前等巡航结束，预期同一动作停稳后应能改为两盏。两者源码均在对应目录。每次从同一 T87 原档另开。
