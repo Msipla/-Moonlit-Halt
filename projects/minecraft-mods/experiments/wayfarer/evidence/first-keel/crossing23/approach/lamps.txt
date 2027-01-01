@@ -1,0 +1,12 @@
+14249 234d6c046a5a80effa84930c0ba16432dfa72c70ee597c7b2ba6cb94a7d932e6
+keel (0.518368, 68.42, -118.639794) mark False items {'minecraft:lantern': 4, 'wayfarer:link_rule': 1, 'minecraft:torch': 11, 'minecraft:stick': 1, 'minecraft:coal': 1}
+16434 bcd04b2336e19ed13b225754b9fbf866f664306659e1e5adcbb7d14c83cd9b8b
+keel (0.545211, 68.42, -118.62357) mark True items {'minecraft:lantern': 4, 'wayfarer:link_rule': 1, 'minecraft:torch': 11, 'minecraft:stick': 1, 'minecraft:coal': 1}
+2054 ticks. tick, shore, ship, player, docked, static
+14380 1 1 1 True True
+14839 1 1 1 False False
+15172 1 0 2 False False
+15472 1 0 2 True True
+15610 1 0 2 False False
+16130 1 0 2 True True
+16138 0 1 2 True True
