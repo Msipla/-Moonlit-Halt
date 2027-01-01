@@ -383,24 +383,53 @@ final class CarouselTest {
         var wrong=pick.copy().setHoverName(Component.literal("Sugar"));
         var special=stock.copy();
         special.getOrCreateTag().putInt("Private",55);
+        require(w.toolGuide(wrong)==3&&w.returnMiss(wrong).equals("tool_name")&&w.toolGuide(tool)==3,
+                "single named rest can be found even with a different inscription");
+        require(w.returnMiss(special).equals("sample_variant")&&
+                w.returnMiss(new ItemStack(Items.SHEARS)).equals("no_room"),"private tag vs unmarked item");
         require(w.returnToMark(wrong)<0&&w.returnToMark(special)<0&&w.returnToMark(ItemStack.EMPTY)<0
                 &&wrong.getCount()==1&&special.getCount()==5&&w.saveWithoutMetadata().equals(saved),
                 "wrong name and hidden tag both stay in hand with open intake");
         require(w.returnToMark(stock)==1&&stock.getCount()==3&&w.clipped(1)&&w.available(1)==63,
                 "one dish takes only what fits");
         require(w.returnToMark(stock)<0&&stock.getCount()==3&&w.getItem(0).isEmpty(),"no overflow into spare");
+        require(w.returnMiss(stock).equals("sample_full"),"full sample, no spill");
         require(w.toggleFilter()&&w.pulse(1)&&w.returnToMark(tool)<0&&tool.getCount()==1,"busy return stays in hand");
         saved=w.saveWithoutMetadata();
         saved.putInt("Ticks",99);
         w.load(saved);
         require(w.deliverTo(new net.minecraft.world.SimpleContainer(1))&&w.returnToMark(tool)==3
                 &&tool.isEmpty()&&ItemStack.isSameItemSameTags(w.getItem(3),expected),"post-turn return keeps real tool");
-        require(w.returnToMark(pick)<0&&!pick.isEmpty()&&w.getItem(2).isEmpty(),"occupied rest refuses another tool");
+        require(w.returnToMark(pick)<0&&!pick.isEmpty()&&w.getItem(2).isEmpty()&&
+                w.returnMiss(pick).equals("tool_taken"),"occupied rest refuses another tool");
         var cold=wheel(face);
         cold.load(w.saveWithoutMetadata());
         require(cold.filtered()&&cold.front()==1&&cold.receipt()==-1&&cold.rest(3).fits(expected)
                 &&ItemStack.isSameItemSameTags(cold.getItem(3),expected),"reload saves item, never a receipt light");
     }
+    private static void toolGuide(Direction face){
+        var w=wheel(face);
+        var shears=new ItemStack(Items.SHEARS).setHoverName(Component.literal("Cloth"));
+        var other=shears.copy().setHoverName(Component.literal("Vines"));
+        for(int i:new int[]{0,1,3}){
+            w.setItem(i,(i==1?other:shears).copy());
+            require(w.toggleRest(i),"set up named rests");
+        }
+        w.removeItem(3,1);
+        var miss=shears.copy().setHoverName(Component.literal("Wool"));
+        var before=w.saveWithoutMetadata();
+        require(w.toolGuide(miss)==Carousel.Wheel.AMBIGUOUS&&w.returnToMark(miss)<0&&
+                w.returnMiss(miss).equals("tool_name")&&w.toolGuide(ItemStack.EMPTY)<0,
+                "no arbitrary rest when names differ");
+        require(w.toolGuide(other)==1&&w.toolGuide(shears)==3&&w.saveWithoutMetadata().equals(before),
+                "free exact rest wins over occupied, preview has no effects");
+        shears.setDamageValue(58);
+        require(w.returnToMark(shears)==3&&w.getItem(3).getDamageValue()==58,"guide matches actual handoff");
+        w.removeItem(3,1);
+        require(w.toggleRest(3)&&w.toolGuide(miss)==Carousel.Wheel.AMBIGUOUS,"remove only one rest");
+        require(w.toggleRest(1)&&w.toolGuide(miss)==0,"no stale guide");
+    }
+
     private static void sorting(Direction face) {
         var wheel=wheel(face);
         var coal=new ItemStack(Items.COAL);
@@ -574,6 +603,7 @@ final class CarouselTest {
             clips(face);
             sorting(face);
             hub(face);
+            toolGuide(face);
             redirect(face);
             toolRest(face);
             pressOrders(face);
