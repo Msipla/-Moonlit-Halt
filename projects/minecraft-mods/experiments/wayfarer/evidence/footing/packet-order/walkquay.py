@@ -6,7 +6,7 @@ import json
 import sys
 
 
-def trip(name, home):
+def trip(name, home, pose=None):
     path = ROOT / "whitecap" / name
     src = json.loads((ROOT / "whitecap" / home / "after.json").read_text())
     dst = json.loads((path / "after.json").read_text())
@@ -22,8 +22,9 @@ def trip(name, home):
     print("x", float(s[0][2]), max(float(a[2]) for a in s), float(s[-1][2]),
           "min y", min(float(a[3]) for a in s), "bridge", s[0][9], s[-1][9])
     require(not data(E, "FAIL"), "failed crossing")
-    poses = json.loads((ROOT / "whitecap/quay/poses.json").read_text())
-    pose = next(p for p in poses if p["level"] == src["sha256"])
+    if pose is None:
+        poses = json.loads((ROOT / "whitecap/quay/poses.json").read_text())
+        pose = next(p for p in poses if p["level"] == src["sha256"])
     predicted = span(pose)
     boxes = [r for r in data(E, "box") if r[0] == "2"]
     require(len(boxes) == 1 and boxes[0][-1] == "null", "clearance")
