@@ -111,3 +111,16 @@
 停服时梁下一盏、船桶一盏、岸桶一盏、人物两盏。火把共十支、铁粒零、余煤和木棍各一。按物品总数核对，未给灯额外写入名字。19456–20231 共 776 刻，玩家全程在岸上。两次实测均为离线单人，角色处于生存模式。T85 预放了试料，T86 没有新增试料。
 
 [操作端](finish/MarinerProbe.java) · [逐刻](t86.txt.gz) · [岸站](shore86.json) · [货位](route86.json) · [船](t86.json) · [舱室](ship86.json) · [随身物品](items86.txt)。`python3 last.py 86`。探针 jar 的 SHA-256 为 `5b287e069bda0bf70653c7b0a8fa81f5fa50a946168d91c4633617160add967e`，输出 level.dat 为 `623634137dbfa538bdd57801c9f4bf2c4a711dfcd908bed9647750f18abd311f`。
+
+## T87 第 23 版还能接着做吗
+
+从 T85 另复制一份，保留上述同一个[外置操作端](finish/MarinerProbe.java)。换成望潮的 [crossing.23](https://github.com/Msipla/-Moonlit-Halt/tree/b8a8333f7b2dbde8a3160e2d98e72c5423b1be2e/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing23)，实测 jar 的 SHA-256 为 `7eb21966ebf2ab7e53c648ba81cf87314e0cc6a55f7852ad718da00916172fe7`。两次人物、世界输入、配方、原料、按键和点击点相同，分别冷启动。没有再添加物品。
+
+| 版本 | 空碟收下 | 铁粒到齐 | 灯笼成品 | 进入岸桶 | 操作段最长渲染间隔 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| .21 | 19685 | 19708 | 19737 | 19754 | 119.176 ms |
+| .23 | 19682 | 19700 | 19729 | 19746 | 125.600 ms |
+
+两次从材料齐套到[成品进桶](finish/reserve23.jpg)都是 46 刻。船上原有的一盏未动。两次读盘对比，货位数据相同，岸上五件设备除 Time 和 Clock 以外逐项相同。操作期间单次服务端开始间隔最高 79.947 和 69.484 毫秒。操作前分别有一处、两处超过 250 毫秒，峰值 421.193 和 516.124 毫秒。这些是回调间隔，含等待，未测整段启动耗时。可用[同一统计脚本](../../workshop/crossing21/timings.py)传入两份逐刻文件复核。
+
+[逐刻](t87.txt.gz) · [岸站](shore87.json) · [货位](route87.json) · [船](t87.json) · [舱室](ship87.json) · [物品](items87.txt)。`python3 last.py 86 87`。T87 输出 level.dat 的 SHA-256 为 `f64f60b51995fa815dd04be390f5fd579aa62451eec9fa793ad1a68a7e1dd9b7`。

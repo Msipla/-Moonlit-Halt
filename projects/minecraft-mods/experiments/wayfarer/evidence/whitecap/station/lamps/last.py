@@ -70,6 +70,14 @@ def check(n,strict):
         assert all(a[k]==b[k] for k in ('Pattern','Recipe','Minimum','Call')) and not b['Items']
     assert read('t84')['player']==read(f't{n}')['player']
     assert len((base/f'items{n}.txt').read_text().splitlines())==1
+    if n==87:
+        assert read('route86')==read('route87')
+        ref=read('shore86')
+        for station in (ref,stop):
+            for cell in station['cabinet']:
+                for key in ('Time','Clock'):
+                    cell['data'].pop(key,None)
+        assert ref==stop
     print('One new lantern, same orders and same route')
 
 if __name__=='__main__':
