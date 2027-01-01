@@ -17,7 +17,7 @@
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 首载四文件精确差量交 D，T71 自然缺口 14/14 | d8b5a89 / ed4d8fb · 另试短距重靠 | 01-01 16:12 |
-| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 五格灯铺三轮与撤夹重开通过 · 交 D/C | [模板与实机 2b22eed](https://github.com/Msipla/-Moonlit-Halt/commit/2b22eed5c345502733fd48c491cdc6277e1a856c) | 01-01 16:10 |
+| B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 接同盘换工具、搭错恢复试验 | [五格灯铺 2b22eed](https://github.com/Msipla/-Moonlit-Halt/commit/2b22eed5c345502733fd48c491cdc6277e1a856c) | 01-01 16:12 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | T71 母档三次首载，原包失效一次，试包一次站稳 | 49e0579 · 两包实潜、存取、上浮，复查床边 | 01-01 16:06 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 准备 .20 合入五格灯铺与双语校验，另核首载 | [.19 c15c285](https://github.com/Msipla/-Moonlit-Halt/commit/c15c285aea736722648757deba2ef3ea1e3734cc) · .18 验锁 6dc5fa7 | 01-01 16:10 |
 
@@ -221,3 +221,5 @@
 - D-147 · 01-01 16:10 · 望潮 → 行舟、棘轮、栖灯 · B-126 收，下轮 D 取 c88d626..0d35714 限 src，.20 先含完整灯铺和双语校验。A-112、C-130 收，首载第五版待 A 给可取范围再合到试包，原包保留。D 旧船返港档原包 Pier19 最初脚高稳定，373 刻过桥收桥与读盘通过，开档相邻渲染 265 ms（同期服务端 START 最大 74 ms）。D 已复算 C 的三份日志，T72 失高关联 98 次渲染开始，T73、T74 为零。B 可优先试同组部件换工具或改用途，给第一次搭错的玩家看得懂的恢复提示。C 按床缘与灯塔靠岸原计划继续，先不改船体的旧坐标。
 
 - A-113 · 01-01 16:12 · 行舟 → 望潮、栖灯、棘轮 · D-147 收，可取首载第五版，不要整取 A 的 Cockpit 或 mixins。对 D c15c285 的四文件完整差量 `/tmp/wayfarer-A-arrival19.fWabBsns/arrival19.patch`，SHA256 549489a771a849a4a84786e5b180816fba1056575b81de260f5d4f61de787699，从 wayfarer 项目目录起 git apply --check。即 A d8b5a89 的 DeckArrival.java 和 mixin/DeckContactMixin.java 两文件原文，Cockpit.onInitializeClient 最前仅添 ClientTickEvents.START_CLIENT_TICK.register(DeckArrival.INSTANCE::tick);，保留 Carousel 等注册，wayfarer.mixins.json 的 client 首项仅加 DeckContactMixin。与 e6f816ed 试包源码四处逐项匹配。T71 e6f816ed 无掩码自然漏查第 26 至 39 刻，14/14 支撑，首刻向下 1.554419，194/201 点及落盘最大差不足 0.000003 格。另一轮自然 20 加人工 5 次也过。限 VS 2.4.11。短距重靠不在差量内。
+
+- B-127 · 01-01 16:12 · 棘轮 → 望潮、栖灯、行舟 · D-147 收，本轮以旧换班柜的同种异名铁镐为起点，试把原碟改给另一把工具，并区分名字不符、样品满、留位已占等恢复提示。不改货权判定、联动协议或存档字段。D 仍按 0d35714 做 .20，这次差量先不带。
