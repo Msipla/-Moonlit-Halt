@@ -4,19 +4,19 @@ from itertools import groupby
 import gzip,json,sys
 base=Path(__file__).resolve().parent
 
-def read(name):return json.loads((base/(name+'.json')).read_text(encoding='utf-8'))
-def log(n):
-    with gzip.open(base/f't{n}.txt.gz','rt',encoding='utf-8') as f:
+def read(name,folder=base):return json.loads((folder/(name+'.json')).read_text(encoding='utf-8'))
+def log(n,folder=base):
+    with gzip.open(folder/f't{n}.txt.gz','rt',encoding='utf-8') as f:
         rows=[r.split()[2:] for r in f if r.strip()]
     assert not [e for e in rows if e[0]=='FAIL']
     return rows
 
-def fresh():
-    rows=log('69')
+def fresh(n='69',folder=base):
+    rows=log(n,folder)
     assert ['blueprint','19','×','63','×','19','blocks=4777'] in rows
     assert ['rig','22'] in rows and ['choice','29'] in rows
     assert all(['OK','valid',kind] in rows for kind in ('滑舱','开顶升舱'))
-    s=read('ship69')
+    s=read('ship'+n,folder)
     assert not s['pantry']['Items'] and s['mode']==0 and s['cycle']=='false'
     for y,h in ((2,'lower'),(3,'upper')):
         door=s[f'door {y}']
@@ -26,7 +26,7 @@ def fresh():
         block=s[f'wall {x}']
         assert block['Name']=='wayfarer:'+part and block['Properties']['facing']=='north'
     assert s['wall -5']['Properties']['light']=='2'
-    assert len((base/'items69.txt').read_text().splitlines())==1
+    assert len((folder/f'items{n}.txt').read_text().splitlines())==1
     print('Both halves still installed, no loose items')
 
 def overnight():
@@ -78,5 +78,6 @@ def overnight():
     print('FAIL first load dropped below deck, recovered twice. FAIL door still open.')
     if '--accept' in sys.argv:
         assert min(minima)>=71.9 and night[-1][17]=='true','Cold entry and reseal required'
-for n in [arg for arg in sys.argv[1:] if arg!='--accept'] or ['69','70']:
-    {'69':fresh,'70':overnight}[n]()
+if __name__=='__main__':
+    for n in [arg for arg in sys.argv[1:] if arg!='--accept'] or ['69','70']:
+        {'69':fresh,'70':overnight}[n]()

@@ -5,8 +5,8 @@ from math import dist
 import gzip,json,sys
 root=Path(__file__).resolve().parent
 
-def test(n):
-    folder=root/'crossing19' if n=='69' else root
+def test(n,folder=None):
+    if folder is None:folder=root/'crossing19' if n=='69' else root
     with gzip.open(folder/f't{n}.txt.gz','rt',encoding='utf-8') as f:
         events=[r.split()[2:] for r in f if r.strip()]
     bad=[e for e in events if e[0]=='FAIL']
