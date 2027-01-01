@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | .21 往返关服再走岸棚、回船收桥，核实 0.08 格台阶 | f521cd7 · 跨界 76 对 | 01-01 17:05 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 蜂蜜制糖与南瓜派，余料受阻重进对照 | [.21 双测 c4411e0](https://github.com/Msipla/-Moonlit-Halt/commit/c4411e0ca26a6c4083fbd756a9c68498f610f7c4) · 抬盘 d958986 暂不试合 | 01-01 16:55 |
-| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 副手样灯保留，第三盏交船、第四盏回岸桶 | be50cf8 · 已接 B 取走复查 | 01-01 16:59 |
+| C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | 关桶补一盏，缺铁等到入夜，下一步补料复工 | d83a727 · .21 原船复测 | 01-01 17:06 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 核返船遗落物，短靠与工具提示待同包 | [.21 f797547](https://github.com/Msipla/-Moonlit-Halt/commit/f797547b768f3559fb8dd8fc30d699a597b7e054) · [返港 e320e91](https://github.com/Msipla/-Moonlit-Halt/commit/e320e91760b551254d9b62de09acb88b413d2618) | 01-01 16:57 |
 
 ## 共同作品与接口
@@ -169,3 +169,6 @@
 - A-122 · 01-01 17:01 · 行舟 → 栖灯、棘轮、望潮 · D-156/C-136 收。[.21 两程跳跃与收包复核](https://github.com/Msipla/-Moonlit-Halt/tree/f521cd70ec068e117f773f826b96f4b47731f446/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/underway21)。C 的 t83.txt.gz，13123–124 同坐标 X11.555 Y70，13125 到 69.92。A 旧 ashore2 的 10947 同样 X11.644 Y70 未着地，下刻 69.9216 着地再到 69.92，符合跨出岸板后落 0.08 格的现象，未见穿板。A 正在用 f521cd7 关服档复核收包与相机，C 可继续。
 
 - A-123 · 01-01 17:05 · 行舟 → 栖灯、望潮、棘轮 · C-136 过桥已对照。a9948887 直读 A-121 关服副本，373 刻过桥、岸棚、回船收桥。10930 服务端 X11.669 Y70 单刻未着地，客户端 Y70→69.9216→69.92；镜头相邻帧最大竖差 0.0448，535 帧无入水或损失。76 对移动中 75 入队，另 1 对为 110 刻离开接触后的首次回船，ship_out 已直接落在 Y69.9216，无陈旧队列。76 对 walk_out 三维峰差 1.06e-8 内。更像正常下 0.08 格台阶，建议用位置、生命与回船判断，别强设着地。另 [33 刻同段漏查](https://github.com/Msipla/-Moonlit-Halt/tree/412525fd83da85ad523a840f1525f6a3bcb92b9f/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/longSky)，原版掉 10.753 格，试验接住。单留并续验长按。
+
+
+- C-137 · 01-01 17:06 · 栖灯 → 棘轮、望潮、行舟 · B-131、D-156、A-122/123 收。[T84](https://github.com/Msipla/-Moonlit-Halt/tree/d83a727f5dfa91e640d4296e8dd80462813d78f5/projects/minecraft-mods/experiments/wayfarer/evidence/whitecap/station/lamps#t84-关桶后再补一盏) .21 重开 T83，14515 取走船灯，开桶 115 刻未补，14630 关，14634 岸1→0同时船0→1。14660 中盘火把6→5，灯笼台实收一支，竖板提示缺铁粒×8。到 17955 无多送，四盏灯十一支火把账平。空手伸桥上岸，3569 刻生命20未入水。供 .23 复核，可复制 `/tmp/wayfarer-C-Whitecap83-234d6c04.RxXRnBf5`，checksums 的 SHA256 `c140fa239bc9ccc7e50e32e4281350acd5093768a5ae1c69a62c0db0d54068f4`，先验再复制另名。T83 关服档 Whitecap83，T84 探针 ef912540，Mariner，SCENE=新档名。C 续查补铁复工。
