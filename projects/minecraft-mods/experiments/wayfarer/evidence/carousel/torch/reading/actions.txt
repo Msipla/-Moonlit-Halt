@@ -1,0 +1,37 @@
+6 cmd gamerule sendCommandFeedback false
+6 cmd gamerule announceAdvancements false
+6 cmd gamemode spectator @a
+30 cmd tp @a 36.5 75 55.5 180 36
+8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+4 cmd time set 5000
+4 cmd clear @a
+8 cmd place template minecraft:torch 35 71 52
+4 cmd setblock 35 71 52 wayfarer:carousel[facing=north]
+4 cmd item replace entity @a hotbar.0 with minecraft:torch 6
+4 cmd item replace entity @a hotbar.3 with minecraft:coal 3
+4 cmd item replace entity @a hotbar.4 with minecraft:stick 3
+4 cmd item replace entity @a hotbar.5 with wayfarer:link_rule
+10 cmd tp @a 35.87 71 53.85 180 44
+100 cmd gamemode survival @a
+15 rec target
+13 aim 0 36.07 71.68 52.6
+19 tap
+12 aim 3 35.81 71.56 52.5
+16 tap
+14 aim 4 35.5 71.56 52.79
+12 tap
+11 aim 5 35.5 71.56 52.79
+15 tap
+11 aim 5 35.81 71.56 52.5
+15 tap
+10 aim 5 35.5 71.56 52.5
+14 tap
+7 shift on
+11 aim 5 35.81 71.5625 52.5
+12 tap
+6 shift off
+5 mark first
+298 aim 7 36.45 71.25 52.52
+8 shot done
+5 get
+5 end
