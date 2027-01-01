@@ -1,0 +1,6 @@
+Whitecap35 [] [2.2668316662311554, 69.97775530950568, -21.42597896978259] 7127
+16 70 -2 {'keepPacked': 0, 'x': 16, 'y': 70, 'Items': [{'Slot': 0, 'id': 'minecraft:fishing_rod', 'Count': 1, 'tag': {'Damage': 1, 'display': {'Name': '{"text":"金梭"}'}, 'Enchantments': [{'lvl': 3, 'id': 'minecraft:lure'}]}}], 'z': -2, 'id': 'minecraft:barrel'}
+16 70 -1 {'Front': 0, 'Selection': -1, 'Ticks': 0, 'Stopping': 0, 'Clock': 6602, 'Waiting': 0, 'keepPacked': 0, 'x': 16, 'y': 70, 'Items': [], 'z': -1, 'id': 'wayfarer:carousel', 'Powered': 0}
+12 70 -15 {'keepPacked': 0, 'x': 12, 'y': 70, 'Items': [{'Slot': 0, 'id': 'minecraft:bread', 'Count': 1, 'tag': {'display': {'Name': '{"text":"海盐面包"}'}}}], 'z': -15, 'id': 'minecraft:barrel'}
+-28669946 121 12290055 {'CookTime': 0, 'keepPacked': 0, 'BurnTime': 0, 'x': -28669946, 'y': 121, 'Items': [], 'z': 12290055, 'id': 'wayfarer:galley', 'CookTimeTotal': 100, 'RecipesUsed': {}}
+-28669951 121 12290054 {'Serving': {'id': 'minecraft:cooked_salmon', 'Count': 1}, 'keepPacked': 0, 'x': -28669951, 'y': 121, 'z': 12290054, 'Step': 20, 'id': 'wayfarer:serving_counter'}
