@@ -67,6 +67,5 @@ def test(name, target):
 
 if __name__=="__main__":
     test("old",1)
-    if (ROOT/"safe.mp4").exists():
-        assert read("old-actions.txt")==read("safe-actions.txt")
-        test("safe",3)
+    assert read("old-actions.txt")==read("safe-actions.txt")
+    test("safe",3)
