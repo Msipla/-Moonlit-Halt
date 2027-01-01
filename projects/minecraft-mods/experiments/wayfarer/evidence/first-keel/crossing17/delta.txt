@@ -1,0 +1,20 @@
+wayfarer-0.9.0-crossing.16.jar 1bbc65c49ad4268c82f9d3a3fdcddc82442d9d45334b2a971fa2b2142c174c6c
+wayfarer-0.9.0-crossing.17.jar c08c21bffbea7282bda1e345b7f1b0e655926f98cc61fd2c0ca98d16834fd372
+anchor2.jar fc6e80968108363f0529db41e4d65014c2192d1b080fbc9ad0dda73efbf0efdd
+assets/wayfarer/lang/en_us.json 379 add ['hint.wayfarer.workshop.near_back', 'hint.wayfarer.workshop.near_out', 'hint.wayfarer.workshop.nearest', 'message.wayfarer.shuttle.direct', 'message.wayfarer.shuttle.nearest', 'message.wayfarer.shuttle.round']
+assets/wayfarer/lang/zh_cn.json 379 add ['hint.wayfarer.workshop.near_back', 'hint.wayfarer.workshop.near_out', 'hint.wayfarer.workshop.nearest', 'message.wayfarer.shuttle.direct', 'message.wayfarer.shuttle.nearest', 'message.wayfarer.shuttle.round']
+change dev/mispla/wayfarer/Drive.class
+change dev/mispla/wayfarer/Passage$1.class
+change dev/mispla/wayfarer/Passage$Berth.class
+change dev/mispla/wayfarer/Passage.class
+change dev/mispla/wayfarer/Pilotage.class
+change dev/mispla/wayfarer/Shuttle$2.class
+change dev/mispla/wayfarer/Shuttle$Route.class
+change dev/mispla/wayfarer/Shuttle$Stroke.class
+change dev/mispla/wayfarer/Shuttle$StrokeClock.class
+change dev/mispla/wayfarer/Shuttle$Unit.class
+change dev/mispla/wayfarer/Shuttle.class
+change dev/mispla/wayfarer/ShuttleRenderer.class
+change dev/mispla/wayfarer/WorkshopHint.class
+Passage and Pilotage identical to the isolated A trial
+checked boundary 774 entries

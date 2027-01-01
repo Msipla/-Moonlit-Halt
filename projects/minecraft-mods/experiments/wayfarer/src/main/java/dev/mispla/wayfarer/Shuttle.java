@@ -125,6 +125,18 @@ final class Shuttle extends BaseEntityBlock {
         return InteractionResult.sidedSuccess(w.isClientSide);
     }
 
+    enum Route {
+        DIRECT, ROUND, NEAREST;
+        Route toggle(Route requested){return this==requested?DIRECT:requested;}
+        int next(int length,int last,java.util.function.IntPredicate accepts){
+            return Linkage.nextStop(length,this==NEAREST?0:last,accepts);
+        }
+        static Route read(CompoundTag n){
+            if(!n.getBoolean("Distribute"))return DIRECT;
+            return n.getBoolean("Nearest")?NEAREST:ROUND;
+        }
+    }
+
     // The cursor is independent of the world clock and never written to the save.
     static final class StrokeClock {
         private int pose;
@@ -140,7 +152,8 @@ final class Shuttle extends BaseEntityBlock {
         private final StrokeClock cursor=new StrokeClock();
         private long stamp;
         private int motion;
-        private boolean powered,feed,distribute;
+        private boolean powered,feed;
+        private Route route=Route.DIRECT;
         private int lastStop,stop;
         private Linkage.Signal signal=Linkage.Signal.PULSE;
         private boolean pending;
@@ -170,9 +183,10 @@ final class Shuttle extends BaseEntityBlock {
                 ?Linkage.relative(face(),target.subtract(worldPosition)):target.toShortString();
         }
         int reach(){return stop==0?length:stop;}
-        boolean distributing(){return distribute;}
+        boolean distributing(){return route!=Route.DIRECT;}
+        Route route(){return route;}
         Linkage.Signal signal(){return signal;}
-        boolean awaitingBin(){return distribute&&stop==0&&!empty()&&step==0&&obstruction!=null&&obstruction.getY()<0;}
+        boolean awaitingBin(){return distributing()&&stop==0&&!empty()&&step==0&&obstruction!=null&&obstruction.getY()<0;}
         List<BlockPos> sweep(){
             var path=new ArrayList<BlockPos>(reach());
             for(int n=1;n<=reach();n++)path.add(worldPosition.relative(face(),n));
@@ -233,8 +247,8 @@ final class Shuttle extends BaseEntityBlock {
                 block(null);return true;
             }
             if(obstruction!=null&&level.getGameTime()%5!=0)return false;
-            if(extend&&distribute&&!empty()&&stop==0){
-                stop=Linkage.nextStop(length,lastStop,n->{
+            if(extend&&distributing()&&!empty()&&stop==0){
+                stop=route.next(length,lastStop,n->{
                     var dest=bin(n);
                     return dest!=null&&Linkage.receiver(dest,load,Direction.UP)>=0;
                 });
@@ -272,21 +286,27 @@ final class Shuttle extends BaseEntityBlock {
             }
         }
 
+        private void configure(ServerPlayer p,Route requested){
+            route=route.toggle(requested);
+            lastStop=0;
+            String key=switch(route){case DIRECT->"direct";case ROUND->"round";case NEAREST->"nearest";};
+            p.displayClientMessage(Component.translatable("message.wayfarer.shuttle."+key),true);
+        }
+
         void use(ServerPlayer p,boolean end){
             var at=end?worldPosition.relative(face(),reach()):worldPosition;
             if(!p.mayBuild()||!Interior.inReach(p,at)||!level.mayInteract(p,at)||!level.mayInteract(p,worldPosition))return;
             var item=p.getMainHandItem();
-            if(item.is(RULE)){
-                var origin=Linkage.take(p);
+            // Keep the base free to carry iron nuggets as normal cargo.
+            boolean iron=end&&!gate()&&extended()&&empty()&&item.is(Items.IRON_NUGGET);
+            if(iron||item.is(RULE)){
+                var origin=iron?null:Linkage.take(p);
                 if(end&&extended()&&empty()&&!(origin instanceof Unit)&&Linkage.idle(this)){
                     if(gate()){
                         signal=signal.next();pending=false;hint(p,signal.hint());
-                    }else{
-                        distribute=!distribute;lastStop=0;
-                        hint(p,distribute?"沿途轮送 · 在盘下放容器，收回再给料":"定点递送 · 盘头前方、下方或手接");
-                    }
+                    }else configure(p,iron?Route.NEAREST:Route.ROUND);
                     changed();sound(Wayfarer.PAWL,1.4f);
-                }else Linkage.select(p,this,origin);
+                }else if(!iron)Linkage.select(p,this,origin);
                 return;
             }
             if(sweep().stream().anyMatch(cell->!level.mayInteract(p,cell))){
@@ -322,7 +342,7 @@ final class Shuttle extends BaseEntityBlock {
         }
         boolean unload(){
             if(gate()||empty()||!extended())return true;
-            if(distribute){
+            if(distributing()){
                 var box=bin(stop);
                 if(box!=null&&Linkage.deposit(box,load,Direction.UP)){
                     lastStop=stop;
@@ -384,7 +404,8 @@ final class Shuttle extends BaseEntityBlock {
             if(signal!=Linkage.Signal.PULSE){
                 n.putString("Signal",signal.name());n.putBoolean("Pending",pending);
             }
-            if(distribute){
+            if(distributing()){
+                if(route==Route.NEAREST)n.putBoolean("Nearest",true);
                 n.putBoolean("Distribute",true);n.putInt("LastStop",lastStop);n.putInt("Port",stop);
             }
             n.putBoolean("Power",powered);n.putBoolean("Feed",feed);n.putBoolean("Rest",rest);
@@ -399,9 +420,9 @@ final class Shuttle extends BaseEntityBlock {
             int previous=motion,span=reach();
             boolean clear=obstruction==null;
             length=Mth.clamp(n.getInt("Travel"),1,MAX);
-            distribute=!gate()&&n.getBoolean("Distribute");
-            lastStop=distribute?Mth.clamp(n.getInt("LastStop"),0,length):0;
-            stop=distribute?Mth.clamp(n.getInt("Port"),0,length):0;
+            route=gate()?Route.DIRECT:Route.read(n);
+            lastStop=distributing()?Mth.clamp(n.getInt("LastStop"),0,length):0;
+            stop=distributing()?Mth.clamp(n.getInt("Port"),0,length):0;
             step=Mth.clamp(n.getInt("Step"),0,duration());
             motion=Integer.signum(n.getInt("Motion"));stamp=n.getLong("Clock");
             if(step==0&&motion<0||step==duration()&&motion>0)motion=0;

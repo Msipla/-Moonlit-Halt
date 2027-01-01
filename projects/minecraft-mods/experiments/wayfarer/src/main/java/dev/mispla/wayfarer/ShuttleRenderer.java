@@ -106,9 +106,13 @@ final class ShuttleRenderer implements BlockEntityRenderer<Shuttle.Unit> {
                 }
             }
             pose.translate(0,0,travel);
-            if(u.distributing())for(int side:new int[]{-1,1})for(int i=-1;i<=1;i++)
-                mesh.box(pose.last(),i==0?SEA_LANTERN:HONEYCOMB_BLOCK,LightTexture.FULL_BRIGHT,
-                    side*.46f,.075f,i*.146f,.026f,.052f,.084f);
+            if(u.distributing())for(int side:new int[]{-1,1})for(int i=-1;i<=1;i++){
+                // A descending row of lights points from the first bin to the last.
+                boolean priority=u.route()==Shuttle.Route.NEAREST;
+                var lamp=priority?SEA_LANTERN:i==0?SEA_LANTERN:HONEYCOMB_BLOCK;
+                mesh.box(pose.last(),lamp,LightTexture.FULL_BRIGHT,
+                    side*.46f,.075f,i*.146f,.026f,.052f,priority?.088f-i*.035f:.084f);
+            }
             if(!near){
                 mesh.box(ink,CUT_COPPER,light,0,.005f,0,.91f,.14f,.85f);
                 mesh.box(ink,STRIPPED_SPRUCE_WOOD,light,0,.074f,0,.82f,.021f,.766f);

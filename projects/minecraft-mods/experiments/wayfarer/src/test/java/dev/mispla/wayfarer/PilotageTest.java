@@ -16,21 +16,35 @@ public final class PilotageTest {
     // Same horizontal speed servo, acceleration cap and angular damping as Drive.
     // The integration step runs at 100 Hz, five samples per Minecraft game tick.
     private static void run(int[][] route, double speed, double yaw, int delay) {
+        run(route, speed, yaw, delay, 0, 0, false);
+    }
+
+    private static void run(int[][] route, double speed, double yaw, int delay,
+                            double x, double z, boolean berth) {
         var pilot = new Pilotage();
-        pilot.beginLeg();
-        double x = 0, z = 0, vx = 0, vz = 0, angular = 0;
+        pilot.beginLeg(berth ? 0 : Double.NaN);
+        double vx = 0, vz = 0, angular = 0;
         Command[] delayLine = new Command[delay + 1];
         java.util.Arrays.fill(delayLine, OFF);
         int leg = 0;
         for (int tick = 0; tick < 18000; tick++) {
             double dx = route[leg][0] - x, dz = route[leg][1] - z;
-            var step = pilot.step(dx, dz, yaw, Math.hypot(vx, vz), leg == route.length - 1);
+            var step = pilot.step(dx, dz, yaw, Math.hypot(vx, vz), leg == route.length - 1, berth);
             require(step != Pilotage.Step.STALLED, "open water stall");
             if (step == Pilotage.Step.ARRIVED) {
                 require(leg == route.length - 1 && pilot.distance < Pilotage.ARRIVAL, "early arrival");
                 require(Math.hypot(vx, vz) < .20 && pilot.gear == 0, "arrived under way");
                 // Allow for the servo coasting the rest of the way to zero.
-                require(Math.hypot(dx - vx / 3.3, dz - vz / 3.3) < .5, "stopped in adjacent cell");
+                double error = Math.hypot(dx - vx / 3.3, dz - vz / 3.3);
+                require(error < .5, "stopped in adjacent cell");
+                if (berth) {
+                    require(error < .12, "missed gangway " + error);
+                    double angle = Math.toRadians(yaw) - angular / 6;
+                    double drift = x + vx / 3.3;
+                    require(pilot.astern && Math.abs(angle) < .0001, "swung across quay " + yaw);
+                    require(Math.abs(drift) + Math.abs(Math.sin(angle)) * 18 < .002,
+                            "bridge footprint crossed quay " + drift + " / " + yaw);
+                }
                 return;
             }
             if (step == Pilotage.Step.NEXT) {
@@ -39,7 +53,7 @@ public final class PilotageTest {
                 pilot.beginLeg();
             }
             double err = Pilotage.wrap(yaw - pilot.bearing);
-            double turn = Math.abs(err) < .15 && Math.abs(angular) < .018 ? 0 : clamp(Math.toRadians(err) * 1.65, .53);
+            double turn = Pilotage.aligned(err, angular, berth) ? 0 : clamp(Math.toRadians(err) * 1.65, .53);
             double set = clamp(pilot.gear * speed * .25, pilot.limit);
             require(Math.abs(set) <= .75 * speed, "throttle");
             delayLine[tick % delayLine.length] = new Command(set, turn);
@@ -109,6 +123,12 @@ public final class PilotageTest {
         require(p.step(0, 1.4, 0, .1, true) == Pilotage.Step.STALLED, "drifted past berth");
         run(new int[][]{{0, -80}, {24, -80}, {24, -24}, {0, -24}, {0, 0}}, 6, 0, 0);
         run(new int[][]{{0, 80}}, 6, 0, 1);
+        require(Pilotage.aligned(.07175, 0, false) && !Pilotage.aligned(.07175, 0, true), "berth yaw resolution");
+        require(!Pilotage.aligned(0, .001, true) && Pilotage.aligned(.0005, 0, true), "berth yaw rate");
+        // Whitecap's return from 88 blocks north, including command lag.
+        for (int delay : new int[]{0, 1, 3})
+            for (double yaw : new double[]{0, .5, -.5})
+                run(new int[][]{{0, 0}}, 4, yaw, delay, .018, -88.141, true);
         int runs = 0;
         for (int delay : new int[]{0, 1, 3}) {
             var rng = new Random(55821);
