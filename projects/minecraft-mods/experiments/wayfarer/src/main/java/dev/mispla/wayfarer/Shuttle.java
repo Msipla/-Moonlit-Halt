@@ -178,6 +178,10 @@ final class Shuttle extends BaseEntityBlock {
         boolean distributing(){return route!=Route.DIRECT;}
         Route route(){return route;}
         Linkage.Signal signal(){return signal;}
+        boolean atEmptyStop(){
+            return job==Linkage.Job.IDLE&&!parked&&!pending&&!feed&&signal==Linkage.Signal.PULSE
+                    &&obstruction==null&&empty()&&!moving()&&(rest?step==0:extended());
+        }
         boolean awaitingBin(){return distributing()&&stop==0&&!empty()&&step==0&&obstruction!=null&&obstruction.getY()<0;}
         boolean waitingAlone(){
             // A linked group may already have opened a gate. It must return in reverse order.
@@ -325,6 +329,14 @@ final class Shuttle extends BaseEntityBlock {
                 take(p);block(null);return;
             }
             if(!item.isEmpty()){
+                if(end&&!gate()&&extended()&&empty()){
+                    if(!Linkage.sendBack(p,this)){
+                        p.displayClientMessage(Component.translatable("message.wayfarer.shuttle.busy"),true);return;
+                    }
+                    load=item.split(1);feed=false;changed();sound(Wayfarer.PAWL,.83f);
+                    p.displayClientMessage(Component.translatable("message.wayfarer.shuttle.return",load.getHoverName()),true);
+                    return;
+                }
                 if(gate()||step!=0||!empty()||!Linkage.idle(this)){hint(p,"空手试动 · 联动尺连接下一座");return;}
                 load=item.split(1);changed();sound(Wayfarer.PAWL,.83f);
                 hint(p,"装好 "+load.getHoverName().getString()+" · 空手轻点送出");return;

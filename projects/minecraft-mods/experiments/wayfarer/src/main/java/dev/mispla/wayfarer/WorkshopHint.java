@@ -128,11 +128,13 @@ final class WorkshopHint {
             if(tip&&unit.extended()&&unit.empty())
                 title=text(unit.gate()?"signal":unit.route()==Shuttle.Route.ROUND?"direct":"loop");
             else title=text(shift?"hold":"link");
+        }else if(tip&&!unit.gate()&&unit.extended()&&unit.empty()&&!shift){
+            title=held.isEmpty()?text("empty_tip"):text("send_back",fit(mc.font,held.getHoverName().getString(),84));
         }else if(!held.isEmpty())return;
         else if(unit.parked){title=text("restore");tint=GOLD;}
         else if(!unit.empty()){
-            if(shift||!tip&&unit.extended())return;
-            title=text(tip?"take":"deliver",unit.getItem(0).getHoverName().getString());
+            if(!tip&&unit.extended()||shift&&!unit.stowed())return;
+            title=text(tip||shift?"take":"deliver",fit(mc.font,unit.getItem(0).getHoverName().getString(),84));
         }else if(unit.extended()){
             if(shift)return;
             title=text(unit.route()==Shuttle.Route.NEAREST?"near_back":"back",unit.reach());

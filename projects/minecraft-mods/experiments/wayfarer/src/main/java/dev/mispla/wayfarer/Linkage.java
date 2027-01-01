@@ -169,6 +169,20 @@ final class Linkage {
     static void startFeed(Unit u){
         if(idle(u))order(u,false);
     }
+    // Reverse a completed empty stroke. A delivery waiting for its last recipient
+    // still owns the whole chain, even if this particular tray looks empty.
+    static boolean sendBack(ServerPlayer p,Unit tray){
+        var group=chain(tray);
+        if(group.isEmpty()||tray.gate()||!tray.extended())return false;
+        var w=p.serverLevel();
+        for(var v:group){
+            if(!v.atEmptyStop()||v.getLevel()!=w||!w.mayInteract(p,v.getBlockPos()))return false;
+            for(var cell:v.sweep())
+                if(!ShuttleSpace.local(w,v.getBlockPos(),cell)||!w.mayInteract(p,cell))return false;
+        }
+        job(group.get(0),Job.BACK);
+        return true;
+    }
     static String returnHome(Unit u){
         var group=chain(u);
         if(group.isEmpty())return "连接中断 · 等待加载，或用联动尺连点同座解除";
