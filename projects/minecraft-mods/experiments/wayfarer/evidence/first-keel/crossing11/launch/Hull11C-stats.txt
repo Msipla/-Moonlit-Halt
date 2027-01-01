@@ -1,0 +1,64 @@
+all adjacent renders 780 P50 P95 P99 max 29.939 76.095 94.827 125.503 over250 0
+all paired ticks 549 P50 P95 P99 max 3.948 14.968 36.669 84.417 over250 0
+server start to start 549 P50 P95 P99 max 49.984 52.15 84.341 937.836 over250 3
+server end to start, includes idle 549 P50 P95 P99 max 45.788 48.245 69.892 928.277 over250 3
+between ticks ms lead / tail 26.687 5.448
+run 1 client use to entry 10.639 total wall / server cpu 896.143 372.367
+  kit 15.914 9.898
+  survey 13.742 8.34
+  place 93.532 66.142
+  equip 3.986 3.359
+  assemble 14.677 10.3
+  move 36.468 28.895
+  chunks 10.211 5.276
+  clear 124.901 108.767
+  paste 582.134 130.816
+  moved 0.576 0.574
+ VS total 768.968
+ same clock: tick and frame start deltas from use to 3s after assembly
+ticks 78 P50 P95 P99 max 5.41 19.013 27.928 27.928 over250 0
+  slow intervals offset to click []
+periods 79 P50 P95 P99 max 49.94 51.067 937.836 937.836 over250 1
+  slow intervals offset to click [(-25.6, 937.8)]
+frames 110 P50 P95 P99 max 34.898 53.206 62.199 69.169 over250 0
+  slow intervals offset to click []
+between ticks ms lead / tail 32.787 0.701
+run 2 client use to entry 0.406 total wall / server cpu 448.956 168.247
+  kit 3.078 3.075
+  survey 6.088 3.949
+  place 30.741 24.226
+  equip 0.486 0.472
+  assemble 3.563 2.944
+  move 8.353 6.886
+  chunks 0.909 0.898
+  clear 47.528 46.704
+  paste 348.164 79.054
+  moved 0.044 0.039
+ VS total 408.562
+ same clock: tick and frame start deltas from use to 3s after assembly
+ticks 69 P50 P95 P99 max 3.979 14.054 74.835 74.835 over250 0
+  slow intervals offset to click []
+periods 70 P50 P95 P99 max 49.961 52.893 486.499 486.499 over250 1
+  slow intervals offset to click [(-36.4, 486.5)]
+frames 105 P50 P95 P99 max 30.626 46.642 65.016 101.932 over250 0
+  slow intervals offset to click []
+between ticks ms lead / tail 7.047 0.285
+run 3 client use to entry 0.434 total wall / server cpu 492.532 125.674
+  kit 4.023 3.335
+  survey 6.033 5.132
+  place 11.506 8.12
+  equip 0.664 0.541
+  assemble 4.032 3.309
+  move 8.893 7.281
+  chunks 1.405 1.072
+  clear 42.074 35.001
+  paste 413.862 61.847
+  moved 0.041 0.036
+ VS total 470.307
+ same clock: tick and frame start deltas from use to 3s after assembly
+ticks 70 P50 P95 P99 max 3.527 9.361 13.646 13.646 over250 0
+  slow intervals offset to click []
+periods 71 P50 P95 P99 max 49.97 51.447 506.401 506.401 over250 1
+  slow intervals offset to click [(-13.1, 506.4)]
+frames 56 P50 P95 P99 max 68.284 91.574 114.135 114.135 over250 0
+  slow intervals offset to click []

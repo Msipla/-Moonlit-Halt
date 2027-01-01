@@ -1,0 +1,15 @@
+run 1 samples 181 thread states {'RUNNABLE': 60, 'TIMED_WAITING': 121}
+top frames [('jdk.internal.misc.Unsafe.park', 130), ('jdk.internal.misc.Unsafe.unpark', 7), ('java.lang.Thread.yield', 4), ('net.minecraft.class_3898.method_17220', 3)]
+chunk loads [(403.0, -1791873, 768128), (403.2, -1791872, 768129), (406.3, -1791873, 768127), (406.6, -1791873, 768126), (413.5, -1791873, 768129), (428.0, -1791872, 768128), (442.0, -1791872, 768127), (448.3, -1791872, 768126), (522.5, -1791872, 768125)]
+chunk cache stack 143
+including park 130
+run 2 samples 114 thread states {'RUNNABLE': 33, 'TIMED_WAITING': 81}
+top frames [('jdk.internal.misc.Unsafe.park', 78), ('java.lang.Thread.yield', 7), ('jdk.internal.misc.Unsafe.unpark', 3), ('java.util.concurrent.CompletableFuture.andTree', 2)]
+chunk loads [(256.2, -1791617, 768129), (256.5, -1791617, 768128), (257.1, -1791617, 768127), (263.6, -1791616, 768129), (265.3, -1791616, 768128), (265.4, -1791616, 768127), (265.4, -1791616, 768126), (272.8, -1791617, 768126), (302.5, -1791616, 768125)]
+chunk cache stack 94
+including park 78
+run 3 samples 124 thread states {'RUNNABLE': 28, 'TIMED_WAITING': 96}
+top frames [('jdk.internal.misc.Unsafe.park', 99), ('java.lang.Thread.yield', 8), ('jdk.internal.misc.Unsafe.unpark', 4), ('java.util.concurrent.CompletableFuture.andTree', 2)]
+chunk loads [(350.5, -1791361, 768127), (350.7, -1791361, 768126), (351.7, -1791360, 768126), (356.4, -1791360, 768127), (356.6, -1791360, 768128), (356.6, -1791361, 768128), (356.8, -1791360, 768129), (357.1, -1791361, 768129), (387.4, -1791360, 768125)]
+chunk cache stack 113
+including park 99

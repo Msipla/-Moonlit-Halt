@@ -1,0 +1,4 @@
+--- LaunchTime.java
++++ LaunchTime.java
+@@ -39,0 +40 @@
++        YardBatch.install();

@@ -22,3 +22,12 @@ B 的 460 份服务器栈样本中，388 份在 ServerChunkCache 路径，306 �
 - 本目录运行 `python3 stages.py Hull11A-stamps.csv.gz Hull11A-times.csv.gz Hull11A-actions.txt`，B 替换三个文件前缀，再运行 `python3 profiles.py Hull11B`。P50、P95、P99 用向上取整的次序统计。全程从世界就绪到试验结束，另附每次点击至返回后 3 秒的相交区间。
 - 单人 Java 17，MC 1.20.1，Fabric Loader 0.17.2，API 0.92.6，VS 2.4.11 qJr3y5vI。软件 OpenGL、1056×660、上限 40 帧、视距 6、模拟 5、4 核配额参数、最大堆 1850 MiB，无录屏。[平海](../../berth/ocean.py)只取旧演示档的世界设置，独立新建。服务端布置三块木栈桥，切生存、移动角色到每处，给手持图纸 29。此处不作为自然生存材料、普通世界生成或实体机性能的证据。
 - 外置 Fabric 客户端入口 [LaunchTime](LaunchTime.java)，与 [CargoTrial](../../berth/CargoTrial.java)、[FrameClock](../../crossing5/FrameClock.java)、[StageHook](StageHook.java) 和 [TransferHook](TransferHook.java) 同编后转 intermediary。只在观察器的 fabric.mod.json 配置 [launch.clock.json](launch.clock.json)，PORT 选新世界名。B 从 A 的独立副本用 `patch LaunchTime.java < watch/enable.patch` 加三处记录，同时编入 [PasteWatch](watch/PasteWatch.java)。未改本体和 VS 文件。
+
+## 另测批量请求 · 暂不采用
+
+新的平海进程 C，原包仍为 5f07a81f，保留 B 的计时和栈采样。另在外置脚本里调用 VS 自带的 BeforeCopy 和 OnPasteBeforeBlocksAreLoaded，在真正粘贴之前尝试合批。每艘 4,757 个方块位置平移到新船厂，核对整格偏移及所属区后，只为实际占用的八个区块各发一张半径零的原版 UNKNOWN 临时票。首次同步访问依旧由原调用完成，未把写世界的操作挪到异步线程。该尝试没有放入模组。
+
+请求的八个区块全部收到加载事件，每次还多出相邻的一个，和 B 的九个位置逐一相符。首次到第八个回调间隔变窄，但到首次回调仍要 403、256、351 ms。下水总时 896 / 449 / 493 ms，粘贴 582 / 348 / 414 ms。服务器依旧有三次相邻 START 超 250 ms，最大 938 ms。客户端最长帧 126 ms。三次粘贴时间虽低于 B，也都在 A 的波动范围中。独立进程和船厂位置影响很大，不能认定稳定收益。这里没有测试票据撤销或跨档副作用。保留反例，避免给所有装船场合增加票据。
+
+- [交互与请求](Hull11C-actions.txt) · [分界](Hull11C-stamps.csv.gz) · [帧刻](Hull11C-times.csv.gz) · [线程](Hull11C-trace.csv.gz) · [区块](Hull11C-chunks.csv.gz) · [统计](Hull11C-stats.txt) · [采样汇总](Hull11C-profile.txt)
+- 基于带采样的 B 副本，应用 `patch LaunchTime.java < batch/enable.patch`，额外编入 [YardBatch](batch/YardBatch.java)。仅供独立空白试验世界。上面的统计脚本改用 Hull11C，另运行 `python3 batch/requests.py Hull11C` 核对请求和实际加载位置。
