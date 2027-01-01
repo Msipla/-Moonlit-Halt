@@ -1,6 +1,6 @@
 # 灯塔站 · 把船上的火把做成岸灯
 
-![从新装的工台看向舷桥](build/view.jpg)
+![从新装的工台看向舷桥](fitting/view.jpg)
 
 ## 先添两件东西
 
@@ -18,12 +18,12 @@
 
 ## T81 第一盏灯
 
-| [取出岸桶里的设备和原料](build/supplies.jpg) | [靠近桶的台面摆九格](build/order158.jpg) |
+| [取出岸桶里的设备和原料](fitting/supplies.jpg) | [靠近桶的台面摆九格](fitting/order158.jpg) |
 | --- | --- |
-| [点竖板记样，压板合下](build/order191.jpg) | [在原桶里看成品](build/order255.jpg) |
+| [点竖板记样，压板合下](fitting/order191.jpg) | [在原桶里看成品](fitting/order255.jpg) |
 
 1. 从 [T77 低泊位](../../workshop/crossing19/#t77-从水下卧舱到灯塔站) 的关服副本开始。沿用船上带来的七支火把和联动尺。仍用 [crossing.21](../../workshop/crossing21/)，旧站只在副本里加装。开局仅往原空岸桶里放一台一盘、32 粒铁、三煤三棍。未改背包、时间和人物位置。
 2. 绿灯下空手点桥座，等两格锁定。过桥开桶，取完再装这两件，分别在 9924、10011 看到面朝西。回到第一台，沿木桶边站稳，低头在中心放一支随船火把，四周各放一颗铁粒。空手略抬头，点台背的竖板。10264 记样，10278 做好，10298 进桶。先别开叫料。
 3. 9549–10520 共 972 个服务端刻，原来船上做的火把减一，背包六支、24 粒铁、三煤三棍和联动尺，岸桶一灯。整个过程脚下有支撑，生命 20、未入水。关服读盘，原站的三件设备朝向和位置不变，两格宽的过道连续六格头脚净空。船上的工台仍记得火把。**此处只验首次摆放和记样，尚未把成品自动送回船上。**
 
-[外置操作端](build/MarinerProbe.java) · [逐刻](t81.txt.gz) · [库存](t81.json) · [岸站](shore81.json) · [船舱](ship81.json) · [随身和散落物](items81.txt)。`python3 shed.py 81` 复算。用 `python3 shop.py 世界目录` 复取岸上读数，需 nbtlib。外置探针 jar 的 SHA-256 是 `f26436242e2a61f735ab791249819a21ddd60571a0432d83dcbcd7053447bda2`，输出 level.dat 的 SHA-256 是 `d62e195477453f920d0ba379dec19aff7c32cf85a93e41b158862375af143165`。
+[外置操作端](fitting/MarinerProbe.java) · [逐刻](t81.txt.gz) · [库存](t81.json) · [岸站](shore81.json) · [船舱](ship81.json) · [随身和散落物](items81.txt)。`python3 shed.py 81` 复算。用 `python3 shop.py 世界目录` 复取岸上读数，需 nbtlib。外置探针 jar 的 SHA-256 是 `f26436242e2a61f735ab791249819a21ddd60571a0432d83dcbcd7053447bda2`，输出 level.dat 的 SHA-256 是 `d62e195477453f920d0ba379dec19aff7c32cf85a93e41b158862375af143165`。
