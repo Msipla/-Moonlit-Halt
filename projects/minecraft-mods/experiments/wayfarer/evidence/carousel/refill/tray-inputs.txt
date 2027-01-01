@@ -1,0 +1,102 @@
+0 READY zh_cn 面包
+1 6 cmd gamerule sendCommandFeedback false
+7 6 cmd gamerule announceAdvancements false
+13 6 cmd gamemode spectator @a
+19 30 cmd tp @a 36.5 75 55.5 180 36
+49 8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+57 6 cmd time set 13000
+63 6 cmd clear @a
+69 12 cmd place template minecraft:shed 33 70 49
+81 6 cmd setblock 35 71 52 wayfarer:carousel[facing=east]{Selection:-1,Items:[{Slot:0b,id:"minecraft:coal",Count:3b},{Slot:1b,id:"minecraft:stick",Count:3b}],Clips:3b}
+87 6 cmd setblock 36 71 52 wayfarer:pattern_press[facing=east]{Call:1b,Minimum:4,Dish:1b,Pattern:["minecraft:air","minecraft:coal","minecraft:air","minecraft:air","minecraft:stick","minecraft:air","minecraft:air","minecraft:air","minecraft:air"],Recipe:"minecraft:torch"}
+93 6 cmd setblock 37 71 52 wayfarer:carousel[facing=east]{Selection:-1,Front:1,Items:[{Slot:1b,id:"minecraft:torch",Count:6b}],Clips:2b}
+99 6 cmd setblock 38 71 52 wayfarer:pattern_press[facing=east]{Call:1b,Minimum:1,Pattern:["minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:torch","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget"],Recipe:"minecraft:lantern"}
+105 6 cmd setblock 39 71 52 minecraft:barrel[facing=up]
+111 6 cmd item replace entity @a hotbar.0 with minecraft:iron_nugget 6
+117 6 cmd item replace entity @a hotbar.1 with minecraft:iron_nugget 10
+123 6 cmd item replace entity @a hotbar.2 with minecraft:gold_nugget 1
+129 6 cmd item replace entity @a hotbar.3 with minecraft:iron_nugget 1
+135 16 cmd tp @a 37.50 71.1 54.48 180 32
+151 80 cmd gamemode survival @a
+231 12 rec first
+243 16 aim 2 38.07 71.68 52.6
+259 7 shot wrong
+260 已将截图保存为wrong.png
+266 13 tap
+266 RAY class_2339{x=38, y=71, z=52} (38.0, 71.7955646326076, 52.83115179787076) west 1 gold_nugget SUCCESS
+279 18 aim 0 38.5 71.25 52.66
+297 9 shot preview
+298 已将截图保存为preview.png
+306 18 aim 0 38.07 71.68 52.6
+324 7 shot six
+324 已将截图保存为six.png
+331 12 tap
+331 RAY class_2339{x=38, y=71, z=52} (38.0, 71.7955646326076, 52.83115179787076) west 6 iron_nugget SUCCESS
+343 18 aim 8 38.51 71.25 52.67
+361 12 shot remaining
+361 已将截图保存为remaining.png
+373 14 aim 3 37.5 71.5625 52.50
+387 10 tap
+387 RAY class_2339{x=37, y=71, z=52} (37.5, 71.5625, 52.49973036573624) up 1 iron_nugget SUCCESS
+397 15 aim 2 37.5 71.5625 52.50
+412 6 shot returned
+413 已将截图保存为returned.png
+418 16 aim 3 37.2 71.5625 52.50
+434 8 shot choose
+434 已将截图保存为choose.png
+442 3 mark race
+445 9 tap
+445 RAY class_2339{x=37, y=71, z=52} (37.199853181185595, 71.5625, 52.49976043823849) up 1 iron_nugget SUCCESS
+454 8 aim 1 38.07 71.68 52.6
+462 3 shot two
+462 已将截图保存为two.png
+465 11 tap
+465 RAY class_2339{x=38, y=71, z=52} (38.0, 71.7955646326076, 52.83115179787076) west 10 iron_nugget SUCCESS
+476 10 shot filled
+477 已将截图保存为filled.png
+486 15 aim 8 37.5 71.5625 52.5
+501 15 shot held
+501 已将截图保存为held.png
+516 31 aim 8 38.5 71.25 52.6
+547 10 shot out
+548 已将截图保存为out.png
+557 15 mark quota
+572 16 aim 1 38.07 71.68 52.6
+588 9 shot enough
+588 已将截图保存为enough.png
+597 12 tap
+597 RAY class_2339{x=38, y=71, z=52} (38.0, 71.7955646326076, 52.83115179787076) west 8 iron_nugget SUCCESS
+609 12 shot standby
+609 已将截图保存为standby.png
+621 14 aim 8 39.5 71.96 52.5
+635 6 pull
+641 12 tap
+641 RAY class_2339{x=39, y=71, z=52} (39.37942769868374, 72.0, 52.61957585064222) up 0 air SUCCESS
+641 take 1 lantern
+653 6 mark again
+659 54 aim 8 37.5 71.5625 52.5
+713 10 shot torch
+713 已将截图保存为torch.png
+723 192 aim 8 36.49 71.25 52.56
+915 8 shot supply
+916 已将截图保存为supply.png
+923 16 aim 8 38.50 71.25 52.61
+939 9 shot lower
+939 已将截图保存为lower.png
+948 16 aim 1 38.07 71.68 52.6
+964 9 shot seven
+964 已将截图保存为seven.png
+973 12 tap
+973 RAY class_2339{x=38, y=71, z=52} (38.0, 71.7955646326076, 52.83115179787076) west 8 iron_nugget SUCCESS
+985 12 shot saved
+986 已将截图保存为saved.png
+997 70 aim 8 38.5 71.25 52.6
+1067 9 shot final
+1067 已将截图保存为final.png
+1076 14 aim 8 39.5 71.96 52.5
+1090 6 see
+1096 14 tap
+1096 RAY class_2339{x=39, y=71, z=52} (39.37942769868374, 72.0, 52.61957585064222) up 1 lantern SUCCESS
+1110 14 get
+1110 bag 1.iron_nugget=1|2.gold_nugget=1|8.lantern=1| eye (37.5, 72.62000000476837, 54.48) hit (39.37942769868374, 72.0, 52.61957585064222)
+1124 10 end

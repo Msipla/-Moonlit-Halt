@@ -1,0 +1,72 @@
+6 cmd gamerule sendCommandFeedback false
+6 cmd gamerule announceAdvancements false
+6 cmd gamemode spectator @a
+30 cmd tp @a 36.5 75 55.5 180 36
+8 cmd fill 31 70 48 42 70 57 minecraft:spruce_planks
+6 cmd time set 13000
+6 cmd clear @a
+12 cmd place template minecraft:shed 33 70 49
+6 cmd setblock 35 71 52 wayfarer:carousel[facing=east]{Selection:-1,Items:[{Slot:0b,id:"minecraft:coal",Count:3b},{Slot:1b,id:"minecraft:stick",Count:3b}],Clips:3b}
+6 cmd setblock 36 71 52 wayfarer:pattern_press[facing=east]{Call:1b,Minimum:4,Dish:1b,Pattern:["minecraft:air","minecraft:coal","minecraft:air","minecraft:air","minecraft:stick","minecraft:air","minecraft:air","minecraft:air","minecraft:air"],Recipe:"minecraft:torch"}
+6 cmd setblock 37 71 52 wayfarer:carousel[facing=east]{Selection:-1,Front:1,Items:[{Slot:1b,id:"minecraft:torch",Count:6b}],Clips:2b}
+6 cmd setblock 38 71 52 wayfarer:pattern_press[facing=east]{Call:1b,Minimum:1,Pattern:["minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:torch","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget","minecraft:iron_nugget"],Recipe:"minecraft:lantern"}
+6 cmd setblock 39 71 52 minecraft:barrel[facing=up]
+6 cmd item replace entity @a hotbar.0 with minecraft:iron_nugget 6
+6 cmd item replace entity @a hotbar.1 with minecraft:iron_nugget 10
+6 cmd item replace entity @a hotbar.2 with minecraft:gold_nugget 1
+6 cmd item replace entity @a hotbar.3 with minecraft:iron_nugget 1
+16 cmd tp @a 37.50 71.1 54.48 180 32
+80 cmd gamemode survival @a
+12 rec first
+16 aim 2 38.07 71.68 52.6
+7 shot wrong
+13 tap
+18 aim 0 38.5 71.25 52.66
+9 shot preview
+18 aim 0 38.07 71.68 52.6
+7 shot six
+12 tap
+18 aim 8 38.51 71.25 52.67
+12 shot remaining
+14 aim 3 37.5 71.5625 52.50
+10 tap
+15 aim 2 37.5 71.5625 52.50
+6 shot returned
+16 aim 3 37.2 71.5625 52.50
+8 shot choose
+3 mark race
+9 tap
+8 aim 1 38.07 71.68 52.6
+3 shot two
+11 tap
+10 shot filled
+15 aim 8 37.5 71.5625 52.5
+15 shot held
+31 aim 8 38.5 71.25 52.6
+10 shot out
+15 mark quota
+16 aim 1 38.07 71.68 52.6
+9 shot enough
+12 tap
+12 shot standby
+14 aim 8 39.5 71.96 52.5
+6 pull
+12 tap
+6 mark again
+54 aim 8 37.5 71.5625 52.5
+10 shot torch
+192 aim 8 36.49 71.25 52.56
+8 shot supply
+16 aim 8 38.50 71.25 52.61
+9 shot lower
+16 aim 1 38.07 71.68 52.6
+9 shot seven
+12 tap
+12 shot saved
+70 aim 8 38.5 71.25 52.6
+9 shot final
+14 aim 8 39.5 71.96 52.5
+6 see
+14 tap
+14 get
+10 end
