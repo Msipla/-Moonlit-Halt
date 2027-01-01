@@ -1,0 +1,112 @@
+stage=1 at=25
+status 1 40 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+PASS launch null
+stage=2 at=50
+status 2 80 (0.5, 69.0, 3.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+stage=3 at=108
+status 3 120 (0.5, 72.0, -16.5) d=null light=Block{wayfarer:berth_lamp}[facing=west,signal=0]
+id class_2338{x=-28669952, y=119, z=12290048} owner=true berth=class_2338{x=-28669943, y=121, z=12290061} hold=class_2338{x=-28669943, y=121, z=12290064}
+stage=4 at=138
+status 4 160 (0.49999988824129105, 70.53081113860429, -16.49999602138996) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+status 4 200 (0.5000015608966351, 69.93236723836563, -16.501659719273448) d=LAND light=Block{wayfarer:berth_lamp}[facing=west,signal=1]
+status 4 240 (0.5000005513429642, 69.93236723836858, -16.501659283414483) d=SEA light=Block{wayfarer:berth_lamp}[facing=west,signal=2]
+stage=5 at=240
+stock size 4777
+stock library cells 112 reversible cargo true null
+stock garden cells 136 reversible cargo true null
+stage=6 at=275
+width 188 panel=舷桥锁定1格 · 确认接岸再走 · 空手点桥座收回
+width 252 panel=舷桥锁定1格 · 确认接岸再走 · 空手点桥座收回 · 岸边净空不足
+width 306 panel=舷桥锁定1格 · 确认接岸再走 · 空手点桥座收回 · 桥面有人或物品…
+width 297 panel=舷桥锁定1格 · 确认接岸再走 · 空手点桥座收回 · 舷桥超出本船已…
+watch 285 folded=4 lit=0 moving=false
+workstation 291 Block{wayfarer:pattern_press}[facing=west] over=Block{wayfarer:cabin_sconce}[facing=north,light=2]
+verified 291 raised=false cells=136 owner=true y=74.93237029881993
+已将截图保存为Bench19A-low.png
+watch 295 folded=4 lit=0 moving=false
+watch 305 folded=4 lit=0 moving=false
+watch 315 folded=4 lit=0 moving=false
+stage=7 at=315
+slide 321 7 true cargo=136
+sky 14500 during 7 t=325
+watch 325 folded=4 lit=0 moving=true
+slide 327 7 true cargo=136
+slide 333 7 true cargo=136
+watch 335 folded=3 lit=0 moving=true
+slide 339 7 true cargo=136
+watch 345 folded=1 lit=0 moving=true
+slide 345 7 true cargo=136
+slide 351 7 true cargo=136
+watch 355 folded=0 lit=0 moving=true
+slide 357 7 true cargo=136
+slide 363 7 true cargo=136
+watch 365 folded=0 lit=2 moving=true
+slide 369 7 true cargo=136
+watch 375 folded=0 lit=2 moving=true
+slide 375 7 true cargo=136
+slide 381 7 true cargo=136
+watch 385 folded=0 lit=2 moving=true
+slide 387 7 true cargo=136
+slide 393 7 true cargo=136
+watch 395 folded=0 lit=2 moving=true
+slide 399 7 true cargo=136
+watch 405 folded=0 lit=2 moving=true
+slide 405 7 true cargo=136
+slide 411 7 true cargo=136
+workstation 414 Block{wayfarer:pattern_press}[facing=west] over=Block{wayfarer:cabin_sconce}[facing=north,light=2]
+verified 414 raised=true cells=136 owner=true y=74.93237029882816
+stage=8 at=414
+watch 424 folded=0 lit=2 moving=false
+已将截图保存为Bench19A-raised.png
+watch 434 folded=0 lit=2 moving=false
+watch 444 folded=0 lit=2 moving=false
+watch 454 folded=0 lit=2 moving=false
+stage=9 at=455
+slide 461 9 true cargo=136
+sky 6000 during 9 t=465
+watch 465 folded=0 lit=2 moving=true
+slide 467 9 true cargo=136
+slide 473 9 true cargo=136
+watch 475 folded=1 lit=2 moving=true
+slide 479 9 true cargo=136
+watch 485 folded=3 lit=2 moving=true
+slide 485 9 true cargo=136
+slide 491 9 true cargo=136
+watch 495 folded=4 lit=2 moving=true
+slide 497 9 true cargo=136
+slide 503 9 true cargo=136
+watch 505 folded=4 lit=0 moving=true
+slide 509 9 true cargo=136
+watch 515 folded=4 lit=0 moving=true
+slide 515 9 true cargo=136
+slide 521 9 true cargo=136
+watch 525 folded=4 lit=0 moving=true
+slide 527 9 true cargo=136
+slide 533 9 true cargo=136
+watch 535 folded=4 lit=0 moving=true
+slide 539 9 true cargo=136
+watch 545 folded=4 lit=0 moving=true
+slide 545 9 true cargo=136
+slide 551 9 true cargo=136
+workstation 554 Block{wayfarer:pattern_press}[facing=west] over=Block{wayfarer:cabin_sconce}[facing=north,light=2]
+verified 554 raised=false cells=136 owner=true y=74.93237029883842
+stage=10 at=554
+watch 564 folded=4 lit=0 moving=false
+已将截图保存为Bench19A-return.png
+watch 574 folded=4 lit=0 moving=false
+watch 584 folded=4 lit=0 moving=false
+watch 594 folded=4 lit=0 moving=false
+concurrent night=50 day=50
+workstation 595 Block{wayfarer:pattern_press}[facing=west] over=Block{wayfarer:cabin_sconce}[facing=north,light=2]
+verified 595 raised=false cells=136 owner=true y=74.93237029884136
+stage=11 at=595
+watch 605 folded=4 lit=0 moving=false
+watch 615 folded=4 lit=0 moving=false
+watch 625 folded=4 lit=0 moving=false
+workstation 628 Block{wayfarer:pattern_press}[facing=west] over=Block{wayfarer:cabin_sconce}[facing=north,light=2]
+已将截图保存为Bench19A-bench.png
+watch 635 folded=4 lit=0 moving=false
+watch 645 folded=4 lit=0 moving=false
+watch 655 folded=4 lit=0 moving=false
+watch 665 folded=4 lit=0 moving=false
+PASS fresh garden and empty workshop 666

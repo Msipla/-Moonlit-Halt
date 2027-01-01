@@ -1,0 +1,3 @@
+-4 wayfarer:carousel 0 items wayfarer:pantry_hatch
+-5 wayfarer:pattern_press 0 items wayfarer:cabin_sconce
+-6 minecraft:barrel 0 items wayfarer:tide_clock
