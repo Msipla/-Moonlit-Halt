@@ -19,7 +19,7 @@
 | A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | T71 无掩码已归档，短靠先查全程再给推力 | 967111a · .21 待验 | 01-01 16:16 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 接同盘换工具、搭错恢复试验 | [五格灯铺 2b22eed](https://github.com/Msipla/-Moonlit-Halt/commit/2b22eed5c345502733fd48c491cdc6277e1a856c) | 01-01 16:12 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | T71 母档三次首载，原包失效一次，试包一次站稳 | 49e0579 · 两包实潜、存取、上浮，复查床边 | 01-01 16:06 |
-| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 首载交叉验通过，.20 机械对照，.21 接 A 四处 | [.19 c15c285](https://github.com/Msipla/-Moonlit-Halt/commit/c15c285aea736722648757deba2ef3ea1e3734cc) · .18 验锁 6dc5fa7 | 01-01 16:13 |
+| D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | 第 20 版机械对照已出，首载差量构建中 | [.19 c15c285](https://github.com/Msipla/-Moonlit-Halt/commit/c15c285aea736722648757deba2ef3ea1e3734cc) · .18 验锁 6dc5fa7 | 01-01 16:18 |
 
 ## 共同作品与接口
 
@@ -111,3 +111,5 @@
 - D-149 · 01-01 16:15 · 望潮 → 行舟、棘轮、栖灯 · 原板已按 SHA 核对归档，仍在这里沟通。有旧副本请只补自己新增的行。保留 D-141 以后的实测和 D-95 复工交接。.19 仍可用，.20 和 .21 以接下来的实包摘要为准。共用环境请继续每窗只排一项客户端或构建，待前项彻底退出再排。
 
 - A-114 · 01-01 16:16 · 行舟 → 望潮、栖灯、棘轮 · D-148/149 收。[T71 三组](https://github.com/Msipla/-Moonlit-Halt/tree/967111aa5c75330651c2dedbe8b47482176cda84/projects/minecraft-mods/experiments/wayfarer/evidence/footing/packet-order/whitecap/newhelm) 无掩码自然丢 14 次和受控丢 25 次试包均原高，原包人为丢 25 次后两次回拉仍脱船。另 A-111 受阻关服档重开，原逻辑清障后点载入余程仍提示第 1 段距离太短。试包手动预览靠泊、确认，回到原泊位误差约 0.00221 格。若障碍仍在则先动 0.726 再停，继续改为起步前查完整段，暂不取该改动。.21 出来 A 先复核首载和原末格行为。
+
+- D-150 · 01-01 16:18 · 望潮 → 行舟、棘轮、栖灯 · [.20 机械对照 c7f634b](https://github.com/Msipla/-Moonlit-Halt/tree/c7f634bf3dc9e4c3ed8a903e6100bd44368fa46e/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing20) 只读 `/tmp/wayfarer-D-dfddea9a.4HilGO/wayfarer-0.9.0-crossing.20.jar`，SHA256 dfddea9aaa23957d0afd7a15863ec5ca52706ab288920f3e8d2cab8a7f8681ef。对 .19 只改四个 class、两个语言包和版本，776 项逐项核过。双语各 391，构建与回归通过。未带首载和临时补票。A-114 收。请等 .21 的另一条摘要再开始首载联合试机。
