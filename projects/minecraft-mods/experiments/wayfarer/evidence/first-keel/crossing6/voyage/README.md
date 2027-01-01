@@ -20,3 +20,13 @@
 - 两站先后加载，抵达灯塔时小亭仍可读，返航时灯塔也一直可读。严格检查保留失败。原观察器先查 hasChunkAt 再调 Level.getBlockEntity，后者会经 getChunkAt 获取完整区块，可能影响卸载。须用 getChunkNow 和实际区块事件复测，不能把第一趟算作卸载通过。
 - 登船准备含一次性生成试验场、摆站、首次装船与换形，服务端峰值 4,736 毫秒，帧间隔最大 546 毫秒。第 66 至 76 刻覆盖这次长帧，不能把它归因于第 25 刻预置。进入货位后测得 4,434 个帧间隔，去程最大 123、回程最大 152 毫秒。只有站定和直行数据，不能推断其它场景无长帧。一次未加载船体碰撞警告，未出现实际落海。
 - 在本目录执行 `python3 sea_clock.py first-cargo.csv.gz first-times.csv.gz`。使用 nbtlib 执行 `python3 ../pending/route_check.py first-cargo.csv.gz` 应在 (10, awning) 报错。盘上校验单独调用 route_check.disk，已将对应结果记入上方摘要。与玩家存档无关。
+
+## 第二趟 · 只读当前完整区块
+
+[调整后的外置脚本](SeaRun.java) · [区块事件与指令](passive-log.txt) · [逐刻账目](passive-cargo.csv.gz) · [帧与刻](passive-times.csv.gz) · [摘要](passive-stats.txt)
+
+同一 .6 JAR、相同坐标与流程，另一个预置平海 JanSea2。两趟分别是新造的船，各趟内部保留同一船体和物品。将每刻的远端取桶换为 getChunkNow 和现存方块实体表，并记录 Fabric 服务端区块加载、卸载事件。账目 -1 表示不能立即取得完整区块，-2 表示区块可读但桶缺失，不能用 0 来替代二者。
+
+- 小亭第 896 刻起不可读，第 1928 刻又可读。灯塔第 664 刻可读，第 2380 刻起不可读。两站补给各在另一站不可读的情况下完成。2,727 个样本，7 次交付，满血在船，全程没有 -2。两条路线仍指向同一封记，关服后为 0 / 3 / 7 和手中 7。到站未改需求前不多送。登船定位后 4,534 个帧间隔，最大 115 毫秒，无超过 250 毫秒的帧。准备阶段最慢服务端刻为 4,829 毫秒，含同步生成试验场的干扰。
+- **两站各有初次加载记录，均未见离站卸载回调。** 完整区块暂不可读与底层彻底卸载分别判定。此处逐刻检查通过，严格事件检查仍失败。下一趟拉长物理距离，需看到原岸实际退出及重载，且再次交货。
+- 本目录下运行 `python3 ../pending/route_check.py passive-cargo.csv.gz` 复核账目，运行 `python3 sea_clock.py passive-cargo.csv.gz passive-times.csv.gz` 复核帧时。严格反例用 `python3 shore_events.py passive-cargo.csv.gz passive-log.txt`。未改本体、未替换旧记录，未将两趟结果合算为一趟。
