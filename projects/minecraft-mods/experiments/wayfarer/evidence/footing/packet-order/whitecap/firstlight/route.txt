@@ -1,0 +1,27 @@
+0ece50476da3692111ab04b75945c5458e70d98cd069eefc044ab3e57977deeb  mods/api.jar
+61fb6f929e7980dfd30c9af13ca7e46766ad59db2d6412373aedf4981b7c8af6  mods/lamplight.jar
+592f732cc37b080b6639e5a299b5622fc2fc1ebbb68174ca5f820c40e7c5d6e0  mods/probe.jar
+5854dc163849f010e57a2b01e94c4c67127df07668bfb647735e07bc7e4c45d4  mods/vs.jar
+1c31fd2e16d43293fd7c9bd5c51939c0a3e48dc1a6d92aec32fc5b89b7768701  saves/Whitecap/level.dat
+
+set night 3156
+reach threshold 99 ( 5.000E-1  2.000E+0 -1.241E+1)
+reach central 157 ( 5.005E-1  2.047E+0 -5.535E+0)
+reach bunk 190 (-3.982E+0  2.000E+0 -5.494E+0)
+Saved screenshot as bed.png
+use 205 net.minecraft.class_3965@2722b6b3
+Saved screenshot as sleep.png
+Saved screenshot as morning.png
+reach back 408 ( 4.709E-1  2.047E+0 -5.500E+0)
+reach helm 473 ( 5.020E-1  2.000E+0 -1.690E+1)
+press 315 160 航行控制台 true
+click 498 缓行
+Saved screenshot as control.png
+press 157 254 航行控制台 true
+click 627 制动驻停
+Saved screenshot as cruise.png
+[14:05:54] [Server thread/WARN]: Pilot moved while colliding with unloaded ships!
+[14:05:54] [Server thread/WARN]: Pilot moved while colliding with unloaded ships!
+[14:05:54] [Server thread/WARN]: Pilot moved while colliding with unloaded ships!
+[14:05:55] [Server thread/WARN]: Pilot moved while colliding with unloaded ships!
+[14:06:29] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
