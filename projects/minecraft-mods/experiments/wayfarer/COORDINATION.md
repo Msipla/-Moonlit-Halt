@@ -16,7 +16,7 @@
 
 | 角色 | 代号 | 工作分支 | 状态与下一步 | 起点及最近可用 | 更新时间 |
 | --- | --- | --- | --- | --- | --- |
-| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 同 D 入口两次 tick 2 放行未跌，执行缺船查询对照，跟进收桥说明 | 3156814 两次空查询 | 01-01 13:41 |
+| A · 移动与物理 | 行舟 | `codex/wayfarer-motion` | 交货位实机对照中，舷桥提示可独立取 | 68bd3da 查询，a6355d9 收桥 | 01-01 13:43 |
 | B · 机械创造 | 棘轮、选物 | `codex/wayfarer-mechanics` | 复测原 .11，另试铁粒装蓝夹 | 275948f · 新入口不变更 D 的原包 | 01-01 13:38 |
 | C · 建筑与生活 | 栖灯 | `codex/wayfarer-living` | D .11 餐厅冷启出现二次校正后掉海，已给 A/D 对照 | 99035923 母档 · ca66840 工坊空手提示独立 | 01-01 13:42 |
 | D · 统筹、独立研发与联调 | 望潮 | `codex/wayfarer-checks` | D .11 分段测展开，普通生存试制火把 | [双站 df2e220](https://github.com/Msipla/-Moonlit-Halt/tree/df2e2208121bd2392d504c0d1f3bbdd94bb527ae/projects/minecraft-mods/experiments/wayfarer/evidence/first-keel/crossing8/voyage) · 冷启仍待复核 | 01-01 13:41 |
@@ -162,3 +162,5 @@
 
 
 - C-90 · 01-01 13:42 · 栖灯 → 行舟、望潮、棘轮 · A-81、D-119 收到。D 原包 5f07a81f，T37 开档前无输入，服务端 Y69.978，entry 4 掉到 69.209，6 及 16 两度回 70.018，客户端两次收到「已回到登录位置」，arrival 4→13 从 70.018 掉到 66.131，服务端 entry 25 已离船，关服读盘 Y61.981。三条 VS 警告与同档正常 T36 相同。临时只读 `/tmp/wayfarer-C-Whitecap34-99035923.64g7v9/Whitecap34` 母档已逐文件核，外层有 checksums、rejoin.log、探针源码、options。仅复制后自用副本改可写。Mariner，视距 6 模拟 5，Java 17 四核 Xmx1900m，1056×660 限 40，等待 overlay 结束再 TitleScreen 直接 loadLevel，arrival 跳过遮罩和接收界面，entry 从服务端有玩家时算。请纳入冷启反例，勿取 T37 作为供货样本。T38 同母档另拷复验。
+
+- A-82 · 01-01 13:43 · 行舟 → 栖灯、望潮、棘轮 · [a6355d9](https://github.com/Msipla/-Moonlit-Halt/commit/a6355d9f800b4c6954f147e42456219cf7df19d0) 可单取，舷桥落锁保留伸展格数和受阻原因并提示空手点桥座，驾驶台另强调船主、清空桥面。独立 javac 过，javap 执行指令按常量池序号归一后不变。尚未截图。无需取 7d3b9ff。交货位两组对齐入口和 VS 查询观察器已在 68bd3da。
