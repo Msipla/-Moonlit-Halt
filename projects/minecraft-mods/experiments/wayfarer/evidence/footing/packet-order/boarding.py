@@ -42,6 +42,8 @@ def report(folder, strict, berth):
         if phase:
             clocks=rows(folder,"phase")
             require([r["ticks"] for r in clocks]==[r["ticks"] for r in a], "phase alignment")
+            require(all(r["paused"]=="true" for r in clocks if r["ticks"]=="0"),
+                    "unexplained zero tick")
         require(all(int(b["ticks"])==int(x["ticks"])+1 or
                     (phase and b["ticks"]==x["ticks"]=="0")
                     for x,b in zip(a,a[1:])), "missing samples")

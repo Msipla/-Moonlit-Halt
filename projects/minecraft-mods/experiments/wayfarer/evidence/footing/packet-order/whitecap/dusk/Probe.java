@@ -1,0 +1,59 @@
+package dev.mispla.wayfarer;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
+import org.valkyrienskies.mod.common.VSGameUtilsKt;
+import org.valkyrienskies.mod.common.util.EntityShipCollisionUtils;
+import org.valkyrienskies.mod.common.util.IEntityDraggingInformationProvider;
+import org.valkyrienskies.mod.mixinducks.feature.tickets.PlayerKnownShipsDuck;
+
+public final class Probe implements ClientModInitializer {
+    public static final BlockPos CORE=new BlockPos(-28669952,119,12290048);
+    private static final BlockPos FLOOR=new BlockPos(-28669943,120,12290062);
+
+    private boolean boot;
+    private volatile boolean stop;
+    private int ticks;
+    private static String read(Player p){
+        var w=p.level();
+        boolean core=w.hasChunkAt(CORE),floor=w.hasChunkAt(FLOOR);
+        var drive=core && w.getBlockEntity(CORE) instanceof Drive d?d:null;
+        var ship=VSGameUtilsKt.getLoadedShipManagingPos(w,CORE);
+        var ride=((IEntityDraggingInformationProvider)p).getDraggingInformation();
+        var below=floor?w.getBlockState(FLOOR):null;
+        boolean held=ship!=null&&drive!=null&&drive.contains(ship,p);
+        return (System.nanoTime())+","+w.getGameTime()+","+p.tickCount+","+p.getX()+","+p.getY()+","+p.getZ()+","+
+                p.onGround()+","+p.getHealth()+","+p.getDeltaMovement().y+","+ride.getLastShipStoodOn()+","+
+                ride.getTicksSinceStoodOnShip()+","+(ship==null?-1:ship.getId())+","+core+","+(drive!=null)+","+
+                floor+","+(below==null?"-":below.getBlock().getDescriptionId())+","+
+                (below!=null&&!below.getCollisionShape(w,FLOOR).isEmpty())+","+held+","+
+                EntityShipCollisionUtils.isCollidingWithUnloadedShips(p);
+    }
+    public void onInitializeClient(){
+        ServerTickEvents.END_SERVER_TICK.register(s->{
+            for(var p:s.getPlayerList().getPlayers()){
+                var d=Drive.aboard(p);
+                System.out.println("CHECK/ server,"+read(p)+","+((PlayerKnownShipsDuck)p).vs_isKnownShip(3)+","+(d!=null)+","+(d!=null&&d.ownedBy(p)));
+                if(++ticks>=200||p.getHealth()<20)stop=true;
+            }
+        });
+        ClientTickEvents.END_CLIENT_TICK.register(c->{
+            if(!boot&&c.screen instanceof TitleScreen){
+                boot=true;
+                c.createWorldOpenFlows().loadLevel(c.screen,"JanSea1");
+                return;
+            }
+            if(c.player!=null&&c.level!=null){
+                System.out.println("CHECK/ client,"+read(c.player)+","+Cockpit.ticks+","+Cockpit.pilot);
+                System.out.println("CHECK/ phase,"+System.nanoTime()+","+c.player.tickCount+","+c.isPaused()+","+
+                        (c.getOverlay()!=null)+","+(c.screen instanceof net.minecraft.client.gui.screens.ReceivingLevelScreen)+","+
+                        c.level.hasChunkAt(c.player.blockPosition()));
+                if(stop)c.stop();
+            }
+        });
+    }
+}

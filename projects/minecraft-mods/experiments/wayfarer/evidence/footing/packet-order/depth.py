@@ -6,7 +6,30 @@ import json
 import math
 
 
-def inspect(folder):
+def index_events(folder, solved, gap):
+    queries=rows(folder,"index")
+    require(len(queries)==len(solved), "unmatched spatial query")
+    missing,masked,recovered=[],[],[]
+    for n,(q,r) in enumerate(zip(queries,solved)):
+        require(q["ticks"]==r["ticks"] and int(q["query"])==n and int(q["ns"])<int(r["ns"]),
+                "unpaired query")
+        if q["omit"]=="true":
+            masked.append(n)
+        if q["nearby"]=="false" or q["omit"]=="true":
+            missing.append(n)
+            if int(r["faces"])>0 and float(r["vy"])<-.01 and abs(float(r["out_y"]))<=.001:
+                recovered.append(n)
+    start,count=gap
+    require(masked==list(range(start,start+count)),"unexpected omission schedule")
+    print("  empty or withheld",len(missing), "including withheld",len(masked),
+          "with downward contact",len(recovered))
+    if count:
+        require(all(queries[n]["nearby"]=="true" for n in masked),"not a controlled omission")
+        require(len(set(queries[n]["ticks"] for n in masked))==count, "not separate ticks")
+    return set(masked).issubset(recovered)
+
+
+def inspect(folder, gap, strict):
     ends=rows(folder,"client")
     by_tick={r["ticks"]:r for r in ends}
     solved=[r for r in rows(folder,"depth") if r["client"]=="true"]
@@ -14,6 +37,11 @@ def inspect(folder):
     for r in solved:
         end=by_tick[r["ticks"]]
         require(int(r["ns"])<=int(end["ns"]) and int(r["faces"])>=0,"missing query or tick end")
+    if (folder/"index.csv.gz").exists():
+        repaired=index_events(folder,solved,gap)
+        require(not strict or repaired,"withheld candidates not recovered")
+    else:
+        require(gap==(0,0), "no index trace")
     through=[r for r in solved if r["faces"]=="0" and float(r["vy"])<-.01 and r["out_y"]==r["vy"]]
     print(folder.name, "client queries",len(solved),"empty, downward unchanged",len(through))
     for r in through[:4]:
@@ -41,9 +69,10 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runs",nargs="+")
     parser.add_argument("--strict",action="store_true")
+    parser.add_argument("--gap",nargs=2,type=int,metavar=("SKIP","COUNT"),default=(0,0))
     args=parser.parse_args()
     base=ROOT/"whitecap"
     berth=json.loads((base/"jan/berth.json").read_text())
     for name in args.runs:
-        inspect(base/name)
+        inspect(base/name,tuple(args.gap),args.strict)
         report(base/name,args.strict,berth)
